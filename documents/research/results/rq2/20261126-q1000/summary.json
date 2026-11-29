@@ -1,0 +1,203 @@
+{
+  "runDirectory": "documents/research/results/rq2/20261126-q1000",
+  "excluded": [],
+  "files": {
+    "rq2-10k-round1.json": {
+      "sha256": "f7a7e3b47f25a564aeda3ee8dc2e9257778fadeb65ed48afa65e11707bc66c8f",
+      "scale": "10k",
+      "nodes": 10000,
+      "relationships": 18000,
+      "neo4jVersion": "5.26.33",
+      "measured": 1000,
+      "warmups": 50,
+      "p50Ms": 8.59,
+      "p95Ms": 28.42,
+      "meanMs": 11.84,
+      "minMs": 4.47,
+      "maxMs": 351.81,
+      "executedAt": "2026-11-26T06:20:27.594925Z"
+    },
+    "rq2-10k-round2.json": {
+      "sha256": "f056715d331bc150c9b21fa649e668b33059a28704e553ab427a74151cf5d107",
+      "scale": "10k",
+      "nodes": 10000,
+      "relationships": 18000,
+      "neo4jVersion": "5.26.33",
+      "measured": 1000,
+      "warmups": 50,
+      "p50Ms": 7.9,
+      "p95Ms": 24.47,
+      "meanMs": 11.68,
+      "minMs": 3.96,
+      "maxMs": 776.69,
+      "executedAt": "2026-11-26T06:26:11.177413Z"
+    },
+    "rq2-10k-round3.json": {
+      "sha256": "28c07c2f13f4917babf3a34366e88c54489c0131f0b4baca7d46bfda84740801",
+      "scale": "10k",
+      "nodes": 10000,
+      "relationships": 18000,
+      "neo4jVersion": "5.26.33",
+      "measured": 1000,
+      "warmups": 50,
+      "p50Ms": 8.14,
+      "p95Ms": 29.28,
+      "meanMs": 12.19,
+      "minMs": 3.62,
+      "maxMs": 408.73,
+      "executedAt": "2026-11-26T06:32:37.779891Z"
+    },
+    "rq2-1k-round1.json": {
+      "sha256": "c7dcc3c5be42b4a0f5fabe2cfe92d3dda5352060ce71154e416e24fb2f53c5b6",
+      "scale": "1k",
+      "nodes": 1000,
+      "relationships": 1800,
+      "neo4jVersion": "5.26.33",
+      "measured": 1000,
+      "warmups": 50,
+      "p50Ms": 5.13,
+      "p95Ms": 14.04,
+      "meanMs": 10.0,
+      "minMs": 2.28,
+      "maxMs": 989.35,
+      "executedAt": "2026-11-26T06:16:04.483464Z"
+    },
+    "rq2-1k-round2.json": {
+      "sha256": "fc6ddcb6dc5e6329db39d3317f1c33babb9fc50920dde539d739ac93e48b5a75",
+      "scale": "1k",
+      "nodes": 1000,
+      "relationships": 1800,
+      "neo4jVersion": "5.26.33",
+      "measured": 1000,
+      "warmups": 50,
+      "p50Ms": 11.39,
+      "p95Ms": 54.47,
+      "meanMs": 30.46,
+      "minMs": 3.22,
+      "maxMs": 6991.11,
+      "executedAt": "2026-11-26T06:28:45.999135Z"
+    },
+    "rq2-1k-round3.json": {
+      "sha256": "3693c7bfc815a10e4e588e388acb3bbb8c1008b0e7ecb32c019cfae5a4f3b562",
+      "scale": "1k",
+      "nodes": 1000,
+      "relationships": 1800,
+      "neo4jVersion": "5.26.33",
+      "measured": 1000,
+      "warmups": 50,
+      "p50Ms": 5.3,
+      "p95Ms": 13.89,
+      "meanMs": 7.26,
+      "minMs": 2.11,
+      "maxMs": 154.33,
+      "executedAt": "2026-11-26T06:34:53.784345Z"
+    },
+    "rq2-5k-round1.json": {
+      "sha256": "c9d2b55ef1d9e4e88b7cfbb0270a209c024c7f643983bfd21c61598cf1bd100c",
+      "scale": "5k",
+      "nodes": 5000,
+      "relationships": 9000,
+      "neo4jVersion": "5.26.33",
+      "measured": 1000,
+      "warmups": 50,
+      "p50Ms": 6.26,
+      "p95Ms": 19.05,
+      "meanMs": 8.17,
+      "minMs": 3.1,
+      "maxMs": 110.09,
+      "executedAt": "2026-11-26T06:18:26.762664Z"
+    },
+    "rq2-5k-round2.json": {
+      "sha256": "1c6d25b1d51dcc53842865ae82db80338a2298b29b365bb8e3837642610f5ca6",
+      "scale": "5k",
+      "nodes": 5000,
+      "relationships": 9000,
+      "neo4jVersion": "5.26.33",
+      "measured": 1000,
+      "warmups": 50,
+      "p50Ms": 5.94,
+      "p95Ms": 16.79,
+      "meanMs": 8.13,
+      "minMs": 2.75,
+      "maxMs": 243.23,
+      "executedAt": "2026-11-26T06:24:21.286119Z"
+    },
+    "rq2-5k-round3.json": {
+      "sha256": "450fbaf7ec7d5b54b723a3145500f297c44df14543f43b5c02aa252b75795fb1",
+      "scale": "5k",
+      "nodes": 5000,
+      "relationships": 9000,
+      "neo4jVersion": "5.26.33",
+      "measured": 1000,
+      "warmups": 50,
+      "p50Ms": 12.6,
+      "p95Ms": 60.82,
+      "meanMs": 24.92,
+      "minMs": 4.86,
+      "maxMs": 1305.11,
+      "executedAt": "2026-11-26T06:38:12.005415Z"
+    }
+  },
+  "byScale": {
+    "1k": {
+      "runs": 3,
+      "nodes": 1000,
+      "relationships": 1800,
+      "p50Ms": {
+        "median": 5.3,
+        "min": 5.13,
+        "max": 11.39
+      },
+      "p95Ms": {
+        "median": 14.04,
+        "min": 13.89,
+        "max": 54.47
+      },
+      "meanMs": {
+        "median": 10.0,
+        "min": 7.26,
+        "max": 30.46
+      }
+    },
+    "5k": {
+      "runs": 3,
+      "nodes": 5000,
+      "relationships": 9000,
+      "p50Ms": {
+        "median": 6.26,
+        "min": 5.94,
+        "max": 12.6
+      },
+      "p95Ms": {
+        "median": 19.05,
+        "min": 16.79,
+        "max": 60.82
+      },
+      "meanMs": {
+        "median": 8.17,
+        "min": 8.13,
+        "max": 24.92
+      }
+    },
+    "10k": {
+      "runs": 3,
+      "nodes": 10000,
+      "relationships": 18000,
+      "p50Ms": {
+        "median": 8.14,
+        "min": 7.9,
+        "max": 8.59
+      },
+      "p95Ms": {
+        "median": 28.42,
+        "min": 24.47,
+        "max": 29.28
+      },
+      "meanMs": {
+        "median": 11.84,
+        "min": 11.68,
+        "max": 12.19
+      }
+    }
+  }
+}

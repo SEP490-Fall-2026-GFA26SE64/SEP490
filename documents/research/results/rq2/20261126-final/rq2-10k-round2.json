@@ -1,0 +1,136 @@
+{
+  "researchQuestion" : "What is the query latency of deep pathfinding operations in Neo4j (e.g., 3-hop to 5-hop depth) as the number of nodes/edges in the competency ontology scales from 1,000 to 10,000?",
+  "scale" : "10k",
+  "scaleLabel" : "10000 nodes",
+  "catalogNodes" : 10000,
+  "catalogRelationships" : 18000,
+  "neo4jVersion" : "5.26.33",
+  "totalRuns" : 1000,
+  "warmupRuns" : 50,
+  "meanLatencyMs" : 6.39,
+  "p95LatencyMs" : 12.01,
+  "p50LatencyMs" : 4.5,
+  "minLatencyMs" : 2.89,
+  "maxLatencyMs" : 397.37,
+  "stdDevMs" : 14.14,
+  "sublinearScalingFactor" : 0.0,
+  "stepBreakdown" : {
+    "indexLookupMs" : 0.0,
+    "queueInitMs" : 0.0,
+    "traversalMs" : 0.0,
+    "pathReconstructionMs" : 0.0,
+    "totalMeanMs" : 6.389582709999999
+  },
+  "differenceBreakdown" : {
+    "branchingFactorPct" : 0.0,
+    "branchingFactorMs" : 0.0,
+    "pageCacheMissPct" : 0.0,
+    "pageCacheMissMs" : 0.0,
+    "bTreeDepthPct" : 0.0,
+    "bTreeDepthMs" : 0.0,
+    "totalDifferenceMs" : 0.0
+  },
+  "samplePaths" : [ {
+    "startId" : "RQ2-3607",
+    "startName" : "RQ2-3607",
+    "startType" : "MicroSkill",
+    "targetId" : "RQ2-3604",
+    "targetName" : "RQ2-3604",
+    "targetType" : "MicroSkill",
+    "hops" : 3,
+    "latencyMs" : 3.49
+  }, {
+    "startId" : "RQ2-4115",
+    "startName" : "RQ2-4115",
+    "startType" : "MicroSkill",
+    "targetId" : "RQ2-4111",
+    "targetName" : "RQ2-4111",
+    "targetType" : "MicroSkill",
+    "hops" : 4,
+    "latencyMs" : 3.83
+  }, {
+    "startId" : "RQ2-1695",
+    "startName" : "RQ2-1695",
+    "startType" : "MicroSkill",
+    "targetId" : "RQ2-1690",
+    "targetName" : "RQ2-1690",
+    "targetType" : "MicroSkill",
+    "hops" : 5,
+    "latencyMs" : 4.76
+  }, {
+    "startId" : "RQ2-7384",
+    "startName" : "RQ2-7384",
+    "startType" : "MicroSkill",
+    "targetId" : "RQ2-7381",
+    "targetName" : "RQ2-7381",
+    "targetType" : "MicroSkill",
+    "hops" : 3,
+    "latencyMs" : 4.39
+  }, {
+    "startId" : "RQ2-2767",
+    "startName" : "RQ2-2767",
+    "startType" : "MicroSkill",
+    "targetId" : "RQ2-2763",
+    "targetName" : "RQ2-2763",
+    "targetType" : "MicroSkill",
+    "hops" : 4,
+    "latencyMs" : 3.58
+  }, {
+    "startId" : "RQ2-4545",
+    "startName" : "RQ2-4545",
+    "startType" : "MicroSkill",
+    "targetId" : "RQ2-4540",
+    "targetName" : "RQ2-4540",
+    "targetType" : "MicroSkill",
+    "hops" : 5,
+    "latencyMs" : 3.56
+  }, {
+    "startId" : "RQ2-6017",
+    "startName" : "RQ2-6017",
+    "startType" : "MicroSkill",
+    "targetId" : "RQ2-6014",
+    "targetName" : "RQ2-6014",
+    "targetType" : "MicroSkill",
+    "hops" : 3,
+    "latencyMs" : 3.76
+  }, {
+    "startId" : "RQ2-1184",
+    "startName" : "RQ2-1184",
+    "startType" : "MicroSkill",
+    "targetId" : "RQ2-1180",
+    "targetName" : "RQ2-1180",
+    "targetType" : "MicroSkill",
+    "hops" : 4,
+    "latencyMs" : 3.96
+  }, {
+    "startId" : "RQ2-3979",
+    "startName" : "RQ2-3979",
+    "startType" : "MicroSkill",
+    "targetId" : "RQ2-3974",
+    "targetName" : "RQ2-3974",
+    "targetType" : "MicroSkill",
+    "hops" : 5,
+    "latencyMs" : 3.49
+  }, {
+    "startId" : "RQ2-8988",
+    "startName" : "RQ2-8988",
+    "startType" : "MicroSkill",
+    "targetId" : "RQ2-8985",
+    "targetName" : "RQ2-8985",
+    "targetType" : "MicroSkill",
+    "hops" : 3,
+    "latencyMs" : 3.29
+  } ],
+  "scaleComparison" : [ {
+    "scale" : "10k",
+    "label" : "10000 nodes",
+    "nodes" : 10000,
+    "relationships" : 18000,
+    "meanLatencyMs" : 6.389582709999999,
+    "p95LatencyMs" : 12.011291,
+    "speedupVsLinear" : 0.0
+  } ],
+  "defenseArguments" : [ "Measured directed prerequisite queries at 3, 4 and 5 hops on the selected isolated graph.", "Latency includes query execution and result consumption through the Neo4j driver." ],
+  "recentRuns" : [ 3.488666, 3.831875, 4.758375, 4.388959, 3.583667, 3.562709, 3.762291, 3.958375, 3.492458, 3.291625, 3.47375, 3.978291, 3.529375, 3.537709, 3.496666, 3.468, 3.688959, 3.105375, 3.022875, 3.785292, 4.008083, 12.208833, 5.784, 4.805167, 4.584958, 4.3985, 4.373333, 4.241458, 3.905917, 4.044959 ],
+  "executedAt" : "2026-11-26T07:06:36.905880Z"
+}
