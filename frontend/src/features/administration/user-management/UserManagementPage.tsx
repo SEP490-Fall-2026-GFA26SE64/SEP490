@@ -1,8 +1,9 @@
 import { useResettableState } from '../../../shared/hooks/useResettableState'
+import { useToast } from '../../../shared/hooks/useToast'
 import { useMutation,useQuery,useQueryClient } from '@tanstack/react-query'
 import { Briefcase,Building2,Eye,FileSpreadsheet,Mail,Pencil,Plus,Search,ShieldCheck,Target,Trash2,User,UserCheck,Users,UserX } from 'lucide-react'
 import { useEffect,useMemo,useState } from 'react'
-import { createDepartmentApi,fetchDepartments,updateDepartmentApi,type DepartmentDto } from '../../../shared/api/departmentApi'
+import { fetchDepartments,type DepartmentDto } from '../../../shared/api/departmentApi'
 import { fetchJobPositions,type JobPositionDto } from '../../../shared/api/jobPositionApi'
 import { Badge } from '../../../shared/components/ui/Badge'
 import { Button } from '../../../shared/components/ui/Button'
@@ -14,7 +15,7 @@ import { Pagination } from '../../../shared/components/ui/Pagination'
 import { StatCard } from '../../../shared/components/ui/StatCard'
 import { useTranslation } from "../../../shared/i18n/LanguageContext"
 import { getActiveCompany,resolveWorkspaceOrgId } from '../../../shared/stores/companyStore'
-import { loadDepartments,updateDepartment,type DepartmentRecord } from '../../../shared/stores/departmentStore'
+import { loadDepartments,type DepartmentRecord } from '../../../shared/stores/departmentStore'
 import {
 getAvailableJobPositions,
 type JobPosition,
@@ -68,7 +69,7 @@ interface DirectoryRow {
   status: string
   departmentName: string | null
   departmentCode: string | null
-  departmentLeadership: string | null
+  departmentLeadership?: string | null
   jobPositionName: string | null
   jobPositionCode: string | null
   targetRoleId: string | null
@@ -116,7 +117,20 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
   const [form, setForm] = useState<{ member: Member | null } | null>(null)
   const [detail, setDetail] = useState<DirectoryRow | null>(null)
   const [confirm, setConfirm] = useState<Member | null>(null)
-  const [notice, setNotice] = useState<'membership' | 'invited' | 'saved' | null>(null)
+  const { toast } = useToast()
+  const notify = (kind: 'membership' | 'invited' | 'saved') => {
+    if (kind === 'membership') {
+      toast({ title: c('Membership updated', 'Đã cập nhật thành viên'), description: c('Membership updated.', 'Đã cập nhật vai trò thành viên.'), variant: 'success' })
+    } else if (kind === 'saved') {
+      toast({ title: c('User saved', 'Đã lưu người dùng'), description: c('User details saved.', 'Đã lưu thông tin người dùng.'), variant: 'success' })
+    } else {
+      toast({
+        title: c('Invitation sent', 'Đã gửi lời mời'),
+        description: c('Activation invitation dispatched. The user can activate their account using the link in their email.', 'Lời mời kích hoạt đã được gửi. Người dùng có thể kích hoạt tài khoản qua liên kết trong email.'),
+        variant: 'success',
+      })
+    }
+  }
   const [importOpen, setImportOpen] = useState(false)
   const suspended = summary.data?.workspaceStatus === 'SUSPENDED'
   const editable = summary.isSuccess && !suspended && summary.data.subscriptionStatus === 'ACTIVE'
@@ -139,7 +153,7 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
       roles: member.roles,
       revision: member.revision,
     }),
-    onSuccess: async () => { await refresh(); setConfirm(null); setNotice('membership') },
+    onSuccess: async () => { await refresh(); setConfirm(null); notify('membership') },
   })
 
   const resend = useMutation({
@@ -150,7 +164,7 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
       departmentId: invitation.departmentId,
       jobPositionReferenceId: invitation.jobPositionReferenceId,
     }),
-    onSuccess: async () => { await refresh(); setNotice('invited') },
+    onSuccess: async () => { await refresh(); notify('invited') },
   })
 
   const storedDepartments = useMemo(() => loadDepartments(organization), [organization])
@@ -196,7 +210,6 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
           code,
           name: jp.name || localMatch?.name || existing?.name || code,
           description: (jp as any).description || localMatch?.description || existing?.description || 'Industry job position competency domain',
-          jobZone: jp.jobZone || localMatch?.jobZone || existing?.jobZone || 4,
           profiles: localMatch?.profiles || existing?.profiles || ['DEV'],
           assignedExpertIds: localMatch?.assignedExpertIds || existing?.assignedExpertIds || [],
           status: 'active',
@@ -222,8 +235,6 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
           code: ld.code,
           name: ld.name,
           description: ld.description || 'Enterprise organizational business unit',
-          headOfDepartment: ld.headOfDepartment,
-          headEmail: ld.headEmail,
           linkedJobPositions: mergedLinked,
           uuid: toDeterministicUuid(ld.id),
           uuidCode: toDeterministicUuid(ld.code),
@@ -248,8 +259,6 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
           code: ld.code,
           name: ld.name,
           description: ld.description || 'Enterprise organizational business unit',
-          headOfDepartment: ld.headOfDepartment,
-          headEmail: ld.headEmail,
           linkedJobPositions: ld.linkedJobPositions || [],
           uuid: toDeterministicUuid(ld.id),
           uuidCode: toDeterministicUuid(ld.code),
@@ -307,7 +316,6 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
         status: !member.accountActive ? 'ACCOUNT_DISABLED' : member.active ? 'ACTIVE' : 'INACTIVE',
         departmentName: resolvedDept?.name || (member.departmentName?.startsWith('Department ') ? (allDepartments[0]?.name || 'Engineering') : member.departmentName),
         departmentCode: resolvedDept?.code || null,
-        departmentLeadership: resolvedDept?.headOfDepartment || null,
         jobPositionName: resolvedJob?.jobPositionName || (member.jobPositionName?.startsWith('Job Position ') ? '15-1252.00 - Software Developers' : member.jobPositionName),
         jobPositionCode: resolvedJob?.code || null,
         targetRoleId: resolvedAssignment?.roleId || null,
@@ -343,7 +351,6 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
         status: invitation.state,
         departmentName: resolvedDept?.name || invitation.departmentName,
         departmentCode: resolvedDept?.code || null,
-        departmentLeadership: resolvedDept?.headOfDepartment || null,
         jobPositionName: resolvedJob?.jobPositionName || invitation.jobPositionName,
         jobPositionCode: resolvedJob?.code || null,
         targetRoleId: resolvedAssignment?.roleId || null,
@@ -387,7 +394,7 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
             variant="outline"
             disabled={!editable || isCapReached}
             leftIcon={<FileSpreadsheet size={16} aria-hidden="true" />}
-            onClick={() => { setNotice(null); setImportOpen(true) }}
+            onClick={() => setImportOpen(true)}
             title={isCapReached ? c('Seat limit reached. Upgrade subscription to add more users.', 'Đã đạt giới hạn ghế thành viên. Nâng cấp gói để thêm người dùng.') : undefined}
           >
             {c('Import Excel', 'Nhập Excel')}
@@ -395,7 +402,7 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
           <Button
             disabled={!editable || isCapReached}
             leftIcon={<Plus size={16} aria-hidden="true" />}
-            onClick={() => { setNotice(null); setForm({ member: null }) }}
+            onClick={() => setForm({ member: null })}
             title={isCapReached ? c('Seat limit reached. Upgrade subscription to add more users.', 'Đã đạt giới hạn ghế thành viên. Nâng cấp gói để thêm người dùng.') : undefined}
           >
             {c('Create User', 'Tạo người dùng')}
@@ -417,13 +424,6 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
             `Đã đạt giới hạn ghế (${summary.data?.usedSeats ?? 0}/${summary.data?.admissionLimit ?? 0}). Vui lòng nâng cấp gói đăng ký trước khi tạo người dùng mới.`
           )}
         </div>
-      )}
-      {notice && (
-        <p role="status" className="rounded-lg border border-success/30 bg-card p-3">
-          {notice === 'membership' ? c('Membership updated.', 'Đã cập nhật vai trò thành viên.') :
-            notice === 'saved' ? c('User details saved.', 'Đã lưu thông tin người dùng.') :
-              c('Activation invitation dispatched. The user can activate their account using the link in their email.', 'Lời mời kích hoạt đã được gửi. Người dùng có thể kích hoạt tài khoản qua liên kết trong email.')}
-        </p>
       )}
       {resend.isError && <Failure error={resend.error} />}
       {incomplete ? <Loading /> : failure ? <Failure error={failure} retry={() => void refresh()} /> : (
@@ -684,7 +684,7 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
           enabled={editable && !isCapReached}
           onImported={async (created) => {
             await refresh()
-            if (created > 0) setNotice('invited')
+            if (created > 0) notify('invited')
           }}
         />
       )}
@@ -705,7 +705,7 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
           saved={async (invited) => {
             await refresh()
             setForm(null)
-            setNotice(invited ? 'invited' : 'saved')
+            notify(invited ? 'invited' : 'saved')
           }}
         />
       )}
@@ -1034,8 +1034,6 @@ function UserForm({
         code: cleanName.replace(/^dept-/, '').toUpperCase().slice(0, 10),
         name: cleanName,
         description: 'Current assigned department.',
-        headOfDepartment: '',
-        headEmail: '',
         linkedJobPositions: [],
         uuid: toDeterministicUuid(member.departmentId),
         uuidCode: '',
@@ -1268,41 +1266,6 @@ function UserForm({
               parsed.department = assignment.departmentName
               localStorage.setItem(activeProfileKey, JSON.stringify(parsed))
             }
-          }
-
-          if (isLdManager) {
-            if (member?.departmentId && member.departmentId !== selectedDeptObj?.id) {
-              const oldDept = allDepartments.find((d) => d.id === member.departmentId || d.code === member.departmentId)
-              if (oldDept) {
-                updateDepartment(oldDept.id, { headOfDepartment: '', headEmail: '' }, organization)
-                updateDepartmentApi(organization, oldDept.id, {
-                  code: oldDept.code,
-                  name: oldDept.name,
-                  headOfDepartment: '',
-                  headEmail: '',
-                }).catch(() => {})
-              }
-            }
-            if (selectedDeptObj?.id) {
-              updateDepartment(selectedDeptObj.id, { headOfDepartment: name, headEmail: email }, organization)
-              updateDepartmentApi(organization, selectedDeptObj.id, {
-                code: selectedDeptObj.code,
-                name: selectedDeptObj.name,
-                headOfDepartment: name,
-                headEmail: email,
-              }).catch(() => {
-                createDepartmentApi(organization, {
-                  id: selectedDeptObj.id,
-                  code: selectedDeptObj.code,
-                  name: selectedDeptObj.name,
-                  headOfDepartment: name,
-                  headEmail: email,
-                  status: 'ACTIVE',
-                  linkedJobPositions: selectedDeptObj.linkedJobPositions,
-                }).catch(() => {})
-              })
-            }
-            window.dispatchEvent(new Event('departments_updated'))
           }
         } catch {}
       }
