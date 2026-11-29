@@ -1,5 +1,5 @@
 ---
-title: "Target Role Handoff - Current Implementation"
+title: "Target Role Class Diagram"
 config:
   layout: elk
   theme: base
@@ -12,13 +12,19 @@ classDiagram
   direction LR
   class OrganizationTargetRoleController {
     +createTargetRole()
+    +listTargetRoles()
     +getTargetRole()
     +updateTargetRole()
+    +deleteTargetRole()
   }
   class OrganizationTargetRoleApplicationService {
     +createTargetRole()
+    +listTargetRoles()
     +getTargetRole()
     +updateTargetRole()
+    +deleteTargetRole()
+    +markCreatedByRole()
+    +filterVisibleRoles()
   }
   class CreateTargetRoleUseCase {
     <<interface>>
@@ -36,13 +42,17 @@ classDiagram
   }
   class TargetRoleService {
     +createTargetRole()
+    +listTargetRoles()
     +getTargetRole()
     +updateTargetRole()
+    +deleteTargetRole()
   }
   class TargetRole {
     -organizationId
+    -familyCode
     -assignedExpertId
     -status
+    -isStaffingEnabled
     -version
     -skillTargets
     -levels
@@ -55,12 +65,15 @@ classDiagram
   class TargetRoleRepository {
     <<interface>>
     +existsByOrganizationIdAndCodeAndVersion()
+    +findByOrganizationId()
     +findById()
     +save()
+    +deleteById()
   }
   class Neo4jTargetRoleRepository {
     +findById()
     +save()
+    +deleteById()
     -syncLevels()
     -syncLevelCompetencies()
     -syncSkillRelationships()
@@ -71,14 +84,19 @@ classDiagram
     <<interface>>
     +existsByCodeAndVersion()
     +findPersistedId()
+    +hasActiveNonReleasedVersion()
+    +markCreatedByRole()
+    +findRoleIdsByCreatedByRoleAndStatus()
     +merge()
     +supersedeOtherVersions()
+    +mergeRequiredSkills()
   }
   class Neo4jClient
   OrganizationTargetRoleController --> OrganizationTargetRoleApplicationService
   OrganizationTargetRoleApplicationService --> CreateTargetRoleUseCase
   OrganizationTargetRoleApplicationService --> ViewTargetRolesUseCase
   OrganizationTargetRoleApplicationService --> ManageTargetRoleUseCase
+  OrganizationTargetRoleApplicationService --> TargetRoleNodeRepository
   TargetRoleService ..|> CreateTargetRoleUseCase
   TargetRoleService ..|> ViewTargetRolesUseCase
   TargetRoleService ..|> ManageTargetRoleUseCase
