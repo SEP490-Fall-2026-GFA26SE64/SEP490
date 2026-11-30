@@ -15,6 +15,16 @@ public interface MicroSkillNodeRepository extends Repository<MicroSkillNode, Str
 
     boolean existsByOrganizationIdAndCode(String organizationId, String code);
 
+    @Query("""
+            MATCH (s:MicroSkill)
+            WHERE s.organizationId = $organizationId
+              AND s.id <> $id
+              AND toUpper(coalesce(s.code, '')) = toUpper($code)
+            RETURN count(s) > 0 AS exists
+            """)
+    boolean existsByOrganizationIdAndCodeAndIdNot(@Param("organizationId") String organizationId,
+            @Param("code") String code, @Param("id") String id);
+
     // MERGE with ON CREATE / ON MATCH sets (same organization).
     @Transactional(TransactionManagers.NEO4J)
     @Query("""
@@ -28,21 +38,32 @@ public interface MicroSkillNodeRepository extends Repository<MicroSkillNode, Str
                 s.status = $status,
                 s.version = '0.10.0',
                 s.reviewStatus = 'APPROVED',
+                s.departmentId = $departmentId,
+                s.departmentName = $departmentName,
+                s.jobPositionCode = $jobPositionCode,
+                s.jobPositionTitle = $jobPositionTitle,
                 s.createdAt = datetime($createdAt),
                 s.updatedAt = datetime($updatedAt)
             ON MATCH SET
+                s.code = $code,
                 s.name = $name,
                 s.description = $description,
                 s.definition = $description,
                 s.status = $status,
+                s.departmentId = CASE WHEN $departmentId IS NOT NULL AND $departmentId <> '' THEN $departmentId ELSE s.departmentId END,
+                s.departmentName = CASE WHEN $departmentName IS NOT NULL AND $departmentName <> '' THEN $departmentName ELSE s.departmentName END,
+                s.jobPositionCode = CASE WHEN $jobPositionCode IS NOT NULL AND $jobPositionCode <> '' THEN $jobPositionCode ELSE s.jobPositionCode END,
+                s.jobPositionTitle = CASE WHEN $jobPositionTitle IS NOT NULL AND $jobPositionTitle <> '' THEN $jobPositionTitle ELSE s.jobPositionTitle END,
                 s.updatedAt = datetime($updatedAt)
             """)
     void merge(@Param("id") String id, @Param("organizationId") String organizationId, @Param("code") String code,
             @Param("name") String name, @Param("description") String description,
             @Param("status") String status,
+            @Param("departmentId") String departmentId, @Param("departmentName") String departmentName,
+            @Param("jobPositionCode") String jobPositionCode, @Param("jobPositionTitle") String jobPositionTitle,
             @Param("createdAt") String createdAt, @Param("updatedAt") String updatedAt);
 
-    // Aggregate over four optional relationship patterns.
+    // Aggregate distinct relationships to avoid Cartesian product inflation.
     @Query("""
             MATCH (s:MicroSkill {id: $id})
             WHERE s.organizationId = $organizationId
@@ -50,7 +71,7 @@ public interface MicroSkillNodeRepository extends Repository<MicroSkillNode, Str
             OPTIONAL MATCH (s)-[p1:HAS_SKILL_PREREQUISITE|PREREQUISITE_OF]->()
             OPTIONAL MATCH ()-[p2:HAS_SKILL_PREREQUISITE|PREREQUISITE_OF]->(s)
             OPTIONAL MATCH (:LearningModule)-[t:TEACHES]->(s)
-            RETURN count(r) + count(p1) + count(p2) + count(t) AS totalDeps
+            RETURN count(DISTINCT r) + count(DISTINCT p1) + count(DISTINCT p2) + count(DISTINCT t) AS totalDeps
             """)
     Long countDependencies(@Param("id") String id, @Param("organizationId") String organizationId);
 

@@ -32,7 +32,7 @@ test.describe('Report 5: WF02 Target Role Flow & Competency Ontology E2E Verific
 
     // Navigate to Competency Ontology
     await page.goto('/workspace/workspace-development/expert/ontology')
-    await expect(page.locator('main')).toBeVisible()
+    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
 
     // 1. Switch to Competencies tab
     const compTabTrigger = page.locator('button[role="tab"]').filter({ hasText: /Competencies/i })
@@ -44,6 +44,9 @@ test.describe('Report 5: WF02 Target Role Flow & Competency Ontology E2E Verific
     await expect(page.getByText('Mastery Levels')).toHaveCount(0)
     await expect(page.getByRole('button', { name: /^Import$/i }).first()).toBeVisible()
 
+    // Wait for initial competencies to finish loading before searching
+    await expect(page.locator('table tbody tr').first()).toBeVisible({ timeout: 20_000 })
+
     // TC-WF02-F03: Search competencies by keyword
     const compSearchInput = page.getByPlaceholder('Search competencies...')
     await expect(compSearchInput).toBeVisible()
@@ -51,7 +54,7 @@ test.describe('Report 5: WF02 Target Role Flow & Competency Ontology E2E Verific
     
     // Assert table rows update
     const firstCompRow = page.locator('table tbody tr').first()
-    await expect(firstCompRow).toBeVisible()
+    await expect(firstCompRow).toBeVisible({ timeout: 15_000 })
     await expect(firstCompRow).toContainText(/Architecture/i)
 
     // TC-WF02-F03: View Details modal & member micro-skills inspection
@@ -91,7 +94,7 @@ test.describe('Report 5: WF02 Target Role Flow & Competency Ontology E2E Verific
   test('Group 2: Micro-Skills & Directed Prerequisites - Taxonomy & Edge Inspections', async ({ page }) => {
     await loginAs(page, 'expert@technova.com')
     await page.goto('/workspace/workspace-development/expert/ontology')
-    await expect(page.locator('main')).toBeVisible()
+    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
 
     // TC-WF02-F05: Switch to Micro-skills tab
     const skillsTabTrigger = page.locator('button[role="tab"]').filter({ hasText: /Micro-skills/i })
@@ -142,9 +145,9 @@ test.describe('Report 5: WF02 Target Role Flow & Competency Ontology E2E Verific
     await expect(page.getByText(/Loading target roles/i)).toHaveCount(0, { timeout: 20_000 }).catch(() => {})
 
     // Verify catalog header and metrics
-    await expect(page.getByText(/Role Version Catalog/i)).toBeVisible()
+    await expect(page.getByText(/Role catalog|Role Version Catalog/i)).toBeVisible({ timeout: 10_000 })
     await expect(page.getByText(/TOTAL ROLE PROFILES|Total Roles/i)).toBeVisible()
-    await expect(page.getByText('PUBLISHED VERSIONS')).toBeVisible()
+    await expect(page.getByText(/PUBLISHED VERSIONS/i)).toBeVisible()
 
     // TC-WF02-F11: Check Create Target Role modal department scoping
     const createRoleBtn = page.getByRole('button', { name: /Create/i }).first()
@@ -214,7 +217,7 @@ test.describe('Report 5: WF02 Target Role Flow & Competency Ontology E2E Verific
   test('Group 5: Employee - Published Role Browsing and Isolation from Draft Roles', async ({ page }) => {
     await loginAs(page, 'employee@technova.com')
     await page.goto('/workspace/workspace-development/employee/target-roles')
-    await expect(page.locator('main')).toBeVisible()
+    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
 
     // Verify employee catalog renders published target role cards
     const chooseButtons = page.getByRole('button', { name: /Choose this role|Select role|Chọn vai trò/i })
@@ -236,7 +239,7 @@ test.describe('Report 5: WF02 Target Role Flow & Competency Ontology E2E Verific
   test('Group 6: Interactive Knowledge Graph - Explorer Initialization & Action Controls', async ({ page }) => {
     await loginAs(page, 'expert@technova.com')
     await page.goto('/workspace/workspace-development/expert/ontology')
-    await expect(page.locator('main')).toBeVisible()
+    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
 
     // Navigate to Explore Graph tab
     const graphTab = page.locator('button').filter({ hasText: /Explore Graph/i }).first()

@@ -165,6 +165,16 @@ public class CompetencyService implements ManageCompetencyUseCase {
 
     @Override
     public void deleteCompetency(String organizationId, String id) {
+        int linkedSkills = repository.countLinkedSkills(organizationId, id);
+        int roleBindings = repository.countRoleBindings(organizationId, id);
+        if (linkedSkills > 0 || roleBindings > 0) {
+            java.util.List<String> parts = new java.util.ArrayList<>();
+            if (linkedSkills > 0) parts.add(linkedSkills + " micro-skill(s)");
+            if (roleBindings > 0) parts.add(roleBindings + " target role binding(s)");
+            throw new IllegalStateException(
+                    "Cannot delete competency because it is still linked to: "
+                            + String.join(" and ", parts) + ". Unlink them first.");
+        }
         repository.deleteById(organizationId, id);
     }
 

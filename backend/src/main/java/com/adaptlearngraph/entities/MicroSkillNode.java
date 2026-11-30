@@ -25,5 +25,18 @@ public record MicroSkillNode(
         @Property("foundationOutcomeCodes") java.util.List<String> foundationOutcomeCodes,
         @Property("intermediateOutcomeCodes") java.util.List<String> intermediateOutcomeCodes,
         @Property("advancedOutcomeCodes") java.util.List<String> advancedOutcomeCodes,
-        @Property("provisionMode") String provisionMode) {
+        @Property("provisionMode") String provisionMode,
+        @Property("departmentId") String departmentId,
+        @Property("departmentName") String departmentName,
+        @Property("jobPositionCode") String jobPositionCode,
+        @Property("jobPositionTitle") String jobPositionTitle) {
+    public MicroSkillNode(String id, String organizationId, String code, String sourceId, String name,
+            String description, String definition, String status, String version, Instant createdAt, Instant updatedAt,
+            java.util.List<String> moduleOnlyKnowledgeLevels, java.util.List<String> certificateOnlyKnowledgeLevels,
+            java.util.List<String> foundationOutcomeCodes, java.util.List<String> intermediateOutcomeCodes,
+            java.util.List<String> advancedOutcomeCodes, String provisionMode) {
+        this(id, organizationId, code, sourceId, name, description, definition, status, version, createdAt, updatedAt,
+                moduleOnlyKnowledgeLevels, certificateOnlyKnowledgeLevels, foundationOutcomeCodes,
+                intermediateOutcomeCodes, advancedOutcomeCodes, provisionMode, null, null, null, null);
+    }
 }

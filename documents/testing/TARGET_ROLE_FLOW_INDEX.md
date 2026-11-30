@@ -20,18 +20,18 @@ This document is the authoritative test specification and cross-reference index 
 
 | No | Function Name | Excel Sheet Name | Test Case ID | Test Case Title | Primary Actor & URL Route |
 |:--:|:---|:---|:---:|:---|:---|
-| **1** | **Competencies Management** | `Competencies management` | `TC-WF02-F01`<br>`TC-WF02-F02`<br>`TC-WF02-F03`<br>`TC-WF02-F04` | • Create, view, and update a competency with valid fields<br>• Validation on duplicate code and empty required fields<br>• Search competencies by keyword & inspect member skills<br>• Deletion integrity & cascade protection | L&D Manager / Expert<br>`/workspace/{slug}/manager/ontology` |
-| **2** | **Manage Micro-Skills & Taxonomy** | `Micro-skills management` | `TC-WF02-F05`<br>`TC-WF02-F06`<br>`TC-WF02-F07` | • Create, filter, and update micro-skills with parent competency<br>• Validation on duplicate micro-skill code and blank fields<br>• Micro-skill deletion protection when referenced by Target Roles | L&D Manager / Expert<br>`/workspace/{slug}/manager/ontology` |
-| **3** | **Directed Skill Prerequisites** | `Micro-skills management` | `TC-WF02-F08`<br>`TC-WF02-F09` | • Create directed skill prerequisite edge with knowledge levels<br>• Enforce DAG cycle detection and self-reference prevention | L&D Manager / Expert<br>`/workspace/{slug}/manager/ontology` |
-| **4** | **Create Target Role Draft & Expert Assignment** | `Target roles management` | `TC-WF02-F10`<br>`TC-WF02-F11` | • Create Target Role draft with mastery hierarchy & assign Expert<br>• Strict department scoping for selectable Job Positions | L&D Manager<br>`/workspace/{slug}/ld-manager/target-roles` |
-| **5** | **Configure Role Requirements** | `Target roles management` | `TC-WF02-F12`<br>`TC-WF02-F13` | • Expert maps micro-skills & knowledge levels per role level<br>• Validation requires knowledge level & blocks duplicate skills | Domain Expert<br>`/workspace/{slug}/expert/target-roles` |
-| **6** | **Role Review, Revision & Publishing** | `Target roles management` | `TC-WF02-F14`<br>`TC-WF02-F15` | • L&D review loop with actionable revision feedback & resubmit<br>• L&D publishes role (immutable) & spawns successor draft v1.1 | L&D Manager & Expert<br>`/workspace/{slug}/ld-manager/target-roles` |
-| **7** | **Unpublish Target Role** | `Target roles management` | `TC-WF02-F16` | • L&D unpublishes role; enforce RBAC restrictions on Expert | L&D Manager<br>`/workspace/{slug}/ld-manager/target-roles` |
-| **8** | **Browse Published Roles** | `Target roles management` | `TC-WF02-F17` | • Employee browses published roles; unapproved roles stay hidden | Employee<br>`/workspace/{slug}/employee/target-roles` |
+| **1** | **Competencies Management** | `Competencies management` | `TC-WF02-F01`<br>`TC-WF02-F02`<br>`TC-WF02-F03`<br>`TC-WF02-F04` | • Create, view, and update a competency with valid fields<br>• Validation on duplicate code and empty required fields<br>• Search competencies by keyword & inspect member skills<br>• Deletion integrity & cascade protection | L&D Manager / Expert<br>`/workspace/{slug}/expert/ontology` |
+| **2** | **Manage Micro-Skills & Taxonomy** | `Micro-skills management` | `TC-WF02-F05`<br>`TC-WF02-F06`<br>`TC-WF02-F07` | • Create, filter, and update micro-skills with parent competency<br>• Validation on duplicate micro-skill code and blank fields<br>• Micro-skill deletion protection when referenced by Target Roles | L&D Manager / Expert<br>`/workspace/{slug}/expert/ontology` |
+| **3** | **Directed Skill Prerequisites** | `Micro-skills management` | `TC-WF02-F08`<br>`TC-WF02-F09` | • Create directed skill prerequisite edge with paired knowledge levels<br>• Enforce DAG cycle detection (add/reverse), self-reference & ownership protection | L&D Manager / Expert<br>`/workspace/{slug}/expert/ontology` |
+| **4** | **Create Target Role Draft & Expert Assignment** | `Target roles management` | `TC-WF02-F10`<br>`TC-WF02-F11` | • Create/Stage Target Role draft with mastery hierarchy, single active revision rule & assign Expert<br>• Strict department scoping for selectable Job Positions | L&D Manager<br>`/workspace/{slug}/ld-manager/roles` |
+| **5** | **Configure Role Requirements** | `Target roles management` | `TC-WF02-F12`<br>`TC-WF02-F13` | • Expert maps micro-skills & knowledge levels per role level (`SENT` role)<br>• Validation requires knowledge level & blocks duplicate skills | Domain Expert<br>`/workspace/{slug}/expert/roles` |
+| **6** | **Role Review, Revision & Publishing** | `Target roles management` | `TC-WF02-F14`<br>`TC-WF02-F15` | • L&D review loop with actionable revision feedback & resubmit<br>• L&D publishes role (immutable) & spawns successor draft v1.1 | L&D Manager & Expert<br>`/workspace/{slug}/ld-manager/roles` |
+| **7** | **Unpublish Target Role** | `Target roles management` | `TC-WF02-F16` | • L&D unpublishes role; enforce RBAC restrictions on Expert | L&D Manager<br>`/workspace/{slug}/ld-manager/roles` |
+| **8** | **Browse Published Roles** | `Target roles management` | `TC-WF02-F17` | • Employee browses published roles; unapproved (`DRAFT`, `STAGED`, `SENT`, `SUBMITTED`, `REJECTED`, `UNPUBLISHED`) roles stay hidden | Employee<br>`/workspace/{slug}/employee/target-roles` |
 | **9** | **Interactive Knowledge Graph** | `Ontology Graph` | `TC-WF02-F18` | • Graph canvas initialization, entity palette & hierarchical expansion | Expert / L&D Manager<br>`/workspace/{slug}/expert/ontology` |
 | **10** | **Interactive Edge Linking & Canvas Operations** | `Ontology Graph` | `TC-WF02-F19`<br>`TC-WF02-F20` | • Connect nodes with `[:HAS_SKILL_PREREQUISITE]` synced to Neo4j<br>• Entity search highlight, Node Inspector & clean canvas reset | Expert / L&D Manager<br>`/workspace/{slug}/expert/ontology` |
-| **11** | **End-to-End Target Role Lifecycle** | `Target roles management` / BM04 Table 11 (`DS-02a`) | `TC-WF02-E2E01` | • DS-02a Main Flow: Role onboarding/assignment, Excel ontology import, graph prerequisite DAG modifications, multi-level micro-skill configuration, approval & publication | L&D Manager, Expert, Employee<br>`/ld-manager/target-roles`, `/expert/roles`, `/employee/target-roles` |
-| **12** | **Target Role Lifecycle State Transitions** | `Target roles management` / BM04 Table 11 (`DS-02b`, `DS-02c`) | `TC-WF02-ST01` | • 6 lifecycle states: `DRAFT -> SUBMITTED -> REJECTED -> SUBMITTED -> PUBLISHED -> UNPUBLISHED`<br>• Enforces alternative revision loop (`DS-02b`), immutability & referential integrity (`DS-02c`) | L&D Manager, Expert, Employee<br>`/ld-manager/target-roles`, `/expert/roles`, `/employee/target-roles` |
+| **11** | **End-to-End Target Role Lifecycle** | `Target roles management` / BM04 Table 11 (`DS-02a`) | `TC-WF02-E2E01` | • DS-02a Main Flow: Role onboarding/assignment, Excel ontology import, graph prerequisite DAG modifications, multi-level micro-skill configuration, approval & publication | L&D Manager, Expert, Employee<br>`/ld-manager/roles`, `/expert/roles`, `/employee/target-roles` |
+| **12** | **Target Role Lifecycle State Transitions** | `Target roles management` / BM04 Table 11 (`DS-02b`, `DS-02c`) | `TC-WF02-ST01` | • 7 lifecycle states: `DRAFT / STAGED -> SENT -> SUBMITTED -> REJECTED -> SUBMITTED -> PUBLISHED -> UNPUBLISHED`<br>• Enforces alternative revision loop (`DS-02b`), `STAGED` deletion protection, immutability & referential integrity (`DS-02c`) | L&D Manager, Expert, Employee<br>`/ld-manager/roles`, `/expert/roles`, `/employee/target-roles` |
 
 ---
 
@@ -224,33 +224,33 @@ Target Portal: /workspace/{slug}/manager/ontology (Prerequisites Tab)
 - **Step-by-Step Procedure:**
   1. Navigate to "Prerequisites" tab/section.
   2. Click "+ Add Prerequisite".
-  3. Select Source Skill (e.g. MS-PY-001).
-  4. Select Target Skill (e.g. MS-FAST-01).
+  3. Select Dependent/Source Skill (e.g. MS-FAST-01) and Prerequisite/Target Skill (e.g. MS-PY-001).
+  4. Select paired Dependent Knowledge Level and Prerequisite Knowledge Level (Foundation, Intermediate, or Advanced; both must be provided together).
   5. Click "Save Prerequisite".
 - **Expected Results:**
   1. Modal closes and success toast appears.
-  2. Directed relationship [:HAS_SKILL_PREREQUISITE] is stored in Neo4j.
+  2. Directed relationship `[:HAS_SKILL_PREREQUISITE]` with paired knowledge levels is stored in Neo4j.
   3. Edge appears in prerequisites list and in interactive knowledge graph.
-- **Source / UI Implementation:** PrerequisitesTab.tsx
+- **Source / UI Implementation:** CompetencyOntologyPage.tsx (Prerequisites tab) & PrerequisiteService.java
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-### TC-WF02-F09: Verify self-referencing and circular prerequisite dependency detection is rejected
+### TC-WF02-F09: Verify self-referencing, circular prerequisite dependency, and duplicate/ownership protection
 - **Test Case ID:** TC-WF02-F09
 - **Feature / Function:** Directed Skill Prerequisites
 - **Excel Sheet:** Micro-skills management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
 - **Pre-conditions:**
   1. Existing prerequisite edge A -> B exists in database.
 - **Step-by-Step Procedure:**
-  1. In Add Prerequisite modal, select same skill as both Source and Target -> attempt to save.
-  2. Given existing directed edge Skill A -> Skill B, attempt to add prerequisite Skill B -> Skill A.
-  3. Click "Save Prerequisite".
+  1. In Add Prerequisite modal, select same skill at the same knowledge level as both Source and Target -> attempt to save.
+  2. Given existing directed edge Skill A -> Skill B, attempt to add prerequisite Skill B -> Skill A (or reverse an edge that would form a cycle).
+  3. Attempt to create a duplicate prerequisite pair or modify a prerequisite owned by another actor.
 - **Expected Results:**
-  1. Self-reference triggers error: "Source and target skills cannot be identical."
-  2. Circular dependency triggers graph cycle detection error: "Circular dependency detected: Prerequisite loop is not permitted."
-  3. Graph remains a directed acyclic graph (DAG).
-- **Source / UI Implementation:** SkillPrerequisiteService.java (DAG cycle detection)
+  1. Self-reference at the same knowledge level is rejected.
+  2. Circular dependency on addition or reversal triggers graph cycle detection error and preserves the directed acyclic graph (DAG).
+  3. Duplicate or conflicting-owner prerequisite relationships are rejected.
+- **Source / UI Implementation:** PrerequisiteService.java & Neo4jPrerequisiteRepository.java (DAG cycle & ownership validation)
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
@@ -276,9 +276,9 @@ Target Portal: /workspace/{slug}/ld-manager/target-roles
   3. Enter Code, Title, select Job Position, define Levels with durations (e.g. Senior: 6m, Middle: 4m, Junior: 3m).
   4. Assign an eligible Domain Expert and click "Create Target Role".
 - **Expected Results:**
-  1. Role draft is created in DRAFT status with defined level hierarchy (Rank 1 as Highest).
-  2. Assigned role appears in the assigned Expert's personal workspace queue.
-- **Source / UI Implementation:** TargetRolesPage.tsx
+  1. Role draft is created in `DRAFT` (or `STAGED`) status with defined level hierarchy (Rank 1 as Highest); attempting to create a second active draft/in-flight revision for the same role code is rejected (`409 Conflict`).
+  2. When sent to Expert (`SENT`), the assigned role appears in the assigned Expert's personal workspace queue; `STAGED` roles cannot be deleted to preserve staffing integrity.
+- **Source / UI Implementation:** TargetRolesPage.tsx & OrganizationTargetRoleApplicationService.java
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
@@ -296,7 +296,7 @@ Target Portal: /workspace/{slug}/ld-manager/target-roles
 - **Expected Results:**
   1. Dropdown is strictly filtered to the Manager's department scope.
   2. Job Positions from other departments are not accessible or selectable.
-- **Source / UI Implementation:** CreateTargetRoleModal.tsx (department job position scoping)
+- **Source / UI Implementation:** TargetRolesPage.tsx (department job position scoping)
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
@@ -314,9 +314,9 @@ Target Portal: /workspace/{slug}/expert/target-roles
 - **Feature / Function:** Configure Role Requirements
 - **Excel Sheet:** Target roles management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
 - **Pre-conditions:**
-  1. Target role is assigned to the Expert in DRAFT status.
+  1. Target role is dispatched to the Expert in `SENT` status.
 - **Step-by-Step Procedure:**
-  1. Log in as assigned Expert and open assigned role in DRAFT status.
+  1. Log in as assigned Expert and open assigned role in `SENT` status (`/workspace/{slug}/expert/roles`).
   2. Select a level tab (e.g. Senior - Rank 1).
   3. Add Competency and micro-skills.
   4. Select Required Knowledge Levels (Foundation, Intermediate, Advanced) for each micro-skill.
@@ -368,7 +368,7 @@ Target Portal: /workspace/{slug}/ld-manager/target-roles
   4. Expert opens role, views feedback alert banner, adjusts requirements, and resubmits.
 - **Expected Results:**
   1. Returning role requires non-empty feedback comment.
-  2. Role transitions correctly: DRAFT -> SUBMITTED -> REJECTED -> SUBMITTED.
+  2. Role transitions correctly: `DRAFT / STAGED -> SENT -> SUBMITTED -> REJECTED -> SUBMITTED`.
   3. Revision banner displays feedback to Expert; resubmission updates state.
 - **Source / UI Implementation:** TargetRoleLifecycleTest.java
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
@@ -440,7 +440,7 @@ Target Portal: /workspace/{slug}/employee/target-roles
   1. Log in as Employee.
   2. Navigate to "Upskilling" / Target Roles catalog.
   3. Inspect published role details, level duration, and required skills.
-  4. Verify that roles in DRAFT, SUBMITTED, REJECTED, and UNPUBLISHED statuses are completely hidden.
+  4. Verify that roles in `DRAFT`, `STAGED`, `SENT`, `SUBMITTED`, `REJECTED`, and `UNPUBLISHED` statuses are completely hidden.
 - **Expected Results:**
   1. Employee views active PUBLISHED roles matching their department/career path.
   2. Non-published roles are strictly isolated from the Employee view.
@@ -472,7 +472,7 @@ Target Portal: /workspace/{slug}/expert/ontology (Explore Graph Tab)
   1. Canvas initializes cleanly with action toolbar (Zoom, Pan, Fit, Clear).
   2. Expanding neighbors dynamically renders Levels (Rank 1 as Highest), Competencies, and Micro-skills.
   3. Directed edges ([:REQUIRES_SKILL], [:HAS_LEVEL]) render with distinctive color-coded markers.
-- **Source / UI Implementation:** OntologyExploreGraphTab.tsx (vis-network initialization)
+- **Source / UI Implementation:** OntologyGraphPlayground.tsx (vis-network initialization)
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
@@ -498,7 +498,7 @@ Target Portal: /workspace/{slug}/expert/ontology (Explore Graph Tab)
 - **Expected Results:**
   1. A directed arrow edge appears between the two nodes with label HAS_SKILL_PREREQUISITE.
   2. Neo4j graph database is updated immediately with the new directed edge.
-- **Source / UI Implementation:** OntologyExploreGraphTab.tsx (edge linking [:HAS_SKILL_PREREQUISITE])
+- **Source / UI Implementation:** OntologyGraphPlayground.tsx (edge linking [:HAS_SKILL_PREREQUISITE])
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
@@ -516,7 +516,7 @@ Target Portal: /workspace/{slug}/expert/ontology (Explore Graph Tab)
 - **Expected Results:**
   1. Canvas centers and highlights the searched node; inspector displays code, title, and metadata.
   2. "Clear Canvas" resets canvas to clean initial state (0 nodes) without deleting database entities.
-- **Source / UI Implementation:** OntologyExploreGraphTab.tsx (search highlight, Node Inspector, Clear Canvas)
+- **Source / UI Implementation:** OntologyGraphPlayground.tsx (search highlight, Node Inspector, Clear Canvas)
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
@@ -582,11 +582,11 @@ Based on SWP490_R2_BM04_Review2_Commitment_1(1).docx (Tables 11, 12, 13)
    - Validate DAG cycle detection blocks circular prerequisite loops (`A -> B -> A`).
    - Test Zoom In, Zoom Out, and Fit to Viewport controls; inspect Node Inspector drawer.
 5. **Step 4 — Expert opens the assigned role, sets competencies and micro-skill with knowledge level across target role levels, and submits to Manager:**
-   - Navigate to `/workspace/workspace-development/expert/roles` and locate the assigned role in `DRAFT` status.
+   - Navigate to `/workspace/workspace-development/expert/roles` and locate the assigned role in `SENT` status.
    - Click `Configure Micro-skills` (network nodes icon).
    - Across target role levels (Senior - Rank 1, Middle, Junior, Fresher), map member competencies and assign micro-skills with specific Required Knowledge Levels (`Foundation`, `Intermediate`, `Advanced`).
    - Click `Save Draft` (or `Save Configuration`) and click `Submit to L&D Manager`.
-   - Role status transitions from `DRAFT` to `SUBMITTED`.
+   - Role status transitions from `SENT` to `SUBMITTED`.
 6. **Step 5 — L&D Manager reviews submitted specifications, approves, and publishes the role:**
    - Log in as L&D Manager (`manager@technova.com`) and navigate to `/workspace/workspace-development/ld-manager/target-roles`.
    - Locate the submitted role in `SUBMITTED` status.
@@ -635,12 +635,12 @@ Based on SWP490_R2_BM04_Review2_Commitment_1(1).docx (Tables 11, 12, 13)
      - Direct modification is locked immediately (immutability rule).
   5. **Phase 5: PUBLISHED → UNPUBLISHED / SUCCESSOR DRAFT (DS-02c: Immutability, Successor Draft & Unpublish)**
      - **DS-02c Step 1 (Immutability Lock):** Attempt direct editing of published role -> verify direct modification is locked and disabled.
-     - **DS-02c Step 2 (Successor Draft Spawn):** Click Create Successor Draft -> verify successor draft 1.1 is spawned in DRAFT status below the previous published role, inheriting configurations while 1.0 remains active and published.
-     - **DS-02c Step 3 (Referential Integrity Protection):** Attempt deleting a micro-skill actively mapped to the published target role -> deletion is rejected with destructive warning toast (Cannot delete micro-skill: Skill is currently required by active Target Role(s)).
+     - **DS-02c Step 2 (Successor Draft Spawn):** Click Create Successor Draft -> verify successor draft v1.1 is spawned in DRAFT status below the previous published role, inheriting configurations while v1.0 remains active and published.
+     - **DS-02c Step 3 (Referential Integrity & Staged Protection):** Attempt deleting a micro-skill actively mapped to the published target role -> deletion is rejected with destructive warning toast (Cannot delete micro-skill: Skill is currently required by active Target Role(s)). Attempt deleting a STAGED target role -> deletion is rejected (Staged target roles cannot be deleted to preserve workforce staffing integrity.).
      - **Unpublish Action:** L&D Manager unpublishes role with confirmation dialog -> role transitions to UNPUBLISHED.
      - **Employee Isolation Assertion:** Employee account verifies role is immediately removed/isolated from active upskilling catalog.
 - **Expected Results (from DS-02b, DS-02c & Table 13):**
-  - All 6 lifecycle states execute flawlessly without data corruption or orphan records.
+  - All 7 lifecycle states (`DRAFT`, `STAGED`, `SENT`, `SUBMITTED`, `REJECTED`, `PUBLISHED`, `UNPUBLISHED`) execute flawlessly without data corruption or orphan records.
   - Exception scenario DS-02b (Alternative Revision Loop): 100% passing.
   - Exception scenario DS-02c (Immutability & Referential Integrity): 100% passing.
   - Test pass rate: 22/22 committed cases pass (100%), 0 open defects.

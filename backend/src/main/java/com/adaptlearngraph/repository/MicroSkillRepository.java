@@ -9,6 +9,12 @@ import java.util.Optional;
 public interface MicroSkillRepository {
     boolean existsByOrganizationIdAndCode(String organizationId, String code);
 
+    default boolean existsByOrganizationIdAndCodeAndIdNot(String organizationId, String code, String id) {
+        return findByCode(organizationId, code)
+                .map(existing -> !existing.getId().toString().equals(id))
+                .orElse(false);
+    }
+
     MicroSkill save(MicroSkill microSkill);
 
     Optional<MicroSkill> findById(String organizationId, MicroSkillId id);
@@ -22,4 +28,9 @@ public interface MicroSkillRepository {
     void delete(String organizationId, MicroSkillId id);
 
     int countDependencies(String organizationId, MicroSkillId id);
+
+    default List<String> describeDependencies(String organizationId, MicroSkillId id) {
+        int total = countDependencies(organizationId, id);
+        return total > 0 ? List.of(total + " active reference(s)") : List.of();
+    }
 }

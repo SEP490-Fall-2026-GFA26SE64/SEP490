@@ -20,9 +20,22 @@ public record CreateMicroSkillRequest(
         java.util.List<String> certificateOnlyKnowledgeLevels,
         java.util.List<String> foundationOutcomeCodes,
         java.util.List<String> intermediateOutcomeCodes,
-        java.util.List<String> advancedOutcomeCodes) {
+        java.util.List<String> advancedOutcomeCodes,
+        String departmentId,
+        String departmentName,
+        String jobPositionCode,
+        String jobPositionTitle) {
     public CreateMicroSkillRequest(String code, String name, String description) {
-        this(code, name, description, null, null, null, null, null);
+        this(code, name, description, null, null, null, null, null, null, null, null, null);
+    }
+    public CreateMicroSkillRequest(String code, String name, String description,
+            java.util.List<String> moduleOnlyKnowledgeLevels,
+            java.util.List<String> certificateOnlyKnowledgeLevels,
+            java.util.List<String> foundationOutcomeCodes,
+            java.util.List<String> intermediateOutcomeCodes,
+            java.util.List<String> advancedOutcomeCodes) {
+        this(code, name, description, moduleOnlyKnowledgeLevels, certificateOnlyKnowledgeLevels,
+                foundationOutcomeCodes, intermediateOutcomeCodes, advancedOutcomeCodes, null, null, null, null);
     }
     public com.adaptlearngraph.entities.domain.SkillProvision provision() {
         return com.adaptlearngraph.entities.domain.SkillProvision.optional(moduleOnlyKnowledgeLevels, certificateOnlyKnowledgeLevels,

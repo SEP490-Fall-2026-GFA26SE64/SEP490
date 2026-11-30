@@ -627,6 +627,10 @@ export function OntologyExcelImportModal({
             description: skill.description || '',
             moduleOnlyKnowledgeLevels: moduleOnly,
             certificateOnlyKnowledgeLevels: certOnly,
+            departmentId: defaultDepartmentId || undefined,
+            departmentName: defaultDepartmentName || undefined,
+            jobPositionCode: defaultJobPositionCode || undefined,
+            jobPositionTitle: defaultJobPositionTitle || undefined,
           })
           skillMap.set(skill.code, created)
         }
@@ -653,9 +657,14 @@ export function OntologyExcelImportModal({
             if (comp) {
               const merged = Array.from(new Set([...(comp.skillIds || []), ...skillIds]))
               await updateCompetency(orgId, comp.id, {
+                code: comp.code,
                 name: comp.name,
                 description: comp.description,
                 skillIds: merged,
+                departmentId: comp.departmentId || defaultDepartmentId || undefined,
+                departmentName: comp.departmentName || defaultDepartmentName || undefined,
+                jobPositionCode: comp.jobPositionCode || defaultJobPositionCode || undefined,
+                jobPositionTitle: comp.jobPositionTitle || defaultJobPositionTitle || undefined,
               }).catch(() => {})
             }
           }

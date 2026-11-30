@@ -125,6 +125,22 @@ public interface CompetencyNodeRepository extends Repository<CompetencyNode, Str
     void linkSkills(@Param("id") String id, @Param("skillIds") List<String> skillIds,
             @Param("organizationId") String organizationId);
 
+    @Query("""
+            MATCH (c:Competency {id: $id})-[:HAS_SKILL]->(s:MicroSkill)
+            WHERE c.organizationId = $organizationId
+            RETURN count(DISTINCT s)
+            """)
+    Long countLinkedSkills(@Param("organizationId") String organizationId, @Param("id") String id);
+
+    @Query("""
+            MATCH (c:Competency {id: $id})
+            WHERE c.organizationId = $organizationId
+            OPTIONAL MATCH (l:Level)-[:HAS_COMPETENCY]->(c)
+            OPTIONAL MATCH (r:TargetRole)-[:HAS_COMPETENCY]->(c)
+            RETURN count(DISTINCT l) + count(DISTINCT r)
+            """)
+    Long countRoleBindings(@Param("organizationId") String organizationId, @Param("id") String id);
+
     @Transactional(TransactionManagers.NEO4J)
     @Query("""
             MATCH (c:Competency {id: $id})

@@ -14,6 +14,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("REQ-002: Competency Service Tests")
 class CompetencyServiceTest {
@@ -227,8 +228,40 @@ class CompetencyServiceTest {
         assertEquals("Domain experts can only edit competencies assigned to their own job position.", ex.getMessage());
     }
 
+    @Test
+    @DisplayName("Blocks deleting competency when linked to micro-skills or target role bindings")
+    void blocksDeletingCompetencyWhenReferenced() {
+        CompetencyRecord comp = service.createCompetency("org-1", "COMP-DEL-01", "Linked Comp", "Desc", List.of(), null);
+        repository.linkedSkillCounts.put(comp.id(), 2);
+        repository.roleBindingCounts.put(comp.id(), 1);
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                () -> service.deleteCompetency("org-1", comp.id())
+        );
+        assertTrue(ex.getMessage().contains("2 micro-skill(s)"));
+        assertTrue(ex.getMessage().contains("1 target role binding(s)"));
+
+        repository.linkedSkillCounts.put(comp.id(), 0);
+        repository.roleBindingCounts.put(comp.id(), 0);
+        service.deleteCompetency("org-1", comp.id());
+        assertTrue(repository.findById("org-1", comp.id()).isEmpty());
+    }
+
     private static class InMemoryCompetencyRepository implements CompetencyRepository {
         final List<CompetencyRecord> competencies = new ArrayList<>();
+        final java.util.Map<String, Integer> linkedSkillCounts = new java.util.HashMap<>();
+        final java.util.Map<String, Integer> roleBindingCounts = new java.util.HashMap<>();
+
+        @Override
+        public int countLinkedSkills(String organizationId, String id) {
+            return linkedSkillCounts.getOrDefault(id, 0);
+        }
+
+        @Override
+        public int countRoleBindings(String organizationId, String id) {
+            return roleBindingCounts.getOrDefault(id, 0);
+        }
 
         @Override
         public List<CompetencyRecord> findAllCompetencies(String organizationId, String search) {

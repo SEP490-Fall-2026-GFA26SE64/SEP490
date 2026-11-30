@@ -840,12 +840,36 @@ function OwnedCompetencyOntologyPage() {
 
     const orgId = effectiveOrgId
 
+    const normalizedCode = skillForm.code.trim().toUpperCase()
+    if (!normalizedCode) {
+      toast({ title: 'Validation Error', description: 'Skill code is strictly required.', variant: 'destructive' })
+      return
+    }
+    if (normalizedCode.length < 2 || normalizedCode.length > 64 || !/^[A-Z0-9_-]+$/.test(normalizedCode)) {
+      toast({
+        title: 'Validation Error',
+        description: 'Micro-skill code must be 2–64 characters using letters, numbers, hyphens, or underscores.',
+        variant: 'destructive',
+      })
+      return
+    }
+
     if (selectedSkill) {
+      if (microSkills.some((s) => s.id !== selectedSkill.id && s.code.trim().toUpperCase() === normalizedCode)) {
+        toast({ title: 'Duplicate Code', description: 'Skill code must be globally unique.', variant: 'destructive' })
+        return
+      }
+
       try {
         const updated = await updateMicroSkill(orgId, selectedSkill.id, {
+          code: normalizedCode,
           name: skillForm.name.trim(),
           description: skillForm.description.trim(),
           expectedVersion: liveSkillDefinitions[selectedSkill.id]?.version ?? null,
+          departmentId: effectiveExpertDeptId || undefined,
+          departmentName: effectiveExpertDeptName || undefined,
+          jobPositionCode: effectiveExpertJobPosCode || undefined,
+          jobPositionTitle: effectiveExpertJobPosTitle || undefined,
           ...provisionPayload(knowledgeForm),
         })
         setLiveSkillDefinitions(previous => ({ ...previous, [updated.id]: updated }))
@@ -883,6 +907,7 @@ function OwnedCompetencyOntologyPage() {
 
         const updatedSkill: MicroSkillModel = {
           ...selectedSkill,
+          code: updated.code,
           name: updated.name,
           description: updated.description || '',
           updatedAt: updated.updatedAt || new Date().toISOString(),
@@ -893,7 +918,7 @@ function OwnedCompetencyOntologyPage() {
         ])
         setSkillCurrentPage(1)
         await handleSync()
-        toast({ title: 'Micro-skill Updated', description: `Saved changes to ${selectedSkill.code}.`, variant: 'success' })
+        toast({ title: 'Micro-skill Updated', description: `Saved changes to ${updated.code}.`, variant: 'success' })
         setIsSkillModalOpen(false)
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : 'Failed to update micro-skill on server.'
@@ -904,21 +929,20 @@ function OwnedCompetencyOntologyPage() {
         })
       }
     } else {
-      if (!skillForm.code.trim()) {
-        toast({ title: 'Validation Error', description: 'Skill code is strictly required.', variant: 'destructive' })
-        return
-      }
-
-      if (microSkills.some((s) => s.code.toUpperCase() === skillForm.code.trim().toUpperCase())) {
+      if (microSkills.some((s) => s.code.trim().toUpperCase() === normalizedCode)) {
         toast({ title: 'Duplicate Code', description: 'Skill code must be globally unique.', variant: 'destructive' })
         return
       }
 
       try {
         const created = await createMicroSkill(orgId, {
-          code: skillForm.code.trim().toUpperCase(),
+          code: normalizedCode,
           name: skillForm.name.trim(),
           description: skillForm.description.trim(),
+          departmentId: effectiveExpertDeptId || undefined,
+          departmentName: effectiveExpertDeptName || undefined,
+          jobPositionCode: effectiveExpertJobPosCode || undefined,
+          jobPositionTitle: effectiveExpertJobPosTitle || undefined,
           ...provisionPayload(knowledgeForm),
         })
 
@@ -1459,6 +1483,29 @@ function OwnedCompetencyOntologyPage() {
   }
 
   const handleDeleteCompetency = async (comp: CompetencyModel) => {
+    const linkedSkillsCount = getUniqueMemberSkillsCount(comp)
+    const activeRoles = targetRoles.length > 0 ? targetRoles : (getActiveCompany()?.targetRoles || [])
+    const boundRolesCount = activeRoles.filter((r) => {
+      const hasDirect = (r.competencyIds || []).some((cid) => cid === comp.id || cid === comp.code)
+      const hasInLevels = Object.values(r.levelCompetencies || {}).some((ids) =>
+        (ids || []).some((cid) => cid === comp.id || cid === comp.code)
+      )
+      return hasDirect || hasInLevels
+    }).length
+
+    if (linkedSkillsCount > 0 || boundRolesCount > 0) {
+      const reasons: string[] = []
+      if (linkedSkillsCount > 0) reasons.push(`${linkedSkillsCount} micro-skill(s)`)
+      if (boundRolesCount > 0) reasons.push(`${boundRolesCount} target role binding(s)`)
+      toast({
+        title: 'Cannot Delete Competency',
+        description: `Cannot delete ${comp.code} because it is still linked to: ${reasons.join(' and ')}. Unlink them first.`,
+        variant: 'destructive',
+      })
+      setDeletingCompetency(null)
+      return
+    }
+
     const orgId = effectiveOrgId
 
     try {
@@ -1721,9 +1768,13 @@ function OwnedCompetencyOntologyPage() {
                         <tbody className="divide-y divide-border">
                           {paginatedMicroSkills.map((skill) => {
                             const prereqCount = prerequisites.filter(
-                              (p) => p.targetSkillId === skill.id || p.targetSkillId === skill.code
+                              (p) =>
+                                p.status === 'ACTIVE' &&
+                                (p.sourceSkillId === skill.id ||
+                                  p.sourceSkillId === skill.code ||
+                                  p.sourceSkillCode === skill.code)
                             ).length
-                                                        const companyRoles = getActiveCompany()?.targetRoles || []
+                            const companyRoles = targetRoles.length > 0 ? targetRoles : (getActiveCompany()?.targetRoles || [])
                             const boundRolesCount = companyRoles.filter((r) =>
                               (r.skillTargets || []).some(
                                 (st) => st.skillId === skill.id || st.skillCode === skill.code
@@ -2324,13 +2375,12 @@ function OwnedCompetencyOntologyPage() {
                 <input
                   type="text"
                   placeholder="e.g. SKILL-CYPHER-01"
-                  disabled={Boolean(selectedSkill)}
                   value={skillForm.code}
                   onChange={(e) => setSkillForm({ ...skillForm, code: e.target.value.toUpperCase() })}
-                  className="w-full px-3 py-2.5 rounded-lg bg-background border border-border text-foreground font-mono text-xs focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary disabled:opacity-60 disabled:bg-muted/50 transition-all shadow-2xs"
+                  className="w-full px-3 py-2.5 rounded-lg bg-background border border-border text-foreground font-mono text-xs focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all shadow-2xs"
                 />
                 <span className="text-[10px] text-muted-foreground mt-1 block">
-                  {selectedSkill ? 'Skill code is immutable.' : 'Uppercase identifier for graph indexing.'}
+                  Uppercase identifier for graph indexing (unique within organization).
                 </span>
               </div>
 
@@ -2686,11 +2736,17 @@ function OwnedCompetencyOntologyPage() {
         className="max-w-3xl w-full h-[88vh] max-h-[88vh] flex flex-col p-6 overflow-hidden"
       >
         {viewingSkillDetails && (() => {
-          const parentComps = competencies.filter((c) => c.skillIds.includes(viewingSkillDetails.id))
-          const incomingPrereqs = prerequisites.filter(
-            (p) => p.status === 'ACTIVE' && (p.sourceSkillId === viewingSkillDetails.id || p.sourceSkillId === viewingSkillDetails.code)
+          const parentComps = competencies.filter(
+            (c) => (c.skillIds || []).includes(viewingSkillDetails.id) || (c.skillIds || []).includes(viewingSkillDetails.code)
           )
-          const companyRoles = getActiveCompany()?.targetRoles || []
+          const incomingPrereqs = prerequisites.filter(
+            (p) =>
+              p.status === 'ACTIVE' &&
+              (p.sourceSkillId === viewingSkillDetails.id ||
+                p.sourceSkillId === viewingSkillDetails.code ||
+                p.sourceSkillCode === viewingSkillDetails.code)
+          )
+          const companyRoles = targetRoles.length > 0 ? targetRoles : (getActiveCompany()?.targetRoles || [])
           const boundRoles = companyRoles.filter((r) =>
             (r.skillTargets || []).some(
               (st) => st.skillId === viewingSkillDetails.id || st.skillCode === viewingSkillDetails.code
@@ -3525,7 +3581,11 @@ function OwnedCompetencyOntologyPage() {
                         })
                         .map((skill) => {
                           const owningLevel = selectedCompetency?.levelCodes?.[0] || 'Level 1'
-                          const prereqCount = prerequisites.filter((p) => p.targetSkillId === skill.id || p.targetSkillCode === skill.code).length
+                          const prereqCount = prerequisites.filter(
+                            (p) =>
+                              p.status === 'ACTIVE' &&
+                              (p.sourceSkillId === skill.id || p.sourceSkillId === skill.code || p.sourceSkillCode === skill.code)
+                          ).length
                           return (
                             <tr key={skill.id} className="hover:bg-muted/20">
                               <td className="py-2 px-3">

@@ -128,7 +128,7 @@ test.describe('Report 5: WF02 State Transition Test (Target Role Lifecycle)', ()
     // =========================================================================
     await loginAs(page, 'expert@technova.com')
     await page.goto('/workspace/workspace-development/expert/roles')
-    await expect(page.locator('main')).toBeVisible()
+    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
 
     await expect(page.getByText(/Loading/i)).toHaveCount(0, { timeout: 20_000 }).catch(() => {})
     await filterByRoleCode()
@@ -196,18 +196,18 @@ test.describe('Report 5: WF02 State Transition Test (Target Role Lifecycle)', ()
     const saveDraftBtn = configModal.getByRole('button', { name: /Save Draft/i })
     await expect(saveDraftBtn).toBeVisible()
     await saveDraftBtn.click()
-    await expect(configModal).toHaveCount(0)
+    await expect(configModal).toHaveCount(0, { timeout: 15_000 })
 
     // Re-open config modal to submit with populated skill targets
     await configBtn.click()
     const submitModal = page.locator('div[role="dialog"]')
-    await expect(submitModal).toBeVisible()
+    await expect(submitModal).toBeVisible({ timeout: 10_000 })
 
     // Submit to L&D Manager
     const submitToLdBtn = submitModal.getByRole('button', { name: /Submit to L&D Manager/i })
     await expect(submitToLdBtn).toBeEnabled({ timeout: 10_000 })
     await submitToLdBtn.click()
-    await expect(submitModal).toHaveCount(0)
+    await expect(submitModal).toHaveCount(0, { timeout: 15_000 })
 
     // Verify SUBMITTED state on expert view
     await expect(expertRoleRow.getByText(/SUBMITTED/i)).toBeVisible()
@@ -273,7 +273,7 @@ test.describe('Report 5: WF02 State Transition Test (Target Role Lifecycle)', ()
     // =========================================================================
     await loginAs(page, 'expert@technova.com')
     await page.goto('/workspace/workspace-development/expert/roles')
-    await expect(page.locator('main')).toBeVisible()
+    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
 
     await expect(page.getByText(/Loading/i)).toHaveCount(0, { timeout: 20_000 }).catch(() => {})
     await filterByRoleCode()

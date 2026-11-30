@@ -136,6 +136,33 @@ class MicroSkillServiceTest {
                 () -> service.deleteMicroSkill("org-1", created.getId().toString()));
     }
 
+    @Test
+    @DisplayName("Allows editing micro-skill code with uniqueness validation and preserves department/job position scope")
+    void allowsEditingCodeWithUniquenessValidationAndPreservesScope() {
+        MicroSkill first = service.createMicroSkill(new CreateMicroSkillCommand(
+                "org-1", "MS-JUNIT", "Unit Testing", "JUnit 5", null,
+                "dept-eng", "Software Engineering", "BE-01", "Backend Engineer"));
+        service.createMicroSkill(new CreateMicroSkillCommand(
+                "org-1", "MS-DOCKER", "Docker", "Containers", null,
+                "dept-eng", "Software Engineering", "BE-01", "Backend Engineer"));
+
+        assertEquals("Software Engineering", first.getDepartmentName());
+        assertEquals("Backend Engineer", first.getJobPositionTitle());
+
+        // Duplicate code rejected
+        assertThrows(DuplicateMicroSkillException.class, () -> service.updateMicroSkill(new UpdateMicroSkillCommand(
+                "org-1", first.getId().toString(), "Unit Testing", "JUnit 5", SkillStatus.ACTIVE,
+                null, first.getVersion(), "ms-docker", null, null, null, null)));
+
+        // Unique code accepted and normalized
+        MicroSkill renamed = service.updateMicroSkill(new UpdateMicroSkillCommand(
+                "org-1", first.getId().toString(), "Unit Testing Updated", "JUnit 5", SkillStatus.ACTIVE,
+                null, first.getVersion(), "ms-junit-5", null, null, null, null));
+        assertEquals("MS-JUNIT-5", renamed.getCode());
+        assertEquals("Software Engineering", renamed.getDepartmentName());
+        assertEquals("Backend Engineer", renamed.getJobPositionTitle());
+    }
+
     private static class InMemoryMicroSkillRepository implements MicroSkillRepository {
         final List<MicroSkill> skills = new ArrayList<>();
         final java.util.Map<String, Integer> dependencyCounts = new java.util.HashMap<>();

@@ -47,7 +47,11 @@ public class MicroSkillApplicationService {
                 request.code(),
                 request.name(),
                 request.description(),
-                request.provision());
+                request.provision(),
+                request.departmentId(),
+                request.departmentName(),
+                request.jobPositionCode(),
+                request.jobPositionTitle());
         return toResponse(createMicroSkill.createMicroSkill(command));
     }
 
@@ -59,7 +63,12 @@ public class MicroSkillApplicationService {
                 request.description(),
                 request.status() != null ? toDomain(request.status()) : SkillStatus.ACTIVE,
                 request.provision(),
-                request.expectedVersion());
+                request.expectedVersion(),
+                request.code(),
+                request.departmentId(),
+                request.departmentName(),
+                request.jobPositionCode(),
+                request.jobPositionTitle());
         return toResponse(updateMicroSkill.updateMicroSkill(command));
     }
 
@@ -86,6 +95,10 @@ public class MicroSkillApplicationService {
                 skill.getProvision().certificateOnlyKnowledgeLevels(),
                 skill.getProvision().foundationOutcomeCodes(),
                 skill.getProvision().intermediateOutcomeCodes(),
-                skill.getProvision().advancedOutcomeCodes());
+                skill.getProvision().advancedOutcomeCodes(),
+                skill.getDepartmentId(),
+                skill.getDepartmentName(),
+                skill.getJobPositionCode(),
+                skill.getJobPositionTitle());
     }
 }
