@@ -1,0 +1,2264 @@
+{
+  "config": {
+    "configFile": "frontend/playwright.report5-wf02-evidence.config.ts"
+  },
+  "suites": [
+    {
+      "title": "system-tests/REPORT5-WF02-unit-tests.spec.ts",
+      "suites": [
+        {
+          "title": "TC-WF02-F01: Verify creating a competency successfully with valid required fields",
+          "specs": [
+            {
+              "title": "TC-WF02-F01 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F01 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F01 \u00b7 UTCID03 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F01 \u00b7 UTCID04 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F01 \u00b7 UTCID05 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F01 \u00b7 UTCID06 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F01 \u00b7 UTCID07 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F01 \u00b7 UTCID08 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F01 \u00b7 UTCID09 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F02: Verify editting a competency successfully with valid required fields",
+          "specs": [
+            {
+              "title": "TC-WF02-F02 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F02 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F02 \u00b7 UTCID03 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F02 \u00b7 UTCID04 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F02 \u00b7 UTCID05 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F02 \u00b7 UTCID06 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F02 \u00b7 UTCID07 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F02 \u00b7 UTCID08 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F02 \u00b7 UTCID09 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F03: Verify searching competencies by keyword in the Competency page.",
+          "specs": [
+            {
+              "title": "TC-WF02-F03 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F03 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F03 \u00b7 UTCID03 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F03 \u00b7 UTCID04 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F03 \u00b7 UTCID05 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F03 \u00b7 UTCID06 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F03 \u00b7 UTCID07 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F03 \u00b7 UTCID08 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F03 \u00b7 UTCID09 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F04: Verify deleting a competency with deletion integrity rules.",
+          "specs": [
+            {
+              "title": "TC-WF02-F04 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F04 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F04 \u00b7 UTCID03 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F04 \u00b7 UTCID04 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F04 \u00b7 UTCID05 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F04 \u00b7 UTCID06 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F05: Verify creating a micro-skill with parent competency",
+          "specs": [
+            {
+              "title": "TC-WF02-F05 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F05 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F05 \u00b7 UTCID03 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F05 \u00b7 UTCID04 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F05 \u00b7 UTCID05 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F05 \u00b7 UTCID06 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F05 \u00b7 UTCID07 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F05 \u00b7 UTCID08 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F05 \u00b7 UTCID09 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F05 \u00b7 UTCID10 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F06: Verify updating a micro-skill with parent competency",
+          "specs": [
+            {
+              "title": "TC-WF02-F06 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F06 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F06 \u00b7 UTCID03 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F06 \u00b7 UTCID04 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F06 \u00b7 UTCID05 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F06 \u00b7 UTCID06 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F06 \u00b7 UTCID07 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F06 \u00b7 UTCID08 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F06 \u00b7 UTCID09 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F06 \u00b7 UTCID10 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F07: Verify deleting a micro-skill with parent competency with deletion protection when skill is referenced by Target Roles",
+          "specs": [
+            {
+              "title": "TC-WF02-F07 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F07 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F07 \u00b7 UTCID03 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F07 \u00b7 UTCID04 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F07 \u00b7 UTCID05 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F07 \u00b7 UTCID06 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F08: Verify searching micro-skills by keyword in the Micro-Skill page.",
+          "specs": [
+            {
+              "title": "TC-WF02-F08 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F08 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F08 \u00b7 UTCID03 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F08 \u00b7 UTCID04 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F08 \u00b7 UTCID05 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F08 \u00b7 UTCID06 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F08 \u00b7 UTCID07 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F09: Verify creating directed skill prerequisite edge with required knowledge levels",
+          "specs": [
+            {
+              "title": "TC-WF02-F09 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F09 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F09 \u00b7 UTCID03 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F09 \u00b7 UTCID04 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F09 \u00b7 UTCID05 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F09 \u00b7 UTCID06 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F09 \u00b7 UTCID07 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F09 \u00b7 UTCID08 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F10: Verify L&D Manager creates Role and assigns Domain Expert",
+          "specs": [
+            {
+              "title": "TC-WF02-F10 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F10 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F10 \u00b7 UTCID03 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F10 \u00b7 UTCID04 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F10 \u00b7 UTCID05 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F10 \u00b7 UTCID06 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F10 \u00b7 UTCID07 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F11: Verify L&D Manager edit existing Role with the DRAFT/STAGED status",
+          "specs": [
+            {
+              "title": "TC-WF02-F11 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F11 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F11 \u00b7 UTCID03 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F11 \u00b7 UTCID04 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F11 \u00b7 UTCID05 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F11 \u00b7 UTCID06 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F11 \u00b7 UTCID07 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F12: Verify Expert configures role with competencies and micro-skills and required knowledge levels per role level",
+          "specs": [
+            {
+              "title": "TC-WF02-F12 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F12 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F12 \u00b7 UTCID03 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F12 \u00b7 UTCID04 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F12 \u00b7 UTCID05 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F12 \u00b7 UTCID06 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F12 \u00b7 UTCID07 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F12 \u00b7 UTCID08 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F13: Verify L&D Manager review with revision feedback",
+          "specs": [
+            {
+              "title": "TC-WF02-F13 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F13 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F13 \u00b7 UTCID03 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F13 \u00b7 UTCID04 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F13 \u00b7 UTCID05 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F14: Verify Expert Reconfigure Role with the REJECTED status",
+          "specs": [
+            {
+              "title": "TC-WF02-F14 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F14 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F14 \u00b7 UTCID03 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F14 \u00b7 UTCID04 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F14 \u00b7 UTCID05 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F14 \u00b7 UTCID06 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F14 \u00b7 UTCID07 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F14 \u00b7 UTCID08 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F15: Verify L&D Manager publishes approved role",
+          "specs": [
+            {
+              "title": "TC-WF02-F15 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F15 \u00b7 UTCID02 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F15 \u00b7 UTCID03 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F15 \u00b7 UTCID04 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F15 \u00b7 UTCID05 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F16: Verify L&D Manager unpublishes approved role",
+          "specs": [
+            {
+              "title": "TC-WF02-F16 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F16 \u00b7 UTCID02 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F16 \u00b7 UTCID03 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F16 \u00b7 UTCID04 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F16 \u00b7 UTCID05 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F17: Verify L&D Manager and Domain Expert can create predecessor of PUBLISHED/UNPUBLISHED role",
+          "specs": [
+            {
+              "title": "TC-WF02-F17 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F17 \u00b7 UTCID02 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F17 \u00b7 UTCID03 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F17 \u00b7 UTCID04 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F17 \u00b7 UTCID05 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F17 \u00b7 UTCID06 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F18: Verify viewing graph with existing competencies and micro-skills.",
+          "specs": [
+            {
+              "title": "TC-WF02-F18 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F18 \u00b7 UTCID02 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F18 \u00b7 UTCID03 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F18 \u00b7 UTCID04 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F18 \u00b7 UTCID05 [B]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F18 \u00b7 UTCID06 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F18 \u00b7 UTCID07 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F19: Verify linking two micro-skills with directed prerequisite relationship on canvas",
+          "specs": [
+            {
+              "title": "TC-WF02-F19 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F19 \u00b7 UTCID02 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F19 \u00b7 UTCID03 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F19 \u00b7 UTCID04 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F19 \u00b7 UTCID05 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F19 \u00b7 UTCID07 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TC-WF02-F20: Verify linking competency with micro-skill with directed relationship on canvas",
+          "specs": [
+            {
+              "title": "TC-WF02-F20 \u00b7 UTCID01 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F20 \u00b7 UTCID02 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F20 \u00b7 UTCID04 [A]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F20 \u00b7 UTCID05 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "TC-WF02-F20 \u00b7 UTCID07 [N]",
+              "ok": true,
+              "tests": [
+                {
+                  "projectName": "report5-wf02-chrome",
+                  "status": "expected",
+                  "results": [
+                    {
+                      "status": "passed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-01T13:13:20.203Z",
+    "expected": 143,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0
+  }
+}

@@ -132,22 +132,47 @@ public class PlatformGraphBenchmarkService {
     private List<Map<String, Object>> generateBalancedPairs(String scale, int fixtureSet, String idPrefix, int expectedNodes) {
         var generatedPairs = new ArrayList<Map<String, Object>>();
         int chains = expectedNodes / 10;
+
         for (int offset = 0; offset < chains; offset++) {
-            int chain = Math.floorMod(offset + 31 * (fixtureSet - 1), chains);
-            for (int depth = 3; depth <= 5; depth++) {
-                for (int level = depth; level < 10; level++) {
-                    String sId = idPrefix + (chain * 10 + level);
-                    String tId = idPrefix + (chain * 10 + level - depth);
-                    generatedPairs.add(Map.of(
-                            "startId", sId,
-                            "startName", "Skill " + sId,
-                            "startType", "MicroSkill",
-                            "targetId", tId,
-                            "targetName", "Skill " + tId,
-                            "targetType", "MicroSkill",
-                            "hops", depth
-                    ));
-                }
+            int c = Math.floorMod(offset + 31 * (fixtureSet - 1), chains);
+
+            // 3-hop multi-layer paths across all 8 Neo4j layers
+            addPair(generatedPairs, idPrefix + "DEPT-" + c, "Benchmark Department " + c, "Department",
+                    idPrefix + "LV-" + c, "Senior Level " + c, "Level", 3);
+            addPair(generatedPairs, idPrefix + "JP-" + c, "Benchmark Job Position " + c, "JobPosition",
+                    idPrefix + "COMP-" + c, "Benchmark Competency " + c, "Competency", 3);
+            addPair(generatedPairs, idPrefix + "TR-" + c, "Benchmark Target Role " + c, "TargetRole",
+                    idPrefix + "MS-C-" + c, "Foundation Micro-Skill " + c, "MicroSkill", 3);
+            addPair(generatedPairs, idPrefix + "LV-" + c, "Senior Level " + c, "Level",
+                    idPrefix + "MS-C-" + c, "Foundation Micro-Skill " + c, "MicroSkill", 3);
+            addPair(generatedPairs, idPrefix + "COMP-" + c, "Benchmark Competency " + c, "Competency",
+                    idPrefix + "MS-C-" + c, "Foundation Micro-Skill " + c, "MicroSkill", 3);
+            addPair(generatedPairs, idPrefix + "MOD-" + c, "Benchmark Learning Module " + c, "LearningModule",
+                    idPrefix + "MS-C-" + c, "Foundation Micro-Skill " + c, "MicroSkill", 3);
+            addPair(generatedPairs, idPrefix + "MS-A-" + c, "Advanced Micro-Skill " + c, "MicroSkill",
+                    idPrefix + "CERT-" + c, "Benchmark Certificate " + c, "Certificate", 3);
+
+            // 4-hop multi-layer paths across all 8 Neo4j layers
+            addPair(generatedPairs, idPrefix + "DEPT-" + c, "Benchmark Department " + c, "Department",
+                    idPrefix + "COMP-" + c, "Benchmark Competency " + c, "Competency", 4);
+            addPair(generatedPairs, idPrefix + "JP-" + c, "Benchmark Job Position " + c, "JobPosition",
+                    idPrefix + "MS-C-" + c, "Foundation Micro-Skill " + c, "MicroSkill", 4);
+            addPair(generatedPairs, idPrefix + "TR-" + c, "Benchmark Target Role " + c, "TargetRole",
+                    idPrefix + "CERT-" + c, "Benchmark Certificate " + c, "Certificate", 4);
+            addPair(generatedPairs, idPrefix + "LV-" + c, "Senior Level " + c, "Level",
+                    idPrefix + "CERT-" + c, "Benchmark Certificate " + c, "Certificate", 4);
+            addPair(generatedPairs, idPrefix + "COMP-" + c, "Benchmark Competency " + c, "Competency",
+                    idPrefix + "CERT-" + c, "Benchmark Certificate " + c, "Certificate", 4);
+            addPair(generatedPairs, idPrefix + "MOD-" + c, "Benchmark Learning Module " + c, "LearningModule",
+                    idPrefix + "CERT-" + c, "Benchmark Certificate " + c, "Certificate", 4);
+
+            // 5-hop multi-layer paths (intra-cluster and cross-cluster via layered prerequisite edges)
+            for (int k = 0; k <= 2; k++) {
+                int targetC = (c + k) % chains;
+                addPair(generatedPairs, idPrefix + "DEPT-" + c, "Benchmark Department " + c, "Department",
+                        idPrefix + "MS-C-" + targetC, "Foundation Micro-Skill " + targetC, "MicroSkill", 5);
+                addPair(generatedPairs, idPrefix + "JP-" + c, "Benchmark Job Position " + c, "JobPosition",
+                        idPrefix + "CERT-" + targetC, "Benchmark Certificate " + targetC, "Certificate", 5);
             }
         }
         Collections.shuffle(generatedPairs, new Random(17L + fixtureSet));
@@ -179,6 +204,23 @@ public class PlatformGraphBenchmarkService {
             }
         }
         return balanced;
+    }
+
+    private static void addPair(
+            List<Map<String, Object>> out,
+            String startId, String startName, String startType,
+            String targetId, String targetName, String targetType,
+            int hops
+    ) {
+        out.add(Map.of(
+                "startId", startId,
+                "startName", startName,
+                "startType", startType,
+                "targetId", targetId,
+                "targetName", targetName,
+                "targetType", targetType,
+                "hops", hops
+        ));
     }
 
     public List<FixturePreviewItem> getFixturePairs(String scale, int setIndex, int limit) {
@@ -274,11 +316,11 @@ public class PlatformGraphBenchmarkService {
                     }
                 } else {
                     catalogNodes = session.run(
-                            "MATCH (n:MicroSkill) WHERE n.id STARTS WITH $prefix RETURN count(n) AS total",
-                            Map.of("prefix", idPrefix)).single().get("total").asLong();
+                            "MATCH (n:RQ2Benchmark) WHERE n.dataset = $dataset RETURN count(n) AS total",
+                            Map.of("dataset", scale)).single().get("total").asLong();
                     catalogRelationships = session.run(
-                            "MATCH (s:MicroSkill)-[r:HAS_SKILL_PREREQUISITE]->(t:MicroSkill) WHERE s.id STARTS WITH $prefix RETURN count(r) AS total",
-                            Map.of("prefix", idPrefix)).single().get("total").asLong();
+                            "MATCH (s:RQ2Benchmark)-[r]->(t:RQ2Benchmark) WHERE s.dataset = $dataset AND t.dataset = $dataset RETURN count(r) AS total",
+                            Map.of("dataset", scale)).single().get("total").asLong();
                 }
 
                 Result verRes = session.run("CALL dbms.components() YIELD versions RETURN versions[0] AS v;");
@@ -287,8 +329,8 @@ public class PlatformGraphBenchmarkService {
                 }
 
                 String shortestPathCypher = """
-                        MATCH (start:MicroSkill {id: $startId}), (target:MicroSkill {id: $targetId})
-                        MATCH p = allShortestPaths((start)-[:HAS_SKILL_PREREQUISITE*1..5]->(target))
+                        MATCH (start:RQ2Benchmark {id: $startId}), (target:RQ2Benchmark {id: $targetId})
+                        MATCH p = allShortestPaths((start)-[:HAS_JOB_POSITION|HAS_ROLE|HAS_LEVEL|HAS_COMPETENCY|HAS_SKILL|REQUIRES_SKILL|TEACHES|HAS_SKILL_PREREQUISITE|REQUIRES_CERTIFICATE*1..5]->(target))
                         RETURN p, length(p) AS hops
                         """;
 
@@ -320,8 +362,11 @@ public class PlatformGraphBenchmarkService {
 
                     double ms = elapsedNanos / 1_000_000.0;
 
-                    if (records.size() != 1 || records.getFirst().get("hops").asInt() != 3 + (i % 3)) {
-                        throw new IllegalStateException("RQ2 graph topology mismatch for pair " + sId + " -> " + tId);
+                    int expectedHops = ((Number) pair.get("hops")).intValue();
+                    if (records.isEmpty() || records.getFirst().get("hops").asInt() != expectedHops) {
+                        throw new IllegalStateException("RQ2 graph topology mismatch for pair " + sId + " -> " + tId
+                                + " (expected " + expectedHops + " hops, found "
+                                + (records.isEmpty() ? "none" : records.getFirst().get("hops").asInt()) + ")");
                     }
                     timings.add(ms);
 
@@ -380,7 +425,7 @@ public class PlatformGraphBenchmarkService {
         List<ScaleComparisonItem> comparisonRows = List.of(new ScaleComparisonItem(
                 scale, scaleLabel, Math.toIntExact(catalogNodes), Math.toIntExact(catalogRelationships), mean, p95, 0));
         List<String> defenseArguments = List.of(
-                "Measured directed prerequisite queries at 3, 4 and 5 hops on the selected isolated graph.",
+                "Measured multi-layer directed pathfinding queries at 3, 4 and 5 hops across all 8 Neo4j ontology layers (Department, JobPosition, TargetRole, Level, Competency, MicroSkill, LearningModule, Certificate) and 9 relationship types.",
                 "Latency includes query execution and result consumption through the Neo4j driver.");
 
         List<Double> recentRuns = timings.stream()

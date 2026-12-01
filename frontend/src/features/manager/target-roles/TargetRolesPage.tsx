@@ -5181,7 +5181,12 @@ export function TargetRolesPage() {
                         variant="primary"
                         size="sm"
                         leftIcon={<Send className="h-4 w-4" />}
-                        disabled={!editRoleForm.title.trim() || !editRoleForm.jobPositionCode.trim()}
+                        disabled={!editRoleForm.title.trim() || !editRoleForm.jobPositionCode.trim() || !editRoleForm.assignedExpertId}
+                        title={
+                          !editRoleForm.assignedExpertId
+                            ? 'Please select an assigned domain expert to dispatch this role'
+                            : undefined
+                        }
                         onClick={() => handleSaveEditRole('sent')}
                       >
                         {isSentRole || isFeedbackRole
@@ -5253,7 +5258,12 @@ export function TargetRolesPage() {
                         variant="primary"
                         size="sm"
                         leftIcon={<Send className="h-4 w-4" />}
-                        disabled={!editRoleForm.title.trim() || !editRoleForm.jobPositionCode.trim()}
+                        disabled={!editRoleForm.title.trim() || !editRoleForm.jobPositionCode.trim() || !editRoleForm.assignedExpertId}
+                        title={
+                          !editRoleForm.assignedExpertId
+                            ? 'Please select an assigned domain expert to dispatch this role'
+                            : undefined
+                        }
                         onClick={() => handleSaveEditRole('sent')}
                       >
                         Save & Re-dispatch to Expert

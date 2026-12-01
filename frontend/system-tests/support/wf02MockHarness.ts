@@ -597,9 +597,13 @@ export async function attachWf02Harness(page: Page, state: Wf02HarnessState) {
         const body = req.postDataJSON() as Record<string, unknown>
         const idx = state.microSkills.findIndex((m) => m.id === id)
         if (idx < 0) return route.fulfill({ status: 404, json: { message: 'Micro-skill not found' } })
+        const code = String(body.code ?? state.microSkills[idx].code).trim().toUpperCase()
+        if (state.microSkills.some((m) => m.id !== id && m.code.toUpperCase() === code)) {
+          return route.fulfill({ status: 409, json: { error: 'Conflict', message: 'Skill code must be globally unique.' } })
+        }
         const updated: Wf02MicroSkill = {
           ...state.microSkills[idx],
-          code: String(body.code ?? state.microSkills[idx].code).trim().toUpperCase(),
+          code,
           name: String(body.name ?? state.microSkills[idx].name).trim(),
           description: String(body.description ?? state.microSkills[idx].description).trim(),
           updatedAt: now,
@@ -631,8 +635,31 @@ export async function attachWf02Harness(page: Page, state: Wf02HarnessState) {
         const body = req.postDataJSON() as Record<string, unknown>
         const srcId = String(body.sourceSkillId || '')
         const tgtId = String(body.targetSkillId || '')
+        if (!srcId || !tgtId) {
+          return route.fulfill({ status: 400, json: { message: 'Specified source or target micro-skill does not exist.' } })
+        }
         if (srcId === tgtId) {
           return route.fulfill({ status: 400, json: { message: 'A micro-skill cannot be a prerequisite of itself.' } })
+        }
+        if (state.prerequisites.some((p) => p.sourceSkillId === srcId && p.targetSkillId === tgtId)) {
+          return route.fulfill({ status: 409, json: { message: 'Circular dependency detected: Prerequisite edge already exists.' } })
+        }
+        // Check cycle: if tgtId can already reach srcId via existing prerequisites, adding srcId -> tgtId creates a cycle
+        const visited = new Set<string>()
+        const queue = [tgtId]
+        while (queue.length > 0) {
+          const cur = queue.shift()!
+          if (cur === srcId) {
+            return route.fulfill({
+              status: 409,
+              json: { message: 'Circular dependency detected: Prerequisite loop is not permitted.' },
+            })
+          }
+          if (visited.has(cur)) continue
+          visited.add(cur)
+          for (const e of state.prerequisites) {
+            if (e.sourceSkillId === cur) queue.push(e.targetSkillId)
+          }
         }
         const src = state.microSkills.find((m) => m.id === srcId || m.code === srcId)
         const tgt = state.microSkills.find((m) => m.id === tgtId || m.code === tgtId)
@@ -716,9 +743,14 @@ export async function attachWf02Harness(page: Page, state: Wf02HarnessState) {
         const idx = state.targetRoles.findIndex((r) => r.id === id || r.code === id)
         if (idx < 0) return route.fulfill({ status: 404, json: { message: 'Target role not found' } })
         const body = req.postDataJSON() as Record<string, unknown>
+        const nextCode = body.code !== undefined ? String(body.code).trim().toUpperCase() : state.targetRoles[idx].code
+        if (nextCode && state.targetRoles.some((r, i) => i !== idx && r.code.toUpperCase() === nextCode)) {
+          return route.fulfill({ status: 409, json: { error: 'Conflict', message: `Role Code ${nextCode} already exists.` } })
+        }
         const nextStatus = body.status ? String(body.status).toUpperCase() : state.targetRoles[idx].status
         const updated: Wf02TargetRole = {
           ...state.targetRoles[idx],
+          code: nextCode || state.targetRoles[idx].code,
           name: body.name ? String(body.name) : state.targetRoles[idx].name,
           description: body.description !== undefined ? String(body.description) : state.targetRoles[idx].description,
           assignedExpertId: body.assignedExpertId !== undefined ? String(body.assignedExpertId) : state.targetRoles[idx].assignedExpertId,

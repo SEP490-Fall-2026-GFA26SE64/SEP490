@@ -19,7 +19,9 @@ import java.util.Map;
 /**
  * Idempotent automatic seed bootstrap for Research Question 2 (Graph Latency Benchmark).
  * Runs at application startup during deployment or local dev, provisioning 1k, 5k, and 10k
- * isolated benchmark subgraphs in Neo4j without affecting real business entities.
+ * isolated multi-layer benchmark subgraphs in Neo4j covering all 8 catalog node labels
+ * (Department, JobPosition, TargetRole, Level, Competency, MicroSkill, LearningModule, Certificate)
+ * and all 9 relationship types without affecting real business entities.
  */
 @Component
 @Profile("!migrate")
@@ -28,6 +30,9 @@ import java.util.Map;
 public class Rq2BenchmarkSeedBootstrap implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(Rq2BenchmarkSeedBootstrap.class);
+
+    public static final String RQ2_ORGANIZATION_ID = "rq2-benchmark-isolated";
+    public static final int EXPECTED_LAYER_COUNT = 8;
 
     private final ObjectProvider<Driver> driverProvider;
     private final ConfigurableApplicationContext context;
@@ -58,72 +63,295 @@ public class Rq2BenchmarkSeedBootstrap implements ApplicationRunner {
         ensureScaleSeeded(driver, "1k", 1000);
         ensureScaleSeeded(driver, "5k", 5000);
         ensureScaleSeeded(driver, "10k", 10000);
+        preWarmAllScales(driver);
+    }
+
+    /**
+     * Pre-warms Neo4j page cache, Cypher query plan cache, and JVM JIT paths across all 3 scales
+     * so the very first benchmark run from the UI is consistent and free of cold-start skew.
+     */
+    public static void preWarmAllScales(Driver driver) {
+        String warmupCypher = """
+                MATCH (start:RQ2Benchmark {id: $startId}), (target:RQ2Benchmark {id: $targetId})
+                MATCH p = allShortestPaths((start)-[:HAS_JOB_POSITION|HAS_ROLE|HAS_LEVEL|HAS_COMPETENCY|HAS_SKILL|REQUIRES_SKILL|TEACHES|HAS_SKILL_PREREQUISITE|REQUIRES_CERTIFICATE*1..5]->(target))
+                RETURN p, length(p) AS hops
+                """;
+        try (Session session = driver.session()) {
+            for (String scale : new String[]{"1K", "5K", "10K"}) {
+                String p = "RQ2-" + scale + "-";
+                for (int c = 0; c < 30; c++) {
+                    session.run(warmupCypher, Map.of("startId", p + "DEPT-" + c, "targetId", p + "LV-" + c)).consume();
+                    session.run(warmupCypher, Map.of("startId", p + "COMP-" + c, "targetId", p + "CERT-" + c)).consume();
+                    session.run(warmupCypher, Map.of("startId", p + "JP-" + c, "targetId", p + "CERT-" + c)).consume();
+                }
+            }
+            log.info("RQ2 benchmark pre-warm completed across 1k, 5k, and 10k partitions.");
+        } catch (Exception e) {
+            log.warn("Non-fatal RQ2 benchmark pre-warm notice: {}", e.getMessage());
+        }
+    }
+
+    /**
+     * Computes the exact relationship count for a given multi-layer RQ2 benchmark scale.
+     * Uses constant 1% relative graph density (crossBranching = expectedNodes / 100: 1k -> 10, 5k -> 50, 10k -> 100)
+     * across lower ontology layers and half-density fan-out across upper layers (JobPosition -> TargetRole -> Level),
+     * preserving a strictly layered DAG for exact 3-hop, 4-hop, and 5-hop shortest-path depths.
+     */
+    public static long expectedRelationshipCount(int expectedNodes) {
+        int chains = expectedNodes / 10;
+        int crossBranching = Math.max(2, expectedNodes / 100);
+        int upperBranching = Math.max(2, crossBranching / 2);
+        long intraClusterRels = 11L * chains;
+        long lowerCrossRels = 4L * chains * crossBranching;
+        long upperCrossRels = 2L * chains * upperBranching;
+        return intraClusterRels + lowerCrossRels + upperCrossRels;
     }
 
     public static synchronized void ensureScaleSeeded(Driver driver, String scale, int expectedNodes) {
+        String scaleLower = scale.toLowerCase();
         String scaleUpper = scale.toUpperCase();
         String prefix = "RQ2-" + scaleUpper + "-";
-        // Constant 1% relative graph density across all scales: 1k -> 10, 5k -> 50, 10k -> 100
-        int branching = expectedNodes / 100;
-        long expectedRels = (long) (expectedNodes * 9 / 10) * branching;
+        int chains = expectedNodes / 10;
+        int crossBranching = Math.max(2, expectedNodes / 100);
+        int upperBranching = Math.max(2, crossBranching / 2);
+        long expectedRels = expectedRelationshipCount(expectedNodes);
+
         try (Session session = driver.session()) {
             long currentNodes = session.run(
-                    "MATCH (n:MicroSkill) WHERE n.id STARTS WITH $prefix RETURN count(n) AS cnt",
-                    Map.of("prefix", prefix)
+                    "MATCH (n:RQ2Benchmark) WHERE n.dataset = $dataset RETURN count(n) AS cnt",
+                    Map.of("dataset", scaleLower)
             ).single().get("cnt").asLong();
+
             long currentRels = session.run(
-                    "MATCH (s:MicroSkill)-[r:HAS_SKILL_PREREQUISITE]->(:MicroSkill) WHERE s.id STARTS WITH $prefix RETURN count(r) AS cnt",
-                    Map.of("prefix", prefix)
+                    "MATCH (s:RQ2Benchmark)-[r]->(t:RQ2Benchmark) WHERE s.dataset = $dataset AND t.dataset = $dataset RETURN count(r) AS cnt",
+                    Map.of("dataset", scaleLower)
             ).single().get("cnt").asLong();
 
-            if (currentNodes == expectedNodes && currentRels == expectedRels) {
-                return; // Already fully seeded
+            long currentLayerCount = session.run(
+                    """
+                    MATCH (n:RQ2Benchmark)
+                    WHERE n.dataset = $dataset
+                    UNWIND labels(n) AS lbl
+                    WITH DISTINCT lbl
+                    WHERE lbl IN ['Department', 'JobPosition', 'TargetRole', 'Level', 'Competency', 'MicroSkill', 'LearningModule', 'Certificate']
+                    RETURN count(lbl) AS cnt
+                    """,
+                    Map.of("dataset", scaleLower)
+            ).single().get("cnt").asLong();
+
+            if (currentNodes == expectedNodes
+                    && currentRels == expectedRels
+                    && currentLayerCount == EXPECTED_LAYER_COUNT) {
+                return; // Already fully seeded with all 8 layers
             }
 
-            if (currentRels > expectedRels) {
-                log.info("Resetting RQ2 benchmark relationships for scale {} ({} -> {})...", scale, currentRels, expectedRels);
-                long deleted;
+            // Clean up any legacy MicroSkill-only or mismatched partition for this scale in small memory-safe batches
+            if (currentNodes > 0 || currentRels > 0) {
+                log.info("Resetting RQ2 benchmark partition for scale {} (nodes: {} -> {}, rels: {} -> {}, layers: {} -> {})...",
+                        scale, currentNodes, expectedNodes, currentRels, expectedRels, currentLayerCount, EXPECTED_LAYER_COUNT);
+                long deletedRels;
                 do {
-                    deleted = session.run(
-                            "MATCH (s:MicroSkill)-[r:HAS_SKILL_PREREQUISITE]->(:MicroSkill) WHERE s.id STARTS WITH $prefix WITH r LIMIT 50000 DELETE r RETURN count(r) AS cnt",
-                            Map.of("prefix", prefix)
+                    deletedRels = session.run(
+                            "MATCH (n:RQ2Benchmark {dataset: $dataset})-[r]-() WITH r LIMIT 10000 DELETE r RETURN count(r) AS cnt",
+                            Map.of("dataset", scaleLower)
                     ).single().get("cnt").asLong();
-                } while (deleted > 0);
+                } while (deletedRels > 0);
+
+                long deletedNodes;
+                do {
+                    deletedNodes = session.run(
+                            "MATCH (n:RQ2Benchmark {dataset: $dataset}) WITH n LIMIT 2000 DELETE n RETURN count(n) AS cnt",
+                            Map.of("dataset", scaleLower)
+                    ).single().get("cnt").asLong();
+                } while (deletedNodes > 0);
             }
 
-            log.info("Seeding RQ2 benchmark partition for scale {} (target: {} nodes, {} rels)...", scale, expectedNodes, expectedRels);
+            // Also clean any legacy nodes created without dataset property (prefix match)
+            long legacyRels;
+            do {
+                legacyRels = session.run(
+                        "MATCH (n:RQ2Benchmark)-[r]-() WHERE n.id STARTS WITH $prefix WITH r LIMIT 10000 DELETE r RETURN count(r) AS cnt",
+                        Map.of("prefix", prefix)
+                ).single().get("cnt").asLong();
+            } while (legacyRels > 0);
 
+            long legacyNodes;
+            do {
+                legacyNodes = session.run(
+                        "MATCH (n:RQ2Benchmark) WHERE n.id STARTS WITH $prefix WITH n LIMIT 2000 DELETE n RETURN count(n) AS cnt",
+                        Map.of("prefix", prefix)
+                ).single().get("cnt").asLong();
+            } while (legacyNodes > 0);
+
+            log.info("Seeding multi-layer RQ2 benchmark partition for scale {} (target: {} nodes across 8 layers, {} rels across 9 types)...",
+                    scale, expectedNodes, expectedRels);
+
+            session.run("CREATE CONSTRAINT rq2_benchmark_id IF NOT EXISTS FOR (n:RQ2Benchmark) REQUIRE n.id IS UNIQUE;");
             session.run("CREATE CONSTRAINT rq2_microskill_id IF NOT EXISTS FOR (n:MicroSkill) REQUIRE n.id IS UNIQUE;");
 
-            if (currentNodes != expectedNodes) {
-                // Batch create nodes
-                String createNodesCypher = String.format("""
-                        UNWIND range(0, %d) AS i
-                        MERGE (n:MicroSkill:RQ2Benchmark {id: '%s' + toString(i)})
-                        SET n.code = '%s' + toString(i),
-                            n.name = 'Benchmark Skill ' + '%s' + toString(i),
-                            n.dataset = '%s',
-                            n.version = 'rq2-benchmark';
-                        """, expectedNodes - 1, prefix, prefix, prefix, scale.toLowerCase());
-                session.run(createNodesCypher);
+            // Seed all 8 Neo4j layers in batches of 100 clusters (= 1,000 nodes per batch)
+            int clusterBatchSize = 100;
+            for (int start = 0; start < chains; start += clusterBatchSize) {
+                int end = Math.min(chains - 1, start + clusterBatchSize - 1);
+                String seedBatchCypher = """
+                        UNWIND range($start, $end) AS c
+                        WITH c, $prefix AS p, $dataset AS ds, $orgId AS org
+                        MERGE (dept:Department:RQ2Benchmark {id: p + 'DEPT-' + toString(c)})
+                        SET dept.organizationId = org,
+                            dept.code = p + 'DEPT-' + toString(c),
+                            dept.name = 'Benchmark Department ' + toString(c),
+                            dept.status = 'ACTIVE',
+                            dept.dataset = ds,
+                            dept.version = 'rq2-benchmark-v2'
+                        MERGE (jp:JobPosition:RQ2Benchmark {id: p + 'JP-' + toString(c)})
+                        SET jp.organizationId = org,
+                            jp.code = p + 'JP-' + toString(c),
+                            jp.name = 'Benchmark Job Position ' + toString(c),
+                            jp.status = 'ACTIVE',
+                            jp.dataset = ds,
+                            jp.version = 'rq2-benchmark-v2'
+                        MERGE (tr:TargetRole:RQ2Benchmark {id: p + 'TR-' + toString(c)})
+                        SET tr.organizationId = org,
+                            tr.code = p + 'TR-' + toString(c),
+                            tr.baseCode = p + 'TR-' + toString(c),
+                            tr.name = 'Benchmark Target Role ' + toString(c),
+                            tr.status = 'PUBLISHED',
+                            tr.dataset = ds,
+                            tr.version = 'rq2-benchmark-v2'
+                        MERGE (lv:Level:RQ2Benchmark {id: p + 'LV-' + toString(c)})
+                        SET lv.organizationId = org,
+                            lv.code = p + 'LV-' + toString(c),
+                            lv.name = 'Senior Level ' + toString(c),
+                            lv.rank = 1,
+                            lv.duration = '6 months',
+                            lv.attainmentRule = 'ALL_MANDATORY_SKILLS',
+                            lv.status = 'ACTIVE',
+                            lv.dataset = ds,
+                            lv.version = 'rq2-benchmark-v2'
+                        MERGE (comp:Competency:RQ2Benchmark {id: p + 'COMP-' + toString(c)})
+                        SET comp.organizationId = org,
+                            comp.code = p + 'COMP-' + toString(c),
+                            comp.name = 'Benchmark Competency ' + toString(c),
+                            comp.status = 'ACTIVE',
+                            comp.dataset = ds,
+                            comp.version = 'rq2-benchmark-v2'
+                        MERGE (msA:MicroSkill:RQ2Benchmark {id: p + 'MS-A-' + toString(c)})
+                        SET msA.organizationId = org,
+                            msA.code = p + 'MS-A-' + toString(c),
+                            msA.name = 'Advanced Micro-Skill ' + toString(c),
+                            msA.status = 'ACTIVE',
+                            msA.dataset = ds,
+                            msA.version = 'rq2-benchmark-v2'
+                        MERGE (msB:MicroSkill:RQ2Benchmark {id: p + 'MS-B-' + toString(c)})
+                        SET msB.organizationId = org,
+                            msB.code = p + 'MS-B-' + toString(c),
+                            msB.name = 'Intermediate Micro-Skill ' + toString(c),
+                            msB.status = 'ACTIVE',
+                            msB.dataset = ds,
+                            msB.version = 'rq2-benchmark-v2'
+                        MERGE (msC:MicroSkill:RQ2Benchmark {id: p + 'MS-C-' + toString(c)})
+                        SET msC.organizationId = org,
+                            msC.code = p + 'MS-C-' + toString(c),
+                            msC.name = 'Foundation Micro-Skill ' + toString(c),
+                            msC.status = 'ACTIVE',
+                            msC.dataset = ds,
+                            msC.version = 'rq2-benchmark-v2'
+                        MERGE (mod:LearningModule:RQ2Benchmark {id: p + 'MOD-' + toString(c)})
+                        SET mod.organizationId = org,
+                            mod.code = p + 'MOD-' + toString(c),
+                            mod.name = 'Benchmark Learning Module ' + toString(c),
+                            mod.duration = 45,
+                            mod.status = 'ACTIVE',
+                            mod.dataset = ds,
+                            mod.version = 'rq2-benchmark-v2'
+                        MERGE (cert:Certificate:RQ2Benchmark {id: p + 'CERT-' + toString(c)})
+                        SET cert.organizationId = org,
+                            cert.code = p + 'CERT-' + toString(c),
+                            cert.name = 'Benchmark Certificate ' + toString(c),
+                            cert.status = 'ACTIVE',
+                            cert.dataset = ds,
+                            cert.version = 'rq2-benchmark-v2'
+                        MERGE (dept)-[:HAS_JOB_POSITION {organizationId: org, dataset: ds}]->(jp)
+                        MERGE (jp)-[:HAS_ROLE {organizationId: org, dataset: ds}]->(tr)
+                        MERGE (tr)-[:HAS_LEVEL {organizationId: org, dataset: ds}]->(lv)
+                        MERGE (lv)-[:HAS_COMPETENCY {organizationId: org, dataset: ds}]->(comp)
+                        MERGE (comp)-[:HAS_SKILL {organizationId: org, dataset: ds}]->(msA)
+                        MERGE (lv)-[:REQUIRES_SKILL {organizationId: org, dataset: ds, requiredKnowledgeLevels: ['ADVANCED']}]->(msA)
+                        MERGE (tr)-[:REQUIRES_SKILL {organizationId: org, dataset: ds, requiredKnowledgeLevels: ['ADVANCED']}]->(msA)
+                        MERGE (mod)-[:TEACHES {organizationId: org, dataset: ds, knowledgeLevel: 'ADVANCED'}]->(msA)
+                        MERGE (msA)-[:HAS_SKILL_PREREQUISITE {organizationId: org, dataset: ds}]->(msB)
+                        MERGE (msB)-[:HAS_SKILL_PREREQUISITE {organizationId: org, dataset: ds}]->(msC)
+                        MERGE (msC)-[:REQUIRES_CERTIFICATE {organizationId: org, dataset: ds}]->(cert)
+                        """;
+                session.run(seedBatchCypher, Map.of(
+                        "start", start,
+                        "end", end,
+                        "prefix", prefix,
+                        "dataset", scaleLower,
+                        "orgId", RQ2_ORGANIZATION_ID
+                ));
             }
 
-            // Batch create relationships in 1,000-node chunks (10-node chain topology with scale-proportional branching)
-            int batchSize = 1000;
-            for (int start = 0; start < expectedNodes; start += batchSize) {
-                int end = Math.min(expectedNodes - 1, start + batchSize - 1);
-                String createRelsCypher = String.format("""
-                        UNWIND range(%d, %d) AS i
-                        WITH i WHERE i %% 10 > 0
-                        UNWIND range(0, %d) AS k
-                        MATCH (source:MicroSkill {id: '%s' + toString(i)})
-                        MATCH (target:MicroSkill {id: '%s' + toString((i + k * 10) %% %d - 1)})
-                        MERGE (source)-[:HAS_SKILL_PREREQUISITE {dataset: '%s'}]->(target);
-                        """, start, end, branching - 1, prefix, prefix, expectedNodes, scale.toLowerCase());
-                session.run(createRelsCypher);
+            // Seed scale-proportional cross-cluster layered edges in small memory-safe batches
+            // Lower layers (1% relative density: 1k -> 10, 5k -> 50, 10k -> 100)
+            int relBatchSize = 5;
+            for (int start = 0; start < chains; start += relBatchSize) {
+                int end = Math.min(chains - 1, start + relBatchSize - 1);
+                String lowerCrossRelsCypher = """
+                        UNWIND range($start, $end) AS c
+                        UNWIND range(1, $branching) AS k
+                        WITH c, (c + k) % $chains AS nextC, $prefix AS p, $dataset AS ds, $orgId AS org
+                        MATCH (lv:Level:RQ2Benchmark {id: p + 'LV-' + toString(c)})
+                        MATCH (compNext:Competency:RQ2Benchmark {id: p + 'COMP-' + toString(nextC)})
+                        MATCH (comp:Competency:RQ2Benchmark {id: p + 'COMP-' + toString(c)})
+                        MATCH (msANext:MicroSkill:RQ2Benchmark {id: p + 'MS-A-' + toString(nextC)})
+                        MATCH (msA:MicroSkill:RQ2Benchmark {id: p + 'MS-A-' + toString(c)})
+                        MATCH (msBNext:MicroSkill:RQ2Benchmark {id: p + 'MS-B-' + toString(nextC)})
+                        MATCH (msB:MicroSkill:RQ2Benchmark {id: p + 'MS-B-' + toString(c)})
+                        MATCH (msCNext:MicroSkill:RQ2Benchmark {id: p + 'MS-C-' + toString(nextC)})
+                        MERGE (lv)-[:HAS_COMPETENCY {organizationId: org, dataset: ds}]->(compNext)
+                        MERGE (comp)-[:HAS_SKILL {organizationId: org, dataset: ds}]->(msANext)
+                        MERGE (msA)-[:HAS_SKILL_PREREQUISITE {organizationId: org, dataset: ds}]->(msBNext)
+                        MERGE (msB)-[:HAS_SKILL_PREREQUISITE {organizationId: org, dataset: ds}]->(msCNext)
+                        """;
+                session.run(lowerCrossRelsCypher, Map.of(
+                        "start", start,
+                        "end", end,
+                        "branching", crossBranching,
+                        "chains", chains,
+                        "prefix", prefix,
+                        "dataset", scaleLower,
+                        "orgId", RQ2_ORGANIZATION_ID
+                ));
             }
 
-            log.info("RQ2 benchmark partition for scale {} seeded successfully ({} nodes, {} relationships).",
+            // Upper layers (half-density fan-out: JobPosition -> TargetRole -> Level)
+            int upperBatchSize = 10;
+            for (int start = 0; start < chains; start += upperBatchSize) {
+                int end = Math.min(chains - 1, start + upperBatchSize - 1);
+                String upperCrossRelsCypher = """
+                        UNWIND range($start, $end) AS c
+                        UNWIND range(1, $upperBranching) AS k
+                        WITH c, (c + k) % $chains AS nextC, $prefix AS p, $dataset AS ds, $orgId AS org
+                        MATCH (jp:JobPosition:RQ2Benchmark {id: p + 'JP-' + toString(c)})
+                        MATCH (trNext:TargetRole:RQ2Benchmark {id: p + 'TR-' + toString(nextC)})
+                        MATCH (tr:TargetRole:RQ2Benchmark {id: p + 'TR-' + toString(c)})
+                        MATCH (lvNext:Level:RQ2Benchmark {id: p + 'LV-' + toString(nextC)})
+                        MERGE (jp)-[:HAS_ROLE {organizationId: org, dataset: ds}]->(trNext)
+                        MERGE (tr)-[:HAS_LEVEL {organizationId: org, dataset: ds}]->(lvNext)
+                        """;
+                session.run(upperCrossRelsCypher, Map.of(
+                        "start", start,
+                        "end", end,
+                        "upperBranching", upperBranching,
+                        "chains", chains,
+                        "prefix", prefix,
+                        "dataset", scaleLower,
+                        "orgId", RQ2_ORGANIZATION_ID
+                ));
+            }
+
+            log.info("Multi-layer RQ2 benchmark partition for scale {} seeded successfully ({} nodes across 8 layers, {} relationships across 9 types).",
                     scale, expectedNodes, expectedRels);
         } catch (Exception e) {
             log.error("Failed to seed RQ2 benchmark partition for scale {}: {}", scale, e.getMessage(), e);

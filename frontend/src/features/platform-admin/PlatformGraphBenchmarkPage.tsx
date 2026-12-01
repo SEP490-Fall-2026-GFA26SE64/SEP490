@@ -494,6 +494,12 @@ export function PlatformGraphBenchmarkPage() {
             {isVi ? 'Phòng ban' : 'Department'}
           </span>
         )
+      case 'Level':
+        return (
+          <span className="inline-block px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-cyan-50 text-cyan-700 border border-cyan-200">
+            {isVi ? 'Cấp độ' : 'Level'}
+          </span>
+        )
       case 'Competency':
         return (
           <span className="inline-block px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
@@ -504,6 +510,12 @@ export function PlatformGraphBenchmarkPage() {
         return (
           <span className="inline-block px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
             {isVi ? 'Module học tập' : 'Learning Module'}
+          </span>
+        )
+      case 'Certificate':
+        return (
+          <span className="inline-block px-1.5 py-0.5 rounded text-[9.5px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+            {isVi ? 'Chứng chỉ' : 'Certificate'}
           </span>
         )
       default:
