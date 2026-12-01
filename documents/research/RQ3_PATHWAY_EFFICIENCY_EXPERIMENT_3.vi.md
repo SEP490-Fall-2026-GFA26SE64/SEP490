@@ -233,6 +233,51 @@ Giữ phiên bản mô hình/cấu hình và hash mã nguồn engine. Đầu và
 - [Run manifest kèm SHA-256 của engine và đầu vào](results/rq3/20261125-r2-runtime-parity/run-manifest.json).
 - [Hồ sơ kiểm chứng](evidence/rq3/20261125/README.md).
 
+## Phân tích phụ: chạy tới khi hoàn thành và nhớ đề (29/11/2026)
+
+Phân tích này không thay thế kết quả đã đăng ký. Nó giữ nguyên với r2 những thứ sau:
+- 100 hồ sơ.
+- Seed.
+- Mô hình học viên.
+- Các transition runtime.
+
+Điểm khác duy nhất: ngân sách chỉ còn là trần an toàn 1.000 đơn vị, nên mỗi lượt chạy cho tới khi lộ trình hoàn tất. Không lượt nào chạm trần, cũng không lượt nào bị chặn.
+
+Cách tính các chỉ số:
+- Tổng số bước = số học phần được giao + số lần thi lại.
+- Tỷ lệ dậm chân = số lần thi lại / tổng số bước.
+- Giờ lãng phí = số lần thi lại × 2 giờ. Con số 2 giờ chỉ là giả định minh họa.
+
+| Chính sách | Học phần được giao | Thi lại | Tổng số bước (TB / trung vị / p90) | Tỷ lệ dậm chân | Giờ lãng phí |
+|---|---:|---:|---:|---:|---:|
+| S0 | 4.32 | 20.96 | 25.28 / 21 / 53 | 82.9% | 41.9 |
+| A0 | 5.59 | 12.35 | 17.94 / 16 / 34 | 68.8% | 24.7 |
+| S1 | 5.67 | 11.37 | 17.04 / 15 / 32 | 66.7% | 22.7 |
+
+Đối đầu theo từng hồ sơ: so tổng số bước trung bình của mỗi hồ sơ; chênh dưới 0.5 bước tính là hòa.
+- **A0 so với S0:** A0 thắng 72, hòa 28, thua 0. S0 − A0 = +7.34 bước, CI 95% [+5.80, +9.05].
+- **A0 so với S1:** A0 thắng 0, hòa 41, thua 59. S1 − A0 = −0.90 bước, CI 95% [−1.08, −0.73].
+- Junior, Middle và Senior đều cho cùng chiều kết quả.
+
+**Nhớ đề.** Học viên không bao giờ thấy đáp án đúng. Họ chỉ thấy đáp án mình đã chọn và số câu đúng của từng nhóm. Mô hình nhớ đề hoạt động như sau:
+- Câu hỏi được lấy từ một ngân hàng hữu hạn và có thể lặp lại giữa các lần thi.
+- Sau một nhóm 0/2, học viên nhớ từng câu với xác suất μ và loại phương án sai mình đã chọn.
+- Quy tắc áp như nhau cho cả 3 chính sách.
+- Ngân hàng seed thật có 3 câu cho mỗi kỹ năng và cấp độ, mỗi câu 4 lựa chọn.
+- Mỗi lần trong 30 lần lặp đều bắt đầu với một học viên giả lập hoàn toàn mới. Kiến thức ẩn, bằng chứng và các phương án đã loại không được mang sang lần lặp khác hay sang chính sách khác. Trí nhớ chỉ tích lũy qua các lần thi của cùng một học viên trong cùng một lượt chạy.
+
+Kết quả:
+- Nhớ đề rút ngắn S0 nhiều nhất, vì S0 thi lại nhiều nhất.
+- Với cỡ ngân hàng thật và μ = 0.6, S0 − A0 giảm còn +3.79 bước (CI 95% [+3.03, +4.62]); A0 thắng 70, hòa 30, thua 0.
+- Với chỉ 1 bộ 2 câu và μ = 0.6, S0 − A0 còn +2.95 [+2.35, +3.60]. Khi đó S0 trung bình có 0.35 lần đậu nhờ loại trừ phương án trên mỗi lượt chạy.
+- S1 − A0 nằm trong khoảng −0.75 đến −0.87 bước ở mọi dòng.
+
+**Kết luận:**
+- Khi chạy tới khi hoàn thành, A0 cần ít bước hơn S0 rõ rệt, kể cả khi học viên được nhớ đề.
+- A0 vẫn cần nhiều bước hơn S1 một chút.
+
+Chi tiết và kiểm chứng: [hồ sơ kiểm chứng](evidence/rq3/20261129-until-completion/README.md), [report](results/rq3/20261129-until-completion/report.json).
+
 ## Giới hạn diễn giải
 
 Một giá trị D mô phỏng thấp hơn chỉ ủng hộ việc thích ứng dưới mô hình và catalog đã khai báo. Nó không chứng minh:

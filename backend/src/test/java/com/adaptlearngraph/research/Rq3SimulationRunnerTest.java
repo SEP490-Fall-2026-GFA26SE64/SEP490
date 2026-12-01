@@ -112,6 +112,142 @@ class Rq3SimulationRunnerTest {
     }
 
     @Test
+    void registeredParametersAndReportCarryNoSecondaryAnalysisFields() throws Exception {
+        var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+        String params = mapper.writeValueAsString(SimParams.defaults());
+        assertThat(params).doesNotContain("untilCompletion", "poolSize", "memoryRate");
+        ExperimentReport report = runner.subset(2).runFullExperiment(Rq3SimulationRunner.BASE_SEED, 1, SimParams.defaults(), EventSink.NONE, false);
+        assertThat(report.completion()).isNull();
+        assertThat(report.experimentId()).isEqualTo(Rq3SimulationRunner.EXPERIMENT_ID);
+        assertThat(mapper.writeValueAsString(report)).doesNotContain("\"completion\"");
+    }
+
+    @Test
+    void examMemoryRequiresAFinitePoolAndValidRates() {
+        SimParams base = SimParams.untilCompletionDefaults();
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> base.withExamMemory(0, 0.3)).isInstanceOf(IllegalArgumentException.class);
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> base.withExamMemory(1, 0.0)).isInstanceOf(IllegalArgumentException.class);
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> base.withExamMemory(3, 1.5)).isInstanceOf(IllegalArgumentException.class);
+        assertThat(base.budget()).isEqualTo(Rq3SimulationRunner.COMPLETION_SAFETY_CAP);
+        assertThat(base.with(0.1, 0.5, base.budget(), 1.0, false).untilCompletion()).isTrue();
+    }
+
+    @Test
+    void untilCompletionRunsStopOnlyAtReleaseBlockOrSafetyCap() {
+        SimParams params = SimParams.untilCompletionDefaults();
+        for (var profile : runner.profiles().subList(0, 25)) {
+            for (String policy : Rq3SimulationRunner.POLICIES) {
+                PolicySingleRun run = runner.simulateOne(profile, policy, 1, 41L, params, EventSink.NONE);
+                assertThat(run.stopReason()).isNotEqualTo("BUDGET_EXHAUSTED");
+                assertThat(run.budgetUsed()).isLessThanOrEqualTo(params.budget() + 1e-9);
+                if ("PATHWAY_RELEASED".equals(run.stopReason())) assertThat(run.pathwayReleased()).isTrue();
+                assertThat(run.totalSteps()).isEqualTo(run.distinctAssignedModules() + run.retakes());
+                assertThat(run.passesViaElimination()).isZero();
+                assertThat(run.trueTargetDistance()).isBetween(0.0, 1.0);
+            }
+        }
+    }
+
+    @Test
+    void finitePoolWithoutMemoryNeverCreditsElimination() {
+        SimParams params = SimParams.untilCompletionDefaults().withExamMemory(2, 0.0);
+        for (var profile : runner.profiles().subList(0, 15)) {
+            for (String policy : Rq3SimulationRunner.POLICIES) {
+                assertThat(runner.simulateOne(profile, policy, 1, 43L, params, EventSink.NONE).passesViaElimination()).isZero();
+            }
+        }
+    }
+
+    @Test
+    void examMemoryOnlyExcludesWrongOptionsAndStaysOutOfPolicyEvents() {
+        SimParams params = SimParams.untilCompletionDefaults().withExamMemory(2, 1.0);
+        List<Map<String, Object>> policyEvents = new ArrayList<>();
+        List<Map<String, Object>> hiddenEvents = new ArrayList<>();
+        EventSink sink = new EventSink() {
+            @Override public void policyEvent(Map<String, Object> event) { policyEvents.add(event); }
+            @Override public void hiddenEvent(Map<String, Object> event) { hiddenEvents.add(event); }
+        };
+        int withMemory = 0, without = 0, viaElimination = 0;
+        for (var profile : runner.profiles().subList(0, 30)) {
+            PolicySingleRun remembered = runner.simulateOne(profile, "S0", 1, 47L, params, sink);
+            PolicySingleRun forgotten = runner.simulateOne(profile, "S0", 1, 47L, params.withExamMemory(2, 0.0), EventSink.NONE);
+            withMemory += remembered.retakes();
+            without += forgotten.retakes();
+            viaElimination += remembered.passesViaElimination();
+        }
+        assertThat(viaElimination).isPositive();
+        assertThat(withMemory).isLessThan(without);
+        assertThat(policyEvents.toString()).doesNotContain("poolItems", "excludedOptions");
+        List<Integer> excluded = new ArrayList<>();
+        for (var event : hiddenEvents) {
+            if (event.get("groups") instanceof List<?> groups) {
+                for (Object group : groups) {
+                    if (((Map<?, ?>) group).get("excludedOptions") instanceof List<?> counts) counts.forEach(c -> excluded.add((Integer) c));
+                }
+            }
+        }
+        assertThat(excluded).isNotEmpty().allSatisfy(e -> assertThat(e).isBetween(0, Rq3SimulationRunner.OPTION_COUNT - 1));
+        assertThat(excluded).anySatisfy(e -> assertThat(e).isPositive());
+    }
+
+    @Test
+    void everyReplicateStartsFromAFreshLearnerWithNoCarriedExamMemory() {
+        // Learner state (hidden knowledge, evidence, attempt counts, remembered wrong options) lives only inside one
+        // simulateOne call. A replicate must give the same run whether it is simulated first, alone or after others.
+        SimParams params = SimParams.untilCompletionDefaults().withExamMemory(2, 1.0);
+        var profile = runner.profiles().get(3);
+        long seedOfReplicate5 = Rq3SimulationRunner.BASE_SEED + 5 * 1009L;
+        Map<String, PolicySingleRun> alone = new HashMap<>();
+        for (String policy : Rq3SimulationRunner.POLICIES) alone.put(policy, runner.simulateOne(profile, policy, 5, seedOfReplicate5, params, EventSink.NONE));
+        for (int rep = 1; rep <= 4; rep++) {
+            for (String policy : Rq3SimulationRunner.POLICIES) {
+                runner.simulateOne(profile, policy, rep, Rq3SimulationRunner.BASE_SEED + rep * 1009L, params, EventSink.NONE);
+            }
+        }
+        for (String policy : Rq3SimulationRunner.POLICIES) {
+            assertThat(runner.simulateOne(profile, policy, 5, seedOfReplicate5, params, EventSink.NONE)).isEqualTo(alone.get(policy));
+        }
+        // Replicates use different seeds, so a fresh learner per replicate still yields varied runs.
+        Set<Integer> stepsAcrossReplicates = new HashSet<>();
+        for (int rep = 1; rep <= 10; rep++) {
+            stepsAcrossReplicates.add(runner.simulateOne(profile, "S0", rep, Rq3SimulationRunner.BASE_SEED + rep * 1009L, params, EventSink.NONE).totalSteps());
+        }
+        assertThat(stepsAcrossReplicates).hasSizeGreaterThan(1);
+    }
+
+    @Test
+    void completionOutcomesFollowTheStepDefinitions() {
+        List<PolicySingleRun> runs = List.of(run(4, 2, "PATHWAY_RELEASED", 1), run(5, 10, "PATHWAY_RELEASED", 0), run(3, 0, "SAFETY_CAP_REACHED", 0));
+        var outcomes = Rq3SimulationRunner.completionOutcomes("S0", runs);
+        assertThat(outcomes.completedCount()).isEqualTo(2);
+        assertThat(outcomes.safetyCapCount()).isEqualTo(1);
+        assertThat(outcomes.meanAssignedModules()).isEqualTo(4.0);
+        assertThat(outcomes.meanRetakes()).isEqualTo(4.0);
+        assertThat(outcomes.meanTotalSteps()).isEqualTo(8.0);          // (6 + 15 + 3) / 3
+        assertThat(outcomes.medianTotalSteps()).isEqualTo(6.0);
+        assertThat(outcomes.stallRate()).isEqualTo(0.5);              // 12 retakes / 24 steps
+        assertThat(outcomes.meanWastedHours()).isEqualTo(4.0 * Rq3SimulationRunner.HOURS_PER_RETAKE);
+        assertThat(outcomes.passesViaElimination()).isEqualTo(1);
+    }
+
+    @Test
+    void stepHeadToHeadUsesPerProfileMeansAndTieTolerance() {
+        var a0 = List.of(List.of(run(4, 0, "PATHWAY_RELEASED", 0)), List.of(run(4, 4, "PATHWAY_RELEASED", 0)), List.of(run(4, 1, "PATHWAY_RELEASED", 0)));
+        var other = List.of(List.of(run(4, 3, "PATHWAY_RELEASED", 0)), List.of(run(4, 1, "PATHWAY_RELEASED", 0)), List.of(run(4, 1, "PATHWAY_RELEASED", 0)));
+        var result = Rq3SimulationRunner.stepHeadToHead("A0 vs S0", a0, other, 1L);
+        assertThat(result.a0Wins()).isEqualTo(1);
+        assertThat(result.a0Losses()).isEqualTo(1);
+        assertThat(result.ties()).isEqualTo(1);
+        assertThat(result.deltaTotalSteps().mean()).isEqualTo(0.0);
+    }
+
+    private static PolicySingleRun run(int modules, int retakes, String stop, int viaElimination) {
+        return new PolicySingleRun(Map.of(), Map.of(), 0.5, 0.0, "PATHWAY_RELEASED".equals(stop), null, null, null,
+                2.0 * (modules + retakes), modules + retakes, modules + retakes, retakes, retakes, 0, modules, 0, stop,
+                viaElimination, 0.4);
+    }
+
+    @Test
     void sensitivityCheckpointsFollowTheHorizon() {
         assertThat(SimParams.defaults().with(0.2, 0.5, 20, 1.0, false).checkpoints()).containsExactly(0, 5, 10, 15, 20);
         assertThat(SimParams.defaults().with(0.2, 0.5, 80, 1.0, false).checkpoints()).containsExactly(0, 20, 40, 60, 80);

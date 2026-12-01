@@ -122,6 +122,37 @@ The A0 vs S0 direction holds in every row; S1 stays below A0 in every row. With 
 
 Artifacts: [report](results/rq3/20261125-r2-runtime-parity/report.json), policy-facing [event log](results/rq3/20261125-r2-runtime-parity/events.jsonl.gz) (265,904 events), evaluator-only [hidden state](results/rq3/20261125-r2-runtime-parity/hidden-state.jsonl.gz), [run manifest with engine and input SHA-256](results/rq3/20261125-r2-runtime-parity/run-manifest.json), [verification record](evidence/rq3/20261125/README.md).
 
+## Secondary analysis: until completion and exam memory (29 November 2026)
+
+Not part of the registered result. This analysis uses the same 100 profiles, seeds, learner model and runtime transitions as r2. The budget becomes a safety cap of 1,000 units, so each run continues until the pathway is released. No run reached the cap, and none was blocked.
+
+Total steps = distinct assigned modules + retakes. The stall rate is retakes / total steps. Wasted hours are retakes × 2 h, an illustrative assumption.
+
+| Policy | Assigned modules | Retakes | Total steps (mean / median / p90) | Stall rate | Wasted hours |
+|---|---:|---:|---:|---:|---:|
+| S0 | 4.32 | 20.96 | 25.28 / 21 / 53 | 82.9% | 41.9 |
+| A0 | 5.59 | 12.35 | 17.94 / 16 / 34 | 68.8% | 24.7 |
+| S1 | 5.67 | 11.37 | 17.04 / 15 / 32 | 66.7% | 22.7 |
+
+Per-profile head-to-head on mean total steps (a difference under 0.5 steps is a tie):
+
+- A0 vs S0: 72 wins, 28 ties, 0 losses. S0 − A0 = +7.34 steps, 95% CI [+5.80, +9.05].
+- A0 vs S1: 0 wins, 41 ties, 59 losses. S1 − A0 = −0.90 steps, 95% CI [−1.08, −0.73].
+
+The pattern holds for Junior, Middle and Senior.
+
+**Exam memory.** Learners never see correct answers, only their own choices and each group's correct count. In the memory rows, questions come from a finite bank and can repeat. After a 0/2 group, the learner remembers each question with probability μ and excludes the wrong option they chose. The rule applies equally to all three policies. The seeded bank has 3 questions per skill and level, with 4 options each. Each of the 30 replicates starts a fresh learner. Hidden knowledge, evidence and remembered options never carry over between replicates or policies. Memory builds up only across one learner's attempts within one run.
+
+- Memory shortens S0 most, because S0 retakes most.
+- With the seeded bank size and μ = 0.6, S0 − A0 shrinks to +3.79 steps (95% CI [+3.03, +4.62]), with 70 wins, 30 ties and 0 losses.
+- With a single two-question set and μ = 0.6, the gap is +2.95 [+2.35, +3.60].
+- In that setting, S0 averages 0.35 passes per run that relied on an excluded option.
+- S1 − A0 stays between −0.75 and −0.87 steps in every row.
+
+Conclusion: under completion, A0 needs clearly fewer steps than S0, even when exam memory is allowed. It still needs slightly more steps than S1.
+
+Details and checks: [evidence](evidence/rq3/20261129-until-completion/README.md), [report](results/rq3/20261129-until-completion/report.json).
+
 ## Interpretation limits
 
 A lower simulated D supports adaptation only under the declared model and catalog. It does not establish workforce productivity, real educational benefit, BKT prediction accuracy, a globally optimal path or hours saved. Null/negative effects remain reportable outcomes. The one-week target covers preparation and pilot, not a guaranteed favorable final result.

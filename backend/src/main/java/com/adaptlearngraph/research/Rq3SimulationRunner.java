@@ -22,6 +22,7 @@ import com.adaptlearngraph.services.RequirementPathwayGenerationService;
 import com.adaptlearngraph.services.RequirementPathwayPlanningService;
 import com.adaptlearngraph.services.RequirementPathwayRecalculationService;
 import com.adaptlearngraph.services.RequirementPathwayRecalculationService.FailedPrerequisite;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -56,6 +57,19 @@ public final class Rq3SimulationRunner {
     public static final int DEFAULT_BUDGET = 40;
     public static final String RUN_ID = "20261125-r2-runtime-parity";
     public static final String EXPERIMENT_ID = "rq3-pilot100-" + RUN_ID;
+    /** Secondary analysis: same inputs, run until the pathway is released (safety cap only) plus exam-memory rows. */
+    public static final String COMPLETION_RUN_ID = "20261129-until-completion";
+    public static final String COMPLETION_EXPERIMENT_ID = "rq3-pilot100-" + COMPLETION_RUN_ID;
+    /** Safety cap in activity units for until-completion runs; a run that reaches it is reported, never dropped. */
+    public static final int COMPLETION_SAFETY_CAP = 1000;
+    /** Answer options per question in the seeded question banks (all 715 seeded items have four options). */
+    public static final int OPTION_COUNT = 4;
+    /** Questions per skill-knowledge level in backend/src/main/resources/db/seed/knowledge-question-bank.json. */
+    public static final int SEEDED_POOL_SIZE = 3;
+    /** Illustrative assumption for the wasted-time indicator: hours per retake (one review plus one quiz). */
+    public static final double HOURS_PER_RETAKE = 2.0;
+    /** Per-profile head-to-head: mean total steps closer than this are a tie. */
+    public static final double STEP_TIE_TOLERANCE = 0.5;
     public static final List<String> POLICIES = List.of("S0", "A0", "S1");
     private static final String DEFAULT_VERSION = "research-ad-0.1";
     private static final Instant FIXED_START = Instant.parse("2026-11-25T00:00:00Z");
@@ -81,18 +95,47 @@ public final class Rq3SimulationRunner {
     /**
      * Frozen simulator parameters. Costs are standardized activity units. {@code equalKnowledge} gives every
      * requirement without official evidence the same initial hidden knowledge (control condition).
+     *
+     * <p>Secondary-analysis settings (omitted from JSON at their defaults, so the registered run is unchanged):
+     * {@code untilCompletion} treats {@code budget} as a safety cap rather than a horizon; {@code poolSize} &gt; 0 draws
+     * each paper's two questions per group from a finite bank of that many questions per skill-knowledge level, so
+     * questions repeat across attempts ({@code 0} = a fresh paper every attempt); {@code memoryRate} is the probability
+     * that, after a group scored 0/2, the learner remembers the wrong option chosen on each of its questions and
+     * excludes it the next time that question appears. Learners never see the correct answer, so memory only removes
+     * known-wrong options; it never changes hidden knowledge.
      */
     public record SimParams(double eta, double guess, double slip, double lambda, int budget,
-                            double learningCost, double assessmentCost, boolean equalKnowledge) {
+                            double learningCost, double assessmentCost, boolean equalKnowledge,
+                            @JsonInclude(JsonInclude.Include.NON_DEFAULT) boolean untilCompletion,
+                            @JsonInclude(JsonInclude.Include.NON_DEFAULT) int poolSize,
+                            @JsonInclude(JsonInclude.Include.NON_DEFAULT) double memoryRate) {
         public SimParams {
             if (budget <= 0 || budget % 4 != 0) throw new IllegalArgumentException("Budget must be a positive multiple of 4");
             if (learningCost <= 0 || assessmentCost <= 0) throw new IllegalArgumentException("No zero-cost actions");
+            if (poolSize < 0 || poolSize == 1) throw new IllegalArgumentException("Pool size must be 0 (fresh papers) or at least 2");
+            if (memoryRate < 0 || memoryRate > 1) throw new IllegalArgumentException("Memory rate must be in [0, 1]");
+            if (memoryRate > 0 && poolSize == 0) throw new IllegalArgumentException("Exam memory needs a finite question pool");
+        }
+        public SimParams(double eta, double guess, double slip, double lambda, int budget,
+                         double learningCost, double assessmentCost, boolean equalKnowledge) {
+            this(eta, guess, slip, lambda, budget, learningCost, assessmentCost, equalKnowledge, false, 0, 0.0);
         }
         public static SimParams defaults() {
             return new SimParams(0.20, 0.20, 0.10, 0.50, DEFAULT_BUDGET, 1.0, 1.0, false);
         }
+        /** Same learner model, run until release with {@link #COMPLETION_SAFETY_CAP} as a safety cap only. */
+        public static SimParams untilCompletionDefaults() {
+            SimParams d = defaults();
+            return new SimParams(d.eta, d.guess, d.slip, d.lambda, COMPLETION_SAFETY_CAP, d.learningCost, d.assessmentCost,
+                    d.equalKnowledge, true, 0, 0.0);
+        }
         public SimParams with(double eta, double lambda, int budget, double assessmentCost, boolean equalKnowledge) {
-            return new SimParams(eta, guess, slip, lambda, budget, learningCost, assessmentCost, equalKnowledge);
+            return new SimParams(eta, guess, slip, lambda, budget, learningCost, assessmentCost, equalKnowledge,
+                    untilCompletion, poolSize, memoryRate);
+        }
+        public SimParams withExamMemory(int poolSize, double memoryRate) {
+            return new SimParams(eta, guess, slip, lambda, budget, learningCost, assessmentCost, equalKnowledge,
+                    untilCompletion, poolSize, memoryRate);
         }
         public List<Integer> checkpoints() {
             return List.of(0, budget / 4, budget / 2, 3 * budget / 4, budget);
@@ -153,7 +196,64 @@ public final class Rq3SimulationRunner {
             int distinctRemedialRequirements,
             int distinctAssignedModules,
             int reviewEvents,
-            String stopReason
+            String stopReason,
+            int passesViaElimination,
+            double trueTargetDistance
+    ) {
+        /** Total steps as defined for the completion analysis: distinct assigned modules plus retakes. */
+        public int totalSteps() {
+            return distinctAssignedModules + retakes;
+        }
+    }
+
+    /**
+     * Until-completion outcomes for one policy over learner-replicate runs. {@code totalSteps} = distinct assigned
+     * modules + retakes; {@code stallRate} = retakes / total steps (ratio of sums); {@code meanWastedHours} = retakes x
+     * {@link #HOURS_PER_RETAKE} (an illustrative assumption, not data). {@code passesViaElimination} counts passed
+     * assessments in which at least one main-group question was answered correctly only because a remembered wrong
+     * option had been excluded (it would have been wrong with memory off on the same draw). {@code meanTrueTargetDistance}
+     * is the mean of (1 - hidden knowledge) over the target requirements at stop, next to the evidence-based distance.
+     */
+    public record CompletionOutcomes(
+            String policy,
+            int runs,
+            int completedCount,
+            int safetyCapCount,
+            int blockedCount,
+            double meanAssignedModules,
+            double meanRetakes,
+            double meanTotalSteps,
+            double medianTotalSteps,
+            double p90TotalSteps,
+            double stallRate,
+            double meanWastedHours,
+            double meanCostUnits,
+            int passesViaElimination,
+            double passesViaEliminationPerRun,
+            double meanOfficialTargetDistance,
+            double meanTrueTargetDistance
+    ) {}
+
+    /** Per-profile comparison on mean total steps over replicates; delta = other policy - A0 (positive favors A0). */
+    public record StepHeadToHead(String comparison, int a0Wins, int ties, int a0Losses, double tieTolerance,
+                                 BootstrapInterval deltaTotalSteps) {}
+
+    public record CompletionStratum(String stratumKey, int profileCount, List<CompletionOutcomes> outcomes,
+                                    List<StepHeadToHead> headToHead) {}
+
+    public record CompletionSensitivityRow(String label, int poolSize, double memoryRate,
+                                           List<CompletionOutcomes> outcomes, List<StepHeadToHead> headToHead) {}
+
+    public record CompletionAnalysis(
+            int safetyCap,
+            int optionCount,
+            double hoursPerRetake,
+            double tieTolerance,
+            String totalStepsDefinition,
+            List<CompletionOutcomes> outcomes,
+            List<StepHeadToHead> headToHead,
+            List<CompletionStratum> byRoleLevel,
+            List<CompletionSensitivityRow> examMemorySensitivity
     ) {}
 
     public record ProfileSummary(
@@ -316,7 +416,8 @@ public final class Rq3SimulationRunner {
             List<StratumSummary> byEvidenceHistory,
             List<StratumSummary> byPrerequisiteExposure,
             List<SensitivityRow> sensitivityGrid,
-            List<ProfileSummary> profiles
+            List<ProfileSummary> profiles,
+            @JsonInclude(JsonInclude.Include.NON_NULL) CompletionAnalysis completion
     ) {}
 
     private final List<ProfileInput> profiles;
@@ -568,6 +669,11 @@ public final class Rq3SimulationRunner {
         Set<String> proofKeys = officialByProofKey.keySet();
         timeline.add(new double[]{0.0, targetDistanceCalc.remaining(proofKeys), gapDistanceCalc.remaining(proofKeys)});
 
+        // Exam memory (finite pool only): question key -> wrong options the learner knows to exclude. Hidden state.
+        Map<String, Set<String>> eliminated = new HashMap<>();
+        int passesViaElimination = 0;
+        String capReason = params.untilCompletion() ? "SAFETY_CAP_REACHED" : "BUDGET_EXHAUSTED";
+
         double budgetUsed = 0;
         int learningActions = 0, assessmentAttempts = 0, retakes = 0, failedAttempts = 0, reviewEvents = 0, seq = 0;
         Double releasedAt = plan.targetReleased() ? 0.0 : null;
@@ -604,7 +710,7 @@ public final class Rq3SimulationRunner {
 
             if (needsStudyBeforeAttempt.contains(selKey)) {
                 if (budgetUsed + params.learningCost() > params.budget() + EPS) {
-                    stopReason = "BUDGET_EXHAUSTED";
+                    stopReason = capReason;
                     break;
                 }
                 budgetUsed += params.learningCost();
@@ -638,7 +744,7 @@ public final class Rq3SimulationRunner {
             }
 
             if (budgetUsed + params.assessmentCost() > params.budget() + EPS) {
-                stopReason = "BUDGET_EXHAUSTED";
+                stopReason = capReason;
                 break;
             }
             budgetUsed += params.assessmentCost();
@@ -652,12 +758,23 @@ public final class Rq3SimulationRunner {
             List<Group> paperGroups = new ArrayList<>();
             Map<UUID, String> answers = new LinkedHashMap<>();
             List<Map<String, Object>> hiddenGroups = new ArrayList<>();
-            paperGroups.add(buildAndAnswerGroup(selSpec, GroupRole.MAIN, attemptNum, selSpec, replicateSeed, profile.profileId(), z, params, answers, hiddenGroups));
+            List<AnsweredItem> answeredItems = new ArrayList<>();
+            paperGroups.add(buildAndAnswerGroup(selSpec, GroupRole.MAIN, attemptNum, selSpec, replicateSeed, profile.profileId(), z, params, answers, hiddenGroups, eliminated, answeredItems));
             for (ReqSpec pre : prereqs) {
-                paperGroups.add(buildAndAnswerGroup(pre, GroupRole.PREREQUISITE, attemptNum, selSpec, replicateSeed, profile.profileId(), z, params, answers, hiddenGroups));
+                paperGroups.add(buildAndAnswerGroup(pre, GroupRole.PREREQUISITE, attemptNum, selSpec, replicateSeed, profile.profileId(), z, params, answers, hiddenGroups, eliminated, answeredItems));
             }
             Paper paper = new Paper(Purpose.SKILL_ASSESSMENT, paperGroups, FIXED_START, FIXED_START.plusSeconds(1200));
             List<GroupResult> scored = RuleAssessment.score(paper, answers);
+            if (params.memoryRate() > 0) {
+                // The learner sees each group's correct count and their own choices, never the correct answer: only a
+                // 0/2 group proves both chosen options wrong. Each such question is remembered with probability μ.
+                Set<UUID> zeroGroups = scored.stream().filter(r -> r.correctCount() == 0).map(GroupResult::groupId).collect(Collectors.toSet());
+                for (AnsweredItem item : answeredItems) {
+                    if (!zeroGroups.contains(item.groupId())) continue;
+                    double remember = uniform01(replicateSeed + "|mem|" + profile.profileId() + "|" + selKey + "|" + attemptNum + "|" + item.itemKey());
+                    if (remember < params.memoryRate()) eliminated.computeIfAbsent(item.itemKey(), k -> new TreeSet<>()).add(item.chosenOption());
+                }
+            }
 
             Set<String> officialDomainKeys = officialKeys.stream().map(k -> k.replace('|', '\n')).collect(Collectors.toSet());
             boolean assignedLearningPending = !plan.unmetPrerequisites(selected.id()).isEmpty();
@@ -667,6 +784,7 @@ public final class Rq3SimulationRunner {
 
             List<String> evidenceAdded = new ArrayList<>();
             if (decision.state() == RuleAssessmentDecision.State.READY) {
+                if (answeredItems.stream().anyMatch(item -> item.role() == GroupRole.MAIN && item.viaElimination())) passesViaElimination++;
                 if (officialKeys.add(selKey)) {
                     officialByProofKey.put(selected.requirement().proofKey(), uuid("evidence|" + profile.profileId() + "|" + policy + "|" + replicateSeed + "|" + selKey));
                     evidenceAdded.add(selKey);
@@ -759,10 +877,14 @@ public final class Rq3SimulationRunner {
         }
         double finalTargetD = targetDistanceCalc.remaining(proofKeys);
         double finalGapD = gapDistanceCalc.remaining(proofKeys);
+        double trueTargetD = profile.targetRequirements().stream().mapToDouble(r -> 1.0 - z.getOrDefault(r.key(), 0.25)).average().orElse(0.0);
         return new PolicySingleRun(targetTrajectory, gapTrajectory, finalTargetD, finalGapD, plan.targetReleased(),
                 releasedAt, targetAt, gapAt, budgetUsed, learningActions, assessmentAttempts, retakes, failedAttempts,
-                remedial.size(), assignedModules.size(), reviewEvents, stopReason);
+                remedial.size(), assignedModules.size(), reviewEvents, stopReason, passesViaElimination, trueTargetD);
     }
+
+    /** One answered question, kept for exam-memory bookkeeping (hidden state; never written to policy events). */
+    private record AnsweredItem(UUID groupId, GroupRole role, String itemKey, String chosenOption, boolean viaElimination) {}
 
     private static Map<String, Object> baseEvent(ProfileInput profile, String policy, int replicate, long seed, int seq) {
         Map<String, Object> event = new LinkedHashMap<>();
@@ -792,7 +914,8 @@ public final class Rq3SimulationRunner {
 
     private Group buildAndAnswerGroup(ReqSpec groupReq, GroupRole role, int attemptNumOnMain, ReqSpec mainReq, long replicateSeed,
                                       String profileId, Map<String, Double> z, SimParams params, Map<UUID, String> answersOut,
-                                      List<Map<String, Object>> hiddenOut) {
+                                      List<Map<String, Object>> hiddenOut, Map<String, Set<String>> eliminated,
+                                      List<AnsweredItem> answeredOut) {
         List<ReqSpec> groupPrereqs = prerequisiteMap.getOrDefault(groupReq.key(), List.of());
         double q = groupPrereqs.isEmpty() ? 1.0
                 : groupPrereqs.stream().mapToDouble(p -> z.getOrDefault(p.key(), 0.25)).average().orElse(1.0);
@@ -803,18 +926,62 @@ public final class Rq3SimulationRunner {
 
         RuleAssessment.Requirement domainReq = groupReq.toAssessmentReq();
         GroupRule rule = new GroupRule(groupReq.skillId(), groupReq.level(), 2, 2, false, false);
+        UUID groupId = uuid(profileId + "|grp|" + mainReq.key() + "|" + groupReq.key() + "|" + attemptNumOnMain);
+        String drawPrefix = profileId + "|" + mainReq.key() + "|" + groupReq.key() + "|" + attemptNumOnMain + "|";
         List<Candidate> items = new ArrayList<>(2);
         List<Double> draws = new ArrayList<>(2);
-        for (int i = 0; i < 2; i++) {
-            UUID itemId = uuid(profileId + "|" + mainReq.key() + "|" + groupReq.key() + "|" + attemptNumOnMain + "|" + i);
-            items.add(new Candidate(itemId, domainReq, "OUT-1", false, "Assessment question " + (i + 1) + " for " + groupReq.key(),
-                    List.of(new RuleAssessment.Option("A", "Correct"), new RuleAssessment.Option("B", "Incorrect")), "A",
-                    "c".repeat(64), "m".repeat(64)));
-            double draw = uniform01(replicateSeed + "|q|" + profileId + "|" + mainReq.key() + "|" + groupReq.key() + "|" + attemptNumOnMain + "|" + i);
-            draws.add(draw);
-            answersOut.put(itemId, draw < prob ? "A" : "B");
-        }
         Map<String, Object> hidden = new LinkedHashMap<>();
+        if (params.poolSize() == 0) {
+            // Registered model: a fresh two-option paper every attempt; only correctness matters to the evaluator.
+            for (int i = 0; i < 2; i++) {
+                UUID itemId = uuid(drawPrefix + i);
+                items.add(new Candidate(itemId, domainReq, "OUT-1", false, "Assessment question " + (i + 1) + " for " + groupReq.key(),
+                        List.of(new RuleAssessment.Option("A", "Correct"), new RuleAssessment.Option("B", "Incorrect")), "A",
+                        "c".repeat(64), "m".repeat(64)));
+                double draw = uniform01(replicateSeed + "|q|" + drawPrefix + i);
+                draws.add(draw);
+                answersOut.put(itemId, draw < prob ? "A" : "B");
+            }
+        } else {
+            // Finite bank: two distinct questions of poolSize per skill-knowledge level, repeatable across attempts.
+            int pool = params.poolSize();
+            int first = (int) Math.floor(uniform01(replicateSeed + "|pool|" + drawPrefix + 0) * pool);
+            int other = (int) Math.floor(uniform01(replicateSeed + "|pool|" + drawPrefix + 1) * (pool - 1));
+            int[] indices = {first, other >= first ? other + 1 : other};
+            List<RuleAssessment.Option> options = new ArrayList<>(OPTION_COUNT);
+            options.add(new RuleAssessment.Option("A", "Correct"));
+            for (int o = 1; o < OPTION_COUNT; o++) options.add(new RuleAssessment.Option(String.valueOf((char) ('A' + o)), "Incorrect " + o));
+            List<String> itemKeys = new ArrayList<>(2);
+            List<Integer> excludedCounts = new ArrayList<>(2);
+            for (int i = 0; i < 2; i++) {
+                String itemKey = groupReq.key() + "#" + indices[i];
+                UUID itemId = uuid(profileId + "|pool|" + itemKey);
+                items.add(new Candidate(itemId, domainReq, "OUT-1", false, "Bank question " + indices[i] + " for " + groupReq.key(),
+                        options, "A", "c".repeat(64), "m".repeat(64)));
+                Set<String> excluded = eliminated.getOrDefault(itemKey, Set.of());
+                int e = excluded.size();
+                // P(correct) = m(1 - slip) + (1 - m) g; without knowledge, the learner guesses among the options not
+                // excluded, so g = 1 / (options - e) once e > 0 (g = guess when nothing is excluded, as registered).
+                double guessWithMemory = e == 0 ? params.guess() : 1.0 / (OPTION_COUNT - e);
+                double probWithMemory = Math.max(0.01, Math.min(0.99,
+                        effectiveMastery * (1.0 - params.slip()) + (1.0 - effectiveMastery) * guessWithMemory));
+                double draw = uniform01(replicateSeed + "|q|" + drawPrefix + i);
+                draws.add(draw);
+                boolean correct = draw < probWithMemory;
+                String chosen = "A";
+                if (!correct) {
+                    List<String> wrong = options.stream().map(RuleAssessment.Option::id).filter(id -> !"A".equals(id) && !excluded.contains(id)).toList();
+                    if (wrong.isEmpty()) wrong = options.stream().map(RuleAssessment.Option::id).filter(id -> !"A".equals(id)).toList();
+                    chosen = wrong.get((int) Math.floor(uniform01(replicateSeed + "|pick|" + drawPrefix + i) * wrong.size()));
+                }
+                answersOut.put(itemId, chosen);
+                answeredOut.add(new AnsweredItem(groupId, role, itemKey, chosen, correct && !(draw < prob)));
+                itemKeys.add(itemKey);
+                excludedCounts.add(e);
+            }
+            hidden.put("poolItems", itemKeys);
+            hidden.put("excludedOptions", excludedCounts);
+        }
         hidden.put("requirement", groupReq.key());
         hidden.put("role", role.name());
         hidden.put("z", zGroup);
@@ -822,7 +989,6 @@ public final class Rq3SimulationRunner {
         hidden.put("correctProbability", prob);
         hidden.put("draws", draws);
         hiddenOut.add(hidden);
-        UUID groupId = uuid(profileId + "|grp|" + mainReq.key() + "|" + groupReq.key() + "|" + attemptNumOnMain);
         return new Group(groupId, domainReq, role, rule, items);
     }
 
@@ -867,7 +1033,8 @@ public final class Rq3SimulationRunner {
                 p -> p.unachievedPrerequisiteCount() > 0 ? "HAS_UNACHIEVED_PREREQUISITES" : "ALL_PREREQUISITES_ALREADY_ACHIEVED");
 
         List<SensitivityRow> sensitivityGrid = new ArrayList<>();
-        sensitivityGrid.add(sensitivityRow("Primary (η=0.20, λ=0.50, assessment cost 1, budget 40)", primaryParams, profileSummaries, baseSeed));
+        String horizon = primaryParams.untilCompletion() ? "until completion, safety cap " + primaryParams.budget() : "budget " + primaryParams.budget();
+        sensitivityGrid.add(sensitivityRow("Primary (η=0.20, λ=0.50, assessment cost 1, " + horizon + ")", primaryParams, profileSummaries, baseSeed));
         if (sensitivity) {
             Object[][] grid = {
                     {"Slower learning (η=0.10)", primaryParams.with(0.10, primaryParams.lambda(), primaryParams.budget(), primaryParams.assessmentCost(), false)},
@@ -882,12 +1049,43 @@ public final class Rq3SimulationRunner {
             };
             for (Object[] row : grid) {
                 SimParams sp = (SimParams) row[1];
+                // Horizon rows have no meaning when the run continues until completion.
+                if (primaryParams.untilCompletion() && sp.budget() != primaryParams.budget()) continue;
                 sensitivityGrid.add(sensitivityRow((String) row[0], sp, evaluateProfiles(baseSeed, replicates, sp, EventSink.NONE, new LinkedHashMap<>()), baseSeed));
             }
         }
 
+        CompletionAnalysis completion = null;
+        if (primaryParams.untilCompletion()) {
+            List<CompletionSensitivityRow> memoryRows = new ArrayList<>();
+            if (sensitivity) {
+                for (int pool : new int[]{2, SEEDED_POOL_SIZE, 6}) {
+                    for (double memory : new double[]{0.3, 0.6}) {
+                        SimParams sp = primaryParams.withExamMemory(pool, memory);
+                        Map<String, List<List<PolicySingleRun>>> rowRuns = new LinkedHashMap<>();
+                        evaluateProfiles(baseSeed, replicates, sp, EventSink.NONE, rowRuns);
+                        String label = "Exam memory (pool " + pool + (pool == SEEDED_POOL_SIZE ? " = seeded bank" : "") + ", μ=" + memory + ")";
+                        memoryRows.add(new CompletionSensitivityRow(label, pool, memory, completionOutcomes(rowRuns), stepHeadToHead(rowRuns, baseSeed, null)));
+                    }
+                }
+            }
+            List<CompletionStratum> completionByRole = new ArrayList<>();
+            for (String level : List.of("Junior", "Middle", "Senior")) {
+                List<Integer> indices = new ArrayList<>();
+                for (int i = 0; i < profiles.size(); i++) if (level.equals(profiles.get(i).roleLevel())) indices.add(i);
+                if (indices.isEmpty()) continue;
+                Map<String, List<List<PolicySingleRun>>> sub = new LinkedHashMap<>();
+                runs.forEach((policy, byProfile) -> sub.put(policy, indices.stream().map(byProfile::get).toList()));
+                completionByRole.add(new CompletionStratum(level, indices.size(), completionOutcomes(sub), stepHeadToHead(sub, baseSeed, level)));
+            }
+            completion = new CompletionAnalysis(primaryParams.budget(), OPTION_COUNT, HOURS_PER_RETAKE, STEP_TIE_TOLERANCE,
+                    "distinct assigned modules + retakes", completionOutcomes(runs), stepHeadToHead(runs, baseSeed, null),
+                    completionByRole, memoryRows);
+        }
+
         return new ExperimentReport(
-                EXPERIMENT_ID, baseSeed, replicates, profiles.size(), primaryParams.budget(), checkpoints, primaryParams,
+                primaryParams.untilCompletion() ? COMPLETION_EXPERIMENT_ID : EXPERIMENT_ID,
+                baseSeed, replicates, profiles.size(), primaryParams.budget(), checkpoints, primaryParams,
                 "A0 applies RequirementPathwayRecalculationService.supplement; all policies refresh through "
                         + "RequirementPathwayGenerationService.step + RequirementPathwayPlanningService.refreshedStep and are scored by "
                         + "RuleAssessment.score + RuleAssessmentDecision.decide. Isolated snapshots replace the JPA/graph stores.",
@@ -899,7 +1097,64 @@ public final class Rq3SimulationRunner {
                 mean(profileSummaries, ProfileSummary::s0MeanLearningActions), mean(profileSummaries, ProfileSummary::a0MeanLearningActions), mean(profileSummaries, ProfileSummary::s1MeanLearningActions),
                 mean(profileSummaries, ProfileSummary::s0MeanAssessments), mean(profileSummaries, ProfileSummary::a0MeanAssessments), mean(profileSummaries, ProfileSummary::s1MeanAssessments),
                 mean(profileSummaries, ProfileSummary::a0MeanSupplements),
-                secondary, paired, byRole, byGap, byHistory, byPrereqExposure, sensitivityGrid, profileSummaries);
+                secondary, paired, byRole, byGap, byHistory, byPrereqExposure, sensitivityGrid, profileSummaries, completion);
+    }
+
+    private static List<CompletionOutcomes> completionOutcomes(Map<String, List<List<PolicySingleRun>>> runs) {
+        return POLICIES.stream().map(policy -> completionOutcomes(policy, runs.get(policy).stream().flatMap(List::stream).toList())).toList();
+    }
+
+    static CompletionOutcomes completionOutcomes(String policy, List<PolicySingleRun> all) {
+        int n = all.size();
+        int completed = (int) all.stream().filter(PolicySingleRun::pathwayReleased).count();
+        int capped = (int) all.stream().filter(r -> "SAFETY_CAP_REACHED".equals(r.stopReason()) || "BUDGET_EXHAUSTED".equals(r.stopReason())).count();
+        int blocked = n - completed - capped;
+        int[] steps = all.stream().mapToInt(PolicySingleRun::totalSteps).sorted().toArray();
+        long totalRetakes = all.stream().mapToLong(PolicySingleRun::retakes).sum();
+        long totalSteps = Arrays.stream(steps).asLongStream().sum();
+        int viaElimination = all.stream().mapToInt(PolicySingleRun::passesViaElimination).sum();
+        return new CompletionOutcomes(policy, n, completed, capped, blocked,
+                round4(all.stream().mapToInt(PolicySingleRun::distinctAssignedModules).average().orElse(0)),
+                round4(all.stream().mapToInt(PolicySingleRun::retakes).average().orElse(0)),
+                round4(Arrays.stream(steps).average().orElse(0)),
+                round4(quantile(steps, 0.5)),
+                round4(quantile(steps, 0.9)),
+                totalSteps == 0 ? 0 : round4(totalRetakes / (double) totalSteps),
+                round4(all.stream().mapToInt(PolicySingleRun::retakes).average().orElse(0) * HOURS_PER_RETAKE),
+                round4(all.stream().mapToDouble(PolicySingleRun::budgetUsed).average().orElse(0)),
+                viaElimination,
+                n == 0 ? 0 : round4(viaElimination / (double) n),
+                round4(all.stream().mapToDouble(PolicySingleRun::finalTargetDistance).average().orElse(0)),
+                round4(all.stream().mapToDouble(PolicySingleRun::trueTargetDistance).average().orElse(0)));
+    }
+
+    /** Linear-interpolated quantile of an ascending array. */
+    static double quantile(int[] sorted, double p) {
+        if (sorted.length == 0) return 0;
+        double pos = p * (sorted.length - 1);
+        int lo = (int) Math.floor(pos), hi = (int) Math.ceil(pos);
+        return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+    }
+
+    private static List<StepHeadToHead> stepHeadToHead(Map<String, List<List<PolicySingleRun>>> runs, long baseSeed, String stratum) {
+        long seedOffset = stratum == null ? 0 : stratum.hashCode();
+        return List.of(
+                stepHeadToHead("A0 vs S0", runs.get("A0"), runs.get("S0"), baseSeed + 31 + seedOffset),
+                stepHeadToHead("A0 vs S1", runs.get("A0"), runs.get("S1"), baseSeed + 37 + seedOffset));
+    }
+
+    static StepHeadToHead stepHeadToHead(String label, List<List<PolicySingleRun>> a0, List<List<PolicySingleRun>> other, long seed) {
+        double[] deltas = new double[a0.size()];
+        int wins = 0, ties = 0, losses = 0;
+        for (int p = 0; p < a0.size(); p++) {
+            double a = a0.get(p).stream().mapToInt(PolicySingleRun::totalSteps).average().orElse(0);
+            double o = other.get(p).stream().mapToInt(PolicySingleRun::totalSteps).average().orElse(0);
+            deltas[p] = o - a;
+            if (Math.abs(deltas[p]) < STEP_TIE_TOLERANCE) ties++;
+            else if (deltas[p] > 0) wins++;
+            else losses++;
+        }
+        return new StepHeadToHead(label, wins, ties, losses, STEP_TIE_TOLERANCE, bootstrap(deltas, seed, 10000));
     }
 
     private static double mean(List<ProfileSummary> rows, java.util.function.ToDoubleFunction<ProfileSummary> f) {
@@ -1124,29 +1379,38 @@ public final class Rq3SimulationRunner {
     /**
      * Writes {@code documents/research/results/rq3/<RUN_ID>/}: report.json, events.jsonl.gz (policy-facing),
      * hidden-state.jsonl.gz (evaluator only), run-manifest.json and SHA256SUMS.txt; then copies the report to the
-     * frontend fixture. Usage: {@code Rq3SimulationRunner [repoRoot] [gitCommit]}.
+     * frontend fixture. Usage: {@code Rq3SimulationRunner [repoRoot] [gitCommit] [until-completion]}. The optional third
+     * argument writes the until-completion secondary analysis to {@link #COMPLETION_RUN_ID} instead and leaves the
+     * registered run and its frontend fixture untouched.
      */
     public static void main(String[] args) throws Exception {
         Path repoRoot = args.length > 0 ? Path.of(args[0]).toAbsolutePath().normalize() : Path.of(".").toAbsolutePath().normalize();
         if (repoRoot.endsWith("backend")) repoRoot = repoRoot.getParent();
         String commit = args.length > 1 ? args[1] : "unknown";
+        boolean untilCompletion = args.length > 2 && "until-completion".equals(args[2]);
+        String runId = untilCompletion ? COMPLETION_RUN_ID : RUN_ID;
+        SimParams params = untilCompletion ? SimParams.untilCompletionDefaults() : SimParams.defaults();
         Rq3SimulationRunner runner = fromWorkspace(repoRoot);
-        Path outDir = repoRoot.resolve("documents/research/results/rq3/" + RUN_ID);
+        Path outDir = repoRoot.resolve("documents/research/results/rq3/" + runId);
         Files.createDirectories(outDir);
         ObjectMapper mapper = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
         long started = System.nanoTime();
         ExperimentReport report;
         long policyEvents, hiddenEvents;
         try (GzipJsonlSink sink = new GzipJsonlSink(outDir.resolve("events.jsonl.gz"), outDir.resolve("hidden-state.jsonl.gz"))) {
-            report = runner.runFullExperiment(BASE_SEED, DEFAULT_REPLICATES, SimParams.defaults(), sink, true);
+            report = runner.runFullExperiment(BASE_SEED, DEFAULT_REPLICATES, params, sink, true);
             policyEvents = sink.policyEvents;
             hiddenEvents = sink.hiddenEvents;
         }
         String json = mapper.writeValueAsString(report) + "\n";
         Files.writeString(outDir.resolve("report.json"), json);
         Map<String, Object> manifest = new LinkedHashMap<>();
-        manifest.put("runId", RUN_ID);
-        manifest.put("experimentId", EXPERIMENT_ID);
+        manifest.put("runId", runId);
+        manifest.put("experimentId", report.experimentId());
+        if (untilCompletion) {
+            manifest.put("analysis", "Secondary: same inputs and learner model as " + RUN_ID + ", run until pathway release "
+                    + "(safety cap " + COMPLETION_SAFETY_CAP + " activity units), plus exam-memory sensitivity rows");
+        }
         manifest.put("generatedAt", Instant.now().toString());
         manifest.put("gitCommit", commit);
         manifest.put("gitWorkingTree", "uncommitted changes may be present; engineSourceSha256 identifies the exact sources");
@@ -1154,7 +1418,7 @@ public final class Rq3SimulationRunner {
         manifest.put("baseSeed", BASE_SEED);
         manifest.put("replicates", DEFAULT_REPLICATES);
         manifest.put("profiles", runner.profiles().size());
-        manifest.put("primaryParameters", SimParams.defaults());
+        manifest.put("primaryParameters", params);
         manifest.put("policyEvents", policyEvents);
         manifest.put("hiddenStateEvents", hiddenEvents);
         manifest.put("eventLogScope", "primary configuration only; sensitivity rows are summarized in report.json");
@@ -1168,9 +1432,11 @@ public final class Rq3SimulationRunner {
             sums.append(sha256File(outDir.resolve(file))).append("  ").append(file).append('\n');
         }
         Files.writeString(outDir.resolve("SHA256SUMS.txt"), sums.toString());
-        Path fixture = repoRoot.resolve("frontend/public/fixtures/rq3-samples/" + EXPERIMENT_ID + ".json");
-        Files.createDirectories(fixture.getParent());
-        Files.writeString(fixture, json);
-        System.out.println("Wrote RQ3 run " + RUN_ID + " to " + outDir + " (" + policyEvents + " policy events, " + hiddenEvents + " hidden events)");
+        if (!untilCompletion) {
+            Path fixture = repoRoot.resolve("frontend/public/fixtures/rq3-samples/" + EXPERIMENT_ID + ".json");
+            Files.createDirectories(fixture.getParent());
+            Files.writeString(fixture, json);
+        }
+        System.out.println("Wrote RQ3 run " + runId + " to " + outDir + " (" + policyEvents + " policy events, " + hiddenEvents + " hidden events)");
     }
 }
