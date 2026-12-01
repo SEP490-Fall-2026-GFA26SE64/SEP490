@@ -1,6 +1,6 @@
 # Target Role Flow Index & Detailed Test Case Specifications (Report 5)
 
-This document is the authoritative test specification and cross-reference index for all **22 committed automated test cases** (20 feature tests across 10 core functions, 1 end-to-end workflow test, and 1 state transition test) tracked in [`Report5_Test Report(2).xlsx`](../../Report5_Test%20Report(2).xlsx) for the Target Role Authoring, Competency Ontology, and Knowledge Graph workflows.
+This document is the authoritative test specification and cross-reference index for all **22 committed automated test cases** (20 feature tests across 4 feature sheets, 1 end-to-end workflow test, and 1 state transition test) tracked in [`Report5_Test Report(1).xlsx`](../../Report5_Test%20Report(1).xlsx) for the Target Role Authoring, Competency Ontology, and Knowledge Graph workflows.
 
 ---
 
@@ -16,22 +16,19 @@ This document is the authoritative test specification and cross-reference index 
 
 ---
 
-## 1. Quick Navigation: The 10 Functions & 20 Feature Test Cases
+## 1. Quick Navigation: The 20 Feature Test Cases (Report 5)
 
-| No | Function Name | Excel Sheet Name | Test Case ID | Test Case Title | Primary Actor & URL Route |
+| No | Feature / Function Group | Excel Sheet Name | Test Case ID | Test Case Title | Primary Actor & URL Route |
 |:--:|:---|:---|:---:|:---|:---|
-| **1** | **Competencies Management** | `Competencies management` | `TC-WF02-F01`<br>`TC-WF02-F02`<br>`TC-WF02-F03`<br>`TC-WF02-F04` | • Create, view, and update a competency with valid fields<br>• Validation on duplicate code and empty required fields<br>• Search competencies by keyword & inspect member skills<br>• Deletion integrity & cascade protection | L&D Manager / Expert<br>`/workspace/{slug}/expert/ontology` |
-| **2** | **Manage Micro-Skills & Taxonomy** | `Micro-skills management` | `TC-WF02-F05`<br>`TC-WF02-F06`<br>`TC-WF02-F07` | • Create, filter, and update micro-skills with parent competency<br>• Validation on duplicate micro-skill code and blank fields<br>• Micro-skill deletion protection when referenced by Target Roles | L&D Manager / Expert<br>`/workspace/{slug}/expert/ontology` |
-| **3** | **Directed Skill Prerequisites** | `Micro-skills management` | `TC-WF02-F08`<br>`TC-WF02-F09` | • Create directed skill prerequisite edge with paired knowledge levels<br>• Enforce DAG cycle detection (add/reverse), self-reference & ownership protection | L&D Manager / Expert<br>`/workspace/{slug}/expert/ontology` |
-| **4** | **Create Target Role Draft & Expert Assignment** | `Target roles management` | `TC-WF02-F10`<br>`TC-WF02-F11` | • Create/Stage Target Role draft with mastery hierarchy, single active revision rule & assign Expert<br>• Strict department scoping for selectable Job Positions | L&D Manager<br>`/workspace/{slug}/ld-manager/roles` |
-| **5** | **Configure Role Requirements** | `Target roles management` | `TC-WF02-F12`<br>`TC-WF02-F13` | • Expert maps micro-skills & knowledge levels per role level (`SENT` role)<br>• Validation requires knowledge level & blocks duplicate skills | Domain Expert<br>`/workspace/{slug}/expert/roles` |
-| **6** | **Role Review, Revision & Publishing** | `Target roles management` | `TC-WF02-F14`<br>`TC-WF02-F15` | • L&D review loop with actionable revision feedback & resubmit<br>• L&D publishes role (immutable) & spawns successor draft v1.1 | L&D Manager & Expert<br>`/workspace/{slug}/ld-manager/roles` |
-| **7** | **Unpublish Target Role** | `Target roles management` | `TC-WF02-F16` | • L&D unpublishes role; enforce RBAC restrictions on Expert | L&D Manager<br>`/workspace/{slug}/ld-manager/roles` |
-| **8** | **Browse Published Roles** | `Target roles management` | `TC-WF02-F17` | • Employee browses published roles; unapproved (`DRAFT`, `STAGED`, `SENT`, `SUBMITTED`, `REJECTED`, `UNPUBLISHED`) roles stay hidden | Employee<br>`/workspace/{slug}/employee/target-roles` |
-| **9** | **Interactive Knowledge Graph** | `Ontology Graph` | `TC-WF02-F18` | • Graph canvas initialization, entity palette & hierarchical expansion | Expert / L&D Manager<br>`/workspace/{slug}/expert/ontology` |
-| **10** | **Interactive Edge Linking & Canvas Operations** | `Ontology Graph` | `TC-WF02-F19`<br>`TC-WF02-F20` | • Connect nodes with `[:HAS_SKILL_PREREQUISITE]` synced to Neo4j<br>• Entity search highlight, Node Inspector & clean canvas reset | Expert / L&D Manager<br>`/workspace/{slug}/expert/ontology` |
-| **11** | **End-to-End Target Role Lifecycle** | `Target roles management` / BM04 Table 11 (`DS-02a`) | `TC-WF02-E2E01` | • DS-02a Main Flow: Role onboarding/assignment, Excel ontology import, graph prerequisite DAG modifications, multi-level micro-skill configuration, approval & publication | L&D Manager, Expert, Employee<br>`/ld-manager/roles`, `/expert/roles`, `/employee/target-roles` |
-| **12** | **Target Role Lifecycle State Transitions** | `Target roles management` / BM04 Table 11 (`DS-02b`, `DS-02c`) | `TC-WF02-ST01` | • 7 lifecycle states: `DRAFT / STAGED -> SENT -> SUBMITTED -> REJECTED -> SUBMITTED -> PUBLISHED -> UNPUBLISHED`<br>• Enforces alternative revision loop (`DS-02b`), `STAGED` deletion protection, immutability & referential integrity (`DS-02c`) | L&D Manager, Expert, Employee<br>`/ld-manager/roles`, `/expert/roles`, `/employee/target-roles` |
+| **1** | **Competencies Management** | `Competencies management` | `TC-WF02-F01`<br>`TC-WF02-F02`<br>`TC-WF02-F03`<br>`TC-WF02-F04` | • Verify creating a competency successfully with valid required fields<br>• Verify editing a competency successfully with valid required fields<br>• Verify searching competencies by keyword in the Competency page<br>• Verify deleting a competency with deletion integrity rules | Domain Expert<br>`/workspace/{slug}/expert/ontology` |
+| **2** | **Micro-Skills Management** | `Micro-skills management` | `TC-WF02-F05`<br>`TC-WF02-F06`<br>`TC-WF02-F07`<br>`TC-WF02-F08` | • Verify creating a micro-skill with parent competency<br>• Verify updating a micro-skill with parent competency<br>• Verify deleting a micro-skill with parent competency with deletion protection when skill is referenced by Target Roles<br>• Verify searching micro-skills by keyword in the Micro-Skill page | Domain Expert<br>`/workspace/{slug}/expert/ontology` |
+| **3** | **Skill Prerequisites Management** | `Micro-skills management` | `TC-WF02-F09` | • Verify creating directed skill prerequisite edge with required knowledge levels | Domain Expert<br>`/workspace/{slug}/expert/ontology` |
+| **4** | **Role Management (Create & Edit)** | `Target roles management` | `TC-WF02-F10`<br>`TC-WF02-F11` | • Verify L&D Manager creates Role and assigns Domain Expert<br>• Verify L&D Manager edits existing Role with the DRAFT/STAGED status | L&D Manager<br>`/workspace/{slug}/ld-manager/roles` |
+| **5** | **Role Configuration & Review Loop** | `Target roles management` | `TC-WF02-F12`<br>`TC-WF02-F13`<br>`TC-WF02-F14` | • Verify Expert configures role with competencies and micro-skills and required knowledge levels per role level<br>• Verify L&D Manager review with revision feedback<br>• Verify Expert reconfigures Role with the REJECTED status | Domain Expert & L&D Manager<br>`/workspace/{slug}/expert/roles`<br>`/workspace/{slug}/ld-manager/roles` |
+| **6** | **Role Publication, Unpublish & Versioning** | `Target roles management` | `TC-WF02-F15`<br>`TC-WF02-F16`<br>`TC-WF02-F17` | • Verify L&D Manager publishes approved role<br>• Verify L&D Manager unpublishes approved role<br>• Verify L&D Manager and Domain Expert can create successor/next version draft of PUBLISHED/UNPUBLISHED role | L&D Manager & Domain Expert<br>`/workspace/{slug}/ld-manager/roles`<br>`/workspace/{slug}/expert/roles` |
+| **7** | **Interact Knowledge Graph** | `Ontology Graph` | `TC-WF02-F18`<br>`TC-WF02-F19`<br>`TC-WF02-F20` | • Verify viewing graph with existing competencies and micro-skills<br>• Verify linking two micro-skills with directed prerequisite relationship on canvas<br>• Verify linking competency with micro-skill on canvas | Domain Expert<br>`/workspace/{slug}/expert/ontology` |
+| **8** | **End-to-End Target Role Lifecycle** | `WF-02` ([`Report5_Test Report(1).xlsx`](../../Report5_Test%20Report(1).xlsx)) | `TC-WF02-F21` (`TC-WF02-E2E01`) | • End-to-End Target Role flow from Create Target Role to Publish Target Role | L&D Manager, Expert, Employee<br>`/ld-manager/roles`, `/expert/roles`, `/employee/target-roles` |
+| **9** | **Target Role Lifecycle State Transitions** | `WF-02` ([`Report5_Test Report(1).xlsx`](../../Report5_Test%20Report(1).xlsx)) | `TC-WF02-F22`–`TC-WF02-F30` (`TC-WF02-ST01`) | • `F22`: `DRAFT → DRAFT`<br>• `F23`: `DRAFT → SENT`<br>• `F24`: `STAGED → SENT`<br>• `F25`: `SENT → SUBMITTED`<br>• `F26`: `SUBMITTED → REJECTED`<br>• `F27`: `REJECTED → SUBMITTED`<br>• `F28`: `SUBMITTED → PUBLISHED`<br>• `F29`: `PUBLISHED → UNPUBLISHED`<br>• `F30`: `PUBLISHED/UNPUBLISHED → DRAFT` | L&D Manager, Expert, Employee<br>`/ld-manager/roles`, `/expert/roles`, `/employee/target-roles` |
 
 ---
 
@@ -51,473 +48,603 @@ Tests execute against the running Docker Compose environment (`compose.dev.yml`)
 
 `
 ================================================================================
-FUNCTION 1: COMPETENCIES MANAGEMENT
+FEATURE 1: COMPETENCIES MANAGEMENT
 Sheet Name: Competencies management
-Target Portal: /workspace/{slug}/manager/ontology (Competencies Tab)
+Target Portal: /workspace/{slug}/expert/ontology (Competencies Tab)
 ================================================================================
 `
 
-### TC-WF02-F01: Verify creating, viewing, and updating a competency successfully with valid required fields
+### TC-WF02-F01: Verify creating a competency successfully with valid required fields
 - **Test Case ID:** TC-WF02-F01
 - **Feature / Function:** Competencies Management
-- **Excel Sheet:** Competencies management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Excel Sheet:** Competencies management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
-  1. User is authenticated as Expert or L&D Manager.
+  1. User is authenticated as Expert.
   2. Organization workspace is active.
 - **Step-by-Step Procedure:**
-  1. Log in as Domain Expert or L&D Manager.
+  1. Log in as Domain Expert.
   2. Navigate to "Competencies" tab on Ontology page.
-  3. Click "+ Create Competency", enter Code (e.g. COMP-AI-01), Name (e.g. Deep Learning), Description, and Domain classification.
+  3. Click "Create", enter Code, Name, Description.
   4. Click "Create Competency" submit button.
-  5. In the competency table, verify the new competency appears, then click "Edit".
-  6. Update Name/Description and save changes.
 - **Expected Results:**
-  1. Modal closes and success toast "Competency Created" appears.
-  2. The new competency appears in the catalog with code, name, and domain.
-  3. Edit modal saves updates successfully without errors.
-- **Source / UI Implementation:** CompetencyOntologyPage.tsx (isCreateCompModalOpen, editingCompetency)
+  1. Modal closes and success toast "Competency Created" ("Registered {code}...") appears.
+  2. The new competency appears in the catalog with code, name, and department/job position.
+  3. Edit modal saves updates and displays success toast "Competency Updated".
+- **Source / UI Implementation:** CompetencyOntologyPage.tsx (isCompetencyModalOpen, handleSaveCompetency)
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-### TC-WF02-F02: Verify validation when creating competency with duplicate Code or empty required fields
+### TC-WF02-F02: Verify editing a competency successfully with valid required fields
 - **Test Case ID:** TC-WF02-F02
 - **Feature / Function:** Competencies Management
-- **Excel Sheet:** Competencies management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Excel Sheet:** Competencies management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
-  1. Create Competency modal is open.
+  1. Edit Competency modal is open.
   2. At least one competency already exists in database.
 - **Step-by-Step Procedure:**
-  1. Click "+ Create Competency" button.
-  2. Leave Name or Code field blank and click "Create Competency".
-  3. Enter an existing Code (e.g. COMP-AI-01) with a new Name.
-  4. Click "Create Competency".
+  1. Log in as Domain Expert.
+  2. Navigate to "Competencies" tab on Ontology page.
+  3. Click "Edit" on existing competency, enter Code, Name, Description.
+  4. Click "Save Competency" submit button.
 - **Expected Results:**
-  1. Blank required fields display inline validation errors ("Code is required", "Name is required").
-  2. Duplicate code triggers error: "Competency code already exists."
-  3. Submission is blocked and no duplicate record is created.
+  1. Modal closes and success toast "Competency Updated" appears.
+  2. The newly updated competency appears in the catalog with code, name, and department/job position.
 - **Source / UI Implementation:** CompetencyOntologyPage.tsx (handleSaveCompetency)
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-### TC-WF02-F03: Verify searching competencies by keyword and viewing member micro-skills
+### TC-WF02-F03: Verify searching competencies by keyword in the Competency page
 - **Test Case ID:** TC-WF02-F03
 - **Feature / Function:** Competencies Management
-- **Excel Sheet:** Competencies management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Excel Sheet:** Competencies management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
   1. Multiple competencies exist in the catalog.
 - **Step-by-Step Procedure:**
-  1. Navigate to Competencies catalog.
-  2. In the search input, type a keyword (e.g. "Architecture" or "COMP-ARCH").
+  1. Navigate to Competencies Page.
+  2. In the search input, type a keyword in the searchbar.
   3. Inspect filtered results list.
   4. Click on a competency row or "View Details" to open competency overview.
 - **Expected Results:**
   1. Table dynamically filters and displays only matching competencies.
-  2. Details modal opens displaying full description, domain classification, and list of associated micro-skills.
+  2. Details modal opens displaying full description, department/job position metadata, and "MEMBER MICRO-SKILLS" list.
 - **Source / UI Implementation:** CompetencyOntologyPage.tsx (compSearchQuery, viewingCompetency)
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-### TC-WF02-F04: Verify deletion integrity rules when deleting a competency
+### TC-WF02-F04: Verify deleting a competency with deletion integrity rules
 - **Test Case ID:** TC-WF02-F04
 - **Feature / Function:** Competencies Management
-- **Excel Sheet:** Competencies management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Excel Sheet:** Competencies management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
-  1. User is authenticated as L&D Manager.
+  1. User is authenticated as Expert.
   2. Test competencies (isolated and linked) exist.
 - **Step-by-Step Procedure:**
   1. Select an unused/isolated competency and click "Delete".
   2. Confirm deletion in prompt -> competency is removed.
   3. Select a competency that has active child micro-skills assigned and attempt to delete.
 - **Expected Results:**
-  1. Isolated unused competency is deleted cleanly from catalog and Neo4j graph.
-  2. Competency with active micro-skills triggers rejection: cannot delete while child micro-skills are referenced.
-- **Source / UI Implementation:** CompetencyOntologyPage.tsx (handleDeleteCompetency)
+  1. Isolated unused competency is deleted cleanly from catalog and Neo4j graph with toast "Competency Deleted" ("Successfully removed {code}").
+  2. Competency with active micro-skills will be blocked and show an error toast "Cannot Delete Competency".
+- **Source / UI Implementation:** CompetencyOntologyPage.tsx (handleDeleteCompetency) & CompetencyService.java
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
 `
 ================================================================================
-FUNCTION 2: MANAGE MICRO-SKILLS & TAXONOMY
+FEATURE 2: MICRO-SKILLS & SKILL PREREQUISITES MANAGEMENT
 Sheet Name: Micro-skills management
-Target Portal: /workspace/{slug}/manager/ontology (Micro-skills Tab)
+Target Portal: /workspace/{slug}/expert/ontology (Micro-skills & Skill Prerequisites Tabs)
 ================================================================================
 `
 
-### TC-WF02-F05: Verify creating, filtering, and updating a micro-skill with parent competency
+### TC-WF02-F05: Verify creating a micro-skill with parent competency
 - **Test Case ID:** TC-WF02-F05
-- **Feature / Function:** Manage Micro-Skills & Taxonomy
-- **Excel Sheet:** Micro-skills management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Feature / Function:** Micro-Skills Management
+- **Excel Sheet:** Micro-skills management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
-  1. User is authenticated as Expert/Manager.
+  1. User is authenticated as Expert.
   2. At least one Competency exists.
 - **Step-by-Step Procedure:**
-  1. Log in as Domain Expert or L&D Manager and open Micro-skills tab.
-  2. Click "+ Create Micro-skill", enter Code (e.g. MS-PY-001), Name (e.g. Python Core), Description, and select Parent Competency and select ways to verify passing condition for each knowledge level.
+  1. Log in as Domain Expert and open Micro-skill tab.
+  2. Click "+ Create Micro-skill", enter Code, Name, Description, and select Parent Competency and select ways to verify passing condition for each knowledge level.
   3. Click "Create Micro-skill".
-  4. Filter table by Parent Competency dropdown.
-  5. Click "Edit", modify description, and save.
 - **Expected Results:**
-  1. Modal closes and success toast appears.
+  1. Modal closes and success toast "Micro-skill Created" ("Registered {code}") appears.
   2. The new skill appears with ACTIVE badge under selected competency.
-  3. Competency filter correctly filters down to this skill.
-  4. Updates persist successfully.
-- **Source / UI Implementation:** CompetencyOntologyPage.tsx (handleSaveMicroSkill, selectedCompFilter)
+- **Source / UI Implementation:** CompetencyOntologyPage.tsx (handleSaveSkill) & MicroSkillService.java
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-### TC-WF02-F06: Verify validation on duplicate code and blank required fields for micro-skills
+### TC-WF02-F06: Verify updating a micro-skill with parent competency
 - **Test Case ID:** TC-WF02-F06
-- **Feature / Function:** Manage Micro-Skills & Taxonomy
-- **Excel Sheet:** Micro-skills management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Feature / Function:** Micro-Skills Management
+- **Excel Sheet:** Micro-skills management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
-  1. Create Micro-skill modal is open.
-  2. Code MS-PY-001 already exists in catalog.
+  1. Edit Micro-skill modal is open.
+  2. A Micro-skill already exists in catalog.
 - **Step-by-Step Procedure:**
-  1. Click "+ Create Micro-skill" button.
-  2. Leave required fields blank and click submit.
-  3. Enter existing Code (e.g. MS-PY-001) with different title and click submit.
+  1. Log in as Domain Expert and open Micro-skill tab.
+  2. Click "Edit" on an existing micro-skill, modify Code, Name, Description, and select Parent Competency and select ways to verify passing condition for each knowledge level.
+  3. Click "Save Micro-skill".
 - **Expected Results:**
-  1. Inline validation errors highlight missing fields.
-  2. Duplicate code triggers error: "Micro-skill code already exists."
-  3. Submission is rejected.
-- **Source / UI Implementation:** CompetencyOntologyPage.tsx (handleSaveMicroSkill)
+  1. Modal closes and success toast "Micro-skill Updated" ("Saved changes to {code}") appears.
+  2. The newly updated skill appears with ACTIVE badge under selected competency.
+- **Source / UI Implementation:** CompetencyOntologyPage.tsx (handleSaveSkill) & MicroSkillService.java
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-### TC-WF02-F07: Verify micro-skill deletion protection when skill is referenced by Target Roles
+### TC-WF02-F07: Verify deleting a micro-skill with parent competency with deletion protection when skill is referenced by Target Roles
 - **Test Case ID:** TC-WF02-F07
-- **Feature / Function:** Manage Micro-Skills & Taxonomy
-- **Excel Sheet:** Micro-skills management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Feature / Function:** Micro-Skills Management
+- **Excel Sheet:** Micro-skills management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
   1. One unassigned skill and one assigned skill exist in organization.
 - **Step-by-Step Procedure:**
   1. Identify an unassigned micro-skill and confirm deletion -> deletion succeeds.
   2. Identify a micro-skill actively mapped to a Target Role level and attempt deletion.
 - **Expected Results:**
-  1. Unassigned skill is deleted and removed from ontology catalog.
-  2. In-use skill deletion is blocked with error: "Cannot delete micro-skill: Skill is currently required by active Target Role(s)."
-- **Source / UI Implementation:** TargetRoleAndMicroSkillNeo4jIntegrationTest.java
+  1. Unassigned skill is deleted from ontology catalog with toast "Micro-skill Deleted" ("Successfully deleted {code}").
+  2. In-use skill deletion is blocked with destructive toast "Cannot Delete Micro-skill": "Cannot delete micro-skill {code} because it is currently referenced by {n} active role requirements, prerequisites, or module outcomes."
+- **Source / UI Implementation:** CompetencyOntologyPage.tsx (handleDeleteSkill) & MicroSkillService.java
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-`
-================================================================================
-FUNCTION 3: DIRECTED SKILL PREREQUISITES
-Sheet Name: Micro-skills management
-Target Portal: /workspace/{slug}/manager/ontology (Prerequisites Tab)
-================================================================================
-`
-
-### TC-WF02-F08: Verify creating directed skill prerequisite edge with required knowledge levels
+### TC-WF02-F08: Verify searching micro-skills by keyword in the Micro-Skill page
 - **Test Case ID:** TC-WF02-F08
-- **Feature / Function:** Directed Skill Prerequisites
-- **Excel Sheet:** Micro-skills management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Feature / Function:** Micro-Skills Management
+- **Excel Sheet:** Micro-skills management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
+- **Pre-conditions:**
+  1. Multiple micro-skills exist in the catalog.
+- **Step-by-Step Procedure:**
+  1. Navigate to Micro-Skill Page.
+  2. In the search input, type a keyword in searchbar.
+  3. Inspect filtered results list.
+  4. Click on a micro-skill row or "View Details" to open micro-skill overview.
+- **Expected Results:**
+  1. Table dynamically filters and displays only matching micro-skills.
+  2. Details modal opens displaying full information.
+- **Source / UI Implementation:** CompetencyOntologyPage.tsx (skillSearchQuery, selectedCompFilter, viewingSkill)
+- **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
+
+---
+
+### TC-WF02-F09: Verify creating directed skill prerequisite edge with required knowledge levels
+- **Test Case ID:** TC-WF02-F09
+- **Feature / Function:** Skill Prerequisites Management
+- **Excel Sheet:** Micro-skills management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
   1. Both source and target skills exist and are distinct.
 - **Step-by-Step Procedure:**
   1. Navigate to "Prerequisites" tab/section.
   2. Click "+ Add Prerequisite".
-  3. Select Dependent/Source Skill (e.g. MS-FAST-01) and Prerequisite/Target Skill (e.g. MS-PY-001).
-  4. Select paired Dependent Knowledge Level and Prerequisite Knowledge Level (Foundation, Intermediate, or Advanced; both must be provided together).
-  5. Click "Save Prerequisite".
+  3. Select Dependent/Source Skill and Prerequisite/Target Skill.
+  4. Click "Save Prerequisite".
 - **Expected Results:**
-  1. Modal closes and success toast appears.
-  2. Directed relationship `[:HAS_SKILL_PREREQUISITE]` with paired knowledge levels is stored in Neo4j.
+  1. Modal closes and success toast "Prerequisite Edge Created" appears.
+  2. Directed relationship `[:HAS_SKILL_PREREQUISITE]` is stored in Neo4j.
   3. Edge appears in prerequisites list and in interactive knowledge graph.
 - **Source / UI Implementation:** CompetencyOntologyPage.tsx (Prerequisites tab) & PrerequisiteService.java
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-### TC-WF02-F09: Verify self-referencing, circular prerequisite dependency, and duplicate/ownership protection
-- **Test Case ID:** TC-WF02-F09
-- **Feature / Function:** Directed Skill Prerequisites
-- **Excel Sheet:** Micro-skills management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
-- **Pre-conditions:**
-  1. Existing prerequisite edge A -> B exists in database.
-- **Step-by-Step Procedure:**
-  1. In Add Prerequisite modal, select same skill at the same knowledge level as both Source and Target -> attempt to save.
-  2. Given existing directed edge Skill A -> Skill B, attempt to add prerequisite Skill B -> Skill A (or reverse an edge that would form a cycle).
-  3. Attempt to create a duplicate prerequisite pair or modify a prerequisite owned by another actor.
-- **Expected Results:**
-  1. Self-reference at the same knowledge level is rejected.
-  2. Circular dependency on addition or reversal triggers graph cycle detection error and preserves the directed acyclic graph (DAG).
-  3. Duplicate or conflicting-owner prerequisite relationships are rejected.
-- **Source / UI Implementation:** PrerequisiteService.java & Neo4jPrerequisiteRepository.java (DAG cycle & ownership validation)
-- **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
-
----
-
 `
 ================================================================================
-FUNCTION 4: CREATE TARGET ROLE DRAFT & EXPERT ASSIGNMENT
+FEATURE 3: TARGET ROLES MANAGEMENT
 Sheet Name: Target roles management
-Target Portal: /workspace/{slug}/ld-manager/target-roles
+Target Portal: /workspace/{slug}/ld-manager/roles & /workspace/{slug}/expert/roles
 ================================================================================
 `
 
-### TC-WF02-F10: Verify L&D Manager creates Target Role Draft and assigns Domain Expert
+### TC-WF02-F10: Verify L&D Manager creates Role and assigns Domain Expert
 - **Test Case ID:** TC-WF02-F10
-- **Feature / Function:** Create Target Role Draft & Expert Assignment
-- **Excel Sheet:** Target roles management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Feature / Function:** Role Management
+- **Excel Sheet:** Target roles management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
   1. User is authenticated as L&D Manager.
-  2. Job Position and Expert account exist.
+  2. L&D Manager's Job Position, Department, and Expert account exist.
 - **Step-by-Step Procedure:**
-  1. Log in as L&D Manager.
-  2. Navigate to Target Roles page and click "+ Create Target Role".
-  3. Enter Code, Title, select Job Position, define Levels with durations (e.g. Senior: 6m, Middle: 4m, Junior: 3m).
-  4. Assign an eligible Domain Expert and click "Create Target Role".
+  1. Log in as L&D Manager and navigate to Roles.
+  2. Click "Create" to open the Role creation modal.
+  3. Enter Role Code, Role Title, and define Levels with durations and descriptions.
+  4. Assign an eligible Domain Expert and click "Create & Send to Expert" (or save as Draft/Staged).
 - **Expected Results:**
-  1. Role draft is created in `DRAFT` (or `STAGED`) status with defined level hierarchy (Rank 1 as Highest); attempting to create a second active draft/in-flight revision for the same role code is rejected (`409 Conflict`).
-  2. When sent to Expert (`SENT`), the assigned role appears in the assigned Expert's personal workspace queue; `STAGED` roles cannot be deleted to preserve staffing integrity.
+  1. Role is created in DRAFT / STAGED with defined level hierarchy.
+  2. Dispatched role (SENT) appears in the assigned Expert's queue.
 - **Source / UI Implementation:** TargetRolesPage.tsx & OrganizationTargetRoleApplicationService.java
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-### TC-WF02-F11: Verify L&D Manager can only select Job Positions within their assigned Department
+### TC-WF02-F11: Verify L&D Manager edits existing Role with the DRAFT/STAGED status
 - **Test Case ID:** TC-WF02-F11
-- **Feature / Function:** Create Target Role Draft & Expert Assignment
-- **Excel Sheet:** Target roles management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Feature / Function:** Role Management
+- **Excel Sheet:** Target roles management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
-  1. Multiple departments with distinct job positions exist in the system.
+  1. User is authenticated as L&D Manager.
+  2. L&D Manager's Job Position, Department, and Expert account exist.
 - **Step-by-Step Procedure:**
-  1. Open "+ Create Target Role" modal as L&D Manager.
-  2. Inspect the Job Position dropdown options.
-  3. Verify that only Job Positions belonging to the Manager's department are selectable.
+  1. Log in as L&D Manager and navigate to Roles.
+  2. Click "Edit" to open the Role edit modal.
+  3. Modify Role Code, Role Title, and define Levels with durations, descriptions.
+  4. Assign an eligible Domain Expert and click "Create & Send to Expert" (or save as Draft/Staged).
 - **Expected Results:**
-  1. Dropdown is strictly filtered to the Manager's department scope.
-  2. Job Positions from other departments are not accessible or selectable.
-- **Source / UI Implementation:** TargetRolesPage.tsx (department job position scoping)
+  1. Role is modified and keeps the status DRAFT / STAGED with defined level hierarchy.
+  2. Dispatched role (SENT) appears in the assigned Expert's queue.
+- **Source / UI Implementation:** TargetRolesPage.tsx & OrganizationTargetRoleApplicationService.java
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-`
-================================================================================
-FUNCTION 5: CONFIGURE ROLE REQUIREMENTS
-Sheet Name: Target roles management
-Target Portal: /workspace/{slug}/expert/target-roles
-================================================================================
-`
-
-### TC-WF02-F12: Verify Expert configures micro-skills and required knowledge levels per role level
+### TC-WF02-F12: Verify Expert configures role with competencies and micro-skills and required knowledge levels per role level
 - **Test Case ID:** TC-WF02-F12
-- **Feature / Function:** Configure Role Requirements
-- **Excel Sheet:** Target roles management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Feature / Function:** Role Management
+- **Excel Sheet:** Target roles management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
   1. Target role is dispatched to the Expert in `SENT` status.
 - **Step-by-Step Procedure:**
-  1. Log in as assigned Expert and open assigned role in `SENT` status (`/workspace/{slug}/expert/roles`).
-  2. Select a level tab (e.g. Senior - Rank 1).
-  3. Add Competency and micro-skills.
+  1. Log in as assigned Expert and open assigned role in SENT status.
+  2. Select a level tab.
+  3. Add Competencies and micro-skills.
   4. Select Required Knowledge Levels (Foundation, Intermediate, Advanced) for each micro-skill.
-  5. Click "Save Configuration".
+  5. Click "Save Draft" / "Submit To L&D Manager".
 - **Expected Results:**
-  1. Micro-skills are mapped to the specific level.
-  2. Neo4j creates [:REQUIRES_SKILL] edges with requiredKnowledgeLevels list.
-  3. Success toast confirms requirements saved.
-- **Source / UI Implementation:** ExpertAssignedRolesPage.tsx (handleSaveRequirements)
+  1. Adding a competency succeeds for the level; micro-skills are mapped to the specific level.
+  2. Clicking "Save Draft" persists configuration and shows toast "Draft Saved" ("Draft configuration for {title} (v{version}) saved successfully.").
+  3. Clicking "Submit To L&D Manager" persists configuration and shows toast "Configuration Submitted to L&D Manager".
+- **Source / UI Implementation:** ExpertAssignedRolesPage.tsx (handleSaveDraft, handleSubmitToManager)
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-### TC-WF02-F13: Verify validation requires knowledge level selection and blocks duplicate skill assignments
+### TC-WF02-F13: Verify L&D Manager review with revision feedback
 - **Test Case ID:** TC-WF02-F13
-- **Feature / Function:** Configure Role Requirements
-- **Excel Sheet:** Target roles management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
-- **Pre-conditions:**
-  1. Expert is on the Role Configuration matrix screen.
-- **Step-by-Step Procedure:**
-  1. In Add Micro-skill panel, select Competency and Micro-skill.
-  2. Leave all knowledge level pills unselected and attempt to assign.
-  3. Select valid level and assign skill.
-- **Expected Results:**
-  1. Unselected knowledge levels block assignment with validation notice.
-- **Source / UI Implementation:** ExpertAssignedRolesPage.tsx (knowledge level validation)
-- **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
-
----
-
-`
-================================================================================
-FUNCTION 6: ROLE REVIEW, REVISION & PUBLISHING
-Sheet Name: Target roles management
-Target Portal: /workspace/{slug}/ld-manager/target-roles
-================================================================================
-`
-
-### TC-WF02-F14: Verify L&D Manager review with revision feedback and Expert resubmission
-- **Test Case ID:** TC-WF02-F14
-- **Feature / Function:** Role Review, Revision & Publishing
-- **Excel Sheet:** Target roles management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Feature / Function:** Role Management
+- **Excel Sheet:** Target roles management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
   1. Target role is submitted by Expert.
 - **Step-by-Step Procedure:**
-  1. Expert clicks "Submit for Approval" -> role transitions to SUBMITTED.
-  2. L&D Manager reviews role, enters feedback: "Please add Advanced level to PyTorch", and clicks "Return for Revision".
+  1. Expert clicks "Submit to L&D Manager" -> role transitions to SUBMITTED.
+  2. L&D Manager opens View Details, clicks "Return for Revision", enters feedback, and clicks "Confirm Return".
   3. Role status transitions to REJECTED.
-  4. Expert opens role, views feedback alert banner, adjusts requirements, and resubmits.
 - **Expected Results:**
-  1. Returning role requires non-empty feedback comment.
-  2. Role transitions correctly: `DRAFT / STAGED -> SENT -> SUBMITTED -> REJECTED -> SUBMITTED`.
-  3. Revision banner displays feedback to Expert; resubmission updates state.
-- **Source / UI Implementation:** TargetRoleLifecycleTest.java
+  1. Expert submission shows toast "Configuration Submitted to L&D Manager".
+  2. Returning without valid feedback (2–500 chars) triggers validation error toast.
+- **Source / UI Implementation:** TargetRolesPage.tsx (handleConfirmManagerRejection) & TargetRoleService.java
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-### TC-WF02-F15: Verify L&D Manager publishes approved role and creates successor draft v1.1
+### TC-WF02-F14: Verify Expert reconfigures Role with the REJECTED status
+- **Test Case ID:** TC-WF02-F14
+- **Feature / Function:** Role Management
+- **Excel Sheet:** Target roles management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
+- **Pre-conditions:**
+  1. Expert is on the Role Configuration screen with a REJECTED role.
+- **Step-by-Step Procedure:**
+  1. Log in as assigned Expert and open assigned role in REJECTED status with revision reason.
+  2. Select a level tab.
+  3. Add Competencies and micro-skills based on revision reason.
+  4. Select Required Knowledge Levels (Foundation, Intermediate, Advanced) for each micro-skill.
+  5. Click "Save Draft" or "Re-submit to L&D Manager".
+- **Expected Results:**
+  1. Role is modified and keeps the status REJECTED with defined level hierarchy when saved as draft.
+  2. Re-submitted role (SUBMITTED) appears in the L&D Manager and Expert queues.
+- **Source / UI Implementation:** ExpertAssignedRolesPage.tsx & TargetRoleLifecycleTest.java
+- **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
+
+---
+
+### TC-WF02-F15: Verify L&D Manager publishes approved role
 - **Test Case ID:** TC-WF02-F15
-- **Feature / Function:** Role Review, Revision & Publishing
-- **Excel Sheet:** Target roles management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Feature / Function:** Role Management
+- **Excel Sheet:** Target roles management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
   1. Role is fully configured in SUBMITTED status.
 - **Step-by-Step Procedure:**
-  1. L&D Manager approves and clicks "Publish Role".
+  1. L&D Manager opens View Details on a SUBMITTED role and clicks "Approve & Publish".
   2. Role transitions to PUBLISHED; direct editing is locked (immutable).
-  3. Click "Create Successor Draft" to spawn v1.1.
-  4. Verify v1.1 inherits all previous levels (Rank 1 as Highest), competencies, and skills in DRAFT status.
 - **Expected Results:**
-  1. Role publishes successfully.
+  1. Role publishes with toast "Target Role published" and status badge PUBLISHED (requires every level to have at least one competency and one micro-skill).
   2. Published role cannot be directly edited.
-  3. Successor draft (v1.1) is created in DRAFT while v1.0 remains active and published.
-- **Source / UI Implementation:** TargetRoleService.java (publish & successor draft spawn)
+- **Source / UI Implementation:** TargetRolesPage.tsx (handleApproveAndPublishRole) & OrganizationTargetRoleApplicationService.java
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-`
-================================================================================
-FUNCTION 7: UNPUBLISH TARGET ROLE
-Sheet Name: Target roles management
-Target Portal: /workspace/{slug}/ld-manager/target-roles
-================================================================================
-`
-
-### TC-WF02-F16: Verify L&D Manager can unpublish role and Domain Expert is restricted
+### TC-WF02-F16: Verify L&D Manager unpublishes approved role
 - **Test Case ID:** TC-WF02-F16
-- **Feature / Function:** Unpublish Target Role
-- **Excel Sheet:** Target roles management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Feature / Function:** Role Management
+- **Excel Sheet:** Target roles management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
   1. A target role is in PUBLISHED status.
 - **Step-by-Step Procedure:**
-  1. Log in as L&D Manager and click "Unpublish" on a published role -> role transitions to UNPUBLISHED.
-  2. Log in as Domain Expert and inspect the same role -> unpublish action is hidden/unauthorized.
-  3. Verify successor draft can still be created from an UNPUBLISHED role.
+  1. Log in as L&D Manager and click "Unpublish Target Role" on a published role -> confirm dialog (with active-learner warning if learners are in progress) -> role transitions to UNPUBLISHED.
+  2. Log in as Domain Expert and inspect the same role -> see role as "UNPUBLISHED".
 - **Expected Results:**
-  1. L&D Manager successfully unpublishes the role.
-  2. Expert lacks unpublish permissions (RBAC enforcement).
-  3. Successor drafts can still be created from UNPUBLISHED roles for future revisions.
-- **Source / UI Implementation:** TargetRolesPage.tsx & ExpertAssignedRolesPage.tsx (RBAC check)
+  1. L&D Manager unpublishes the role with toast "Target Role Unpublished" (other learners no longer see it in catalog; active learners keep their existing pathways).
+  2. Expert sees the role with the status UNPUBLISHED.
+- **Source / UI Implementation:** TargetRolesPage.tsx (handleUnpublishRole) & OrganizationTargetRoleController.java
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-`
-================================================================================
-FUNCTION 8: BROWSE PUBLISHED ROLES
-Sheet Name: Target roles management
-Target Portal: /workspace/{slug}/employee/target-roles
-================================================================================
-`
-
-### TC-WF02-F17: Verify Employee browses published roles and unapproved roles remain hidden
+### TC-WF02-F17: Verify L&D Manager and Domain Expert can create predecessor / next version draft of PUBLISHED/UNPUBLISHED role
 - **Test Case ID:** TC-WF02-F17
-- **Feature / Function:** Browse Published Roles
-- **Excel Sheet:** Target roles management ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Feature / Function:** Role Management
+- **Excel Sheet:** Target roles management ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
-  1. Roles in various statuses (Published, Draft, Unpublished) exist.
+  1. A target role is in PUBLISHED/UNPUBLISHED status.
 - **Step-by-Step Procedure:**
-  1. Log in as Employee.
-  2. Navigate to "Upskilling" / Target Roles catalog.
-  3. Inspect published role details, level duration, and required skills.
-  4. Verify that roles in `DRAFT`, `STAGED`, `SENT`, `SUBMITTED`, `REJECTED`, and `UNPUBLISHED` statuses are completely hidden.
+  1. Log in as Domain Expert or L&D Manager.
+  2. Click "Create Next Version Draft" on the published/unpublished role row to spawn v1.1.
 - **Expected Results:**
-  1. Employee views active PUBLISHED roles matching their department/career path.
-  2. Non-published roles are strictly isolated from the Employee view.
-- **Source / UI Implementation:** EmployeeTargetRolesPage.tsx (published isolation)
+  1. Clicking "Create Next Version Draft" creates v1.1 in DRAFT with toast "Successor Draft Created" / "Next Version Draft Created" while previous version keeps its status.
+  2. Successor drafts can be created from PUBLISHED/UNPUBLISHED roles for future revisions.
+  3. New draft inherits all previous levels, competencies, and skills in DRAFT status.
+- **Source / UI Implementation:** TargetRolesPage.tsx & ExpertAssignedRolesPage.tsx (handleCreateSuccessorDraft)
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
 `
 ================================================================================
-FUNCTION 9: INTERACTIVE KNOWLEDGE GRAPH
+FEATURE 4: ONTOLOGY GRAPH
 Sheet Name: Ontology Graph
 Target Portal: /workspace/{slug}/expert/ontology (Explore Graph Tab)
 ================================================================================
 `
 
-### TC-WF02-F18: Verify graph initialization, entity palette, and expanding hierarchical neighbors
+### TC-WF02-F18: Verify viewing graph with existing competencies and micro-skills
 - **Test Case ID:** TC-WF02-F18
-- **Feature / Function:** Interactive Knowledge Graph
-- **Excel Sheet:** Ontology Graph ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Feature / Function:** Interact Knowledge Graph
+- **Excel Sheet:** Ontology Graph ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
   1. Target role with linked competencies and skills exists in Neo4j.
 - **Step-by-Step Procedure:**
-  1. Log in as Expert or L&D Manager and open "Ontology Graph" explorer.
-  2. Drag and drop a Target Role node onto canvas.
+  1. Log in as Expert and open "Explore Graph" tab on Ontology page.
+  2. Drag and drop a Target Role node onto the "Interactive Ontology Playground" canvas.
   3. Click "Neighbors" button to expand connected nodes.
-  4. Use Zoom In, Zoom Out, and Fit to Viewport controls.
+  4. Use Zoom In, Zoom Out, and "Fit to Viewport" controls.
 - **Expected Results:**
-  1. Canvas initializes cleanly with action toolbar (Zoom, Pan, Fit, Clear).
-  2. Expanding neighbors dynamically renders Levels (Rank 1 as Highest), Competencies, and Micro-skills.
-  3. Directed edges ([:REQUIRES_SKILL], [:HAS_LEVEL]) render with distinctive color-coded markers.
+  1. Canvas ("Interactive Ontology Playground") initializes cleanly with action toolbar.
+  2. Expanding neighbors shows toast "Neighbors Expanded" (or "All Neighbors Already Visible") and renders Levels, Competencies, and Micro-skills.
+  3. Directed edges (`[:REQUIRES_SKILL]`, `[:HAS_LEVEL]`) render with distinctive color-coded markers.
 - **Source / UI Implementation:** OntologyGraphPlayground.tsx (vis-network initialization)
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-`
-================================================================================
-FUNCTION 10: INTERACTIVE EDGE LINKING & CANVAS OPERATIONS
-Sheet Name: Ontology Graph
-Target Portal: /workspace/{slug}/expert/ontology (Explore Graph Tab)
-================================================================================
-`
-
 ### TC-WF02-F19: Verify linking two micro-skills with directed prerequisite relationship on canvas
 - **Test Case ID:** TC-WF02-F19
-- **Feature / Function:** Interactive Edge Linking & Canvas Operations
-- **Excel Sheet:** Ontology Graph ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Feature / Function:** Interact Knowledge Graph
+- **Excel Sheet:** Ontology Graph ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
   1. Two unlinked micro-skills are placed on the canvas.
 - **Step-by-Step Procedure:**
   1. Place two unlinked micro-skills on canvas.
   2. Select source skill, click "Connect", and click target skill.
-  3. Select relationship type (HAS_SKILL_PREREQUISITE) and confirm.
+  3. Select relationship type (`HAS_SKILL_PREREQUISITE`) and confirm.
 - **Expected Results:**
-  1. A directed arrow edge appears between the two nodes with label HAS_SKILL_PREREQUISITE.
-  2. Neo4j graph database is updated immediately with the new directed edge.
-- **Source / UI Implementation:** OntologyGraphPlayground.tsx (edge linking [:HAS_SKILL_PREREQUISITE])
+  1. A directed arrow edge appears between the two nodes with label `HAS_SKILL_PREREQUISITE` and toast "Prerequisite Saved".
+  2. Attempting a self-loop shows toast "Self-Loop Disallowed" ("A node cannot form a prerequisite or membership relationship with itself.").
+  3. Neo4j graph database is updated immediately with the new directed edge.
+- **Source / UI Implementation:** OntologyGraphPlayground.tsx (edge linking `[:HAS_SKILL_PREREQUISITE]`)
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
 
 ---
 
-### TC-WF02-F20: Verify entity search highlights nodes, displays Node Inspector, and Clear Canvas resets
+### TC-WF02-F20: Verify linking competency with micro-skill
 - **Test Case ID:** TC-WF02-F20
-- **Feature / Function:** Interactive Edge Linking & Canvas Operations
-- **Excel Sheet:** Ontology Graph ([Report5_Test Report(2).xlsx](../../Report5_Test%20Report(2).xlsx))
+- **Feature / Function:** Interact Knowledge Graph
+- **Excel Sheet:** Ontology Graph ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
 - **Pre-conditions:**
-  1. Multiple entities are placed on canvas.
+  1. Unlinked competency and micro-skill are placed on the canvas.
 - **Step-by-Step Procedure:**
-  1. With multiple nodes on canvas, type an entity name in Graph Search bar.
-  2. Verify matching node is highlighted and Node Inspector panel opens displaying details.
-  3. Click "Clear Canvas" toolbar button.
+  1. Place unlinked competency and micro-skill on canvas.
+  2. Select competency, click "Connect", and click micro-skill.
+  3. Select relationship type (`HAS_SKILL`) and confirm.
 - **Expected Results:**
-  1. Canvas centers and highlights the searched node; inspector displays code, title, and metadata.
-  2. "Clear Canvas" resets canvas to clean initial state (0 nodes) without deleting database entities.
-- **Source / UI Implementation:** OntologyGraphPlayground.tsx (search highlight, Node Inspector, Clear Canvas)
+  1. A directed arrow edge appears between the two nodes with label `HAS_SKILL` and toast "Relations Saved".
+  2. Neo4j graph database is updated immediately with the new directed edge.
+- **Source / UI Implementation:** OntologyGraphPlayground.tsx (edge linking Competency -> Micro-skill)
 - **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-report5-flow.spec.ts](../../frontend/system-tests/REQ-WF02-report5-flow.spec.ts)
+
+---
+
+`
+================================================================================
+FEATURE 5: WF-02 END-TO-END & TARGET ROLE STATE TRANSITIONS
+Sheet Name: WF-02 (Report5_Test Report(1).xlsx)
+Target Portals: /workspace/{slug}/ld-manager/roles, /workspace/{slug}/expert/roles, /workspace/{slug}/employee/target-roles
+================================================================================
+`
+
+### TC-WF02-F21: Verify end-to-end Target Role workflow from creation to publication (E2E)
+- **Test Case ID:** TC-WF02-F21
+- **Test Type:** End-to-End Workflow Test
+- **Excel Sheet:** WF-02 ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
+- **Pre-conditions:**
+  1. Active organization with Department, Job Position, Competencies, and Micro-skills.
+  2. Active L&D Manager, Domain Expert, and Employee accounts.
+- **Step-by-Step Procedure:**
+  1. Log in as L&D Manager and navigate to Roles (`/workspace/{slug}/ld-manager/roles`).
+  2. Click "Create", enter valid Role Code, Role Title (`2–128` chars), Description (`2–128` chars), select Department Job Position, define Levels with durations, assign a Domain Expert, and click "Create & Send to Expert".
+  3. Log in as the assigned Domain Expert, open Roles (`/workspace/{slug}/expert/roles`), and open the assigned role in `SENT` status.
+  4. For each role level, map at least one Competency and at least one Micro-skill with Required Knowledge Level (`Foundation`, `Intermediate`, or `Advanced`), then click "Submit to L&D Manager".
+  5. Log in as L&D Manager, open View Details on the `SUBMITTED` role, verify all levels have competencies and micro-skills, and click "Approve & Publish".
+  6. Log in as Employee and open Target Roles catalog to confirm the published role is visible.
+- **Expected Results:**
+  1. Role is created and dispatched in `SENT` status to the assigned Domain Expert.
+  2. Expert saves and submits complete per-level competencies and micro-skills with toast "Configuration Submitted to L&D Manager"; status transitions to `SUBMITTED`.
+  3. L&D Manager approves and publishes with toast "Target Role published"; status becomes `PUBLISHED` and direct editing is locked.
+  4. Employee sees the `PUBLISHED` role in their catalog.
+- **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-e2e-workflow.spec.ts](../../frontend/system-tests/REQ-WF02-e2e-workflow.spec.ts)
+
+---
+
+### TC-WF02-F22: Verify Target Role state transition: DRAFT to DRAFT
+- **Test Case ID:** TC-WF02-F22
+- **Test Type:** Main Entity State Transition Test (`DRAFT -> DRAFT`)
+- **Excel Sheet:** WF-02 ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
+- **Pre-conditions:**
+  1. User is authenticated as L&D Manager.
+  2. Department Job Position exists.
+- **Step-by-Step Procedure:**
+  1. Log in as L&D Manager and open Roles.
+  2. Click "Create", enter Role Code, Role Title (`2–128` chars), Description (`2–128` chars), Job Position, and Levels, then save as `DRAFT` (without dispatching to Expert).
+  3. Click "Edit" on the `DRAFT` role, update Role Title/Description or Levels, and save as `DRAFT` again.
+- **Expected Results:**
+  1. Role is saved with status `DRAFT`.
+  2. Editing and saving keeps status as `DRAFT` and persists updated fields without sending to Expert or exposing to Employees.
+- **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-state-transitions.spec.ts](../../frontend/system-tests/REQ-WF02-state-transitions.spec.ts)
+
+---
+
+### TC-WF02-F23: Verify Target Role state transition: DRAFT to SENT
+- **Test Case ID:** TC-WF02-F23
+- **Test Type:** Main Entity State Transition Test (`DRAFT -> SENT`)
+- **Excel Sheet:** WF-02 ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
+- **Pre-conditions:**
+  1. A Target Role exists in `DRAFT` status.
+  2. An eligible Domain Expert account exists.
+- **Step-by-Step Procedure:**
+  1. Log in as L&D Manager and locate a Target Role in `DRAFT` status.
+  2. Click "Edit" (or dispatch action), select an eligible Domain Expert, and click "Send to Expert".
+  3. Log in as the assigned Domain Expert and open Roles.
+- **Expected Results:**
+  1. Role status transitions from `DRAFT` to `SENT`.
+  2. Role appears in the assigned Domain Expert's queue ready for competency and micro-skill configuration.
+- **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-state-transitions.spec.ts](../../frontend/system-tests/REQ-WF02-state-transitions.spec.ts)
+
+---
+
+### TC-WF02-F24: Verify Target Role state transition: STAGED to SENT
+- **Test Case ID:** TC-WF02-F24
+- **Test Type:** Main Entity State Transition Test (`STAGED -> SENT`)
+- **Excel Sheet:** WF-02 ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
+- **Pre-conditions:**
+  1. A Target Role exists in `STAGED` status.
+  2. An eligible Domain Expert account exists.
+- **Step-by-Step Procedure:**
+  1. Log in as L&D Manager and locate a Target Role in `STAGED` status.
+  2. Click "Edit", assign an eligible Domain Expert, and click "Send to Expert".
+  3. Log in as the assigned Domain Expert and verify role visibility.
+- **Expected Results:**
+  1. Role status transitions from `STAGED` to `SENT`.
+  2. Assigned Domain Expert sees the role in `SENT` status and can begin configuring role requirements.
+- **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-state-transitions.spec.ts](../../frontend/system-tests/REQ-WF02-state-transitions.spec.ts)
+
+---
+
+### TC-WF02-F25: Verify Target Role state transition: SENT to SUBMITTED
+- **Test Case ID:** TC-WF02-F25
+- **Test Type:** Main Entity State Transition Test (`SENT -> SUBMITTED`)
+- **Excel Sheet:** WF-02 ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
+- **Pre-conditions:**
+  1. Target Role is assigned to the Expert in `SENT` status.
+  2. Competencies and micro-skills exist in the catalog.
+- **Step-by-Step Procedure:**
+  1. Log in as assigned Domain Expert and open a Target Role in `SENT` status.
+  2. For every role level, map at least one Competency and at least one Micro-skill with Required Knowledge Level (`Foundation`, `Intermediate`, `Advanced`).
+  3. Click "Submit to L&D Manager".
+- **Expected Results:**
+  1. Configuration persists and toast "Configuration Submitted to L&D Manager" appears.
+  2. Role status transitions from `SENT` to `SUBMITTED` and appears in L&D Manager's review queue.
+- **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-state-transitions.spec.ts](../../frontend/system-tests/REQ-WF02-state-transitions.spec.ts)
+
+---
+
+### TC-WF02-F26: Verify Target Role state transition: SUBMITTED to REJECTED
+- **Test Case ID:** TC-WF02-F26
+- **Test Type:** Main Entity State Transition Test (`SUBMITTED -> REJECTED`)
+- **Excel Sheet:** WF-02 ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
+- **Pre-conditions:**
+  1. Target Role is in `SUBMITTED` status awaiting L&D Manager review.
+- **Step-by-Step Procedure:**
+  1. Log in as L&D Manager and open View Details on a Target Role in `SUBMITTED` status.
+  2. Click "Return for Revision".
+  3. Enter actionable revision feedback (`2–500` chars) and click "Confirm Return".
+- **Expected Results:**
+  1. Role status transitions from `SUBMITTED` to `REJECTED`.
+  2. Revision feedback is stored and displayed as a feedback banner when the assigned Expert opens the role.
+- **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-state-transitions.spec.ts](../../frontend/system-tests/REQ-WF02-state-transitions.spec.ts)
+
+---
+
+### TC-WF02-F27: Verify Target Role state transition: REJECTED to SUBMITTED
+- **Test Case ID:** TC-WF02-F27
+- **Test Type:** Main Entity State Transition Test (`REJECTED -> SUBMITTED`)
+- **Excel Sheet:** WF-02 ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
+- **Pre-conditions:**
+  1. Target Role is in `REJECTED` status with revision feedback from L&D Manager.
+- **Step-by-Step Procedure:**
+  1. Log in as assigned Domain Expert and open the Target Role in `REJECTED` status.
+  2. Review the L&D Manager's revision feedback banner.
+  3. Update Competencies, Micro-skills, or Required Knowledge Levels as requested.
+  4. Click "Re-submit to L&D Manager".
+- **Expected Results:**
+  1. Updated configuration is saved and toast "Configuration Submitted to L&D Manager" appears.
+  2. Role status transitions from `REJECTED` back to `SUBMITTED` for L&D Manager re-review.
+- **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-state-transitions.spec.ts](../../frontend/system-tests/REQ-WF02-state-transitions.spec.ts)
+
+---
+
+### TC-WF02-F28: Verify Target Role state transition: SUBMITTED to PUBLISHED
+- **Test Case ID:** TC-WF02-F28
+- **Test Type:** Main Entity State Transition Test (`SUBMITTED -> PUBLISHED`)
+- **Excel Sheet:** WF-02 ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
+- **Pre-conditions:**
+  1. Target Role is in `SUBMITTED` status with at least one competency and one micro-skill per level.
+- **Step-by-Step Procedure:**
+  1. Log in as L&D Manager and open View Details on a fully configured Target Role in `SUBMITTED` status.
+  2. Verify every role level has at least one Competency and one Micro-skill (learning modules and question bank may still be empty).
+  3. Click "Approve & Publish".
+- **Expected Results:**
+  1. Role status transitions from `SUBMITTED` to `PUBLISHED` with toast "Target Role published".
+  2. Direct editing of the published role is locked (immutable) and the role becomes visible in the Employee catalog.
+- **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-state-transitions.spec.ts](../../frontend/system-tests/REQ-WF02-state-transitions.spec.ts)
+
+---
+
+### TC-WF02-F29: Verify Target Role state transition: PUBLISHED to UNPUBLISHED
+- **Test Case ID:** TC-WF02-F29
+- **Test Type:** Main Entity State Transition Test (`PUBLISHED -> UNPUBLISHED`)
+- **Excel Sheet:** WF-02 ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
+- **Pre-conditions:**
+  1. Target Role is in `PUBLISHED` status.
+- **Step-by-Step Procedure:**
+  1. Log in as L&D Manager and click "Unpublish Target Role" on a `PUBLISHED` role.
+  2. Review the confirmation dialog (including active-learner warning if employees are currently in progress) and click "Unpublish Target Role".
+  3. Verify role visibility for new/other Employees vs. active learners.
+- **Expected Results:**
+  1. Role status transitions from `PUBLISHED` to `UNPUBLISHED` with toast "Target Role Unpublished".
+  2. Other/new employees can no longer see the role in their catalog, while active learners already in progress retain access to their existing pathways.
+- **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-state-transitions.spec.ts](../../frontend/system-tests/REQ-WF02-state-transitions.spec.ts)
+
+---
+
+### TC-WF02-F30: Verify Target Role state transition: PUBLISHED/UNPUBLISHED to DRAFT
+- **Test Case ID:** TC-WF02-F30
+- **Test Type:** Main Entity State Transition Test (`PUBLISHED / UNPUBLISHED -> DRAFT`)
+- **Excel Sheet:** WF-02 ([Report5_Test Report(1).xlsx](../../Report5_Test%20Report(1).xlsx))
+- **Pre-conditions:**
+  1. Target Role is in `PUBLISHED` or `UNPUBLISHED` status with no active successor draft.
+- **Step-by-Step Procedure:**
+  1. Log in as L&D Manager or Domain Expert and locate a Target Role in `PUBLISHED` or `UNPUBLISHED` status (e.g. `v1.0`).
+  2. Click "Create Next Version Draft".
+  3. Inspect the newly spawned successor version (e.g. `v1.1`) and the original version (`v1.0`).
+- **Expected Results:**
+  1. A new successor version (`v1.1`) is created in `DRAFT` status inheriting all levels, competencies, and micro-skills with toast "Successor Draft Created" / "Next Version Draft Created".
+  2. The original `v1.0` role retains its `PUBLISHED`/`UNPUBLISHED` status; attempting to spawn a second concurrent active draft is blocked.
+- **Automated Test Spec Reference:** [frontend/system-tests/REQ-WF02-state-transitions.spec.ts](../../frontend/system-tests/REQ-WF02-state-transitions.spec.ts)
 
 ---
 
@@ -532,7 +659,7 @@ Based on SWP490_R2_BM04_Review2_Commitment_1(1).docx (Tables 11, 12, 13)
 - **Test Case ID:** `TC-WF02-E2E01`
 - **Scenario Reference:** `DS-02a` | Type: `Main` (End-to-End Role Authoring, Assignment, Configuration, Graph Inspection, and Publication Lifecycle)
 - **Document Reference:** `SWP490_R2_BM04_Review2_Commitment_1(1).docx` (Table 11: Demo Scenario DS-02a; Table 12: WF-02 Committed Test Cases)
-- **Excel Reference:** `Target roles management` ([`Report5_Test Report(2).xlsx`](../../Report5_Test%20Report(2).xlsx))
+- **Excel Reference:** `Target roles management` ([`Report5_Test Report(1).xlsx`](../../Report5_Test%20Report(1).xlsx))
 - **Test Type:** End-to-End Workflow Test (Capstone Evaluation Live Script)
 - **Responsible Member / Presenter:** Nguyễn Anh Khôi
 - **Primary Actors:** L&D Manager (`manager@technova.com`), Domain Expert (`expert@technova.com`), Employee (`employee@technova.com`)
@@ -607,7 +734,7 @@ Based on SWP490_R2_BM04_Review2_Commitment_1(1).docx (Tables 11, 12, 13)
 - **Test Case ID:** `TC-WF02-ST01`
 - **Scenario Reference:** `DS-02b` (Alternative Revision Loop) & `DS-02c` (Immutability & Referential Integrity)
 - **Document Reference:** `SWP490_R2_BM04_Review2_Commitment_1(1).docx` (Table 11: Demo Scenarios DS-02b, DS-02c; Table 12: WF-02 Committed Test Cases; Table 13: Pass Criteria)
-- **Excel Reference:** `Target roles management` ([`Report5_Test Report(2).xlsx`](../../Report5_Test%20Report(2).xlsx))
+- **Excel Reference:** `Target roles management` ([`Report5_Test Report(1).xlsx`](../../Report5_Test%20Report(1).xlsx))
 - **Test Type:** State Transition Test (Lifecycle State Machine Integrity & Exception Recovery)
 - **Responsible Member:** Nguyễn Anh Khôi
 - **Primary Actors:** L&D Manager (`manager@technova.com`), Domain Expert (`expert@technova.com`), Employee (`employee@technova.com`)

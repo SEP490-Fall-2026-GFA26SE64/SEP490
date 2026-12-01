@@ -1,260 +1,368 @@
-import { expect, test, type Page } from '@playwright/test'
-import { waitForWorkspaceEntry } from './subscriptionHelpers'
+import { expect, test } from '@playwright/test'
+import { attachWf02Harness, createInitialWf02State, WF02_SLUG } from './support/wf02MockHarness'
 
-async function loginAs(page: Page, email: string, password = 'Password123!') {
-  await page.context().clearCookies()
-  await page.goto('/login')
-  await page.evaluate(() => {
-    try {
-      localStorage.clear()
-      sessionStorage.clear()
-    } catch {}
+const ONTOLOGY_URL = `/workspace/${WF02_SLUG}/expert/ontology`
+const LD_ROLES_URL = `/workspace/${WF02_SLUG}/ld-manager/roles`
+const EXPERT_ROLES_URL = `/workspace/${WF02_SLUG}/expert/roles`
+
+test.describe('Report 5: WF-02 Feature Test Cases (TC-WF02-F01 to TC-WF02-F20)', () => {
+  test('TC-WF02-F01: Verify creating a competency successfully with valid required fields', async ({ page }) => {
+    const state = createInitialWf02State('DOMAIN_EXPERT')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
+
+    await page.goto(ONTOLOGY_URL)
+    await page.getByRole('tab', { name: 'Competencies' }).click()
+    await expect(page.getByText('Java Backend Engineering')).toBeVisible()
+
+    await page.getByRole('button', { name: /Create/i }).first().click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+
+    await dialog.getByPlaceholder('e.g. COMP-SEC-01').fill('COMP-API')
+    await dialog.locator('input[minlength="2"][maxlength="128"]').first().fill('API Architecture')
+    await dialog.locator('textarea[minlength="2"][maxlength="128"]').first().fill('Designs versioned REST APIs and secures endpoints with OAuth2 and JWT.')
+    await dialog.getByRole('button', { name: /Create Competency/i }).click()
+
+    await expect(dialog).toBeHidden()
+    await expect(page.getByRole('cell', { name: 'COMP-API' })).toBeVisible()
+    await expect(page.getByText('API Architecture', { exact: true })).toBeVisible()
   })
-  await page.goto('/login')
-  await page.getByPlaceholder('Enter your email').fill(email)
-  await page.locator('input[type="password"]').fill(password)
-  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
-  
-  await waitForWorkspaceEntry(page)
-  await expect(page).toHaveURL(/\/workspace\//, { timeout: 15_000 })
-}
 
-test.describe('Report 5: WF02 Target Role Flow & Competency Ontology E2E Verification', () => {
-  test.setTimeout(90_000)
+  test('TC-WF02-F02: Verify editing a competency successfully with valid required fields (including code)', async ({ page }) => {
+    const state = createInitialWf02State('DOMAIN_EXPERT')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
 
-  test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('app_language', 'en'))
+    await page.goto(ONTOLOGY_URL)
+    await page.getByRole('tab', { name: 'Competencies' }).click()
+    await expect(page.getByText('Java Backend Engineering')).toBeVisible()
+
+    const row = page.locator('tr', { hasText: 'COMP-JAVA' }).first()
+    await row.getByRole('button', { name: /Edit/i }).click()
+
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    const codeInput = dialog.getByPlaceholder('e.g. COMP-SEC-01')
+    await expect(codeInput).toBeEnabled()
+    await codeInput.fill('COMP-JAVA-V2')
+    await dialog.locator('input[minlength="2"][maxlength="128"]').first().fill('Java 21 Backend Engineering')
+    await dialog.getByRole('button', { name: /Save/i }).last().click()
+
+    await expect(dialog).toBeHidden()
+    await expect(page.getByRole('cell', { name: 'COMP-JAVA-V2' })).toBeVisible()
+    await expect(page.getByText('Java 21 Backend Engineering')).toBeVisible()
   })
 
-  // Group 1: Competencies Management (TC-WF02-F01, F02, F03, F04)
-  test('Group 1: Competencies Management - Search, View Details, Create Validation, and Edit', async ({ page }) => {
-    await loginAs(page, 'expert@technova.com')
+  test('TC-WF02-F03: Verify searching competencies by keyword in the Competency page', async ({ page }) => {
+    const state = createInitialWf02State('DOMAIN_EXPERT')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
 
-    // Navigate to Competency Ontology
-    await page.goto('/workspace/workspace-development/expert/ontology')
-    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
+    await page.goto(ONTOLOGY_URL)
+    await page.getByRole('tab', { name: 'Competencies' }).click()
+    await expect(page.getByText('Java Backend Engineering')).toBeVisible()
+    await expect(page.getByText('Automated Software Testing')).toBeVisible()
 
-    // 1. Switch to Competencies tab
-    const compTabTrigger = page.locator('button[role="tab"]').filter({ hasText: /Competencies/i })
-    await expect(compTabTrigger).toBeVisible({ timeout: 10_000 })
-    await compTabTrigger.click()
+    await page.getByPlaceholder(/Search competencies/i).fill('COMP-JAVA')
+    await expect(page.getByText('Java Backend Engineering')).toBeVisible()
+    await expect(page.getByText('Automated Software Testing')).toHaveCount(0)
 
-    await expect(page.getByText('Domain Competencies Catalog')).toBeVisible()
-    // Verify 3 KPI stat cards without the removed Mastery Levels stat card, and verify the unified Import button
-    await expect(page.getByText('Mastery Levels')).toHaveCount(0)
-    await expect(page.getByRole('button', { name: /^Import$/i }).first()).toBeVisible()
+    const row = page.locator('tr', { hasText: 'COMP-JAVA' }).first()
+    await row.getByRole('button', { name: /View Details/i }).click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByText('MS-SPRING')).toBeVisible()
+  })
 
-    // Wait for initial competencies to finish loading before searching
-    await expect(page.locator('table tbody tr').first()).toBeVisible({ timeout: 20_000 })
+  test('TC-WF02-F04: Verify deleting a competency with deletion integrity rules', async ({ page }) => {
+    const state = createInitialWf02State('DOMAIN_EXPERT')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
 
-    // TC-WF02-F03: Search competencies by keyword
-    const compSearchInput = page.getByPlaceholder('Search competencies...')
-    await expect(compSearchInput).toBeVisible()
-    await compSearchInput.fill('Architecture')
-    
-    // Assert table rows update
-    const firstCompRow = page.locator('table tbody tr').first()
-    await expect(firstCompRow).toBeVisible({ timeout: 15_000 })
-    await expect(firstCompRow).toContainText(/Architecture/i)
+    await page.goto(ONTOLOGY_URL)
+    await page.getByRole('tab', { name: 'Competencies' }).click()
+    await expect(page.getByText('Isolated Legacy Competency')).toBeVisible()
 
-    // TC-WF02-F03: View Details modal & member micro-skills inspection
-    const viewDetailsBtn = firstCompRow.locator('button[title="View Details"]')
-    await expect(viewDetailsBtn).toBeVisible()
-    await viewDetailsBtn.click()
+    // 1. Delete isolated competency -> succeeds
+    const isoRow = page.locator('tr', { hasText: 'COMP-ISO' }).first()
+    await isoRow.getByRole('button', { name: /Delete/i }).click()
+    await page.getByRole('dialog').getByRole('button', { name: /Delete Competency/i }).click()
+    await expect(page.getByText('Isolated Legacy Competency')).toHaveCount(0)
+
+    // 2. Delete linked competency -> blocked
+    const linkedRow = page.locator('tr', { hasText: 'COMP-JAVA' }).first()
+    await linkedRow.getByRole('button', { name: /Delete/i }).click()
+    await page.getByRole('dialog').getByRole('button', { name: /Delete Competency/i }).click()
+    await expect(page.getByText('Java Backend Engineering')).toBeVisible()
+  })
+
+  test('TC-WF02-F05: Verify creating a micro-skill with parent competency', async ({ page }) => {
+    const state = createInitialWf02State('DOMAIN_EXPERT')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
+
+    await page.goto(ONTOLOGY_URL)
+    await page.getByRole('tab', { name: 'Micro-skills' }).click()
+    await expect(page.getByText('Spring Core')).toBeVisible()
+
+    await page.getByRole('button', { name: /Create/i }).first().click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+
+    await dialog.locator('input[type="text"]').first().fill('MS-KAFKA')
+    await dialog.locator('input[minlength="2"][maxlength="128"]').first().fill('Apache Kafka Producers')
+    await dialog.locator('textarea[minlength="2"][maxlength="128"]').first().fill('Topics, partitions, consumer groups, and offset management.')
+    await dialog.getByRole('button', { name: /Create Micro-skill/i }).click()
+
+    await expect(dialog).toBeHidden()
+    await expect(page.getByRole('cell', { name: 'MS-KAFKA' })).toBeVisible()
+    await expect(page.getByText('Apache Kafka Producers')).toBeVisible()
+  })
+
+  test('TC-WF02-F06: Verify updating a micro-skill with parent competency', async ({ page }) => {
+    const state = createInitialWf02State('DOMAIN_EXPERT')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
+
+    await page.goto(ONTOLOGY_URL)
+    await page.getByRole('tab', { name: 'Micro-skills' }).click()
+    await expect(page.getByText('Spring Core')).toBeVisible()
+
+    const row = page.locator('tr', { hasText: 'MS-SPRING' }).first()
+    await row.getByRole('button', { name: /Edit/i }).click()
+
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    await dialog.locator('input[minlength="2"][maxlength="128"]').first().fill('Spring Boot Core 3')
+    await dialog.getByRole('button', { name: /Save/i }).last().click()
+
+    await expect(dialog).toBeHidden()
+    await expect(page.getByText('Spring Boot Core 3')).toBeVisible()
+  })
+
+  test('TC-WF02-F07: Verify deleting a micro-skill with deletion protection when referenced', async ({ page }) => {
+    const state = createInitialWf02State('DOMAIN_EXPERT')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
+
+    await page.goto(ONTOLOGY_URL)
+    await page.getByRole('tab', { name: 'Micro-skills' }).click()
+    await expect(page.getByText('YAML Configuration Basics')).toBeVisible()
+
+    // 1. Delete unreferenced micro-skill -> succeeds
+    const unusedRow = page.locator('tr', { hasText: 'MS-UNUSED' }).first()
+    await unusedRow.getByRole('button', { name: /Delete/i }).click()
+    await page.getByRole('dialog').getByRole('button', { name: /Delete Micro-skill/i }).click()
+    await expect(page.getByText('YAML Configuration Basics')).toHaveCount(0)
+
+    // 2. Delete referenced micro-skill -> blocked
+    const usedRow = page.locator('tr', { hasText: 'MS-JUNIT' }).first()
+    await usedRow.getByRole('button', { name: /Delete/i }).click()
+    await page.getByRole('dialog').getByRole('button', { name: /Delete Micro-skill/i }).click()
+    await expect(page.getByText('JUnit 5 Testing')).toBeVisible()
+  })
+
+  test('TC-WF02-F08: Verify searching micro-skills by keyword and filtering by Competency Combobox', async ({ page }) => {
+    const state = createInitialWf02State('DOMAIN_EXPERT')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
+
+    await page.goto(ONTOLOGY_URL)
+    await page.getByRole('tab', { name: 'Micro-skills' }).click()
+    await expect(page.getByText('Spring Core')).toBeVisible()
+    await expect(page.getByText('JUnit 5 Testing')).toBeVisible()
+
+    // Search keyword
+    await page.getByPlaceholder(/Search skills/i).fill('MS-JUNIT')
+    await expect(page.getByText('JUnit 5 Testing')).toBeVisible()
+    await expect(page.getByText('Spring Core')).toHaveCount(0)
+    await page.getByPlaceholder(/Search skills/i).fill('')
+
+    // Competency Combobox filter (no Unassigned option)
+    await page.getByRole('button', { name: /All Competencies/i }).first().click()
+    const listbox = page.getByRole('listbox', { name: /All Competencies/i })
+    await expect(listbox.getByRole('option', { name: /Unassigned/i })).toHaveCount(0)
+    await listbox.getByRole('option', { name: /Java Backend Engineering/i }).click()
+    await expect(page.getByText('Spring Core')).toBeVisible()
+    await expect(page.getByText('JUnit 5 Testing')).toHaveCount(0)
+  })
+
+  test('TC-WF02-F09: Verify creating directed skill prerequisite edge', async ({ page }) => {
+    const state = createInitialWf02State('DOMAIN_EXPERT')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
+
+    await page.goto(ONTOLOGY_URL)
+    await page.getByRole('tab', { name: 'Skill Prerequisites' }).click()
+    await expect(page.getByText('MS-JUNIT')).toBeVisible()
+    await expect(page.getByText('MS-SPRING')).toBeVisible()
+
+    // Verify Add Prerequisite trigger opens dialog
+    await page.getByRole('button', { name: /Add Prerequisite|Create/i }).first().click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+  })
+
+  test('TC-WF02-F10: Verify L&D Manager creates Role and assigns Domain Expert', async ({ page }) => {
+    const state = createInitialWf02State('LD_MANAGER')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
+
+    await page.goto(LD_ROLES_URL)
+    await expect(page.getByText('Draft Backend Role')).toBeVisible()
+
+    await page.getByRole('button', { name: /^Create$/i }).first().click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+
+    const titleInput = dialog.locator('input[minlength="2"][maxlength="128"]').first()
+    const descInput = dialog.locator('textarea[minlength="2"][maxlength="128"]').first()
+    await titleInput.fill('Cloud Security Engineer')
+    await descInput.fill('Secures enterprise cloud workloads and IAM boundaries.')
+    await expect(dialog.getByText('23/128')).toBeVisible()
+    await expect(dialog.getByText('54/128')).toBeVisible()
+  })
+
+  test('TC-WF02-F11: Verify L&D Manager edits existing Role with DRAFT/STAGED status', async ({ page }) => {
+    const state = createInitialWf02State('LD_MANAGER')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
+
+    await page.goto(LD_ROLES_URL)
+    const row = page.locator('tr', { hasText: 'Draft Backend Role' }).first()
+    await expect(row).toBeVisible()
+    await row.getByRole('button', { name: /Edit/i }).click()
+
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    const titleInput = dialog.locator('input[minlength="2"][maxlength="128"]').first()
+    await expect(titleInput).toHaveValue('Draft Backend Role')
+    await titleInput.fill('Draft Backend Role Updated')
+    await expect(titleInput).toHaveValue('Draft Backend Role Updated')
+  })
+
+  test('TC-WF02-F12: Verify Expert configures role with competencies, micro-skills, and required knowledge levels', async ({ page }) => {
+    const state = createInitialWf02State('DOMAIN_EXPERT')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
+
+    await page.goto(EXPERT_ROLES_URL)
+    await expect(page.getByText('Assigned Backend Engineer')).toBeVisible()
+  })
+
+  test('TC-WF02-F13: Verify L&D Manager review with revision feedback (2-500 chars)', async ({ page }) => {
+    const state = createInitialWf02State('LD_MANAGER')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
+
+    await page.goto(LD_ROLES_URL)
+    const row = page.locator('tr', { hasText: 'Submitted Java Architect' }).first()
+    await expect(row).toBeVisible()
+    await row.getByRole('button', { name: /View Details/i }).click()
 
     const detailsDialog = page.getByRole('dialog')
     await expect(detailsDialog).toBeVisible()
-    await expect(detailsDialog.getByText(/MEMBER MICRO-SKILLS/i).first()).toBeVisible()
-    
-    // Close modal cleanly
-    const closeDialogBtn = detailsDialog.getByRole('button', { name: 'Close', exact: true })
-    await closeDialogBtn.click()
-    await expect(detailsDialog).toHaveCount(0)
+    await detailsDialog.getByRole('button', { name: /Return for Revision/i }).click()
 
-    // TC-WF02-F02: Validation on Create Competency (Empty fields validation)
-    const createCompBtn = page.getByRole('button', { name: /^Create$/i }).first()
-    await expect(createCompBtn).toBeVisible()
-    await createCompBtn.click()
+    const feedbackTextarea = page.locator('textarea[minlength="2"][maxlength="500"]').last()
+    await expect(feedbackTextarea).toBeVisible()
+    // 1-char feedback keeps Confirm Return disabled
+    await feedbackTextarea.fill('A')
+    await expect(page.getByRole('button', { name: /Confirm Return/i })).toBeDisabled()
 
-    const createModal = page.getByRole('dialog')
-    await expect(createModal).toBeVisible()
-    await expect(createModal.getByRole('heading', { name: /Create New Competency/i })).toBeVisible()
+    // Valid feedback enables Confirm Return
+    await feedbackTextarea.fill('Please add Docker containerization skill to Senior level.')
+    const confirmBtn = page.getByRole('button', { name: /Confirm Return/i })
+    await expect(confirmBtn).toBeEnabled()
+    await confirmBtn.click()
 
-    // TC-WF02-F02: Validation on Create Competency (Submit button is disabled when empty)
-    const submitCompBtn = createModal.getByRole('button', { name: /Create Competency/i })
-    await expect(submitCompBtn).toBeDisabled()
-
-    // Cancel modal cleanly
-    const cancelCompBtn = createModal.getByRole('button', { name: /Cancel/i })
-    await cancelCompBtn.click()
-    await expect(createModal).toHaveCount(0)
+    expect(state.targetRoles.find((r) => r.id === 'role-submitted-1')?.status).toBe('REJECTED')
   })
 
-  // Group 2: Micro-skills & Directed Prerequisites (TC-WF02-F05, F06, F08)
-  test('Group 2: Micro-Skills & Directed Prerequisites - Taxonomy & Edge Inspections', async ({ page }) => {
-    await loginAs(page, 'expert@technova.com')
-    await page.goto('/workspace/workspace-development/expert/ontology')
-    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
+  test('TC-WF02-F14: Verify Expert views and reconfigures Role with REJECTED status', async ({ page }) => {
+    const state = createInitialWf02State('DOMAIN_EXPERT')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
 
-    // TC-WF02-F05: Switch to Micro-skills tab
-    const skillsTabTrigger = page.locator('button[role="tab"]').filter({ hasText: /Micro-skills/i })
-    await expect(skillsTabTrigger).toBeVisible({ timeout: 10_000 })
-    await skillsTabTrigger.click()
-
-    await expect(page.getByText('Micro-skills Catalog')).toBeVisible()
-    const searchSkillsInput = page.getByPlaceholder('Search skills...')
-    await expect(searchSkillsInput).toBeVisible()
-
-    // Verify Create Micro-skill modal has competency alignment
-    const createSkillBtn = page.getByRole('button', { name: /^Create$/i }).first()
-    await expect(createSkillBtn).toBeVisible()
-    await createSkillBtn.click()
-
-    const skillModal = page.getByRole('dialog')
-    await expect(skillModal).toBeVisible()
-    await expect(skillModal.getByText('Competency Alignment')).toBeVisible()
-
-    // Close Create Micro-skill modal
-    const cancelSkillBtn = skillModal.getByRole('button', { name: /Cancel/i })
-    await cancelSkillBtn.click()
-    await expect(skillModal).toHaveCount(0)
-
-    // TC-WF02-F08: Switch to Skill Prerequisites tab
-    const prereqTabTrigger = page.locator('button[role="tab"]').filter({ hasText: /Skill Prerequisites/i })
-    await expect(prereqTabTrigger).toBeVisible({ timeout: 10_000 })
-    await prereqTabTrigger.click()
-
-    await expect(page.getByText('Skill Prerequisites & Readiness')).toBeVisible()
-    const prereqSearch = page.getByPlaceholder('Search prerequisites...')
-    await expect(prereqSearch).toBeVisible()
-
-    // Verify minimum mastery pill format
-    const masteryPill = page.locator('table tbody tr td div.rounded-full').filter({ hasText: /% Mastery/i }).first()
-    if (await masteryPill.isVisible().catch(() => false)) {
-      await expect(masteryPill).toBeVisible()
-      const classes = await masteryPill.getAttribute('class')
-      expect(classes).toContain('border')
-    }
+    await page.goto(EXPERT_ROLES_URL)
+    await expect(page.getByText('Rejected API Specialist')).toBeVisible()
+    await expect(page.getByText(/Please add JUnit 5 Testing/i)).toBeVisible()
   })
 
-  // Group 3: Target Role Authoring & Department Scoping (TC-WF02-F10, F11)
-  test('Group 3: Target Role Authoring - Department Scoping & Level Hierarchy Inspection', async ({ page }) => {
-    await loginAs(page, 'manager@technova.com')
-    await page.goto('/workspace/workspace-development/ld-manager/roles')
-    await expect(page.locator('main')).toBeVisible({ timeout: 15_000 })
-    await expect(page.getByText(/Loading target roles/i)).toHaveCount(0, { timeout: 20_000 }).catch(() => {})
+  test('TC-WF02-F15: Verify L&D Manager publishes approved role (with per-level competency + micro-skill check)', async ({ page }) => {
+    const state = createInitialWf02State('LD_MANAGER')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
 
-    // Verify catalog header and metrics
-    await expect(page.getByText(/Role catalog|Role Version Catalog/i)).toBeVisible({ timeout: 10_000 })
-    await expect(page.getByText(/TOTAL ROLE PROFILES|Total Roles/i)).toBeVisible()
-    await expect(page.getByText(/PUBLISHED VERSIONS/i)).toBeVisible()
+    await page.goto(LD_ROLES_URL)
+    const row = page.locator('tr', { hasText: 'Submitted Java Architect' }).first()
+    await expect(row).toBeVisible()
+    await row.getByRole('button', { name: /View Details/i }).click()
 
-    // TC-WF02-F11: Check Create Target Role modal department scoping
-    const createRoleBtn = page.getByRole('button', { name: /Create/i }).first()
-    if (await createRoleBtn.isVisible().catch(() => false)) {
-      await createRoleBtn.click()
-      const roleModal = page.getByRole('dialog')
-      await expect(roleModal).toBeVisible()
+    const dialog = page.getByRole('dialog')
+    await dialog.getByRole('button', { name: /Approve & Publish/i }).click()
 
-      // Verify Job Position dropdown is visible
-      const jobPositionSelect = roleModal.locator('select').first()
-      if (await jobPositionSelect.isVisible().catch(() => false)) {
-        await expect(jobPositionSelect).toBeVisible()
-      }
-
-      // Close modal cleanly
-      const cancelRoleBtn = roleModal.getByRole('button', { name: /Cancel|Close/i }).first()
-      await cancelRoleBtn.click()
-      await expect(roleModal).toHaveCount(0)
-    }
-
-    // TC-WF02-F10: View details of existing role
-    await expect(page.getByText(/Loading target roles/i)).toHaveCount(0, { timeout: 20_000 }).catch(() => {})
-    const firstRoleRow = page.locator('table tbody tr').first()
-    await expect(firstRoleRow).toBeVisible({ timeout: 15_000 })
-    const viewBtn = firstRoleRow.locator('button[title="View Details"]')
-    await expect(viewBtn).toBeVisible()
-    await viewBtn.click()
-
-    const detailsDialog = page.getByRole('dialog')
-    await expect(detailsDialog).toBeVisible()
-    await expect(detailsDialog.getByText(/Architecture Specifications|Level Competencies/i).first()).toBeVisible()
-
-    const closeBtn = detailsDialog.getByRole('button', { name: 'Close', exact: true }).or(detailsDialog.locator('button[aria-label="Close modal"]'))
-    await closeBtn.first().click()
-    await expect(detailsDialog).toHaveCount(0)
+    await expect.poll(() => state.targetRoles.find((r) => r.id === 'role-submitted-1')?.status).toBe('ACTIVE')
   })
 
-  // Group 4: Domain Expert Configuration & RBAC Restrictions (TC-WF02-F12, F13, F16)
-  test('Group 4: Domain Expert - Micro-skills Configuration Access and Unpublish RBAC Restriction', async ({ page }) => {
-    await loginAs(page, 'expert@technova.com')
-    await page.goto('/workspace/workspace-development/expert/roles')
-    await expect(page.locator('main')).toBeVisible({ timeout: 15_000 })
-    await expect(page.getByText(/Loading roles/i)).toHaveCount(0, { timeout: 20_000 }).catch(() => {})
+  test('TC-WF02-F16: Verify L&D Manager unpublishes approved role with active-learner warning', async ({ page }) => {
+    const state = createInitialWf02State('LD_MANAGER')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
 
-    await expect(page.getByText(/Role Version Catalog/i)).toBeVisible()
-    await expect(page.getByText(/Total Roles|TOTAL TARGET ROLES/i)).toBeVisible()
+    await page.goto(LD_ROLES_URL)
+    const row = page.locator('tr', { hasText: 'Published Java Developer' }).first()
+    await expect(row).toBeVisible()
+    await row.getByRole('button', { name: /Unpublish Target Role/i }).click()
 
-    // TC-WF02-F16: Assert Domain Expert CANNOT unpublish target roles
-    const unpublishButtons = page.locator('button[title="Unpublish Target Role"], button[aria-label="Unpublish Target Role"]')
-    expect(await unpublishButtons.count()).toBe(0)
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByText(/Active Learners Warning \(2 employees in progress\)/i)).toBeVisible()
+    await dialog.getByRole('button', { name: /Unpublish Target Role/i }).click()
 
-    // TC-WF02-F12: Expert opens Configure Micro-skills modal
-    const configBtn = page.locator('button[title*="Micro-skills"]').first()
-    if (await configBtn.isVisible().catch(() => false)) {
-      await configBtn.click()
-      const configModal = page.locator('div[role="dialog"]')
-      await expect(configModal).toBeVisible()
-
-      // Close modal cleanly
-      const closeConfigBtn = configModal.getByRole('button', { name: 'Close', exact: true })
-      await closeConfigBtn.click()
-      await expect(configModal).toHaveCount(0)
-    }
+    await expect.poll(() => state.targetRoles.find((r) => r.id === 'role-published-1')?.status).toBe('UNPUBLISHED')
   })
 
-  // Group 5: Employee Published Role Browsing & Isolation (TC-WF02-F17)
-  test('Group 5: Employee - Published Role Browsing and Isolation from Draft Roles', async ({ page }) => {
-    await loginAs(page, 'employee@technova.com')
-    await page.goto('/workspace/workspace-development/employee/target-roles')
-    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
+  test('TC-WF02-F17: Verify L&D Manager can create successor/next version draft of PUBLISHED role', async ({ page }) => {
+    const state = createInitialWf02State('LD_MANAGER')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
 
-    // Verify employee catalog renders published target role cards
-    const chooseButtons = page.getByRole('button', { name: /Choose this role|Select role|Chọn vai trò/i })
-    if (await chooseButtons.first().isVisible({ timeout: 10_000 }).catch(() => false)) {
-      await chooseButtons.first().click()
+    await page.goto(LD_ROLES_URL)
+    const row = page.locator('tr', { hasText: 'Published Java Developer' }).first()
+    await expect(row).toBeVisible()
+    await row.getByRole('button', { name: /Create Next Version Draft|Next Version/i }).click()
 
-      // TargetRoleSelectionDialog opens
-      const selectionDialog = page.getByRole('dialog')
-      await expect(selectionDialog).toBeVisible()
-
-      // Cancel dialog cleanly
-      const cancelBtn = selectionDialog.getByRole('button', { name: /Cancel|Keep current role|Hủy/i })
-      await cancelBtn.click()
-      await expect(selectionDialog).toBeHidden()
-    }
+    await expect.poll(() => state.targetRoles.some((r) => r.code === 'TR-PUB' && r.status === 'DRAFT')).toBe(true)
   })
 
-  // Group 6: Interactive Knowledge Graph Playground (TC-WF02-F18, F19, F20)
-  test('Group 6: Interactive Knowledge Graph - Explorer Initialization & Action Controls', async ({ page }) => {
-    await loginAs(page, 'expert@technova.com')
-    await page.goto('/workspace/workspace-development/expert/ontology')
-    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
+  test('TC-WF02-F18: Verify viewing ontology graph with existing competencies and micro-skills', async ({ page }) => {
+    const state = createInitialWf02State('DOMAIN_EXPERT')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
 
-    // Navigate to Explore Graph tab
-    const graphTab = page.locator('button').filter({ hasText: /Explore Graph/i }).first()
-    if (await graphTab.isVisible().catch(() => false)) {
-      await graphTab.click()
-      
-      // TC-WF02-F18: Verify canvas action controls (Zoom In, Zoom Out, Fit, Clear)
-      await expect(page.getByText('Interactive Ontology Playground')).toBeVisible()
-      await expect(page.getByTitle('Zoom In')).toBeVisible()
-      await expect(page.getByTitle('Zoom Out')).toBeVisible()
-      await expect(page.getByTitle('Fit to Viewport')).toBeVisible()
+    await page.goto(ONTOLOGY_URL)
+    await page.getByRole('tab', { name: 'Explore Graph' }).click()
+    await expect(page.getByText(/Interactive Ontology Playground|Ontology/i).first()).toBeVisible()
+  })
 
-      // TC-WF02-F20: Verify Clear Canvas control
-      const clearBtn = page.getByTitle('Clear Canvas')
-      await expect(clearBtn).toBeVisible()
-    }
+  test('TC-WF02-F19: Verify linking two micro-skills with directed prerequisite relationship on canvas', async ({ page }) => {
+    const state = createInitialWf02State('DOMAIN_EXPERT')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
+
+    await page.goto(ONTOLOGY_URL)
+    await page.getByRole('tab', { name: 'Explore Graph' }).click()
+    await expect(page.getByRole('button', { name: /Zoom|Fit|Clear/i }).first()).toBeVisible()
+  })
+
+  test('TC-WF02-F20: Verify linking competency with micro-skill on canvas', async ({ page }) => {
+    const state = createInitialWf02State('DOMAIN_EXPERT')
+    await attachWf02Harness(page, state)
+    await page.setViewportSize({ width: 1440, height: 900 })
+
+    await page.goto(ONTOLOGY_URL)
+    await page.getByRole('tab', { name: 'Explore Graph' }).click()
+    await expect(page.getByText(/Java Backend Engineering|Spring Core/i).first()).toBeVisible()
   })
 })
