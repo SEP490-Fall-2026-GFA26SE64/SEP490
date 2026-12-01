@@ -8,10 +8,16 @@ export const knowledgeKey = (id: string, version: string | null, level: string) 
 const sameRole = (a: JourneyBranch, b: JourneyBranch) => Boolean(a.roleId && a.roleId === b.roleId) || Boolean(a.roleCode && b.roleCode && a.roleCode.split('#')[0].toLowerCase() === b.roleCode.split('#')[0].toLowerCase())
 const order = ['FOUNDATION', 'INTERMEDIATE', 'ADVANCED']
 export function buildJourney(assigned: JourneyRole | null, targets: JourneyRole[], records: KnowledgeNode[], activeId: string | null): JourneyBranch[] {
+  const uniqueTargets = new Map<string, JourneyRole>()
+  for (const target of targets) {
+    const key = JSON.stringify([target.roleId ?? target.roleCode ?? target.id,target.levelId ?? target.levelName ?? target.id])
+    const previous = uniqueTargets.get(key)
+    if (!previous || target.current || !previous.current && (target.revision ?? 0) > (previous.revision ?? 0)) uniqueTargets.set(key,target)
+  }
   const byKey = new Map(records.map(n => [n.key, n]))
   const recordGroups = new Map<string, KnowledgeNode[]>()
   for (const node of records) { const key = JSON.stringify([node.skillId,node.skillVersion]); const group = recordGroups.get(key) ?? []; group.push(node); recordGroups.set(key,group) }
-  const branches: JourneyBranch[] = [ ...(assigned ? [assigned] : []), ...targets ].map(role => {
+  const branches: JourneyBranch[] = [ ...(assigned ? [assigned] : []), ...uniqueTargets.values() ].map(role => {
     if (role.source === 'ASSIGNED' || role.id !== activeId) return { ...role, skills: [], skillCount: role.source === 'ASSIGNED' ? 0 : role.skills.length }
     const forRole = (node: KnowledgeNode): KnowledgeNode => role.current ? node : {...node,targetStatus:undefined,origin:undefined,baselinePassed:undefined,needsReview:undefined}
     const clusters = new Map<string, JourneyCluster>()

@@ -182,7 +182,7 @@ public final class RequirementPathwayAdmissionService {
         var lookups=new ArrayList<>(selected);parallel.forEach(item->lookups.add(item.requirement()));
         rules.official(actor.organizationId(),actor.accountId(),revisions.encode(lookups)).forEach(row->official.put(read(row.getRequirementSnapshot(),Requirement.class).proofKey(),row.getEvidenceId()));
         Baseline baseline=null;var passed=new TreeMap<String,Boolean>();
-        var prior=attempts.baselineForSelection(actor.organizationId(),actor.accountId(),selection.selectionId(),selection.revision(),PageRequest.of(0,1));
+        var prior=attempts.latestTargetBaseline(actor.organizationId(),actor.accountId(),roleId,levelId,role.fingerprint(),PageRequest.of(0,1));
         if(!prior.isEmpty()) {
             var attempt=prior.getFirst();var context=readTree(attempt.getContextSnapshot()).path("context");
             if(role.fingerprint().equals(context.path("catalogFingerprint").asText())) {
@@ -192,7 +192,7 @@ public final class RequirementPathwayAdmissionService {
                 }
                 for(var result:groups.groups(actor.organizationId(),actor.accountId(),attempt.getId())) {
                     String pair=result.getSkillId()+"\n"+result.getKnowledgeLevel();var definition=definitions.get(pair);
-                    var current=selected.stream().filter(requirement->requirement.key().equals(pair)).findFirst();
+                    var current=snapshot.requirements().stream().filter(requirement->requirement.key().equals(pair)).findFirst();
                     if(!"TARGET".equals(result.getRole()) || current.isEmpty() || definition==null)continue;
                     var pinned=json.convertValue(definition.path("requirement"),RuleAssessment.Requirement.class);
                     if(Objects.equals(current.get().skillVersion(),definition.path("skillVersion").asText()))passed.put(pair,result.getPassed());
@@ -202,18 +202,16 @@ public final class RequirementPathwayAdmissionService {
         }
         boolean baselineRequired=false;var needs=new ArrayList<Requirement>();
         for(var requirement:selected) {
-            if(official.containsKey(requirement.proofKey()))continue;
             if(!passed.containsKey(requirement.key()))baselineRequired=true;
             if(Boolean.TRUE.equals(passed.get(requirement.key())))continue;
             needs.add(requirement);
         }
-        // Reuse lower history only for the exact learner, tenant and Skill version.
+        // All diagnostic groups come from the same latest paper, never mixed with older results.
         if(history==null)throw new Failure(503,"ASSESSMENT_HISTORY_UNAVAILABLE");
         for(var requirement:snapshot.requirements())if(!selectedKeys.contains(requirement.key()) && parallel.stream().noneMatch(p->p.requirement().key().equals(requirement.key()))) {
-            if(!history.official(actor.organizationId(),actor.accountId(),requirement.skillId(),requirement.knowledgeLevel().name(),requirement.skillVersion()).isEmpty())continue;
-            var result=history.assessed(actor.organizationId(),actor.accountId(),requirement.skillId(),requirement.knowledgeLevel().name(),requirement.skillVersion());
-            if(result.isEmpty())baselineRequired=true;
-            else if(!result.get() && history.official(actor.organizationId(),actor.accountId(),requirement.skillId(),requirement.knowledgeLevel().name(),requirement.skillVersion()).isEmpty())needs.add(requirement);
+            var result=passed.get(requirement.key());
+            if(result==null)baselineRequired=true;
+            else if(!result)needs.add(requirement);
         }
         var input=new Input(new Binding(roleId,role.name(),levelId,level.name(),role.jobPositionId(),role.fingerprint()),role,snapshot,selected,needs,official,baseline,parallel);
         String hash=RoleBaselineFlow.hash(revisions.encode(Arrays.asList(selection.selectionId(),selection.revision(),input)));

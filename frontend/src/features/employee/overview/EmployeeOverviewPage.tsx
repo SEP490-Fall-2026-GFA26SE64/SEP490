@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Award,Calendar,ChartColumnIncreasing,CheckCircle2,ChevronDown,Clock3,LayoutDashboard,Sparkles,Target } from 'lucide-react'
-import { useContext,useRef,useState } from 'react'
+import { useContext,useState } from 'react'
 import { Link,useSearchParams } from 'react-router-dom'
 import { WorkspaceSessionContext } from '../../../shared/auth/workspaceSession'
 import { Heading } from '../../../shared/components/typography/Heading'
@@ -17,7 +17,6 @@ import { RiasecExperience } from '../riasec/RiasecExperience'
 import { CompetencyStatusSummary } from './CompetencyStatusSummary'
 import './EmployeeOverviewPage.css'
 import { readRoleOverview,requirementMet,statusLabels,roleOverviewPollInterval } from './roleOverviewData'
-import { useOverviewSectionScroll } from './useOverviewSectionScroll'
 
 export function EmployeeOverviewPage() {
   const identity = useContext(WorkspaceSessionContext)?.identity
@@ -37,8 +36,6 @@ function OwnedEmployeeOverview() {
     if (value === 'riasec') setRiasecOpened(true)
     setParams(previous => { const next = new URLSearchParams(previous); next.set('tab', value); return next })
   }
-  const rootRef=useRef<HTMLDivElement>(null)
-  const alignGraph=useOverviewSectionScroll(rootRef,tab==='overview')
   const [expanded, setExpanded] = useState<string | null>(null)
   const overview = useQuery({ queryKey: ['employee-role-overview', identity?.organizationId, identity?.accountId],
     queryFn: ({ signal }) => readRoleOverview(signal), enabled: enabled && tab === 'overview', retry: false, staleTime: 15_000, refetchOnWindowFocus: false, refetchInterval: query => query.state.error ? false : roleOverviewPollInterval(query.state.data) })
@@ -62,7 +59,7 @@ function OwnedEmployeeOverview() {
     : timing?.state === 'COMPLETED' ? copy('Completed', 'Đã hoàn tất') : null
   const available = Boolean(selected && total)
   const progress = (count: number, max: number, label: string) => <Progress value={count} max={max} variant="success" role="progressbar" aria-label={label} aria-valuenow={count} aria-valuemin={0} aria-valuemax={max} />
-  return <div ref={rootRef} className="employee-overview-container overview-progress-page">
+  return <div className="employee-overview-container overview-progress-page">
     <Heading level={1} className="sr-only">Overview</Heading>
     <Tabs value={tab} onValueChange={value => setTab(value as 'overview' | 'riasec')} className="flex justify-end">
       <TabsList role="tablist" aria-label={copy('Profile sections', 'Profile')} className="w-auto gap-1">
@@ -107,7 +104,7 @@ function OwnedEmployeeOverview() {
           <CompetencyStatusSummary pairs={real?.allPairs ?? []} available={available} />
         </div>
       </section>
-      <CompetencyProfile onAssignedRoleClick={alignGraph} />
+      <CompetencyProfile />
       <section className="overview-progress-panel" aria-labelledby="overview-skill-progress-title">
         <div className="overview-progress-panel-head"><div><Heading level={2} size="card" id="overview-skill-progress-title">{copy('Current competency compared with target', 'Năng lực hiện tại so với mục tiêu')}</Heading><Text variant="body-sm">{copy('Levels met through Baseline or completed learning.', 'Cấp độ đã đáp ứng qua Baseline hoặc hoàn tất học tập.')}</Text></div><Text variant="caption">{selected ? skills.length : '—'} {copy('target skills', 'kỹ năng mục tiêu')}</Text></div>
         {skills.map(skill => {

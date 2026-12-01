@@ -34,7 +34,7 @@ class WF05CertificatePersistenceTest {
         var receipt=submissions.submit(p.request,UUID.randomUUID().toString(),new CertificateSubmissionService.Submit(expected(),link,asset,prior));
         return p.a.f.json.readValue(receipt.responseJson(),CertificateSubmissionService.Submission.class);}
     int evidence(){return WF05PolicyPersistenceTest.sql.queryForObject("SELECT count(*) FROM platform.skill_knowledge_evidence WHERE organization_id=? AND learner_id=?",Integer.class,p.a.f.org,p.a.f.actor);}
-    @Test @org.junit.jupiter.api.Tag("bm04-wf05") @DisplayName("TC-WF05-F15 - Validate evidence and persist pending certificate submission")
+    @Test @org.junit.jupiter.api.Tag("bm04-wf05") @DisplayName("TC-WF05-F19 - Validate evidence and persist pending certificate submission")
     void validAndInvalidLinks() throws Exception {
         assertThatThrownBy(()->submit("http://example.test/evidence",null,null)).isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(()->submit("https://example.test/evidence",UUID.randomUUID(),null)).hasMessageContaining("EXACTLY_ONE_CERTIFICATE_EVIDENCE_REQUIRED");
@@ -43,6 +43,21 @@ class WF05CertificatePersistenceTest {
         assertThatThrownBy(()->submit(null,foreign,null)).hasMessageContaining("PRIVATE_FILE_NOT_FOUND");
         var s=submit("https://example.test/evidence",null,null);assertThat(s.status()).isEqualTo("PENDING");assertThat(s.stepId()).isEqualTo(step);assertThat(s.requestId()).isEqualTo(p.request);assertThat(s.requirement()).isEqualTo(p.need);assertThat(evidence()).isZero();
         assertThat(submissions.history(p.request,step,0,20).getFirst().id()).isEqualTo(s.id());}
+    @Test @Tag("bm04-wf05") @DisplayName("TC-WF05-F20 - Assigned Expert rejects then approves replacement certificate evidence")
+    void rejectAndApproveReplacement() throws Exception {
+        var first=submit("https://example.test/unreadable",null,null);p.expert();
+        assertThatThrownBy(()->reviews.decide(first.id(),UUID.randomUUID().toString(),new CertificateReviewService.Decide(first.revision(),"REJECTED",""))).hasMessageContaining("DECISION_AND_REASON_REQUIRED");
+        reviews.decide(first.id(),UUID.randomUUID().toString(),new CertificateReviewService.Decide(first.revision(),"REJECTED","Unreadable evidence"));
+        assertThat(evidence()).isZero();
+        assertThatThrownBy(()->reviews.decide(first.id(),UUID.randomUUID().toString(),new CertificateReviewService.Decide(first.revision(),"APPROVED",""))).hasMessageContaining("STALE_SUBMISSION");
+        employee();var next=submit("https://example.test/replacement",null,first.id());
+        p.expert();var command=new CertificateReviewService.Decide(next.revision(),"APPROVED","");String key=UUID.randomUUID().toString();
+        reviews.decide(next.id(),key,command);reviews.decide(next.id(),key,command);assertThat(evidence()).isEqualTo(1);
+        employee();var history=submissions.history(p.request,step,0,20);
+        assertThat(history).extracting(CertificateSubmissionService.Submission::status).containsExactly("APPROVED","REJECTED");
+        assertThat(history.get(1).decision().reason()).isEqualTo("Unreadable evidence");
+        assertThat(p.revisions.read(p.row()).steps().getFirst().state()).isEqualTo(State.FULFILLED);
+    }
     @Test @DisplayName("WF05 regression: persistence: owned private file creates pending pinned attachment and no achievement")
     void ownedFile() throws Exception {
         UUID id=UUID.randomUUID();var file=new Asset(id.toString(),p.a.f.org.toString(),p.a.f.actor.toString(),p.a.f.org+"/certificate-evidence/owned","proof.pdf","application/pdf",128,"a".repeat(64),null,"2026-11-16T00:00:00Z");

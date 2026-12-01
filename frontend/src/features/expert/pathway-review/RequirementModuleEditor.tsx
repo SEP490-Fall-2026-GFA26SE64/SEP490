@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { BookOpen, CheckCircle2, Eye, GripVertical, ListChecks, Plus, RefreshCw, Search, X } from 'lucide-react'
-import { checkModuleSelection, moduleSelectionCommand, ruleReviewCommand, type RuleModuleOption, type RuleReviewDetail, type RuleStep, type RuleValidation } from '../../../shared/api/requirementPathway'
+import { Award, BookOpen, CheckCircle2, Eye, GripVertical, ListChecks, Plus, RefreshCw, Search, X } from 'lucide-react'
+import { checkModuleSelection, moduleSelectionCommand, ruleReviewCommand, type RuleCertificate, type RuleModuleOption, type RuleReviewDetail, type RuleStep, type RuleValidation } from '../../../shared/api/requirementPathway'
 import { moduleRequest, type ModuleDocument } from '../../../shared/api/moduleAuthoringApi'
 import type { PendingPathwayCommand } from '../../../shared/api/initialPathway'
 import { InitialPathwayFeedback } from '../../../shared/components/InitialPathwayFeedback'
@@ -21,20 +21,22 @@ import { validationIssueText } from './validationIssueText'
 import { useToast } from '../../../shared/hooks/useToast'
 
 const optionKey = (module: RuleModuleOption) => `${module.moduleId}\n${module.moduleRevision}\n${module.contentVersion}`
-const editableStep = (step: RuleStep) => step.requirement.provision === 'MODULE_ONLY' && !['FULFILLED', 'ASSESSED_SATISFIED', 'BYPASSED'].includes(step.state)
+const selectionKeys = (step: RuleStep) => step.requirement.provision === 'CERTIFICATE_ONLY' ? step.certificate ? ['@certificate'] : [] : step.options.map(optionKey).sort()
+const editableStep = (step: RuleStep) => step.requirement.provision === 'MODULE_ONLY'
 type DragModule = { stepId: string; key: string; from: 'graph' | 'catalog'; hash: string | null }
 type PointerDrag = DragModule & { pointerId: number; startX: number; startY: number; moved: boolean; element: HTMLElement }
 
-export function RequirementModuleEditor({ id, scope, detail, disabled, onCommand, onApprove, onReject, onDirtyChange }: {
-  id: string; scope: string; detail: RuleReviewDetail; disabled: boolean; onCommand: (command: PendingPathwayCommand) => void | Promise<boolean | void>;
+export function RequirementModuleEditor({ id, scope, detail, disabled, saveConflict = false, onCommand, onApprove, onReject, onDirtyChange }: {
+  id: string; scope: string; detail: RuleReviewDetail; disabled: boolean; saveConflict?: boolean; onCommand: (command: PendingPathwayCommand) => void | Promise<boolean | void>;
   onApprove: () => void; onReject?: () => void; onBypass?: (step: RuleStep) => void; onDirtyChange: (dirty: boolean) => void;
 }) {
   const { t, language } = useTranslation(), tr = (key: string) => t('moduleReview.' + key)
   const { toast } = useToast()
+  const [selectedCertificate,setSelectedCertificate]=useState<RuleCertificate|null>(null)
   const [validationOpen, setValidationOpen] = useState(false)
   const reorderableIds = detail.reorderableStepIds ?? []
   const attemptedSave = useRef(''), [saveFailed, setSaveFailed] = useState(false), [retrySave, setRetrySave] = useState(0)
-  const initial = Object.fromEntries(detail.plan.steps.map(step => [step.id, step.options.map(optionKey).sort()]))
+  const initial = Object.fromEntries(detail.plan.steps.map(step => [step.id, selectionKeys(step)]))
   const [stepOrder, setStepOrder] = useState(detail.plan.steps.map(step => step.id))
   const dragContext = useRef<PointerDrag | null>(null)
   const [chosen, setChosen] = useState<Record<string, string[]>>(initial), [focus, setFocus] = useState(''), [search, setSearch] = useState('')
@@ -43,16 +45,17 @@ export function RequirementModuleEditor({ id, scope, detail, disabled, onCommand
   const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null)
   const checkFlight = useRef(false), changeRevision = useRef(0)
   const dirty = JSON.stringify(chosen) !== JSON.stringify(initial) || JSON.stringify(stepOrder) !== JSON.stringify(detail.plan.steps.map(step => step.id))
-  const editable = !detail.archived && ['AWAITING_EXPERT_REVIEW', 'REJECTED'].includes(detail.status.reviewStatus) && Boolean(detail.status.revision)
+  const editable = !detail.archived && detail.status.reviewStatus === 'AWAITING_EXPERT_REVIEW' && Boolean(detail.status.revision)
   const blocked = disabled || checking || !editable
   const canRefresh = !detail.archived && Boolean(detail.status.revision) && (editable || detail.plan.steps.some(step => step.state === 'NEEDS_EXPERT_ACTION'))
   const modules = new Map<string, RuleModuleOption>()
   detail.plan.steps.forEach(step => step.options.forEach(module => modules.set(step.id + '\n' + optionKey(module), module)))
   detail.candidates.forEach(candidate => modules.set(candidate.stepId + '\n' + optionKey(candidate.module), candidate.module))
-  const steps = stepOrder.map(id => detail.plan.steps.find(step => step.id === id)!).map(step => ({ ...step, options: (chosen[step.id] ?? []).map(key => modules.get(step.id + '\n' + key)).filter((module): module is RuleModuleOption => Boolean(module)) }))
-  const selections = steps.filter(editableStep).map(step => ({ stepId: step.id, options: step.options.map(({ moduleId, moduleRevision, contentVersion }) => ({ moduleId, moduleRevision, contentVersion })) }))
+  const certificateCatalog = new Map([...(detail.certificateCandidates ?? []).map(item => [item.stepId,item.certificate] as const),...detail.plan.steps.filter(step=>step.certificate).map(step=>[step.id,step.certificate!] as const)])
+  const steps = stepOrder.map(id => detail.plan.steps.find(step => step.id === id)!).map(step => ({ ...step, certificate: step.requirement.provision==='CERTIFICATE_ONLY' ? (chosen[step.id]??[]).includes('@certificate') ? certificateCatalog.get(step.id)??null : null : step.certificate, options: (chosen[step.id] ?? []).map(key => modules.get(step.id + '\n' + key)).filter((module): module is RuleModuleOption => Boolean(module)) }))
+  const selections = steps.filter(step=>editableStep(step) || step.requirement.provision==='CERTIFICATE_ONLY').map(step => ({ stepId: step.id, options: step.options.map(({ moduleId, moduleRevision, contentVersion }) => ({ moduleId, moduleRevision, contentVersion })), ...(step.requirement.provision==='CERTIFICATE_ONLY'?{certificateIncluded:Boolean(step.certificate)}:{}) }))
   const backendValidation = checked ?? detail.validation
-  const issues = [...(dirty && !checked ? [] : backendValidation.issues), ...steps.filter(step => editableStep(step) && step.options.length === 0).map(step => ({ stepId: step.id, reason: 'MODULE_OPTIONS_CHANGED', blocking: step.kind === 'REQUIRED' }))]
+  const issues = [...(dirty && !checked ? [] : backendValidation.issues), ...steps.filter(step => editableStep(step) && !['FULFILLED','ASSESSED_SATISFIED','BYPASSED'].includes(step.state) && step.options.length === 0).map(step => ({ stepId: step.id, reason: 'MODULE_OPTIONS_CHANGED', blocking: step.kind === 'REQUIRED' }))]
   const validation: RuleValidation = { ...backendValidation, valid: backendValidation.valid && !issues.some(issue => issue.blocking), issues }
   const focusedStep = steps.find(step => step.id === focus)
   const related = detail.related.length ? detail.related : detail.candidates.map(candidate => ({ skillId: detail.plan.steps.find(step => step.id === candidate.stepId)!.requirement.skillId, knowledgeLevel: detail.plan.steps.find(step => step.id === candidate.stepId)!.requirement.knowledgeLevel, module: candidate.module }))
@@ -68,6 +71,7 @@ export function RequirementModuleEditor({ id, scope, detail, disabled, onCommand
     return { ...item, stepId: match?.stepId ?? null, exclusion, skillName: detail.plan.steps.find(step => step.requirement.skillId === item.skillId)?.requirement.skillName ?? item.skillId }
   }).filter(candidate => !steps.some(step => step.options.some(module => optionKey(module) === optionKey(candidate.module)))).filter(candidate => (!focusedStep || (candidate.skillId === focusedStep.requirement.skillId && candidate.knowledgeLevel === focusedStep.requirement.knowledgeLevel)) && `${candidate.module.title} ${candidate.module.moduleId} ${candidate.skillName}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()))
 
+  const availableCertificates = detail.plan.steps.filter(step=>step.requirement.provision==='CERTIFICATE_ONLY' && certificateCatalog.has(step.id) && !(chosen[step.id]??[]).includes('@certificate') && (!focus || focus===step.id) && `${certificateCatalog.get(step.id)!.name} ${step.requirement.skillName}`.toLowerCase().includes(search.toLowerCase()))
   useEffect(() => {
     if (!dirty) return
     const warn = (event: BeforeUnloadEvent) => { event.preventDefault() }
@@ -76,7 +80,7 @@ export function RequirementModuleEditor({ id, scope, detail, disabled, onCommand
   }, [dirty])
   useEffect(() => { onDirtyChange(dirty) }, [dirty, onDirtyChange])
   useEffect(() => {
-    setChosen(previous => { const next = Object.fromEntries(detail.plan.steps.map(step => [step.id, step.options.map(optionKey).sort()])); return JSON.stringify(previous) === JSON.stringify(next) ? previous : next })
+    setChosen(previous => { const next = Object.fromEntries(detail.plan.steps.map(step => [step.id, selectionKeys(step)])); return JSON.stringify(previous) === JSON.stringify(next) ? previous : next })
     setStepOrder(previous => { const next = detail.plan.steps.map(step => step.id); return JSON.stringify(previous) === JSON.stringify(next) ? previous : next }); setChecked(null); setSaveFailed(false)
     // The server revision acknowledges an immutable save; keep focus/search/dialog state.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -94,9 +98,16 @@ export function RequirementModuleEditor({ id, scope, detail, disabled, onCommand
     // Coalesce edits and wait for validation/any in-flight command; never retry an uncertain write automatically.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dirty, blocked, selectionFingerprint, detail.status.revision, retrySave])
+  function changeCertificate(stepId: string, include: boolean) {
+    const step=detail.plan.steps.find(item=>item.id===stepId)
+    if(blocked || !step || step.requirement.provision!=='CERTIFICATE_ONLY')return
+    changeRevision.current++;setChecked(null);setError(null)
+    setChosen(previous=>({...previous,[stepId]:include?['@certificate']:[]}))
+  }
   function change(stepId: string, module: RuleModuleOption, include: boolean) {
     const step = detail.plan.steps.find(item => item.id === stepId)
     if (blocked || !step || !editableStep(step)) return
+    if (!include && (module.startedAt || module.completedAt)) return
     const key = optionKey(module)
     if (include && !detail.candidates.some(candidate => candidate.stepId === stepId && optionKey(candidate.module) === key)) { toast({ variant: 'warning', description: tr('notEligible') }); return }
     changeRevision.current++; setChecked(null); setError(null)
@@ -117,13 +128,14 @@ export function RequirementModuleEditor({ id, scope, detail, disabled, onCommand
     if (value?.element.hasPointerCapture(value.pointerId)) value.element.releasePointerCapture(value.pointerId)
     setDragged(null); setPointer(null)
   }
-  function startDrag(event: PointerEvent<HTMLElement>, stepId: string, module: RuleModuleOption, from: DragModule['from']) {
+  function startDrag(event: PointerEvent<HTMLElement>, stepId: string, module: RuleModuleOption | null, from: DragModule['from']) {
     const step = detail.plan.steps.find(item => item.id === stepId), target = event.target as HTMLElement
     const handle = target.closest('[data-module-drag-handle]')
-    if (event.button !== 0 || blocked || !step || !editableStep(step) || !handle) return
-    if (from === 'catalog' && !detail.candidates.some(candidate => candidate.stepId === stepId && optionKey(candidate.module) === optionKey(module))) return
+    if (event.button !== 0 || blocked || !step || (module ? !editableStep(step) : step.requirement.provision!=='CERTIFICATE_ONLY') || !handle) return
+    if(module && from==='graph' && (module.startedAt || module.completedAt))return
+    if (module && from === 'catalog' && !detail.candidates.some(candidate => candidate.stepId === stepId && optionKey(candidate.module) === optionKey(module))) return
     event.preventDefault(); event.stopPropagation()
-    const value: PointerDrag = { stepId, key: optionKey(module), from, hash: detail.status.contentHash, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, moved: false, element: event.currentTarget }
+    const value: PointerDrag = { stepId, key: module ? optionKey(module) : '@certificate', from, hash: detail.status.contentHash, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, moved: false, element: event.currentTarget }
     dragContext.current = value; event.currentTarget.setPointerCapture(event.pointerId)
   }
   function moveDrag(event: PointerEvent<HTMLElement>) {
@@ -139,7 +151,8 @@ export function RequirementModuleEditor({ id, scope, detail, disabled, onCommand
     const accepted = value.moved && !blocked && value.hash === detail.status.contentHash && zone === (value.from === 'catalog' ? 'graph' : 'catalog')
     event.preventDefault(); event.stopPropagation(); clearDrag()
     const module = modules.get(value.stepId + String.fromCharCode(10) + value.key)
-    if (accepted && module) change(value.stepId, module, value.from === 'catalog')
+    if (accepted && value.key==='@certificate') changeCertificate(value.stepId,value.from==='catalog')
+    else if (accepted && module) change(value.stepId, module, value.from === 'catalog')
   }
   const dragEvents: ModuleDragEvents = { onPointerMove: moveDrag, onPointerUp: finishDrag, onPointerCancel: clearDrag, onLostPointerCapture: event => { if (event.target === event.currentTarget) clearDrag() } }
   useEffect(() => {
@@ -155,7 +168,7 @@ export function RequirementModuleEditor({ id, scope, detail, disabled, onCommand
     catch (cause) { setError(cause) } finally { setChecking(false); checkFlight.current = false }
   }
   useEffect(() => {
-    if (dirty && steps.some(step => editableStep(step) && step.options.length === 0)) { setValidationOpen(true); void check(false) }
+    if (dirty && steps.some(step => editableStep(step) && !['FULFILLED','ASSESSED_SATISFIED','BYPASSED'].includes(step.state) && step.options.length === 0)) { setValidationOpen(true); void check(false) }
     // Check the newly edited selection, not every validation response.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chosen])
@@ -166,27 +179,28 @@ export function RequirementModuleEditor({ id, scope, detail, disabled, onCommand
   })
   return <div className="space-y-3">
     <Card className="relative z-10 border-primary/20 bg-card p-3 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-3"><div className="flex flex-wrap items-center gap-2"><Badge variant={dirty ? 'warning' : 'outline'}>{dirty ? language === 'vi' ? disabled ? 'Đang lưu…' : 'Chờ tự lưu' : disabled ? 'Saving…' : 'Pending autosave' : tr('saved')}</Badge><Badge variant={validation.valid ? 'success' : 'warning'}>{t('initialPathway.state.' + (validation.valid ? 'VALID' : 'UNRESOLVED'))}</Badge></div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><div className="flex flex-wrap items-center gap-2"><Badge variant={dirty ? 'warning' : 'outline'}>{saveConflict ? language==='vi'?'Cần tải bản mới':'Reload required' : dirty ? language === 'vi' ? disabled ? 'Đang lưu…' : 'Chờ tự lưu' : disabled ? 'Saving…' : 'Pending autosave' : tr('saved')}</Badge><Badge variant={validation.valid ? 'success' : 'warning'}>{t('initialPathway.state.' + (validation.valid ? 'VALID' : 'UNRESOLVED'))}</Badge></div>
         <div className="flex flex-wrap justify-end gap-2"><Button size="sm" variant="outline" className="border-border font-semibold shadow-xs" disabled={disabled || checking || dirty || !canRefresh} leftIcon={<RefreshCw size={14} />} onClick={() => onCommand(ruleReviewCommand(id, detail, 'refresh'))}>{t('rulePathway.refreshProviders')}</Button><Button size="sm" variant="secondary" className="border border-primary/30 font-semibold" disabled={blocked} leftIcon={<ListChecks size={14} />} onClick={() => void check()} isLoading={checking}>{language === 'vi' ? 'Kiểm tra' : 'Check'}</Button>{onReject && <Button size="sm" variant="destructive" disabled={blocked || dirty} onClick={onReject}>{tr('reject')}</Button>}<Button size="sm" disabled={blocked || dirty || !validation.valid} leftIcon={<CheckCircle2 size={14} />} onClick={onApprove}>{tr('approve')}</Button></div>
       </div>
-      <Text variant="caption" className="mt-2 min-h-5">{language === 'vi' ? 'Thay đổi tự lưu. Chỉ duyệt khi trạng thái đã lưu.' : 'Changes save automatically. Approve once the status is saved.'}</Text>{saveFailed && <div className="mt-2 flex items-center gap-3"><Text tone="destructive">{language === 'vi' ? 'Chưa lưu được thay đổi.' : 'Changes could not be saved.'}</Text><Button size="sm" variant="outline" disabled={blocked} onClick={() => setRetrySave(v => v + 1)}>{language === 'vi' ? 'Thử lưu lại' : 'Retry save'}</Button></div>}
+      <Text variant="caption" className="mt-2 min-h-5">{language === 'vi' ? 'Thay đổi tự lưu. Chỉ duyệt khi trạng thái đã lưu.' : 'Changes save automatically. Approve once the status is saved.'}</Text>{saveFailed && !saveConflict && <div className="mt-2 flex items-center gap-3"><Text tone="destructive">{language === 'vi' ? 'Chưa lưu được thay đổi.' : 'Changes could not be saved.'}</Text><Button size="sm" variant="outline" disabled={blocked} onClick={() => setRetrySave(v => v + 1)}>{language === 'vi' ? 'Thử lưu lại' : 'Retry save'}</Button></div>}
       {!editable && <Text variant="caption" className="mt-2">{tr('readOnly')}</Text>}
 
     </Card>
     {Boolean(error) && <InitialPathwayFeedback error={error} busy={checking} onRetry={() => void check()} />}
     <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       <Card className="relative isolate flex h-[clamp(30rem,75dvh,52rem)] min-h-0 min-w-0 flex-col overflow-hidden border-primary/30 shadow-sm" data-module-drop-zone="graph"><div className="flex items-center justify-between gap-2 border-b border-primary/20 bg-secondary/50 px-4 py-4"><Heading level={2} size="card">{tr('graph')}</Heading><Badge variant="outline">{steps.length} {t('rulePathway.requirements')}</Badge></div>
-        <RequirementModuleGraph issues={validation.issues} dragEvents={dragEvents} steps={steps} reorderableIds={reorderableIds} onMove={move} active={focus} disabled={blocked} onFocus={setFocus} onDetails={(stepId, module) => setSelected({ stepId, module })} onExclude={(stepId, module) => change(stepId, module, false)} onDrag={(event, stepId, module) => startDrag(event, stepId, module, 'graph')} canDrop={dragged?.from === 'catalog' && !blocked} />
+        <RequirementModuleGraph onCertificateDrag={(event,stepId)=>startDrag(event,stepId,null,'graph')} onCertificateDetails={setSelectedCertificate} onCertificateExclude={stepId=>changeCertificate(stepId,false)} issues={validation.issues} dragEvents={dragEvents} steps={steps} reorderableIds={reorderableIds} onMove={move} active={focus} disabled={blocked} onFocus={setFocus} onDetails={(stepId, module) => setSelected({ stepId, module })} onExclude={(stepId, module) => change(stepId, module, false)} onDrag={(event, stepId, module) => startDrag(event, stepId, module, 'graph')} canDrop={dragged?.from === 'catalog' && !blocked} />
       </Card>
       <Card className={`relative isolate flex h-[clamp(30rem,75dvh,52rem)] min-h-0 min-w-0 flex-col overflow-hidden border-primary/25 shadow-sm ${dragged?.from === 'graph' ? 'ring-2 ring-primary' : ''}`} data-module-drop-zone="catalog">
-        <div className="space-y-3 border-b border-primary/20 bg-secondary/40 p-4"><div className="flex items-center justify-between gap-2"><Heading level={2} size="card">{tr('catalog')}</Heading><Badge variant="outline">{candidates.length}</Badge></div><Text variant="caption" className="text-foreground">{tr(dragged?.from === 'graph' ? 'excludeHint' : 'includeHint')}</Text>
+        <div className="space-y-3 border-b border-primary/20 bg-secondary/40 p-4"><div className="flex items-center justify-between gap-2"><Heading level={2} size="card">{language==='vi'?'Tài nguyên học':'Learning resources'}</Heading><Badge variant="outline">{candidates.length+availableCertificates.length}</Badge></div><Text variant="caption" className="text-foreground">{language==='vi'?'Chọn module hoặc chứng chỉ phù hợp với yêu cầu.':'Include eligible modules or certificates for each requirement.'}</Text>
           <Input leftIcon={<Search size={14} />} value={search} onChange={event => setSearch(event.target.value)} placeholder={tr('search')} aria-label={tr('search')} className="h-9" />
           <select value={focus} onChange={event => setFocus(event.target.value)} aria-label={tr('skillFilter')} className="h-9 w-full rounded-md border border-input bg-background px-3 text-body-sm"><option value="">{tr('allSkills')}</option>{detail.plan.steps.map(step => <option key={step.id} value={step.id}>{step.requirement.skillName} · {t('knowledgeLevel.' + step.requirement.knowledgeLevel)}</option>)}</select>
           {focusedStep && <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/20 bg-card p-2"><div><Text variant="body-sm" className="font-semibold">{focusedStep.requirement.skillName}</Text><Text variant="caption">{tr('requiredLevel')}: {t('knowledgeLevel.' + focusedStep.requirement.knowledgeLevel)}</Text></div></div>}
         </div>
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-background/40 p-4">
 
-          {candidates.length === 0 && <Text variant="body-sm" className="rounded-lg border border-dashed border-border p-4">{tr('emptyAvailable')}</Text>}
+          {availableCertificates.map(step=>{const cert=certificateCatalog.get(step.id)!;return <article key={'certificate:'+step.id} data-module-drag-source {...dragEvents} onPointerDown={event=>startDrag(event,step.id,null,'catalog')} className="space-y-3 rounded-lg border border-primary/40 bg-card p-4 shadow-sm"><button type="button" data-module-drag-handle className="module-review-drag-handle" disabled={blocked} aria-label={tr('dragInclude')}><GripVertical size={18}/></button><Badge variant="secondary"><Award size={14} />{language==='vi'?'Chứng chỉ':'Certificate'}</Badge><Heading level={3} size="card" className="break-words">{cert.name}</Heading><Text variant="caption">{step.requirement.skillName} · {t('knowledgeLevel.'+step.requirement.knowledgeLevel)}</Text><div className="flex flex-wrap gap-2"><Button size="sm" variant="outline" onClick={()=>setSelectedCertificate(cert)}>{tr('details')}</Button><Button size="sm" disabled={blocked} onClick={()=>changeCertificate(step.id,true)}>{tr('include')}</Button></div></article>})}
+          {candidates.length === 0 && availableCertificates.length === 0 && <Text variant="body-sm" className="rounded-lg border border-dashed border-border p-4">{language==='vi'?'Không còn tài nguyên phù hợp với bộ lọc.':'No available resources match this filter.'}</Text>}
           {candidates.map(candidate => { const module = candidate.module, included = candidate.stepId !== null && (chosen[candidate.stepId] ?? []).includes(optionKey(module)), step = detail.plan.steps.find(item => item.id === candidate.stepId), allowed = Boolean(step && editableStep(step))
             return <article key={candidate.skillId + ':' + optionKey(module)} data-module-drag-source draggable={false} {...dragEvents} onDragStart={event => event.preventDefault()} onPointerDown={event => { if (candidate.stepId && allowed) startDrag(event, candidate.stepId, module, 'catalog') }} className={`space-y-3 rounded-lg border p-3 ${allowed ? 'border-primary/40 bg-card shadow-sm' : 'border-border bg-muted/30'}`}>
               <div className="flex items-start gap-2"><button type="button" data-module-drag-handle disabled={blocked || !allowed} className="module-review-drag-handle mt-1 shrink-0" aria-label={tr('dragInclude')} title={tr('dragInclude')}><GripVertical size={18} aria-hidden="true" /></button><div className="min-w-0 flex-1"><Heading level={3} size="card" className="break-words">{module.title}</Heading><Text variant="caption" className="break-all">{module.moduleId}</Text><Text variant="caption">{candidate.skillName} · {t('knowledgeLevel.' + candidate.knowledgeLevel)}</Text></div></div>
@@ -197,13 +211,14 @@ export function RequirementModuleEditor({ id, scope, detail, disabled, onCommand
         </div>
       </Card>
     </div>
-    {dragged && pointer && <div aria-hidden="true" className="pointer-events-none fixed z-50 max-w-64 rounded-lg bg-primary px-4 py-3 text-primary-foreground shadow-lg" style={{ left: pointer.x + 16, top: pointer.y + 16 }}><span className="block text-body-sm font-semibold">{tr(dragged.from === 'catalog' ? 'include' : 'exclude')}</span><span className="mt-1 block text-body-sm">{modules.get(dragged.stepId + '\n' + dragged.key)?.title}</span></div>}
+    {dragged && pointer && <div aria-hidden="true" className="pointer-events-none fixed z-50 max-w-64 rounded-lg bg-primary px-4 py-3 text-primary-foreground shadow-lg" style={{ left: pointer.x + 16, top: pointer.y + 16 }}><span className="block text-body-sm font-semibold">{tr(dragged.from === 'catalog' ? 'include' : 'exclude')}</span><span className="mt-1 block text-body-sm">{dragged.key==='@certificate'?certificateCatalog.get(dragged.stepId)?.name:modules.get(dragged.stepId + '\n' + dragged.key)?.title}</span></div>}
 
     {validationOpen && <Dialog open className="max-w-md min-h-80" onOpenChange={setValidationOpen} ariaLabel={language === 'vi' ? 'Cần bổ sung module' : 'Pathway needs attention'}><DialogHeader><DialogTitle>{language === 'vi' ? 'Kiểm tra lộ trình' : 'Pathway check'}</DialogTitle></DialogHeader><DialogBody className="space-y-3">{modalIssues.map(issue => {
       const step = steps.find(item => item.id === issue.stepId)
       const empty = step && editableStep(step) && step.options.length === 0
       return <div key={`${issue.stepId}:${issue.reason}`} className="rounded-lg border border-warning/40 bg-warning/5 p-4 space-y-2">{step && <button type="button" className="block w-full min-w-0 whitespace-normal rounded text-left font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => { setValidationOpen(false); setFocus(step.id); setSearch(''); requestAnimationFrame(() => { const node = (Array.from(document.querySelectorAll('[data-step-id]')) as HTMLElement[]).find(el => el.dataset.stepId === step.id); node?.scrollIntoView({ block: 'center', behavior: 'smooth' }); node?.querySelector<HTMLButtonElement>('button')?.focus() }) }}><span className="block break-words underline underline-offset-4">{language === 'vi' ? 'Kỹ năng: ' : 'Skill: '}{step.requirement.skillName}</span><span className="mt-1 break-words text-caption font-medium text-foreground">{language === 'vi' ? 'Mức kiến thức: ' : 'Knowledge level: '}{t('knowledgeLevel.' + step.requirement.knowledgeLevel)}</span></button>}<Text variant="body-sm" tone="foreground">{empty ? language === 'vi' ? 'Chưa thêm module cho kỹ năng ở mức này. Chọn kỹ năng phía trên để tới danh sách module phù hợp và thêm ít nhất 1 module.' : 'This Skill has no included module at the required knowledge level. Select the Skill above to find suitable modules and include at least one.' : validationIssueText(issue.reason, step, language === 'vi')}</Text></div>
     })}</DialogBody><DialogFooter><Button onClick={() => setValidationOpen(false)}>{language === 'vi' ? 'Tôi đã hiểu' : 'I understand'}</Button></DialogFooter></Dialog>}
+    {selectedCertificate && <Dialog open size="wide" onOpenChange={open=>{if(!open)setSelectedCertificate(null)}} ariaLabel={selectedCertificate.name}><DialogHeader><DialogTitle><Award size={18} />{selectedCertificate.name}</DialogTitle></DialogHeader><DialogBody className="space-y-3"><Badge variant="secondary">{language==='vi'?'Chứng chỉ':'Certificate'}</Badge><Text className="whitespace-pre-wrap break-words">{selectedCertificate.description}</Text><a className="text-primary underline" href={selectedCertificate.referenceUrl} target="_blank" rel="noopener noreferrer">{language==='vi'?'Xem thông tin chứng chỉ':'View certificate reference'}</a></DialogBody><DialogFooter><Button variant="outline" onClick={()=>setSelectedCertificate(null)}>{language==='vi'?'Đóng':'Close'}</Button></DialogFooter></Dialog>}
     {selected && <ReviewModuleDetail exclusion={selected.exclusion} outsideScope={selected.stepId === null} scope={scope} module={selected.module} included={selected.stepId !== null && (chosen[selected.stepId] ?? []).includes(optionKey(selected.module))} disabled={blocked || !selected.stepId || !editableStep(detail.plan.steps.find(step => step.id === selected.stepId)!)} onClose={() => setSelected(null)} onChange={include => { if (selected.stepId) change(selected.stepId, selected.module, include) }} />}
   </div>
 }

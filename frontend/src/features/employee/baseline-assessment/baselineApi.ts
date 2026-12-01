@@ -41,7 +41,7 @@ export const readResult = (id: string, signal?: AbortSignal) => request('/' + en
   if (result.id !== id || result.state !== 'FINALIZED' || !result.finishedAt || !result.finishReason) throw Error()
   return result as BaselineResult
 }, { signal })
-export const readHistory = (signal?: AbortSignal, page = 0) => request('/history?page=' + page + '&size=20', value => list(value, parseAttempt), { signal })
+export const readHistory = (signal?: AbortSignal, page = 0, purpose?: 'BASELINE' | 'SKILL_ASSESSMENT') => request('/history?page=' + page + '&size=20' + (purpose ? '&purpose=' + purpose : ''), value => list(value, parseAttempt), { signal })
 export const readModuleHistory = (moduleId: string, moduleRevision: number, signal?: AbortSignal, page = 0) =>
   request('/history?' + new URLSearchParams({ moduleId, moduleRevision: String(moduleRevision), page: String(page), size: '20' }), value => {
     const attempts = list(value, parseAttempt)

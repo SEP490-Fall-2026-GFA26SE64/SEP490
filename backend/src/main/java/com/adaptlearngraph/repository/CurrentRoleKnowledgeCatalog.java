@@ -108,11 +108,8 @@ public final class CurrentRoleKnowledgeCatalog implements Contexts {
                     if(definitions.stream().anyMatch(d->d.requirement().key().equals(group.requirement().key())))continue;
                     definitions.add(group);
                     if(definitions.size()>maximum)throw new Failure(422,"GROUP_CAPACITY_EXCEEDED");
-                    var official=evidence.official(actor.organizationId(),actor.learnerId(),skill.id(),candidate.name(),group.skillVersion());
-                    boolean priorLower=candidate.ordinal()<definition.requirement().knowledgeLevel().ordinal()
-                            && evidence.assessed(actor.organizationId(),actor.learnerId(),skill.id(),candidate.name(),group.skillVersion()).isPresent();
-                    if(official.isEmpty() && !priorLower)needs.add(new Need(group.requirement(),GroupRole.TARGET));
-                    else official.forEach(e->exempt.add(e.getId()));
+                    // Every Baseline/retake assesses the full target, including certificate provision.
+                    needs.add(new Need(group.requirement(),GroupRole.TARGET));
                 }
             }
         } else {

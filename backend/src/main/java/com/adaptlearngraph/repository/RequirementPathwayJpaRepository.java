@@ -77,7 +77,7 @@ public interface RequirementPathwayJpaRepository extends Repository<InitialPathw
     Optional<Instant> completionTime(@Param("org") UUID org,@Param("learner") UUID learner,@Param("request") UUID request,@Param("revision") long revision);
     @Modifying @Transactional(TransactionManagers.JPA)
     @Query(value="""
-            UPDATE platform.initial_pathway_current SET review_status='REJECTED'
+            UPDATE platform.initial_pathway_current SET review_status='REJECTED', archived_at=clock_timestamp()
             WHERE organization_id=:org AND learner_id=:learner AND request_id=:request AND current_revision=:revision
                 AND review_status='AWAITING_EXPERT_REVIEW' AND archived_at IS NULL
             """,nativeQuery=true)

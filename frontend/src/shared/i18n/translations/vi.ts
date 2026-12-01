@@ -422,7 +422,7 @@ export const vi: TranslationKeys = {
     "scopes": {"JOB_POSITION": "Đánh giá toàn bộ vị trí công việc", "EARLIER_ROLE": "Đánh giá theo vị trí trước đây", "EARLIER_JOB_POSITION": "Đánh giá nghề nghiệp trước đây"},
     "completedDate": "Hoàn tất",
     "startedDate": "Bắt đầu",
-    "historyEmptyHint": "Các bài đánh giá nền tảng đã hoàn tất hoặc bị vô hiệu sẽ xuất hiện tại đây.",
+    "historyEmptyHint": "Chọn loại bài đánh giá khác hoặc tải lại để kiểm tra bản ghi mới.",
     "backToStart": "Bắt đầu hoặc tiếp tục đánh giá",
 
     recordedOutcome: 'Máy chủ đã lưu kết quả.', reasons: { MANUAL: 'Bạn đã nộp bài.', ADAPTIVE_STOP: 'Máy chủ đã đạt điều kiện dừng đánh giá.', DEADLINE: 'Đã đến hạn chót trên máy chủ.', TECHNICAL_FAILURE: 'Sự cố kỹ thuật khiến bài không thể hoàn tất.' },
@@ -436,7 +436,7 @@ export const vi: TranslationKeys = {
     cancel: 'Hủy', confirm: 'Xác nhận nộp', refresh: 'Tải lại từ máy chủ', refreshNeeded: 'Tải lại để lấy câu hỏi hiện tại.',
     retry: 'Gửi lại đúng yêu cầu', retryNotice: 'Chưa rõ kết quả. Gửi lại dùng nguyên yêu cầu trước. Giữ trang này đến khi xử lý xong; tải lại trang sẽ khôi phục trạng thái đã lưu trên máy chủ.',
     requestError: 'Không thể hoàn tất yêu cầu. Tải lại từ máy chủ trước khi tiếp tục.',
-    result: 'Kết quả đánh giá nền tảng', history: 'Lịch sử đánh giá nền tảng', historyError: 'Chưa tải được lịch sử. Hãy thử tải lại.', emptyHistory: 'Chưa có bài đánh giá nền tảng hoàn tất hoặc bị vô hiệu.',
+    result: 'Kết quả đánh giá nền tảng', baselineHistory: 'Lịch sử đánh giá đầu vào', history: 'Lịch sử đánh giá', historyError: 'Chưa tải được lịch sử. Hãy thử tải lại.', emptyHistory: 'Chưa có bài đánh giá phù hợp với bộ lọc.',
     originalRole: 'Vị trí làm việc mong muốn ban đầu', exploration: 'Tự khám phá vị trí công việc', rawScore: 'Điểm thô',
     masteryNotice: 'Điểm thô giải thích câu trả lời. Mức thành thạo từng kỹ năng có xét độ bất định và được trình bày riêng.', confidence: 'Độ tin cậy',
     LOW: 'Thấp', MEDIUM: 'Trung bình', HIGH: 'Cao', SUBMITTED: 'Đã hoàn tất', AUTO_SUBMITTED: 'Đã tự động hoàn tất', INVALIDATED: 'Bị vô hiệu — không có mức thành thạo',

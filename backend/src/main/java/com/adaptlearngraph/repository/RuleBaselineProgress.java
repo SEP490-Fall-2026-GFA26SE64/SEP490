@@ -34,6 +34,8 @@ public final class RuleBaselineProgress implements Baseline {
             throw new Failure(failure.status,failure.code);
         }
         var history=attempts.contextHistory(actor.organizationId(),actor.learnerId(),Purpose.BASELINE.name(),context.contextKey(),PageRequest.of(0,1));
+        if(history.isEmpty() || !"IN_PROGRESS".equals(history.getFirst().getState()))
+            history=attempts.latestTargetBaseline(actor.organizationId(),actor.learnerId(),role.id(),selection.levelId(),role.fingerprint(),PageRequest.of(0,1));
         UUID previous=null;int covered=0;
         if(!history.isEmpty()) {
             var attempt=history.getFirst();

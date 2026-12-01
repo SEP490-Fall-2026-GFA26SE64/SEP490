@@ -85,10 +85,6 @@ class WF05RuleDomainTest {
         var bypass=step(r,RequirementPathway.Kind.REQUIRED,RequirementPathway.State.BYPASSED);
         assertThat(new RequirementPathway.Plan(List.of(bypass,parallel),List.of()).targetReleased()).isTrue();assertThat(bypass.fulfilledEvidenceId()).isNull();
         assertThat(new RequirementPathway.Plan(List.of(step(r,RequirementPathway.Kind.REQUIRED,RequirementPathway.State.FULFILLED),parallel),List.of()).targetReleased()).isTrue();}
-    @Test @org.junit.jupiter.api.Tag("bm04-wf05") @DisplayName("TC-WF05-F13 - Module and certificate provision are exclusive")
-    void exclusiveProvision(){var r=need("A",RequirementPathway.Provision.MODULE_ONLY);
-        assertThatThrownBy(()->new RequirementPathway.Step(UUID.randomUUID(),r,RequirementPathway.Kind.REQUIRED,null,RequirementPathway.State.NEEDS_SUPPLEMENTATION,"Invalid mixed",null,List.of(module("A1")),
-            new RequirementPathway.CertificateReference("C","v1","Certificate","https://example.test/c"))).isInstanceOf(IllegalArgumentException.class);}
     @Test @DisplayName("WF05 regression: domain: evidence references require HTTPS without credentials")
     void https(){assertThat(HttpsReference.require("https://example.test/evidence")).isEqualTo("https://example.test/evidence");
         assertThatThrownBy(()->HttpsReference.require("http://example.test/evidence")).isInstanceOf(IllegalArgumentException.class);}

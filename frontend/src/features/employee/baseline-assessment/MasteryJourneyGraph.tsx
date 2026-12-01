@@ -14,7 +14,7 @@ import type { RulePathway } from '../../../shared/api/requirementPathway'
 import './MasteryJourneyGraph.css'
 import { PageLoader } from '../../../shared/components/ui/PageLoader'
 
-export function MasteryJourneyGraph({ assigned, assignmentState, targets, records, incomplete, unavailable, targetsState, scopeKey, tools, pathway, openSelectionId, linear = false, suppressAutoScroll = false, onAssignedRoleClick }: {
+export function MasteryJourneyGraph({ assigned, assignmentState, targets, records, incomplete, unavailable, targetsState, scopeKey, tools, pathway, openSelectionId, linear = false, suppressAutoScroll = true, onAssignedRoleClick }: {
   assigned: JourneyRole | null; assignmentState?: 'loading' | 'unavailable' | 'empty' | 'ready'; targets: JourneyRole[]; records: KnowledgeNode[]; incomplete: boolean; unavailable: boolean; targetsState: 'loading' | 'unavailable' | 'empty' | 'ready'
   onAssignedRoleClick?:()=>void; suppressAutoScroll?: boolean; linear?: boolean; openSelectionId?: string | null; scopeKey: string; tools?: ReactNode; pathway?: RulePathway | null
 }) {
@@ -58,7 +58,10 @@ export function MasteryJourneyGraph({ assigned, assignmentState, targets, record
   },[layout])
   const role = branches.find(r => r.id === roleId && r.source==='TARGET'), skill = role?.skills.find(s => s.key === skillKey), detail = skill?.levels.find(l => l.key === detailKey)
   const mode = !role ? 'overview' : skill ? 'skill' : 'role', narrow = width < 580
-  useLayoutEffect(()=>{if(linear&&stage.current)stage.current.scrollLeft=0},[linear,mode,skillKey])
+  useLayoutEffect(()=>{
+    // Each graph view starts at its own origin; overview scroll must not clip the next Role/Skill.
+    if(stage.current){stage.current.scrollTop=0;stage.current.scrollLeft=0}
+  },[mode,roleId,skillKey])
   useLayoutEffect(()=>{
     if(!skill)return
     const measure=()=>{let height=180;levelRefs.current.forEach(el=>{height=Math.max(height,el.offsetHeight)});setLevelHeight(height)}
@@ -108,7 +111,6 @@ export function MasteryJourneyGraph({ assigned, assignmentState, targets, record
     const observer=new ResizeObserver(measure);if(header)observer.observe(header)
     return()=>{window.removeEventListener('resize',measure);observer.disconnect()}
   },[])
-  const fitScale=!linear&&viewportHeight>0?Math.min(1,viewportHeight/height):1
   const roleOrigin = role ? layout.positions.get(role.id) : undefined
   const camera = roleOrigin ? `translate(${center.x-roleOrigin.x}px,${center.y-roleOrigin.y}px)` : 'translate(0px,0px)'
   const skillPoints = new Map<string, GraphPoint>()
@@ -174,8 +176,8 @@ export function MasteryJourneyGraph({ assigned, assignmentState, targets, record
     {mode==='overview'&&(targetsExpanded||!assigned)&&targetsState==='loading'&&<PageLoader size="sm" label={copy('Loading targets…','Đang tải mục tiêu…')} />}
     {mode==='overview'&&(targetsExpanded||!assigned)&&targetsState!=='ready'&&targetsState!=='loading'&&<Text variant="body-sm" role="status">{targetsState==='unavailable'?copy('Target history could not be loaded. No target nodes have been inferred.', 'Chưa tải được lịch sử mục tiêu. Hệ thống không tự thêm node mục tiêu.'):copy('No targets have been selected yet.', 'Bạn chưa chọn mục tiêu nào.')}</Text>}
     {!assigned && !linear && <Text variant="caption">{assignmentState === 'unavailable' ? copy('Assigned Role could not be loaded.', 'Chưa tải được vị trí được giao.') : assignmentState === 'loading' ? copy('Loading assigned Role…', 'Đang tải vị trí được giao…') : copy('No assigned Role is recorded in the Role data currently available.', 'Dữ liệu vị trí hiện có chưa ghi nhận vị trí được giao.')}</Text>}
-    <div ref={stage} className="journey-stage" data-mode={mode} style={{height:height*fitScale,overflowX:linear&&skill?'auto':undefined}} tabIndex={linear&&skill?0:undefined} role="region" aria-label={copy('Role and skill graph', 'Bản đồ vị trí và kỹ năng')} onKeyDown={e=>{if(e.key==='Escape'&&!detailKey&&role){e.preventDefault();back()}}}>
-      <div style={{position:'absolute',width,height,left:(width-width*fitScale)/2,top:0,transform:`scale(${fitScale})`,transformOrigin:'top left'}}>
+    <div ref={stage} className="journey-stage" data-mode={mode} style={{height:!linear&&viewportHeight>0?viewportHeight:height,overflowY:!linear?'auto':undefined,overflowX:linear&&skill?'auto':undefined}} tabIndex={!linear||skill?0:undefined} role="region" aria-label={copy('Role and skill graph', 'Bản đồ vị trí và kỹ năng')} onKeyDown={e=>{if(e.key==='Escape'&&!detailKey&&role){e.preventDefault();back()}}}>
+      <div style={{position:'absolute',width,height,left:0,top:0}}>
       <div className="journey-reveal" aria-hidden="true" />
       <div className="journey-world" style={{transform:camera}}>
         <svg className="journey-edges journey-overview-edges" width={width} height={layout.height} aria-hidden="true">{layout.edges.map(edge=>{
@@ -187,10 +189,9 @@ export function MasteryJourneyGraph({ assigned, assignmentState, targets, record
           const point=layout.positions.get(branch.id);if(!point)return null
           const selected=role?.id===branch.id
           return <button type="button" key={branch.id} {...interaction('role:'+branch.id)} {...emphasis('role:'+branch.id,...(mode==='overview'?roleNeighbors.get(branch.id)??[]:role?.skills.map(s=>'skill:'+s.key)??[]))} ref={el=>{if(el)roleRefs.current.set(branch.id,el);else roleRefs.current.delete(branch.id)}} className="journey-node journey-role" data-selected={selected} data-source={branch.source} style={{left:point.x,top:point.y,'--journey-target-order':Math.min(index,8)} as CSSProperties} disabled={Boolean(role)&&!selected} aria-hidden={role&&!selected?true:undefined} aria-expanded={branch.source==='ASSIGNED'?targetsExpanded:selected} onClick={()=>selectRole(branch.id)}>
-            <span className="journey-disc"><Briefcase size={25} aria-hidden="true" /></span><Text as="span" variant="caption" className="journey-label journey-role-kind journey-role-secondary">{branch.source==='ASSIGNED'?copy('Assigned role','Được giao'):branch.current?copy('Target role','Mục tiêu'):copy('Saved target','Đã lưu')}</Text><Text as="span" className="journey-label font-semibold">{branch.roleName}</Text>
+            <span className="journey-disc"><Briefcase size={25} aria-hidden="true" /></span>{branch.source==='ASSIGNED' && <Text as="span" variant="caption" className="journey-label journey-role-kind journey-role-secondary">{copy('Assigned role','Được giao')}</Text>}<Text as="span" className="journey-label font-semibold">{branch.roleName}</Text>
             {branch.levelName && <Text as="span" variant="caption" className="journey-label">{branch.levelName}</Text>}
-            <Text as="span" variant="caption" className="journey-label journey-role-secondary">{branch.source==='ASSIGNED'?targetsExpanded?copy('Hide targets','Thu mục tiêu'):copy('Show targets','Xem mục tiêu'):`${branch.skillCount} ${copy('skills','kỹ năng')}`}</Text>
-            {branch.selectedAt && <Text as="span" variant="caption" className="journey-label journey-role-secondary"><time dateTime={branch.selectedAt}>{new Date(branch.selectedAt).toLocaleDateString(language)}</time></Text>}
+            {branch.source==='ASSIGNED' && <Text as="span" variant="caption" className="journey-label journey-role-secondary">{targetsExpanded?copy('Hide targets','Thu mục tiêu'):copy('Show targets','Xem mục tiêu')}</Text>}
           </button>
         })}
       </div>

@@ -1,4 +1,5 @@
 .mastery-journey { --journey-motion: 700ms; }
+.mastery-journey, .mastery-journey * { overflow-anchor: none; }
 .journey-stage {
   position: relative;
   isolation: isolate;
@@ -10,7 +11,15 @@
   background-size: 24px 24px;
   transition: height var(--journey-motion) cubic-bezier(.22,1,.36,1);
   scroll-margin-block-start: 1rem;
+  scrollbar-color: hsl(var(--primary)) hsl(var(--secondary));
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
 }
+.journey-stage::-webkit-scrollbar { width: 9px; height: 9px; }
+.journey-stage::-webkit-scrollbar-track { background: hsl(var(--secondary)); border-radius: var(--radius-lg); }
+.journey-stage::-webkit-scrollbar-thumb { background: hsl(var(--primary)); border: 2px solid hsl(var(--secondary)); border-radius: var(--radius-lg); }
+.journey-stage::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary-hover)); }
 .journey-reveal { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center,hsl(var(--secondary)),hsl(var(--card)) 75%); clip-path: circle(0% at 50% 50%); transition: clip-path var(--journey-motion) cubic-bezier(.22,1,.36,1); }
 .journey-stage:not([data-mode='overview']) .journey-reveal { clip-path: circle(150% at 50% 50%); }
 .journey-world { position: absolute; inset: 0; z-index: 2; pointer-events: none; transition: transform var(--journey-motion) cubic-bezier(.22,1,.36,1); }

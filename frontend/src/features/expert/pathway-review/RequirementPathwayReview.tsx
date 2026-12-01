@@ -47,7 +47,18 @@ export function RequirementPathwayReviewDetail({ scope, id }: { scope: string; i
   const query = useQuery({ refetchOnWindowFocus: false, refetchOnReconnect: false, queryKey: ['initialPathway', scope, 'ruleReview', id], queryFn: ({ signal }) => readRuleReview(id, signal), retry: false, gcTime: 0 })
   const [pending, setPending] = useState<PendingPathwayCommand | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState<PathwayError | null>(null)
   const [reason, setReason] = useState(''), [rejecting, setRejecting] = useState(false), [approval, setApproval] = useState<PendingPathwayCommand | null>(null)
+  const [conflict,setConflict]=useState(false),[editorVersion,setEditorVersion]=useState(0)
   const lock = useRef(false), committed = useRef(false), d = query.data
+  async function reloadLatest() {
+    if(lock.current)return
+    lock.current=true;setBusy(true)
+    try {
+      const latest=await readRuleReview(id)
+      client.setQueryData(['initialPathway',scope,'ruleReview',id],latest)
+      setEditorVersion(value=>value+1);setEditorDirty(false);setPending(null);setApproval(null);setRejecting(false);setError(null);setConflict(false);committed.current=false
+    } catch(cause) {setError(cause instanceof PathwayError?cause:new PathwayError('NETWORK_ERROR'))}
+    finally {lock.current=false;setBusy(false)}
+  }
   async function send(command: PendingPathwayCommand) {
     if (lock.current) return false
     lock.current = true; setBusy(true); setError(null); setPending(command)
@@ -56,15 +67,16 @@ export function RequirementPathwayReviewDetail({ scope, id }: { scope: string; i
       const latest = await readRuleReview(id); client.setQueryData(['initialPathway', scope, 'ruleReview', id], latest)
       await client.invalidateQueries({ queryKey: ['initialPathway', scope, 'ruleReviewQueue'] })
       setPending(null); setRejecting(false); setApproval(null); setReason(''); committed.current = false; if (!command.path.endsWith('/module-selection')) toast({ variant: 'success', duration: 1000, description: command.path.endsWith('/confirmation') ? language === 'vi' ? 'Đã duyệt lộ trình.' : 'Pathway approved.' : language === 'vi' ? 'Đã cập nhật lộ trình.' : 'Pathway updated.' }); return true
-    } catch (cause) { const failure = cause instanceof PathwayError ? cause : new PathwayError('NETWORK_ERROR'); setError(failure); if (committed.current) toast({ variant: 'warning', description: language === 'vi' ? 'Đã lưu thay đổi. Thử lại để tải trạng thái mới.' : 'Changes saved. Retry to load the updated status.' }); if (!failure.ambiguous && !committed.current) { setPending(null); setApproval(null); if (!command.path.endsWith('/module-selection')) void query.refetch() } return false }
+    } catch (cause) { const failure = cause instanceof PathwayError ? cause : new PathwayError('NETWORK_ERROR'); setError(failure); if (committed.current) toast({ variant: 'warning', description: language === 'vi' ? 'Đã lưu thay đổi. Thử lại để tải trạng thái mới.' : 'Changes saved. Retry to load the updated status.' }); if (!failure.ambiguous && !committed.current) { setPending(null); setApproval(null); if(command.path.endsWith('/module-selection') && failure.status===409)setConflict(true); else if (!command.path.endsWith('/module-selection')) void query.refetch() } return false }
     finally { lock.current = false; setBusy(false) }
   }
-  const blocked = busy || Boolean(pending)
+  const blocked = busy || Boolean(pending) || conflict
   return <div className="min-w-0 space-y-5 pb-8"><h1 className="sr-only">{t('initialPathway.reviewTitle')}</h1><div className="flex items-center"><Link className={buttonVariants({ variant: 'outline', size: 'sm', className: 'gap-2 border-border bg-card shadow-xs' })} to="/expert/pathway-review" onClick={event => { if (blocked || editorDirty && !window.confirm(t("moduleReview.discardConfirm"))) event.preventDefault() }}><ArrowLeft className="size-4" />{language === 'vi' ? 'Về danh sách lộ trình' : 'Back to pathway reviews'}</Link></div>
-    {query.isPending && <LoadingCard label={t('initialPathway.loading')} />}{(error || query.error) && <InitialPathwayFeedback error={error ?? query.error} busy={busy} onRetry={() => { if (pending) void send(pending); else if (!editorDirty || window.confirm(t("moduleReview.discardConfirm"))) void query.refetch() }} />}
+    {query.isPending && <LoadingCard label={t('initialPathway.loading')} />}{(error || query.error) && <InitialPathwayFeedback error={error ?? query.error} busy={busy} onRetry={() => { if(conflict)void reloadLatest();else if (pending) void send(pending); else if (!editorDirty || window.confirm(t("moduleReview.discardConfirm"))) void query.refetch() }} />}
     {pending && <Text role="status">{t('initialPathway.uncertain')}</Text>}
     {d && !query.isError && <><Card><CardContent className="grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4"><div className="flex items-center gap-3"><User className="size-5 text-primary" /><div><Text variant="caption">{t('initialPathway.reviewUi.employee')}</Text><Text className="font-semibold">{d.status.learnerName}</Text></div></div><div><Text variant="caption">{t('initialPathway.targetRole')}</Text><Text className="font-semibold">{d.status.roleName}</Text></div><div><Text variant="caption">{t('initialPathway.level')}</Text><Badge variant="outline">{d.status.levelName}</Badge></div><div><Text variant="caption">{t('initialPathway.reviewRevision')}</Text><Text>{d.status.revision ?? '—'}</Text></div></CardContent></Card>
-      <RequirementModuleEditor key={id} id={id} scope={scope} detail={d} disabled={blocked} onDirtyChange={setEditorDirty} onCommand={send} onApprove={() => setApproval(ruleReviewCommand(id, d, "confirmation"))} onReject={!d.archived && d.status.reviewStatus === 'AWAITING_EXPERT_REVIEW' ? () => { setRejecting(true); setReason('') } : undefined} />
+      {conflict && <Card className="border-warning/40 p-4 space-y-3"><Text role="alert">{language==='vi'?'Bản lộ trình đã thay đổi. Các chọn lựa chưa lưu vẫn đang hiển thị; tải bản mới sẽ bỏ các thay đổi chưa lưu này.':'This review changed on the server. Your unsaved choices are still shown. Reloading replaces them with the latest saved review.'}</Text><Button disabled={busy} onClick={()=>void reloadLatest()}>{language==='vi'?'Tải bản mới (bỏ thay đổi chưa lưu)':'Reload latest (discard unsaved changes)'}</Button></Card>}
+      <RequirementModuleEditor saveConflict={conflict} key={id+':'+editorVersion} id={id} scope={scope} detail={d} disabled={blocked} onDirtyChange={setEditorDirty} onCommand={send} onApprove={() => setApproval(ruleReviewCommand(id, d, "confirmation"))} onReject={!d.archived && d.status.reviewStatus === 'AWAITING_EXPERT_REVIEW' ? () => { setRejecting(true); setReason('') } : undefined} />
     </>}
 
     {rejecting && d && <Dialog open onOpenChange={open => { if (!open && !blocked) setRejecting(false) }} ariaLabel={t('moduleReview.reject')}><DialogHeader><DialogTitle>{t('moduleReview.reject')}</DialogTitle></DialogHeader><DialogBody><Input aria-label={t('initialPathway.rejectionReason')} placeholder={t('initialPathway.rejectionReason')} maxLength={4000} value={reason} disabled={blocked} onChange={event => setReason(event.target.value)} /></DialogBody><DialogFooter><Button variant="outline" disabled={blocked} onClick={() => setRejecting(false)}>{t('initialPathway.cancel')}</Button><Button variant="destructive" disabled={blocked || !reason.trim()} onClick={() => void send(ruleReviewCommand(id, d, 'rejection', undefined, reason.trim()))}>{t('moduleReview.reject')}</Button></DialogFooter></Dialog>}

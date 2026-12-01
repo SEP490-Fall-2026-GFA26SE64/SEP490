@@ -59,7 +59,7 @@ class WF05RoleSkillPolicyPersistenceTest {
         return new TransactionTemplate(WF05PolicyPersistenceTest.db.transactionManager()).execute(s->service.resolve(f.org,scope,role,true).orElseThrow());
     }
 
-    @Test @Tag("bm04-wf05") @DisplayName("TC-WF05-F14 - Expert settings apply to assigned Roles; common Skills retain each Role policy")
+    @Test @Tag("bm04-wf05") @DisplayName("TC-WF05-F13 - Expert settings apply to assigned Roles; common Skills retain each Role policy")
     void assignedRolesAndOverlappingSkillRemainIsolated() throws Exception {
         var f=new WF05PolicyPersistenceTest();f.setup();
         var b=new Scope(AssessmentPolicyScope.key(Purpose.SKILL_ASSESSMENT,"S-B","FOUNDATION"),Purpose.SKILL_ASSESSMENT,

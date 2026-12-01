@@ -1184,10 +1184,6 @@ export const readRoleFlow = async (signal?: AbortSignal): Promise<RoleFlowView> 
       }
     }
 
-    const totalSkills = effectiveSelection
-      ? effectiveSelection.role.levels.reduce((acc, l) => acc + l.skills.length, 0)
-      : 0
-
     return {
       selection: effectiveSelection,
       startingPlacement,
@@ -1206,7 +1202,7 @@ export const readRoleFlow = async (signal?: AbortSignal): Promise<RoleFlowView> 
           : view.progress.state === 'RESUME'
             ? 'RESUME'
             : 'SELECT_ROLE',
-        requiredCount: effectiveSelection ? totalSkills || view.progress.requiredCount : 0,
+        requiredCount: effectiveSelection ? view.progress.requiredCount : 0,
         coveredCount: effectiveSelection ? view.progress.coveredCount : 0,
         attemptId: view.progress.attemptId,
         baselineVersion: view.progress.baselineVersion,

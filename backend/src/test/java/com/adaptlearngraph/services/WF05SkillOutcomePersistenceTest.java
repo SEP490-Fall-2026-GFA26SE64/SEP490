@@ -84,13 +84,74 @@ class WF05SkillOutcomePersistenceTest {
         sql.update("INSERT INTO platform.learning_module_completion(organization_id,learner_id,module_id,revision,skill_id,content_version,completed_at) VALUES (?,?,?,1,?,'content-v1',clock_timestamp())",org,learner,module,skill);
         sql.update("INSERT INTO platform.learning_completion_requirement(organization_id,learner_id,module_id,revision,knowledge_level,requirement_snapshot) VALUES (?,?,?,1,'FOUNDATION',CAST(? AS jsonb))",org,learner,module,p.revisions.encode(Map.of("skillVersion","v1")));}
     RuleAssessmentAttemptService.View assess(String skill,String module,UUID previous,boolean failB) {
+        return assess(skill,module,previous,failB,false);
+    }
+    RuleAssessmentAttemptService.View assess(String skill,String module,UUID previous,boolean failB,boolean allWrong) {
         var root=p.revisions.read(p.row()).steps().stream().filter(s->s.requirement().skillId().equals(skill)).findFirst().orElseThrow();
         var command=new RuleAssessmentAttemptService.Start(Purpose.SKILL_ASSESSMENT,p.a.selection.selectionId(),p.a.selection.revision(),previous,root.id(),module,1);
         var attempt=assessments.start(command,UUID.randomUUID());boolean wrong=false;
         for(var q:attempt.questions()){var group=attempt.groups().stream().filter(g->g.id().equals(q.groupId())).findFirst().orElseThrow();
-            boolean incorrect=failB&&group.role()==GroupRole.PREREQUISITE&&!wrong;if(incorrect)wrong=true;
+            boolean incorrect=failB&&group.role()==GroupRole.PREREQUISITE&&(allWrong||!wrong);if(incorrect)wrong=true;
             attempt=assessments.answer(attempt.attemptId(),new RuleAssessmentAttemptService.Answer(attempt.revision(),q.position(),q.itemVersionId(),incorrect?"B":"A"),UUID.randomUUID());}
         return assessments.submit(attempt.attemptId(),attempt.revision(),UUID.randomUUID());}
+    void mandatoryFixture() {
+        var sql=WF05PolicyPersistenceTest.sql;var f=p.a.f;
+        for(String skill:List.of("S-A","B")) {
+            UUID bank=sql.queryForObject("SELECT question_bank_id FROM platform.assessment_item_knowledge_mapping WHERE organization_id=? AND skill_id=? LIMIT 1",UUID.class,f.org,skill);
+            UUID item=UUID.randomUUID();
+            sql.update("INSERT INTO platform.item_version(item_version_id,item_id,version,question_bank_id,prompt,response_schema,protected_key,publication_state,content_hash,micro_skill_id,micro_skill_name_snapshot,difficulty) VALUES (?,?,1,?,'Mandatory fixture','{\"options\":[{\"id\":\"A\",\"text\":\"Correct\"},{\"id\":\"B\",\"text\":\"Wrong\"}]}'::jsonb,'{\"correctOptionId\":\"A\"}'::jsonb,'PUBLISHED',?,?,?,'EASY')",item,item,bank,"c".repeat(64),skill,"Skill "+skill);
+            sql.update("INSERT INTO platform.assessment_item_knowledge_mapping(item_version_id,organization_id,question_bank_id,skill_id,knowledge_level,outcome_code,mandatory,mapping_version,mapping_hash) VALUES (?,?,?,?,'FOUNDATION','OUT-1',true,1,?)",item,f.org,bank,skill,"d".repeat(64));
+            sql.update("INSERT INTO platform.assessment_item_skill_scope(item_version_id,skill_version,source) VALUES (?,'v1','PUBLICATION')",item);
+        }
+        var rule=new SharedSkillAssessmentService.Rule(2,1,1,false);
+        var prerequisite=new SharedSkillAssessmentService.Rule(2,2,1,true);
+        WF05RoleSkillPolicyPersistenceTest.activate(sharedSkills,new SharedSkillAssessmentService.Configuration("Mandatory assessment fixture",Map.of("FOUNDATION",rule,"INTERMEDIATE",rule,"ADVANCED",rule),prerequisite,30,5,0));
+    }
+    RuleAssessmentAttemptService.View mandatoryAttempt(boolean failMandatory) throws Exception {
+        var root=p.revisions.read(p.row()).steps().getFirst();
+        var attempt=assessments.start(new RuleAssessmentAttemptService.Start(Purpose.SKILL_ASSESSMENT,p.a.selection.selectionId(),p.a.selection.revision(),null,root.id(),moduleA,1),UUID.randomUUID());
+        var groups=attempt.groups();
+        assertThat(attempt.questions().stream().filter(q->q.mandatory() && attemptGroupIsMain(q,root.requirement().skillId(),groups))).hasSize(1);
+        for(var q:attempt.questions()) {
+            boolean wrong=failMandatory && q.mandatory() && attempt.groups().stream().anyMatch(g->g.id().equals(q.groupId()) && g.role()==GroupRole.MAIN);
+            attempt=assessments.answer(attempt.attemptId(),new RuleAssessmentAttemptService.Answer(attempt.revision(),q.position(),q.itemVersionId(),wrong?"B":"A"),UUID.randomUUID());
+        }
+        UUID key=UUID.randomUUID();long revision=attempt.revision();
+        var result=assessments.submit(attempt.attemptId(),revision,key);
+        assertThat(assessments.submit(attempt.attemptId(),revision,key)).isEqualTo(result);
+        return result;
+    }
+    boolean attemptGroupIsMain(RuleAssessmentAttemptService.Question question,String skill,List<RuleAssessmentAttemptService.GroupView> groups) {
+        return groups.stream().anyMatch(g->g.id().equals(question.groupId()) && g.role()==GroupRole.MAIN && g.requirement().skillId().equals(skill));
+    }
+    @Test @Tag("bm04-wf05") @DisplayName("TC-WF05-F14 - Complete learning and pass a Skill Assessment including mandatory questions")
+    void passSkillAssessmentWithMandatoryQuestions() throws Exception {
+        mandatoryFixture();completed(moduleA,"S-A");
+        var sql=WF05PolicyPersistenceTest.sql;
+        assertThat(sql.queryForObject("SELECT count(*) FROM platform.skill_knowledge_evidence WHERE organization_id=? AND learner_id=?",Integer.class,p.a.f.org,p.a.f.actor)).isZero();
+        var result=mandatoryAttempt(false);assertThat(result.results()).allMatch(g->g.passed() && g.mandatorySatisfied());
+        for(int i=0;i<10;i++)outcomes.runBatch();
+        assertThat(sql.queryForObject("SELECT count(*) FROM platform.skill_knowledge_evidence WHERE organization_id=? AND learner_id=? AND skill_id='S-A' AND source_id=?",Integer.class,p.a.f.org,p.a.f.actor,result.attemptId())).isEqualTo(1);
+        assertThat(p.revisions.read(p.row()).steps().getFirst().state()).isEqualTo(RequirementPathway.State.FULFILLED);
+        assertThat(assessments.resume(result.attemptId()).results()).isEqualTo(result.results());
+    }
+    @Test @Tag("bm04-wf05") @DisplayName("TC-WF05-F15 - A wrong mandatory answer fails despite reaching the passing score")
+    void mandatoryFailureOverridesPassingScore() throws Exception {
+        mandatoryFixture();completed(moduleA,"S-A");
+        var sql=WF05PolicyPersistenceTest.sql;UUID old=UUID.randomUUID();
+        sql.update("INSERT INTO platform.skill_knowledge_evidence(id,organization_id,learner_id,skill_id,knowledge_level,requirement_snapshot,source_kind,source_id,source_version,achieved_at) VALUES (?,?,?,'B','FOUNDATION','{\"skillVersion\":\"v1\"}'::jsonb,'CERTIFICATE',?,1,clock_timestamp())",old,p.a.f.org,p.a.f.actor,UUID.randomUUID());
+        String before=sql.queryForObject("SELECT row_to_json(e)::text FROM platform.skill_knowledge_evidence e WHERE id=?",String.class,old);
+        var result=mandatoryAttempt(true);var main=result.results().stream().filter(g->g.role()==GroupRole.MAIN).findFirst().orElseThrow();
+        assertThat(main.correctCount()).isEqualTo(1);assertThat(main.mandatorySatisfied()).isFalse();assertThat(main.passed()).isFalse();
+        assertThat(main.reasons()).contains("MANDATORY_NOT_SATISFIED");
+        assertThat(result.groups().stream().filter(g->g.role()==GroupRole.MAIN).findFirst().orElseThrow().requiredCorrectCount()).isEqualTo(1);
+        assertThat(result.results().stream().filter(g->g.role()==GroupRole.PREREQUISITE)).allMatch(GroupResult::passed);
+        for(int i=0;i<10;i++)outcomes.runBatch();
+        assertThat(sql.queryForObject("SELECT count(*) FROM platform.skill_knowledge_evidence WHERE source_id=?",Integer.class,result.attemptId())).isZero();
+        assertThat(sql.queryForObject("SELECT row_to_json(e)::text FROM platform.skill_knowledge_evidence e WHERE id=?",String.class,old)).isEqualTo(before);
+        assertThat(p.revisions.read(p.row()).steps().getFirst().state()).isNotEqualTo(RequirementPathway.State.FULFILLED);
+        assertThat(assessments.resume(result.attemptId()).results()).isEqualTo(result.results());
+    }
     @Test @org.junit.jupiter.api.Tag("bm04-wf05") @DisplayName("TC-WF05-F11 - Failed prerequisite assigns learning retained after retake")
     void supplementationSurvivesRetake() throws Exception {
         completed(moduleA,"S-A");var first=assess("S-A",moduleA,null,true);
@@ -98,53 +159,66 @@ class WF05SkillOutcomePersistenceTest {
         var plan=p.revisions.read(p.row());assertThat(plan.steps()).hasSize(2);assertThat(plan.dependencies()).hasSize(1);
         var supplement=plan.steps().stream().filter(s->s.requirement().skillId().equals("B")).findFirst().orElseThrow();assertThat(supplement.assessedSources()).hasSize(1);
         assertThat(supplement.assessedSources().getFirst().attemptId()).isEqualTo(first.attemptId());assertThat(plan.targetReleased()).isFalse();
-        var retake=assess("S-A",moduleA,first.attemptId(),false);for(int i=0;i<5;i++)outcomes.runBatch();
-        var after=p.revisions.read(p.row());assertThat(after.steps()).extracting(s->s.requirement().skillId()).contains("B");assertThat(after.dependencies()).hasSize(1);
-        assertThat(WF05PolicyPersistenceTest.sql.queryForObject("SELECT count(*) FROM platform.skill_knowledge_evidence WHERE organization_id=? AND learner_id=? AND skill_id='S-A'",Integer.class,p.a.f.org,p.a.f.actor)).isZero();
-        assertThat(retake.results()).allMatch(GroupResult::passed);
+        // Check the real admission query instead of using the permissive context fixture to retake early.
+        assertThat(WF05PolicyPersistenceTest.db.bean(RuleAssessmentContextJpaRepository.class).foundationsPending(p.a.f.org,p.a.f.actor,"S-A","FOUNDATION","v1")).isTrue();
+        assertThat(assessments.resume(first.attemptId()).results()).isEqualTo(first.results());
         completed(moduleB,"B");var bAttempt=assess("B",moduleB,null,false);
         for(int i=0;i<30;i++)outcomes.runBatch();
         assertThat(p.revisions.read(p.row()).steps().stream().filter(s->s.requirement().skillId().equals("B")).findFirst().orElseThrow().state()).isEqualTo(RequirementPathway.State.FULFILLED);
         // Later B evidence enables a fresh A paper; it does not replay a previously blocked score.
         assertThat(WF05PolicyPersistenceTest.sql.queryForObject("SELECT count(*) FROM platform.skill_knowledge_evidence WHERE organization_id=? AND learner_id=? AND skill_id='S-A'",Integer.class,p.a.f.org,p.a.f.actor)).isZero();
-        var qualified=assess("S-A",moduleA,retake.attemptId(),false);assertThat(qualified.results()).allMatch(GroupResult::passed);
+        var qualified=assess("S-A",moduleA,first.attemptId(),false);assertThat(qualified.results()).allMatch(GroupResult::passed);
         long end=System.nanoTime()+java.time.Duration.ofSeconds(40).toNanos();
         while(!p.revisions.read(p.row()).targetReleased()&&System.nanoTime()<end){outcomes.runBatch();Thread.sleep(200);}
         var resolved=p.revisions.read(p.row());assertThat(resolved.targetReleased()).isTrue();assertThat(resolved.steps()).hasSize(2);
         assertThat(resolved.steps()).allMatch(s->s.state()==RequirementPathway.State.FULFILLED);assertThat(resolved.dependencies()).hasSize(1);
         assertThat(WF05PolicyPersistenceTest.sql.queryForObject("SELECT count(*) FROM platform.skill_knowledge_evidence WHERE organization_id=? AND learner_id=? AND skill_id='B' AND source_id=?",Integer.class,p.a.f.org,p.a.f.actor,bAttempt.attemptId())).isEqualTo(1);
         assertThat(p.a.selections.targetLocked(p.a.current)).isFalse();outcomes.runBatch();
-        assertThat(WF05PolicyPersistenceTest.sql.queryForObject("SELECT count(*) FROM platform.rule_assessment_attempt WHERE organization_id=? AND learner_id=? AND purpose='SKILL_ASSESSMENT'",Integer.class,p.a.f.org,p.a.f.actor)).isEqualTo(4);
+        assertThat(WF05PolicyPersistenceTest.sql.queryForObject("SELECT count(*) FROM platform.rule_assessment_attempt WHERE organization_id=? AND learner_id=? AND purpose='SKILL_ASSESSMENT'",Integer.class,p.a.f.org,p.a.f.actor)).isEqualTo(3);
     }
-    @Test @Tag("bm04-wf05") @DisplayName("TC-WF05-F12 - Qualifying assessment completes required work once and releases target without losing history")
-    void completedWorkReleasesTargetAndPreservesHistory() throws Exception {
-        completed(moduleA,"S-A");var attempt=assess("S-A",moduleA,null,false);
-        assertThat(attempt.results()).allMatch(GroupResult::passed);
-        for(int i=0;i<30&&!p.revisions.read(p.row()).targetReleased();i++)outcomes.runBatch();
-        var resolved=p.revisions.read(p.row());assertThat(resolved.targetReleased()).isTrue();
-        assertThat(resolved.steps()).allMatch(s->s.state()==RequirementPathway.State.FULFILLED);
-        assertThat(p.a.selections.targetLocked(p.a.current)).isFalse();
+    @Test @Tag("bm04-wf05") @DisplayName("TC-WF05-F12 - All-wrong prerequisite blocks new achievement and preserves prior evidence")
+    void allWrongPrerequisitePreservesEvidence() throws Exception {
+        var config=sharedSkills.read(0,"","latest").active().configuration();
+        var veto=new SharedSkillAssessmentService.Rule(config.prerequisite().totalCount(),config.prerequisite().requiredCorrectCount(),config.prerequisite().mandatoryCount(),true);
+        WF05RoleSkillPolicyPersistenceTest.activate(sharedSkills,new SharedSkillAssessmentService.Configuration(config.name(),config.levels(),veto,config.secondsPerQuestion(),config.maxAttempts(),config.retakeWaitSeconds()));
+        assertThat(sharedSkills.read(0,"","latest").active().configuration().prerequisite().allWrongVeto()).isTrue();
+        completed(moduleA,"S-A");var first=assess("S-A",moduleA,null,true,true);
+        assertThat(first.results().stream().filter(g->g.role()==GroupRole.MAIN)).allMatch(GroupResult::passed);
+        assertThat(first.results().stream().filter(g->g.role()==GroupRole.PREREQUISITE)).allMatch(g->g.correctCount()==0&&!g.passed());
+        for(int i=0;i<10;i++)outcomes.runBatch();
         var sql=WF05PolicyPersistenceTest.sql;
-        String evidence=sql.queryForObject("SELECT json_agg(e ORDER BY id)::text FROM platform.skill_knowledge_evidence e WHERE organization_id=? AND learner_id=?",String.class,p.a.f.org,p.a.f.actor);
-        assertThat(sql.queryForObject("SELECT count(*) FROM platform.skill_knowledge_evidence WHERE organization_id=? AND learner_id=? AND source_id=?",Integer.class,p.a.f.org,p.a.f.actor,attempt.attemptId())).isEqualTo(1);
-        outcomes.runBatch();outcomes.runBatch();
-        assertThat(sql.queryForObject("SELECT json_agg(e ORDER BY id)::text FROM platform.skill_knowledge_evidence e WHERE organization_id=? AND learner_id=?",String.class,p.a.f.org,p.a.f.actor)).isEqualTo(evidence);
-        assertThat(p.a.flow.choose("R2","L2",p.a.selection.selectionId(),UUID.randomUUID().toString()).role().id()).isEqualTo("R2");
-        assertThat(p.rules.own(p.a.f.org,p.a.f.actor,p.request).orElseThrow().getArchivedAt()).isNotNull();
-        assertThat(assessments.resume(attempt.attemptId()).results()).isEqualTo(attempt.results());
-        assertThat(sql.queryForObject("SELECT count(*) FROM platform.learning_module_completion WHERE organization_id=? AND learner_id=? AND module_id=?",Integer.class,p.a.f.org.toString(),p.a.f.actor.toString(),moduleA)).isEqualTo(1);
+        assertThat(sql.queryForObject("SELECT count(*) FROM platform.skill_knowledge_evidence WHERE organization_id=? AND learner_id=?",Integer.class,p.a.f.org,p.a.f.actor)).isZero();
+        assertThat(p.revisions.read(p.row()).steps()).anyMatch(g->g.requirement().skillId().equals("B"));
+        completed(moduleB,"B");assess("B",moduleB,null,false);for(int i=0;i<10;i++)outcomes.runBatch();
+        var passed=assess("S-A",moduleA,first.attemptId(),false);for(int i=0;i<10;i++)outcomes.runBatch();
+        String before=sql.queryForObject("SELECT json_agg(e ORDER BY id)::text FROM platform.skill_knowledge_evidence e WHERE organization_id=? AND learner_id=?",String.class,p.a.f.org,p.a.f.actor);
+        assertThat(before).isNotNull();
+        var failed=assess("S-A",moduleA,passed.attemptId(),true,true);for(int i=0;i<10;i++)outcomes.runBatch();
+        assertThat(failed.results().stream().filter(g->g.role()==GroupRole.PREREQUISITE)).allMatch(g->g.correctCount()==0&&!g.passed());
+        assertThat(sql.queryForObject("SELECT json_agg(e ORDER BY id)::text FROM platform.skill_knowledge_evidence e WHERE organization_id=? AND learner_id=?",String.class,p.a.f.org,p.a.f.actor)).isEqualTo(before);
+        assertThat(assessments.resume(passed.attemptId()).results()).isEqualTo(passed.results());
     }
-    @Test @DisplayName("Shared skill scope: module A2 retains A1 history and cannot bypass its retry allowance")
+    @Test @Tag("bm04-wf05") @DisplayName("TC-WF05-F10 - Separate module progress and results share Skill attempts and waiting limits")
     void sharedSkillRetryBudgetCannotBeBypassedThroughAnotherModule() throws Exception {
         var config=sharedSkills.read(0,"","latest").active().configuration();
         WF05RoleSkillPolicyPersistenceTest.activate(sharedSkills,new SharedSkillAssessmentService.Configuration(config.name(),config.levels(),config.prerequisite(),config.secondsPerQuestion(),1,3600));
-        completed(moduleA,"S-A");completed(moduleA2,"S-A");var first=assess("S-A",moduleA,null,false);
+        var context=new WF05KnowledgeContextTest();context.setup();context.exactOption();
+        completed(moduleA,"S-A");
+        assertThat(WF05PolicyPersistenceTest.sql.queryForObject("SELECT count(*) FROM platform.learning_module_completion WHERE organization_id=? AND learner_id=? AND module_id=?",Integer.class,p.a.f.org.toString(),p.a.f.actor.toString(),moduleA2)).isZero();
+        assertThat(assessments.skillHistory("S-A","FOUNDATION","v1",0,20).totalAttempts()).isZero();
+        var first=assess("S-A",moduleA,null,false);completed(moduleA2,"S-A");
+        // Badges use exact module history; the shared context endpoint intentionally returns the Skill's last attempt.
+        assertThat(assessments.history(0,20,moduleA2,1)).isEmpty();
+        assertThat(assessments.history(0,20,moduleA,1)).extracting(RuleAssessmentAttemptService.View::attemptId).containsExactly(first.attemptId());
         for(int i=0;i<30&&!p.revisions.read(p.row()).targetReleased();i++)outcomes.runBatch();
         assertThat(p.revisions.read(p.row()).targetReleased()).isTrue();
         assertThatThrownBy(()->assess("S-A",moduleA,first.attemptId(),false)).hasMessageContaining("RETAKE_LIMIT_REACHED");
         assertThatThrownBy(()->assess("S-A",moduleA2,null,false)).hasMessageContaining("RETAKE_CONTEXT_CHANGED");
         assertThatThrownBy(()->assess("S-A",moduleA2,first.attemptId(),false)).hasMessageContaining("RETAKE_LIMIT_REACHED");
         assertThat(assessments.skillHistory("S-A","FOUNDATION","v1",0,20).items()).extracting(RuleAssessmentAttemptService.AttemptSummary::attemptId).containsExactly(first.attemptId());
+        WF05RoleSkillPolicyPersistenceTest.activate(sharedSkills,new SharedSkillAssessmentService.Configuration(config.name(),config.levels(),config.prerequisite(),config.secondsPerQuestion(),2,3600));
+        assertThatThrownBy(()->assess("S-A",moduleA2,first.attemptId(),false)).hasMessageContaining("RETAKE_NOT_YET_AVAILABLE");
+        assertThat(assessments.resume(first.attemptId()).results()).isEqualTo(first.results());
     }
     @Test @org.junit.jupiter.api.Tag("bm04-wf05") @DisplayName("TC-WF05-S05 - Prior-official failure needs review without revocation")
     void priorOfficialPrerequisiteNeedsReview() throws Exception {

@@ -55,7 +55,7 @@ function EmployeeBaselinePage({ attemptId }: { attemptId?: string }) {
     {state.result && <BaselineResultPanel result={state.result} locked={state.locked} run={state.run} error={state.error} />}
     {attemptId && <div className="grid w-full grid-cols-1 gap-3 sm:w-fit sm:grid-cols-2">
       <Button variant="primary" className="w-full font-semibold" disabled={state.busy || Boolean(state.pending)} onClick={() => void state.refresh()}>{tr('refresh')}</Button>
-      {!state.pending && <Link className={buttonVariants({ variant: 'outline', className: 'w-full gap-2 border-primary/40 font-semibold text-primary hover:bg-secondary' })} to="/employee/baseline-assessment"><History size={15} aria-hidden="true" />{tr('history')}</Link>}
+      {!state.pending && <Link className={buttonVariants({ variant: 'outline', className: 'w-full gap-2 border-primary/40 font-semibold text-primary hover:bg-secondary' })} to={'/employee/baseline-assessment?purpose=' + (state.result?.purpose ?? state.attempt?.purpose ?? 'BASELINE')}><History size={15} aria-hidden="true" />{tr('history')}</Link>}
     </div>}
     {!attemptId && <BaselineHistory />}
   </div></WorkspaceLayout>

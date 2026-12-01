@@ -17,13 +17,16 @@ public final class RequirementPathwayReviewService {
             String reviewStatus,String reasonCode,Long revision,String contentHash) {}
     public record Candidate(UUID stepId,Option module) {}
     public record ModuleKey(String moduleId,int moduleRevision,String contentVersion) {}
-    public record StepSelection(UUID stepId,List<ModuleKey> options) {}
+    public record StepSelection(UUID stepId,List<ModuleKey> options,Boolean certificateIncluded) {
+        public StepSelection(UUID stepId,List<ModuleKey> options){this(stepId,options,null);}
+    }
+    public record CertificateCandidate(UUID stepId,CertificateReference certificate) {}
     public record Selection(Expected expected,List<StepSelection> selections,
             @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) List<UUID> stepOrder) {
         public Selection(Expected expected,List<StepSelection> selections){this(expected,selections,null);}
     }
     public record SelectionPreview(Plan plan,RequirementPathwayValidationService.Checked validation) {}
-    public record Detail(Summary status,Plan plan,RequirementPathwayValidationService.Checked validation,boolean archived,List<Candidate> candidates,List<RulePathwayCatalog.Related> related,List<UUID> reorderableStepIds,List<UUID> bypassableStepIds) {}
+    public record Detail(Summary status,Plan plan,RequirementPathwayValidationService.Checked validation,boolean archived,List<Candidate> candidates,List<RulePathwayCatalog.Related> related,List<UUID> reorderableStepIds,List<UUID> bypassableStepIds,List<CertificateCandidate> certificateCandidates) {}
     public record ReviewState(String status,Long basis) {}
     private final Actors actors;private final ReviewAssignments assignments;private final CurrentRoleSelectionStore selections;
     private final RequirementPathwayJpaRepository rules;private final InitialPathwayRepositories data;private final RequirementPathwayAdmissionService admission;
@@ -60,8 +63,9 @@ public final class RequirementPathwayReviewService {
         var providers=row.getArchivedAt()!=null?null:validation.providers(row,plan);
         return new Detail(summary(row,names.isEmpty()?null:names.getFirst()),plan,validation.check(row),row.getArchivedAt()!=null,
                 providers==null?List.of():candidates(plan,providers),providers==null?List.of():providers.related(),
-                row.getArchivedAt()!=null || !Set.of("AWAITING_EXPERT_REVIEW","REJECTED").contains(row.getReviewStatus())?List.of():reorderableSteps(row,plan),
-                providers==null?List.of():plan.steps().stream().filter(step->canBypass(step,providers)).map(Step::id).toList());
+                row.getArchivedAt()!=null || !"AWAITING_EXPERT_REVIEW".equals(row.getReviewStatus())?List.of():reorderableSteps(row,plan),
+                providers==null?List.of():plan.steps().stream().filter(step->canBypass(step,providers)).map(Step::id).toList(),
+                providers==null?List.of():plan.steps().stream().filter(step->step.requirement().provision()==Provision.CERTIFICATE_ONLY && providers.certificates().containsKey(step.requirement().key())).map(step->{var cert=providers.certificates().get(step.requirement().key());return new CertificateCandidate(step.id(),new CertificateReference(cert.id(),cert.version(),cert.name(),cert.referenceUrl(),cert.description()));}).toList());
     }
     private static boolean canBypass(Step step,RulePathwayCatalog.Snapshot fresh) {
         if(step.kind()!=Kind.REQUIRED || step.resolved())return false;
@@ -92,21 +96,32 @@ public final class RequirementPathwayReviewService {
         return List.copyOf(result);
     }
     private Plan selectedPlan(RequirementPathwayJpaRepository.Row row,Selection command) {
-        if(!Set.of("AWAITING_EXPERT_REVIEW","REJECTED").contains(row.getReviewStatus()))throw new Failure(409,"PATHWAY_NOT_AWAITING_REVIEW");
+        if(!"AWAITING_EXPERT_REVIEW".equals(row.getReviewStatus()))throw new Failure(409,"PATHWAY_NOT_AWAITING_REVIEW");
         if(command.selections()==null || command.selections().size()>1000)throw new Failure(400,"INVALID_MODULE_SELECTION");
-        var original=revisions.read(row);var available=candidates(row,original);var requested=new HashMap<UUID,List<ModuleKey>>();
+        var original=revisions.read(row);var fresh=validation.providers(row,original);var available=candidates(original,fresh);var requested=new HashMap<UUID,List<ModuleKey>>();var certificateChoices=new HashMap<UUID,Boolean>();
         for(var selection:command.selections()) {
+            if(selection!=null && selection.certificateIncluded()!=null) {
+                var step=original.steps().stream().filter(item->item.id().equals(selection.stepId())).findFirst().orElseThrow(()->new Failure(400,"INVALID_MODULE_SELECTION"));
+                if(step.requirement().provision()!=Provision.CERTIFICATE_ONLY || selection.options()==null || !selection.options().isEmpty() || certificateChoices.put(step.id(),selection.certificateIncluded())!=null)throw new Failure(400,"INVALID_MODULE_SELECTION");
+                continue;
+            }
             if(selection==null || selection.stepId()==null || selection.options()==null || selection.options().size()>1000
                     || selection.options().stream().anyMatch(Objects::isNull)
                     || new HashSet<>(selection.options()).size()!=selection.options().size()
                     || requested.put(selection.stepId(),selection.options())!=null)throw new Failure(400,"INVALID_MODULE_SELECTION");
         }
-        var editable=original.steps().stream().filter(step->step.requirement().provision()==Provision.MODULE_ONLY
-                && !step.resolved()).map(Step::id).collect(java.util.stream.Collectors.toSet());
+        var editable=original.steps().stream().filter(step->step.requirement().provision()==Provision.MODULE_ONLY).map(Step::id).collect(java.util.stream.Collectors.toSet());
         if(!requested.keySet().equals(editable))throw new Failure(400,"REQUIRED_STEP_SELECTION_MISMATCH");
         var progress=rules.progress(row.getOrganizationId(),row.getLearnerId(),revisions.encode(original));
         var steps=new ArrayList<Step>();
         for(var step:original.steps()) {
+            if(certificateChoices.containsKey(step.id())) {
+                var certificate=certificateChoices.get(step.id())?fresh.certificates().get(step.requirement().key()):null;
+                if(certificateChoices.get(step.id()) && certificate==null)throw new Failure(409,"CERTIFICATE_PROVISION_CHANGED");
+                var reference=certificate==null?null:new CertificateReference(certificate.id(),certificate.version(),certificate.name(),certificate.referenceUrl(),certificate.description());
+                steps.add(new Step(step.id(),step.requirement(),step.kind(),step.sourceBypassId(),step.resolved()?step.state():reference==null?State.NEEDS_EXPERT_ACTION:State.NEEDS_SUPPLEMENTATION,step.resolved()?step.reason():reference==null?"PROVISION_REQUIRES_EXPERT_ACTION":"LEARNING_OR_CERTIFICATE_REQUIRED",step.fulfilledEvidenceId(),List.of(),reference,step.assessedSources()));
+                continue;
+            }
             if(!editable.contains(step.id())){steps.add(step);continue;}
             var options=new ArrayList<Option>();
             for(var key:requested.get(step.id()))options.add(available.stream().filter(candidate->candidate.stepId().equals(step.id())
@@ -117,13 +132,13 @@ public final class RequirementPathwayReviewService {
                     && options.stream().noneMatch(option->option.moduleId().equals(item.getModuleId()) && option.moduleRevision()==item.getModuleRevision())))
                 throw new Failure(409,"STARTED_MODULE_CANNOT_BE_EXCLUDED");
             options.sort(Comparator.comparing(Option::moduleId).thenComparingInt(Option::moduleRevision));
-            var state=options.isEmpty()?State.NEEDS_EXPERT_ACTION:step.state()==State.IN_PROGRESS?State.IN_PROGRESS:State.NEEDS_SUPPLEMENTATION;
+            var state=step.resolved()?step.state():options.isEmpty()?State.NEEDS_EXPERT_ACTION:step.state()==State.IN_PROGRESS?State.IN_PROGRESS:State.NEEDS_SUPPLEMENTATION;
             // Match the provision refresh reason. Expert provenance is recorded in
             // the immutable override/audit, rather than causing a cosmetic revision.
             String reason=options.isEmpty()?"PROVISION_REQUIRES_EXPERT_ACTION":
                     step.kind()==Kind.PARALLEL_SUPPLEMENT?"CARRIED_BYPASS_SUPPLEMENT":"LEARNING_OR_CERTIFICATE_REQUIRED";
             steps.add(new Step(step.id(),step.requirement(),step.kind(),step.sourceBypassId(),state,
-                    reason,null,options,null,step.assessedSources()));
+                    step.resolved()?step.reason():reason,step.fulfilledEvidenceId(),options,null,step.assessedSources()));
         }
         if(command.stepOrder()!=null) {
             var order=command.stepOrder();var originalIds=original.steps().stream().map(Step::id).toList();
@@ -194,7 +209,7 @@ public final class RequirementPathwayReviewService {
         String hash=RoleBaselineFlow.hash(revisions.encode(Arrays.asList(id,expected)));
         return owned(actor,id,assignment,()->{
             var retained=replay(actor,"RULE_APPROVE",key,hash);if(retained.isPresent())return retained.get();
-            var row=editable(actor,id,expected);if(!Set.of("AWAITING_EXPERT_REVIEW","REJECTED").contains(row.getReviewStatus()))throw new Failure(409,"PATHWAY_NOT_AWAITING_REVIEW");
+            var row=editable(actor,id,expected);if(!"AWAITING_EXPERT_REVIEW".equals(row.getReviewStatus()))throw new Failure(409,"PATHWAY_NOT_AWAITING_REVIEW");
             var checked=validation.check(row);if(!checked.valid())throw new Failure(422,"PATHWAY_VALIDATION_REQUIRED");
             reauthorize(actor,id,assignment);
             var selected=selections.current(new RoleBaselineFlow.Actor(row.getOrganizationId(),row.getLearnerId()))

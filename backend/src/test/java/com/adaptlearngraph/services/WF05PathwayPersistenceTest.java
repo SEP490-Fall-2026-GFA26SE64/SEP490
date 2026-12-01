@@ -72,12 +72,45 @@ class WF05PathwayPersistenceTest {
         review.saveSelection(request,UUID.randomUUID().toString(),empty);var plan=revisions.read(row());assertThat(plan.steps()).hasSize(1);assertThat(plan.steps().getFirst().state()).isEqualTo(State.NEEDS_EXPERT_ACTION);
         assertThatThrownBy(()->review.approve(request,UUID.randomUUID().toString(),expected())).hasMessageContaining("PATHWAY_VALIDATION_REQUIRED");
         actor=new Actor(a.f.org,a.f.actor,Role.DOMAIN_EXPERT);assertThatThrownBy(()->review.saveSelection(request,UUID.randomUUID().toString(),empty)).hasMessageContaining("FORBIDDEN");}
-    @Test @org.junit.jupiter.api.Tag("bm04-wf05") @DisplayName("TC-WF05-F09 - Approve only the current pathway revision")
-    void currentApproval() throws Exception {generated();expert();var root=revisions.read(row()).steps().getFirst();
-        assertThatThrownBy(()->review.bypass(request,UUID.randomUUID().toString(),new RequirementPathwayReviewService.Bypass(expected(),root.id(),"Not actually missing"))).hasMessageContaining("REQUIREMENT_BYPASS_NOT_ALLOWED");
-        assertThatThrownBy(()->review.approve(request,UUID.randomUUID().toString(),new RequirementPathwayReviewService.Expected(99,"0".repeat(64)))).hasMessageContaining("STALE_PATHWAY_REVISION");
-        review.approve(request,UUID.randomUUID().toString(),expected());assertThat(row().getReviewStatus()).isEqualTo("APPROVED");
-        assertThat(WF05PolicyPersistenceTest.sql.queryForObject("SELECT count(*) FROM platform.initial_pathway_approval WHERE request_id=?",Integer.class,request)).isEqualTo(1);}
+    @Test @Tag("bm04-wf05") @DisplayName("TC-WF05-F09 - Existing request or pathway prevents a duplicate; terminal rejection releases the slot")
+    void preventDuplicateRequest() throws Exception {
+        generated();UUID original=request;
+        confirm();assertThat(request).isEqualTo(original);
+        assertThatThrownBy(()->a.flow.choose("R2","L2",a.selection.selectionId(),UUID.randomUUID().toString())).hasMessageContaining("TARGET_ROLE_LEVEL_LOCKED");
+        expert();review.approve(request,UUID.randomUUID().toString(),expected());
+        confirm();assertThat(request).isEqualTo(original);
+        assertThat(WF05PolicyPersistenceTest.sql.queryForObject("SELECT count(*) FROM platform.initial_pathway_request WHERE organization_id=? AND learner_id=?",Integer.class,a.f.org,a.f.actor)).isEqualTo(1);
+        // Separate rejected fixture: rejection is terminal and permits a new request.
+        var rejected=new WF05PathwayPersistenceTest();rejected.setup();rejected.generated();UUID old=rejected.request;rejected.expert();
+        rejected.review.reject(old,UUID.randomUUID().toString(),new RequirementPathwayReviewService.Reject(rejected.expected(),"Review rejected"));
+        assertThatThrownBy(()->rejected.review.approve(old,UUID.randomUUID().toString(),rejected.expected())).hasMessageContaining("PATHWAY_ARCHIVED");
+        String oldFrozen=rejected.row().getFrozenInput(),oldHash=rejected.row().getPlanningInputHash();
+        rejected.actor=new Actor(rejected.a.f.org,rejected.a.f.actor,Role.EMPLOYEE);
+        var preview=rejected.admission.preview("R1","L1");
+        var retry=new RequirementPathwayAdmissionService.Confirm("R1","L1",preview.selectionId(),preview.selectionRevision(),preview.inputHash());
+        String key=UUID.randomUUID().toString();
+        var pool=java.util.concurrent.Executors.newFixedThreadPool(2);
+        try {
+            var one=pool.submit(()->rejected.admission.confirm(key,retry));
+            var two=pool.submit(()->rejected.admission.confirm(UUID.randomUUID().toString(),retry));
+            var first=one.get(30,java.util.concurrent.TimeUnit.SECONDS);var second=two.get(30,java.util.concurrent.TimeUnit.SECONDS);
+            var accepted=rejected.a.f.json.readValue(first.responseJson(),RequirementPathwayAdmissionService.Accepted.class);
+            assertThat(rejected.a.f.json.readValue(second.responseJson(),RequirementPathwayAdmissionService.Accepted.class).requestId()).isEqualTo(accepted.requestId());
+            rejected.request=accepted.requestId();assertThat(rejected.request).isNotEqualTo(old);
+            assertThat(rejected.a.f.json.readTree(rejected.admission.confirm(key,retry).responseJson())).isEqualTo(rejected.a.f.json.readTree(first.responseJson()));
+        } finally {pool.shutdownNow();}
+        assertThat(rejected.row().getPlanningInputHash()).isEqualTo(oldHash);
+        var archived=rejected.rules.own(rejected.a.f.org,rejected.a.f.actor,old).orElseThrow();
+        assertThat(archived.getFrozenInput()).isEqualTo(oldFrozen);assertThat(archived.getReviewStatus()).isEqualTo("REJECTED");
+        assertThat(archived.getArchivedAt()).isNotNull();
+        UUID secondRequest=rejected.request;
+        assertThat(rejected.data.current().archive(rejected.a.f.org,rejected.a.f.actor,secondRequest)).isEqualTo(1);
+        rejected.confirm();assertThat(rejected.request).isNotEqualTo(secondRequest).isNotEqualTo(old);
+        assertThat(rejected.row().getPlanningInputHash()).isEqualTo(oldHash);
+        var sql=WF05PolicyPersistenceTest.sql;
+        assertThat(sql.queryForObject("SELECT count(*) FROM platform.initial_pathway_request WHERE organization_id=? AND learner_id=?",Integer.class,rejected.a.f.org,rejected.a.f.actor)).isEqualTo(3);
+        assertThat(sql.queryForObject("SELECT count(*) FROM platform.initial_pathway_current WHERE organization_id=? AND learner_id=? AND archived_at IS NULL",Integer.class,rejected.a.f.org,rejected.a.f.actor)).isEqualTo(1);
+    }
     @Test @DisplayName("WF05 regression: persistence: genuinely missing provision permits reasoned bypass without achievement")
     void missingProvisionBypass() throws Exception {
         snapshot=new RulePathwayCatalog.Snapshot("missing-v1",List.of(need),Map.of(),Map.of());generated();expert();var root=revisions.read(row()).steps().getFirst();

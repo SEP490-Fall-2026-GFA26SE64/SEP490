@@ -49,8 +49,8 @@ public final class RuleAssessmentController {
     }
     @GetMapping("/{id}/result") public ResponseEntity<View> result(@PathVariable UUID id){return ok(attempts.resume(id));}
     @GetMapping("/history") public ResponseEntity<List<View>> history(@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size,
-            @RequestParam(required=false) String moduleId,@RequestParam(required=false) Integer moduleRevision) {
-        return ok(attempts.history(page,size,moduleId,moduleRevision));
+            @RequestParam(required=false) String moduleId,@RequestParam(required=false) Integer moduleRevision,@RequestParam(required=false) String purpose) {
+        return ok(attempts.history(page,size,moduleId,moduleRevision,purpose));
     }
     @PostMapping(value="/{id}/answers",consumes="application/json") public ResponseEntity<View> answer(@PathVariable UUID id,
             @RequestHeader("Idempotency-Key") UUID key,@RequestBody String body){return ok(attempts.answer(id,decode(body,Answer.class),key));}

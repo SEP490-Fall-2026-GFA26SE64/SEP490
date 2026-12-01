@@ -420,7 +420,7 @@ export const en = {
     "scopes": {"JOB_POSITION": "Full Job Position baseline", "EARLIER_ROLE": "Earlier Role baseline", "EARLIER_JOB_POSITION": "Earlier Job Position baseline"},
     "completedDate": "Completed",
     "startedDate": "Started",
-    "historyEmptyHint": "Your completed and invalidated baseline attempts will appear here.",
+    "historyEmptyHint": "Choose another assessment type or refresh to check for new records.",
     "backToStart": "Start or resume a baseline",
 
     recordedOutcome: 'Outcome recorded by the server.', reasons: { MANUAL: 'Submitted by you.', ADAPTIVE_STOP: 'The server reached an assessment stopping condition.', DEADLINE: 'The server deadline was reached.', TECHNICAL_FAILURE: 'A technical problem prevented completion.' },
@@ -434,7 +434,7 @@ export const en = {
     cancel: 'Cancel', confirm: 'Confirm submission', refresh: 'Refresh from server', refreshNeeded: 'Refresh to load the current question.',
     retry: 'Retry the same request', retryNotice: 'The outcome is unknown. Retry sends the exact same request. Keep this page open until resolved; reloading recovers committed server state.',
     requestError: 'The request could not be completed. Refresh from the server before continuing.',
-    result: 'Baseline result', history: 'Baseline history', historyError: 'History is unavailable. Try refreshing.', emptyHistory: 'No completed or invalidated baseline attempts yet.',
+    result: 'Baseline result', baselineHistory: 'Baseline history', history: 'Assessment history', historyError: 'History is unavailable. Try refreshing.', emptyHistory: 'No assessments match this filter.',
     originalRole: 'Original target role', exploration: 'Voluntary Job Position exploration', rawScore: 'Raw score',
     masteryNotice: 'Raw score explains answers. Skill mastery includes uncertainty and is reported separately.', confidence: 'Confidence',
     LOW: 'Low', MEDIUM: 'Medium', HIGH: 'High', SUBMITTED: 'Completed', AUTO_SUBMITTED: 'Automatically completed', INVALIDATED: 'Invalidated — no mastery',

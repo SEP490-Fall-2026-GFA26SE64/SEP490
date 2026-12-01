@@ -1,0 +1,84 @@
+@startuml
+!theme plain
+title Adaptive Learning Pathway
+skinparam backgroundColor white
+autonumber
+actor "Employee" as P0
+participant "Learning /\nAssessment" as P1
+participant "Pathway services" as P2
+participant "Certificate services" as P3
+actor "Assigned Expert" as P4
+participant "RIASEC / AI" as P5
+P0 -> P2 : Choose Role / Level
+activate P2
+P2 --> P0 : Selected target
+deactivate P2
+P0 -> P1 : Complete Baseline
+activate P1
+P1 --> P0 : Diagnostics and gaps
+deactivate P1
+P0 -> P2 : Confirm pathway request
+activate P2
+P2 --> P0 : 202 Accepted
+deactivate P2
+P2 -> P2 : Generate requirement plan asynchronously
+P4 -> P2 : Check / save plan; approve or reject
+activate P2
+P2 --> P4 : Review status; clock starts on approval
+deactivate P2
+loop Approved pathway: learn until required work resolved
+P0 -> P1 : Complete module; submit fresh Skill paper
+activate P1
+P1 -> P2 : Apply frozen result; recalculate
+activate P2
+P2 --> P1 : Achievement or supplementary requirements
+deactivate P2
+P1 --> P0 : Result and required next steps
+deactivate P1
+opt Certificate requirement discovered
+P0 -> P3 : Submit pinned certificate evidence
+activate P3
+P3 --> P0 : Pending review
+deactivate P3
+P4 -> P3 : Approve / reject (reason if reject)
+activate P3
+opt Evidence approved
+P3 -> P2 : Record exact evidence; refresh pathway
+activate P2
+P2 --> P3 : Requirement updated
+deactivate P2
+end
+P3 --> P4 : Decision saved
+deactivate P3
+end
+opt Required supplementary learning remains
+P0 -> P1 : Complete supplements; take fresh retake
+activate P1
+P1 -> P2 : Apply qualifying result
+activate P2
+P2 --> P1 : Updated fulfillment / completion
+deactivate P2
+P1 --> P0 : Retake result
+deactivate P1
+end
+end
+P0 -> P2 : View completion, profile and history
+activate P2
+P2 --> P0 : Completed status and exact evidence
+deactivate P2
+opt Employee explores career interests
+P0 -> P5 : Submit 60 valid RIASEC responses
+activate P5
+P5 --> P0 : Scores saved; suggestions pending
+deactivate P5
+P5 -> P5 : Process Job Position recommendations
+P0 -> P5 : View scores and suggestions
+activate P5
+P5 --> P0 : Scores and 0-3 validated suggestions
+deactivate P5
+P0 -> P2 : Explore / choose next target
+activate P2
+P2 --> P0 : Eligible Roles; prior history retained
+deactivate P2
+end
+@enduml

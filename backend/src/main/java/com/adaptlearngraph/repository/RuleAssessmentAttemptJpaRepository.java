@@ -39,6 +39,8 @@ public interface RuleAssessmentAttemptJpaRepository extends Repository<RuleAsses
     long unresolvedSkillCount(@Param("org") UUID org,@Param("learner") UUID learner,@Param("skill") String skill,@Param("level") String level);
     @Query("select a from RuleAssessmentAttemptEntity a where a.organizationId=:org and a.learnerId=:learner order by a.startedAt desc,a.id")
     List<RuleAssessmentAttemptEntity> history(@Param("org") UUID org,@Param("learner") UUID learner,Pageable page);
+    @Query("select a from RuleAssessmentAttemptEntity a where a.organizationId=:org and a.learnerId=:learner and a.purpose=:purpose order by a.startedAt desc,a.id")
+    List<RuleAssessmentAttemptEntity> purposeHistory(@Param("org") UUID org,@Param("learner") UUID learner,@Param("purpose") String purpose,Pageable page);
     @Query(value="""
             SELECT a.* FROM platform.rule_assessment_attempt a
             WHERE a.organization_id=:org AND a.learner_id=:learner AND a.purpose='SKILL_ASSESSMENT'
@@ -50,6 +52,16 @@ public interface RuleAssessmentAttemptJpaRepository extends Repository<RuleAsses
             @Param("module") String moduleId,@Param("revision") int moduleRevision,Pageable page);
     @Query("select a from RuleAssessmentAttemptEntity a where a.organizationId=:org and a.learnerId=:learner and a.selectionId=:selection and a.selectionRevision=:revision and a.purpose='BASELINE' and a.state='FINALIZED' order by a.startedAt desc,a.id")
     List<RuleAssessmentAttemptEntity> baselineForSelection(@Param("org") UUID org,@Param("learner") UUID learner,@Param("selection") UUID selection,@Param("revision") long revision,Pageable page);
+    @Query(value="""
+        SELECT a.* FROM platform.rule_assessment_attempt a
+        WHERE a.organization_id=:org AND a.learner_id=:learner AND a.purpose='BASELINE' AND a.state='FINALIZED'
+          AND a.context_snapshot->'context'->>'roleId'=:role
+          AND a.context_snapshot->'context'->>'levelId'=:level
+          AND a.context_snapshot->'context'->>'catalogFingerprint'=:fingerprint
+        ORDER BY a.finished_at DESC,a.started_at DESC,a.id DESC
+        """,nativeQuery=true)
+    List<RuleAssessmentAttemptEntity> latestTargetBaseline(@Param("org") UUID org,@Param("learner") UUID learner,
+        @Param("role") String role,@Param("level") String level,@Param("fingerprint") String fingerprint,Pageable page);
     @Query("select a from RuleAssessmentAttemptEntity a where a.organizationId=:org and a.learnerId=:learner and a.purpose='BASELINE' and a.state='IN_PROGRESS' order by a.startedAt desc,a.id")
     List<RuleAssessmentAttemptEntity> activeBaseline(@Param("org") UUID org,@Param("learner") UUID learner,Pageable page);
     @Query(value="SELECT clock_timestamp()",nativeQuery=true) Instant clock();

@@ -39,7 +39,7 @@
     - [3.2 Subscriptions, Payments and Platform Controls](#32-subscriptions-payments-and-platform-controls)
     - [3.3 Organization Catalog, Role Publication and Learning Offerings](#33-organization-catalog-role-publication-and-learning-offerings)
     - [3.4 Baseline, Assessment Evidence and IRT](#34-baseline-rule-assessment-and-evidence)
-    - [3.5 Role Selection, Guidance and Adaptive Learning](#35-role-selection-guidance-and-adaptive-learning)
+    - [3.5 Adaptive Learning Pathway](#35-adaptive-learning-pathway)
     - [3.6 Development Summaries and ROI](#36-development-summaries-and-roi)
     - [3.7 Notifications, Audit and Asynchronous Recovery](#37-notifications-audit-and-asynchronous-recovery)
     - [3.8 API and Error Contract Cross-Reference](#38-api-and-error-contract-cross-reference)
@@ -6004,84 +6004,44 @@ State sources: [ModuleAuthoringService](../backend/src/main/java/com/adaptlearng
 
 Legacy `assessment_assignment` has ACTIVE/REVOKED/CLOSED and legacy blueprint working rows have OPEN/FINALIZED/ABANDONED. They remain in the physical dictionary for history/compatibility; they are not substitutes for the current adaptive attempt lifecycle. Module/RIASEC completion must use purpose-specific approved state/retake contracts rather than blindly copying baseline admission rules.
 
-### 3.5 Role Selection, Guidance and Adaptive Learning
+### 3.5 Adaptive Learning Pathway
 
-#### 3.5.1 Class Diagram and Class Specifications
+#### 3.5.1 Class Diagram
 
-[Mermaid source: CLS-05](../documents/diagrams/mermaid/cls-05.mmd)
+![Figure 13.1 Adaptive Learning Pathway Class Diagram](../documents/diagrams/report4-section-3-5/class-diagram.png)
 
-![CLS-05 - Current selection flow and planned adaptive completion](../documents/diagrams/mermaid/cls-05.png)
+**Figure 13.1 Adaptive Learning Pathway Class Diagram**
 
-**Diagram notes (CLS-05):**
+[Vector image](../documents/diagrams/report4-section-3-5/class-diagram.svg) · [Editable source](../documents/diagrams/report4-section-3-5/class-diagram.dot)
 
-- CLS-05 retains the pathway and learner certificate-evidence owners. CLS-04 adds shared Role configuration; SEQ-13 and the extended pathway schema show certificate-definition review and publication separately.
+The diagram covers Demo steps 12-15 through selected current services and immutable pathway records. Only the members needed to explain this workflow are shown.
 
-| Class / responsibility | Current specification |
-| --- | --- |
-| RoleBaselineFlow / CurrentRoleSelectionStore | Real session/tenant Role+member Level, expected selection and replay; targetBound checked before archive/write under learner lock, then selection/audit/outbox atomically. |
-| RequirementPathwayAdmissionService | Read-only preview, exact selection/input-hash confirmation, immutable requirement snapshot and pending request; explicit retry preserves total history and binding. |
-| RequirementPathwayGenerationService | Bounded claim/lease/fencing generation with exact needs/options and no numeric optimizer or initial prerequisite expansion. |
-| RequirementPathwayReviewService / ValidationService | Assigned review, Check, autosave acknowledgement, approval/rejection and fresh missing-provision-only bypass. Expert may exclude unstarted alternatives; started/completed options remain protected. |
-| RequirementPathwayAccess | Accepted exact option/Skill-version/knowledge/content and established dependency gates. Authentic started pins may continue; content alone never awards achievement. |
-| RequirementPathwayRecalculationService / PlanningService / RefreshService | Actual failed-group supplementation, compatible evidence/provision refresh, event dedup and immutable successor revisions with real approval basis. B discovered earlier still needs actual B learning/evidence after an A retake passes B. |
-| CertificateSubmissionService / CertificateReviewService | Exact immutable definition/submission, one private evidence form, actual assigned approve/reject/reason, once-only official evidence/outbox and private downloads. |
-| RuleKnowledgeProfileService | Separate diagnostics, official exact evidence and NEED_REVIEW; no numeric gap subtraction. |
-| Guidance/ROI | Persisted RIASEC/Job Position AI is implemented separately from the rule engine; realized ROI remains incomplete. RIASEC does not feed mastery/pathway calculation. |
+- **Target and Baseline.** RoleBaselineFlow records the selected Role/Level. RuleAssessmentAttemptService starts and submits Baseline or Skill papers; RuleAssessmentOutcomeService processes finalized results. Baseline supplies diagnostics, while qualifying Skill outcomes can establish official achievement.
+- **Request and Expert review.** RequirementPathwayAdmissionService previews and confirms the request. RequirementPathwayGenerationService creates the initial plan asynchronously. RequirementPathwayReviewService checks and saves module selections, then approves or rejects the reviewed revision. Missing provision remains visible for Expert action.
+- **Learning and adaptation.** LearningContentService owns lesson access/progress. Skill results reach RequirementPathwayRecalculationService through the configured PathwayEffects callback. Recalculation adds or reuses supplementary requirements and dependencies while retaining previous evidence. RequirementPathwayRevisions publishes immutable plan revisions and records completion.
+- **Certificate evidence.** CertificateSubmissionService validates and records pinned submissions and their history. CertificateReviewService lets the assigned Expert approve or reject them. Approval records exact official evidence and refreshes the pathway; a pending or rejected submission grants no achievement.
+- **Pathway structure.** Plan contains Steps and Dependencies. Each Step references a versioned Requirement, module options or a certificate definition, its state and accepted evidence. Dependency links prerequisite/dependent steps to the originating assessment attempt/group. Plan.targetReleased() checks required steps; parallel supplements do not gate target release.
+- **Career exploration.** RiasecService saves responses and exposes scores/recommendation status. Background AI processing supplies Job Position suggestions. RIASEC remains independent of pathway completion and does not automatically change the Employee's selected Role.
 
-#### 3.5.2 Current role selection and next-step sequence
+Solid arrows show selected stored dependencies or value references; filled diamonds show plan containment. Dashed arrows represent result processing, the configured callback or revision publication using Plan. These are overview relationships, not additional direct injected fields. Persistence adapters, helper classes and secondary links are omitted.
 
-[Mermaid source: SEQ-09](../documents/diagrams/mermaid/seq-09.mmd)
+#### 3.5.2 Sequence Diagram
 
-![SEQ-09 - Selection commit is separate from next-step readiness](../documents/diagrams/mermaid/seq-09.png)
+![Figure 13.2 Adaptive Learning Pathway Sequence Diagram](../documents/diagrams/report4-section-3-5/sequence-diagram.png)
 
-**Diagram notes (SEQ-09):**
+**Figure 13.2 Adaptive Learning Pathway Sequence Diagram**
 
-- A failed post-commit read does not erase selection. SEQ-09 now shows exact member Level, targetBound before archive and diagnostic-versus-official next-step readiness; full runtime isolation and race coverage remain unverified.
+[Vector image](../documents/diagrams/report4-section-3-5/sequence-diagram.svg) · [PlantUML source](../documents/diagrams/report4-section-3-5/sequence-diagram.puml)
 
-#### 3.5.3 Retained guidance/adaptation sequence and current boundary
+The lifelines group the concrete classes above into application areas; UI, persistence and background processing details are summarized. Solid arrows are calls; dashed arrows return results to their caller. Asynchronous result/AI processing is condensed into overview interactions rather than presented as synchronous HTTP guarantees.
 
-[Mermaid source: SEQ-10](../documents/diagrams/mermaid/seq-10.mmd)
+1. **Select and diagnose (Demo 12).** Employee selects a published Role/Level and completes the required Baseline checks. Compatible evidence is reused; Baseline records diagnostics, not official achievement. Request confirmation rechecks the target and input snapshot, binds the target and returns Accepted. Initial generation runs asynchronously and retains missing provision for Expert action.
+2. **Review and approve (Demo 13).** The assigned Expert checks and saves eligible module alternatives, then approves the exact revision/hash or rejects with a reason. Invalid provision blocks approval. First approval starts the pathway clock and derives its duration from the Employee's current assigned Role/Level; later valid refreshes preserve that timing basis.
+3. **Learn and adapt (Demo 14.1-14.2).** Employee completes an accepted pinned module and takes a fresh Skill Assessment. Results remain frozen. Failed prerequisite groups can add supplementary work even when MAIN fails. Official recognition requires qualifying completion, MAIN/mandatory rules and applicable prerequisite conditions; an existing achievement is retained with need-review where appropriate.
+4. **Resolve certificate and supplements (Demo 14.3-14.4).** A certificate-only requirement accepts one valid HTTPS link or owned private PDF/PNG/JPEG. Pending evidence grants no achievement. The assigned Expert approves with an optional note or rejects with a required reason; resubmission retains history. Accepted proof refreshes the pathway. Employee completes remaining module supplements and takes an eligible fresh retake; later evidence never turns an old failed paper into a pass.
+5. **Complete and explore (Demo 14.4-15).** Approved pathways complete when required work is resolved; parallel supplements do not block release and bypass grants no achievement. Completion time, deadline outcome, exact evidence and history are retained. Employee reviews Overview, then may complete 60 RIASEC responses and inspect scores plus zero to three validated Job Position suggestions. AI failure preserves scores and supports the permitted retry. RIASEC can also be used before pathway completion; selecting a next Role remains an explicit Employee decision.
 
-![SEQ-10 - Rule evidence and pathway adaptation](../documents/diagrams/mermaid/seq-10.png)
-
-SEQ-10 depicts rule-based evidence and pathway adaptation, not an LLM learning pipeline. Current processing first records actual failed prerequisite needs, including when MAIN fails. It preserves discovered learning dependencies and requires a new qualifying assessment after missing learning/evidence is completed. The first message now identifies required B work before main/veto checks; existing branch connectors are retained.
-
-#### 3.5.4 Selection, profile and pathway lifecycle state machines
-
-[Mermaid source: ST-17](../documents/diagrams/mermaid/st-17.mmd)
-
-![ST-17 - Role-Level Selection and Change Eligibility](../documents/diagrams/mermaid/st01-standard-20261106/st-17.png)
-
-**Diagram notes (ST-17):**
-
-- Role and Level remain bound during unfinished required work. Server bypass checks require genuinely missing suitable provision. Parallel carried work does not gate the next target.
-
-[Mermaid source: ST-18](../documents/diagrams/mermaid/st-18.mmd)
-
-![ST-18 - Role-Level Profile and Requirement Status](../documents/diagrams/mermaid/st01-standard-20261106/st-18.png)
-
-**Diagram notes (ST-18):**
-
-- The updated figure separates assessed baseline diagnostics, append-only official achievement and prerequisite NEED_REVIEW/RESOLVED flags. Bypass never awards evidence.
-
-[Mermaid source: ST-19](../documents/diagrams/mermaid/st-19.mmd)
-
-![ST-19 - Pathway Generation, Review and Target Release](../documents/diagrams/mermaid/st01-standard-20261106/st-19.png)
-
-**Diagram notes (ST-19):**
-
-- Request generation, Expert review and requirement completion are separate. Review includes rejection and repair. Valid updates retain the initial approval and timing; bypass requires a fresh absence of suitable provision. The figure now states the fresh missing-provision guard and separately notes retained REJECTED review status.
-
-A pathway successor may be produced automatically after valid updated skill evidence; preserve genuine initial approval lineage. Implementation and physical state mapping remain outside this diagram-only revision.
-
-[Mermaid source: ST-23](../documents/diagrams/mermaid/st-23.mmd)
-
-![ST-23 - Independent Skill Learning](../documents/diagrams/mermaid/st-23.png)
-
-**Diagram notes (ST-23):**
-
-- Companion to ACT-07: NotStarted, Learning, ReadyForAssessment, Assessing, EvidenceRecorded and ProgressUpdated are target business states, not implemented enum values. Full persisted independent-learning context and module-assessment integration are not claimed complete.
-- Content completion alone is not mastery. Assessment admission/grading and valid evidence are separate from lesson progress. Further study may continue in the independent context; finishing a session implies neither skill certification nor replacement of the selected Role pathway.
+Source scope: [Demo steps 12-15](../Demo/Demo.md#12-employee-chọn-role-làm-baseline-và-gửi-duyệt-pathway), [Assessment outcome](../backend/src/main/java/com/adaptlearngraph/services/RuleAssessmentOutcomeService.java), [Recalculation](../backend/src/main/java/com/adaptlearngraph/services/RequirementPathwayRecalculationService.java), [Certificate review](../backend/src/main/java/com/adaptlearngraph/services/CertificateReviewService.java), [RIASEC](../backend/src/main/java/com/adaptlearngraph/services/RiasecService.java). Demo-only answer filling is not part of this product design.
 
 ### 3.6 Development Summaries and ROI
 
