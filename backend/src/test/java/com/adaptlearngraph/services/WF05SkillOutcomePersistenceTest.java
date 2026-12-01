@@ -220,7 +220,9 @@ class WF05SkillOutcomePersistenceTest {
         assertThatThrownBy(()->assess("S-A",moduleA2,first.attemptId(),false)).hasMessageContaining("RETAKE_NOT_YET_AVAILABLE");
         assertThat(assessments.resume(first.attemptId()).results()).isEqualTo(first.results());
     }
-    @Test @org.junit.jupiter.api.Tag("bm04-wf05") @DisplayName("TC-WF05-S05 - Prior-official failure needs review without revocation")
+    @Test @org.junit.jupiter.api.Tag("bm04-wf05") @DisplayName("TC-WF05-S05 - Supplementary learning is fulfilled before a fresh main assessment passes")
+    void supplementaryRequirementFulfilled() throws Exception {supplementationSurvivesRetake();}
+    @Test @DisplayName("WF05 regression: prior-official failure needs review without revocation")
     void priorOfficialPrerequisiteNeedsReview() throws Exception {
         var sql=WF05PolicyPersistenceTest.sql;UUID oldEvidence=UUID.randomUUID(),source=UUID.randomUUID();
         // Explicit historical official-evidence precondition; no assertion that this test produced its original certificate.

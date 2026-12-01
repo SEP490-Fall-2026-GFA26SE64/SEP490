@@ -91,7 +91,10 @@ class WF05PolicyPersistenceTest {
         assertThat(partial.draft().configuration()).isNull();assertThatThrownBy(()->publish(baseline,partial)).hasMessageContaining("POLICY_CONFIGURATION_REQUIRED");
         var ready=save(baseline,partial);when(bank.availableCount(any(),anyString(),anyString(),anyString())).thenReturn(0);
         assertThatThrownBy(()->publish(baseline,ready)).hasMessageContaining("REQUIRED_GROUP_BANK_EMPTY");
-        var after=service.read(Purpose.BASELINE,baseline.key(),0,20);assertThat(after.active().id()).isEqualTo(first.active().id());assertThat(after.totalVersions()).isEqualTo(1);assertThat(after.draft()).isNotNull();}
+        var after=service.read(Purpose.BASELINE,baseline.key(),0,20);assertThat(after.active().id()).isEqualTo(first.active().id());assertThat(after.totalVersions()).isEqualTo(1);assertThat(after.draft()).isNotNull();
+        when(bank.availableCount(any(),anyString(),anyString(),anyString())).thenReturn(100);
+        var activated=publish(baseline,ready);assertThat(activated.active().id()).isNotEqualTo(first.active().id());
+        assertThat(activated.draft()).isNull();assertThat(service.read(Purpose.BASELINE,baseline.key(),0,20).totalVersions()).isEqualTo(2);}
     @Test @DisplayName("WF05 regression: persistence: two authorized editors share one policy and drafts sort before unconfigured scopes")
     void sharedSkillScope(){current=as(actor,SubscriptionAccessPolicy.Role.DOMAIN_EXPERT);var d=draft(skill);
         current=as(otherActor,SubscriptionAccessPolicy.Role.DOMAIN_EXPERT);assertThat(service.read(Purpose.SKILL_ASSESSMENT,skill.key(),0,20).draft().id()).isEqualTo(d.draft().id());

@@ -59,11 +59,19 @@ class WF05PathwayPersistenceTest {
     void generate() throws Exception {generated();var r=row();var plan=revisions.read(r);assertThat(r.getReviewStatus()).isEqualTo("AWAITING_EXPERT_REVIEW");
         assertThat(plan.steps()).hasSize(1);assertThat(plan.dependencies()).isEmpty();assertThat(plan.steps().getFirst().options()).containsExactly(m1,m2);
         assertThat(admission.decode(r).input().required()).containsExactly(need);assertThat(a.selections.targetLocked(a.current)).isTrue();}
-    @Test @org.junit.jupiter.api.Tag("bm04-wf05") @DisplayName("TC-WF05-S03 - Mandatory request work locks the target")
+    @Test @org.junit.jupiter.api.Tag("bm04-wf05") @DisplayName("TC-WF05-S03 - Current selection ends when a new target is selected; bound work blocks changes")
     void pendingLocksTarget() throws Exception {confirm();assertThatThrownBy(()->a.flow.choose("R2","L2",a.selection.selectionId(),UUID.randomUUID().toString())).hasMessageContaining("TARGET_ROLE_LEVEL_LOCKED");
         assertThatThrownBy(()->a.flow.choose("R1","L1-other",a.selection.selectionId(),UUID.randomUUID().toString())).hasMessageContaining("TARGET_ROLE_LEVEL_LOCKED");
         assertThat(a.flow.choose("R1","L1",a.selection.selectionId(),UUID.randomUUID().toString()).selectionId()).isEqualTo(a.selection.selectionId());
-        assertThat(row().getCurrentRevision()).isNull();}
+        assertThat(row().getCurrentRevision()).isNull();
+        var free=new WF05AttemptPersistenceTest();free.setup();
+        var before=free.selection;var changed=free.flow.choose("R2","L2",before.selectionId(),UUID.randomUUID().toString());
+        assertThat(changed.selectionId()).isNotEqualTo(before.selectionId());
+        var sql=WF05PolicyPersistenceTest.sql;
+        assertThat(sql.queryForObject("SELECT ended_at IS NOT NULL FROM platform.employee_role_selection WHERE selection_id=?",Boolean.class,before.selectionId())).isTrue();
+        assertThat(sql.queryForObject("SELECT count(*) FROM platform.employee_role_selection WHERE organization_id=? AND learner_id=? AND ended_at IS NULL",Integer.class,free.f.org,free.f.actor)).isEqualTo(1);
+        assertThat(free.selections.current(free.current).orElseThrow().selectionId()).isEqualTo(changed.selectionId());
+        assertThat(free.flow.choose("R2","L2",changed.selectionId(),UUID.randomUUID().toString()).selectionId()).isEqualTo(changed.selectionId());}
     @Test @org.junit.jupiter.api.Tag("bm04-wf05") @DisplayName("TC-WF05-F08 - Assigned Expert edits alternatives and retains roots")
     void alternativeReduction() throws Exception {generated();expert();var root=revisions.read(row()).steps().getFirst();
         var command=new RequirementPathwayReviewService.Selection(expected(),List.of(new RequirementPathwayReviewService.StepSelection(root.id(),List.of(new RequirementPathwayReviewService.ModuleKey(m1.moduleId(),m1.moduleRevision(),m1.contentVersion())))),null);
@@ -137,6 +145,12 @@ class WF05PathwayPersistenceTest {
         admission.retry(request,UUID.randomUUID().toString());
         for(int i=0;i<100&&row().getCurrentRevision()==null;i++)generation.runOne();
         assertThat(row().getGenerationStatus()).isEqualTo("SUCCEEDED");assertThat(row().getFrozenInput()).isEqualTo(frozen);
+        assertThat(row().getReviewStatus()).isEqualTo("AWAITING_EXPERT_REVIEW");expert();
+        review.approve(request,UUID.randomUUID().toString(),expected());assertThat(row().getReviewStatus()).isEqualTo("APPROVED");
+        var rejected=new WF05PathwayPersistenceTest();rejected.setup();rejected.generated();rejected.expert();
+        rejected.review.reject(rejected.request,UUID.randomUUID().toString(),new RequirementPathwayReviewService.Reject(rejected.expected(),"Plan needs replacement"));
+        assertThat(rejected.row().getReviewStatus()).isEqualTo("REJECTED");
+        assertThatThrownBy(()->rejected.review.approve(rejected.request,UUID.randomUUID().toString(),rejected.expected())).hasMessageContaining("PATHWAY_ARCHIVED");
         assertThat(WF05PolicyPersistenceTest.sql.queryForList("SELECT generation_status FROM platform.initial_pathway_run WHERE request_id=? ORDER BY finished_at",String.class,request)).containsExactly("FAILED_RETRYABLE","SUCCEEDED");
     }
     @Test @DisplayName("WF05 regression: persistence: a started option cannot be excluded and accepted revision remains unchanged")

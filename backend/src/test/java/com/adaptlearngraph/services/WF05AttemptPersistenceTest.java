@@ -61,11 +61,12 @@ class WF05AttemptPersistenceTest {
         assertThat(service.start(command,UUID.randomUUID()).attemptId()).isEqualTo(a.attemptId());
         current=new RoleBaselineFlow.Actor(f.org,f.otherActor);assertThatThrownBy(()->service.resume(a.attemptId())).hasMessageContaining("NOT_FOUND");}
     @Test @org.junit.jupiter.api.Tag("bm04-wf05") @DisplayName("TC-WF05-S02 - Stale answer denied; submit replay finalizes once")
-    void finalizesOnce(){var a=service.start(command,UUID.randomUUID());var q=a.questions().getFirst();
+    void finalizesOnce() throws Exception {var a=service.start(command,UUID.randomUUID());var q=a.questions().getFirst();
         var b=service.answer(a.attemptId(),new RuleAssessmentAttemptService.Answer(a.revision(),q.position(),q.itemVersionId(),"A"),UUID.randomUUID());
         assertThatThrownBy(()->service.answer(a.attemptId(),new RuleAssessmentAttemptService.Answer(a.revision(),q.position(),q.itemVersionId(),"B"),UUID.randomUUID())).hasMessageContaining("STALE_ATTEMPT_REVISION");
         UUID key=UUID.randomUUID();var done=service.submit(a.attemptId(),b.revision(),key);var replay=service.submit(a.attemptId(),b.revision(),key);
-        assertThat(replay).isEqualTo(done);assertThat(done.finishReason()).isEqualTo("SUBMITTED");assertThat(done.results().getFirst().correctCount()).isEqualTo(1);
+        assertThat(replay).isEqualTo(done);assertThat(done.state()).isEqualTo("FINALIZED");assertThat(done.finishReason()).isEqualTo("SUBMITTED");assertThat(done.results().getFirst().correctCount()).isEqualTo(1);
+        var expiry=new WF05AttemptPersistenceTest();expiry.setup();expiry.serverExpiry();
         assertThat(WF05PolicyPersistenceTest.sql.queryForObject("SELECT count(*) FROM platform.rule_assessment_group_result WHERE attempt_id=?",Integer.class,a.attemptId())).isEqualTo(1);
         assertThat(WF05PolicyPersistenceTest.sql.queryForObject("SELECT count(*) FROM platform.outbox_event WHERE event_type='RULE_ASSESSMENT_FINALIZED' AND aggregate_id=?",Integer.class,a.attemptId())).isEqualTo(1);}
     @Test @org.junit.jupiter.api.Tag("bm04-wf05") @DisplayName("TC-WF05-F05 - Active assessment prevents target changes")
