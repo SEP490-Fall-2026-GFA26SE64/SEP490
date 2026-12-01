@@ -1603,10 +1603,28 @@ export function TargetRolesPage() {
   }
 
   const handlePromptSaveAsStaged = () => {
-    if (!roleForm.code.trim() || !roleForm.title.trim()) {
+    const trimmedTitle = roleForm.title.trim()
+    const trimmedDesc = (roleForm.scope || roleForm.description || '').trim()
+    if (!roleForm.code.trim() || !trimmedTitle) {
       toast({
         title: 'Validation Error',
         description: 'Role Code and Title are strictly required.',
+        variant: 'destructive',
+      })
+      return
+    }
+    if (trimmedTitle.length < 2 || trimmedTitle.length > 128) {
+      toast({
+        title: 'Validation Error',
+        description: 'Role Title must be between 2 and 128 characters.',
+        variant: 'destructive',
+      })
+      return
+    }
+    if (trimmedDesc.length < 2 || trimmedDesc.length > 128) {
+      toast({
+        title: 'Validation Error',
+        description: 'Role Description must be between 2 and 128 characters.',
         variant: 'destructive',
       })
       return
@@ -1649,10 +1667,28 @@ export function TargetRolesPage() {
   }
 
   const handlePromptEditSaveAsStaged = () => {
-    if (!editRoleForm.title.trim()) {
+    const trimmedTitle = editRoleForm.title.trim()
+    const trimmedDesc = (editRoleForm.scope || editRoleForm.description || '').trim()
+    if (!trimmedTitle) {
       toast({
         title: 'Validation Error',
         description: 'Role Title is required.',
+        variant: 'destructive',
+      })
+      return
+    }
+    if (trimmedTitle.length < 2 || trimmedTitle.length > 128) {
+      toast({
+        title: 'Validation Error',
+        description: 'Role Title must be between 2 and 128 characters.',
+        variant: 'destructive',
+      })
+      return
+    }
+    if (trimmedDesc.length < 2 || trimmedDesc.length > 128) {
+      toast({
+        title: 'Validation Error',
+        description: 'Role Description must be between 2 and 128 characters.',
         variant: 'destructive',
       })
       return
@@ -1674,13 +1710,31 @@ export function TargetRolesPage() {
   const handleCreateRoleSubmit = async (
     targetStatus: 'draft' | 'staged' | 'sent' = 'draft',
   ) => {
-    if (!roleForm.code.trim() || !roleForm.title.trim()) {
+    const trimmedTitle = roleForm.title.trim()
+    const trimmedDesc = (roleForm.scope || roleForm.description || '').trim()
+    if (!roleForm.code.trim() || !trimmedTitle) {
       toast({
         title: 'Validation Error',
         description: 'Role Code and Title are strictly required.',
         variant: 'destructive',
       })
 
+      return
+    }
+    if (trimmedTitle.length < 2 || trimmedTitle.length > 128) {
+      toast({
+        title: 'Validation Error',
+        description: 'Role Title must be between 2 and 128 characters.',
+        variant: 'destructive',
+      })
+      return
+    }
+    if (trimmedDesc.length < 2 || trimmedDesc.length > 128) {
+      toast({
+        title: 'Validation Error',
+        description: 'Role Description must be between 2 and 128 characters.',
+        variant: 'destructive',
+      })
       return
     }
 
@@ -2088,13 +2142,31 @@ export function TargetRolesPage() {
   const handleSaveEditRole = async (targetStatus?: 'draft' | 'sent' | 'staged') => {
     if (!selectedRole) return
 
-    if (!editRoleForm.title.trim()) {
+    const trimmedTitle = editRoleForm.title.trim()
+    const trimmedDesc = (editRoleForm.scope || editRoleForm.description || '').trim()
+    if (!trimmedTitle) {
       toast({
         title: 'Validation Error',
         description: 'Role Title is strictly required.',
         variant: 'destructive',
       })
 
+      return
+    }
+    if (trimmedTitle.length < 2 || trimmedTitle.length > 128) {
+      toast({
+        title: 'Validation Error',
+        description: 'Role Title must be between 2 and 128 characters.',
+        variant: 'destructive',
+      })
+      return
+    }
+    if (trimmedDesc.length < 2 || trimmedDesc.length > 128) {
+      toast({
+        title: 'Validation Error',
+        description: 'Role Description must be between 2 and 128 characters.',
+        variant: 'destructive',
+      })
       return
     }
 
@@ -3583,13 +3655,15 @@ export function TargetRolesPage() {
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-foreground block mb-1">
-                  Role Title <span className="text-destructive">*</span>
+                <label className="text-[11px] font-semibold text-foreground flex items-center justify-between gap-1 mb-1">
+                  <span>Role Title <span className="text-destructive">*</span></span>
+                  <span className="text-[10px] font-mono text-muted-foreground">{roleForm.title.trim().length}/128</span>
                 </label>
 
                 <input
                   type="text"
-
+                  minLength={2}
+                  maxLength={128}
                   placeholder="e.g. AI Knowledge Architect"
 
                   value={roleForm.title}
@@ -3909,14 +3983,16 @@ export function TargetRolesPage() {
             </span>
 
             <div>
-              <label className="text-[11px] font-semibold text-foreground block mb-1">
-                Role Scope &amp; Summary
+              <label className="text-[11px] font-semibold text-foreground flex items-center justify-between gap-1 mb-1">
+                <span>Role Scope &amp; Summary <span className="text-destructive">*</span></span>
+                <span className="text-[10px] font-mono text-muted-foreground">{(roleForm.scope || '').trim().length}/128</span>
               </label>
 
               <textarea
                 rows={3}
-
-                placeholder="Summarize the purpose, scope, and strategic objectives of this target role..."
+                minLength={2}
+                maxLength={128}
+                placeholder="Summarize the purpose, scope, and strategic objectives of this target role (2–128 characters)..."
 
                 value={roleForm.scope}
 
@@ -4476,13 +4552,15 @@ export function TargetRolesPage() {
                     </div>
 
                     <div>
-                      <label className="text-[11px] font-semibold text-foreground block mb-1">
-                        Role Title <span className="text-destructive">*</span>
+                      <label className="text-[11px] font-semibold text-foreground flex items-center justify-between gap-1 mb-1">
+                        <span>Role Title <span className="text-destructive">*</span></span>
+                        <span className="text-[10px] font-mono text-muted-foreground">{editRoleForm.title.trim().length}/128</span>
                       </label>
 
                       <input
                         type="text"
-
+                        minLength={2}
+                        maxLength={128}
                         disabled={isSubmittedRole || isPublishedRole}
 
                         value={editRoleForm.title}
@@ -4812,16 +4890,18 @@ export function TargetRolesPage() {
                   </span>
 
                   <div>
-                    <label className="text-[11px] font-semibold text-foreground block mb-1">
-                      Role Scope &amp; Summary
+                    <label className="text-[11px] font-semibold text-foreground flex items-center justify-between gap-1 mb-1">
+                      <span>Role Scope &amp; Summary <span className="text-destructive">*</span></span>
+                      <span className="text-[10px] font-mono text-muted-foreground">{(editRoleForm.scope || '').trim().length}/128</span>
                     </label>
 
                     <textarea
                       rows={3}
-
+                      minLength={2}
+                      maxLength={128}
                       disabled={isSubmittedRole || isPublishedRole}
 
-                      placeholder="Summarize the purpose, scope, and strategic objectives of this target role..."
+                      placeholder="Summarize the purpose, scope, and strategic objectives of this target role (2–128 characters)..."
 
                       value={editRoleForm.scope}
 

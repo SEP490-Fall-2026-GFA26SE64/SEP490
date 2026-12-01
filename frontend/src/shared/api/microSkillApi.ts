@@ -20,19 +20,32 @@ export interface MicroSkillDto extends Partial<SkillProvisionPayload> {
   createdAt?: string
   updatedAt?: string
   version?: string | null
+  departmentId?: string | null
+  departmentName?: string | null
+  jobPositionCode?: string | null
+  jobPositionTitle?: string | null
 }
 
 export interface CreateMicroSkillPayload extends Partial<SkillProvisionPayload> {
   code: string
   name: string
   description?: string
+  departmentId?: string
+  departmentName?: string
+  jobPositionCode?: string
+  jobPositionTitle?: string
 }
 
 export interface UpdateMicroSkillPayload extends Partial<SkillProvisionPayload> {
+  code?: string
   name: string
   description?: string
   status?: string
   expectedVersion?: string | null
+  departmentId?: string
+  departmentName?: string
+  jobPositionCode?: string
+  jobPositionTitle?: string
 }
 
 export async function fetchMicroSkills(organizationId: string, q?: string): Promise<MicroSkillDto[]> {

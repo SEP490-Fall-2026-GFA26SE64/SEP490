@@ -226,6 +226,9 @@ export function OntologyExcelImportModal({
           const errors: string[] = []
           if (!code) errors.push('Code is required')
           if (!name) errors.push('Name is required')
+          else if (name.length < 2 || name.length > 128) errors.push('Name must be 2–128 characters')
+          if (!description) errors.push('Description is required')
+          else if (description.length < 2 || description.length > 128) errors.push('Description must be 2–128 characters')
 
           let isConflicted = false
           let conflictReason: string | undefined
@@ -334,6 +337,9 @@ export function OntologyExcelImportModal({
           const errors: string[] = []
           if (!code) errors.push('Code is required')
           if (!name) errors.push('Name is required')
+          else if (name.length < 2 || name.length > 128) errors.push('Name must be 2–128 characters')
+          if (!description) errors.push('Description is required')
+          else if (description.length < 2 || description.length > 128) errors.push('Description must be 2–128 characters')
 
           let isConflicted = false
           let conflictReason: string | undefined
@@ -627,6 +633,10 @@ export function OntologyExcelImportModal({
             description: skill.description || '',
             moduleOnlyKnowledgeLevels: moduleOnly,
             certificateOnlyKnowledgeLevels: certOnly,
+            departmentId: defaultDepartmentId || undefined,
+            departmentName: defaultDepartmentName || undefined,
+            jobPositionCode: defaultJobPositionCode || undefined,
+            jobPositionTitle: defaultJobPositionTitle || undefined,
           })
           skillMap.set(skill.code, created)
         }
@@ -653,9 +663,14 @@ export function OntologyExcelImportModal({
             if (comp) {
               const merged = Array.from(new Set([...(comp.skillIds || []), ...skillIds]))
               await updateCompetency(orgId, comp.id, {
+                code: comp.code,
                 name: comp.name,
                 description: comp.description,
                 skillIds: merged,
+                departmentId: comp.departmentId || defaultDepartmentId || undefined,
+                departmentName: comp.departmentName || defaultDepartmentName || undefined,
+                jobPositionCode: comp.jobPositionCode || defaultJobPositionCode || undefined,
+                jobPositionTitle: comp.jobPositionTitle || defaultJobPositionTitle || undefined,
               }).catch(() => {})
             }
           }

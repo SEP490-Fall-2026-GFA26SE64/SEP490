@@ -139,6 +139,20 @@ public class Neo4jCompetencyRepository implements CompetencyRepository {
     }
 
     @Override
+    public int countLinkedSkills(String organizationId, String id) {
+        Objects.requireNonNull(id, "id");
+        Long total = reads.execute(status -> competencies.countLinkedSkills(organizationId != null ? organizationId : "", id));
+        return total == null ? 0 : Math.toIntExact(total);
+    }
+
+    @Override
+    public int countRoleBindings(String organizationId, String id) {
+        Objects.requireNonNull(id, "id");
+        Long total = reads.execute(status -> competencies.countRoleBindings(organizationId != null ? organizationId : "", id));
+        return total == null ? 0 : Math.toIntExact(total);
+    }
+
+    @Override
     public void deleteById(String organizationId, String id) {
         Objects.requireNonNull(id, "id");
         writes.executeWithoutResult(status -> competencies.detachDelete(organizationId != null ? organizationId : "", id));

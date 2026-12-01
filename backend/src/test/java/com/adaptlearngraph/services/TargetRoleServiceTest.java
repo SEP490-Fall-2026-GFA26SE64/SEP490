@@ -72,9 +72,9 @@ class TargetRoleServiceTest {
     @Test
     @DisplayName("REQ-023-F02: Lists only target roles belonging to requesting organization")
     void listsRolesWithOrgIsolation() {
-        service.createTargetRole(new CreateTargetRoleCommand("org-1", "ROLE_1", "Role 1", ""));
-        service.createTargetRole(new CreateTargetRoleCommand("org-1", "ROLE_2", "Role 2", ""));
-        service.createTargetRole(new CreateTargetRoleCommand("org-2", "ROLE_3", "Role 3", ""));
+        service.createTargetRole(new CreateTargetRoleCommand("org-1", "ROLE_1", "Role 1", "Role 1 scope"));
+        service.createTargetRole(new CreateTargetRoleCommand("org-1", "ROLE_2", "Role 2", "Role 2 scope"));
+        service.createTargetRole(new CreateTargetRoleCommand("org-2", "ROLE_3", "Role 3", "Role 3 scope"));
 
         List<TargetRole> org1Roles = service.listTargetRoles("org-1", TargetRoleFilter.empty());
         List<TargetRole> org2Roles = service.listTargetRoles("org-2", TargetRoleFilter.empty());
@@ -86,7 +86,7 @@ class TargetRoleServiceTest {
     @Test
     @DisplayName("REQ-023: Allows L&D Manager to delete draft and published target roles")
     void deletesDraftAndPublishedRolesSuccessfully() {
-        TargetRole draftRole = service.createTargetRole(new CreateTargetRoleCommand("org-1", "ROLE_DRAFT", "Draft Role", ""));
+        TargetRole draftRole = service.createTargetRole(new CreateTargetRoleCommand("org-1", "ROLE_DRAFT", "Draft Role", "Draft scope"));
         boolean draftDeleted = service.deleteTargetRole("org-1", draftRole.getId());
         org.junit.jupiter.api.Assertions.assertTrue(draftDeleted);
         assertEquals(0, service.listTargetRoles("org-1", TargetRoleFilter.empty()).size());
@@ -231,10 +231,32 @@ class TargetRoleServiceTest {
     @Test
     @DisplayName("REQ-023-F02: getTargetRole returns empty when role does not exist or organization mismatches")
     void getTargetRoleEnforcesOrgIsolation() {
-        TargetRole role = service.createTargetRole(new CreateTargetRoleCommand("org-1", "ROLE_SEC", "Security", ""));
+        TargetRole role = service.createTargetRole(new CreateTargetRoleCommand("org-1", "ROLE_SEC", "Security", "Security scope"));
 
         org.junit.jupiter.api.Assertions.assertTrue(service.getTargetRole("org-1", role.getId()).isPresent());
         org.junit.jupiter.api.Assertions.assertTrue(service.getTargetRole("org-other", role.getId()).isEmpty());
+    }
+
+    @Test
+    @DisplayName("Enforces 2-128 character bounds on target role title and description")
+    void enforcesLengthBoundsOnRoleTitleAndDescription() {
+        String tooLong = "x".repeat(129);
+        String exact128 = "x".repeat(128);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createTargetRole(new CreateTargetRoleCommand("org-1", "ROLE_B1", "A", "Valid scope")));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createTargetRole(new CreateTargetRoleCommand("org-1", "ROLE_B2", tooLong, "Valid scope")));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createTargetRole(new CreateTargetRoleCommand("org-1", "ROLE_B3", "Valid Role", "D")));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createTargetRole(new CreateTargetRoleCommand("org-1", "ROLE_B4", "Valid Role", tooLong)));
+
+        TargetRole minValid = service.createTargetRole(new CreateTargetRoleCommand("org-1", "ROLE_B5", "QA", "OK"));
+        assertEquals("QA", minValid.getName());
+        TargetRole maxValid = service.createTargetRole(new CreateTargetRoleCommand("org-1", "ROLE_B6", exact128, exact128));
+        assertEquals(128, maxValid.getName().length());
+        assertEquals(128, maxValid.getDescription().length());
     }
 
     private static class InMemoryTargetRoleRepository implements TargetRoleRepository {

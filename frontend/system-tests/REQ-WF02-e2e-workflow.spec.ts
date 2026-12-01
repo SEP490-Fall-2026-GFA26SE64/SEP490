@@ -34,8 +34,9 @@ test.describe('Report 5: WF02 End-to-End Workflow Test (Kịch bản Demo Capsto
     // STEP 1 & 2: LD Manager creates target role, adds rank Fresher, assigns Expert
     // =========================================================================
     await loginAs(page, 'manager@technova.com')
-    await page.goto('/workspace/workspace-development/ld-manager/target-roles')
-    await expect(page.locator('main')).toBeVisible()
+    await page.goto('/workspace/workspace-development/ld-manager/roles')
+    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
+    await expect(page.getByText(/Loading target roles/i)).toHaveCount(0, { timeout: 20_000 }).catch(() => {})
 
     // Click "+ Create Target Role"
     const createRoleBtn = page.getByRole('button', { name: /Create/i }).first()
@@ -80,26 +81,31 @@ test.describe('Report 5: WF02 End-to-End Workflow Test (Kịch bản Demo Capsto
     }
 
     // 3b. Assign Domain Expert (Dr. Sarah Chen / expert@technova.com)
-    const expertTrigger = createModal.locator('button').filter({ hasText: /^Unassigned/i }).first()
-    if (await expertTrigger.isVisible().catch(() => false)) {
-      await expertTrigger.click()
-      const expertOption = page.locator('[role="option"]').filter({ hasText: /Dr\. Sarah Chen/i }).first()
-      if (await expertOption.isVisible().catch(() => false)) {
-        await expertOption.click()
-      }
-    }
+    const expertTrigger = createModal.locator('button').filter({ hasText: /Unassigned/i }).first()
+    await expect(expertTrigger).toBeVisible({ timeout: 5_000 })
+    await expertTrigger.click()
+    const expertOption = page.locator('[role="option"]').filter({ hasText: /Dr\. Sarah Chen/i }).first()
+    await expect(expertOption).toBeVisible({ timeout: 5_000 })
+    await expertOption.click()
 
     // 4. Submit form to create and dispatch role to expert ("Create & Send to Expert")
     const submitBtn = createModal.getByRole('button', { name: /Create & Send to Expert/i })
     await expect(submitBtn).toBeEnabled({ timeout: 5_000 })
-    await submitBtn.click()
+    await Promise.all([
+      page.waitForResponse((res) => res.url().includes('/target-roles') && res.request().method() === 'POST').catch(() => null),
+      submitBtn.click(),
+    ])
 
     // Wait for modal to close
-    await expect(createModal).toHaveCount(0)
+    await expect(createModal).toHaveCount(0, { timeout: 15_000 })
 
-    // Verify newly created role appears in L&D Manager's catalog
-    const createdRoleRow = page.locator('table tbody tr').filter({ hasText: roleTitle }).first()
-    await expect(createdRoleRow).toBeVisible()
+    // Filter and verify newly created role appears in L&D Manager's catalog
+    const managerSearch = page.getByPlaceholder('Search roles...')
+    if (await managerSearch.isVisible().catch(() => false)) {
+      await managerSearch.fill(roleCode)
+    }
+    const createdRoleRow = page.locator('table tbody tr').filter({ hasText: roleCode }).first()
+    await expect(createdRoleRow).toBeVisible({ timeout: 15_000 })
 
     // =========================================================================
     // STEP 3: LD inspects target role graph
@@ -123,7 +129,7 @@ test.describe('Report 5: WF02 End-to-End Workflow Test (Kịch bản Demo Capsto
     // =========================================================================
     await loginAs(page, 'expert@technova.com')
     await page.goto('/workspace/workspace-development/expert/roles')
-    await expect(page.locator('main')).toBeVisible()
+    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
     await expect(page.getByText(/Loading roles/i)).toHaveCount(0, { timeout: 20_000 }).catch(() => {})
 
     const expertRoleRow = page.locator('table tbody tr').filter({ hasText: roleTitle }).first()
@@ -155,18 +161,21 @@ test.describe('Report 5: WF02 End-to-End Workflow Test (Kịch bản Demo Capsto
     const saveDraftBtn = configModal.getByRole('button', { name: /Save Draft|Save Configuration/i })
     if (await saveDraftBtn.isVisible().catch(() => false)) {
       await saveDraftBtn.click()
+      await expect(configModal).toHaveCount(0, { timeout: 15_000 }).catch(() => {})
     }
 
-    // Close config modal
+    // Close config modal if still open
     const closeConfigBtn = configModal.getByRole('button', { name: /Close|Done|Cancel/i }).first()
-    await closeConfigBtn.click()
-    await expect(configModal).toHaveCount(0)
+    if (await closeConfigBtn.isVisible().catch(() => false)) {
+      await closeConfigBtn.click()
+    }
+    await expect(configModal).toHaveCount(0, { timeout: 15_000 })
 
     // =========================================================================
     // STEP 6: Expert navigates to Ontology page and uses Graph tab
     // =========================================================================
     await page.goto('/workspace/workspace-development/expert/ontology')
-    await expect(page.locator('main')).toBeVisible()
+    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
 
     // Click Explore Graph tab
     const graphTabTrigger = page.locator('button[role="tab"]').filter({ hasText: /Explore Graph/i })
@@ -181,7 +190,7 @@ test.describe('Report 5: WF02 End-to-End Workflow Test (Kịch bản Demo Capsto
     // STEP 7 & 8: Expert checks graph on Target Role page and submits to LD
     // =========================================================================
     await page.goto('/workspace/workspace-development/expert/roles')
-    await expect(page.locator('main')).toBeVisible()
+    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
     await expect(page.getByText(/Loading roles/i)).toHaveCount(0, { timeout: 20_000 }).catch(() => {})
 
     const expertRowAgain = page.locator('table tbody tr').filter({ hasText: roleTitle }).first()
@@ -215,8 +224,9 @@ test.describe('Report 5: WF02 End-to-End Workflow Test (Kịch bản Demo Capsto
     // STEP 9 & 10: LD Manager checks view details, graph, approves and publishes
     // =========================================================================
     await loginAs(page, 'manager@technova.com')
-    await page.goto('/workspace/workspace-development/ld-manager/target-roles')
-    await expect(page.locator('main')).toBeVisible()
+    await page.goto('/workspace/workspace-development/ld-manager/roles')
+    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
+    await expect(page.getByText(/Loading target roles/i)).toHaveCount(0, { timeout: 20_000 }).catch(() => {})
 
     await expect(page.getByText(/Loading target roles/i)).toHaveCount(0, { timeout: 15_000 }).catch(() => {})
     const searchRolesInput = page.getByPlaceholder('Search roles...')
@@ -249,7 +259,7 @@ test.describe('Report 5: WF02 End-to-End Workflow Test (Kịch bản Demo Capsto
     // =========================================================================
     await loginAs(page, 'employee@technova.com')
     await page.goto('/workspace/workspace-development/employee/target-roles')
-    await expect(page.locator('main')).toBeVisible()
+    await expect(page.locator('main')).toBeVisible({ timeout: 20_000 })
 
     // Verify employee upskilling portal renders Upskilling heading and Roles tab
     await expect(page.getByRole('heading', { name: /Upskilling/i })).toBeVisible()

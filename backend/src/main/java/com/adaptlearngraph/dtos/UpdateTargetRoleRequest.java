@@ -7,14 +7,14 @@ import java.util.List;
 import java.util.Map;
 
 public record UpdateTargetRoleRequest(
-        @Size(max = 128, message = "Role name must not exceed 128 characters")
+        @Size(min = 2, max = 128, message = "Role name must be between 2 and 128 characters")
         String name,
 
         String familyCode,
 
         String assignedExpertId,
 
-        @Size(max = 2000, message = "Description cannot exceed 2000 characters")
+        @Size(min = 2, max = 128, message = "Description must be between 2 and 128 characters")
         String description,
 
         List<String> responsibilities,

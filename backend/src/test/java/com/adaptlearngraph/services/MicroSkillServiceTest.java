@@ -136,6 +136,55 @@ class MicroSkillServiceTest {
                 () -> service.deleteMicroSkill("org-1", created.getId().toString()));
     }
 
+    @Test
+    @DisplayName("Allows editing micro-skill code with uniqueness validation and preserves department/job position scope")
+    void allowsEditingCodeWithUniquenessValidationAndPreservesScope() {
+        MicroSkill first = service.createMicroSkill(new CreateMicroSkillCommand(
+                "org-1", "MS-JUNIT", "Unit Testing", "JUnit 5", null,
+                "dept-eng", "Software Engineering", "BE-01", "Backend Engineer"));
+        service.createMicroSkill(new CreateMicroSkillCommand(
+                "org-1", "MS-DOCKER", "Docker", "Containers", null,
+                "dept-eng", "Software Engineering", "BE-01", "Backend Engineer"));
+
+        assertEquals("Software Engineering", first.getDepartmentName());
+        assertEquals("Backend Engineer", first.getJobPositionTitle());
+
+        // Duplicate code rejected
+        assertThrows(DuplicateMicroSkillException.class, () -> service.updateMicroSkill(new UpdateMicroSkillCommand(
+                "org-1", first.getId().toString(), "Unit Testing", "JUnit 5", SkillStatus.ACTIVE,
+                null, first.getVersion(), "ms-docker", null, null, null, null)));
+
+        // Unique code accepted and normalized
+        MicroSkill renamed = service.updateMicroSkill(new UpdateMicroSkillCommand(
+                "org-1", first.getId().toString(), "Unit Testing Updated", "JUnit 5", SkillStatus.ACTIVE,
+                null, first.getVersion(), "ms-junit-5", null, null, null, null));
+        assertEquals("MS-JUNIT-5", renamed.getCode());
+        assertEquals("Software Engineering", renamed.getDepartmentName());
+        assertEquals("Backend Engineer", renamed.getJobPositionTitle());
+    }
+
+    @Test
+    @DisplayName("Enforces 2-128 character bounds on micro-skill name and description")
+    void enforcesLengthBoundsOnMicroSkillNameAndDescription() {
+        String tooLong = "x".repeat(129);
+        String exact128 = "x".repeat(128);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createMicroSkill(new CreateMicroSkillCommand("org-1", "MS-B1", "A", "Valid desc")));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createMicroSkill(new CreateMicroSkillCommand("org-1", "MS-B2", tooLong, "Valid desc")));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createMicroSkill(new CreateMicroSkillCommand("org-1", "MS-B3", "Valid Name", "D")));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createMicroSkill(new CreateMicroSkillCommand("org-1", "MS-B4", "Valid Name", tooLong)));
+
+        MicroSkill minValid = service.createMicroSkill(new CreateMicroSkillCommand("org-1", "MS-B5", "Go", "OK"));
+        assertEquals("Go", minValid.getName());
+        MicroSkill maxValid = service.createMicroSkill(new CreateMicroSkillCommand("org-1", "MS-B6", exact128, exact128));
+        assertEquals(128, maxValid.getName().length());
+        assertEquals(128, maxValid.getDescription().length());
+    }
+
     private static class InMemoryMicroSkillRepository implements MicroSkillRepository {
         final List<MicroSkill> skills = new ArrayList<>();
         final java.util.Map<String, Integer> dependencyCounts = new java.util.HashMap<>();

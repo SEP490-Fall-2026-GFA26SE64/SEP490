@@ -37,7 +37,7 @@ export function Toaster() {
   return (
     <div
       aria-live="polite"
-      className="fixed right-4 top-4 z-[100] flex w-[calc(100%_-_2rem)] max-w-sm flex-col gap-3 pointer-events-none"
+      className="fixed right-4 top-4 z-[100] flex w-[calc(100%_-_2rem)] max-w-md flex-col gap-3 pointer-events-none"
     >
       {toasts.map((toast) => {
         const style = toastVariantStyles[toast.variant || 'default']
@@ -55,7 +55,7 @@ export function Toaster() {
               <div className="pt-0.5">{style.icon}</div>
               <div className="flex-1 min-w-0">
                 {toast.title && <p className="text-body-sm font-semibold mb-1">{toast.title}</p>}
-                <p className="line-clamp-2 text-caption text-foreground/80 leading-relaxed break-words">{toast.description}</p>
+                <p className="text-caption text-foreground/80 leading-relaxed break-words whitespace-pre-line">{toast.description}</p>
               </div>
             </div>
 

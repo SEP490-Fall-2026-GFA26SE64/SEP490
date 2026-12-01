@@ -14,6 +14,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("REQ-002: Competency Service Tests")
 class CompetencyServiceTest {
@@ -77,13 +78,35 @@ class CompetencyServiceTest {
     @Test
     @DisplayName("Rejects updating competency to a code that already belongs to another competency")
     void rejectsUpdatingToDuplicateCode() {
-        CompetencyRecord comp1 = service.createCompetency("org-1", "COMP-01", "Comp 1", "", List.of(), null);
-        CompetencyRecord comp2 = service.createCompetency("org-1", "COMP-02", "Comp 2", "", List.of(), null);
+        CompetencyRecord comp1 = service.createCompetency("org-1", "COMP-01", "Comp 1", "Desc 1", List.of(), null);
+        CompetencyRecord comp2 = service.createCompetency("org-1", "COMP-02", "Comp 2", "Desc 2", List.of(), null);
 
         assertThrows(
                 DuplicateCompetencyException.class,
-                () -> service.updateCompetency("org-1", comp2.id(), "COMP-01", "Comp 2 Updated", "", List.of())
+                () -> service.updateCompetency("org-1", comp2.id(), "COMP-01", "Comp 2 Updated", "Desc 2", List.of())
         );
+    }
+
+    @Test
+    @DisplayName("Enforces 2-128 character bounds on competency name and description")
+    void enforcesLengthBoundsOnCompetencyNameAndDescription() {
+        String tooLong = "x".repeat(129);
+        String exact128 = "x".repeat(128);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createCompetency("org-1", "COMP-B1", "A", "Valid desc", List.of(), null));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createCompetency("org-1", "COMP-B2", tooLong, "Valid desc", List.of(), null));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createCompetency("org-1", "COMP-B3", "Valid name", "D", List.of(), null));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createCompetency("org-1", "COMP-B4", "Valid name", tooLong, List.of(), null));
+
+        CompetencyRecord minValid = service.createCompetency("org-1", "COMP-B5", "AI", "OK", List.of(), null);
+        assertEquals("AI", minValid.name());
+        CompetencyRecord maxValid = service.createCompetency("org-1", "COMP-B6", exact128, exact128, List.of(), null);
+        assertEquals(128, maxValid.name().length());
+        assertEquals(128, maxValid.description().length());
     }
 
     @Test
@@ -227,8 +250,40 @@ class CompetencyServiceTest {
         assertEquals("Domain experts can only edit competencies assigned to their own job position.", ex.getMessage());
     }
 
+    @Test
+    @DisplayName("Blocks deleting competency when linked to micro-skills or target role bindings")
+    void blocksDeletingCompetencyWhenReferenced() {
+        CompetencyRecord comp = service.createCompetency("org-1", "COMP-DEL-01", "Linked Comp", "Desc", List.of(), null);
+        repository.linkedSkillCounts.put(comp.id(), 2);
+        repository.roleBindingCounts.put(comp.id(), 1);
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                () -> service.deleteCompetency("org-1", comp.id())
+        );
+        assertTrue(ex.getMessage().contains("2 micro-skill(s)"));
+        assertTrue(ex.getMessage().contains("1 target role binding(s)"));
+
+        repository.linkedSkillCounts.put(comp.id(), 0);
+        repository.roleBindingCounts.put(comp.id(), 0);
+        service.deleteCompetency("org-1", comp.id());
+        assertTrue(repository.findById("org-1", comp.id()).isEmpty());
+    }
+
     private static class InMemoryCompetencyRepository implements CompetencyRepository {
         final List<CompetencyRecord> competencies = new ArrayList<>();
+        final java.util.Map<String, Integer> linkedSkillCounts = new java.util.HashMap<>();
+        final java.util.Map<String, Integer> roleBindingCounts = new java.util.HashMap<>();
+
+        @Override
+        public int countLinkedSkills(String organizationId, String id) {
+            return linkedSkillCounts.getOrDefault(id, 0);
+        }
+
+        @Override
+        public int countRoleBindings(String organizationId, String id) {
+            return roleBindingCounts.getOrDefault(id, 0);
+        }
 
         @Override
         public List<CompetencyRecord> findAllCompetencies(String organizationId, String search) {

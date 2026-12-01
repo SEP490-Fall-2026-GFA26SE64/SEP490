@@ -64,6 +64,14 @@ public class Neo4jMicroSkillRepository implements MicroSkillRepository {
     }
 
     @Override
+    public boolean existsByOrganizationIdAndCodeAndIdNot(String organizationId, String code, String id) {
+        Objects.requireNonNull(organizationId, "organizationId");
+        Objects.requireNonNull(code, "code");
+        Objects.requireNonNull(id, "id");
+        return Boolean.TRUE.equals(reads.execute(status -> skills.existsByOrganizationIdAndCodeAndIdNot(organizationId, code, id)));
+    }
+
+    @Override
     public MicroSkill save(MicroSkill microSkill) {
         writes.executeWithoutResult(status -> {
             Neo4jTenantGuard.requireOwnedOrAbsent(client, "MicroSkill", microSkill.getId().toString(), microSkill.getOrganizationId());
@@ -81,6 +89,10 @@ public class Neo4jMicroSkillRepository implements MicroSkillRepository {
                     microSkill.getName(),
                     microSkill.getDescription(),
                     microSkill.getStatus().name(),
+                    microSkill.getDepartmentId(),
+                    microSkill.getDepartmentName(),
+                    microSkill.getJobPositionCode(),
+                    microSkill.getJobPositionTitle(),
                     microSkill.getCreatedAt().toString(),
                     microSkill.getUpdatedAt().toString());
             var provision=microSkill.getProvision();
@@ -161,6 +173,53 @@ public class Neo4jMicroSkillRepository implements MicroSkillRepository {
     }
 
     @Override
+    public List<String> describeDependencies(String organizationId, MicroSkillId id) {
+        String skillId = id.toString();
+        String organization = Neo4jTenantGuard.requireOrganization(organizationId);
+        return reads.execute(status -> client.query("""
+                MATCH (s:MicroSkill {id: $id})
+                WHERE s.organizationId = $org
+                OPTIONAL MATCH (role:TargetRole)-[:REQUIRES_SKILL]->(s)
+                WITH s, collect(DISTINCT coalesce(role.name, role.code, role.id)) AS roles
+                OPTIONAL MATCH (s)-[:HAS_SKILL_PREREQUISITE|PREREQUISITE_OF]->(pre:MicroSkill)
+                WITH s, roles, collect(DISTINCT coalesce(pre.code, pre.name, pre.id)) AS prereqs
+                OPTIONAL MATCH (dep:MicroSkill)-[:HAS_SKILL_PREREQUISITE|PREREQUISITE_OF]->(s)
+                WITH s, roles, prereqs, collect(DISTINCT coalesce(dep.code, dep.name, dep.id)) AS dependents
+                OPTIONAL MATCH (m:LearningModule)-[:TEACHES]->(s)
+                WITH roles, prereqs, dependents, collect(DISTINCT coalesce(m.title, m.code, m.id)) AS modules
+                RETURN roles, prereqs, dependents, modules
+                """)
+                .bindAll(Map.of("id", skillId, "org", organization))
+                .fetchAs(List.class)
+                .mappedBy((types, row) -> {
+                    List<String> reasons = new ArrayList<>();
+                    addReason(reasons, "target role", row.get("roles").asList(v -> v.asString("")));
+                    addReason(reasons, "prerequisite", row.get("prereqs").asList(v -> v.asString("")));
+                    addReason(reasons, "dependent skill requiring it", row.get("dependents").asList(v -> v.asString("")));
+                    addReason(reasons, "learning module", row.get("modules").asList(v -> v.asString("")));
+                    return reasons;
+                })
+                .first()
+                .map(list -> {
+                    List<String> typed = new ArrayList<>();
+                    for (Object item : list) {
+                        if (item != null) typed.add(item.toString());
+                    }
+                    return typed;
+                })
+                .orElseGet(List::of));
+    }
+
+    private static void addReason(List<String> reasons, String label, List<String> rawItems) {
+        List<String> items = rawItems.stream().filter(v -> v != null && !v.isBlank()).toList();
+        if (items.isEmpty()) return;
+        String sample = items.size() <= 3
+                ? String.join(", ", items)
+                : String.join(", ", items.subList(0, 3)) + ", +" + (items.size() - 3) + " more";
+        reasons.add(items.size() + " " + label + (items.size() == 1 ? "" : "s") + " (" + sample + ")");
+    }
+
+    @Override
     public void delete(String organizationId, MicroSkillId id) {
         Objects.requireNonNull(organizationId, "organizationId");
         String skillId = id.toString();
@@ -205,7 +264,8 @@ public class Neo4jMicroSkillRepository implements MicroSkillRepository {
                 createdAt,
                 updatedAt,
                 new SkillProvision(modules, certificates, foundation, intermediate, advanced),
-                node.version(),node.version());
+                node.version(), node.version(),
+                node.departmentId(), node.departmentName(), node.jobPositionCode(), node.jobPositionTitle());
     }
     private static List<String> orEmpty(List<String> values){return values==null?List.of():values;}
 }

@@ -15,5 +15,14 @@ public interface CompetencyRepository {
     boolean existsByOrganizationIdAndCode(String organizationId, String code);
     boolean existsByOrganizationIdAndCodeAndIdNot(String organizationId, String code, String id);
     CompetencyRecord save(String organizationId, CompetencyRecord record, List<String> skillIds, String levelId);
+
+    default int countLinkedSkills(String organizationId, String id) {
+        return 0;
+    }
+
+    default int countRoleBindings(String organizationId, String id) {
+        return 0;
+    }
+
     void deleteById(String organizationId, String id);
 }

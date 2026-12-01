@@ -829,7 +829,9 @@ function OwnedCompetencyOntologyPage() {
   }
 
   const handleSaveSkill = async () => {
-    if (!skillForm.name.trim() || !skillForm.description.trim()) {
+    const trimmedSkillName = skillForm.name.trim()
+    const trimmedSkillDesc = skillForm.description.trim()
+    if (!trimmedSkillName || !trimmedSkillDesc) {
       toast({
         title: 'Validation Error',
         description: 'Name and Definition are strictly required.',
@@ -837,15 +839,55 @@ function OwnedCompetencyOntologyPage() {
       })
       return
     }
+    if (trimmedSkillName.length < 2 || trimmedSkillName.length > 128) {
+      toast({
+        title: 'Validation Error',
+        description: 'Micro-skill name must be between 2 and 128 characters.',
+        variant: 'destructive',
+      })
+      return
+    }
+    if (trimmedSkillDesc.length < 2 || trimmedSkillDesc.length > 128) {
+      toast({
+        title: 'Validation Error',
+        description: 'Micro-skill description must be between 2 and 128 characters.',
+        variant: 'destructive',
+      })
+      return
+    }
 
     const orgId = effectiveOrgId
 
+    const normalizedCode = skillForm.code.trim().toUpperCase()
+    if (!normalizedCode) {
+      toast({ title: 'Validation Error', description: 'Skill code is strictly required.', variant: 'destructive' })
+      return
+    }
+    if (normalizedCode.length < 2 || normalizedCode.length > 64 || !/^[A-Z0-9_-]+$/.test(normalizedCode)) {
+      toast({
+        title: 'Validation Error',
+        description: 'Micro-skill code must be 2–64 characters using letters, numbers, hyphens, or underscores.',
+        variant: 'destructive',
+      })
+      return
+    }
+
     if (selectedSkill) {
+      if (microSkills.some((s) => s.id !== selectedSkill.id && s.code.trim().toUpperCase() === normalizedCode)) {
+        toast({ title: 'Duplicate Code', description: 'Skill code must be globally unique.', variant: 'destructive' })
+        return
+      }
+
       try {
         const updated = await updateMicroSkill(orgId, selectedSkill.id, {
+          code: normalizedCode,
           name: skillForm.name.trim(),
           description: skillForm.description.trim(),
           expectedVersion: liveSkillDefinitions[selectedSkill.id]?.version ?? null,
+          departmentId: effectiveExpertDeptId || undefined,
+          departmentName: effectiveExpertDeptName || undefined,
+          jobPositionCode: effectiveExpertJobPosCode || undefined,
+          jobPositionTitle: effectiveExpertJobPosTitle || undefined,
           ...provisionPayload(knowledgeForm),
         })
         setLiveSkillDefinitions(previous => ({ ...previous, [updated.id]: updated }))
@@ -883,6 +925,7 @@ function OwnedCompetencyOntologyPage() {
 
         const updatedSkill: MicroSkillModel = {
           ...selectedSkill,
+          code: updated.code,
           name: updated.name,
           description: updated.description || '',
           updatedAt: updated.updatedAt || new Date().toISOString(),
@@ -893,7 +936,7 @@ function OwnedCompetencyOntologyPage() {
         ])
         setSkillCurrentPage(1)
         await handleSync()
-        toast({ title: 'Micro-skill Updated', description: `Saved changes to ${selectedSkill.code}.`, variant: 'success' })
+        toast({ title: 'Micro-skill Updated', description: `Saved changes to ${updated.code}.`, variant: 'success' })
         setIsSkillModalOpen(false)
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : 'Failed to update micro-skill on server.'
@@ -904,21 +947,20 @@ function OwnedCompetencyOntologyPage() {
         })
       }
     } else {
-      if (!skillForm.code.trim()) {
-        toast({ title: 'Validation Error', description: 'Skill code is strictly required.', variant: 'destructive' })
-        return
-      }
-
-      if (microSkills.some((s) => s.code.toUpperCase() === skillForm.code.trim().toUpperCase())) {
+      if (microSkills.some((s) => s.code.trim().toUpperCase() === normalizedCode)) {
         toast({ title: 'Duplicate Code', description: 'Skill code must be globally unique.', variant: 'destructive' })
         return
       }
 
       try {
         const created = await createMicroSkill(orgId, {
-          code: skillForm.code.trim().toUpperCase(),
+          code: normalizedCode,
           name: skillForm.name.trim(),
           description: skillForm.description.trim(),
+          departmentId: effectiveExpertDeptId || undefined,
+          departmentName: effectiveExpertDeptName || undefined,
+          jobPositionCode: effectiveExpertJobPosCode || undefined,
+          jobPositionTitle: effectiveExpertJobPosTitle || undefined,
           ...provisionPayload(knowledgeForm),
         })
 
@@ -1120,9 +1162,7 @@ function OwnedCompetencyOntologyPage() {
         const matchesCompetency =
           skillCompetencyFilter === 'all'
             ? true
-            : skillCompetencyFilter === 'unassigned'
-              ? parentComps.length === 0
-              : parentComps.some((c) => c.id === skillCompetencyFilter || c.code === skillCompetencyFilter)
+            : parentComps.some((c) => c.id === skillCompetencyFilter || c.code === skillCompetencyFilter)
         return matchesSearch && matchesCompetency
       })
       .sort((a, b) => {
@@ -1335,6 +1375,25 @@ function OwnedCompetencyOntologyPage() {
       return
     }
 
+    const trimmedCompName = competencyForm.name.trim()
+    const trimmedCompDesc = competencyForm.description.trim()
+    if (trimmedCompName.length < 2 || trimmedCompName.length > 128) {
+      toast({
+        title: 'Validation Error',
+        description: 'Competency name must be between 2 and 128 characters.',
+        variant: 'destructive',
+      })
+      return
+    }
+    if (trimmedCompDesc.length < 2 || trimmedCompDesc.length > 128) {
+      toast({
+        title: 'Validation Error',
+        description: 'Competency description must be between 2 and 128 characters.',
+        variant: 'destructive',
+      })
+      return
+    }
+
     const isDuplicate = competencies.some(
       (c) =>
         c.code?.trim().toUpperCase() === normalizedCode &&
@@ -1459,6 +1518,29 @@ function OwnedCompetencyOntologyPage() {
   }
 
   const handleDeleteCompetency = async (comp: CompetencyModel) => {
+    const linkedSkillsCount = getUniqueMemberSkillsCount(comp)
+    const activeRoles = targetRoles.length > 0 ? targetRoles : (getActiveCompany()?.targetRoles || [])
+    const boundRolesCount = activeRoles.filter((r) => {
+      const hasDirect = (r.competencyIds || []).some((cid) => cid === comp.id || cid === comp.code)
+      const hasInLevels = Object.values(r.levelCompetencies || {}).some((ids) =>
+        (ids || []).some((cid) => cid === comp.id || cid === comp.code)
+      )
+      return hasDirect || hasInLevels
+    }).length
+
+    if (linkedSkillsCount > 0 || boundRolesCount > 0) {
+      const reasons: string[] = []
+      if (linkedSkillsCount > 0) reasons.push(`${linkedSkillsCount} micro-skill(s)`)
+      if (boundRolesCount > 0) reasons.push(`${boundRolesCount} target role binding(s)`)
+      toast({
+        title: 'Cannot Delete Competency',
+        description: `Cannot delete ${comp.code} because it is still linked to: ${reasons.join(' and ')}. Unlink them first.`,
+        variant: 'destructive',
+      })
+      setDeletingCompetency(null)
+      return
+    }
+
     const orgId = effectiveOrgId
 
     try {
@@ -1650,25 +1732,40 @@ function OwnedCompetencyOntologyPage() {
                       />
                     </div>
 
-                    <div className="flex items-center gap-1.5 bg-background border border-border rounded-lg px-2.5 py-1.5 shadow-2xs shrink-0">
-                      <span className="text-[11px] text-muted-foreground font-medium">Competency:</span>
-                      <select
+                    {/* Competency Filter */}
+                    <div className="w-56 shrink-0">
+                      <Combobox
+                        size="sm"
+                        clearable={false}
+                        options={[
+                          { value: 'all', label: `All Competencies (${microSkills.length})` },
+                          ...competencies.map((c) => ({
+                            value: c.id,
+                            label: c.code ? `${c.code} — ${c.name}` : c.name,
+                          })),
+                        ]}
                         value={skillCompetencyFilter}
-                        onChange={(e) => {
-                          setSkillCompetencyFilter(e.target.value)
+                        onChange={(val) => {
+                          setSkillCompetencyFilter(val || 'all')
                           setSkillCurrentPage(1)
                         }}
-                        className="text-xs bg-transparent text-foreground border-0 focus:outline-none cursor-pointer font-medium max-w-[160px] truncate"
-                      >
-                        <option value="all">All ({microSkills.length})</option>
-                        <option value="unassigned">Unassigned</option>
-                        {competencies.map((c) => (
-                          <option key={c.id} value={c.id}>
-                            {c.code ? `${c.code} - ${c.name}` : c.name}
-                          </option>
-                        ))}
-                      </select>
+                        placeholder="All Competencies"
+                        searchPlaceholder="Filter competency..."
+                      />
                     </div>
+
+                    {skillCompetencyFilter !== 'all' && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSkillCompetencyFilter('all')
+                          setSkillCurrentPage(1)
+                        }}
+                        className="text-[11px] text-primary hover:underline font-semibold cursor-pointer px-1 py-1"
+                      >
+                        Reset
+                      </button>
+                    )}
 
                     <div className="flex items-center gap-1.5 bg-background border border-border rounded-lg px-2.5 py-1.5 shadow-2xs shrink-0">
                       <span className="text-[11px] text-muted-foreground font-medium">Sort:</span>
@@ -1721,9 +1818,13 @@ function OwnedCompetencyOntologyPage() {
                         <tbody className="divide-y divide-border">
                           {paginatedMicroSkills.map((skill) => {
                             const prereqCount = prerequisites.filter(
-                              (p) => p.targetSkillId === skill.id || p.targetSkillId === skill.code
+                              (p) =>
+                                p.status === 'ACTIVE' &&
+                                (p.sourceSkillId === skill.id ||
+                                  p.sourceSkillId === skill.code ||
+                                  p.sourceSkillCode === skill.code)
                             ).length
-                                                        const companyRoles = getActiveCompany()?.targetRoles || []
+                            const companyRoles = targetRoles.length > 0 ? targetRoles : (getActiveCompany()?.targetRoles || [])
                             const boundRolesCount = companyRoles.filter((r) =>
                               (r.skillTargets || []).some(
                                 (st) => st.skillId === skill.id || st.skillCode === skill.code
@@ -2324,29 +2425,31 @@ function OwnedCompetencyOntologyPage() {
                 <input
                   type="text"
                   placeholder="e.g. SKILL-CYPHER-01"
-                  disabled={Boolean(selectedSkill)}
                   value={skillForm.code}
                   onChange={(e) => setSkillForm({ ...skillForm, code: e.target.value.toUpperCase() })}
-                  className="w-full px-3 py-2.5 rounded-lg bg-background border border-border text-foreground font-mono text-xs focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary disabled:opacity-60 disabled:bg-muted/50 transition-all shadow-2xs"
+                  className="w-full px-3 py-2.5 rounded-lg bg-background border border-border text-foreground font-mono text-xs focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all shadow-2xs"
                 />
                 <span className="text-[10px] text-muted-foreground mt-1 block">
-                  {selectedSkill ? 'Skill code is immutable.' : 'Uppercase identifier for graph indexing.'}
+                  Uppercase identifier for graph indexing (unique within organization).
                 </span>
               </div>
 
               <div>
-                <label className="font-semibold text-foreground flex items-center gap-1 mb-1.5">
-                  Skill Title <span className="text-destructive">*</span>
+                <label className="font-semibold text-foreground flex items-center justify-between gap-1 mb-1.5">
+                  <span>Skill Title <span className="text-destructive">*</span></span>
+                  <span className="text-[10px] font-mono text-muted-foreground">{skillForm.name.trim().length}/128</span>
                 </label>
                 <input
                   type="text"
+                  minLength={2}
+                  maxLength={128}
                   placeholder="e.g. Neo4j Cypher DDL"
                   value={skillForm.name}
                   onChange={(e) => setSkillForm({ ...skillForm, name: e.target.value })}
                   className="w-full px-3 py-2.5 rounded-lg bg-background border border-border text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all shadow-2xs"
                 />
                 <span className="text-[10px] text-muted-foreground mt-1 block">
-                  Clear, action-oriented capability title.
+                  2–128 characters. Clear, action-oriented capability title.
                 </span>
               </div>
             </div>
@@ -2483,15 +2586,18 @@ function OwnedCompetencyOntologyPage() {
 
             {/* Description Textarea */}
             <div>
-              <label className="font-semibold text-foreground flex items-center gap-1 mb-1.5">
-                Description &amp; Observable Scope <span className="text-destructive">*</span>
+              <label className="font-semibold text-foreground flex items-center justify-between gap-1 mb-1.5">
+                <span>Description &amp; Observable Scope <span className="text-destructive">*</span></span>
+                <span className="text-[10px] font-mono text-muted-foreground">{skillForm.description.trim().length}/128</span>
               </label>
               <textarea
-                rows={5}
-                placeholder="Describe what learners will know, understand, or perform upon mastering this micro-skill (e.g., Formulate declarative Cypher queries including MATCH and MERGE)..."
+                rows={4}
+                minLength={2}
+                maxLength={128}
+                placeholder="Describe what learners will know, understand, or perform upon mastering this micro-skill (2–128 characters)..."
                 value={skillForm.description}
                 onChange={(e) => setSkillForm({ ...skillForm, description: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg bg-background border border-border text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all shadow-2xs leading-relaxed min-h-[120px]"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-background border border-border text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all shadow-2xs leading-relaxed min-h-[100px]"
               />
             </div>
           </DialogBody>
@@ -2503,7 +2609,13 @@ function OwnedCompetencyOntologyPage() {
             <Button
               variant="primary"
               size="sm"
-              disabled={!skillForm.code.trim() || !skillForm.name.trim() || !skillForm.description.trim()}
+              disabled={
+                !skillForm.code.trim() ||
+                skillForm.name.trim().length < 2 ||
+                skillForm.name.trim().length > 128 ||
+                skillForm.description.trim().length < 2 ||
+                skillForm.description.trim().length > 128
+              }
               onClick={handleSaveSkill}
               className="gap-1.5 font-semibold shadow-2xs"
             >
@@ -2686,11 +2798,17 @@ function OwnedCompetencyOntologyPage() {
         className="max-w-3xl w-full h-[88vh] max-h-[88vh] flex flex-col p-6 overflow-hidden"
       >
         {viewingSkillDetails && (() => {
-          const parentComps = competencies.filter((c) => c.skillIds.includes(viewingSkillDetails.id))
-          const incomingPrereqs = prerequisites.filter(
-            (p) => p.status === 'ACTIVE' && (p.sourceSkillId === viewingSkillDetails.id || p.sourceSkillId === viewingSkillDetails.code)
+          const parentComps = competencies.filter(
+            (c) => (c.skillIds || []).includes(viewingSkillDetails.id) || (c.skillIds || []).includes(viewingSkillDetails.code)
           )
-          const companyRoles = getActiveCompany()?.targetRoles || []
+          const incomingPrereqs = prerequisites.filter(
+            (p) =>
+              p.status === 'ACTIVE' &&
+              (p.sourceSkillId === viewingSkillDetails.id ||
+                p.sourceSkillId === viewingSkillDetails.code ||
+                p.sourceSkillCode === viewingSkillDetails.code)
+          )
+          const companyRoles = targetRoles.length > 0 ? targetRoles : (getActiveCompany()?.targetRoles || [])
           const boundRoles = companyRoles.filter((r) =>
             (r.skillTargets || []).some(
               (st) => st.skillId === viewingSkillDetails.id || st.skillCode === viewingSkillDetails.code
@@ -3382,11 +3500,14 @@ function OwnedCompetencyOntologyPage() {
 
             {/* Name */}
             <div>
-              <label className="font-semibold text-foreground flex items-center gap-1 mb-1.5">
-                Competency Name <span className="text-destructive">*</span>
+              <label className="font-semibold text-foreground flex items-center justify-between gap-1 mb-1.5">
+                <span>Competency Name <span className="text-destructive">*</span></span>
+                <span className="text-[10px] font-mono text-muted-foreground">{competencyForm.name.trim().length}/128</span>
               </label>
               <input
                 type="text"
+                minLength={2}
+                maxLength={128}
                 placeholder="e.g. Network Security Architecture & Perimeter Defense"
                 value={competencyForm.name}
                 onChange={(e) => setCompetencyForm({ ...competencyForm, name: e.target.value })}
@@ -3396,12 +3517,15 @@ function OwnedCompetencyOntologyPage() {
 
             {/* Description */}
             <div>
-              <label className="font-semibold text-foreground flex items-center gap-1 mb-1.5">
-                Description &amp; Knowledge Scope
+              <label className="font-semibold text-foreground flex items-center justify-between gap-1 mb-1.5">
+                <span>Description &amp; Knowledge Scope <span className="text-destructive">*</span></span>
+                <span className="text-[10px] font-mono text-muted-foreground">{competencyForm.description.trim().length}/128</span>
               </label>
               <textarea
                 rows={3}
-                placeholder="Describe the domain competency scope, capabilities, and observable mastery..."
+                minLength={2}
+                maxLength={128}
+                placeholder="Describe the domain competency scope, capabilities, and observable mastery (2–128 characters)..."
                 value={competencyForm.description}
                 onChange={(e) => setCompetencyForm({ ...competencyForm, description: e.target.value })}
                 className="w-full px-3 py-2 rounded-lg bg-background border border-border text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all shadow-2xs leading-relaxed"
@@ -3525,7 +3649,11 @@ function OwnedCompetencyOntologyPage() {
                         })
                         .map((skill) => {
                           const owningLevel = selectedCompetency?.levelCodes?.[0] || 'Level 1'
-                          const prereqCount = prerequisites.filter((p) => p.targetSkillId === skill.id || p.targetSkillCode === skill.code).length
+                          const prereqCount = prerequisites.filter(
+                            (p) =>
+                              p.status === 'ACTIVE' &&
+                              (p.sourceSkillId === skill.id || p.sourceSkillId === skill.code || p.sourceSkillCode === skill.code)
+                          ).length
                           return (
                             <tr key={skill.id} className="hover:bg-muted/20">
                               <td className="py-2 px-3">
@@ -3584,7 +3712,13 @@ function OwnedCompetencyOntologyPage() {
             <Button
               variant="primary"
               size="sm"
-              disabled={!competencyForm.code.trim() || !competencyForm.name.trim()}
+              disabled={
+                !competencyForm.code.trim() ||
+                competencyForm.name.trim().length < 2 ||
+                competencyForm.name.trim().length > 128 ||
+                competencyForm.description.trim().length < 2 ||
+                competencyForm.description.trim().length > 128
+              }
               onClick={handleSaveCompetency}
               className="gap-1.5 font-semibold shadow-2xs"
             >

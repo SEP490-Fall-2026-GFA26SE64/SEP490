@@ -1,10 +1,6 @@
 ---
-title: "SEQ-05 - Target Role Handoff - Current Low-Level Calls"
-config:
-  theme: base
-  fontFamily: "Arial, sans-serif"
-  themeVariables: {background: "#ffffff", primaryColor: "#ffffff", primaryTextColor: "#0f172a", lineColor: "#64748b", actorBkg: "#fff5eb", actorBorder: "#ea580c", actorTextColor: "#0f172a", signalColor: "#64748b", signalTextColor: "#0f172a"}
-  sequence: {actorMargin: 35, messageMargin: 32, mirrorActors: false, wrap: true, width: 180}
+title: "Target Role Sequence Diagram"
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"16px","primaryColor":"#ffffff","primaryTextColor":"#0f1729","primaryBorderColor":"#64748b","secondaryColor":"#fef3eb","tertiaryColor":"#ffffff","lineColor":"#64748b","textColor":"#0f1729","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#64748b","edgeLabelBackground":"#ffffff","titleColor":"#0f1729","noteBkgColor":"#fef3eb","noteTextColor":"#0f1729","noteBorderColor":"#e6650f","actorBkg":"#fef3eb","actorBorder":"#e6650f","actorTextColor":"#0f1729","actorLineColor":"#64748b","signalColor":"#64748b","signalTextColor":"#0f1729","labelBoxBkgColor":"#ffffff","labelBoxBorderColor":"#64748b","labelTextColor":"#0f1729","loopTextColor":"#0f1729","activationBkgColor":"#fef3eb","activationBorderColor":"#e6650f","sequenceNumberColor":"#ffffff","secondaryBorderColor":"#64748b","tertiaryBorderColor":"#64748b","secondaryTextColor":"#0f1729","tertiaryTextColor":"#0f1729"},"sequence":{"actorMargin":40,"width":170,"height":56,"diagramMarginX":24,"diagramMarginY":24,"boxMargin":12,"boxTextMargin":8,"noteMargin":16,"messageMargin":38,"mirrorActors":false,"wrap":true,"wrapPadding":12,"actorFontSize":15,"messageFontSize":14,"noteFontSize":14,"actorFontFamily":"Segoe UI, Arial, sans-serif","messageFontFamily":"Segoe UI, Arial, sans-serif","noteFontFamily":"Segoe UI, Arial, sans-serif"},"themeCSS":".actor-line { stroke-width: 1px; }"}
 ---
 
 sequenceDiagram
@@ -18,30 +14,31 @@ sequenceDiagram
   participant Repo as Neo4jTargetRoleRepository
   participant Graph as Neo4jClient / Neo4j
 
-  LD->>UI: Create role and assign Expert
+  LD->>UI: Create draft, staged, or sent role and assign Expert
   UI->>Ctrl: POST organization target-roles, CreateTargetRoleRequest
   Ctrl->>App: createTargetRole(organizationId, request)
   App->>Svc: createTargetRole(CreateTargetRoleCommand)
   Svc->>Repo: existsByOrganizationIdAndCodeAndVersion(org, code, version)
   Repo-->>Svc: exists
-  alt duplicate identity
-    Svc-->>Ctrl: DuplicateTargetRoleException
+  alt duplicate identity or active in-flight revision
+    Svc-->>Ctrl: DuplicateTargetRoleException / 409 Conflict
     Ctrl-->>UI: 409 Conflict
   else new role
     Svc->>Svc: TargetRole.createNew(command)
     Svc->>Repo: save(targetRole)
-    Repo->>Graph: Merge role and synchronize catalog relationships
+    Repo->>Graph: Merge role and sync org-scoped levels, skills, HAS_ROLE
     Repo-->>Svc: TargetRole
+    Ctrl->>App: markCreatedByRole(org, roleId, createdByRole)
     Ctrl-->>UI: 201 Created
   end
 
-  loop Save configuration, submit or record L&D decision
+  loop Save configuration, submit, stage, or record L&D decision
     alt Expert configuration or submission
-      Expert->>UI: Save configuration or handleSubmitToManager
+      Expert->>UI: handleSaveAuthoringDraft (keeps SENT/STAGED) or handleInitiateSubmitToManager
       UI->>Ctrl: PUT roleId, configuration or status SUBMITTED
-    else L&D approval or rejection
-      LD->>UI: handleApproveAndPublishRole / handleConfirmManagerRejection
-      UI->>Ctrl: PUT roleId, status ACTIVE or REJECTED with reason
+    else L&D stage, send, approval, or rejection
+      LD->>UI: handleSaveEditRole / handleApproveAndPublishRole / handleConfirmManagerRejection
+      UI->>Ctrl: PUT roleId, status STAGED, SENT, ACTIVE, or REJECTED
     end
     Ctrl->>App: getTargetRole(organizationId, roleId)
     App-->>Ctrl: Existing role and assignedExpertId
@@ -53,10 +50,10 @@ sequenceDiagram
       App->>Svc: updateTargetRole(UpdateTargetRoleCommand)
       Svc->>Repo: findById(org, roleId)
       Repo-->>Svc: Existing TargetRole
-        Svc->>Svc: TargetRole.updateDetails(command fields)
-        Svc->>Repo: save(updated)
-        Repo->>Graph: Merge role, sync relationships, supersede if published
-        Repo-->>Svc: updated TargetRole
-        Ctrl-->>UI: 200 OK
+      Svc->>Svc: TargetRole.updateDetails(command fields)
+      Svc->>Repo: save(updated)
+      Repo->>Graph: Merge role, sync org-scoped relationships, supersede if published
+      Repo-->>Svc: updated TargetRole
+      Ctrl-->>UI: 200 OK
     end
   end
