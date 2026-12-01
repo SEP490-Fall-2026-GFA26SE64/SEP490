@@ -101,7 +101,7 @@ type TargetRoleModel,
 import { TargetRoleGraphModal } from './components/TargetRoleGraphModal'
 import { TargetRoleVersionDiff } from './components/TargetRoleVersionDiff'
 import { formatRequiredKnowledge } from './roleKnowledgePresentation'
-import { missingRoleLevelRequirements,roleRequirements,validRequiredKnowledge } from './roleRequirements'
+import { missingRoleLevelCompetencies,missingRoleLevelRequirements,roleRequirements,validRequiredKnowledge } from './roleRequirements'
 import { getManagerEffectiveStatus } from './TargetRolesPage.helpers'
 import { formatRoleVersion } from '../../expert/target-roles/ExpertAssignedRolesPage.helpers'
 
@@ -1191,6 +1191,48 @@ export function TargetRolesPage() {
     React.useState<TargetRoleModel | null>(null)
   const [roleToUnpublish, setRoleToUnpublish] =
     React.useState<TargetRoleModel | null>(null)
+  const [unpublishActiveLearnerCount, setUnpublishActiveLearnerCount] =
+    React.useState<number | null>(null)
+  const [isCheckingUnpublishLearners, setIsCheckingUnpublishLearners] =
+    React.useState(false)
+
+  React.useEffect(() => {
+    if (!roleToUnpublish) {
+      setUnpublishActiveLearnerCount(null)
+      setIsCheckingUnpublishLearners(false)
+      return
+    }
+    let cancelled = false
+    const effectiveOrgId = resolveWorkspaceOrgId(
+      session?.identity?.organizationId || activeComp?.id,
+    )
+    setIsCheckingUnpublishLearners(true)
+    setUnpublishActiveLearnerCount(null)
+    fetch(
+      `/api/v1/organizations/${encodeURIComponent(effectiveOrgId)}/target-roles/${encodeURIComponent(roleToUnpublish.id)}/active-learners`,
+      {
+        credentials: 'same-origin',
+        headers: { 'X-User-Role': 'LD_MANAGER' },
+      },
+    )
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data && typeof data.activeLearnerCount === 'number') {
+          setUnpublishActiveLearnerCount(data.activeLearnerCount)
+        } else if (!cancelled) {
+          setUnpublishActiveLearnerCount(0)
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setUnpublishActiveLearnerCount(0)
+      })
+      .finally(() => {
+        if (!cancelled) setIsCheckingUnpublishLearners(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [roleToUnpublish, session?.identity?.organizationId, activeComp?.id])
   const [selectedDetailLevelTab, setSelectedDetailLevelTab] =
     React.useState<string>('ALL')
   const [compSearchQuery, setCompSearchQuery] = React.useState('')
@@ -2468,16 +2510,38 @@ export function TargetRolesPage() {
     if (publicationLock.current) return false
     const validation = getPublishValidation(role)
     const missingLevelsMessage = (levels: string[]) => publicationCopy(
-      `Add skills and select their required knowledge levels for: ${levels.join(', ')}.`,
-      `Bổ sung kỹ năng và chọn mức kiến thức yêu cầu cho các Level: ${levels.join(', ')}.`,
+      `Every level must have at least one competency and one micro-skill with required knowledge levels. Incomplete levels: ${levels.join(', ')}.`,
+      `Mỗi Level phải có ít nhất một năng lực (competency) và một kỹ năng vi mô kèm mức kiến thức yêu cầu. Các Level chưa đủ: ${levels.join(', ')}.`,
     )
     if (!validation.canPublish) {
+      const detailParts: string[] = []
+      if (validation.missingCompetencyLevels.length > 0) {
+        detailParts.push(
+          publicationCopy(
+            `Missing competencies: ${validation.missingCompetencyLevels.join(', ')}`,
+            `Thiếu năng lực (competency): ${validation.missingCompetencyLevels.join(', ')}`,
+          ),
+        )
+      }
+      if (validation.missingLevels.length > 0) {
+        detailParts.push(
+          publicationCopy(
+            `Missing micro-skills/knowledge levels: ${validation.missingLevels.join(', ')}`,
+            `Thiếu kỹ năng vi mô/mức kiến thức: ${validation.missingLevels.join(', ')}`,
+          ),
+        )
+      }
       toast({
         title: publicationCopy('Publication blocked', 'Chưa thể xuất bản'),
-        description: validation.missingLevels.length ? missingLevelsMessage(validation.missingLevels) : publicationCopy(
-          'Complete the Role name, code, member levels, competency links and required knowledge levels before publishing.',
-          'Hoàn thiện tên, mã Role, các Level, liên kết competency và mức kiến thức yêu cầu trước khi xuất bản.',
-        ),
+        description: detailParts.length > 0
+          ? publicationCopy(
+              `Every role level must have at least one competency and one micro-skill before publishing (${detailParts.join('; ')}).`,
+              `Mỗi Level phải có ít nhất một năng lực và một kỹ năng vi mô trước khi xuất bản (${detailParts.join('; ')}).`,
+            )
+          : publicationCopy(
+              'Complete the Role name, code, member levels, competency links and required knowledge levels before publishing.',
+              'Hoàn thiện tên, mã Role, các Level, liên kết competency và mức kiến thức yêu cầu trước khi xuất bản.',
+            ),
         variant: 'destructive',
       })
       return false
@@ -2520,8 +2584,12 @@ export function TargetRolesPage() {
 
       if (!res.ok) {
         const failure = await res.json().catch(() => null)
-        if (failure?.code === 'INCOMPLETE_LEVEL_REQUIREMENTS' && Array.isArray(failure.levels)) {
-          failureMessage = missingLevelsMessage(failure.levels.filter((level: unknown): level is string => typeof level === 'string'))
+        if (failure?.code === 'INCOMPLETE_LEVEL_REQUIREMENTS') {
+          if (typeof failure.message === 'string' && failure.message.trim()) {
+            failureMessage = failure.message
+          } else if (Array.isArray(failure.levels)) {
+            failureMessage = missingLevelsMessage(failure.levels.filter((level: unknown): level is string => typeof level === 'string'))
+          }
         }
         throw new Error('Publication rejected')
       }
@@ -2567,6 +2635,69 @@ export function TargetRolesPage() {
     const effectiveOrgId = resolveWorkspaceOrgId(
       session?.identity?.organizationId || activeComp?.id,
     )
+    const payload = {
+      name: role.title,
+      familyCode: role.jobPositionCode || role.familyCode,
+      track: (role.track || 'PROFESSIONAL').toUpperCase(),
+      responsibilities: role.responsibilities,
+      assignedExpertId: role.assignedExpertId,
+      description: role.description,
+      status: 'UNPUBLISHED',
+      version: role.version,
+      skillTargets: role.skillTargets,
+      competencyIds: role.competencyIds,
+      levelCompetencies: role.levelCompetencies,
+      levels: role.levels,
+      levelDurations: role.levelDurations,
+    }
+
+    try {
+      await request(
+        `/api/v1/organizations/${effectiveOrgId}/target-roles/${encodeURIComponent(role.id)}`,
+        'PUT',
+        payload,
+        {
+          'X-User-Role': 'LD_MANAGER',
+        },
+      )
+    } catch (err) {
+      const status = (err as { status?: number })?.status
+      if (status === 404 && role.code && role.code !== role.id) {
+        try {
+          await request(
+            `/api/v1/organizations/${effectiveOrgId}/target-roles/${encodeURIComponent(role.code)}`,
+            'PUT',
+            payload,
+            {
+              'X-User-Role': 'LD_MANAGER',
+            },
+          )
+        } catch (fallbackErr) {
+          const fallbackMsg =
+            fallbackErr instanceof Error && fallbackErr.message
+              ? fallbackErr.message
+              : 'Unable to unpublish this target role right now.'
+          toast({
+            title: 'Cannot Unpublish Target Role',
+            description: fallbackMsg,
+            variant: 'destructive',
+          })
+          return
+        }
+      } else {
+        const errorMsg =
+          err instanceof Error && err.message
+            ? err.message
+            : 'Unable to unpublish this target role right now.'
+        toast({
+          title: 'Cannot Unpublish Target Role',
+          description: errorMsg,
+          variant: 'destructive',
+        })
+        return
+      }
+    }
+
     const updatedRole: TargetRoleModel = {
       ...role,
       status: 'unpublished',
@@ -2582,47 +2713,7 @@ export function TargetRolesPage() {
       ),
     )
 
-    try {
-      const payload = {
-        name: role.title,
-        familyCode: role.jobPositionCode || role.familyCode,
-        track: (role.track || 'PROFESSIONAL').toUpperCase(),
-        responsibilities: role.responsibilities,
-        assignedExpertId: role.assignedExpertId,
-        description: role.description,
-        status: 'UNPUBLISHED',
-        version: role.version,
-        skillTargets: role.skillTargets,
-        competencyIds: role.competencyIds,
-        levelCompetencies: role.levelCompetencies,
-        levels: role.levels,
-        levelDurations: role.levelDurations,
-      }
-      try {
-        await request(
-          `/api/v1/organizations/${effectiveOrgId}/target-roles/${encodeURIComponent(role.id)}`,
-          'PUT',
-          payload,
-          {
-            'X-User-Role': 'LD_MANAGER',
-          },
-        )
-      } catch {
-        if (role.code && role.code !== role.id) {
-          await request(
-            `/api/v1/organizations/${effectiveOrgId}/target-roles/${encodeURIComponent(role.code)}`,
-            'PUT',
-            payload,
-            {
-              'X-User-Role': 'LD_MANAGER',
-            },
-          ).catch(() => {})
-        }
-      }
-      await fetchRoles()
-    } catch {
-      // Already saved via saveAndSetRoles
-    }
+    await fetchRoles()
 
     if (viewingDetailsRole?.id === role.id) {
       setViewingDetailsRole(null)
@@ -2781,13 +2872,17 @@ export function TargetRolesPage() {
     const validThresholds = role.skillTargets.every(
       (st) => validRequiredKnowledge(st.requiredKnowledgeLevels),
     )
+    const missingCompetencyLevels = missingRoleLevelCompetencies(role.levels, role.levelCompetencies)
     const missingLevels = missingRoleLevelRequirements(role.levels, role.skillTargets)
     const canPublish =
       hasTitle &&
       hasCode &&
       hasCompetencies &&
       hasSkillTargets &&
-      validThresholds && Boolean(role.levels?.length) && missingLevels.length === 0
+      validThresholds &&
+      Boolean(role.levels?.length) &&
+      missingCompetencyLevels.length === 0 &&
+      missingLevels.length === 0
 
     return {
       canPublish,
@@ -2796,6 +2891,7 @@ export function TargetRolesPage() {
       hasCompetencies,
       hasSkillTargets,
       validThresholds,
+      missingCompetencyLevels,
       missingLevels,
     }
   }
@@ -6358,16 +6454,35 @@ export function TargetRolesPage() {
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/25 text-xs flex items-start gap-2.5">
-                <AlertTriangle className="h-4 w-4 shrink-0 text-destructive mt-0.5" />
-                <div className="text-[11.5px] leading-relaxed text-foreground">
-                  <strong className="text-destructive font-semibold">
-                    Operational Impact:
-                  </strong>{' '}
-                  Unpublishing this target role will suspend it from active employee upskilling catalogs.
-                  Existing learning pathways and historical diagnostic records will be preserved.
+              {isCheckingUnpublishLearners ? (
+                <div className="p-3 rounded-lg bg-muted/40 border border-border text-xs text-muted-foreground">
+                  Checking active learners currently enrolled in this role...
                 </div>
-              </div>
+              ) : unpublishActiveLearnerCount !== null && unpublishActiveLearnerCount > 0 ? (
+                <div className="p-3 rounded-lg bg-warning/10 border border-warning/30 text-xs flex items-start gap-2.5">
+                  <AlertTriangle className="h-4 w-4 shrink-0 text-warning mt-0.5" />
+                  <div className="text-[11.5px] leading-relaxed text-foreground">
+                    <strong className="font-semibold text-foreground">
+                      Active Learners Warning ({unpublishActiveLearnerCount}{' '}
+                      {unpublishActiveLearnerCount === 1 ? 'employee' : 'employees'} in progress):
+                    </strong>{' '}
+                    Unpublishing will immediately hide this role from other employees in the catalog.
+                    Active learners who already started this role will still see it and can continue
+                    and complete their existing learning pathways.
+                  </div>
+                </div>
+              ) : (
+                <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/25 text-xs flex items-start gap-2.5">
+                  <AlertTriangle className="h-4 w-4 shrink-0 text-destructive mt-0.5" />
+                  <div className="text-[11.5px] leading-relaxed text-foreground">
+                    <strong className="text-destructive font-semibold">
+                      Catalog Visibility Impact:
+                    </strong>{' '}
+                    No employees currently have learning in progress for this role. Unpublishing
+                    will hide this role from the employee catalog while preserving historical records.
+                  </div>
+                </div>
+              )}
             </div>
 
             <DialogFooter className="pt-2">

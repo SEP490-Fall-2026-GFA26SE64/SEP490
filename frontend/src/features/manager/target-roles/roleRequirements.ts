@@ -20,6 +20,20 @@ export function missingRoleLevelRequirements(
       )
   )
 }
+export function missingRoleLevelCompetencies(
+  levels: string[] | undefined,
+  levelCompetencies: Record<string, string[]> | undefined
+): string[] {
+  const map = levelCompetencies ?? {}
+  return (levels ?? []).filter((level) => {
+    const normalized = level.trim().toLowerCase()
+    const matchedEntry = Object.entries(map).find(
+      ([k]) => k.trim().toLowerCase() === normalized
+    )
+    const comps = matchedEntry?.[1] ?? []
+    return !comps.some((c) => Boolean(c && c.trim()))
+  })
+}
 /** No conversion from historical percentages, no implicit member-level or knowledge-level inheritance. */
 export function roleRequirements(targets: SkillTargetConfig[]) {
   return targets.map((target) => {

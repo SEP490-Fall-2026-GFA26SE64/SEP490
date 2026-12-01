@@ -126,6 +126,23 @@ public class OrganizationTargetRoleController {
         return ResponseEntity.ok(role);
     }
 
+    @GetMapping("/{roleId}/active-learners")
+    public ResponseEntity<?> getActiveLearnerCount(
+            @PathVariable("organizationId") String organizationId,
+            @PathVariable("roleId") String roleId,
+            @RequestHeader(value = "X-User-Role", required = false, defaultValue = "LD_MANAGER") String userRole) {
+
+        if (!isAuthorizedManager(userRole) && !isDomainExpert(userRole)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(Map.of("error", "Forbidden", "message", "Only L&D Managers, Administrators, and Domain Experts can inspect active learners"));
+        }
+
+        long activeLearnerCount = targetRoles.countActiveLearners(organizationId, roleId);
+        return ResponseEntity.ok(Map.of(
+                "roleId", roleId,
+                "activeLearnerCount", activeLearnerCount));
+    }
+
     @PutMapping("/{roleId}")
     public ResponseEntity<?> updateTargetRole(
             @PathVariable("organizationId") String organizationId,
@@ -223,6 +240,16 @@ public class OrganizationTargetRoleController {
                 "code", "INCOMPLETE_LEVEL_REQUIREMENTS",
                 "message", ex.getMessage(),
                 "levels", ex.getLevels()));
+    }
+
+    @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)
+    public ResponseEntity<?> handleResponseStatus(org.springframework.web.server.ResponseStatusException ex) {
+        String message = ex.getReason() != null && !ex.getReason().isBlank()
+                ? ex.getReason()
+                : ex.getStatusCode().toString();
+        return ResponseEntity.status(ex.getStatusCode()).body(Map.of(
+                "error", ex.getStatusCode().toString(),
+                "message", message));
     }
 
     private boolean isAuthorizedManager(String role) {

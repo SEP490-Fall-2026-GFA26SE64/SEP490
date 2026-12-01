@@ -92,9 +92,10 @@ public class CatalogConfiguration {
     public OrganizationTargetRoleApplicationService organizationTargetRoleApplicationService(
             CreateTargetRoleUseCase createTargetRoleUseCase, ViewTargetRolesUseCase viewTargetRolesUseCase,
             ManageTargetRoleUseCase manageTargetRoleUseCase, ModelMapper modelMapper,
-            ObjectProvider<com.adaptlearngraph.repository.TargetRoleNodeRepository> targetRoleNodeRepositoryProvider) {
+            ObjectProvider<com.adaptlearngraph.repository.TargetRoleNodeRepository> targetRoleNodeRepositoryProvider,
+            ObjectProvider<com.adaptlearngraph.repository.EmployeeRoleSelectionJpaRepository> employeeRoleSelectionRepositoryProvider) {
         return new OrganizationTargetRoleApplicationService(createTargetRoleUseCase, viewTargetRolesUseCase,
-                manageTargetRoleUseCase, modelMapper, targetRoleNodeRepositoryProvider);
+                manageTargetRoleUseCase, modelMapper, targetRoleNodeRepositoryProvider, employeeRoleSelectionRepositoryProvider);
     }
 
     @Bean

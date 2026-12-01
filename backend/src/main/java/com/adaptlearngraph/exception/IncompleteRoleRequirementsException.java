@@ -7,7 +7,11 @@ public final class IncompleteRoleRequirementsException extends IllegalArgumentEx
     private final List<String> levels;
 
     public IncompleteRoleRequirementsException(List<String> levels) {
-        super("Complete skill requirements for these Role levels: " + String.join(", ", levels));
+        this(levels, "Complete skill requirements for these Role levels: " + String.join(", ", levels));
+    }
+
+    public IncompleteRoleRequirementsException(List<String> levels, String message) {
+        super(message);
         this.levels = List.copyOf(levels);
     }
 

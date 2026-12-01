@@ -9,9 +9,12 @@ import com.adaptlearngraph.dtos.UpdateTargetRoleRequest;
 import com.adaptlearngraph.entities.domain.RoleStatus;
 import com.adaptlearngraph.entities.domain.TargetRole;
 import com.adaptlearngraph.entities.domain.TargetRoleId;
+import com.adaptlearngraph.exception.IncompleteRoleRequirementsException;
 import com.adaptlearngraph.helper.ModelMapperFactory;
 import com.adaptlearngraph.helper.TargetRoleMappings;
+import com.adaptlearngraph.repository.EmployeeRoleSelectionJpaRepository;
 import com.adaptlearngraph.repository.TargetRoleNodeRepository;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.ObjectProvider;
@@ -36,6 +39,7 @@ public class OrganizationTargetRoleApplicationService {
     private final ManageTargetRoleUseCase manageTargetRole;
     private final ModelMapper mapper;
     private final TargetRoleNodeRepository targetRoleNodeRepository;
+    private final EmployeeRoleSelectionJpaRepository employeeRoleSelectionRepository;
 
     public OrganizationTargetRoleApplicationService(
             CreateTargetRoleUseCase createTargetRole,
@@ -47,6 +51,7 @@ public class OrganizationTargetRoleApplicationService {
         this.manageTargetRole = manageTargetRole;
         this.mapper = mapper;
         this.targetRoleNodeRepository = null;
+        this.employeeRoleSelectionRepository = null;
     }
 
     public OrganizationTargetRoleApplicationService(
@@ -55,12 +60,25 @@ public class OrganizationTargetRoleApplicationService {
             ManageTargetRoleUseCase manageTargetRole,
             ModelMapper mapper,
             ObjectProvider<TargetRoleNodeRepository> targetRoleNodeRepositoryProvider) {
+        this(createTargetRole, viewTargetRoles, manageTargetRole, mapper, targetRoleNodeRepositoryProvider, null);
+    }
+
+    public OrganizationTargetRoleApplicationService(
+            CreateTargetRoleUseCase createTargetRole,
+            ViewTargetRolesUseCase viewTargetRoles,
+            ManageTargetRoleUseCase manageTargetRole,
+            ModelMapper mapper,
+            ObjectProvider<TargetRoleNodeRepository> targetRoleNodeRepositoryProvider,
+            ObjectProvider<EmployeeRoleSelectionJpaRepository> employeeRoleSelectionRepositoryProvider) {
         this.createTargetRole = createTargetRole;
         this.viewTargetRoles = viewTargetRoles;
         this.manageTargetRole = manageTargetRole;
         this.mapper = mapper;
         this.targetRoleNodeRepository = targetRoleNodeRepositoryProvider != null
                 ? targetRoleNodeRepositoryProvider.getIfAvailable()
+                : null;
+        this.employeeRoleSelectionRepository = employeeRoleSelectionRepositoryProvider != null
+                ? employeeRoleSelectionRepositoryProvider.getIfAvailable()
                 : null;
     }
 
@@ -153,6 +171,11 @@ public class OrganizationTargetRoleApplicationService {
                 ? RoleStatus.fromString(request.status())
                 : null;
 
+        if (status == RoleStatus.ACTIVE || status == RoleStatus.PUBLISHED) {
+            Optional<TargetRole> existingOpt = viewTargetRoles.getTargetRole(organizationId, targetRoleId);
+            validateLevelsReadyForPublish(request, existingOpt.orElse(null));
+        }
+
         String levelCompetenciesJson = null;
         if (request.levelCompetencies() != null) {
             try {
@@ -189,6 +212,122 @@ public class OrganizationTargetRoleApplicationService {
 
     public boolean deleteTargetRole(String organizationId, String roleId) {
         return manageTargetRole.deleteTargetRole(organizationId, TargetRoleId.fromString(roleId));
+    }
+
+    public long countActiveLearners(String organizationId, String roleId) {
+        if (employeeRoleSelectionRepository == null || organizationId == null || roleId == null || roleId.isBlank()) {
+            return 0L;
+        }
+        Optional<TargetRole> existingOpt = viewTargetRoles.getTargetRole(organizationId, TargetRoleId.fromString(roleId));
+        if (existingOpt.isEmpty()) {
+            return 0L;
+        }
+        TargetRole existing = existingOpt.get();
+        try {
+            UUID orgUuid = UUID.fromString(organizationId);
+            return employeeRoleSelectionRepository.countActiveLearnersForRole(
+                    orgUuid, existing.getId().value(), existing.getCode());
+        } catch (IllegalArgumentException ignored) {
+            return 0L;
+        }
+    }
+
+    private void validateLevelsReadyForPublish(UpdateTargetRoleRequest request, TargetRole existing) {
+        List<String> effectiveLevels = request.levels() != null && !request.levels().isEmpty()
+                ? request.levels()
+                : (existing != null && existing.getLevels() != null ? existing.getLevels() : List.of());
+
+        if (effectiveLevels.isEmpty()) {
+            throw new IncompleteRoleRequirementsException(
+                    List.of("All levels"),
+                    "At least one role level with a competency and micro-skill is required before publishing.");
+        }
+
+        java.util.Map<String, List<String>> effectiveLevelComps = request.levelCompetencies();
+        if (effectiveLevelComps == null && existing != null && existing.getLevelCompetencies() != null && !existing.getLevelCompetencies().isBlank()) {
+            try {
+                effectiveLevelComps = OBJECT_MAPPER.readValue(
+                        existing.getLevelCompetencies(),
+                        new TypeReference<java.util.Map<String, List<String>>>() {});
+            } catch (Exception ignored) {
+                effectiveLevelComps = java.util.Map.of();
+            }
+        }
+        if (effectiveLevelComps == null) {
+            effectiveLevelComps = java.util.Map.of();
+        }
+
+        List<java.util.Map<String, Object>> effectiveSkillTargets = request.skillTargets();
+        if (effectiveSkillTargets == null && existing != null && existing.getSkillTargets() != null && !existing.getSkillTargets().isBlank()) {
+            try {
+                effectiveSkillTargets = OBJECT_MAPPER.readValue(
+                        existing.getSkillTargets(),
+                        new TypeReference<List<java.util.Map<String, Object>>>() {});
+            } catch (Exception ignored) {
+                effectiveSkillTargets = List.of();
+            }
+        }
+        if (effectiveSkillTargets == null) {
+            effectiveSkillTargets = List.of();
+        }
+
+        List<String> missingCompetencyLevels = new ArrayList<>();
+        List<String> missingSkillLevels = new ArrayList<>();
+
+        for (String level : effectiveLevels) {
+            if (level == null || level.isBlank()) continue;
+            String normalizedLevel = level.trim();
+
+            boolean hasCompetency = false;
+            for (var entry : effectiveLevelComps.entrySet()) {
+                if (entry.getKey() != null && entry.getKey().trim().equalsIgnoreCase(normalizedLevel)
+                        && entry.getValue() != null
+                        && entry.getValue().stream().anyMatch(c -> c != null && !c.isBlank())) {
+                    hasCompetency = true;
+                    break;
+                }
+            }
+            if (!hasCompetency) {
+                missingCompetencyLevels.add(normalizedLevel);
+            }
+
+            boolean hasSkill = false;
+            for (var target : effectiveSkillTargets) {
+                if (target == null) continue;
+                Object targetLevel = target.get("level");
+                Object skillId = target.get("skillId") != null ? target.get("skillId")
+                        : (target.get("microSkillId") != null ? target.get("microSkillId") : target.get("skillCode"));
+                if (targetLevel != null && targetLevel.toString().trim().equalsIgnoreCase(normalizedLevel)
+                        && skillId != null && !skillId.toString().isBlank()) {
+                    hasSkill = true;
+                    break;
+                }
+            }
+            if (!hasSkill) {
+                missingSkillLevels.add(normalizedLevel);
+            }
+        }
+
+        if (!missingCompetencyLevels.isEmpty() || !missingSkillLevels.isEmpty()) {
+            List<String> combined = new ArrayList<>();
+            for (String lvl : effectiveLevels) {
+                if (lvl == null || lvl.isBlank()) continue;
+                String norm = lvl.trim();
+                if ((missingCompetencyLevels.contains(norm) || missingSkillLevels.contains(norm)) && !combined.contains(norm)) {
+                    combined.add(norm);
+                }
+            }
+            List<String> details = new ArrayList<>();
+            if (!missingCompetencyLevels.isEmpty()) {
+                details.add("missing competencies for " + String.join(", ", missingCompetencyLevels));
+            }
+            if (!missingSkillLevels.isEmpty()) {
+                details.add("missing micro-skills for " + String.join(", ", missingSkillLevels));
+            }
+            throw new IncompleteRoleRequirementsException(
+                    combined,
+                    "Every role level must have at least one competency and one micro-skill before publishing (" + String.join("; ", details) + ").");
+        }
     }
 
     public void markCreatedByRole(String organizationId, String roleId, String createdByRole) {

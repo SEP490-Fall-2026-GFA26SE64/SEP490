@@ -83,4 +83,37 @@ public interface EmployeeRoleSelectionJpaRepository
             )
             """, nativeQuery = true)
     boolean targetBound(@Param("org") UUID organizationId, @Param("learner") UUID learnerId);
+
+    /** Counts distinct learners in the organization who currently have an active (non-completed) learning journey on this role. */
+    @Query(value = """
+            SELECT COUNT(DISTINCT s.learner_id)
+            FROM platform.employee_role_selection s
+            WHERE s.organization_id = :org
+              AND s.ended_at IS NULL
+              AND (
+                  s.role_id = :roleId
+                  OR (:roleCode IS NOT NULL AND :roleCode <> '' AND (
+                      UPPER(s.role_id) = UPPER(:roleCode)
+                      OR UPPER(coalesce(s.role_snapshot->'role'->>'code', s.role_snapshot->>'code', '')) = UPPER(:roleCode)
+                  ))
+                  OR coalesce(s.role_snapshot->'role'->>'id', s.role_snapshot->>'id', '') = :roleId
+              )
+              AND NOT EXISTS (
+                  SELECT 1 FROM platform.initial_pathway_request r
+                  JOIN platform.initial_pathway_current c ON c.request_id = r.request_id
+                      AND c.organization_id = r.organization_id AND c.learner_id = r.learner_id
+                  WHERE r.organization_id = s.organization_id
+                    AND r.learner_id = s.learner_id
+                    AND r.selection_id = s.selection_id
+                    AND (
+                        r.generation_status = 'NO_LEARNING_REQUIRED'
+                        OR c.timing_completed_at IS NOT NULL
+                        OR c.archived_at IS NOT NULL
+                    )
+              )
+            """, nativeQuery = true)
+    long countActiveLearnersForRole(
+            @Param("org") UUID organizationId,
+            @Param("roleId") String roleId,
+            @Param("roleCode") String roleCode);
 }
