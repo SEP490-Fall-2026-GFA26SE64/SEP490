@@ -18,6 +18,8 @@ import com.adaptlearngraph.repository.Neo4jCypher;
 import com.adaptlearngraph.repository.Neo4jWorkspaceCatalogWriter;
 import com.adaptlearngraph.repository.RegistrationSecrets;
 import com.adaptlearngraph.repository.RequirementPathwayRevisions;
+import com.adaptlearngraph.repository.RulePathwayCatalog;
+import com.adaptlearngraph.services.RequirementPathwayAdmissionService;
 import com.adaptlearngraph.services.RoleBaselineFlow;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -27,6 +29,7 @@ import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -466,7 +469,33 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
                     List.of(skill), knowledge, 1);
         }
         Plan plan = new Plan(steps, List.of());
-        seedPathway(org, p, request, selection, plan, s, target.name(), levelName, roleId, levelId, expert, pathwayCreated, start, now);
+        var passed = new LinkedHashMap<String, Boolean>();
+        for (int i = 0; i < steps.size(); i++) passed.put(steps.get(i).requirement().key(), i < baselinePassed);
+        var frozen = frozen(org, p, selection, roleId, levelId, steps, new RequirementPathwayAdmissionService.Baseline(baseline, baselinePolicy,
+                policyHash(baselinePolicy), baselineFinished.toString(), passed));
+        seedPathway(org, p, request, selection, plan, frozen, s, target.name(), levelName, expert, pathwayCreated, start, now);
+    }
+
+    /** The planning input the pathway views decode and hash-check, built exactly as RequirementPathwayAdmissionService freezes it. */
+    private RequirementPathwayAdmissionService.Frozen frozen(Org org, Person p, UUID selection, String roleId, String levelId, List<Step> steps,
+            RequirementPathwayAdmissionService.Baseline baseline) {
+        var role = role(org, p.job(), p.target());
+        var level = role.levels().stream().filter(item -> item.id().equals(levelId)).findFirst().orElseThrow();
+        var target = steps.stream().map(Step::requirement).toList();
+        var official = new LinkedHashMap<String, UUID>();
+        var certificates = new LinkedHashMap<String, RulePathwayCatalog.Certificate>();
+        for (var step : steps) {
+            if (step.fulfilledEvidenceId() != null) official.put(step.requirement().proofKey(), step.fulfilledEvidenceId());
+            var c = step.certificate();
+            if (c != null) certificates.put(step.requirement().key(), new RulePathwayCatalog.Certificate(c.id(), c.version(), c.name(), c.referenceUrl(), List.of()));
+        }
+        var required = target.stream().filter(requirement -> !official.containsKey(requirement.proofKey())
+                && !Boolean.TRUE.equals(baseline.passed().get(requirement.key()))).toList();
+        var input = new RequirementPathwayAdmissionService.Input(
+                new RequirementPathwayAdmissionService.Binding(roleId, role.name(), levelId, level.name(), role.jobPositionId(), role.fingerprint()),
+                role, new RulePathwayCatalog.Snapshot(role.fingerprint(), target, Map.of(), certificates), target, required, official, baseline, List.of());
+        String hash = RoleBaselineFlow.hash(write(Arrays.asList(selection, 1L, input)));
+        return new RequirementPathwayAdmissionService.Frozen(FLOW, selection, 1L, hash, input);
     }
 
     private void finalizedAttempt(Org org, UUID learner, UUID attempt, String purpose, String contextKey, UUID selection, UUID policy, String context,
@@ -493,8 +522,10 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
         }
     }
 
-    private void seedPathway(Org org, Person p, UUID request, UUID selection, Plan plan, Scenario s, String roleName, String levelName,
-            String roleId, String levelId, UUID expert, Instant created, Instant start, Instant now) {
+    private void seedPathway(Org org, Person p, UUID request, UUID selection, Plan plan, RequirementPathwayAdmissionService.Frozen frozen,
+            Scenario s, String roleName, String levelName, UUID expert, Instant created, Instant start, Instant now) {
+        String roleId = frozen.input().binding().roleId();
+        String levelId = frozen.input().binding().levelId();
         UUID orgId = org.id();
         UUID learner = p.id();
         UUID snapshot = id("requirement-snapshot", learner);
@@ -504,15 +535,13 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
                 INSERT INTO platform.pathway_requirement_snapshot(id, organization_id, learner_id, selection_id, selection_revision, content_hash,
                     snapshot, created_at) VALUES (?,?,?,?,1,?,?::jsonb,?) ON CONFLICT DO NOTHING""",
                 snapshot, orgId, learner, selection, RoleBaselineFlow.hash(requirements), requirements, ts(created));
-        var binding = new LinkedHashMap<String, Object>();
-        binding.put("roleName", roleName);
-        binding.put("levelName", levelName);
         update("""
                 INSERT INTO platform.initial_pathway_request(request_id, organization_id, learner_id, selection_id, selection_revision,
                     requirement_snapshot_id, planning_input_hash, algorithm_version, configuration_version, frozen_input, generation_status,
-                    flow_version, created_at) VALUES (?,?,?,?,1,?,?,'requirement-v1','seed-1',?::jsonb,'SUCCEEDED',?,?) ON CONFLICT DO NOTHING""",
-                request, orgId, learner, selection, snapshot, RoleBaselineFlow.hash("seed-input:" + request),
-                write(Map.of("input", Map.of("binding", binding))), FLOW, ts(created));
+                    flow_version, created_at) VALUES (?,?,?,?,1,?,?,'requirement-v1','seed-1',?::jsonb,'SUCCEEDED',?,?)
+                ON CONFLICT (request_id) DO UPDATE SET planning_input_hash = EXCLUDED.planning_input_hash, frozen_input = EXCLUDED.frozen_input
+                WHERE platform.initial_pathway_request.frozen_input -> 'input' -> 'target' IS NULL""",
+                request, orgId, learner, selection, snapshot, frozen.planningHash(), write(frozen), FLOW, ts(created));
         UUID run = id("run", request);
         update("""
                 INSERT INTO platform.initial_pathway_run(run_id, request_id, claim_token, worker_version, generation_status, diagnostics, finished_at)
@@ -585,6 +614,14 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
     }
 
     private Map<String, Object> roleSnapshot(Org org, Job job, DemoOrganizationsSeedData.Role target, String levelId) {
+        var snapshot = new LinkedHashMap<String, Object>();
+        snapshot.put("snapshotVersion", 1);
+        snapshot.put("role", role(org, job, target));
+        snapshot.put("levelId", levelId);
+        return snapshot;
+    }
+
+    private RoleBaselineFlow.Role role(Org org, Job job, DemoOrganizationsSeedData.Role target) {
         String orgId = org.id().toString();
         String roleId = Neo4jWorkspaceCatalogWriter.importedId(orgId, "TargetRole", target.code());
         var levels = new ArrayList<RoleBaselineFlow.Level>();
@@ -595,13 +632,8 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
             levels.add(new RoleBaselineFlow.Level(levelId(org, target, rank), "L" + (rank + 1), LEVEL_NAMES[rank], rank + 1, target.scope(),
                     "ALL_MANDATORY_SKILLS", skills, DURATION_MONTHS + " months"));
         }
-        var role = new RoleBaselineFlow.Role(roleId, target.code(), target.name(), target.scope(), jobId(org, job).toString(), job.name(),
+        return new RoleBaselineFlow.Role(roleId, target.code(), target.name(), target.scope(), jobId(org, job).toString(), job.name(),
                 "1.0", fingerprint(org, roleId), levels, "1");
-        var snapshot = new LinkedHashMap<String, Object>();
-        snapshot.put("snapshotVersion", 1);
-        snapshot.put("role", role);
-        snapshot.put("levelId", levelId);
-        return snapshot;
     }
 
     // ---------------------------------------------------------------- graph
