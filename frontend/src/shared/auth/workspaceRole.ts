@@ -1,5 +1,5 @@
 export const ROLE_HOME = {
-  PLATFORM_ADMINISTRATOR: '/platform-admin/organizations',
+  PLATFORM_ADMINISTRATOR: '/platform-admin/dashboard',
   ORGANIZATION_ADMINISTRATOR: '/admin/dashboard',
   DOMAIN_EXPERT: '/expert/roles',
   LD_MANAGER: '/ld-manager/dashboard',

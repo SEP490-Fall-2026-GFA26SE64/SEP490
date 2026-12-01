@@ -194,6 +194,22 @@ public interface PaymentOrderJpaRepository extends Repository<PaymentOrderEntity
             """)
     List<UUID> dueForCheck(@Param("checkedBefore") Instant checkedBefore, Pageable limit);
 
+    /** Read-only platform ledger line; the organization name falls back to the registration name before provisioning. */
+    record LedgerRow(UUID orderId, String kind, UUID organizationId, String organizationName, String planName,
+                     Long priceVnd, Long observedPaidAmount, String paymentStatus, Instant createdAt, Instant paidAt) {}
+
+    @Query("""
+            select new com.adaptlearngraph.repository.PaymentOrderJpaRepository$LedgerRow(o.orderId, i.kind,
+                coalesce(i.organizationId, w.organizationId), coalesce(org.name, r.organizationName), o.name, o.priceVnd,
+                o.observedPaidAmount, o.paymentStatus, o.createdAt, o.paidAt)
+            from PaymentOrderEntity o join SubscriptionIntentEntity i on i.intentId = o.intentId
+            left join OrganizationWorkspaceEntity w on w.registrationId = i.registrationId
+            left join OrganizationEntity org on org.organizationId = coalesce(i.organizationId, w.organizationId)
+            left join OrganizationRegistrationEntity r on r.registrationId = i.registrationId
+            order by o.createdAt desc, o.attempt desc
+            """)
+    List<LedgerRow> ledger();
+
     record Confirmation(UUID orderId, Long providerOrderCode, String name, Long priceVnd, Integer durationMonths,
                         Integer employeeSeats, Instant paidAt, String kind, String email, String slug, Integer addonSeats) {
         @Override public String toString() { return "PaymentConfirmation[redacted]"; }

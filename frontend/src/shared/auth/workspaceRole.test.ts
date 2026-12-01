@@ -7,7 +7,7 @@ describe('trusted single-role entry', () => {
     ['LD_MANAGER', '/ld-manager/dashboard'],
     ['EMPLOYEE', '/employee/overview'],
     ['ORGANIZATION_ADMINISTRATOR', '/admin/dashboard'],
-    ['PLATFORM_ADMINISTRATOR', '/platform-admin/organizations'],
+    ['PLATFORM_ADMINISTRATOR', '/platform-admin/dashboard'],
   ])('routes %s to its own layout', (role, path) => {
     const selected = singleWorkspaceRole([role])
     expect(selected).toBe(role)

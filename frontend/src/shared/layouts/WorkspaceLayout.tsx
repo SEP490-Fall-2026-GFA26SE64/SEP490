@@ -307,6 +307,11 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
   } else if (isPlatformAdmin) {
     actorTabs = [
       {
+        label: t('nav.platformDashboard', 'Dashboard'),
+        href: '/platform-admin/dashboard',
+        icon: <LayoutDashboard size={15} />,
+      },
+      {
         label: t('nav.platformOrgs', 'Organizations'),
         href: '/platform-admin/organizations',
         icon: <Building size={15} />,
@@ -473,8 +478,11 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
     if (itemHref === '/admin/design-system') {
       return path === '/admin/design-system' || path === '/design-system'
     }
+    if (itemHref === '/platform-admin/dashboard') {
+      return path === '/platform-admin/dashboard' || path === '/platform-admin'
+    }
     if (itemHref === '/platform-admin/organizations') {
-      return path === '/platform-admin/organizations' || path === '/platform-admin'
+      return path === '/platform-admin/organizations'
     }
     if (itemHref === '/platform-admin/subscriptions') {
       return path === '/platform-admin/subscriptions'
@@ -533,7 +541,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
   }
 
   const brandHomeUrl = isPlatformAdmin
-    ? '/platform-admin/organizations'
+    ? '/platform-admin/dashboard'
     : isEmployee
     ? '/employee/upskilling'
     : isExpert

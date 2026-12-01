@@ -338,6 +338,11 @@ export function PlatformWorkspaceControls({ principal }: { principal: string }) 
 }
 
 export function PlatformWorkspacePage() {
+  return <PlatformAdministratorPage>{principal => <PlatformWorkspaceControls principal={principal} />}</PlatformAdministratorPage>
+}
+
+/** Renders platform-admin content inside the workspace layout only for an authenticated Platform Administrator. */
+export function PlatformAdministratorPage({ children }: { children: (principal: string) => ReactNode }) {
   const c = useCopy()
   const cache = useQueryClient()
   const identity = useQuery({ queryKey: ['workspace-identity'], queryFn: getIdentity, staleTime: 0 })
@@ -348,7 +353,7 @@ export function PlatformWorkspacePage() {
       organizationId: identity.data.organizationId, organizationName: null,
       workspaceSlug: identity.data.workspaceSlug, roles: identity.data.roles,
     }} onSignOut={async () => { await request('/api/v1/workspace-auth/sign-out', 'POST'); cache.clear() }}>
-      <PlatformWorkspaceControls principal={principal} />
+      {children(principal)}
     </WorkspaceLayout>
   }
   return <SubscriptionShell title={c('Workspace administration', 'Quản trị không gian')} onSignOut={() => request('/api/v1/workspace-auth/sign-out', 'POST')}>

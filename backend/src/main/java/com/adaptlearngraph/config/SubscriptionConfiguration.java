@@ -125,6 +125,12 @@ public class SubscriptionConfiguration {
         return new SubscriptionLifecycleService(identity,orders,processing,workspaces,gateway,Clock.systemUTC(),policy);
     }
     @Bean
+    com.adaptlearngraph.services.PlatformFinanceService platformFinanceService(SubscriptionIdentity identity,
+            SubscriptionWorkspaceStore workspaces, SubscriptionRepositories data) {
+        return new com.adaptlearngraph.services.PlatformFinanceService(identity, workspaces, data.orders()::ledger,
+                Clock.systemUTC());
+    }
+    @Bean
     @ConditionalOnProperty(name="subscription.worker.enabled",havingValue="true",matchIfMissing=true)
     SubscriptionPaymentWorker subscriptionWorker(PaymentProcessor processor,PaymentProcessingStore processing) {
         return new SubscriptionPaymentWorker(processor,processing,Clock.systemUTC());
@@ -147,12 +153,13 @@ public class SubscriptionConfiguration {
                         "/api/v1/platform/subscription-plans", "/api/v1/platform/subscription-plans/*",
                         "/api/v1/organizations/*/subscription","/api/v1/organizations/*/subscription/**",
                         "/api/v1/subscription/**","/api/v1/platform/workspaces","/api/v1/platform/workspaces/*/suspension",
+                        "/api/v1/platform/finance/summary",
                         "/api/v1/platform/benchmark", "/api/v1/platform/benchmark/**",
                         "/api/v1/payments/payos/webhook")
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(HttpMethod.GET,"/api/v1/registration/subscription/**","/api/v1/platform/subscription-plans",
                                 "/api/v1/organizations/*/subscription","/api/v1/organizations/*/subscription/**",
-                                "/api/v1/subscription/**","/api/v1/platform/workspaces",
+                                "/api/v1/subscription/**","/api/v1/platform/workspaces","/api/v1/platform/finance/summary",
                                 "/api/v1/platform/benchmark", "/api/v1/platform/benchmark/**").permitAll()
                         .requestMatchers(HttpMethod.POST,"/api/v1/registration/subscription/**","/api/v1/organizations/*/subscription/**",
                                 "/api/v1/subscription/**","/api/v1/payments/payos/webhook",

@@ -1,6 +1,7 @@
 package com.adaptlearngraph.advice;
 
 import com.adaptlearngraph.apis.MemberActivationController;
+import com.adaptlearngraph.apis.PlatformFinanceController;
 import com.adaptlearngraph.apis.SubscriptionLifecycleController;
 import com.adaptlearngraph.apis.SubscriptionPlanController;
 import com.adaptlearngraph.exception.RegistrationFailure;
@@ -17,7 +18,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 @RestControllerAdvice(assignableTypes = {
-        SubscriptionLifecycleController.class, SubscriptionPlanController.class, MemberActivationController.class})
+        SubscriptionLifecycleController.class, SubscriptionPlanController.class, MemberActivationController.class,
+        PlatformFinanceController.class})
 public class SubscriptionExceptionHandler {
     private static final Logger LOG = LoggerFactory.getLogger(SubscriptionExceptionHandler.class);
 

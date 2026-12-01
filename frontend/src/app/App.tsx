@@ -60,6 +60,7 @@ const GuestSubscriptionPage = lazy(() => import('../features/subscription/GuestS
 const AdminPaymentResultPage = lazy(() => import('../features/subscription/AdminPaymentResultPage').then(module => ({ default: module.AdminPaymentResultPage })))
 const WorkspaceProvisioningPage = lazy(() => import('../features/guest/WorkspaceProvisioningPage').then(module => ({ default: module.WorkspaceProvisioningPage })))
 const PlatformWorkspacePage = lazy(() => import('../features/subscription/PlatformWorkspaceControls').then(module => ({ default: module.PlatformWorkspacePage })))
+const PlatformDashboardPage = lazy(() => import('../features/platform-admin/PlatformDashboardPage').then(module => ({ default: module.PlatformDashboardPage })))
 const PlatformSubscriptionsConfigPage = lazy(() => import('../features/platform-admin/PlatformSubscriptionsConfigPage').then(module => ({ default: module.PlatformSubscriptionsConfigPage })))
 const PlatformActivityMonitoringPage = lazy(() => import('../features/platform-admin/PlatformActivityMonitoringPage').then(module => ({ default: module.PlatformActivityMonitoringPage })))
 const DepartmentsManagementPage = lazy(() => import('../features/administration/departments/DepartmentsManagementPage').then(module => ({ default: module.DepartmentsManagementPage })))
@@ -213,7 +214,8 @@ export default function App() {
             <Route path="/admin/users" element={<UserManagementPage />} />
 
             {/* 5. Platform Administrator routes (Multi-Tenant Organizations, Subscriptions, Platform Telemetry) */}
-            <Route path="/platform-admin" element={<Navigate to="/platform-admin/organizations" replace />} />
+            <Route path="/platform-admin" element={<Navigate to="/platform-admin/dashboard" replace />} />
+            <Route path="/platform-admin/dashboard" element={<PlatformDashboardPage />} />
             <Route path="/platform-admin/organizations" element={<PlatformWorkspacePage />} />
             <Route path="/platform-admin/subscriptions" element={<PlatformSubscriptionsConfigPage />} />
             <Route path="/platform-admin/learning-upload-settings" element={<LearningUploadSettingsPage />} />

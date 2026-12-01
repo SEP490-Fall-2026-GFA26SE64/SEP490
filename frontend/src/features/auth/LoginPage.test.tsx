@@ -174,7 +174,7 @@ describe('Workspace login appearance and authentication', () => {
     const assign = vi.fn()
     vi.stubGlobal('location', { ...window.location, assign })
     renderPage()
-    await waitFor(() => expect(assign).toHaveBeenCalledWith('/platform-admin/organizations'))
+    await waitFor(() => expect(assign).toHaveBeenCalledWith('/platform-admin/dashboard'))
   })
 
   it('enters the workspace immediately after a valid password-only sign-in', async () => {

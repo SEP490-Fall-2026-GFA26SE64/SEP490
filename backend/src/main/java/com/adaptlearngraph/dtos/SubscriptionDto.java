@@ -90,6 +90,18 @@ public final class SubscriptionDto {
                                     Instant createdAt, WorkspaceSubscriptionResponse subscription,
                                     List<WorkspaceAdministratorResponse> administrators) {}
     public record WorkspaceSubscriptionResponse(String status, CurrentPlanResponse current) {}
+    public record FinanceSummaryResponse(long paidRevenueVnd, long paidOrders, long pendingOrders, long failedOrders,
+                                         long partialOrders, long partialReceivedVnd, String currency, Instant generatedAt,
+                                         List<FinanceStatusCountResponse> statusBreakdown,
+                                         List<FinanceMonthResponse> monthlyRevenue,
+                                         List<FinanceKindResponse> revenueByKind,
+                                         List<FinanceTransactionResponse> recentTransactions) {}
+    public record FinanceStatusCountResponse(String status, long orders) {}
+    public record FinanceMonthResponse(String month, long revenueVnd, long paidOrders) {}
+    public record FinanceKindResponse(String kind, long revenueVnd, long paidOrders) {}
+    public record FinanceTransactionResponse(UUID orderId, String kind, UUID organizationId, String organizationName,
+                                             String planName, long amountVnd, String paymentStatus, Instant createdAt,
+                                             Instant paidAt) {}
     public record CurrentPlanResponse(String name, Instant startsAt, Instant endsAt) {}
     public record WorkspaceAdministratorResponse(UUID accountId, String fullName, String email,
                                                  boolean active, boolean accountActive,
