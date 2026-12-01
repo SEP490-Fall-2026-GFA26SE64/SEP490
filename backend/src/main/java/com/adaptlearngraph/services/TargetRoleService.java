@@ -75,6 +75,9 @@ public class TargetRoleService implements CreateTargetRoleUseCase, ViewTargetRol
         if (command.description() != null && !command.description().isBlank()) {
             validateLength("Role description", command.description());
         }
+        if (command.rejectionReason() != null && !command.rejectionReason().isEmpty()) {
+            validateFeedbackLength(command.rejectionReason());
+        }
         Optional<TargetRole> existingOpt = targetRoleRepository.findById(command.organizationId(), command.roleId());
         if (existingOpt.isEmpty()) {
             return Optional.empty();
@@ -122,6 +125,18 @@ public class TargetRoleService implements CreateTargetRoleUseCase, ViewTargetRol
         String trimmed = value == null ? "" : value.trim();
         if (trimmed.length() < 2 || trimmed.length() > 128) {
             throw new IllegalArgumentException(field + " must be between 2 and 128 characters.");
+        }
+    }
+
+    private static void validateFeedbackLength(String rejectionReason) {
+        String body = rejectionReason.trim();
+        if (body.startsWith("[LD_MANAGER]:")) {
+            body = body.substring("[LD_MANAGER]:".length()).trim();
+        } else if (body.startsWith("[EXPERT]:")) {
+            body = body.substring("[EXPERT]:".length()).trim();
+        }
+        if (body.length() < 2 || body.length() > 500) {
+            throw new IllegalArgumentException("Revision feedback must be between 2 and 500 characters.");
         }
     }
 }

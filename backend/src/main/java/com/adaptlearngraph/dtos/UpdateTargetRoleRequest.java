@@ -26,7 +26,7 @@ public record UpdateTargetRoleRequest(
 
         List<Map<String, Object>> skillTargets,
 
-        @Size(max = 2000, message = "Rejection reason cannot exceed 2000 characters")
+        @Size(max = 520, message = "Revision feedback must be between 2 and 500 characters")
         String rejectionReason,
 
         List<String> levels,

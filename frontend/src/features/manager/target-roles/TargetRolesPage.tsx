@@ -2650,11 +2650,12 @@ export function TargetRolesPage() {
   const handleConfirmManagerRejection = async () => {
     if (!managerRejectingRole) return
 
-    if (!managerRejectionReason.trim()) {
+    const trimmedFeedback = managerRejectionReason.trim()
+    if (trimmedFeedback.length < 2 || trimmedFeedback.length > 500) {
       toast({
-        title: 'Revision Feedback Required',
+        title: 'Invalid Revision Feedback',
         description:
-          'Please specify clear guidance or revision notes for the domain expert.',
+          'Revision feedback must be between 2 and 500 characters.',
         variant: 'destructive',
       })
 
@@ -6442,13 +6443,22 @@ export function TargetRolesPage() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground block mb-1">
-                  Revision Notes &amp; Feedback{' '}
-                  <span className="text-destructive">*</span>
-                </label>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-xs font-semibold text-foreground block">
+                    Revision Notes &amp; Feedback{' '}
+                    <span className="text-destructive">*</span>
+                  </label>
+                  <span className="text-[11px] text-muted-foreground">
+                    {managerRejectionReason.trim().length}/500
+                  </span>
+                </div>
 
                 <textarea
                   rows={3}
+
+                  minLength={2}
+
+                  maxLength={500}
 
                   value={managerRejectionReason}
 
@@ -6481,7 +6491,10 @@ export function TargetRolesPage() {
 
                 size="sm"
 
-                disabled={!managerRejectionReason.trim()}
+                disabled={
+                  managerRejectionReason.trim().length < 2 ||
+                  managerRejectionReason.trim().length > 500
+                }
 
                 onClick={handleConfirmManagerRejection}
 

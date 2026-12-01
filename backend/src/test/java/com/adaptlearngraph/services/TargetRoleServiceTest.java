@@ -259,6 +259,46 @@ class TargetRoleServiceTest {
         assertEquals(128, maxValid.getDescription().length());
     }
 
+    @Test
+    @DisplayName("Enforces 2-500 character bounds on revision feedback (with optional actor prefix)")
+    void enforcesFeedbackLengthBounds() {
+        TargetRole role = service.createTargetRole(
+                new CreateTargetRoleCommand("org-1", "ROLE_FB", "Backend Role", "Valid backend scope"));
+        String exact500 = "f".repeat(500);
+        String tooLong501 = "f".repeat(501);
+
+        // 1 char rejected (plain and prefixed)
+        assertThrows(IllegalArgumentException.class, () -> service.updateTargetRole(
+                new UpdateTargetRoleCommand("org-1", role.getId(), role.getName(), null, role.getDescription(),
+                        null, RoleStatus.REJECTED, "1.0", "[]", "A")));
+        assertThrows(IllegalArgumentException.class, () -> service.updateTargetRole(
+                new UpdateTargetRoleCommand("org-1", role.getId(), role.getName(), null, role.getDescription(),
+                        null, RoleStatus.REJECTED, "1.0", "[]", "[LD_MANAGER]: A")));
+
+        // 501 chars rejected
+        assertThrows(IllegalArgumentException.class, () -> service.updateTargetRole(
+                new UpdateTargetRoleCommand("org-1", role.getId(), role.getName(), null, role.getDescription(),
+                        null, RoleStatus.REJECTED, "1.0", "[]", "[LD_MANAGER]: " + tooLong501)));
+
+        // 2 chars accepted
+        TargetRole minUpdated = service.updateTargetRole(
+                new UpdateTargetRoleCommand("org-1", role.getId(), role.getName(), null, role.getDescription(),
+                        null, RoleStatus.REJECTED, "1.0", "[]", "[LD_MANAGER]: OK")).orElseThrow();
+        assertEquals("[LD_MANAGER]: OK", minUpdated.getRejectionReason());
+
+        // 500 chars accepted (with prefix)
+        TargetRole maxUpdated = service.updateTargetRole(
+                new UpdateTargetRoleCommand("org-1", role.getId(), role.getName(), null, role.getDescription(),
+                        null, RoleStatus.REJECTED, "1.0", "[]", "[LD_MANAGER]: " + exact500)).orElseThrow();
+        assertEquals("[LD_MANAGER]: " + exact500, maxUpdated.getRejectionReason());
+
+        // Empty string allowed to clear feedback on resubmit (normalized to null by domain)
+        TargetRole cleared = service.updateTargetRole(
+                new UpdateTargetRoleCommand("org-1", role.getId(), role.getName(), null, role.getDescription(),
+                        null, RoleStatus.SUBMITTED, "1.0", "[]", "")).orElseThrow();
+        org.junit.jupiter.api.Assertions.assertNull(cleared.getRejectionReason());
+    }
+
     private static class InMemoryTargetRoleRepository implements TargetRoleRepository {
         final List<TargetRole> roles = new ArrayList<>();
 
