@@ -1457,7 +1457,7 @@ function OwnedCompetencyOntologyPage() {
         setCompetencyCurrentPage(1)
         toast({
           title: 'Competency Updated',
-          description: `Saved changes to ${selectedCompetency.code}.`,
+          description: `Saved changes to ${updatedComp.code}.`,
           variant: 'success',
         })
       } else {
@@ -3476,10 +3476,9 @@ function OwnedCompetencyOntologyPage() {
                 <input
                   type="text"
                   placeholder="e.g. COMP-SEC-01"
-                  disabled={Boolean(selectedCompetency)}
                   value={competencyForm.code}
                   onChange={(e) => setCompetencyForm({ ...competencyForm, code: e.target.value.toUpperCase() })}
-                  className="w-full px-3 py-2 rounded-lg bg-background border border-border text-foreground font-mono text-xs focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary disabled:opacity-60 disabled:bg-muted/50 transition-all shadow-2xs"
+                  className="w-full px-3 py-2 rounded-lg bg-background border border-border text-foreground font-mono text-xs focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all shadow-2xs"
                 />
               </div>
 
