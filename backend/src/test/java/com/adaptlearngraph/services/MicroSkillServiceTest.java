@@ -163,6 +163,28 @@ class MicroSkillServiceTest {
         assertEquals("Backend Engineer", renamed.getJobPositionTitle());
     }
 
+    @Test
+    @DisplayName("Enforces 2-128 character bounds on micro-skill name and description")
+    void enforcesLengthBoundsOnMicroSkillNameAndDescription() {
+        String tooLong = "x".repeat(129);
+        String exact128 = "x".repeat(128);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createMicroSkill(new CreateMicroSkillCommand("org-1", "MS-B1", "A", "Valid desc")));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createMicroSkill(new CreateMicroSkillCommand("org-1", "MS-B2", tooLong, "Valid desc")));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createMicroSkill(new CreateMicroSkillCommand("org-1", "MS-B3", "Valid Name", "D")));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createMicroSkill(new CreateMicroSkillCommand("org-1", "MS-B4", "Valid Name", tooLong)));
+
+        MicroSkill minValid = service.createMicroSkill(new CreateMicroSkillCommand("org-1", "MS-B5", "Go", "OK"));
+        assertEquals("Go", minValid.getName());
+        MicroSkill maxValid = service.createMicroSkill(new CreateMicroSkillCommand("org-1", "MS-B6", exact128, exact128));
+        assertEquals(128, maxValid.getName().length());
+        assertEquals(128, maxValid.getDescription().length());
+    }
+
     private static class InMemoryMicroSkillRepository implements MicroSkillRepository {
         final List<MicroSkill> skills = new ArrayList<>();
         final java.util.Map<String, Integer> dependencyCounts = new java.util.HashMap<>();

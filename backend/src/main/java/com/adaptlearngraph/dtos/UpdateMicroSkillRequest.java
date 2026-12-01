@@ -5,10 +5,11 @@ import jakarta.validation.constraints.Size;
 
 public record UpdateMicroSkillRequest(
         @NotBlank(message = "name cannot be blank")
-        @Size(max = 100, message = "name cannot exceed 100 characters")
+        @Size(min = 2, max = 128, message = "name must be between 2 and 128 characters")
         String name,
 
-        @Size(max = 1000, message = "description cannot exceed 1000 characters")
+        @NotBlank(message = "description cannot be blank")
+        @Size(min = 2, max = 128, message = "description must be between 2 and 128 characters")
         String description,
 
         SkillStatusDto status,

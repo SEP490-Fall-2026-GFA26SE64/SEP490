@@ -43,6 +43,8 @@ public class MicroSkillService
     @Override
     public MicroSkill createMicroSkill(CreateMicroSkillCommand command) {
         Objects.requireNonNull(command, "command cannot be null");
+        validateLength("Micro-skill name", command.name());
+        validateLength("Micro-skill description", command.description());
         String normalizedCode = command.code() != null ? command.code().trim().toUpperCase() : "";
         if (microSkillRepository.existsByOrganizationIdAndCode(command.organizationId(), normalizedCode)) {
             throw new DuplicateMicroSkillException(command.organizationId(), normalizedCode);
@@ -62,6 +64,12 @@ public class MicroSkillService
     @Override
     public MicroSkill updateMicroSkill(UpdateMicroSkillCommand command) {
         Objects.requireNonNull(command, "command cannot be null");
+        if (command.name() != null) {
+            validateLength("Micro-skill name", command.name());
+        }
+        if (command.description() != null) {
+            validateLength("Micro-skill description", command.description());
+        }
         MicroSkillId id = MicroSkillId.fromString(command.skillId());
         MicroSkill existing = microSkillRepository.findById(command.organizationId(), id)
                 .orElseThrow(() -> new NoSuchElementException("MicroSkill not found with id: " + command.skillId()));
@@ -109,5 +117,12 @@ public class MicroSkillService
         }
 
         microSkillRepository.delete(organizationId, id);
+    }
+
+    private static void validateLength(String field, String value) {
+        String trimmed = value == null ? "" : value.trim();
+        if (trimmed.length() < 2 || trimmed.length() > 128) {
+            throw new IllegalArgumentException(field + " must be between 2 and 128 characters.");
+        }
     }
 }

@@ -52,6 +52,8 @@ public class CompetencyService implements ManageCompetencyUseCase {
     @Override
     public CompetencyRecord createCompetency(String organizationId, String code, String name, String description, List<String> skillIds, String levelId,
             String departmentId, String departmentName, String jobPositionCode, String jobPositionTitle) {
+        validateLength("Competency name", name);
+        validateLength("Competency description", description);
         String id = UUID.randomUUID().toString();
         String finalCode = (code != null && !code.isBlank())
                 ? code.trim().toUpperCase()
@@ -125,6 +127,13 @@ public class CompetencyService implements ManageCompetencyUseCase {
             throw new IllegalArgumentException("Domain experts can only edit competencies assigned to their own job position.");
         }
 
+        if (name != null) {
+            validateLength("Competency name", name);
+        }
+        if (description != null) {
+            validateLength("Competency description", description);
+        }
+
         String finalCode = (code != null && !code.isBlank())
                 ? code.trim().toUpperCase()
                 : (existing.code() != null && !existing.code().isBlank() ? existing.code() : generateDefaultCode());
@@ -180,5 +189,12 @@ public class CompetencyService implements ManageCompetencyUseCase {
 
     private String generateDefaultCode() {
         return "COMP-GEN-" + UUID.randomUUID().toString().substring(0, 4).toUpperCase();
+    }
+
+    private static void validateLength(String field, String value) {
+        String trimmed = value == null ? "" : value.trim();
+        if (trimmed.length() < 2 || trimmed.length() > 128) {
+            throw new IllegalArgumentException(field + " must be between 2 and 128 characters.");
+        }
     }
 }

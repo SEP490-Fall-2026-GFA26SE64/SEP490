@@ -78,13 +78,35 @@ class CompetencyServiceTest {
     @Test
     @DisplayName("Rejects updating competency to a code that already belongs to another competency")
     void rejectsUpdatingToDuplicateCode() {
-        CompetencyRecord comp1 = service.createCompetency("org-1", "COMP-01", "Comp 1", "", List.of(), null);
-        CompetencyRecord comp2 = service.createCompetency("org-1", "COMP-02", "Comp 2", "", List.of(), null);
+        CompetencyRecord comp1 = service.createCompetency("org-1", "COMP-01", "Comp 1", "Desc 1", List.of(), null);
+        CompetencyRecord comp2 = service.createCompetency("org-1", "COMP-02", "Comp 2", "Desc 2", List.of(), null);
 
         assertThrows(
                 DuplicateCompetencyException.class,
-                () -> service.updateCompetency("org-1", comp2.id(), "COMP-01", "Comp 2 Updated", "", List.of())
+                () -> service.updateCompetency("org-1", comp2.id(), "COMP-01", "Comp 2 Updated", "Desc 2", List.of())
         );
+    }
+
+    @Test
+    @DisplayName("Enforces 2-128 character bounds on competency name and description")
+    void enforcesLengthBoundsOnCompetencyNameAndDescription() {
+        String tooLong = "x".repeat(129);
+        String exact128 = "x".repeat(128);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createCompetency("org-1", "COMP-B1", "A", "Valid desc", List.of(), null));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createCompetency("org-1", "COMP-B2", tooLong, "Valid desc", List.of(), null));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createCompetency("org-1", "COMP-B3", "Valid name", "D", List.of(), null));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.createCompetency("org-1", "COMP-B4", "Valid name", tooLong, List.of(), null));
+
+        CompetencyRecord minValid = service.createCompetency("org-1", "COMP-B5", "AI", "OK", List.of(), null);
+        assertEquals("AI", minValid.name());
+        CompetencyRecord maxValid = service.createCompetency("org-1", "COMP-B6", exact128, exact128, List.of(), null);
+        assertEquals(128, maxValid.name().length());
+        assertEquals(128, maxValid.description().length());
     }
 
     @Test

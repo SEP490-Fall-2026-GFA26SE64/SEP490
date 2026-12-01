@@ -21,7 +21,8 @@ public record CreateTargetRoleRequest(
 
         String assignedExpertId,
 
-        @Size(max = 2000, message = "Description cannot exceed 2000 characters")
+        @NotBlank(message = "Description is required")
+        @Size(min = 2, max = 128, message = "Description must be between 2 and 128 characters")
         String description,
 
         List<String> responsibilities,

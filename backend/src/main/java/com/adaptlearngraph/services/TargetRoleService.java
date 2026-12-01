@@ -23,6 +23,10 @@ public class TargetRoleService implements CreateTargetRoleUseCase, ViewTargetRol
     @Override
     public TargetRole createTargetRole(CreateTargetRoleCommand command) {
         Objects.requireNonNull(command, "command cannot be null");
+        validateLength("Role title", command.name());
+        if (command.description() != null) {
+            validateLength("Role description", command.description());
+        }
         String normalizedCode = command.code() != null ? command.code().trim().toUpperCase() : "";
         String version = command.version() != null && !command.version().isBlank() ? command.version().trim() : "1.0";
         if (targetRoleRepository.existsByOrganizationIdAndCodeAndVersion(command.organizationId(), normalizedCode, version)) {
@@ -65,6 +69,12 @@ public class TargetRoleService implements CreateTargetRoleUseCase, ViewTargetRol
     @Override
     public Optional<TargetRole> updateTargetRole(UpdateTargetRoleCommand command) {
         Objects.requireNonNull(command, "command cannot be null");
+        if (command.name() != null) {
+            validateLength("Role title", command.name());
+        }
+        if (command.description() != null && !command.description().isBlank()) {
+            validateLength("Role description", command.description());
+        }
         Optional<TargetRole> existingOpt = targetRoleRepository.findById(command.organizationId(), command.roleId());
         if (existingOpt.isEmpty()) {
             return Optional.empty();
@@ -106,5 +116,12 @@ public class TargetRoleService implements CreateTargetRoleUseCase, ViewTargetRol
         // L&D Managers have the privilege to delete target roles (both DRAFT and PUBLISHED/ACTIVE)
         targetRoleRepository.deleteById(organizationId, roleId);
         return true;
+    }
+
+    private static void validateLength(String field, String value) {
+        String trimmed = value == null ? "" : value.trim();
+        if (trimmed.length() < 2 || trimmed.length() > 128) {
+            throw new IllegalArgumentException(field + " must be between 2 and 128 characters.");
+        }
     }
 }

@@ -14,7 +14,8 @@ public record CreateMicroSkillRequest(
         @Size(min = 2, max = 128, message = "Micro-skill name must be between 2 and 128 characters")
         String name,
 
-        @Size(max = 2000, message = "Description cannot exceed 2000 characters")
+        @NotBlank(message = "Micro-skill description is required")
+        @Size(min = 2, max = 128, message = "Description must be between 2 and 128 characters")
         String description,
         java.util.List<String> moduleOnlyKnowledgeLevels,
         java.util.List<String> certificateOnlyKnowledgeLevels,

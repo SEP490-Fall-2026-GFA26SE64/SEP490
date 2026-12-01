@@ -226,6 +226,9 @@ export function OntologyExcelImportModal({
           const errors: string[] = []
           if (!code) errors.push('Code is required')
           if (!name) errors.push('Name is required')
+          else if (name.length < 2 || name.length > 128) errors.push('Name must be 2–128 characters')
+          if (!description) errors.push('Description is required')
+          else if (description.length < 2 || description.length > 128) errors.push('Description must be 2–128 characters')
 
           let isConflicted = false
           let conflictReason: string | undefined
@@ -334,6 +337,9 @@ export function OntologyExcelImportModal({
           const errors: string[] = []
           if (!code) errors.push('Code is required')
           if (!name) errors.push('Name is required')
+          else if (name.length < 2 || name.length > 128) errors.push('Name must be 2–128 characters')
+          if (!description) errors.push('Description is required')
+          else if (description.length < 2 || description.length > 128) errors.push('Description must be 2–128 characters')
 
           let isConflicted = false
           let conflictReason: string | undefined
