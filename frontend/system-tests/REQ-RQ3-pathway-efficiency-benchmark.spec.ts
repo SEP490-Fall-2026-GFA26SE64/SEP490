@@ -53,6 +53,14 @@ test.describe('Experiment 3 (RQ3) Adaptive Pathway Efficiency Benchmark Page', (
     await expect(runBtn).toHaveText(/Tải lại kết quả đã lưu|Reload saved results/)
     await expect(page.getByText(/lần tải #2|load #2/i)).toBeVisible()
 
+    // Exports carry a timestamp so repeated demo downloads never overwrite each other.
+    const jsonDownload = page.waitForEvent('download')
+    await page.getByTestId('rq3-export-json').click()
+    expect((await jsonDownload).suggestedFilename()).toMatch(/^rq3-pilot100-20261125-r2-runtime-parity-web-\d{8}-\d{6}\.json$/)
+    const csvDownload = page.waitForEvent('download')
+    await page.getByTestId('rq3-export-csv').click()
+    expect((await csvDownload).suggestedFilename()).toMatch(/^rq3-pilot100-20261125-r2-runtime-parity-profiles-web-\d{8}-\d{6}\.csv$/)
+
     // 3. Switch to Tab 2: Strata & Sensitivity Analysis
     await page.getByTestId('rq3-tab-strata').click()
     await expect(page.getByText('HAS_UNACHIEVED_PREREQUISITES')).toBeVisible()

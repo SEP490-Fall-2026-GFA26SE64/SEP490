@@ -1,3 +1,4 @@
+import * as fs from 'node:fs'
 import * as path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
@@ -10,6 +11,7 @@ const __dirname = path.dirname(__filename)
 const REPO_ROOT = path.resolve(__dirname, '../..')
 const STEP1_EXCEL_PATH = path.join(REPO_ROOT, 'documents/research/RQ1_Input_1_50_Golden_Profiles_Baseline.xlsx')
 const GOLDEN_SET_PATH = path.join(REPO_ROOT, 'documents/research/RQ1_Golden_Set_50_Dong_Thuan.xlsx')
+const OFFICIAL_REPORT_PATH = path.join(REPO_ROOT, 'documents/research/results/rq1/20261126-final/report.json')
 
 const expect = baseExpect.configure({ timeout: 15000 })
 test.setTimeout(180000)
@@ -156,6 +158,23 @@ test.describe('Experiment 1 (RQ1) Recommendation Relevance Benchmark Page', () =
     await page.getByRole('tab', { name: /2\. So sánh G0 và CBF|2\. Compare G0 and CBF/i }).click()
     await expect(page.getByText('48/50 · 96%')).toBeVisible()
     await expect(page.getByText('41/50 · 82%')).toBeVisible()
+
+    // After the demo the page exports the result: JSON matches the official run apart from runId.
+    const jsonDownload = page.waitForEvent('download')
+    await page.getByTestId('rq1-export-shortlist-json').click()
+    const json = await jsonDownload
+    expect(json.suggestedFilename()).toMatch(/^rq1-web-\d{8}-\d{6}\.json$/)
+    const exported = JSON.parse(fs.readFileSync((await json.path())!, 'utf8'))
+    const official = JSON.parse(fs.readFileSync(OFFICIAL_REPORT_PATH, 'utf8'))
+    expect({ ...exported, runId: official.runId }).toEqual(official)
+
+    const xlsxDownload = page.waitForEvent('download')
+    await page.getByTestId('rq1-export-shortlist-xlsx').click()
+    const xlsx = await xlsxDownload
+    expect(xlsx.suggestedFilename()).toMatch(/^rq1-web-\d{8}-\d{6}\.xlsx$/)
+    const workbook = XLSX.read(fs.readFileSync((await xlsx.path())!), { type: 'buffer' })
+    expect(workbook.SheetNames).toEqual(['00_Run_Info', '01_Summary', '02_By_Role_Level', '03_50_Profiles'])
+    expect(XLSX.utils.sheet_to_json(workbook.Sheets['03_50_Profiles'])).toHaveLength(50)
     expect(browserErrors).toEqual([])
   })
 })

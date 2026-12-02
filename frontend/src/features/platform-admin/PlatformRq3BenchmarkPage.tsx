@@ -18,6 +18,7 @@ import {
 } from './rq3BenchmarkEngine'
 import { Rq3LearnerInspectorTab } from './Rq3LearnerInspectorTab'
 import { Rq3StrataAndSensitivityTab } from './Rq3StrataAndSensitivityTab'
+import { demoStamp } from './researchDemoStamp'
 
 export function PlatformRq3BenchmarkPage() {
   const { language } = useTranslation()
@@ -84,7 +85,7 @@ export function PlatformRq3BenchmarkPage() {
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = `${report.experimentId}.json`
+    link.download = `${report.experimentId}-web-${demoStamp()}.json`
     link.click()
     URL.revokeObjectURL(url)
   }
@@ -96,7 +97,7 @@ export function PlatformRq3BenchmarkPage() {
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = `${report.experimentId}-profiles.csv`
+    link.download = `${report.experimentId}-profiles-web-${demoStamp()}.csv`
     link.click()
     URL.revokeObjectURL(url)
   }

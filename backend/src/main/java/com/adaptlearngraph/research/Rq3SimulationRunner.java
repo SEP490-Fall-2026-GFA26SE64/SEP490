@@ -1376,22 +1376,94 @@ public final class Rq3SimulationRunner {
         @Override public void close() throws IOException { policy.close(); hidden.close(); }
     }
 
+    /** Files compared, by SHA-256, against the official run's SHA256SUMS.txt. The manifest differs by design. */
+    static final List<String> COMPARED_OUTPUTS = List.of("report.json", "events.jsonl.gz", "hidden-state.jsonl.gz");
+    private static final java.time.format.DateTimeFormatter DEMO_STAMP =
+            java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss").withZone(java.time.ZoneId.systemDefault());
+
+    /** Official run a fresh run is compared with: the registered run or the until-completion run. */
+    static String officialRunId(boolean untilCompletion) {
+        return untilCompletion ? COMPLETION_RUN_ID : RUN_ID;
+    }
+
     /**
-     * Writes {@code documents/research/results/rq3/<RUN_ID>/}: report.json, events.jsonl.gz (policy-facing),
-     * hidden-state.jsonl.gz (evaluator only), run-manifest.json and SHA256SUMS.txt; then copies the report to the
-     * frontend fixture. Usage: {@code Rq3SimulationRunner [repoRoot] [gitCommit] [until-completion]}. The optional third
-     * argument writes the until-completion secondary analysis to {@link #COMPLETION_RUN_ID} instead and leaves the
-     * registered run and its frontend fixture untouched.
+     * Where a run writes. Without an explicit run id the run is a demo and goes to
+     * {@code documents/research/results/demo/rq3-<mode>-<timestamp>/}; with one it goes to
+     * {@code documents/research/results/rq3/<runId>/}. An existing folder is never reused, so an official run cannot
+     * be overwritten.
+     */
+    static Path resolveOutputDir(Path repoRoot, boolean untilCompletion, String explicitRunId, Instant now) throws IOException {
+        Path outDir = explicitRunId == null || explicitRunId.isBlank()
+                ? repoRoot.resolve("documents/research/results/demo/rq3-"
+                        + (untilCompletion ? "until-completion" : "registered") + "-" + DEMO_STAMP.format(now))
+                : repoRoot.resolve("documents/research/results/rq3/" + explicitRunId.strip());
+        if (Files.exists(outDir)) {
+            throw new IllegalStateException("Output folder already exists, refusing to overwrite it: " + outDir
+                    + ". Pass another run id, or leave the run id out to write a new demo folder.");
+        }
+        return outDir;
+    }
+
+    /**
+     * One line per compared file: MATCH, DIFFERENT, or MISSING when the official run did not keep that file. When
+     * report.json differs only in engineSourceSha256 (the simulator sources changed since the official run, not the
+     * results), the line says MATCH and names that field.
+     */
+    static List<String> compareWithOfficial(Path outDir, Path officialDir) throws IOException {
+        Path sumsFile = officialDir.resolve("SHA256SUMS.txt");
+        if (!Files.exists(sumsFile)) return List.of("NO OFFICIAL CHECKSUMS  " + sumsFile);
+        Map<String, String> official = new LinkedHashMap<>();
+        for (String line : Files.readAllLines(sumsFile)) {
+            String[] parts = line.strip().split("\\s+", 2);
+            if (parts.length == 2) official.put(parts[1], parts[0]);
+        }
+        List<String> lines = new ArrayList<>();
+        for (String file : COMPARED_OUTPUTS) {
+            String expected = official.get(file);
+            Path produced = outDir.resolve(file);
+            String status = expected == null || !Files.exists(produced) ? "MISSING"
+                    : expected.equals(sha256File(produced)) ? "MATCH" : "DIFFERENT";
+            if (status.equals("DIFFERENT") && file.equals("report.json") && Files.exists(officialDir.resolve(file))
+                    && sameReportIgnoringEngineHash(produced, officialDir.resolve(file))) {
+                status = "MATCH (results identical; only engineSourceSha256 differs because the simulator source changed)";
+            }
+            lines.add(status + "  " + file);
+        }
+        return lines;
+    }
+
+    private static boolean sameReportIgnoringEngineHash(Path produced, Path official) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode a = mapper.readTree(produced.toFile());
+        JsonNode b = mapper.readTree(official.toFile());
+        if (a instanceof com.fasterxml.jackson.databind.node.ObjectNode oa) oa.remove("engineSourceSha256");
+        if (b instanceof com.fasterxml.jackson.databind.node.ObjectNode ob) ob.remove("engineSourceSha256");
+        return a.equals(b);
+    }
+
+    /**
+     * Usage: {@code Rq3SimulationRunner [repoRoot] [gitCommit] [registered|until-completion] [runId]}.
+     * <p>Writes report.json, events.jsonl.gz (policy-facing), hidden-state.jsonl.gz (evaluator only),
+     * run-manifest.json, SHA256SUMS.txt and comparison.txt. Without a run id the output is a demo folder under
+     * {@code results/demo/} and nothing else is touched. With a run id it is {@code results/rq3/<runId>/}, and a
+     * registered run then also refreshes the frontend fixture. An existing folder is never overwritten. Every run ends
+     * by comparing report.json and both event logs with the official run of the same mode.
      */
     public static void main(String[] args) throws Exception {
         Path repoRoot = args.length > 0 ? Path.of(args[0]).toAbsolutePath().normalize() : Path.of(".").toAbsolutePath().normalize();
         if (repoRoot.endsWith("backend")) repoRoot = repoRoot.getParent();
         String commit = args.length > 1 ? args[1] : "unknown";
-        boolean untilCompletion = args.length > 2 && "until-completion".equals(args[2]);
-        String runId = untilCompletion ? COMPLETION_RUN_ID : RUN_ID;
+        String mode = args.length > 2 ? args[2] : "registered";
+        if (!mode.equals("registered") && !mode.equals("until-completion")) {
+            throw new IllegalArgumentException("Mode must be 'registered' or 'until-completion', got: " + mode);
+        }
+        boolean untilCompletion = mode.equals("until-completion");
+        String explicitRunId = args.length > 3 ? args[3] : null;
+        boolean demo = explicitRunId == null || explicitRunId.isBlank();
+        Path outDir = resolveOutputDir(repoRoot, untilCompletion, explicitRunId, Instant.now());
+        String runId = outDir.getFileName().toString();
         SimParams params = untilCompletion ? SimParams.untilCompletionDefaults() : SimParams.defaults();
         Rq3SimulationRunner runner = fromWorkspace(repoRoot);
-        Path outDir = repoRoot.resolve("documents/research/results/rq3/" + runId);
         Files.createDirectories(outDir);
         ObjectMapper mapper = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
         long started = System.nanoTime();
@@ -1407,6 +1479,8 @@ public final class Rq3SimulationRunner {
         Map<String, Object> manifest = new LinkedHashMap<>();
         manifest.put("runId", runId);
         manifest.put("experimentId", report.experimentId());
+        manifest.put("runKind", demo ? "DEMO" : "NAMED");
+        manifest.put("comparedWith", "documents/research/results/rq3/" + officialRunId(untilCompletion));
         if (untilCompletion) {
             manifest.put("analysis", "Secondary: same inputs and learner model as " + RUN_ID + ", run until pathway release "
                     + "(safety cap " + COMPLETION_SAFETY_CAP + " activity units), plus exam-memory sensitivity rows");
@@ -1432,11 +1506,17 @@ public final class Rq3SimulationRunner {
             sums.append(sha256File(outDir.resolve(file))).append("  ").append(file).append('\n');
         }
         Files.writeString(outDir.resolve("SHA256SUMS.txt"), sums.toString());
-        if (!untilCompletion) {
+        if (!demo && !untilCompletion) {
             Path fixture = repoRoot.resolve("frontend/public/fixtures/rq3-samples/" + EXPERIMENT_ID + ".json");
             Files.createDirectories(fixture.getParent());
             Files.writeString(fixture, json);
         }
+        Path officialDir = repoRoot.resolve("documents/research/results/rq3/" + officialRunId(untilCompletion));
+        List<String> comparison = compareWithOfficial(outDir, officialDir);
+        String header = "Compared with " + repoRoot.relativize(officialDir) + " (SHA-256)";
+        Files.writeString(outDir.resolve("comparison.txt"), header + "\n" + String.join("\n", comparison) + "\n");
         System.out.println("Wrote RQ3 run " + runId + " to " + outDir + " (" + policyEvents + " policy events, " + hiddenEvents + " hidden events)");
+        System.out.println(header);
+        comparison.forEach(line -> System.out.println("  " + line));
     }
 }

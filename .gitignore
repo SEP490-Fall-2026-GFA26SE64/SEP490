@@ -23,3 +23,6 @@ extracted_docx_summary.txt
 # Isolated local runtime infrastructure stays outside delivery.
 /compose.brightpath-demo.yml
 /docker/demo/
+
+# Research demo runs (each run writes its own timestamped folder; copy or commit one only when it is kept as evidence)
+documents/research/results/demo/

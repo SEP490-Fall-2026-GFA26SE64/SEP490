@@ -42,6 +42,7 @@ import {
 import { Rq1CatalogRepositoryTab } from './Rq1CatalogRepositoryTab'
 import { Rq1ProfilePathwayInspector } from './Rq1ProfilePathwayInspector'
 import { Rq1ComparisonOverviewTab } from './Rq1ComparisonOverviewTab'
+import { buildRq1WebDemoReport, downloadRq1ShortlistExcel, downloadRq1ShortlistJson } from './rq1ShortlistExport'
 
 export function PlatformRq1BenchmarkPage() {
   const { language } = useTranslation()
@@ -224,6 +225,22 @@ export function PlatformRq1BenchmarkPage() {
     }
   }
 
+  const handleExportShortlist = (format: 'xlsx' | 'json') => {
+    if (!top5Reference) return
+    const now = new Date()
+    const input = { results: pathwayResults, reference: top5Reference, profilesFileName: step1FileName, shortlistFileName: step2FileName }
+    const report = buildRq1WebDemoReport(input, now)
+    if (format === 'json') downloadRq1ShortlistJson(report)
+    else downloadRq1ShortlistExcel(report, input, now)
+    toast({
+      title: isVi ? 'Đã xuất kết quả RQ1' : 'RQ1 results exported',
+      description: isVi
+        ? `File ${report.runId}.${format} đã được tải về. So với results/rq1/20261126-final/report.json (bỏ qua runId).`
+        : `Downloaded ${report.runId}.${format}. Compare it with results/rq1/20261126-final/report.json (ignore runId).`,
+      variant: 'success',
+    })
+  }
+
   const handleReset = () => {
     uploadRevision.current++
     setUploadError(null)
@@ -279,15 +296,28 @@ export function PlatformRq1BenchmarkPage() {
             <div className="flex items-center gap-2 flex-wrap">
               {pathwayResults.length > 0 && (
                 <>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    disabled={evaluationSummary?.isDemo || !!top5Reference}
-                    onClick={() => exportRq1EvaluationToExcel(pathwayResults, evaluationSummary)}
-                  >
-                    <Download size={14} className="mr-1.5" />
-                    {isVi ? 'Xuất kết quả Excel' : 'Export Results (.xlsx)'}
-                  </Button>
+                  {top5Reference ? (
+                    <>
+                      <Button variant="outline" size="sm" onClick={() => handleExportShortlist('xlsx')} data-testid="rq1-export-shortlist-xlsx">
+                        <Download size={14} className="mr-1.5" />
+                        {isVi ? 'Xuất kết quả Excel' : 'Export Results (.xlsx)'}
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={() => handleExportShortlist('json')} data-testid="rq1-export-shortlist-json">
+                        <Download size={14} className="mr-1.5" />
+                        {isVi ? 'Xuất kết quả JSON' : 'Export Results (.json)'}
+                      </Button>
+                    </>
+                  ) : (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={evaluationSummary?.isDemo}
+                      onClick={() => exportRq1EvaluationToExcel(pathwayResults, evaluationSummary)}
+                    >
+                      <Download size={14} className="mr-1.5" />
+                      {isVi ? 'Xuất kết quả Excel' : 'Export Results (.xlsx)'}
+                    </Button>
+                  )}
                   <Button variant="ghost" size="sm" onClick={handleReset}>
                     <RotateCcw size={14} className="mr-1.5" />
                     {isVi ? 'Làm mới' : 'Reset'}

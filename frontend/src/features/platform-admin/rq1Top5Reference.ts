@@ -42,5 +42,6 @@ export async function readTop5Reference(
       meanMatches: counts.reduce((a, b) => a + b, 0) / results.length,
     }
   }
-  return { profiles: results.length, graph: score('g0Top5'), cbf: score('c0Top5') }
+  const shortlist = new Map<string, string[]>([...picks].map(([profile, ids]) => [profile, [...ids]]))
+  return { profiles: results.length, graph: score('g0Top5'), cbf: score('c0Top5'), shortlist }
 }

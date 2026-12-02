@@ -1,16 +1,20 @@
 package com.adaptlearngraph.research;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.adaptlearngraph.research.Rq3SimulationRunner.EventSink;
 import com.adaptlearngraph.research.Rq3SimulationRunner.ExperimentReport;
 import com.adaptlearngraph.research.Rq3SimulationRunner.PolicySingleRun;
 import com.adaptlearngraph.research.Rq3SimulationRunner.ProfileSummary;
 import com.adaptlearngraph.research.Rq3SimulationRunner.SimParams;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.*;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 /**
  * Simulator invariants. These tests never write the research artifacts and never assert which policy wins;
@@ -251,5 +255,47 @@ class Rq3SimulationRunnerTest {
     void sensitivityCheckpointsFollowTheHorizon() {
         assertThat(SimParams.defaults().with(0.2, 0.5, 20, 1.0, false).checkpoints()).containsExactly(0, 5, 10, 15, 20);
         assertThat(SimParams.defaults().with(0.2, 0.5, 80, 1.0, false).checkpoints()).containsExactly(0, 20, 40, 60, 80);
+    }
+
+    @Test
+    void runsWithoutARunIdGoToANewDemoFolderAndNeverReuseAFolder(@TempDir Path repo) throws Exception {
+        Instant now = Instant.parse("2026-12-01T07:30:00Z");
+        Path demo = Rq3SimulationRunner.resolveOutputDir(repo, false, null, now);
+        assertThat(repo.relativize(demo).toString()).startsWith("documents/research/results/demo/rq3-registered-2026120");
+        assertThat(Rq3SimulationRunner.resolveOutputDir(repo, true, " ", now).getFileName().toString())
+                .startsWith("rq3-until-completion-");
+        assertThat(Rq3SimulationRunner.resolveOutputDir(repo, false, "20261201-rerun", now))
+                .isEqualTo(repo.resolve("documents/research/results/rq3/20261201-rerun"));
+
+        Path official = repo.resolve("documents/research/results/rq3/" + Rq3SimulationRunner.RUN_ID);
+        Files.createDirectories(official);
+        assertThatThrownBy(() -> Rq3SimulationRunner.resolveOutputDir(repo, false, Rq3SimulationRunner.RUN_ID, now))
+                .isInstanceOf(IllegalStateException.class).hasMessageContaining("refusing to overwrite");
+        Files.createDirectories(demo);
+        assertThatThrownBy(() -> Rq3SimulationRunner.resolveOutputDir(repo, false, null, now))
+                .isInstanceOf(IllegalStateException.class);
+    }
+
+    @Test
+    void comparisonReportsMatchDifferenceMissingAndEngineHashOnlyChanges(@TempDir Path dir) throws Exception {
+        Path official = Files.createDirectories(dir.resolve("official"));
+        Path run = Files.createDirectories(dir.resolve("run"));
+        Files.writeString(official.resolve("report.json"), "{\"engineSourceSha256\":{\"a\":\"1\"},\"value\":1}");
+        Files.writeString(official.resolve("events.jsonl.gz"), "events");
+        Files.writeString(run.resolve("report.json"), "{\"engineSourceSha256\":{\"a\":\"2\"},\"value\":1}");
+        Files.writeString(run.resolve("events.jsonl.gz"), "events");
+        Files.writeString(run.resolve("hidden-state.jsonl.gz"), "hidden");
+        Files.writeString(official.resolve("SHA256SUMS.txt"),
+                Rq3SimulationRunner.sha256File(official.resolve("report.json")) + "  report.json\n"
+                        + Rq3SimulationRunner.sha256File(official.resolve("events.jsonl.gz")) + "  events.jsonl.gz\n");
+
+        List<String> lines = Rq3SimulationRunner.compareWithOfficial(run, official);
+        assertThat(lines.get(0)).startsWith("MATCH (results identical").endsWith("report.json");
+        assertThat(lines.get(1)).isEqualTo("MATCH  events.jsonl.gz");
+        assertThat(lines.get(2)).isEqualTo("MISSING  hidden-state.jsonl.gz");
+
+        Files.writeString(run.resolve("report.json"), "{\"engineSourceSha256\":{\"a\":\"1\"},\"value\":2}");
+        assertThat(Rq3SimulationRunner.compareWithOfficial(run, official).get(0)).isEqualTo("DIFFERENT  report.json");
+        assertThat(Rq3SimulationRunner.compareWithOfficial(run, dir.resolve("none")).get(0)).startsWith("NO OFFICIAL CHECKSUMS");
     }
 }
