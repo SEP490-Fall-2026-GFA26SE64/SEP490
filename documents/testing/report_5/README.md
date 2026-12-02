@@ -6,31 +6,55 @@
 | [excel/](./excel) | Report 5 workbook with test values, P/F results and executed dates. |
 | [evidence/](./evidence) | Recorded videos, per-UTCID screenshots and Playwright `results.json`. |
 
-## TC-WF01 — Organization registration
+## TC-WF01 — Organization onboarding
 
-| TC | Function | UTCIDs | Result | Video |
+| Feature | Test cases | Result | Run date | Video |
 | --- | --- | --- | --- | --- |
-| TC-WF01-F01 | Registration | 01–10 | 10 Passed | [TC-WF01-F01.webm](./evidence/TC-WF01/videos/TC-WF01-F01.webm) |
-| TC-WF01-F02 | Email verification | 01–07 | 7 Passed | [TC-WF01-F02.webm](./evidence/TC-WF01/videos/TC-WF01-F02.webm) |
-| TC-WF01-F03 | MFA enrollment | 01–08 | 8 Passed | [TC-WF01-F03.webm](./evidence/TC-WF01/videos/TC-WF01-F03.webm) |
+| Organization Registration | TC-WF01-F01, TC-WF01-F02, TC-WF01-F03 | 3 Passed | 2026-12-03 | [TC-WF01-organization-registration.webm](./evidence/TC-WF01/videos/TC-WF01-organization-registration.webm) (1 min 42 s) |
+| Subscription Selection | TC-WF01-F04, TC-WF01-F05, TC-WF01-F06 | 3 Passed | 2026-12-03 | [TC-WF01-subscription-selection.webm](./evidence/TC-WF01/videos/TC-WF01-subscription-selection.webm) (1 min 15 s) |
 
-Last run: 2026-11-30, Playwright `25 passed (6.4m)`.
+Last run: 2026-12-03, Playwright `6 passed (3.1m)`.
 
-- Test cases: [TC-WF01-organization-registration.md](./test-cases/TC-WF01-organization-registration.md)
+- Test cases: Part 1 of [TC-WF01-organization-registration.md](./TC-WF01/TC-WF01-organization-registration.md#1-functional-test-cases) and [TC-WF01-subscription-selection.md](./TC-WF01/TC-WF01-subscription-selection.md#1-functional-test-cases)
+- Backend unit test specification: [Part 2 of TC-WF01-organization-registration.md](./TC-WF01/TC-WF01-organization-registration.md#2-unit-test-cases-backend) (`UT-WF01-01` – `UT-WF01-11`, 109 UTCIDs, not yet executed)
 - Workbook: [Report5_TC-WF01_Unit Test.xlsx](./excel/Report5_TC-WF01_Unit%20Test.xlsx)
-- Screenshots: [evidence/TC-WF01/screenshots](./evidence/TC-WF01/screenshots). The names follow `TC-WF01-F0x-UTCIDnn.png`; `*-email.png` shows the received verification email.
+- Results JSON: [evidence/TC-WF01/results.json](./evidence/TC-WF01/results.json)
+
+| Test case | Expected result | Screenshot |
+| --- | --- | --- |
+| TC-WF01-F01 | The **Verify your email** page is displayed for `hoangsusp@gmail.com`. | [TC-WF01-F01-verify-email-page.png](./evidence/TC-WF01/screenshots/TC-WF01-F01-verify-email-page.png) |
+| TC-WF01-F01 | The email "Verify your Adapt-Learn-Graph registration" is received with a six-digit code. | [TC-WF01-F01-verification-email.png](./evidence/TC-WF01/screenshots/TC-WF01-F01-verification-email.png) |
+| TC-WF01-F02 | The email is verified and the **Set up your authenticator** page is displayed. | [TC-WF01-F02-set-up-authenticator-page.png](./evidence/TC-WF01/screenshots/TC-WF01-F02-set-up-authenticator-page.png) |
+| TC-WF01-F03 | 10 recovery codes are displayed (blurred). | [TC-WF01-F03-recovery-codes.png](./evidence/TC-WF01/screenshots/TC-WF01-F03-recovery-codes.png) |
+| TC-WF01-F03 | **Registration complete** shows the entered organization and administrator details. | [TC-WF01-F03-registration-complete.png](./evidence/TC-WF01/screenshots/TC-WF01-F03-registration-complete.png) |
+| TC-WF01-F03 | The subscription plans page `/guest/plans` is opened. | [TC-WF01-F03-subscription-plans.png](./evidence/TC-WF01/screenshots/TC-WF01-F03-subscription-plans.png) |
+| TC-WF01-F04 | **Choose a plan for your team** is displayed at `/guest/plans`. | [TC-WF01-F04-plans-page.png](./evidence/TC-WF01/screenshots/TC-WF01-F04-plans-page.png) |
+| TC-WF01-F04 | Starter `4.900 VND`, Growth `12.250 VND` and Enterprise `24.500 VND`, each with **Total for 1 month**, 20 / 50 / 200 employee accounts and a **Select** button. | [TC-WF01-F04-plan-cards.png](./evidence/TC-WF01/screenshots/TC-WF01-F04-plan-cards.png) |
+| TC-WF01-F05 | **Confirm purchase terms** shows Starter, `1 month · 20 employee accounts` and `4.900 VND`. | [TC-WF01-F05-confirm-purchase-terms.png](./evidence/TC-WF01/screenshots/TC-WF01-F05-confirm-purchase-terms.png) |
+| TC-WF01-F05 | After closing, the plan list is still shown and no payment order is created. | [TC-WF01-F05-dialog-closed.png](./evidence/TC-WF01/screenshots/TC-WF01-F05-dialog-closed.png) |
+| TC-WF01-F06 | Redirect to `/guest/checkout?order=<orderId>`. The page shows **Payment details** for Starter, an **Order total** of `4.900 VND` and **Complete your payment**. | [TC-WF01-F06-checkout-page.png](./evidence/TC-WF01/screenshots/TC-WF01-F06-checkout-page.png) |
+| TC-WF01-F06 | Reloading `/guest/plans` shows the same order instead of the plan list. | [TC-WF01-F06-plans-shows-order.png](./evidence/TC-WF01/screenshots/TC-WF01-F06-plans-shows-order.png) |
 
 ### What the videos show
 
-- Each TC has one video. Before every UTCID, a card shows its **input** and **expected** outcome for a few seconds.
-- After the actions, the element that proves the outcome is outlined in green: the error alert and the invalid field, the next-step heading, the recovery codes or the email code. A green **PASS** banner restates the expected outcome. Banners appear only after the assertions have passed.
-- Verification codes are read from the actual email delivered to the Mailpit test inbox. The email is opened in the video before the code is entered.
-- F01 runs its validation-only UTCIDs (04, 05, 07–10) before 01–03 and 06. This keeps the precondition "Login email is not registered" true for `hoangsusp@gmail.com`.
-- Recovery codes and the authenticator setup key are blurred.
+Each feature has one video, with one section per functional test case.
+
+1. An opening card lists the test cases in the video.
+2. Each test case opens with a **section card** ("Section n of 3"). The card shows the pre-conditions, test data and expected results.
+3. Each procedure step runs with a **step caption** in the bottom-left corner.
+4. After Playwright's assertions pass, the element that proves an expected result is outlined in green. A **"✔ Expected"** banner restates the result.
+5. A **PASSED summary card** pauses the video before the next test case starts.
+
+Other details:
+
+- **Sequential cases within a feature.** The test cases of one feature run in one browser session, in order. In Organization Registration, the state left by F01 satisfies the stated pre-conditions of F02, and the state left by F02 satisfies those of F03.
+- **Independent features.** Each feature video starts from its own pre-condition, not from another video. For Subscription Selection, a completed registration for `hoangsusp@gmail.com` (Acme Learning, email verified, authenticator enrolled, recovery codes saved) is created through the real registration UI in an unrecorded browser. Its session is then loaded into the recorded browser.
+- **Verification email.** The code is read from the actual email delivered to the Mailpit test inbox. The email is opened in the video before the code is entered.
+- **Authenticator code.** The TOTP code is computed from the manual setup key, simulating the authenticator app. The setup key, the QR code and the recovery codes are blurred.
 
 ### How to run
 
-1. Start the isolated registration-test stack from the repository root. The keys and passwords are synthetic and for tests only. `compose.dev.yml` disables email verification and MFA by default, so they are enabled here.
+1. Start the isolated registration-test stack from the repository root. The keys and passwords are synthetic and for tests only. `compose.dev.yml` disables email verification and MFA by default, so they are enabled here. `compose.payos-offline-test.yml` makes payOS count as configured without contacting it (see the payOS note below).
 
    ```powershell
    $env:REGISTRATION_TEST_ENCRYPTION_KEY = [Convert]::ToBase64String([byte[]](1..32))
@@ -38,32 +62,41 @@ Last run: 2026-11-30, Playwright `25 passed (6.4m)`.
    $env:DB_PASSWORD = 'registration-test-only'; $env:NEO4J_PASSWORD = 'registration-test-only'
    $env:EMAIL_VERIFICATION_ENABLED = 'true'; $env:REGISTRATION_EMAIL_VERIFICATION_ENABLED = 'true'
    $env:MFA_ENABLED = 'true'; $env:REGISTRATION_MFA_ENABLED = 'true'
-   # Only if minio/minio cannot be pulled: $env:MINIO_IMAGE = 'localtest/adapt-learn-graph-minio:RELEASE.2025-04-22T22-12-26Z'
-   docker compose -p adapt-learn-graph-registration-test -f compose.dev.yml -f compose.registration-test.yml up --build -d
+   # Only if minio/minio cannot be pulled (see the MinIO note below):
+   # $env:MINIO_IMAGE = 'localtest/adapt-learn-graph-minio:stub'
+   docker compose -p adapt-learn-graph-registration-test -f compose.dev.yml -f compose.registration-test.yml -f compose.payos-offline-test.yml up --build -d
    ```
 
-2. Run from `frontend`.
+2. Run from `frontend`:
 
    ```powershell
+   npx playwright install ffmpeg   # once; video recording needs it
    $env:SYSTEM_TEST_BASE_URL = 'http://127.0.0.1:8089'; $env:REGISTRATION_TEST_INBOX_URL = 'http://127.0.0.1:8026'
-   npx playwright test --config=playwright.report5-wf01.config.ts
+   npx playwright test --config=playwright.evidence-wf01.config.ts
    ```
 
+   To record only one feature, add its spec name, for example `EVIDENCE-WF01-subscription-selection`. Note that `results.json` then contains only that feature.
+
    Optional settings:
-   - `REPORT5_HEADED=1` shows the browser.
-   - `REPORT5_SLOWMO` sets the delay between actions in ms (default 250).
-   - `REPORT5_PAUSE` sets how long the card and PASS banner stay on screen in ms (default 3000).
+   - `EVIDENCE_HEADED=1` shows the browser.
+   - `EVIDENCE_SLOWMO` sets the delay between actions in ms (default 300).
+   - `EVIDENCE_PAUSE` sets how long cards and banners stay on screen in ms (default 3000; section cards stay twice as long).
 
-The run replaces `evidence/TC-WF01`. Raw Playwright artifacts and traces stay in `frontend/test-results/report5-wf01` (git-ignored).
+The run overwrites the videos, screenshots and `results.json` in `evidence/TC-WF01`. Raw Playwright artifacts and traces stay in `frontend/test-results/evidence-wf01` (git-ignored).
 
-Spec: [REPORT5-WF01-registration.spec.ts](../../../frontend/system-tests/REPORT5-WF01-registration.spec.ts). Config: [playwright.report5-wf01.config.ts](../../../frontend/playwright.report5-wf01.config.ts).
+Specs: [EVIDENCE-WF01-organization-registration.spec.ts](../../../frontend/system-tests/EVIDENCE-WF01-organization-registration.spec.ts) and [EVIDENCE-WF01-subscription-selection.spec.ts](../../../frontend/system-tests/EVIDENCE-WF01-subscription-selection.spec.ts). Shared code: [evidenceRecorder.ts](../../../frontend/system-tests/evidenceRecorder.ts) and [evidenceSetup.ts](../../../frontend/system-tests/evidenceSetup.ts). Config: [playwright.evidence-wf01.config.ts](../../../frontend/playwright.evidence-wf01.config.ts).
 
 ### Notes and limits
 
 - Emails go to the Mailpit test inbox (http://127.0.0.1:8026); nothing is delivered to the real Gmail mailbox.
-- Before each run, registrations left on the **isolated test database** by previous runs are renamed, not deleted. This applies to `hoangsusp@gmail.com`, `hoangsusp+tc02@gmail.com`, `hoangsusp+tc03@gmail.com` and the workspace address `acme-learning`, so the same values can be registered again.
-- F02 UTCID07 simulates the 10-minute expiry by setting `expires_at` on the test database.
-- Each run makes 4 signup attempts. The server allows 10 per hour per address, so run at most about 2 times per hour.
+- Before each feature, any earlier account for `hoangsusp@gmail.com` on the **isolated test database** is renamed, not deleted, so the address can be registered again.
+- The server allows 10 signup attempts per hour per address. A full run makes 2 attempts (one per feature).
+- **Offline payOS.** No real payment is made and no request reaches payOS:
+  - [compose.payos-offline-test.yml](../../../compose.payos-offline-test.yml) gives the API synthetic payOS credentials, so payOS counts as enabled and configured.
+  - It also points `api-merchant.payos.vn` to the container itself, so every payOS call fails locally.
+  - Payment orders are created as in production, but the checkout link is never created. The order therefore stays in **Creating checkout** and no **Open payOS checkout** button appears. TC-WF01-F06 only requires the order, the **Payment details** and the **Complete your payment** card, so it is not affected.
+- **MinIO stub.** Registration and subscriptions do not use MinIO. If `minio/minio` cannot be pulled, build a local image that only answers the MinIO health check and pass it as `MINIO_IMAGE`. The image is `alpine:3.22` with `busybox-extras` running `httpd -f -p 9000`, serving a `minio/health/live` file.
+- The earlier per-UTCID evidence spec ([REPORT5-WF01-registration.spec.ts](../../../frontend/system-tests/REPORT5-WF01-registration.spec.ts), config `playwright.report5-wf01.config.ts`) still exists. It writes to the same `evidence/TC-WF01` folder, so running it replaces this evidence.
 
 ---
 
