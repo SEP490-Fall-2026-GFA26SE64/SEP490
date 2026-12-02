@@ -2,12 +2,12 @@
   "config": {
     "argv": [
       "C:\\Program Files\\nodejs\\node.exe",
-      "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "C:\\Users\\PC\\Documents\\FPT\\SEP490\\SEP490\\frontend\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "--config=playwright.report5-wf01.config.ts"
+      "--config=playwright.evidence-wf01.config.ts"
     ],
-    "configFile": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\playwright.report5-wf01.config.ts",
-    "rootDir": "C:/Users/WIN11/Documents/FPT/SEP490_3/SEP490/frontend/system-tests",
+    "configFile": "C:\\Users\\PC\\Documents\\FPT\\SEP490\\SEP490\\frontend\\playwright.evidence-wf01.config.ts",
+    "rootDir": "C:/Users/PC/Documents/FPT/SEP490/SEP490/frontend/system-tests",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -23,20 +23,20 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "C:/Users/WIN11/Documents/FPT/SEP490_3/SEP490/frontend/test-results/report5-wf01",
+        "outputDir": "C:/Users/PC/Documents/FPT/SEP490/SEP490/frontend/test-results/evidence-wf01",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
-        "id": "report5-chrome",
-        "name": "report5-chrome",
-        "testDir": "C:/Users/WIN11/Documents/FPT/SEP490_3/SEP490/frontend/system-tests",
+        "id": "evidence-chrome",
+        "name": "evidence-chrome",
+        "testDir": "C:/Users/PC/Documents/FPT/SEP490/SEP490/frontend/system-tests",
         "testIgnore": [],
         "testMatch": [
-          "REPORT5-WF01-registration.spec.ts"
+          "EVIDENCE-WF01-*.spec.ts"
         ],
-        "timeout": 180000
+        "timeout": 300000
       }
     ],
     "quiet": false,
@@ -66,404 +66,229 @@
   },
   "suites": [
     {
-      "title": "REPORT5-WF01-registration.spec.ts",
-      "file": "REPORT5-WF01-registration.spec.ts",
+      "title": "EVIDENCE-WF01-organization-registration.spec.ts",
+      "file": "EVIDENCE-WF01-organization-registration.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [],
       "suites": [
         {
-          "title": "TC-WF01-F01 Registration",
-          "file": "REPORT5-WF01-registration.spec.ts",
-          "line": 310,
+          "title": "Organization Registration (TC-WF01-F01 – F03)",
+          "file": "EVIDENCE-WF01-organization-registration.spec.ts",
+          "line": 48,
           "column": 6,
           "specs": [
             {
-              "title": "UTCID04 [A] Empty business name",
+              "title": "TC-WF01-F01 Register organization and System Administrator account",
               "ok": true,
               "tags": [],
               "tests": [
                 {
-                  "timeout": 180000,
-                  "annotations": [],
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\PC\\Documents\\FPT\\SEP490\\SEP490\\frontend\\system-tests\\EVIDENCE-WF01-organization-registration.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
                   "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
                   "results": [
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 16964,
+                      "duration": 35316,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:02:48.311Z",
-                      "annotations": [],
+                      "startTime": "2026-12-02T17:11:43.850Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\PC\\Documents\\FPT\\SEP490\\SEP490\\frontend\\system-tests\\EVIDENCE-WF01-organization-registration.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
                       "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "e727eacc42676be3ccf5-48eab19ae138544c47ea",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 332,
+              "id": "5453a3bac491a9dcc1e6-86eddc5ac629ee2cc6c3",
+              "file": "EVIDENCE-WF01-organization-registration.spec.ts",
+              "line": 67,
               "column": 3
             },
             {
-              "title": "UTCID05 [A] Invalid login email",
+              "title": "TC-WF01-F02 Verify the login email with the emailed code",
               "ok": true,
               "tags": [],
               "tests": [
                 {
-                  "timeout": 180000,
-                  "annotations": [],
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\PC\\Documents\\FPT\\SEP490\\SEP490\\frontend\\system-tests\\EVIDENCE-WF01-organization-registration.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
                   "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
                   "results": [
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 14569,
+                      "duration": 29110,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:03:06.364Z",
-                      "annotations": [],
+                      "startTime": "2026-12-02T17:12:25.960Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\PC\\Documents\\FPT\\SEP490\\SEP490\\frontend\\system-tests\\EVIDENCE-WF01-organization-registration.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
                       "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "e727eacc42676be3ccf5-1bf6a1bdb0d44bb42a48",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 342,
+              "id": "5453a3bac491a9dcc1e6-a969bc2f331ea2722a89",
+              "file": "EVIDENCE-WF01-organization-registration.spec.ts",
+              "line": 122,
               "column": 3
             },
             {
-              "title": "UTCID07 [B] 6-digit phone number",
+              "title": "TC-WF01-F03 Enroll MFA and complete the registration",
               "ok": true,
               "tags": [],
               "tests": [
                 {
-                  "timeout": 180000,
-                  "annotations": [],
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\PC\\Documents\\FPT\\SEP490\\SEP490\\frontend\\system-tests\\EVIDENCE-WF01-organization-registration.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
                   "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
                   "results": [
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 14214,
+                      "duration": 29645,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:03:20.986Z",
-                      "annotations": [],
+                      "startTime": "2026-12-02T17:12:55.208Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\PC\\Documents\\FPT\\SEP490\\SEP490\\frontend\\system-tests\\EVIDENCE-WF01-organization-registration.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
                       "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "e727eacc42676be3ccf5-e1cef10679daded00ead",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 352,
-              "column": 3
-            },
-            {
-              "title": "UTCID08 [B] 11-character password",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 14980,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:03:35.252Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-b405033fb0d11c06dfcb",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 363,
-              "column": 3
-            },
-            {
-              "title": "UTCID09 [A] Confirm password mismatch",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 13872,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:03:50.280Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-b8b226b8151269f5d5c4",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 374,
-              "column": 3
-            },
-            {
-              "title": "UTCID10 [A] Terms unchecked",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 16163,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:04:04.191Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-8ed583b468afb1cc1787",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 385,
-              "column": 3
-            },
-            {
-              "title": "UTCID01 [N] Valid inputs, blank workspace address",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 21185,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:04:20.403Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-8f9495e8b48bbd496ec9",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 396,
-              "column": 3
-            },
-            {
-              "title": "UTCID02 [N] Valid inputs with workspace address",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 23648,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:04:41.630Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-58a1160d5653d9cdae03",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 406,
-              "column": 3
-            },
-            {
-              "title": "UTCID03 [B] 12-character password and 7-digit phone",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 21956,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:05:05.317Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-dbc6802030bb7403954f",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 416,
-              "column": 3
-            },
-            {
-              "title": "UTCID06 [A] Login email already registered",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 16463,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:05:27.331Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-607826a6d9167c8b7c89",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 426,
+              "id": "5453a3bac491a9dcc1e6-740f3596ba3f2eb6da34",
+              "file": "EVIDENCE-WF01-organization-registration.spec.ts",
+              "line": 157,
               "column": 3
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "title": "EVIDENCE-WF01-subscription-selection.spec.ts",
+      "file": "EVIDENCE-WF01-subscription-selection.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
         {
-          "title": "TC-WF01-F02 Email verification",
-          "file": "REPORT5-WF01-registration.spec.ts",
-          "line": 439,
+          "title": "Subscription Selection (TC-WF01-F04 – F06)",
+          "file": "EVIDENCE-WF01-subscription-selection.spec.ts",
+          "line": 58,
           "column": 6,
           "specs": [
             {
-              "title": "UTCID01 [N] Latest code",
+              "title": "TC-WF01-F04 View the available subscription plans",
               "ok": true,
               "tags": [],
               "tests": [
                 {
-                  "timeout": 180000,
+                  "timeout": 300000,
                   "annotations": [
                     {
                       "type": "serial",
                       "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 439,
-                        "column": 6
+                        "file": "C:\\Users\\PC\\Documents\\FPT\\SEP490\\SEP490\\frontend\\system-tests\\EVIDENCE-WF01-subscription-selection.spec.ts",
+                        "line": 0,
+                        "column": 0
                       }
                     }
                   ],
                   "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
                   "results": [
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 29124,
+                      "duration": 19650,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:05:44.796Z",
+                      "startTime": "2026-12-02T17:13:26.029Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 439,
-                            "column": 6
+                            "file": "C:\\Users\\PC\\Documents\\FPT\\SEP490\\SEP490\\frontend\\system-tests\\EVIDENCE-WF01-subscription-selection.spec.ts",
+                            "line": 0,
+                            "column": 0
                           }
                         }
                       ],
@@ -473,49 +298,49 @@
                   "status": "expected"
                 }
               ],
-              "id": "e727eacc42676be3ccf5-5fc628b7733d5dde359b",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 470,
+              "id": "0de2c7d77f3cb7ebfe08-f94134e5bc076cce73db",
+              "file": "EVIDENCE-WF01-subscription-selection.spec.ts",
+              "line": 75,
               "column": 3
             },
             {
-              "title": "UTCID03 [A] Empty code",
+              "title": "TC-WF01-F05 Select a plan and review its purchase terms",
               "ok": true,
               "tags": [],
               "tests": [
                 {
-                  "timeout": 180000,
+                  "timeout": 300000,
                   "annotations": [
                     {
                       "type": "serial",
                       "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 439,
-                        "column": 6
+                        "file": "C:\\Users\\PC\\Documents\\FPT\\SEP490\\SEP490\\frontend\\system-tests\\EVIDENCE-WF01-subscription-selection.spec.ts",
+                        "line": 0,
+                        "column": 0
                       }
                     }
                   ],
                   "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
                   "results": [
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 12855,
+                      "duration": 22914,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:06:14.387Z",
+                      "startTime": "2026-12-02T17:14:03.224Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 439,
-                            "column": 6
+                            "file": "C:\\Users\\PC\\Documents\\FPT\\SEP490\\SEP490\\frontend\\system-tests\\EVIDENCE-WF01-subscription-selection.spec.ts",
+                            "line": 0,
+                            "column": 0
                           }
                         }
                       ],
@@ -525,49 +350,49 @@
                   "status": "expected"
                 }
               ],
-              "id": "e727eacc42676be3ccf5-c633c73cf9bb2775788b",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 481,
+              "id": "0de2c7d77f3cb7ebfe08-65168963573e7b5a1d50",
+              "file": "EVIDENCE-WF01-subscription-selection.spec.ts",
+              "line": 103,
               "column": 3
             },
             {
-              "title": "UTCID04 [B] 5-digit code",
+              "title": "TC-WF01-F06 Create a payment order for the selected plan",
               "ok": true,
               "tags": [],
               "tests": [
                 {
-                  "timeout": 180000,
+                  "timeout": 300000,
                   "annotations": [
                     {
                       "type": "serial",
                       "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 439,
-                        "column": 6
+                        "file": "C:\\Users\\PC\\Documents\\FPT\\SEP490\\SEP490\\frontend\\system-tests\\EVIDENCE-WF01-subscription-selection.spec.ts",
+                        "line": 0,
+                        "column": 0
                       }
                     }
                   ],
                   "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
                   "results": [
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6932,
+                      "duration": 23482,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-30T16:06:27.286Z",
+                      "startTime": "2026-12-02T17:14:26.156Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 439,
-                            "column": 6
+                            "file": "C:\\Users\\PC\\Documents\\FPT\\SEP490\\SEP490\\frontend\\system-tests\\EVIDENCE-WF01-subscription-selection.spec.ts",
+                            "line": 0,
+                            "column": 0
                           }
                         }
                       ],
@@ -577,641 +402,9 @@
                   "status": "expected"
                 }
               ],
-              "id": "e727eacc42676be3ccf5-fa7ede68380a335320a9",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 491,
-              "column": 3
-            },
-            {
-              "title": "UTCID05 [A] Wrong code",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [
-                    {
-                      "type": "serial",
-                      "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 439,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 8475,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:06:34.263Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 439,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-1e03cd4f732881045670",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 501,
-              "column": 3
-            },
-            {
-              "title": "UTCID07 [B] Expired code (requested more than 10 minutes ago)",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [
-                    {
-                      "type": "serial",
-                      "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 439,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 9059,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:06:42.772Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 439,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-1f056c4fbc5721df53c9",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 513,
-              "column": 3
-            },
-            {
-              "title": "UTCID06 [A] Previous code after requesting a new code",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [
-                    {
-                      "type": "serial",
-                      "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 439,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 22246,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:06:51.854Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 439,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-7a32fc710c521b497fe8",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 528,
-              "column": 3
-            },
-            {
-              "title": "UTCID02 [N] Latest code after requesting a new code",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [
-                    {
-                      "type": "serial",
-                      "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 439,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 18120,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:07:14.140Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 439,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-04eedc4dedc6dfbe92c3",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 545,
-              "column": 3
-            }
-          ]
-        },
-        {
-          "title": "TC-WF01-F03 MFA enrollment",
-          "file": "REPORT5-WF01-registration.spec.ts",
-          "line": 557,
-          "column": 6,
-          "specs": [
-            {
-              "title": "UTCID02 [B] Code from the previous 30-second window",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [
-                    {
-                      "type": "serial",
-                      "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 557,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 33927,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:07:33.221Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 557,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-df7b3d2cc2f2aa881460",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 586,
-              "column": 3
-            },
-            {
-              "title": "UTCID03 [A] Empty code",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [
-                    {
-                      "type": "serial",
-                      "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 557,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 15283,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:08:07.420Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 557,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-31a801513296b15331df",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 597,
-              "column": 3
-            },
-            {
-              "title": "UTCID04 [B] 5-digit code",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [
-                    {
-                      "type": "serial",
-                      "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 557,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 6911,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:08:22.745Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 557,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-a6554c8a970aaf15706e",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 607,
-              "column": 3
-            },
-            {
-              "title": "UTCID05 [A] Wrong code",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [
-                    {
-                      "type": "serial",
-                      "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 557,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 8871,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:08:29.688Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 557,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-72831d76c8cba8916cec",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 617,
-              "column": 3
-            },
-            {
-              "title": "UTCID06 [B] Code older than 2 minutes",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [
-                    {
-                      "type": "serial",
-                      "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 557,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 8887,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:08:38.591Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 557,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-a38d45089d0bb8f8a3fa",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 629,
-              "column": 3
-            },
-            {
-              "title": "UTCID01 [N] Current code",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [
-                    {
-                      "type": "serial",
-                      "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 557,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 10434,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:08:47.519Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 557,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-e877eb99f2b6a8c5d129",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 638,
-              "column": 3
-            },
-            {
-              "title": "UTCID07 [N] I have saved my recovery codes",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [
-                    {
-                      "type": "serial",
-                      "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 557,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 6632,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:08:57.989Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 557,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-36a55ae1bfd0d8b72927",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 646,
-              "column": 3
-            },
-            {
-              "title": "UTCID08 [N] Continue to subscription plans",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [
-                    {
-                      "type": "serial",
-                      "location": {
-                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                        "line": 557,
-                        "column": 6
-                      }
-                    }
-                  ],
-                  "expectedStatus": "passed",
-                  "projectId": "report5-chrome",
-                  "projectName": "report5-chrome",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 6639,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-30T16:09:04.655Z",
-                      "annotations": [
-                        {
-                          "type": "serial",
-                          "location": {
-                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-registration.spec.ts",
-                            "line": 557,
-                            "column": 6
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e727eacc42676be3ccf5-b73b79812154e7f4c1e3",
-              "file": "REPORT5-WF01-registration.spec.ts",
-              "line": 659,
+              "id": "0de2c7d77f3cb7ebfe08-a93026b508e38aa04dc4",
+              "file": "EVIDENCE-WF01-subscription-selection.spec.ts",
+              "line": 135,
               "column": 3
             }
           ]
@@ -1221,9 +414,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-30T16:02:47.237Z",
-    "duration": 385853.127,
-    "expected": 25,
+    "startTime": "2026-12-02T17:11:43.181Z",
+    "duration": 187871.789,
+    "expected": 6,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

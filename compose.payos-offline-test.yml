@@ -1,0 +1,14 @@
+# Offline payOS for evidence runs on the isolated registration-test stack.
+# Synthetic credentials make payOS count as configured, so payment orders are created as in production.
+# api-merchant.payos.vn resolves to the container itself, so no request ever reaches the real payOS service.
+# The synthetic checksum key lets tests sign webhooks the same way payOS does.
+services:
+  api:
+    environment:
+      PAYOS_ENABLED: "true"
+      PAYOS_CLIENT_ID: offline-evidence-client
+      PAYOS_API_KEY: offline-evidence-api-key
+      PAYOS_CHECKSUM_KEY: offline-evidence-checksum-key
+      SUBSCRIPTION_PUBLIC_URL: http://127.0.0.1:8089
+    extra_hosts:
+      - "api-merchant.payos.vn:127.0.0.1"
