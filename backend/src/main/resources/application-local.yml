@@ -22,6 +22,9 @@ catalog:
     active: ${CATALOG_LOCAL_ACTOR_ACTIVE:true}
     role: ${CATALOG_LOCAL_ACTOR_ROLE:EMPLOYEE}
 
+rq2-benchmark:
+  seed-enabled: ${RQ2_BENCHMARK_SEED_ENABLED:true}
+
 learning:
   target-selection:
     local-dependencies:

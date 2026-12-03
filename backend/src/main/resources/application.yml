@@ -79,6 +79,9 @@ management:
   endpoint:
     health:
       show-details: never
+rq2-benchmark:
+  # RQ2 latency benchmark subgraph (~16k nodes / ~650k relationships) is local-only.
+  seed-enabled: ${RQ2_BENCHMARK_SEED_ENABLED:false}
 learning:
   assets:
     endpoint: ${LEARNING_ASSETS_ENDPOINT:http://localhost:28190}

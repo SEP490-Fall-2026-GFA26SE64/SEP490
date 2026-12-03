@@ -19,6 +19,8 @@ x-backend-environment: &backend-environment
   TARGET_SELECTION_LOCAL_ASSESSMENT_IN_PROGRESS: "false"
   SPRING_FLYWAY_LOCATIONS: classpath:db/workspace-migration
   CATALOG_SEED_ENABLED: "false"
+  # RQ2 benchmark graph data is local-only; never seed it into the deployed Neo4j.
+  RQ2_BENCHMARK_SEED_ENABLED: "false"
   WORKSPACE_DEVELOPMENT_RULE_SEED_ONLY: "true"
   ASSESSMENT_BASELINE_LEGACYAUTHORING_ENABLED: "false"
   BASELINE_ANSWER_REVIEW_ENABLED: "false"

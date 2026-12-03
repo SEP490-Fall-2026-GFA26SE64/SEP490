@@ -14,6 +14,7 @@ import org.neo4j.driver.Session;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
@@ -33,11 +34,14 @@ public class PlatformGraphBenchmarkService {
 
     private final ObjectProvider<Driver> driverProvider;
     private final ObjectMapper objectMapper;
+    private final boolean seedEnabled;
     private volatile Driver benchmarkDriver;
 
-    public PlatformGraphBenchmarkService(ObjectProvider<Driver> driverProvider, ObjectMapper objectMapper) {
+    public PlatformGraphBenchmarkService(ObjectProvider<Driver> driverProvider, ObjectMapper objectMapper,
+                                         @Value("${rq2-benchmark.seed-enabled:false}") boolean seedEnabled) {
         this.driverProvider = driverProvider;
         this.objectMapper = objectMapper;
+        this.seedEnabled = seedEnabled;
     }
 
     private synchronized Driver acquireDriver() {
@@ -281,6 +285,10 @@ public class PlatformGraphBenchmarkService {
         if (isIsolatedMode && Set.of("1K", "5K", "10K").stream()
                 .filter(other -> isolatedUri.equals(System.getenv("RQ2_NEO4J_URI_" + other))).count() != 1) {
             throw new IllegalStateException("RQ2 graph endpoints must be distinct");
+        }
+        if (!isIsolatedMode && !seedEnabled) {
+            throw new IllegalStateException("RQ2 benchmark data is local-only; set RQ2_BENCHMARK_SEED_ENABLED=true or configure "
+                    + environmentKey + " to an isolated Neo4j instance.");
         }
 
         String version = "5.26.31 Community";

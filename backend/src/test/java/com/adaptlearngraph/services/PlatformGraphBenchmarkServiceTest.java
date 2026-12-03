@@ -20,7 +20,7 @@ class PlatformGraphBenchmarkServiceTest {
 
     private PlatformGraphBenchmarkService createService() {
         StaticListableBeanFactory beanFactory = new StaticListableBeanFactory();
-        return new PlatformGraphBenchmarkService(beanFactory.getBeanProvider(Driver.class), new ObjectMapper());
+        return new PlatformGraphBenchmarkService(beanFactory.getBeanProvider(Driver.class), new ObjectMapper(), true);
     }
 
     @Test
