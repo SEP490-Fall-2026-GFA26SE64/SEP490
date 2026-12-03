@@ -10,6 +10,7 @@ import com.adaptlearngraph.exception.DuplicateTargetRoleException;
 import com.adaptlearngraph.repository.TargetRoleRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -297,6 +298,160 @@ class TargetRoleServiceTest {
                 new UpdateTargetRoleCommand("org-1", role.getId(), role.getName(), null, role.getDescription(),
                         null, RoleStatus.SUBMITTED, "1.0", "[]", "")).orElseThrow();
         org.junit.jupiter.api.Assertions.assertNull(cleared.getRejectionReason());
+    }
+
+    @Nested
+    @DisplayName("Report 5 — UT-WF02-F10: TargetRoleService.createTargetRole")
+    class UtWf02F10CreateTargetRole {
+        @Test
+        void utcid01_createsValidTargetRole() {
+            TargetRole r = service.createTargetRole(new CreateTargetRoleCommand(
+                    "org-1", "SEC-APP", "Application Security Specialist", "expert-david",
+                    "Application security engineering role", List.of(), "1.0", RoleStatus.DRAFT, "[]"));
+            assertEquals("SEC-APP", r.getCode());
+            assertEquals("1.0", r.getVersion());
+        }
+
+        @Test
+        void utcid02_rejectsDuplicateRoleCode() {
+            service.createTargetRole(new CreateTargetRoleCommand("org-1", "SEC-APP", "Existing", "Valid desc"));
+            DuplicateTargetRoleException ex = assertThrows(DuplicateTargetRoleException.class,
+                    () -> service.createTargetRole(new CreateTargetRoleCommand("org-1", "SEC-APP", "Application Security Specialist", "Valid desc")));
+            assertEquals("Target role with code 'SEC-APP' already exists in organization 'org-1'", ex.getMessage());
+        }
+
+        @Test
+        void utcid03_blankTitleThrowsIllegalArgument() {
+            IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                    () -> service.createTargetRole(new CreateTargetRoleCommand("org-1", "SEC-APP", "", "Valid desc")));
+            assertEquals("Role title must be between 2 and 128 characters.", ex.getMessage());
+        }
+
+        @Test
+        void utcid04_and_utcid05_and_utcid07_acceptsSingleLevelNullExpertAndMinTitle() {
+            TargetRole r4 = service.createTargetRole(new CreateTargetRoleCommand(
+                    "org-1", "SEC-APP-4", "Application Security Specialist", "", "expert-david",
+                    "Valid desc", List.of(), "1.0", RoleStatus.DRAFT, "[]", List.of("Solo Lead"), "{}", List.of(), java.util.Map.of()));
+            assertEquals(1, r4.getLevels().size());
+
+            TargetRole r5 = service.createTargetRole(new CreateTargetRoleCommand(
+                    "org-1", "SEC-APP-5", "Application Security Specialist", null, "Valid desc", List.of(), "1.0", RoleStatus.DRAFT, "[]"));
+            assertNotNull(r5.getId());
+
+            TargetRole r7 = service.createTargetRole(new CreateTargetRoleCommand("org-1", "SEC-APP-7", "AI", "Valid desc"));
+            assertEquals("AI", r7.getName());
+        }
+
+        @Test
+        void utcid06_blankCodeThrowsIllegalArgument() {
+            IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                    () -> service.createTargetRole(new CreateTargetRoleCommand("org-1", "", "Application Security Specialist", "Valid desc")));
+            assertEquals("code cannot be blank", ex.getMessage());
+        }
+    }
+
+    @Nested
+    @DisplayName("Report 5 — UT-WF02-F11: TargetRoleService.updateTargetRole")
+    class UtWf02F11UpdateTargetRole {
+        private TargetRole existing;
+
+        @BeforeEach
+        void seed() {
+            existing = service.createTargetRole(new CreateTargetRoleCommand("org-1", "SEC-APP", "Initial Role", "Initial desc"));
+        }
+
+        @Test
+        void utcid01_updatesExistingRole() {
+            Optional<TargetRole> updated = service.updateTargetRole(new UpdateTargetRoleCommand(
+                    "org-1", existing.getId(), "Application Security Specialist", "expert-david", "Updated desc"));
+            org.junit.jupiter.api.Assertions.assertTrue(updated.isPresent());
+            assertEquals("Application Security Specialist", updated.get().getName());
+        }
+
+        @Test
+        void utcid02_missingRoleReturnsEmpty() {
+            Optional<TargetRole> updated = service.updateTargetRole(new UpdateTargetRoleCommand(
+                    "org-1", TargetRoleId.fromString("role-nonexistent"), "Application Security Specialist", "expert-david", "Updated desc"));
+            org.junit.jupiter.api.Assertions.assertTrue(updated.isEmpty());
+        }
+
+        @Test
+        void utcid03_blankTitleThrowsIllegalArgument() {
+            IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                    () -> service.updateTargetRole(new UpdateTargetRoleCommand(
+                            "org-1", existing.getId(), "", "expert-david", "Updated desc")));
+            assertEquals("Role title must be between 2 and 128 characters.", ex.getMessage());
+        }
+
+        @Test
+        void utcid04_05_07_acceptsSingleLevelNullExpertAndMinTitle() {
+            Optional<TargetRole> u4 = service.updateTargetRole(new UpdateTargetRoleCommand(
+                    "org-1", existing.getId(), "Application Security Specialist", "expert-david", "Updated desc"));
+            org.junit.jupiter.api.Assertions.assertTrue(u4.isPresent());
+
+            Optional<TargetRole> u5 = service.updateTargetRole(new UpdateTargetRoleCommand(
+                    "org-1", existing.getId(), "Application Security Specialist", null, "Updated desc"));
+            org.junit.jupiter.api.Assertions.assertTrue(u5.isPresent());
+
+            Optional<TargetRole> u7 = service.updateTargetRole(new UpdateTargetRoleCommand(
+                    "org-1", existing.getId(), "AI", "expert-david", "Updated desc"));
+            assertEquals("AI", u7.orElseThrow().getName());
+        }
+
+        @Test
+        void utcid06_shortDescriptionThrowsIllegalArgument() {
+            IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                    () -> service.updateTargetRole(new UpdateTargetRoleCommand(
+                            "org-1", existing.getId(), "Application Security Specialist", "expert-david", "x")));
+            assertEquals("Role description must be between 2 and 128 characters.", ex.getMessage());
+        }
+    }
+
+    @Nested
+    @DisplayName("Report 5 — UT-WF02-F13: TargetRoleService.updateTargetRole (Revision Feedback)")
+    class UtWf02F13RevisionFeedback {
+        private TargetRole submitted;
+
+        @BeforeEach
+        void seed() {
+            submitted = service.createTargetRole(new CreateTargetRoleCommand(
+                    "org-1", "DEVOPS-ENG", "DevOps Engineer", "expert-1", "Valid desc",
+                    List.of(), "1.0", RoleStatus.SUBMITTED, "[]"));
+        }
+
+        @Test
+        void utcid01_03_04_acceptsValidAndBoundaryFeedback() {
+            TargetRole r1 = service.updateTargetRole(new UpdateTargetRoleCommand(
+                    "org-1", submitted.getId(), submitted.getName(), "expert-1", submitted.getDescription(),
+                    null, RoleStatus.REJECTED, "1.0", "[]", "Please add Docker containerization skill to Level 2 requirements.")).orElseThrow();
+            assertEquals(RoleStatus.REJECTED, r1.getStatus());
+
+            TargetRole r3 = service.updateTargetRole(new UpdateTargetRoleCommand(
+                    "org-1", submitted.getId(), submitted.getName(), "expert-1", submitted.getDescription(),
+                    null, RoleStatus.REJECTED, "1.0", "[]", "No")).orElseThrow();
+            assertEquals("No", r3.getRejectionReason());
+
+            String exact500 = "f".repeat(500);
+            TargetRole r4 = service.updateTargetRole(new UpdateTargetRoleCommand(
+                    "org-1", submitted.getId(), submitted.getName(), "expert-1", submitted.getDescription(),
+                    null, RoleStatus.REJECTED, "1.0", "[]", exact500)).orElseThrow();
+            assertEquals(500, r4.getRejectionReason().length());
+        }
+
+        @Test
+        void utcid02_and_utcid05_rejectsBelow2AndAbove500Chars() {
+            IllegalArgumentException ex2 = assertThrows(IllegalArgumentException.class,
+                    () -> service.updateTargetRole(new UpdateTargetRoleCommand(
+                            "org-1", submitted.getId(), submitted.getName(), "expert-1", submitted.getDescription(),
+                            null, RoleStatus.REJECTED, "1.0", "[]", "x")));
+            assertEquals("Revision feedback must be between 2 and 500 characters.", ex2.getMessage());
+
+            IllegalArgumentException ex5 = assertThrows(IllegalArgumentException.class,
+                    () -> service.updateTargetRole(new UpdateTargetRoleCommand(
+                            "org-1", submitted.getId(), submitted.getName(), "expert-1", submitted.getDescription(),
+                            null, RoleStatus.REJECTED, "1.0", "[]", "f".repeat(501))));
+            assertEquals("Revision feedback must be between 2 and 500 characters.", ex5.getMessage());
+        }
     }
 
     private static class InMemoryTargetRoleRepository implements TargetRoleRepository {

@@ -10,6 +10,7 @@ import com.adaptlearngraph.entities.domain.SkillStatus;
 import com.adaptlearngraph.entities.domain.TargetRoleGraph;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
@@ -135,6 +136,164 @@ class PrerequisiteServiceTest {
         assertEquals(1, result.get().prerequisites().size());
     }
 
+    @Nested
+    @DisplayName("Report 5 — UT-WF02-F09: PrerequisiteService.createPrerequisite")
+    class UtWf02F09CreatePrerequisite {
+        @Test
+        void utcid01_and_utcid08_createsValidDirectedPrerequisite() {
+            PrerequisiteEdge e1 = service.createPrerequisite(
+                    new CreatePrerequisiteCommand("org-1", "MS-DOCKER", "MS-SPRING-WEB", null, null, SkillStatus.ACTIVE));
+            assertEquals("MS-DOCKER", e1.sourceSkillId());
+            assertEquals("MS-SPRING-WEB", e1.targetSkillId());
+
+            prerequisiteRepository.edges.clear();
+            PrerequisiteEdge e8 = service.createPrerequisite(
+                    new CreatePrerequisiteCommand("org-1", "MS-SPRING-WEB", "MS-DOCKER", null, null, SkillStatus.ACTIVE));
+            assertEquals("MS-SPRING-WEB", e8.sourceSkillId());
+            assertEquals("MS-DOCKER", e8.targetSkillId());
+        }
+
+        @Test
+        void utcid02_rejectsCycle() {
+            service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "MS-DOCKER", "MS-SPRING-WEB", null, null, SkillStatus.ACTIVE));
+            PrerequisiteCycleException ex = assertThrows(PrerequisiteCycleException.class,
+                    () -> service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "MS-SPRING-WEB", "MS-DOCKER", null, null, SkillStatus.ACTIVE)));
+            assertEquals("This prerequisite creates a cycle", ex.getMessage());
+        }
+
+        @Test
+        void utcid03_and_utcid04_rejectsSelfLoop() {
+            IllegalArgumentException ex3 = assertThrows(IllegalArgumentException.class,
+                    () -> service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "MS-DOCKER", "MS-DOCKER", null, null, SkillStatus.ACTIVE)));
+            assertEquals("Self-referencing prerequisite is not allowed: a micro-skill cannot be a prerequisite of itself.", ex3.getMessage());
+
+            IllegalArgumentException ex4 = assertThrows(IllegalArgumentException.class,
+                    () -> service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "MS-SPRING-WEB", "MS-SPRING-WEB", null, null, SkillStatus.ACTIVE)));
+            assertEquals("Self-referencing prerequisite is not allowed: a micro-skill cannot be a prerequisite of itself.", ex4.getMessage());
+        }
+
+        @Test
+        void utcid05_and_utcid06_rejectsBlankSourceOrTargetSkill() {
+            assertThrows(IllegalArgumentException.class,
+                    () -> service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "", "MS-SPRING-WEB", null, null, SkillStatus.ACTIVE)));
+            assertThrows(IllegalArgumentException.class,
+                    () -> service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "MS-DOCKER", "", null, null, SkillStatus.ACTIVE)));
+        }
+
+        @Test
+        void utcid07_rejectsDuplicatePrerequisiteEdge() {
+            service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "MS-DOCKER", "MS-SPRING-WEB", null, null, SkillStatus.ACTIVE));
+            IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                    () -> service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "MS-DOCKER", "MS-SPRING-WEB", null, null, SkillStatus.ACTIVE)));
+            assertEquals("Duplicate prerequisite relationship", ex.getMessage());
+        }
+    }
+
+    @Nested
+    @DisplayName("Report 5 — UT-WF02-F18: PrerequisiteService.getTargetRoleGraph")
+    class UtWf02F18GetTargetRoleGraph {
+        @Test
+        void utcid01_returnsGraphWithSkillsAndPrerequisites() {
+            targetRoleGraphPort.graphsByTenantAndRole.put("org-1:role-pub-1", new TargetRoleGraph(
+                    "role-pub-1", "DEVOPS-ENG", "DevOps Engineer", "ENGINEERING", "PUBLISHED",
+                    List.of(new RoleGraphSkill("ms-a", "MS-A", "Skill A", 0.8, SkillStatus.ACTIVE)),
+                    List.of(new PrerequisiteEdge("ms-a", "MS-A", "Skill A", "ms-b", "MS-B", "Skill B", 0.6, SkillStatus.ACTIVE, Instant.now(), Instant.now()))));
+            Optional<TargetRoleGraph> result = service.getTargetRoleGraph("org-1", "role-pub-1");
+            assertTrue(result.isPresent());
+            assertEquals(1, result.get().requiredSkills().size());
+            assertEquals(1, result.get().prerequisites().size());
+        }
+
+        @Test
+        void utcid02_and_utcid03_returnsGraphWithEmptyPrereqsOrEmptySkills() {
+            targetRoleGraphPort.graphsByTenantAndRole.put("org-1:role-no-prereq", new TargetRoleGraph(
+                    "role-no-prereq", "R2", "Role 2", "ENG", "PUBLISHED",
+                    List.of(new RoleGraphSkill("ms-a", "MS-A", "Skill A", 0.8, SkillStatus.ACTIVE)), List.of()));
+            targetRoleGraphPort.graphsByTenantAndRole.put("org-1:role-empty", new TargetRoleGraph(
+                    "role-empty", "R3", "Role 3", "ENG", "PUBLISHED", List.of(), List.of()));
+
+            Optional<TargetRoleGraph> r2 = service.getTargetRoleGraph("org-1", "role-no-prereq");
+            assertTrue(r2.isPresent());
+            assertTrue(r2.get().prerequisites().isEmpty());
+
+            Optional<TargetRoleGraph> r3 = service.getTargetRoleGraph("org-1", "role-empty");
+            assertTrue(r3.isPresent());
+            assertTrue(r3.get().requiredSkills().isEmpty());
+        }
+
+        @Test
+        void utcid04_and_utcid05_returnsEmptyWhenMissingOrCrossTenant() {
+            targetRoleGraphPort.graphsByTenantAndRole.put("org-1:role-pub-1", new TargetRoleGraph(
+                    "role-pub-1", "DEVOPS-ENG", "DevOps Engineer", "ENG", "PUBLISHED", List.of(), List.of()));
+            assertTrue(service.getTargetRoleGraph("org-1", "role-nonexistent").isEmpty());
+            assertTrue(service.getTargetRoleGraph("org-other", "role-pub-1").isEmpty());
+        }
+
+        @Test
+        void utcid06_and_utcid07_nullOrganizationIdOrRoleIdThrowsNullPointer() {
+            NullPointerException ex6 = assertThrows(NullPointerException.class,
+                    () -> service.getTargetRoleGraph(null, "role-pub-1"));
+            assertEquals("organizationId cannot be null", ex6.getMessage());
+
+            NullPointerException ex7 = assertThrows(NullPointerException.class,
+                    () -> service.getTargetRoleGraph("org-1", null));
+            assertEquals("roleId cannot be null", ex7.getMessage());
+        }
+    }
+
+    @Nested
+    @DisplayName("Report 5 — UT-WF02-F19: PrerequisiteService.createPrerequisite (Explore Graph Direct Micro-Skill Linking)")
+    class UtWf02F19CreatePrerequisiteExploreGraph {
+        @Test
+        void utcid01_createsDirectSkillPrerequisiteWithoutKnowledgeLevels() {
+            PrerequisiteEdge e = service.createPrerequisite(
+                    new CreatePrerequisiteCommand("org-1", "ms-a", "ms-b", null, null, SkillStatus.ACTIVE));
+            assertEquals("ms-a", e.sourceSkillId());
+            assertEquals("ms-b", e.targetSkillId());
+            assertEquals(null, e.dependentKnowledgeLevel());
+            assertEquals(null, e.prerequisiteKnowledgeLevel());
+        }
+
+        @Test
+        void utcid02_chainsDirectSkillPrerequisiteInAcyclicGraph() {
+            service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "ms-a", "ms-b", null, null, SkillStatus.ACTIVE));
+            PrerequisiteEdge e = service.createPrerequisite(
+                    new CreatePrerequisiteCommand("org-1", "ms-b", "ms-c", null, null, SkillStatus.ACTIVE));
+            assertEquals("ms-b", e.sourceSkillId());
+            assertEquals("ms-c", e.targetSkillId());
+        }
+
+        @Test
+        void utcid03_rejectsCycle() {
+            service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "ms-b", "ms-a", null, null, SkillStatus.ACTIVE));
+            PrerequisiteCycleException ex = assertThrows(PrerequisiteCycleException.class,
+                    () -> service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "ms-a", "ms-b", null, null, SkillStatus.ACTIVE)));
+            assertEquals("This prerequisite creates a cycle", ex.getMessage());
+        }
+
+        @Test
+        void utcid04_rejectsSelfLoop() {
+            IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                    () -> service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "ms-a", "ms-a", null, null, SkillStatus.ACTIVE)));
+            assertEquals("Self-referencing prerequisite is not allowed: a micro-skill cannot be a prerequisite of itself.", ex.getMessage());
+        }
+
+        @Test
+        void utcid05_rejectsBlankOrMissingSkill() {
+            IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                    () -> service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "", "ms-b", null, null, SkillStatus.ACTIVE)));
+            assertEquals("Select an owned active approved skill", ex.getMessage());
+        }
+
+        @Test
+        void utcid06_rejectsDuplicateEdge() {
+            service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "ms-a", "ms-b", null, null, SkillStatus.ACTIVE));
+            IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                    () -> service.createPrerequisite(new CreatePrerequisiteCommand("org-1", "ms-a", "ms-b", null, null, SkillStatus.ACTIVE)));
+            assertEquals("Duplicate prerequisite relationship", ex.getMessage());
+        }
+    }
+
     private static class InMemoryPrerequisiteRepository implements PrerequisiteRepository {
         final List<PrerequisiteEdge> edges = new ArrayList<>();
 
@@ -180,8 +339,17 @@ class PrerequisiteServiceTest {
         public PrerequisiteEdge savePrerequisite(String organizationId, String sourceSkillId, String targetSkillId,
                 com.adaptlearngraph.entities.domain.KnowledgeLevel dependentLevel,
                 com.adaptlearngraph.entities.domain.KnowledgeLevel prerequisiteLevel, SkillStatus status) {
-            if (hasPath(organizationId, targetSkillId, sourceSkillId)) throw new PrerequisiteCycleException("Cycle");
-            deletePrerequisite(organizationId, sourceSkillId, targetSkillId);
+            if (sourceSkillId == null || sourceSkillId.isBlank() || targetSkillId == null || targetSkillId.isBlank()) {
+                throw new IllegalArgumentException("Select an owned active approved skill");
+            }
+            var existingPairs = edges.stream()
+                    .map(e -> new com.adaptlearngraph.entities.domain.PrerequisiteRules.Pair(
+                            e.sourceSkillId(), e.dependentKnowledgeLevel(), e.targetSkillId(), e.prerequisiteKnowledgeLevel()))
+                    .toList();
+            com.adaptlearngraph.entities.domain.PrerequisiteRules.assertAddition(
+                    existingPairs,
+                    new com.adaptlearngraph.entities.domain.PrerequisiteRules.Pair(
+                            sourceSkillId, dependentLevel, targetSkillId, prerequisiteLevel));
             var edge = new PrerequisiteEdge(sourceSkillId, sourceSkillId, sourceSkillId, targetSkillId, targetSkillId,
                     targetSkillId, 0, status, Instant.now(), Instant.now(), dependentLevel, prerequisiteLevel);
             edges.add(edge);
@@ -196,9 +364,13 @@ class PrerequisiteServiceTest {
 
     private static class InMemoryTargetRoleGraphPort implements TargetRoleGraphPort {
         TargetRoleGraph graph;
+        final java.util.Map<String, TargetRoleGraph> graphsByTenantAndRole = new java.util.HashMap<>();
 
         @Override
         public Optional<TargetRoleGraph> findTargetRoleGraph(String organizationId, String roleId) {
+            if (!graphsByTenantAndRole.isEmpty()) {
+                return Optional.ofNullable(graphsByTenantAndRole.get(organizationId + ":" + roleId));
+            }
             return Optional.ofNullable(graph);
         }
     }
