@@ -14,7 +14,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 class ModuleZipImportApiTest {
     @Test void downloadAdvertisesZipAndMultipartErrorsRetainReferenceAndRow()throws Exception {
-        var importer=mock(LearningImportUseCase.class);byte[] bytes={80,75,3,4};when(importer.template()).thenReturn(bytes);
+        var importer=mock(LearningImportUseCase.class);byte[] bytes={80,75,3,4};when(importer.template(any())).thenReturn(bytes);
         when(importer.preview(eq("module.zip"),eq(4L),any())).thenReturn(new LearningImportUseCase.Preview("preview",List.of(),List.of(new LearningImportUseCase.Problem("M1",3,"Missing lesson/example.docx")),List.of(),false));
         var app=new LearningContentApplicationService(mock(LearningContentService.class),mock(ModuleAuthoringPort.class),mock(LearningAssetPort.class),importer,ModelMapperFactory.create(List.of(new ModuleAuthoringMappings(),new LearningContentMappings())));
         var mvc=MockMvcBuilders.standaloneSetup(new LearningContentController(app)).build();
@@ -23,7 +23,7 @@ class ModuleZipImportApiTest {
         mvc.perform(multipart("/api/v1/module-management/imports").file(new MockMultipartFile("file","module.zip","application/zip",bytes)))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.errors[0].moduleId").value("M1")).andExpect(jsonPath("$.errors[0].row").value(3));
         verify(importer).preview(eq("module.zip"),eq(4L),any());
-        when(importer.template()).thenThrow(new ModuleAuthoringService.Failure(403,"Expert import required"));
+        when(importer.template(any())).thenThrow(new ModuleAuthoringService.Failure(403,"Expert import required"));
         mvc.perform(get("/api/v1/module-management/imports/template")).andExpect(status().isForbidden());
     }
 }

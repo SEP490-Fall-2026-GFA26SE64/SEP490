@@ -6,6 +6,8 @@ test.setTimeout(120000)
 
 async function ensureBenchmarkRouteReady(page: Page, targetPath: string) {
   await page.goto(process.env.RQ3_REVIEW_PAGE ?? targetPath)
+  // The SPA redirects to /login asynchronously; wait for either the login form or the page tabs.
+  await page.locator('#workspace-email').or(page.getByRole('tablist')).first().waitFor({ timeout: 120000 })
   if (page.url().includes('/login')) {
     await page.locator('#workspace-email').fill('platform.admin@adaptlearngraph.com')
     await page.locator('#workspace-password').fill('Platform-Admin-490!')
@@ -46,12 +48,13 @@ test.describe('Experiment 3 (RQ3) Adaptive Pathway Efficiency Benchmark Page', (
     await expect(page.getByText('0.6128').first()).toBeVisible()
     await expect(page.getByText('0.5701').first()).toBeVisible()
 
-    // 2. Click the reload button (it reloads saved results, not a new simulation) and verify the load badge
+    // 2. The run bar replays the saved run (never a new simulation); all learners keeps the registered aggregate.
+    await expect(page.getByTestId('rq3-run-config')).toContainText('không có mô phỏng mới nào được chạy')
     const runBtn = page.getByTestId('rq3-run-button')
     await expect(runBtn).toBeEnabled()
+    await expect(runBtn).toHaveText(/Chạy mô phỏng/)
     await runBtn.click()
-    await expect(runBtn).toHaveText(/Tải lại kết quả đã lưu|Reload saved results/)
-    await expect(page.getByText(/lần tải #2|load #2/i)).toBeVisible()
+    await expect(page.getByTestId('rq3-checkpoint-table')).toBeVisible()
 
     // Exports carry a timestamp so repeated demo downloads never overwrite each other.
     const jsonDownload = page.waitForEvent('download')
@@ -92,5 +95,46 @@ test.describe('Experiment 3 (RQ3) Adaptive Pathway Efficiency Benchmark Page', (
 
     expect(browserErrors).toEqual([])
     expect(failedFixtureRequests).toEqual([])
+  })
+
+  test('replays one learner step by step for budget 40 and until completion, with three policy lanes', async ({ page }, testInfo) => {
+    const browserErrors: string[] = []
+    page.on('pageerror', (error) => browserErrors.push(error.message))
+    await ensureBenchmarkRouteReady(page, '/platform-admin/rq3-benchmark')
+    await expect(page.getByTestId('rq3-run-config')).toBeVisible()
+
+    // Pick learner SYN-76155D6F7B2C, replicate 1, budget 40, then run.
+    await page.getByRole('combobox', { name: 'Học viên' }).click()
+    await page.getByRole('option', { name: /SYN-76155D6F7B2C/ }).click()
+    await page.getByTestId('rq3-run-button').click()
+    const replay = page.getByTestId('rq3-learner-replay')
+    await expect(replay).toBeVisible()
+    for (const lane of ['S0', 'A0', 'S1']) await expect(page.getByTestId(`rq3-lane-${lane}`)).toBeVisible()
+    await expect(page.getByTestId('rq3-replay-chart')).toBeVisible()
+
+    // Step once, then jump to the end: the cursor never passes 40 in budget mode and every lane stops.
+    await page.getByTestId('rq3-replay-play').click() // pause the auto-play
+    await page.getByTestId('rq3-replay-end').click()
+    await expect(page.getByTestId('rq3-replay-cursor')).toHaveText(/^(\d+) \/ \1 đơn vị$/)
+    const horizon = Number((await page.getByTestId('rq3-replay-cursor').textContent())!.split(' ')[0])
+    expect(horizon).toBeLessThanOrEqual(40)
+    for (const lane of ['S0', 'A0', 'S1']) await expect(page.getByTestId(`rq3-lane-${lane}`).getByText(/^Dừng: /)).toBeVisible()
+    await expect(page.getByTestId('rq3-lane-A0').getByText(/^Học: /).first()).toBeVisible()
+    await page.screenshot({ path: testInfo.outputPath('rq3-replay-budget40.png'), fullPage: true })
+
+    // Same learner until completion: every lane ends with the pathway released.
+    await page.getByRole('combobox', { name: 'Chế độ chạy' }).click()
+    await page.getByRole('option', { name: /Chạy tới khi hoàn thành/ }).click()
+    await page.getByTestId('rq3-run-button').click()
+    await page.getByTestId('rq3-replay-end').click()
+    for (const lane of ['S0', 'A0', 'S1']) await expect(page.getByTestId(`rq3-lane-${lane}`).getByText('Dừng: hoàn tất lộ trình')).toBeVisible()
+
+    // All learners until completion shows the runner's completion summary.
+    await page.getByRole('combobox', { name: 'Học viên' }).click()
+    await page.getByRole('option', { name: /Tất cả 100 học viên/ }).click()
+    await page.getByTestId('rq3-run-button').click()
+    await expect(page.getByTestId('rq3-completion-summary')).toContainText('3000/3000')
+    await page.screenshot({ path: testInfo.outputPath('rq3-completion-summary.png'), fullPage: true })
+    expect(browserErrors).toEqual([])
   })
 })

@@ -1,6 +1,125 @@
 # Experiment 1 Recommendation relevance
 
-Protocol version 0.2, updated 25 November 2026. **Status: shortlist-agreement evaluation executed and reproduced on the 50 held-out Application Developer profiles against the 72-module catalog and the consensus priority shortlist ([RQ1_Golden_Set_50_Dong_Thuan.xlsx](RQ1_Golden_Set_50_Dong_Thuan.xlsx)). Rerun `results/rq1/20261125-rerun/` uses the same engine as `/platform-admin/rq1-benchmark`. The full-catalog graded evaluation (HR/Precision/Recall/nDCG against 0/1/2 labels) has not run, because no complete expert labels exist yet.**
+Protocol version 0.3, 3 December 2026. Version 0.3 replaces the design of v0.2 where they conflict. The v0.2 text below is kept as history.
+
+## Protocol 0.3 (current)
+
+**Status:** scored on 2026-12-03 from one reviewer's form (`results/rq1/20261203-v03/report.json`). Preliminary until the open items under "Results" are closed.
+
+**Why v0.2 changed**
+1. G0 was not a traversal. It scored exact bindings 1/0 and broke ties by hash. It also padded short lists with random modules. The product pathway recommends ordered steps instead.
+2. The reference was circular. The v0.2 shortlist reviewers saw the learning needs as `SKILL|LEVEL` codes, which are the same keys G0 matched.
+3. In catalog v0.1, module outcomes copied the skill outcome sentences, which made text matching a copy test.
+
+**Fixed inputs**
+- The 50 held-out profiles (`gold50-profiles.jsonl`).
+- Catalog v0.2 ([application-developer-v0.2](data/rq1/application-developer-v0.2/README.md)). It keeps the same ids and bindings, rewrites the module text in independent wording, and adds a traceability matrix.
+- All methods receive the same learning needs. These are derived once, deterministically, from role requirements minus official evidence and baseline exemptions.
+
+**Methods**
+
+| Id | Method | Top 5 unit |
+|---|---|---|
+| G | Product pathway. Needs are ordered by the prerequisite/topological order; each step is one skill–knowledge pair with every TEACHES module as interchangeable alternatives. | First five steps. A shorter pathway is not padded. |
+| G0 | Exact-binding ablation (v0.2 G0) | Five modules |
+| C | TF-IDF content-based filtering. One query per need (skill name, definition, target outcomes, level); module score is the maximum cosine over the needs. It uses no bindings, edges or labels. | Five modules |
+| R | Seeded random order (sanity check) | Five modules |
+
+Seed `rq1-v03-20261203`. Engine: `frontend/src/features/platform-admin/rq1PanelEngine.ts`, shared by the page tab "RQ1 v0.3" and `tools/rq1_v03.mjs`.
+
+**Reference: internal evaluation panel (blind pooled judging)**
+- Each profile's pool is the union of the four methods' Top 5 modules (10–17 cards; 645 in total). Cards are shuffled with a seed and coded `P01…` per profile.
+- The panel sees the role level, counts of achieved and exempt requirements, and the needs `N1…`, given as skill names, levels and outcome text without codes.
+- The panel does not see module ids, skill codes, bindings, method names, ranks or scores.
+- Rubric:
+  - 2 = directly serves a current need.
+  - 1 = supporting.
+  - 0 = not suitable.
+- Grade 2 must name the need code(s) it serves. Cards outside the pool are unjudged, not 0.
+- The panel is made of project members. Members who built the catalog or the algorithm should not grade. If they do, this is disclosed. A second reviewer is used for linear-weighted κ, and a third member adjudicates disagreements. The final form records the adjudicated grades.
+
+**Metrics** (per profile, then mean)
+- **HR@5** (registered primary): 1 if at least one Top 5 unit is relevant.
+- **Unit relevance for G steps:**
+  - Lenient: at least one alternative is grade 2.
+  - Strict: every alternative is grade 2.
+  - Each is reported separately.
+- **P@5:** relevant units / 5. Missing units count as non-relevant.
+- **Need coverage@5:** share of the profile's needs that are covered by a grade-2 card in the Top 5 tagged with that need.
+- **nDCG@5:** linear gain. For a G step the gain is the maximum grade among its alternatives. The ideal ranking comes from the judged pool. Not applicable when the ideal DCG is 0.
+- **Paired analysis:** G−C, G−G0 and G−R; 10,000 seeded bootstrap resamples of profiles, 95% percentile interval; wins/ties/losses on need coverage.
+- **Strata:** pathway ≤5 vs >5 steps (15/50 have >5), and Junior/Middle/Senior.
+
+**Known limitations to report**
+- HR@5 for G is expected to saturate: the catalog is mostly one module per skill–knowledge pair and G recommends all alternatives. Precision, strict hits, need coverage and the >5-step stratum carry the comparison.
+- The panel is internal, not independent experts.
+- There is one role.
+- The catalog was not independently reviewed before the run.
+- The v0.2 shortlist-agreement result (48/50 vs 41/50) is exploratory only.
+
+**Commands**
+```sh
+node documents/research/tools/rq1_v03.mjs form 20261203-v03                       # already run
+node documents/research/tools/rq1_v03.mjs score 20261203-v03 <final.xlsx> [reviewer2.xlsx]
+```
+
+---
+
+### Results (run 20261203-v03, one reviewer, preliminary)
+
+**Inputs.** 645/645 pool cards graded by reviewer `UE-01`:
+- grades: 472 × 0, 159 × 1, 14 × 2;
+- grade-2 cards occur in 12/50 profiles;
+- there is no second form, so κ was not computed;
+- open items:
+  - the reviewer's involvement in building the catalog or algorithm is recorded as "Không xác định" (unknown);
+  - the recorded grading date, 2026-12-02, is earlier than the form's issue date of 2026-12-03 and needs correcting by the reviewer.
+
+**Registered analysis** (a unit is relevant when it has grade 2; `report.json`):
+
+| Method | HR@5 | P@5 | Need coverage@5 | nDCG@5 (12 profiles with a grade-2 card) |
+|---|---|---|---|---|
+| G (pathway steps) | 0.22 | 0.044 | 0.049 | 0.740 |
+| G0 (exact match) | 0.18 | 0.040 | 0.047 | 0.659 |
+| C (TF-IDF) | 0.24 | 0.056 | 0.057 | 0.893 |
+| R (random) | 0.04 | 0.008 | 0.013 | 0.106 |
+
+For G, the strict step hit equals the lenient one on this run. 39 of the 171 G steps in Top 5 offer alternatives, but none of them made the difference between a hit and a miss.
+
+| Paired difference (bootstrap 95% CI) | HR@5 | Need coverage@5 | Wins / ties / losses |
+|---|---|---|---|
+| G − C | −0.02 [−0.06, 0.00] | −0.009 [−0.020, 0.000] | 0 / 47 / 3 |
+| G − G0 | +0.04 [0.00, 0.10] | +0.002 [−0.006, 0.010] | 2 / 47 / 1 |
+| G − R | +0.18 [0.08, 0.30] | +0.036 [0.013, 0.064] | 9 / 41 / 0 |
+
+**Answer to RQ1 on this run.**
+- The graph pathway did not show higher Hit Rate@5 than content-based filtering: G − C = −0.02, CI [−0.06, 0.00].
+- Both methods beat random.
+- The results are limited by a ceiling: only 12 profiles had any grade-2 card, so no method could exceed HR@5 = 0.24.
+- Strata (`report.json`): G = C in the ≤5-step stratum (0.11 each); C is higher in the >5-step stratum (0.53 vs 0.47, n = 15).
+
+**Exploratory, decided after seeing the grades** (`posthoc.json`, `tools/rq1_v03_posthoc.mjs`):
+- With grade ≥ 1 counted as relevant, HR@5 is G 0.84, G0 0.86, C 0.88 and R 0.30.
+- P@5 is G 0.48 and C 0.52, with G − C = −0.044 [−0.080, −0.008].
+- Grades against the catalog bindings:
+  - Cards that TEACH a current need (same skill and level): 99 × 0, 134 × 1, 14 × 2.
+  - Cards for a need's skill at another level: 50 × 0, 24 × 1, 0 × 2.
+  - Unrelated cards: 323 × 0, 1 × 1, 0 × 2.
+- The reviewer rejected nearly all unrelated cards. However, they gave grade 2 to only 6% of cards that teach a current need. This points to a strict reading of "directly meets" and is the main reason the registered metric is near its floor.
+
+**Second reviewer (`second-reviewer.json`, `tools/rq1_v03_second.mjs`).**
+- Reviewer `UE-02` graded 645/645 cards: 184 × 0, 208 × 1, 253 × 2. The grading date and catalog-involvement fields are blank.
+- Agreement with `UE-01`: exact 0.34, linear-weighted κ = 0.18 (slight); 433 cards differ.
+- `UE-02` graded all 247 cards that TEACH a current need as 2, and in 247/253 grade-2 cards the need code equals the catalog binding. They also gave grade 1 to 136 unrelated cards.
+- `UE-02` alone:
+  - HR@5 = 1.00 for G, G0 and C, and 0.34 for R.
+  - G − C precision is +0.16 [0.10, 0.22] and need coverage is +0.13 [0.07, 0.18].
+  - Because these grades coincide with the bindings that G is built from, this comparison measures agreement with the catalog more than an independent judgment. It is valid only if `UE-02` did not build or know the bindings, which is not yet disclosed.
+- The two reviewers lead to opposite secondary conclusions. No final RQ1 result is claimed until a third person adjudicates the 433 disagreements (`adjudication/RQ1_v03_Phan_Xu.xlsx`).
+
+**Before reporting as final:** a second independent form for κ and adjudication; the reviewer's correct grading date and catalog-involvement disclosure.
+
+## Protocol 0.2 (history)
 
 ## Registered question
 

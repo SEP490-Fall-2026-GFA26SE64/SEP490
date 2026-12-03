@@ -1,0 +1,7052 @@
+{
+  "runId": "20261203-v03",
+  "reviewer": {
+    "id": "UE-01",
+    "reviewedOn": "46358"
+  },
+  "summary": {
+    "profileCount": 50,
+    "positiveProfileCount": 12,
+    "means": {
+      "G": {
+        "hit": 0.22,
+        "hitStrict": 0.22,
+        "precision": 0.044,
+        "precisionStrict": 0.044,
+        "needCoverage": 0.04857142857142857,
+        "ndcg": 0.7403427299241442
+      },
+      "G0": {
+        "hit": 0.18,
+        "hitStrict": 0.18,
+        "precision": 0.04,
+        "precisionStrict": 0.04,
+        "needCoverage": 0.04698412698412699,
+        "ndcg": 0.6587696086819482
+      },
+      "C": {
+        "hit": 0.24,
+        "hitStrict": 0.24,
+        "precision": 0.056000000000000015,
+        "precisionStrict": 0.056000000000000015,
+        "needCoverage": 0.057261904761904764,
+        "ndcg": 0.8925822250454742
+      },
+      "R": {
+        "hit": 0.04,
+        "hitStrict": 0.04,
+        "precision": 0.008,
+        "precisionStrict": 0.008,
+        "needCoverage": 0.012857142857142855,
+        "ndcg": 0.10631586885038286
+      }
+    },
+    "paired": {
+      "G-C": {
+        "hit": {
+          "mean": -0.02,
+          "low": -0.06,
+          "high": 0
+        },
+        "needCoverage": {
+          "mean": -0.008690476190476191,
+          "low": -0.019523809523809523,
+          "high": 0
+        },
+        "precision": {
+          "mean": -0.012000000000000002,
+          "low": -0.027999999999999997,
+          "high": 0
+        },
+        "wins": 0,
+        "ties": 47,
+        "losses": 3
+      },
+      "G-G0": {
+        "hit": {
+          "mean": 0.04,
+          "low": 0,
+          "high": 0.1
+        },
+        "needCoverage": {
+          "mean": 0.0015873015873015873,
+          "low": -0.006349206349206349,
+          "high": 0.00984126984126984
+        },
+        "precision": {
+          "mean": 0.004,
+          "low": -0.008,
+          "high": 0.02
+        },
+        "wins": 2,
+        "ties": 47,
+        "losses": 1
+      },
+      "G-R": {
+        "hit": {
+          "mean": 0.18,
+          "low": 0.08,
+          "high": 0.3
+        },
+        "needCoverage": {
+          "mean": 0.03571428571428571,
+          "low": 0.013492063492063493,
+          "high": 0.06396825396825397
+        },
+        "precision": {
+          "mean": 0.036,
+          "low": 0.016,
+          "high": 0.06000000000000001
+        },
+        "wins": 9,
+        "ties": 41,
+        "losses": 0
+      }
+    },
+    "byStratum": {
+      "STEPS_LE5": {
+        "n": 35,
+        "hit": {
+          "G": 0.11428571428571428,
+          "G0": 0.11428571428571428,
+          "C": 0.11428571428571428,
+          "R": 0.02857142857142857
+        },
+        "needCoverage": {
+          "G": 0.04285714285714286,
+          "G0": 0.04285714285714286,
+          "C": 0.04285714285714286,
+          "R": 0.014285714285714285
+        }
+      },
+      "STEPS_GT5": {
+        "n": 15,
+        "hit": {
+          "G": 0.4666666666666667,
+          "G0": 0.3333333333333333,
+          "C": 0.5333333333333333,
+          "R": 0.06666666666666667
+        },
+        "needCoverage": {
+          "G": 0.06190476190476189,
+          "G0": 0.0566137566137566,
+          "C": 0.09087301587301587,
+          "R": 0.009523809523809523
+        }
+      }
+    },
+    "byRoleLevel": {
+      "Junior": {
+        "n": 17,
+        "hit": {
+          "G": 0.23529411764705882,
+          "G0": 0.17647058823529413,
+          "C": 0.29411764705882354,
+          "R": 0
+        },
+        "needCoverage": {
+          "G": 0.059056956115779644,
+          "G0": 0.06092436974789915,
+          "C": 0.07481325863678805,
+          "R": 0
+        }
+      },
+      "Middle": {
+        "n": 17,
+        "hit": {
+          "G": 0.23529411764705882,
+          "G0": 0.23529411764705882,
+          "C": 0.23529411764705882,
+          "R": 0.11764705882352941
+        },
+        "needCoverage": {
+          "G": 0.05275443510737628,
+          "G0": 0.05275443510737628,
+          "C": 0.05275443510737628,
+          "R": 0.037815126050420166
+        }
+      },
+      "Senior": {
+        "n": 16,
+        "hit": {
+          "G": 0.1875,
+          "G0": 0.125,
+          "C": 0.1875,
+          "R": 0
+        },
+        "needCoverage": {
+          "G": 0.03298611111111111,
+          "G0": 0.026041666666666664,
+          "C": 0.043402777777777776,
+          "R": 0
+        }
+      }
+    },
+    "agreement": null
+  },
+  "perProfile": [
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        }
+      }
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 1,
+      "methods": {
+        "G": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.14285714285714285,
+          "ndcg": 0.4759162043663505
+        },
+        "G0": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.14285714285714285,
+          "ndcg": 0.7753926834409677
+        },
+        "C": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.14285714285714285,
+          "ndcg": 0.8558112355261802
+        },
+        "R": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.14285714285714285,
+          "ndcg": 0.25326335410655304
+        }
+      }
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 1,
+      "methods": {
+        "G": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.1111111111111111,
+          "ndcg": 0.5914489312926497
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.20705022913848906
+        },
+        "C": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.1111111111111111,
+          "ndcg": 0.8909254103672668
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.12663167705327652
+        }
+      }
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        }
+      }
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.3065735963827292
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.8318724637288826
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.8318724637288826
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.9558295932317544
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6309297535714575
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6309297535714575
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.7227265726449519
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.8687949224876582
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.8687949224876582
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6309297535714575
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.38685280723454163
+        }
+      }
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 1,
+      "methods": {
+        "G": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.25,
+          "ndcg": 0.7754533391612871
+        },
+        "G0": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.25,
+          "ndcg": 0.6312336981296067
+        },
+        "C": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.25,
+          "ndcg": 0.8596139055669277
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 2,
+      "methods": {
+        "G": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.16666666666666666,
+          "ndcg": 0.7197988315099445
+        },
+        "G0": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.16666666666666666,
+          "ndcg": 0.6422213245951863
+        },
+        "C": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.4,
+          "precisionStrict": 0.4,
+          "needCoverage": 0.3333333333333333,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6309297535714575
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        }
+      }
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6164336326286644
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.4703652827859579
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.7227265726449519
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.16958010263680806
+        }
+      }
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 1,
+      "methods": {
+        "G": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.1111111111111111,
+          "ndcg": 0.8447122853992027
+        },
+        "G0": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.1111111111111111,
+          "ndcg": 0.544190087749289
+        },
+        "C": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.1111111111111111,
+          "ndcg": 0.8909254103672668
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.23570626668600975
+        }
+      }
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        }
+      }
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        }
+      }
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.830419897363192
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.36005461457723403
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.7860137352654724
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.9197207891481876
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6934264036172708
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.9197207891481876
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.8539316501572937
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.8687949224876582
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6548086577531307
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.5087403079104241
+        }
+      }
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 2,
+      "methods": {
+        "G": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.14285714285714285,
+          "ndcg": 0.6342844971115119
+        },
+        "G0": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.4,
+          "precisionStrict": 0.4,
+          "needCoverage": 0.2857142857142857,
+          "ndcg": 1
+        },
+        "C": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.4,
+          "precisionStrict": 0.4,
+          "needCoverage": 0.2857142857142857,
+          "ndcg": 0.9155230494702449
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": null
+        }
+      }
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.5654495432396527
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.34620964322385606
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.8318724637288826
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.3903800499921017
+        }
+      }
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 1,
+      "methods": {
+        "G": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.14285714285714285,
+          "ndcg": 0.544190087749289
+        },
+        "G0": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.14285714285714285,
+          "ndcg": 0.5045722419138712
+        },
+        "C": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.14285714285714285,
+          "ndcg": 0.7753926834409677
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6608397947263839
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.4912596920895758
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.8539316501572937
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.75369761125927
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.7365896932159578
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.8318724637288826
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.19519002499605084
+        }
+      }
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.7653606369886217
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.7653606369886217
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.9674679834891693
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 1,
+      "methods": {
+        "G": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.1111111111111111,
+          "ndcg": 0.7753926834409677
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.4603135832450421
+        },
+        "C": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.1111111111111111,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.7328286204777911
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.9060254355346823
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.9060254355346823
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.9197207891481876
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.5706417189553201
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.8772153153380493
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6509209298071326
+        }
+      }
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6608397947263839
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.7227265726449519
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6992148198508501
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.36005461457723403
+        }
+      }
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 1,
+      "methods": {
+        "G": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.5,
+          "ndcg": 1
+        },
+        "G0": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        "C": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.5,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.5,
+          "ndcg": 0.5
+        }
+      }
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.7227265726449519
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.5296347172140421
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.8687949224876582
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6309297535714575
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6309297535714575
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.5654495432396527
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.9828920819566879
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.5296347172140421
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.4703652827859579
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 1,
+      "methods": {
+        "G": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.25,
+          "ndcg": 0.7386919056633241
+        },
+        "G0": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.25,
+          "ndcg": 0.8790780000963964
+        },
+        "C": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.25,
+          "ndcg": 0.6824663776358925
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 1,
+      "methods": {
+        "G": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.5,
+          "ndcg": 1
+        },
+        "G0": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.5,
+          "ndcg": 1
+        },
+        "C": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.5,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.7227265726449519
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.8687949224876582
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.21398626473452756
+        }
+      }
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.38685280723454163
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.43067655807339306
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.8048099750039491
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.5585075862632192
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.787702056960637
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.3903800499921017
+        }
+      }
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.7227265726449519
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6608397947263839
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.7860137352654724
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.16958010263680806
+        }
+      }
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 1,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6487610063876911
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.4603135832450421
+        },
+        "C": {
+          "hit": 1,
+          "hitStrict": 1,
+          "precision": 0.2,
+          "precisionStrict": 0.2,
+          "needCoverage": 0.125,
+          "ndcg": 1
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.12663167705327652
+        }
+      }
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_GT5",
+      "relevantCount": 0,
+      "methods": {
+        "G": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.49818925746641285
+        },
+        "G0": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.4776237035032179
+        },
+        "C": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0.6713860725233041
+        },
+        "R": {
+          "hit": 0,
+          "hitStrict": 0,
+          "precision": 0,
+          "precisionStrict": 0,
+          "needCoverage": 0,
+          "ndcg": 0
+        }
+      }
+    }
+  ],
+  "judgments": [
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "moduleId": "RQM-3CBE1C18D90D",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "moduleId": "RQM-B7884284AF1C",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "moduleId": "RQM-E809B874333E",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "moduleId": "RQM-9B283985D80E",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "moduleId": "RQM-FD52058090D1",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "moduleId": "RQM-FD5BC7D33325",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "moduleId": "RQM-36A294466D67",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "moduleId": "RQM-56B6C1293FA2",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "moduleId": "RQM-19EB174400CE",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "moduleId": "RQM-9FDABE9A3731",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P02",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "moduleId": "RQM-67572E5548A5",
+      "code": "P03",
+      "grade": 2,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "moduleId": "RQM-5DD6DD6878EC",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "moduleId": "RQM-47EB270FF841",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "moduleId": "RQM-A805E6072730",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "moduleId": "RQM-3CBE1C18D90D",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "moduleId": "RQM-3576E488BF31",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P09",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "moduleId": "RQM-94EF97152E2B",
+      "code": "P10",
+      "grade": 1,
+      "needCodes": [
+        "N6"
+      ]
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "moduleId": "RQM-FD5BC7D33325",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "moduleId": "RQM-9B283985D80E",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "moduleId": "RQM-FD52058090D1",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-7C96DA007C29",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-B6B672688C49",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N9"
+      ]
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-54F0D846F365",
+      "code": "P04",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-FD5BC7D33325",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P06",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-53338A249C50",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P09",
+      "grade": 2,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P10",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-5266FC1A2CC8",
+      "code": "P11",
+      "grade": 1,
+      "needCodes": [
+        "N6"
+      ]
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-B7884284AF1C",
+      "code": "P13",
+      "grade": 1,
+      "needCodes": [
+        "N9"
+      ]
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-E809B874333E",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "moduleId": "RQM-36A294466D67",
+      "code": "P15",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "moduleId": "RQM-991380A07B3B",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "moduleId": "RQM-3CBE1C18D90D",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "moduleId": "RQM-69EFF23103D5",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "moduleId": "RQM-B6B672688C49",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "moduleId": "RQM-CC34569CE6A5",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "moduleId": "RQM-36A294466D67",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "moduleId": "RQM-A6D56EBA3698",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "moduleId": "RQM-6379AC5A32BF",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "moduleId": "RQM-5DD6DD6878EC",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "moduleId": "RQM-49A8B9DC554E",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "moduleId": "RQM-9FAD42B7BAA5",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "moduleId": "RQM-F6DB2919E556",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "moduleId": "RQM-3576E488BF31",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "moduleId": "RQM-991380A07B3B",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "moduleId": "RQM-A13EFC8777BB",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "moduleId": "RQM-19EB174400CE",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "moduleId": "RQM-0B270FCE7190",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "moduleId": "RQM-E809B874333E",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "moduleId": "RQM-F9F7B9FAA3B4",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "moduleId": "RQM-56B6C1293FA2",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "moduleId": "RQM-8DD629D58323",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "moduleId": "RQM-7C96DA007C29",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "moduleId": "RQM-D3B28CE0F87E",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "moduleId": "RQM-47C78D8480BF",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "moduleId": "RQM-FE3734588299",
+      "code": "P04",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "moduleId": "RQM-A20690381438",
+      "code": "P06",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "moduleId": "RQM-7C96DA007C29",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "moduleId": "RQM-B6B672688C49",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "moduleId": "RQM-9913EA625E9E",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "moduleId": "RQM-3EB85A87E1C3",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "moduleId": "RQM-9FAD42B7BAA5",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "moduleId": "RQM-E404CAA61743",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "moduleId": "RQM-3CF437DB0428",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "moduleId": "RQM-45F1034C455E",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "moduleId": "RQM-F9F7B9FAA3B4",
+      "code": "P05",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "moduleId": "RQM-935D1D6EBEFD",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "moduleId": "RQM-B7884284AF1C",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P09",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "moduleId": "RQM-94EF97152E2B",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "moduleId": "RQM-C728A8009DCD",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "moduleId": "RQM-5266FC1A2CC8",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "moduleId": "RQM-54F0D846F365",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "moduleId": "RQM-A6D56EBA3698",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "moduleId": "RQM-CDFE062DD04E",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "moduleId": "RQM-A805E6072730",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "moduleId": "RQM-4C1B281AD645",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "moduleId": "RQM-935D1D6EBEFD",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "moduleId": "RQM-56B6C1293FA2",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "moduleId": "RQM-8DB140806477",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-3576E488BF31",
+      "code": "P01",
+      "grade": 1,
+      "needCodes": [
+        "N7"
+      ]
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-A13EFC8777BB",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-C728A8009DCD",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-A805E6072730",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-3CBE1C18D90D",
+      "code": "P05",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-69EFF23103D5",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-6ED110AAFBB0",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-B7884284AF1C",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N9"
+      ]
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-C97FCC59875C",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-386342038EA4",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P11",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-47EB270FF841",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-991380A07B3B",
+      "code": "P13",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-9FDABE9A3731",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P15",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "moduleId": "RQM-A13EFC8777BB",
+      "code": "P01",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P02",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "moduleId": "RQM-6ED110AAFBB0",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P05",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "moduleId": "RQM-386342038EA4",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "moduleId": "RQM-9913EA625E9E",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "moduleId": "RQM-54F0D846F365",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "moduleId": "RQM-BAD2447DD7AB",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "moduleId": "RQM-B7884284AF1C",
+      "code": "P10",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P01",
+      "grade": 2,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "moduleId": "RQM-BAD2447DD7AB",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "moduleId": "RQM-815D6FC46FF7",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "moduleId": "RQM-CC34569CE6A5",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P05",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "moduleId": "RQM-9B283985D80E",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "moduleId": "RQM-162A3783727F",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "moduleId": "RQM-8DD629D58323",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "moduleId": "RQM-FD5BC7D33325",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "moduleId": "RQM-56B6C1293FA2",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "moduleId": "RQM-FD52058090D1",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "moduleId": "RQM-45F1034C455E",
+      "code": "P12",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "moduleId": "RQM-3EB85A87E1C3",
+      "code": "P13",
+      "grade": 2,
+      "needCodes": [
+        "N6"
+      ]
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "moduleId": "RQM-1C35929CF055",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "moduleId": "RQM-9B283985D80E",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "moduleId": "RQM-FD5BC7D33325",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "moduleId": "RQM-5F28225F4C98",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P06",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "moduleId": "RQM-B7884284AF1C",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "moduleId": "RQM-991380A07B3B",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "moduleId": "RQM-54F0D846F365",
+      "code": "P09",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P10",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P11",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "moduleId": "RQM-56B6C1293FA2",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "moduleId": "RQM-9B283985D80E",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "moduleId": "RQM-5F28225F4C98",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "moduleId": "RQM-47EB270FF841",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "moduleId": "RQM-815D6FC46FF7",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "moduleId": "RQM-E227DD0C9E1B",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "moduleId": "RQM-CC34569CE6A5",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "moduleId": "RQM-19EB174400CE",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P11",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "moduleId": "RQM-386342038EA4",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "moduleId": "RQM-1C35929CF055",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P02",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P04",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P05",
+      "grade": 2,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "moduleId": "RQM-49A8B9DC554E",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "moduleId": "RQM-F6DB2919E556",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "moduleId": "RQM-991380A07B3B",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "moduleId": "RQM-3CF437DB0428",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "moduleId": "RQM-3EB85A87E1C3",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "moduleId": "RQM-6379AC5A32BF",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "moduleId": "RQM-19EB174400CE",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P05",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "moduleId": "RQM-36A294466D67",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "moduleId": "RQM-FD5BC7D33325",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "moduleId": "RQM-5266FC1A2CC8",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "moduleId": "RQM-A6D56EBA3698",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "moduleId": "RQM-B6B672688C49",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "moduleId": "RQM-162A3783727F",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "moduleId": "RQM-467E1AF9AF41",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "moduleId": "RQM-B6B672688C49",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "moduleId": "RQM-5DD6DD6878EC",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "moduleId": "RQM-095282DD9FC2",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "moduleId": "RQM-8DD629D58323",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "moduleId": "RQM-6ED110AAFBB0",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "moduleId": "RQM-C97FCC59875C",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "moduleId": "RQM-9B283985D80E",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "moduleId": "RQM-8DB140806477",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-BAD2447DD7AB",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-F6DB2919E556",
+      "code": "P02",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P05",
+      "grade": 1,
+      "needCodes": [
+        "N9"
+      ]
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P06",
+      "grade": 1,
+      "needCodes": [
+        "N6"
+      ]
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-9B283985D80E",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-095282DD9FC2",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-4C1B281AD645",
+      "code": "P10",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-815D6FC46FF7",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-56B6C1293FA2",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-47EB270FF841",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-935D1D6EBEFD",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-467E1AF9AF41",
+      "code": "P15",
+      "grade": 1,
+      "needCodes": [
+        "N8"
+      ]
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P16",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "moduleId": "RQM-5DD6DD6878EC",
+      "code": "P17",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "moduleId": "RQM-94EF97152E2B",
+      "code": "P01",
+      "grade": 1,
+      "needCodes": [
+        "N7"
+      ]
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "moduleId": "RQM-991380A07B3B",
+      "code": "P02",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "moduleId": "RQM-5DD6DD6878EC",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "moduleId": "RQM-47C78D8480BF",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "moduleId": "RQM-6ED110AAFBB0",
+      "code": "P06",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "moduleId": "RQM-54F0D846F365",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "moduleId": "RQM-C97FCC59875C",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P11",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "moduleId": "RQM-E404CAA61743",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P13",
+      "grade": 2,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "moduleId": "RQM-1C35929CF055",
+      "code": "P14",
+      "grade": 1,
+      "needCodes": [
+        "N8"
+      ]
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "moduleId": "RQM-49A8B9DC554E",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "moduleId": "RQM-45F1034C455E",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "moduleId": "RQM-D3B28CE0F87E",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "moduleId": "RQM-A20690381438",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "moduleId": "RQM-3CF437DB0428",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "moduleId": "RQM-E227DD0C9E1B",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "moduleId": "RQM-C728A8009DCD",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "moduleId": "RQM-8DD629D58323",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "moduleId": "RQM-935D1D6EBEFD",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "moduleId": "RQM-5F28225F4C98",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "moduleId": "RQM-E404CAA61743",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "moduleId": "RQM-9FDABE9A3731",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "moduleId": "RQM-386342038EA4",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "moduleId": "RQM-E809B874333E",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "moduleId": "RQM-B7884284AF1C",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "moduleId": "RQM-5DD6DD6878EC",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "moduleId": "RQM-F6DB2919E556",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "moduleId": "RQM-3EB85A87E1C3",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "moduleId": "RQM-54F0D846F365",
+      "code": "P01",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "moduleId": "RQM-45F1034C455E",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "moduleId": "RQM-A805E6072730",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "moduleId": "RQM-9FDABE9A3731",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "moduleId": "RQM-3CBE1C18D90D",
+      "code": "P05",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "moduleId": "RQM-69EFF23103D5",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "moduleId": "RQM-6ED110AAFBB0",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "moduleId": "RQM-C97FCC59875C",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "moduleId": "RQM-F9F7B9FAA3B4",
+      "code": "P09",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "moduleId": "RQM-FD5BC7D33325",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "moduleId": "RQM-53338A249C50",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P12",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "moduleId": "RQM-B7884284AF1C",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "moduleId": "RQM-A6D56EBA3698",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "moduleId": "RQM-FD52058090D1",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "moduleId": "RQM-0B270FCE7190",
+      "code": "P05",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P06",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "moduleId": "RQM-CC34569CE6A5",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "moduleId": "RQM-E809B874333E",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "moduleId": "RQM-9B283985D80E",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "moduleId": "RQM-991380A07B3B",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P01",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "moduleId": "RQM-FD5BC7D33325",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "moduleId": "RQM-47C78D8480BF",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "moduleId": "RQM-935D1D6EBEFD",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P05",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P06",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "moduleId": "RQM-54F0D846F365",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "moduleId": "RQM-5266FC1A2CC8",
+      "code": "P09",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "moduleId": "RQM-F9F7B9FAA3B4",
+      "code": "P11",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "moduleId": "RQM-E809B874333E",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "moduleId": "RQM-935D1D6EBEFD",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P03",
+      "grade": 2,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P04",
+      "grade": 2,
+      "needCodes": [
+        "N6"
+      ]
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "moduleId": "RQM-9555C97CBC43",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "moduleId": "RQM-54F0D846F365",
+      "code": "P06",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "moduleId": "RQM-F6DB2919E556",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "moduleId": "RQM-B6B672688C49",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "moduleId": "RQM-386342038EA4",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P11",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "moduleId": "RQM-A805E6072730",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "moduleId": "RQM-5266FC1A2CC8",
+      "code": "P13",
+      "grade": 1,
+      "needCodes": [
+        "N7"
+      ]
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "moduleId": "RQM-095282DD9FC2",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "moduleId": "RQM-3CBE1C18D90D",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "moduleId": "RQM-47EB270FF841",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "moduleId": "RQM-AEC0B7987AFC",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "moduleId": "RQM-B6B672688C49",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "moduleId": "RQM-991380A07B3B",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "moduleId": "RQM-C728A8009DCD",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "moduleId": "RQM-CC34569CE6A5",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "moduleId": "RQM-45F1034C455E",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P01",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "moduleId": "RQM-9B283985D80E",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "moduleId": "RQM-47C78D8480BF",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "moduleId": "RQM-5BFAC5D874C2",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "moduleId": "RQM-67572E5548A5",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "moduleId": "RQM-5DD6DD6878EC",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "moduleId": "RQM-CDFE062DD04E",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "moduleId": "RQM-1C35929CF055",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "moduleId": "RQM-3EB85A87E1C3",
+      "code": "P09",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "moduleId": "RQM-991380A07B3B",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "moduleId": "RQM-36A294466D67",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "moduleId": "RQM-C728A8009DCD",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-9B283985D80E",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-6379AC5A32BF",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-47EB270FF841",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P04",
+      "grade": 1,
+      "needCodes": [
+        "N7"
+      ]
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-4C1B281AD645",
+      "code": "P05",
+      "grade": 1,
+      "needCodes": [
+        "N6"
+      ]
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-AEC0B7987AFC",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-36A294466D67",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-E809B874333E",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-5266FC1A2CC8",
+      "code": "P10",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P11",
+      "grade": 2,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-6ED110AAFBB0",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-A6D56EBA3698",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "moduleId": "RQM-F6DB2919E556",
+      "code": "P15",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "moduleId": "RQM-B6B672688C49",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "moduleId": "RQM-991380A07B3B",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "moduleId": "RQM-5BFAC5D874C2",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "moduleId": "RQM-386342038EA4",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "moduleId": "RQM-B7884284AF1C",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "moduleId": "RQM-5F28225F4C98",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "moduleId": "RQM-FD5BC7D33325",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "moduleId": "RQM-7C96DA007C29",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P10",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "moduleId": "RQM-47C78D8480BF",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "moduleId": "RQM-53338A249C50",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P01",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-54F0D846F365",
+      "code": "P02",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-94EF97152E2B",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-BAD2447DD7AB",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-A13EFC8777BB",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-4C1B281AD645",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N9"
+      ]
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-47EB270FF841",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P10",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-45F1034C455E",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P13",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-36A294466D67",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "moduleId": "RQM-991380A07B3B",
+      "code": "P15",
+      "grade": 1,
+      "needCodes": [
+        "N6"
+      ]
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "moduleId": "RQM-9913EA625E9E",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "moduleId": "RQM-6ED110AAFBB0",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P04",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P05",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "moduleId": "RQM-9B283985D80E",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "moduleId": "RQM-F9F7B9FAA3B4",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "moduleId": "RQM-CDFE062DD04E",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "moduleId": "RQM-467E1AF9AF41",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "moduleId": "RQM-095282DD9FC2",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P01",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "moduleId": "RQM-CDFE062DD04E",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "moduleId": "RQM-47C78D8480BF",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "moduleId": "RQM-9B283985D80E",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "moduleId": "RQM-6ED110AAFBB0",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "moduleId": "RQM-9FDABE9A3731",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P10",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "moduleId": "RQM-FD5BC7D33325",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "moduleId": "RQM-3EB85A87E1C3",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P13",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P01",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-6ED110AAFBB0",
+      "code": "P02",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-45F1034C455E",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N9"
+      ]
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-C97FCC59875C",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P05",
+      "grade": 2,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P06",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-5F28225F4C98",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N7"
+      ]
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-9555C97CBC43",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-9B283985D80E",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-3CF437DB0428",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-A805E6072730",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P12",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-386342038EA4",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-47C78D8480BF",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P15",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "moduleId": "RQM-FE3734588299",
+      "code": "P16",
+      "grade": 1,
+      "needCodes": [
+        "N6"
+      ]
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "moduleId": "RQM-69EFF23103D5",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "moduleId": "RQM-9FDABE9A3731",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "moduleId": "RQM-467E1AF9AF41",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "moduleId": "RQM-3CBE1C18D90D",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "moduleId": "RQM-E809B874333E",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "moduleId": "RQM-3CF437DB0428",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "moduleId": "RQM-CDFE062DD04E",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "moduleId": "RQM-53338A249C50",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "moduleId": "RQM-935D1D6EBEFD",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "moduleId": "RQM-B6B672688C49",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "moduleId": "RQM-F9F7B9FAA3B4",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "moduleId": "RQM-7C96DA007C29",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "moduleId": "RQM-6ED110AAFBB0",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "moduleId": "RQM-56B6C1293FA2",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "moduleId": "RQM-935D1D6EBEFD",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P06",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "moduleId": "RQM-C97FCC59875C",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "moduleId": "RQM-386342038EA4",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "moduleId": "RQM-94EF97152E2B",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P01",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "moduleId": "RQM-36A294466D67",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "moduleId": "RQM-54F0D846F365",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "moduleId": "RQM-935D1D6EBEFD",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "moduleId": "RQM-FE3734588299",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "moduleId": "RQM-215EA3B96152",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "moduleId": "RQM-3CBE1C18D90D",
+      "code": "P09",
+      "grade": 1,
+      "needCodes": [
+        "N7"
+      ]
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "moduleId": "RQM-56B6C1293FA2",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "moduleId": "RQM-5266FC1A2CC8",
+      "code": "P11",
+      "grade": 1,
+      "needCodes": [
+        "N8"
+      ]
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P12",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "moduleId": "RQM-E809B874333E",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "moduleId": "RQM-215EA3B96152",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "moduleId": "RQM-47C78D8480BF",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "moduleId": "RQM-3CBE1C18D90D",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "moduleId": "RQM-69EFF23103D5",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P05",
+      "grade": 2,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "moduleId": "RQM-F9F7B9FAA3B4",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "moduleId": "RQM-B6B672688C49",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "moduleId": "RQM-095282DD9FC2",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "moduleId": "RQM-5266FC1A2CC8",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "moduleId": "RQM-3576E488BF31",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "moduleId": "RQM-94EF97152E2B",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "moduleId": "RQM-0B270FCE7190",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "moduleId": "RQM-C728A8009DCD",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P02",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "moduleId": "RQM-3CBE1C18D90D",
+      "code": "P04",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "moduleId": "RQM-386342038EA4",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P06",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "moduleId": "RQM-A805E6072730",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "moduleId": "RQM-6ED110AAFBB0",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "moduleId": "RQM-E809B874333E",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P10",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "moduleId": "RQM-4C1B281AD645",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "moduleId": "RQM-A6D56EBA3698",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "moduleId": "RQM-45F1034C455E",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "moduleId": "RQM-5DD6DD6878EC",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "moduleId": "RQM-F9F7B9FAA3B4",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "moduleId": "RQM-467E1AF9AF41",
+      "code": "P04",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "moduleId": "RQM-A13EFC8777BB",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "moduleId": "RQM-5266FC1A2CC8",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "moduleId": "RQM-36A294466D67",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "moduleId": "RQM-AEC0B7987AFC",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "moduleId": "RQM-49A8B9DC554E",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "moduleId": "RQM-B6B672688C49",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "moduleId": "RQM-1C35929CF055",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "moduleId": "RQM-45F1034C455E",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "moduleId": "RQM-9555C97CBC43",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "moduleId": "RQM-4C1B281AD645",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "moduleId": "RQM-935D1D6EBEFD",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "moduleId": "RQM-1C35929CF055",
+      "code": "P05",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P06",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "moduleId": "RQM-36A294466D67",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "moduleId": "RQM-AEC0B7987AFC",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "moduleId": "RQM-8DD629D58323",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "moduleId": "RQM-815D6FC46FF7",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "moduleId": "RQM-5DD6DD6878EC",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "moduleId": "RQM-E809B874333E",
+      "code": "P01",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "moduleId": "RQM-B7884284AF1C",
+      "code": "P02",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "moduleId": "RQM-E404CAA61743",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "moduleId": "RQM-5F28225F4C98",
+      "code": "P04",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "moduleId": "RQM-67572E5548A5",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "moduleId": "RQM-36A294466D67",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "moduleId": "RQM-0B270FCE7190",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "moduleId": "RQM-935D1D6EBEFD",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "moduleId": "RQM-47C78D8480BF",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "moduleId": "RQM-8DD629D58323",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "moduleId": "RQM-467E1AF9AF41",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "moduleId": "RQM-BAD2447DD7AB",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "moduleId": "RQM-94EF97152E2B",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "moduleId": "RQM-7C96DA007C29",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "moduleId": "RQM-19EB174400CE",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "moduleId": "RQM-67572E5548A5",
+      "code": "P05",
+      "grade": 2,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "moduleId": "RQM-F9F7B9FAA3B4",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "moduleId": "RQM-9555C97CBC43",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P09",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "moduleId": "RQM-45F1034C455E",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "moduleId": "RQM-0B270FCE7190",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P12",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "moduleId": "RQM-5DD6DD6878EC",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "moduleId": "RQM-FD52058090D1",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "moduleId": "RQM-162A3783727F",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "moduleId": "RQM-94EF97152E2B",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "moduleId": "RQM-A13EFC8777BB",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "moduleId": "RQM-19EB174400CE",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "moduleId": "RQM-9913EA625E9E",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P10",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "moduleId": "RQM-B6B672688C49",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "moduleId": "RQM-54F0D846F365",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "moduleId": "RQM-C728A8009DCD",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "moduleId": "RQM-A805E6072730",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "moduleId": "RQM-F9F7B9FAA3B4",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "moduleId": "RQM-69EFF23103D5",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "moduleId": "RQM-45F1034C455E",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "moduleId": "RQM-9555C97CBC43",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "moduleId": "RQM-47C78D8480BF",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "moduleId": "RQM-9913EA625E9E",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P14",
+      "grade": 2,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-53338A249C50",
+      "code": "P01",
+      "grade": 1,
+      "needCodes": [
+        "N5"
+      ]
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-47EB270FF841",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-45F1034C455E",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N6"
+      ]
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-5DD6DD6878EC",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-D3B28CE0F87E",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P07",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-F9F7B9FAA3B4",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-5F28225F4C98",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-F6DB2919E556",
+      "code": "P12",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-1C35929CF055",
+      "code": "P13",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-6ED110AAFBB0",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P15",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "moduleId": "RQM-AEC0B7987AFC",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "moduleId": "RQM-9555C97CBC43",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "moduleId": "RQM-A20690381438",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "moduleId": "RQM-7C96DA007C29",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "moduleId": "RQM-45F1034C455E",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "moduleId": "RQM-49A8B9DC554E",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "moduleId": "RQM-CDFE062DD04E",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "moduleId": "RQM-47C78D8480BF",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "moduleId": "RQM-5F28225F4C98",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "moduleId": "RQM-3EB85A87E1C3",
+      "code": "P10",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "moduleId": "RQM-53338A249C50",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "moduleId": "RQM-0B270FCE7190",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "moduleId": "RQM-0BF6C9E304D5",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "moduleId": "RQM-467E1AF9AF41",
+      "code": "P02",
+      "grade": 1,
+      "needCodes": [
+        "N7"
+      ]
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "moduleId": "RQM-54F0D846F365",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "moduleId": "RQM-991380A07B3B",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "moduleId": "RQM-6ED110AAFBB0",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "moduleId": "RQM-815D6FC46FF7",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "moduleId": "RQM-A805E6072730",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "moduleId": "RQM-9B283985D80E",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "moduleId": "RQM-460DAAB7C11C",
+      "code": "P09",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "moduleId": "RQM-B7884284AF1C",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "moduleId": "RQM-E227DD0C9E1B",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "moduleId": "RQM-3CBE1C18D90D",
+      "code": "P12",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "moduleId": "RQM-E809B874333E",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "moduleId": "RQM-B6B672688C49",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "moduleId": "RQM-F9F7B9FAA3B4",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "moduleId": "RQM-45F1034C455E",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "moduleId": "RQM-9FDABE9A3731",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "moduleId": "RQM-54F0D846F365",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "moduleId": "RQM-FE3734588299",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "moduleId": "RQM-53338A249C50",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "moduleId": "RQM-5DD6DD6878EC",
+      "code": "P11",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "moduleId": "RQM-386342038EA4",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "moduleId": "RQM-C728A8009DCD",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "moduleId": "RQM-B7884284AF1C",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "moduleId": "RQM-6ED110AAFBB0",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "moduleId": "RQM-1ED251ADA864",
+      "code": "P02",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "moduleId": "RQM-53338A249C50",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "moduleId": "RQM-386342038EA4",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "moduleId": "RQM-BAD2447DD7AB",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "moduleId": "RQM-9FDABE9A3731",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "moduleId": "RQM-A20690381438",
+      "code": "P09",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "moduleId": "RQM-FE3734588299",
+      "code": "P10",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "moduleId": "RQM-1F23A4315BCA",
+      "code": "P01",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "moduleId": "RQM-54F0D846F365",
+      "code": "P02",
+      "grade": 1,
+      "needCodes": [
+        "N1"
+      ]
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "moduleId": "RQM-991380A07B3B",
+      "code": "P03",
+      "grade": 1,
+      "needCodes": [
+        "N6"
+      ]
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "moduleId": "RQM-F0EA6C643C74",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "moduleId": "RQM-9AD7623CFB27",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "moduleId": "RQM-25E84C5FDDBA",
+      "code": "P06",
+      "grade": 1,
+      "needCodes": [
+        "N3"
+      ]
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "moduleId": "RQM-5EC010180AD5",
+      "code": "P07",
+      "grade": 2,
+      "needCodes": [
+        "N8"
+      ]
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "moduleId": "RQM-B7884284AF1C",
+      "code": "P08",
+      "grade": 1,
+      "needCodes": [
+        "N8"
+      ]
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "moduleId": "RQM-3CF437DB0428",
+      "code": "P09",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "moduleId": "RQM-3576E488BF31",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "moduleId": "RQM-070396F558FD",
+      "code": "P11",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "moduleId": "RQM-F6DB2919E556",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "moduleId": "RQM-E809B874333E",
+      "code": "P13",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "moduleId": "RQM-935D1D6EBEFD",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "moduleId": "RQM-47EB270FF841",
+      "code": "P01",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "moduleId": "RQM-F6DB2919E556",
+      "code": "P02",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "moduleId": "RQM-9FAD42B7BAA5",
+      "code": "P03",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "moduleId": "RQM-E809B874333E",
+      "code": "P04",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "moduleId": "RQM-1A1E535ADE00",
+      "code": "P05",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "moduleId": "RQM-B6B672688C49",
+      "code": "P06",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "moduleId": "RQM-8DB140806477",
+      "code": "P07",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "moduleId": "RQM-935D1D6EBEFD",
+      "code": "P08",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "moduleId": "RQM-69EFF23103D5",
+      "code": "P09",
+      "grade": 1,
+      "needCodes": [
+        "N6"
+      ]
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "moduleId": "RQM-E227DD0C9E1B",
+      "code": "P10",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "moduleId": "RQM-5266FC1A2CC8",
+      "code": "P11",
+      "grade": 1,
+      "needCodes": [
+        "N2"
+      ]
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "moduleId": "RQM-467E1AF9AF41",
+      "code": "P12",
+      "grade": 0,
+      "needCodes": []
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "moduleId": "RQM-F9F7B9FAA3B4",
+      "code": "P13",
+      "grade": 1,
+      "needCodes": [
+        "N4"
+      ]
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "moduleId": "RQM-56B6C1293FA2",
+      "code": "P14",
+      "grade": 0,
+      "needCodes": []
+    }
+  ]
+}

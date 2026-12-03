@@ -259,14 +259,18 @@ export function deterministicTieHash(seed: string, profileId: string, moduleId: 
   return ((h1 >>> 0) * 4294967296 + (h2 >>> 0))
 }
 
-export async function fetchBuiltInRq1Catalog(): Promise<Rq1CatalogStore> {
+export const RQ1_CATALOG_V01_BASE = '/fixtures/rq1-catalog'
+/** Catalog v0.2: same ids and bindings, module text rewritten in independent wording (protocol v0.3). */
+export const RQ1_CATALOG_V02_BASE = '/fixtures/rq1-catalog-v02'
+
+export async function fetchBuiltInRq1Catalog(base: string = RQ1_CATALOG_V01_BASE): Promise<Rq1CatalogStore> {
   const [roleRes, skillsRes, modulesRes, bindingsRes, reqsRes, prereqsRes] = await Promise.all([
-    fetch('/fixtures/rq1-catalog/role.json'),
-    fetch('/fixtures/rq1-catalog/skills.json'),
-    fetch('/fixtures/rq1-catalog/modules.json'),
-    fetch('/fixtures/rq1-catalog/teaching-bindings.json'),
-    fetch('/fixtures/rq1-catalog/requirements.json'),
-    fetch('/fixtures/rq1-catalog/prerequisites.json'),
+    fetch(`${base}/role.json`),
+    fetch(`${base}/skills.json`),
+    fetch(`${base}/modules.json`),
+    fetch(`${base}/teaching-bindings.json`),
+    fetch(`${base}/requirements.json`),
+    fetch(`${base}/prerequisites.json`),
   ])
 
   if (!roleRes.ok || !skillsRes.ok || !modulesRes.ok || !bindingsRes.ok || !reqsRes.ok || !prereqsRes.ok) {
@@ -373,7 +377,7 @@ export function parseProfilesFromExcelBuffer(buffer: ArrayBuffer, catalog: Rq1Ca
 // TF-IDF Content-Based Filtering (C0) + Structured Graph Matching (G0)
 // ============================================================================
 
-function tokenizeEnglishText(text: string): string[] {
+export function tokenizeEnglishText(text: string): string[] {
   const words = text
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, ' ')
@@ -392,7 +396,7 @@ interface TfIdfModel {
   moduleVectors: Map<string, Map<string, number>>
 }
 
-function buildTfIdfModel(modules: Rq1Module[]): TfIdfModel {
+export function buildTfIdfModel(modules: Rq1Module[]): TfIdfModel {
   const docCount = modules.length
   const df = new Map<string, number>()
   const rawModuleTokens = new Map<string, string[]>()
@@ -422,7 +426,7 @@ function buildTfIdfModel(modules: Rq1Module[]): TfIdfModel {
   return { idf, moduleVectors }
 }
 
-function computeL2TfIdfVector(tokens: string[], idf: Map<string, number>): Map<string, number> {
+export function computeL2TfIdfVector(tokens: string[], idf: Map<string, number>): Map<string, number> {
   const tf = new Map<string, number>()
   for (const t of tokens) {
     if (idf.has(t)) {
@@ -445,7 +449,7 @@ function computeL2TfIdfVector(tokens: string[], idf: Map<string, number>): Map<s
   return vec
 }
 
-function cosineSimilarity(vecA: Map<string, number>, vecB: Map<string, number>): number {
+export function cosineSimilarity(vecA: Map<string, number>, vecB: Map<string, number>): number {
   if (vecA.size === 0 || vecB.size === 0) return 0
   let dot = 0
   const [smaller, larger] = vecA.size <= vecB.size ? [vecA, vecB] : [vecB, vecA]
@@ -458,7 +462,7 @@ function cosineSimilarity(vecA: Map<string, number>, vecB: Map<string, number>):
   return dot
 }
 
-function sortNeedsTopologically(
+export function sortNeedsTopologically(
   needs: Rq1SkillLevelRef[],
   prerequisites: Rq1PrerequisiteEdge[]
 ): { ordered: Rq1SkillLevelRef[]; prereqMap: Map<string, string[]> } {

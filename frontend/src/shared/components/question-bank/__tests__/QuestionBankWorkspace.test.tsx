@@ -1,9 +1,13 @@
-import { render, screen, fireEvent, waitFor, cleanup, within } from '@testing-library/react'
+import { render as renderBase, screen, fireEvent, waitFor, cleanup, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { ReactNode } from 'react'
 import * as XLSX from 'xlsx'
 import { QuestionBankWorkspace } from '../QuestionBankWorkspace'
 import { bankRequest, type BankView, type BankSession } from '../../../api/questionBankApi'
+
+// The workspace reads review deep links with useSearchParams, so it needs a router.
+const render = (ui: ReactNode) => renderBase(<>{ui}</>, { wrapper: MemoryRouter })
 
 function excelFile(rows: Record<string, unknown>[], name = 'questions.xlsx') {
   const wb = XLSX.utils.book_new()

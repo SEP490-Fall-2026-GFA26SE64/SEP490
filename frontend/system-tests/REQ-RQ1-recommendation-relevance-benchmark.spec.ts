@@ -18,6 +18,8 @@ test.setTimeout(180000)
 
 async function ensureBenchmarkRouteReady(page: Page, targetPath: string) {
   await page.goto(process.env.RQ1_REVIEW_PAGE ?? targetPath)
+  // The SPA redirects to /login asynchronously; wait for either the login form or the benchmark tabs.
+  await page.locator('#workspace-email').or(page.getByRole('tablist')).first().waitFor({ timeout: 120000 })
   if (page.url().includes('/login')) {
     await page.locator('#workspace-email').fill('platform.admin@adaptlearngraph.com')
     await page.locator('#workspace-password').fill('Platform-Admin-490!')
@@ -43,6 +45,8 @@ test.describe('Experiment 1 (RQ1) Recommendation Relevance Benchmark Page', () =
     page.on('requestfailed', request => { if (request.url().includes('/fixtures/rq1-catalog/')) failedCatalogRequests.push(request.url()) })
     await ensureBenchmarkRouteReady(page, '/platform-admin/rq1-benchmark')
     await expect(page.locator('main')).toBeVisible()
+    // The v0.2 flow now lives in its own history view.
+    await page.getByTestId('rq1-view-v2').click()
 
     // 1. Verify stored catalog KPI (20 Skills • 72 Modules) and initial locked Step 2 state
     await expect(page.getByText('20 Skills • 72 Modules')).toBeVisible()
@@ -108,19 +112,18 @@ test.describe('Experiment 1 (RQ1) Recommendation Relevance Benchmark Page', () =
     await tab2.click()
     await expect(page.getByText('Hit Rate@5 (HR@5 — Primary Metric)')).toBeVisible()
     await expect(page.getByText('Graded nDCG@5 (Linear Gain)')).toBeVisible()
-    await expect(page.getByText('Junior').first()).toBeVisible()
-    await expect(page.getByText('Middle').first()).toBeVisible()
-    await expect(page.getByText('Senior').first()).toBeVisible()
+    // The v0.3 view stays mounted (hidden) to keep its state, so only visible matches count here.
+    await expect(page.getByText('Junior').filter({ visible: true }).first()).toBeVisible()
+    await expect(page.getByText('Middle').filter({ visible: true }).first()).toBeVisible()
+    await expect(page.getByText('Senior').filter({ visible: true }).first()).toBeVisible()
 
-    // 5. Switch to Tab 3: Stored Catalog Repository (20 Skills & 72 Modules)
-    const tab3 = page.getByRole('tab', {
-      name: /3\. Kho Học Liệu & Kỹ Năng Lưu Trữ|3\. Stored Catalog Repository/i,
-    })
-    await tab3.click()
-    await expect(page.getByText('MS-CORE01')).toBeVisible()
+    // 5. Switch to the stored catalog view (20 Skills & 72 Modules)
+    await page.getByTestId('rq1-view-catalog').click()
+    await expect(page.getByText('MS-CORE01').filter({ visible: true }).first()).toBeVisible()
     await page.getByRole('button', { name: /72 Học phần|72 Learning Modules/i }).click()
-    await expect(page.getByText('RQM-36A294466D67')).toBeVisible()
+    await expect(page.getByText('RQM-36A294466D67').filter({ visible: true }).first()).toBeVisible()
     await page.screenshot({ path: testInfo.outputPath('rq1-desktop.png'), fullPage: false })
+    await page.getByTestId('rq1-view-v2').click()
     rows[0]['Grade 0 Module IDs'] = ''
     await upload()
     await expect(page.getByRole('alert')).toContainText('Chưa đủ dữ liệu đánh giá toàn bộ catalog')
@@ -151,6 +154,7 @@ test.describe('Experiment 1 (RQ1) Recommendation Relevance Benchmark Page', () =
     const browserErrors: string[] = []
     page.on('pageerror', error => browserErrors.push(error.message))
     await ensureBenchmarkRouteReady(page, '/platform-admin/rq1-benchmark')
+    await page.getByTestId('rq1-view-v2').click()
     await page.getByTestId('rq1-step1-file-input').setInputFiles(STEP1_EXCEL_PATH)
     await expect(page.getByText('50 Profiles')).toBeVisible()
     await page.getByTestId('rq1-step2-file-input').setInputFiles(GOLDEN_SET_PATH)
@@ -175,6 +179,85 @@ test.describe('Experiment 1 (RQ1) Recommendation Relevance Benchmark Page', () =
     const workbook = XLSX.read(fs.readFileSync((await xlsx.path())!), { type: 'buffer' })
     expect(workbook.SheetNames).toEqual(['00_Run_Info', '01_Summary', '02_By_Role_Level', '03_50_Profiles'])
     expect(XLSX.utils.sheet_to_json(workbook.Sheets['03_50_Profiles'])).toHaveLength(50)
+    expect(browserErrors).toEqual([])
+  })
+
+  test('RQ1 v0.3 flow: input, blind form, reviewer 1 / 2 / final slots, results and per-profile comparison', async ({ page }, testInfo) => {
+    const browserErrors: string[] = []
+    page.on('pageerror', error => browserErrors.push(error.message))
+    await ensureBenchmarkRouteReady(page, '/platform-admin/rq1-benchmark')
+    // v0.3 is the default view; the four steps are labelled.
+    const tab = page.getByTestId('rq1-v3-tab')
+    await expect(tab).toBeVisible()
+    await expect(tab.getByRole('list', { name: 'Các bước RQ1' })).toBeVisible()
+    await expect(page.getByTestId('rq1-step-input')).toContainText('Đang dùng bộ 50 hồ sơ có sẵn')
+    await expect(page.getByTestId('rq1-step-input')).toContainText('645 thẻ cần chấm')
+    await expect(page.getByTestId('rq1-slot-final-upload')).toBeDisabled()
+
+    const downloadPromise = page.waitForEvent('download')
+    await tab.getByRole('button', { name: /Tải phiếu chấm mù/ }).click()
+    const download = await downloadPromise
+    expect(download.suggestedFilename()).toBe('RQ1_v03_Phieu_Cham_Mu.xlsx')
+    const formPath = testInfo.outputPath('blind-form.xlsx')
+    await download.saveAs(formPath)
+
+    // The blind form must not expose module ids, method names or ranks.
+    const wb = XLSX.read(fs.readFileSync(formPath))
+    const profileSheets = wb.SheetNames.filter((n) => /^HS\d{2,}$/.test(n))
+    expect(profileSheets).toHaveLength(50)
+    expect(wb.SheetNames).toContain('Tong_quan')
+    const text = JSON.stringify(wb.SheetNames.map((n) => XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1 })))
+    expect(text).not.toMatch(/RQM-|MS-|\bG0\b|TF-IDF|Graph/)
+    // Each profile sheet shows the role requirements at the target level.
+    expect(JSON.stringify(XLSX.utils.sheet_to_json(wb.Sheets.HS01, { header: 1 }))).toContain('YÊU CẦU CỦA VAI TRÒ')
+
+    const top5 = page.getByTestId('rq1-v3-top5')
+    await expect(top5.getByText(/Duyệt đồ thị/)).toBeVisible()
+    await expect(top5.getByText(/Lọc nội dung TF-IDF/)).toBeVisible()
+
+    // TEST DOUBLE ONLY: grade every card 0 except the first card of each profile; never a research annotation.
+    for (const name of profileSheets) {
+      const sheet = wb.Sheets[name]
+      const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, defval: null, blankrows: true })
+      let first = true
+      rows.forEach((row, i) => {
+        if (!/^P\d+$/.test(String(row[0]))) return
+        XLSX.utils.sheet_add_aoa(sheet, [[first ? 2 : 0, first ? 'N1' : null]], { origin: { r: i, c: 3 } })
+        first = false
+      })
+    }
+    const filledPath = testInfo.outputPath('graded-test-double.xlsx')
+    XLSX.writeFile(wb, filledPath)
+    await page.getByLabel('panel-form-a').setInputFiles(filledPath)
+    await expect(page.getByTestId('rq1-slot-a')).toContainText('645/645')
+    await expect(page.getByTestId('rq1-slot-a')).toContainText('Thiếu ngày chấm')
+    await expect(page.getByTestId('rq1-v3-metrics')).toBeVisible()
+    await page.getByLabel('panel-form-b').setInputFiles(filledPath)
+    await expect(page.getByTestId('rq1-v3-agreement')).toContainText('1.000')
+    await expect(page.getByTestId('rq1-v3-agreement')).toContainText('0 thẻ khác nhau')
+
+    // Adjudication: with no disagreement the downloaded file is complete as is and becomes the final form.
+    const adjudicationPromise = page.waitForEvent('download')
+    await page.getByTestId('rq1-download-adjudication').click()
+    const adjudication = await adjudicationPromise
+    expect(adjudication.suggestedFilename()).toBe('RQ1_v03_Phan_Xu.xlsx')
+    const adjudicationPath = testInfo.outputPath('adjudication.xlsx')
+    await adjudication.saveAs(adjudicationPath)
+    await page.getByLabel('panel-form-final').setInputFiles(adjudicationPath)
+    await expect(page.getByTestId('rq1-slot-final')).toContainText('đã phân xử')
+    await expect(page.getByText('Theo: Phiếu cuối (đã phân xử)')).toBeVisible()
+
+    // Per-profile comparison: pick HS02 and read every reviewer's grade next to each module.
+    await page.getByTestId('rq1-profile-list').getByRole('button', { name: /HS02/ }).click()
+    await expect(page.getByTestId('rq1-profile-verdict')).toContainText('hai người chấm lệch 0/')
+    await expect(top5.getByText(/^N1:/).first()).toBeVisible()
+    await expect(top5.getByText(/^N2:/).first()).toBeVisible()
+    await expect(top5.getByText(/^Cuối:/).first()).toBeVisible()
+    await page.screenshot({ path: testInfo.outputPath('rq1-v03-flow.png'), fullPage: true })
+
+    // The superseded v0.2 flow is still reachable as history.
+    await page.getByTestId('rq1-view-v2').click()
+    await expect(page.getByText(/chỉ giữ để đối chiếu/)).toBeVisible()
     expect(browserErrors).toEqual([])
   })
 })

@@ -13,6 +13,7 @@ import {
   Target,
   Trophy,
   Upload,
+  Users,
 } from 'lucide-react'
 import { WorkspaceLayout } from '../../shared/layouts/WorkspaceLayout'
 import { PageHeader } from '../../shared/components/ui/PageHeader'
@@ -40,6 +41,7 @@ import {
   type Rq1ProfilePathwayResult,
 } from './rq1BenchmarkEngine'
 import { Rq1CatalogRepositoryTab } from './Rq1CatalogRepositoryTab'
+import { Rq1PanelV3Tab } from './Rq1PanelV3Tab'
 import { Rq1ProfilePathwayInspector } from './Rq1ProfilePathwayInspector'
 import { Rq1ComparisonOverviewTab } from './Rq1ComparisonOverviewTab'
 import { buildRq1WebDemoReport, downloadRq1ShortlistExcel, downloadRq1ShortlistJson } from './rq1ShortlistExport'
@@ -65,6 +67,8 @@ export function PlatformRq1BenchmarkPage() {
   const uploadRevision = React.useRef(0)
 
   const [activeTab, setActiveTab] = React.useState<string>('pathway-inspector')
+  // Top-level view: the current v0.3 protocol first, the stored catalog, and the superseded v0.2 flow as history.
+  const [view, setView] = React.useState<'v3' | 'catalog' | 'v2'>('v3')
 
   const step1InputRef = React.useRef<HTMLInputElement>(null)
   const step2InputRef = React.useRef<HTMLInputElement>(null)
@@ -284,17 +288,17 @@ export function PlatformRq1BenchmarkPage() {
           icon={<Target size={24} />}
           title={
             isVi
-              ? 'Thực Nghiệm RQ1: Đánh Giá Độ Phù Hợp Gợi Ý Lộ Trình Học Tập (Graph-Traversal vs Content-Based Filtering)'
-              : 'RQ1 Benchmark: Learning Pathway Recommendation Relevance (Graph-Traversal vs Content-Based Filtering)'
+              ? 'RQ1 · Độ phù hợp gợi ý: Duyệt đồ thị so với Lọc theo nội dung'
+              : 'RQ1 · Recommendation relevance: Graph traversal vs Content-based filtering'
           }
           description={
             isVi
-              ? 'Hệ thống lưu trữ sẵn kho 20 Kỹ năng & 72 Học phần (Application Developer). Nộp file 50 hồ sơ có kết quả Baseline (Bước 1) để sinh lộ trình kỹ năng cần học và học phần gợi ý, sau đó nộp Phiếu đánh giá của Chuyên gia (Bước 2) để đối chiếu Hit Rate@5.'
-              : 'Built-in repository of 20 Micro-Skills & 72 Learning Modules. Upload the 50 Baseline Profiles file (Step 1) to derive skill gaps and module pathways, then upload the Expert Evaluation file (Step 2) to score Hit Rate@5.'
+              ? 'Protocol v0.3: cùng 50 hồ sơ, cùng danh sách nhu cầu học cho mọi phương pháp; nhóm thẩm định chấm mù các module rồi so Hit Rate@5 của đồ thị (G), lọc nội dung (C) và ngẫu nhiên (R).'
+              : 'Protocol v0.3: the same 50 profiles and learning needs for every method; a panel grades modules blind, then Hit Rate@5 of graph (G), content (C) and random (R) is compared.'
           }
           actions={
             <div className="flex items-center gap-2 flex-wrap">
-              {pathwayResults.length > 0 && (
+              {view === 'v2' && pathwayResults.length > 0 && (
                 <>
                   {top5Reference ? (
                     <>
@@ -328,6 +332,38 @@ export function PlatformRq1BenchmarkPage() {
           }
         />
 
+        <Tabs value={view} onValueChange={(v) => setView(v as 'v3' | 'catalog' | 'v2')} className="space-y-4">
+          <TabsList className="flex h-auto flex-wrap gap-1 bg-muted p-1" aria-label={isVi ? 'Chế độ xem RQ1' : 'RQ1 views'}>
+            <TabsTrigger value="v3" className="text-xs sm:text-sm" data-testid="rq1-view-v3">
+              <Users size={14} className="mr-1.5" />
+              {isVi ? 'Thực nghiệm v0.3 (hiện hành)' : 'Experiment v0.3 (current)'}
+            </TabsTrigger>
+            <TabsTrigger value="catalog" className="text-xs sm:text-sm" data-testid="rq1-view-catalog">
+              <BookOpen size={14} className="mr-1.5" />
+              {isVi ? 'Kho 20 kỹ năng & 72 học phần' : 'Catalog: 20 skills & 72 modules'}
+            </TabsTrigger>
+            <TabsTrigger value="v2" className="text-xs sm:text-sm" data-testid="rq1-view-v2">
+              <GitFork size={14} className="mr-1.5" />
+              {isVi ? 'Lịch sử v0.2 (G0 · C0 · danh sách đồng thuận)' : 'History v0.2 (G0 · C0 · consensus list)'}
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="v3" forceMount>
+            <Rq1PanelV3Tab isVi={isVi} />
+          </TabsContent>
+
+          <TabsContent value="catalog">
+            <Rq1CatalogRepositoryTab catalog={catalog} isVi={isVi} />
+          </TabsContent>
+
+          <TabsContent value="v2" forceMount className="space-y-5">
+        <Card className="border-warning/40 bg-warning/5">
+          <CardContent className="py-3 text-sm text-foreground">
+            {isVi
+              ? 'Đây là luồng của protocol v0.2, chỉ giữ để đối chiếu. Kết quả RQ1 hiện hành nằm ở tab "Thực nghiệm v0.3".'
+              : 'This is the protocol v0.2 flow, kept for reference only. The current RQ1 result is in the "Experiment v0.3" tab.'}
+          </CardContent>
+        </Card>
         {/* Hidden File Inputs */}
         <input
           ref={step1InputRef}
@@ -605,12 +641,6 @@ export function PlatformRq1BenchmarkPage() {
                 ? '2. So sánh G0 và CBF'
                 : '2. Compare G0 and CBF'}
             </TabsTrigger>
-            <TabsTrigger value="catalog-store" className="text-xs sm:text-sm">
-              <BookOpen size={14} className="mr-1.5" />
-              {isVi
-                ? '3. Kho Học Liệu & Kỹ Năng Lưu Trữ (20 Skills & 72 Modules)'
-                : '3. Stored Catalog Repository (20 Skills & 72 Modules)'}
-            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="pathway-inspector">
@@ -639,7 +669,7 @@ export function PlatformRq1BenchmarkPage() {
                         ? 'Tải lên File 50 Hồ sơ (.xlsx / .jsonl)'
                         : 'Upload 50 Profiles File (.xlsx / .jsonl)'}
                     </Button>
-                    <Button variant="outline" onClick={() => setActiveTab('catalog-store')}>
+                    <Button variant="outline" onClick={() => setView('catalog')}>
                       <BookOpen size={15} className="mr-2" />
                       {isVi ? 'Xem Kho 20 Skills & 72 Modules' : 'View Stored 20 Skills & 72 Modules'}
                     </Button>
@@ -707,8 +737,7 @@ export function PlatformRq1BenchmarkPage() {
             )}
           </TabsContent>
 
-          <TabsContent value="catalog-store">
-            <Rq1CatalogRepositoryTab catalog={catalog} isVi={isVi} />
+        </Tabs>
           </TabsContent>
         </Tabs>
       </div>

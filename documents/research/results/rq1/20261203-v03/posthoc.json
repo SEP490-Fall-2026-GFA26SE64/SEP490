@@ -1,0 +1,88 @@
+{
+  "runId": "20261203-v03",
+  "exploratory": true,
+  "generatedAt": "2026-12-03T08:51:46.154Z",
+  "lenient": {
+    "definition": "Unit relevant when any of its modules has grade >= 1. Exploratory, decided after seeing the grades.",
+    "means": {
+      "G": {
+        "hit": 0.84,
+        "precision": 0.48000000000000015
+      },
+      "G0": {
+        "hit": 0.86,
+        "precision": 0.41999999999999993
+      },
+      "C": {
+        "hit": 0.88,
+        "precision": 0.524
+      },
+      "R": {
+        "hit": 0.3,
+        "precision": 0.07600000000000001
+      }
+    },
+    "paired": {
+      "G-C": {
+        "hit": {
+          "mean": -0.04,
+          "low": -0.1,
+          "high": 0
+        },
+        "precision": {
+          "mean": -0.044000000000000004,
+          "low": -0.08000000000000002,
+          "high": -0.008000000000000002
+        }
+      },
+      "G-G0": {
+        "hit": {
+          "mean": -0.02,
+          "low": -0.06,
+          "high": 0
+        },
+        "precision": {
+          "mean": 0.06,
+          "low": 0.02,
+          "high": 0.10400000000000002
+        }
+      },
+      "G-R": {
+        "hit": {
+          "mean": 0.54,
+          "low": 0.4,
+          "high": 0.68
+        },
+        "precision": {
+          "mean": 0.40399999999999997,
+          "low": 0.324,
+          "high": 0.4879999999999999
+        }
+      }
+    }
+  },
+  "gradeByBinding": {
+    "columns": [
+      "grade0",
+      "grade1",
+      "grade2"
+    ],
+    "rows": {
+      "NEED_EXACT": [
+        99,
+        134,
+        14
+      ],
+      "NEED_SKILL_OTHER_LEVEL": [
+        50,
+        24,
+        0
+      ],
+      "NOT_A_NEED": [
+        323,
+        1,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "runId": "20261203-v03",
+  "mode": "score",
+  "protocol": "rq1-protocol-0.3",
+  "seed": "rq1-v03-20261203",
+  "generatedAt": "2026-12-03T08:50:51.935Z",
+  "gitCommit": "1fedb883",
+  "node": "v22.16.0",
+  "sha256": {
+    "frontend/public/fixtures/rq1-catalog-v02/modules.json": "52014ea29535e84637131712e534537d047364a1f6fbbc87a55b6ced12de3298",
+    "frontend/public/fixtures/rq1-catalog-v02/prerequisites.json": "4a06e1ab2d07fc64b4f4484877e079948baff1988569673908c99aafa10df4fc",
+    "frontend/public/fixtures/rq1-catalog-v02/requirements.json": "bff77a3c112b8bd51d40332846928340872fff09626bbd41f245eb71ab5c46f5",
+    "frontend/public/fixtures/rq1-catalog-v02/role.json": "45a7ff835b5182e0129a32874c5ff4ecfb6b733a0def46e5e60f0f72a881afae",
+    "frontend/public/fixtures/rq1-catalog-v02/skills.json": "ebe552b512607a26474dc60c9cfdc72dd5eae2ddef753cdf1f10041ecbcdb94f",
+    "frontend/public/fixtures/rq1-catalog-v02/teaching-bindings.json": "bdfbf4718d1b792b5d0a635d7fb12bc1b181296509fbb3b1007648fe59113d43",
+    "frontend/public/fixtures/rq1-samples/gold50-profiles.jsonl": "8734a1f181d68e72351344d52465798f0012d5dd730637ff8d3c23248bb2efd2",
+    "frontend/src/features/platform-admin/rq1BenchmarkEngine.ts": "0760eaed643bd00664c48aa2e0ec2cd2267c40a2f5420b4c548d1164f6b038a6",
+    "frontend/src/features/platform-admin/rq1PanelEngine.ts": "3af30aa86cb32a23a215df79e6085f055c9c5960d042db719f9b43a0f29b0604",
+    "documents/research/tools/rq1_v03.mjs": "820aeb8e3f294ab56e44e4aea33407d531ffcb7f6dc528567d7229c0a46296cf"
+  },
+  "filledFormSha256": "44bd08b6e3771ed776be0c1c43ec24c815c3a5529c2c80e9260f4a1c2fcbbe4a",
+  "secondFormSha256": null
+}

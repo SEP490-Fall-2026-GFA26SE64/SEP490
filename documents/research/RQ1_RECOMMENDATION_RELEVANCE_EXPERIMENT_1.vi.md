@@ -2,12 +2,126 @@
 
 > Bản dịch tiếng Việt để tham khảo. Bản chính là [RQ1_RECOMMENDATION_RELEVANCE_EXPERIMENT_1.md](RQ1_RECOMMENDATION_RELEVANCE_EXPERIMENT_1.md); nếu hai bản khác nhau thì theo bản tiếng Anh.
 
-Protocol phiên bản 0.2, cập nhật 25/11/2026.
+Protocol phiên bản 0.3, ngày 03/12/2026. Chỗ nào khác với v0.2 thì theo v0.3. Nội dung v0.2 bên dưới được giữ làm lịch sử.
 
-**Trạng thái:**
-- **Đã chạy và tái tạo:** phép đánh giá "mức trùng với danh sách đồng thuận" trên 50 hồ sơ Application Developer giữ riêng, với catalog 72 học phần và danh sách ưu tiên đồng thuận ([RQ1_Golden_Set_50_Dong_Thuan.xlsx](RQ1_Golden_Set_50_Dong_Thuan.xlsx)).
-- **Lần chạy lại:** `results/rq1/20261125-rerun/` dùng cùng engine với trang `/platform-admin/rq1-benchmark`.
-- **Chưa chạy:** đánh giá có thang điểm trên toàn catalog (HR/Precision/Recall/nDCG theo nhãn 0/1/2), vì chưa có nhãn chuyên gia đầy đủ.
+## Protocol 0.3 (hiện hành)
+
+**Trạng thái:** đã tính điểm ngày 03/12/2026 từ phiếu của một người chấm (`results/rq1/20261203-v03/report.json`). Kết quả sơ bộ cho tới khi xử lý xong các mục còn mở ở phần "Kết quả".
+
+**Vì sao đổi so với v0.2**
+1. G0 không phải duyệt đồ thị. Nó chấm 1/0 theo khớp chính xác, phá hòa bằng hash, và điền module ngẫu nhiên cho đủ 5. Sản phẩm thật lại gợi ý theo từng bước có thứ tự.
+2. Tham chiếu bị vòng lặp. Người chọn danh sách ở v0.2 thấy nhu cầu dưới dạng mã `SKILL|LEVEL`, cũng chính là khóa mà G0 dùng để khớp.
+3. Ở catalog v0.1, outcomes của module chép nguyên câu outcome của skill, nên khớp văn bản chỉ còn là dò chữ trùng.
+
+**Đầu vào cố định**
+- 50 hồ sơ giữ riêng (`gold50-profiles.jsonl`).
+- Catalog v0.2 ([application-developer-v0.2](data/rq1/application-developer-v0.2/README.md)): giữ nguyên mã và binding, viết lại văn bản module bằng lời độc lập, có thêm ma trận truy vết.
+- Mọi phương pháp nhận cùng một danh sách nhu cầu học. Danh sách này được tính một lần, tất định: yêu cầu của vị trí trừ đi bằng chứng chính thức và các mục được miễn qua baseline.
+
+**Các phương pháp**
+
+| Mã | Phương pháp | Đơn vị Top 5 |
+|---|---|---|
+| G | Lộ trình của sản phẩm. Nhu cầu sắp theo thứ tự tiên quyết; mỗi bước là một cặp skill–cấp, gồm mọi module TEACHES cặp đó làm phương án thay thế. | 5 bước đầu. Lộ trình ngắn hơn thì không điền thêm. |
+| G0 | Ablation khớp chính xác (G0 của v0.2) | 5 module |
+| C | Lọc nội dung TF-IDF. Mỗi nhu cầu một truy vấn (tên skill, định nghĩa, outcomes mục tiêu, cấp); điểm module là cosine lớn nhất qua các nhu cầu. Không dùng binding, cạnh đồ thị hay nhãn. | 5 module |
+| R | Ngẫu nhiên có seed (sanity check) | 5 module |
+
+Seed `rq1-v03-20261203`. Engine `frontend/src/features/platform-admin/rq1PanelEngine.ts` dùng chung cho tab "RQ1 v0.3" của trang benchmark và script `tools/rq1_v03.mjs`.
+
+**Tham chiếu: nhóm thẩm định nội bộ, chấm mù trên pool**
+- Pool của mỗi hồ sơ là hợp Top 5 của 4 phương pháp: 10–17 thẻ mỗi hồ sơ, tổng 645 thẻ. Thẻ được trộn bằng seed và đặt mã `P01…` riêng cho từng hồ sơ.
+- Người chấm thấy: cấp vị trí, số yêu cầu đã đạt và được miễn, và các nhu cầu `N1…` viết bằng tên skill, cấp và outcome, không có mã.
+- Người chấm không thấy: mã module, mã skill, binding, tên phương pháp, thứ hạng hay điểm.
+- Thang chấm:
+  - 2 = đáp ứng trực tiếp một nhu cầu hiện tại.
+  - 1 = bổ trợ.
+  - 0 = không phù hợp.
+- Thẻ mức 2 phải ghi mã nhu cầu nó đáp ứng. Thẻ ngoài pool là chưa chấm, không phải 0.
+- Nhóm thẩm định gồm thành viên dự án. Người dựng catalog hoặc thuật toán không nên chấm; nếu có thì phải công khai. Người chấm thứ 2 dùng để tính κ có trọng số tuyến tính; người thứ 3 phân xử bất đồng. Phiếu cuối ghi nhãn đã phân xử.
+
+**Thước đo** (tính theo từng hồ sơ rồi lấy trung bình)
+- **HR@5** (thước đo chính đã đăng ký): 1 nếu có ít nhất một đơn vị trong Top 5 phù hợp.
+- **Độ phù hợp của một bước G:**
+  - Mức dễ: có ít nhất một phương án đạt mức 2.
+  - Mức chặt: mọi phương án đều đạt mức 2.
+  - Báo cáo riêng cả hai mức.
+- **P@5:** số đơn vị phù hợp / 5. Đơn vị thiếu tính là không phù hợp.
+- **Phủ nhu cầu@5:** tỉ lệ nhu cầu của hồ sơ được phủ bởi ít nhất một thẻ mức 2 trong Top 5 có gắn mã nhu cầu đó.
+- **nDCG@5:** gain tuyến tính. Với một bước G, gain là mức cao nhất trong các phương án của bước. Thứ hạng lý tưởng lấy từ pool đã chấm. Không áp dụng khi DCG lý tưởng bằng 0.
+- **Phân tích so cặp:** G−C, G−G0 và G−R; bootstrap 10.000 lần theo hồ sơ với seed cố định, khoảng phân vị 95%; thắng/hòa/thua tính trên phủ nhu cầu.
+- **Phân tầng:** lộ trình ≤5 bước và >5 bước (15/50 hồ sơ có >5 bước), và theo cấp Junior/Middle/Senior.
+
+**Giới hạn phải nêu trong bài**
+- HR@5 của G dự kiến bão hòa: catalog phần lớn có một module cho mỗi cặp skill–cấp, và G đưa ra mọi phương án. Sự khác biệt thật nằm ở precision, mức trúng chặt, phủ nhu cầu và tầng >5 bước.
+- Người chấm là nhóm nội bộ, không phải chuyên gia độc lập.
+- Chỉ có một vai trò.
+- Catalog chưa được rà độc lập trước khi chạy.
+- Kết quả trùng danh sách đồng thuận của v0.2 (48/50 so với 41/50) chỉ còn là kết quả thăm dò.
+
+**Lệnh**
+```sh
+node documents/research/tools/rq1_v03.mjs form 20261203-v03                       # đã chạy
+node documents/research/tools/rq1_v03.mjs score 20261203-v03 <phieu_cuoi.xlsx> [nguoi_cham_2.xlsx]
+```
+
+---
+
+### Kết quả (run 20261203-v03, một người chấm, sơ bộ)
+
+**Đầu vào.** Người chấm `UE-01` chấm 645/645 thẻ:
+- điểm: 472 thẻ mức 0, 159 thẻ mức 1, 14 thẻ mức 2;
+- thẻ mức 2 chỉ có ở 12/50 hồ sơ;
+- chưa có phiếu thứ 2 nên chưa tính κ;
+- mục còn mở:
+  - phần người chấm có tham gia dựng catalog hay thuật toán hay không đang ghi "Không xác định";
+  - ngày chấm ghi 02/12/2026, sớm hơn ngày xuất phiếu 03/12/2026, nên người chấm cần sửa lại.
+
+**Phân tích đã đăng ký** (đơn vị phù hợp khi đạt mức 2; `report.json`):
+
+| Phương pháp | HR@5 | P@5 | Phủ nhu cầu@5 | nDCG@5 (12 hồ sơ có thẻ mức 2) |
+|---|---|---|---|---|
+| G (bước lộ trình) | 0,22 | 0,044 | 0,049 | 0,740 |
+| G0 (khớp chính xác) | 0,18 | 0,040 | 0,047 | 0,659 |
+| C (TF-IDF) | 0,24 | 0,056 | 0,057 | 0,893 |
+| R (ngẫu nhiên) | 0,04 | 0,008 | 0,013 | 0,106 |
+
+Với G, mức trúng chặt bằng mức dễ trên run này. Có 39/171 bước G trong Top 5 có phương án thay thế, nhưng không bước nào làm thay đổi kết quả trúng/trượt.
+
+| Chênh lệch so cặp (bootstrap, KTC 95%) | HR@5 | Phủ nhu cầu@5 | Thắng / hòa / thua |
+|---|---|---|---|
+| G − C | −0,02 [−0,06; 0,00] | −0,009 [−0,020; 0,000] | 0 / 47 / 3 |
+| G − G0 | +0,04 [0,00; 0,10] | +0,002 [−0,006; 0,010] | 2 / 47 / 1 |
+| G − R | +0,18 [0,08; 0,30] | +0,036 [0,013; 0,064] | 9 / 41 / 0 |
+
+**Trả lời RQ1 trên run này.**
+- Lộ trình đồ thị không cho Hit Rate@5 cao hơn lọc nội dung: G − C = −0,02, KTC [−0,06; 0,00].
+- Cả hai phương pháp đều hơn ngẫu nhiên.
+- Kết quả bị trần giới hạn: chỉ 12 hồ sơ có thẻ mức 2, nên không phương pháp nào vượt được HR@5 = 0,24.
+- Theo tầng (`report.json`): ở tầng ≤5 bước, G = C (cùng 0,11); ở tầng >5 bước, C cao hơn (0,53 so với 0,47, n = 15).
+
+**Thăm dò, quyết định sau khi xem điểm** (`posthoc.json`, `tools/rq1_v03_posthoc.mjs`):
+- Nếu tính mức ≥ 1 là phù hợp, HR@5 là G 0,84, G0 0,86, C 0,88 và R 0,30.
+- P@5 là G 0,48 và C 0,52, với G − C = −0,044 [−0,080; −0,008].
+- So điểm chấm với binding của catalog:
+  - Thẻ TEACHES đúng một nhu cầu hiện tại (cùng skill và cấp): 99 thẻ mức 0, 134 mức 1, 14 mức 2.
+  - Thẻ đúng skill của nhu cầu nhưng khác cấp: 50 thẻ mức 0, 24 mức 1, 0 mức 2.
+  - Thẻ không liên quan: 323 thẻ mức 0, 1 mức 1, 0 mức 2.
+- Người chấm loại gần hết thẻ không liên quan. Tuy nhiên, chỉ 6% thẻ dạy đúng nhu cầu được chấm mức 2. Điều này cho thấy người chấm hiểu "đáp ứng trực tiếp" rất chặt, và đó là lý do chính khiến thước đo đã đăng ký gần sàn.
+
+**Người chấm thứ 2 (`second-reviewer.json`, `tools/rq1_v03_second.mjs`).**
+- Người chấm `UE-02` chấm 645/645 thẻ: 184 thẻ mức 0, 208 mức 1, 253 mức 2. Ngày chấm và phần công khai việc tham gia dựng catalog còn để trống.
+- Đồng thuận với `UE-01`: trùng khớp 0,34, κ có trọng số tuyến tính = 0,18 (rất thấp); 433 thẻ khác nhau.
+- `UE-02` chấm mức 2 cho cả 247 thẻ TEACHES đúng nhu cầu, và ở 247/253 thẻ mức 2 thì mã nhu cầu trùng binding của catalog. Người này cũng cho mức 1 ở 136 thẻ không liên quan.
+- Nếu chỉ dùng `UE-02`:
+  - HR@5 = 1,00 cho G, G0 và C; 0,34 cho R.
+  - G − C: precision +0,16 [0,10; 0,22], phủ nhu cầu +0,13 [0,07; 0,18].
+  - Vì điểm này trùng với binding mà G dựa vào, phép so sánh này đo mức khớp với catalog nhiều hơn là một đánh giá độc lập. Nó chỉ hợp lệ nếu `UE-02` không dựng hay biết binding, điều này chưa được công khai.
+- Hai người chấm dẫn tới kết luận phụ trái ngược nhau. Chưa có kết quả RQ1 cuối cùng cho tới khi người thứ 3 phân xử 433 thẻ (`adjudication/RQ1_v03_Phan_Xu.xlsx`).
+
+**Trước khi báo cáo chính thức:** cần phiếu thứ 2 chấm độc lập để tính κ và phân xử; cần người chấm ghi đúng ngày chấm và công khai việc có tham gia dựng catalog hay không.
+
+## Protocol 0.2 (lịch sử)
 
 ## Câu hỏi đã đăng ký
 

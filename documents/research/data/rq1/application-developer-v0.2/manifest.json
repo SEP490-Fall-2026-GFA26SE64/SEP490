@@ -1,0 +1,64 @@
+{
+  "datasetId": "application-developer-catalog",
+  "schemaVersion": 1,
+  "phase": "CATALOG_PREPARATION",
+  "frozen": false,
+  "reviewStatus": "NEEDS_EXPERT_REVIEW",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "profileCount": 0,
+  "expertLabelCount": 0,
+  "counts": {
+    "skills": 20,
+    "modules": 72,
+    "skillKnowledgePairs": 60,
+    "requirementRows": 58,
+    "requiredGroupsByRoleLevel": {
+      "Junior": 18,
+      "Middle": 37,
+      "Senior": 49
+    },
+    "prerequisiteEdges": 31
+  },
+  "legacySource": {
+    "path": "documents/dataset/import/ontology_seed-skill-level.json",
+    "sha256": "475dd1d66241f55e427fe98d6ff478afa593593bff8c10cde825e0852eb14d38"
+  },
+  "randomSeed": null,
+  "applicationImportReady": false,
+  "version": "research-ad-0.2",
+  "createdAt": "2026-12-03",
+  "derivedFrom": {
+    "version": "research-ad-0.1",
+    "manifestSha256": "dbf6f957c256c5e6c6ff98f355aebab208e93ca9cde135d7df5f04834929eeac"
+  },
+  "moduleTextPolicy": "INDEPENDENT_WORDING",
+  "generatorSha256": "994d07b81455dcac948ecca57be418e4d7819163b603cc6f1e9b900b8fd55da0",
+  "generationMethod": "v0.1 structure retained; module text rewritten by the project team; traceability compiled from sources accessed 2026-12-03.",
+  "limitations": [
+    "Role requirements, prerequisites and module text still require independent review by the evaluation panel.",
+    "DDaT mappings are title-level interpretations; most DDaT skill descriptions were not read.",
+    "Module descriptions are synthetic specifications and do not establish learning effectiveness.",
+    "Skill version stays research-ad-0.1 so existing profiles remain valid."
+  ],
+  "files": {
+    "COMPETENCY_MATRIX.md": "1b7a26bae2fb00682fbbf472f2036c94bc33d0e34967e5756b2bf07f6e06c6e3",
+    "MODULE_CARDS.md": "6fc8ac12aff1a4dbe08db1f4a8826451a62acc007cd731e782dad5af9fd3ad3a",
+    "PREREQUISITES.md": "a3f708d0a952f46fcfcdf6b4ee7c4283e54c64e36a64bd9b45ed0aa2ac9ddaf0",
+    "README.md": "9fb287b156d948677b90296f7e0f8c13dd3477326bfed91aa1001aab9d5d64c4",
+    "REVIEW_CHECKLIST.md": "67b9a475bd48dc6ff5efff26549018468290b097c964a3a1c6c44e3f1974ef8d",
+    "TRACEABILITY_MATRIX.md": "1e53bdfec7ec48b15ecbff57a7ce2ac85f9dbe870882ef7e18d49ada0125c744",
+    "change-log.json": "eb51c25bb303a286f9a7dd9e775e4fd9980faa004ec11ecd633f8e547409811c",
+    "legacy-requirements.json": "0fd327e27feaa3f13c31666f10156bac86a6b25d7c6aa949c3ad59312bbb931a",
+    "modules.json": "52014ea29535e84637131712e534537d047364a1f6fbbc87a55b6ced12de3298",
+    "prerequisites.json": "4a06e1ab2d07fc64b4f4484877e079948baff1988569673908c99aafa10df4fc",
+    "requirements.json": "bff77a3c112b8bd51d40332846928340872fff09626bbd41f245eb71ab5c46f5",
+    "review-items.json": "39b2c9c2d824962ec6b55e44a596a88e42300c7c534fc4e4059efb873c32c6d7",
+    "role.json": "45a7ff835b5182e0129a32874c5ff4ecfb6b733a0def46e5e60f0f72a881afae",
+    "skills.json": "ebe552b512607a26474dc60c9cfdc72dd5eae2ddef753cdf1f10041ecbcdb94f",
+    "sources.json": "0bc17b06c8b985d3215745344d60430104221fecd8cb3b6d9f9de3aaa223f52a",
+    "teaching-bindings.json": "bdfbf4718d1b792b5d0a635d7fb12bc1b181296509fbb3b1007648fe59113d43",
+    "traceability.json": "d4f9a273d6185c935a08cc123df71bf4f9c19864a42470c656c57f4646bbf723",
+    "validation-report.json": "a345460954cb82b91a6119dcd43e39212c9fd844bbdf93df8c9df5d5d81f86cf"
+  }
+}

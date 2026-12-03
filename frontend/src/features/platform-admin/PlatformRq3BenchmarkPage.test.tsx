@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { gunzipSync } from 'node:zlib'
 import { MemoryRouter } from 'react-router-dom'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -9,15 +10,20 @@ import { PlatformRq3BenchmarkPage } from './PlatformRq3BenchmarkPage'
 
 const reportPath = resolve(__dirname, '../../../public/fixtures/rq3-samples/rq3-pilot100-20261125-r2-runtime-parity.json')
 const reportJson = JSON.parse(readFileSync(reportPath, 'utf-8'))
+// The replay fixture is served already decompressed here; the page accepts both forms.
+const replayText = (runId: string) => gunzipSync(readFileSync(resolve(__dirname, `../../../public/fixtures/rq3-replay/${runId}.json.gz`))).toString('utf8')
 
 describe('PlatformRq3BenchmarkPage', () => {
   beforeEach(() => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        status: 200,
-        json: async () => reportJson,
+      vi.fn().mockImplementation(async (url: string) => {
+        const replay = /rq3-replay\/(.+)\.json\.gz$/.exec(String(url))
+        if (replay) {
+          const bytes = new TextEncoder().encode(replayText(replay[1]))
+          return { ok: true, status: 200, arrayBuffer: async () => bytes.buffer }
+        }
+        return { ok: true, status: 200, json: async () => reportJson }
       }),
     )
   })
@@ -45,16 +51,17 @@ describe('PlatformRq3BenchmarkPage', () => {
     expect(screen.getAllByText('+0.0427').length).toBeGreaterThanOrEqual(2)
     expect(screen.getByText('72 / 27 / 1')).toBeTruthy()
 
-    // Reload button is enabled, does not claim to rerun the simulation, and updates the load badge
+    // The run bar replays the saved run; it says so and never claims a new simulation.
+    expect(screen.getByTestId('rq3-run-config').textContent).toMatch(/không có mô phỏng mới|nothing is re-simulated/)
     const runBtn = screen.getByTestId('rq3-run-button') as HTMLButtonElement
-    expect(runBtn.textContent).toMatch(/Tải lại kết quả đã lưu|Reload saved results/)
-    expect(runBtn.textContent).not.toMatch(/Chạy lại|Re-run/)
+    expect(runBtn.textContent).toMatch(/Chạy mô phỏng|Run simulation/)
     expect(runBtn.disabled).toBe(false)
     fireEvent.click(runBtn)
-
     await waitFor(() => {
-      expect(screen.getByText(/lần tải #2|load #2/i)).toBeTruthy()
+      expect(screen.getByTestId('rq3-run-status').textContent).toMatch(/20261125-r2-runtime-parity · seed 20261125/)
     })
+    // All learners in budget mode keeps the registered aggregate view.
+    expect(screen.getByTestId('rq3-checkpoint-table')).toBeTruthy()
 
     // Switch to Strata & Sensitivity tab
     fireEvent.click(screen.getByTestId('rq3-tab-strata'))

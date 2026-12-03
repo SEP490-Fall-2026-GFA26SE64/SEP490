@@ -1,0 +1,3211 @@
+{
+  "runId": "20261203-v03",
+  "generatedAt": "2026-12-03T09:44:33.879Z",
+  "reviewer1": {
+    "id": "UE-01",
+    "reviewedOn": "46358"
+  },
+  "reviewer2": {
+    "id": "UE-02",
+    "reviewedOn": null,
+    "formSha256": "1261d02084f0523915a7abca004340281b57e50289a374196b2e5f584459b923"
+  },
+  "agreement": {
+    "items": 645,
+    "exact": 0.34108527131782945,
+    "weightedKappa": 0.1769367152730035,
+    "matrix": [
+      [
+        183,
+        185,
+        104
+      ],
+      [
+        1,
+        23,
+        135
+      ],
+      [
+        0,
+        0,
+        14
+      ]
+    ],
+    "disagreements": [
+      {
+        "profileId": "SYN-0DBAA5DE1F7F",
+        "code": "P02",
+        "moduleId": "RQM-1ED251ADA864",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-0DBAA5DE1F7F",
+        "code": "P07",
+        "moduleId": "RQM-FD5BC7D33325",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-0DBAA5DE1F7F",
+        "code": "P10",
+        "moduleId": "RQM-19EB174400CE",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-0DBAA5DE1F7F",
+        "code": "P11",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-0E35D5A7A52B",
+        "code": "P01",
+        "moduleId": "RQM-9FDABE9A3731",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-0E35D5A7A52B",
+        "code": "P04",
+        "moduleId": "RQM-5DD6DD6878EC",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-0E35D5A7A52B",
+        "code": "P06",
+        "moduleId": "RQM-A805E6072730",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-0E35D5A7A52B",
+        "code": "P07",
+        "moduleId": "RQM-3CBE1C18D90D",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-0E35D5A7A52B",
+        "code": "P08",
+        "moduleId": "RQM-3576E488BF31",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-0E35D5A7A52B",
+        "code": "P10",
+        "moduleId": "RQM-94EF97152E2B",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-0E35D5A7A52B",
+        "code": "P11",
+        "moduleId": "RQM-FD5BC7D33325",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-0E35D5A7A52B",
+        "code": "P12",
+        "moduleId": "RQM-9B283985D80E",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-0E35D5A7A52B",
+        "code": "P13",
+        "moduleId": "RQM-FD52058090D1",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-14C4A6646A8F",
+        "code": "P01",
+        "moduleId": "RQM-7C96DA007C29",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-14C4A6646A8F",
+        "code": "P02",
+        "moduleId": "RQM-B6B672688C49",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-14C4A6646A8F",
+        "code": "P03",
+        "moduleId": "RQM-5EC010180AD5",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-14C4A6646A8F",
+        "code": "P04",
+        "moduleId": "RQM-54F0D846F365",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-14C4A6646A8F",
+        "code": "P06",
+        "moduleId": "RQM-25E84C5FDDBA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-14C4A6646A8F",
+        "code": "P07",
+        "moduleId": "RQM-53338A249C50",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-14C4A6646A8F",
+        "code": "P08",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-14C4A6646A8F",
+        "code": "P10",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-14C4A6646A8F",
+        "code": "P11",
+        "moduleId": "RQM-5266FC1A2CC8",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-14C4A6646A8F",
+        "code": "P12",
+        "moduleId": "RQM-0BF6C9E304D5",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-14C4A6646A8F",
+        "code": "P14",
+        "moduleId": "RQM-E809B874333E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-14C4A6646A8F",
+        "code": "P15",
+        "moduleId": "RQM-36A294466D67",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-1B914983A423",
+        "code": "P01",
+        "moduleId": "RQM-991380A07B3B",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-1B914983A423",
+        "code": "P02",
+        "moduleId": "RQM-3CBE1C18D90D",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-1B914983A423",
+        "code": "P03",
+        "moduleId": "RQM-69EFF23103D5",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-1B914983A423",
+        "code": "P06",
+        "moduleId": "RQM-36A294466D67",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-1B914983A423",
+        "code": "P08",
+        "moduleId": "RQM-6379AC5A32BF",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-1EB1436EEC35",
+        "code": "P03",
+        "moduleId": "RQM-1A1E535ADE00",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-1EB1436EEC35",
+        "code": "P04",
+        "moduleId": "RQM-9AD7623CFB27",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-1EB1436EEC35",
+        "code": "P05",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-1EB1436EEC35",
+        "code": "P07",
+        "moduleId": "RQM-0B270FCE7190",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-1EB1436EEC35",
+        "code": "P10",
+        "moduleId": "RQM-56B6C1293FA2",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-2243BCD301AD",
+        "code": "P01",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-2243BCD301AD",
+        "code": "P04",
+        "moduleId": "RQM-FE3734588299",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-2243BCD301AD",
+        "code": "P05",
+        "moduleId": "RQM-5EC010180AD5",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-2243BCD301AD",
+        "code": "P06",
+        "moduleId": "RQM-A20690381438",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-2243BCD301AD",
+        "code": "P07",
+        "moduleId": "RQM-7C96DA007C29",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-2243BCD301AD",
+        "code": "P08",
+        "moduleId": "RQM-B6B672688C49",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-2243BCD301AD",
+        "code": "P09",
+        "moduleId": "RQM-9913EA625E9E",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-2243BCD301AD",
+        "code": "P10",
+        "moduleId": "RQM-3EB85A87E1C3",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-2243BCD301AD",
+        "code": "P11",
+        "moduleId": "RQM-9FAD42B7BAA5",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-2243BCD301AD",
+        "code": "P12",
+        "moduleId": "RQM-E404CAA61743",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-23A22471592F",
+        "code": "P03",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-23A22471592F",
+        "code": "P05",
+        "moduleId": "RQM-F9F7B9FAA3B4",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-23A22471592F",
+        "code": "P06",
+        "moduleId": "RQM-1A1E535ADE00",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-23A22471592F",
+        "code": "P09",
+        "moduleId": "RQM-5EC010180AD5",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-23A22471592F",
+        "code": "P10",
+        "moduleId": "RQM-9AD7623CFB27",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-34A4786ED68A",
+        "code": "P01",
+        "moduleId": "RQM-C728A8009DCD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-34A4786ED68A",
+        "code": "P03",
+        "moduleId": "RQM-1A1E535ADE00",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-34A4786ED68A",
+        "code": "P08",
+        "moduleId": "RQM-CDFE062DD04E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-34A4786ED68A",
+        "code": "P09",
+        "moduleId": "RQM-A805E6072730",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-34A4786ED68A",
+        "code": "P10",
+        "moduleId": "RQM-4C1B281AD645",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-34A4786ED68A",
+        "code": "P11",
+        "moduleId": "RQM-935D1D6EBEFD",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-34A4786ED68A",
+        "code": "P12",
+        "moduleId": "RQM-56B6C1293FA2",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-34A4786ED68A",
+        "code": "P14",
+        "moduleId": "RQM-8DB140806477",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-38C5AC39C21B",
+        "code": "P01",
+        "moduleId": "RQM-3576E488BF31",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-38C5AC39C21B",
+        "code": "P02",
+        "moduleId": "RQM-A13EFC8777BB",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-38C5AC39C21B",
+        "code": "P03",
+        "moduleId": "RQM-C728A8009DCD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-38C5AC39C21B",
+        "code": "P04",
+        "moduleId": "RQM-A805E6072730",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-38C5AC39C21B",
+        "code": "P05",
+        "moduleId": "RQM-3CBE1C18D90D",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-38C5AC39C21B",
+        "code": "P06",
+        "moduleId": "RQM-69EFF23103D5",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-38C5AC39C21B",
+        "code": "P07",
+        "moduleId": "RQM-6ED110AAFBB0",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-38C5AC39C21B",
+        "code": "P08",
+        "moduleId": "RQM-B7884284AF1C",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-38C5AC39C21B",
+        "code": "P09",
+        "moduleId": "RQM-C97FCC59875C",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-38C5AC39C21B",
+        "code": "P10",
+        "moduleId": "RQM-386342038EA4",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-38C5AC39C21B",
+        "code": "P11",
+        "moduleId": "RQM-070396F558FD",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-38C5AC39C21B",
+        "code": "P13",
+        "moduleId": "RQM-991380A07B3B",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-38C5AC39C21B",
+        "code": "P14",
+        "moduleId": "RQM-9FDABE9A3731",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-38C5AC39C21B",
+        "code": "P15",
+        "moduleId": "RQM-25E84C5FDDBA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-39D02BB15E6E",
+        "code": "P01",
+        "moduleId": "RQM-A13EFC8777BB",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-39D02BB15E6E",
+        "code": "P02",
+        "moduleId": "RQM-25E84C5FDDBA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-39D02BB15E6E",
+        "code": "P03",
+        "moduleId": "RQM-5EC010180AD5",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-39D02BB15E6E",
+        "code": "P05",
+        "moduleId": "RQM-1A1E535ADE00",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-39D02BB15E6E",
+        "code": "P06",
+        "moduleId": "RQM-386342038EA4",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-39D02BB15E6E",
+        "code": "P08",
+        "moduleId": "RQM-54F0D846F365",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-49F0F65DC74D",
+        "code": "P02",
+        "moduleId": "RQM-BAD2447DD7AB",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-49F0F65DC74D",
+        "code": "P03",
+        "moduleId": "RQM-815D6FC46FF7",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-49F0F65DC74D",
+        "code": "P04",
+        "moduleId": "RQM-CC34569CE6A5",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-49F0F65DC74D",
+        "code": "P05",
+        "moduleId": "RQM-1ED251ADA864",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-49F0F65DC74D",
+        "code": "P06",
+        "moduleId": "RQM-9B283985D80E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-49F0F65DC74D",
+        "code": "P07",
+        "moduleId": "RQM-162A3783727F",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-49F0F65DC74D",
+        "code": "P10",
+        "moduleId": "RQM-56B6C1293FA2",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-49F0F65DC74D",
+        "code": "P11",
+        "moduleId": "RQM-FD52058090D1",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-49F0F65DC74D",
+        "code": "P12",
+        "moduleId": "RQM-45F1034C455E",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-3B1B2010187A",
+        "code": "P04",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-3B1B2010187A",
+        "code": "P06",
+        "moduleId": "RQM-070396F558FD",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-3B1B2010187A",
+        "code": "P08",
+        "moduleId": "RQM-991380A07B3B",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-3B1B2010187A",
+        "code": "P09",
+        "moduleId": "RQM-54F0D846F365",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-3B1B2010187A",
+        "code": "P10",
+        "moduleId": "RQM-5EC010180AD5",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-3B1B2010187A",
+        "code": "P11",
+        "moduleId": "RQM-1A1E535ADE00",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-3B4B64E88818",
+        "code": "P02",
+        "moduleId": "RQM-9B283985D80E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-3B4B64E88818",
+        "code": "P03",
+        "moduleId": "RQM-5F28225F4C98",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-3B4B64E88818",
+        "code": "P04",
+        "moduleId": "RQM-070396F558FD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-3B4B64E88818",
+        "code": "P06",
+        "moduleId": "RQM-815D6FC46FF7",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-3B4B64E88818",
+        "code": "P08",
+        "moduleId": "RQM-CC34569CE6A5",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-3B4B64E88818",
+        "code": "P11",
+        "moduleId": "RQM-1ED251ADA864",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-3FE75B2003FC",
+        "code": "P02",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-3FE75B2003FC",
+        "code": "P07",
+        "moduleId": "RQM-070396F558FD",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-3FE75B2003FC",
+        "code": "P09",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-3FE75B2003FC",
+        "code": "P10",
+        "moduleId": "RQM-991380A07B3B",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-4C98AAF3BE00",
+        "code": "P02",
+        "moduleId": "RQM-19EB174400CE",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-4C98AAF3BE00",
+        "code": "P03",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-4C98AAF3BE00",
+        "code": "P05",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-4C98AAF3BE00",
+        "code": "P07",
+        "moduleId": "RQM-FD5BC7D33325",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-4C98AAF3BE00",
+        "code": "P08",
+        "moduleId": "RQM-5266FC1A2CC8",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-4C98AAF3BE00",
+        "code": "P09",
+        "moduleId": "RQM-9AD7623CFB27",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-4C98AAF3BE00",
+        "code": "P10",
+        "moduleId": "RQM-A6D56EBA3698",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-4C98AAF3BE00",
+        "code": "P13",
+        "moduleId": "RQM-070396F558FD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-54F5EA278B11",
+        "code": "P02",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-54F5EA278B11",
+        "code": "P05",
+        "moduleId": "RQM-5DD6DD6878EC",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-54F5EA278B11",
+        "code": "P07",
+        "moduleId": "RQM-095282DD9FC2",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-54F5EA278B11",
+        "code": "P09",
+        "moduleId": "RQM-6ED110AAFBB0",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-54F5EA278B11",
+        "code": "P10",
+        "moduleId": "RQM-C97FCC59875C",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-54F5EA278B11",
+        "code": "P12",
+        "moduleId": "RQM-8DB140806477",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P01",
+        "moduleId": "RQM-BAD2447DD7AB",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P02",
+        "moduleId": "RQM-F6DB2919E556",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P03",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P06",
+        "moduleId": "RQM-1ED251ADA864",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P07",
+        "moduleId": "RQM-9B283985D80E",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P08",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P09",
+        "moduleId": "RQM-095282DD9FC2",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P10",
+        "moduleId": "RQM-4C1B281AD645",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P11",
+        "moduleId": "RQM-815D6FC46FF7",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P12",
+        "moduleId": "RQM-56B6C1293FA2",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P13",
+        "moduleId": "RQM-47EB270FF841",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P14",
+        "moduleId": "RQM-935D1D6EBEFD",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P15",
+        "moduleId": "RQM-467E1AF9AF41",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P16",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58C4FAE37081",
+        "code": "P17",
+        "moduleId": "RQM-5DD6DD6878EC",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-58D3453003CF",
+        "code": "P01",
+        "moduleId": "RQM-94EF97152E2B",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58D3453003CF",
+        "code": "P02",
+        "moduleId": "RQM-991380A07B3B",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58D3453003CF",
+        "code": "P03",
+        "moduleId": "RQM-1A1E535ADE00",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-58D3453003CF",
+        "code": "P04",
+        "moduleId": "RQM-5DD6DD6878EC",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58D3453003CF",
+        "code": "P05",
+        "moduleId": "RQM-47C78D8480BF",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58D3453003CF",
+        "code": "P06",
+        "moduleId": "RQM-6ED110AAFBB0",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58D3453003CF",
+        "code": "P07",
+        "moduleId": "RQM-54F0D846F365",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58D3453003CF",
+        "code": "P08",
+        "moduleId": "RQM-070396F558FD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-58D3453003CF",
+        "code": "P09",
+        "moduleId": "RQM-C97FCC59875C",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58D3453003CF",
+        "code": "P11",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-58D3453003CF",
+        "code": "P12",
+        "moduleId": "RQM-E404CAA61743",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-58D3453003CF",
+        "code": "P14",
+        "moduleId": "RQM-1C35929CF055",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-5A475596F3F1",
+        "code": "P03",
+        "moduleId": "RQM-45F1034C455E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-5A475596F3F1",
+        "code": "P04",
+        "moduleId": "RQM-D3B28CE0F87E",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-5A475596F3F1",
+        "code": "P05",
+        "moduleId": "RQM-A20690381438",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-5A475596F3F1",
+        "code": "P06",
+        "moduleId": "RQM-0BF6C9E304D5",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-5A475596F3F1",
+        "code": "P07",
+        "moduleId": "RQM-3CF437DB0428",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-5A475596F3F1",
+        "code": "P09",
+        "moduleId": "RQM-C728A8009DCD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-5A475596F3F1",
+        "code": "P10",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-5A475596F3F1",
+        "code": "P11",
+        "moduleId": "RQM-8DD629D58323",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-5D5FD777C1BB",
+        "code": "P04",
+        "moduleId": "RQM-9FDABE9A3731",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-5D5FD777C1BB",
+        "code": "P05",
+        "moduleId": "RQM-25E84C5FDDBA",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-5D5FD777C1BB",
+        "code": "P06",
+        "moduleId": "RQM-386342038EA4",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-5D5FD777C1BB",
+        "code": "P08",
+        "moduleId": "RQM-5EC010180AD5",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-5D5FD777C1BB",
+        "code": "P09",
+        "moduleId": "RQM-B7884284AF1C",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-62832411D0A0",
+        "code": "P01",
+        "moduleId": "RQM-54F0D846F365",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-62832411D0A0",
+        "code": "P03",
+        "moduleId": "RQM-A805E6072730",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-62832411D0A0",
+        "code": "P04",
+        "moduleId": "RQM-9FDABE9A3731",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-62832411D0A0",
+        "code": "P05",
+        "moduleId": "RQM-3CBE1C18D90D",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-62832411D0A0",
+        "code": "P06",
+        "moduleId": "RQM-69EFF23103D5",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-62832411D0A0",
+        "code": "P07",
+        "moduleId": "RQM-6ED110AAFBB0",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-62832411D0A0",
+        "code": "P08",
+        "moduleId": "RQM-C97FCC59875C",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-62832411D0A0",
+        "code": "P10",
+        "moduleId": "RQM-FD5BC7D33325",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-62832411D0A0",
+        "code": "P12",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-62832411D0A0",
+        "code": "P14",
+        "moduleId": "RQM-B7884284AF1C",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-66B71DB27D98",
+        "code": "P01",
+        "moduleId": "RQM-1ED251ADA864",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-66B71DB27D98",
+        "code": "P03",
+        "moduleId": "RQM-FD52058090D1",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-66B71DB27D98",
+        "code": "P05",
+        "moduleId": "RQM-0B270FCE7190",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-66B71DB27D98",
+        "code": "P06",
+        "moduleId": "RQM-1A1E535ADE00",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-66B71DB27D98",
+        "code": "P08",
+        "moduleId": "RQM-E809B874333E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-66B71DB27D98",
+        "code": "P10",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-66B71DB27D98",
+        "code": "P11",
+        "moduleId": "RQM-9B283985D80E",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-6C5FD2963A35",
+        "code": "P02",
+        "moduleId": "RQM-FD5BC7D33325",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-6C5FD2963A35",
+        "code": "P04",
+        "moduleId": "RQM-935D1D6EBEFD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-6C5FD2963A35",
+        "code": "P05",
+        "moduleId": "RQM-070396F558FD",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-6C5FD2963A35",
+        "code": "P06",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-6C5FD2963A35",
+        "code": "P07",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-6C5FD2963A35",
+        "code": "P08",
+        "moduleId": "RQM-54F0D846F365",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-6C5FD2963A35",
+        "code": "P09",
+        "moduleId": "RQM-5266FC1A2CC8",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-6C5FD2963A35",
+        "code": "P12",
+        "moduleId": "RQM-E809B874333E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-6D1C38ECFDB9",
+        "code": "P01",
+        "moduleId": "RQM-935D1D6EBEFD",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-6D1C38ECFDB9",
+        "code": "P05",
+        "moduleId": "RQM-9555C97CBC43",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-6D1C38ECFDB9",
+        "code": "P06",
+        "moduleId": "RQM-54F0D846F365",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-6D1C38ECFDB9",
+        "code": "P07",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-6D1C38ECFDB9",
+        "code": "P09",
+        "moduleId": "RQM-B6B672688C49",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-6D1C38ECFDB9",
+        "code": "P10",
+        "moduleId": "RQM-386342038EA4",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-6D1C38ECFDB9",
+        "code": "P11",
+        "moduleId": "RQM-25E84C5FDDBA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-6D1C38ECFDB9",
+        "code": "P12",
+        "moduleId": "RQM-A805E6072730",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-6D1C38ECFDB9",
+        "code": "P13",
+        "moduleId": "RQM-5266FC1A2CC8",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7B2F73E9C465",
+        "code": "P02",
+        "moduleId": "RQM-3CBE1C18D90D",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-7B2F73E9C465",
+        "code": "P04",
+        "moduleId": "RQM-0BF6C9E304D5",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7B2F73E9C465",
+        "code": "P08",
+        "moduleId": "RQM-991380A07B3B",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7B2F73E9C465",
+        "code": "P09",
+        "moduleId": "RQM-C728A8009DCD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-7B2F73E9C465",
+        "code": "P10",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-7B2F73E9C465",
+        "code": "P12",
+        "moduleId": "RQM-45F1034C455E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-7BC6D5012B89",
+        "code": "P01",
+        "moduleId": "RQM-1A1E535ADE00",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7BC6D5012B89",
+        "code": "P02",
+        "moduleId": "RQM-9B283985D80E",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7BC6D5012B89",
+        "code": "P04",
+        "moduleId": "RQM-5BFAC5D874C2",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-7BC6D5012B89",
+        "code": "P06",
+        "moduleId": "RQM-5DD6DD6878EC",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7BC6D5012B89",
+        "code": "P07",
+        "moduleId": "RQM-CDFE062DD04E",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7BC6D5012B89",
+        "code": "P08",
+        "moduleId": "RQM-1C35929CF055",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7BC6D5012B89",
+        "code": "P10",
+        "moduleId": "RQM-991380A07B3B",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-7BC6D5012B89",
+        "code": "P11",
+        "moduleId": "RQM-36A294466D67",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7BC6D5012B89",
+        "code": "P12",
+        "moduleId": "RQM-C728A8009DCD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-7EFFF0FBC869",
+        "code": "P01",
+        "moduleId": "RQM-9B283985D80E",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7EFFF0FBC869",
+        "code": "P02",
+        "moduleId": "RQM-6379AC5A32BF",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-7EFFF0FBC869",
+        "code": "P03",
+        "moduleId": "RQM-47EB270FF841",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7EFFF0FBC869",
+        "code": "P04",
+        "moduleId": "RQM-1ED251ADA864",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7EFFF0FBC869",
+        "code": "P05",
+        "moduleId": "RQM-4C1B281AD645",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7EFFF0FBC869",
+        "code": "P06",
+        "moduleId": "RQM-AEC0B7987AFC",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-7EFFF0FBC869",
+        "code": "P07",
+        "moduleId": "RQM-36A294466D67",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7EFFF0FBC869",
+        "code": "P08",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-7EFFF0FBC869",
+        "code": "P09",
+        "moduleId": "RQM-E809B874333E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-7EFFF0FBC869",
+        "code": "P10",
+        "moduleId": "RQM-5266FC1A2CC8",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-7EFFF0FBC869",
+        "code": "P14",
+        "moduleId": "RQM-A6D56EBA3698",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-7EFFF0FBC869",
+        "code": "P15",
+        "moduleId": "RQM-F6DB2919E556",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-854B6073CACF",
+        "code": "P01",
+        "moduleId": "RQM-B6B672688C49",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-854B6073CACF",
+        "code": "P03",
+        "moduleId": "RQM-5BFAC5D874C2",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-854B6073CACF",
+        "code": "P06",
+        "moduleId": "RQM-5F28225F4C98",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-854B6073CACF",
+        "code": "P07",
+        "moduleId": "RQM-1ED251ADA864",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-854B6073CACF",
+        "code": "P09",
+        "moduleId": "RQM-7C96DA007C29",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-854B6073CACF",
+        "code": "P10",
+        "moduleId": "RQM-9AD7623CFB27",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-870163C753B7",
+        "code": "P01",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-870163C753B7",
+        "code": "P02",
+        "moduleId": "RQM-54F0D846F365",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-870163C753B7",
+        "code": "P03",
+        "moduleId": "RQM-94EF97152E2B",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-870163C753B7",
+        "code": "P05",
+        "moduleId": "RQM-A13EFC8777BB",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-870163C753B7",
+        "code": "P06",
+        "moduleId": "RQM-4C1B281AD645",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-870163C753B7",
+        "code": "P07",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-870163C753B7",
+        "code": "P08",
+        "moduleId": "RQM-5EC010180AD5",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-870163C753B7",
+        "code": "P09",
+        "moduleId": "RQM-47EB270FF841",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-870163C753B7",
+        "code": "P10",
+        "moduleId": "RQM-25E84C5FDDBA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-870163C753B7",
+        "code": "P13",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-870163C753B7",
+        "code": "P14",
+        "moduleId": "RQM-36A294466D67",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-870163C753B7",
+        "code": "P15",
+        "moduleId": "RQM-991380A07B3B",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-922CDCAE9337",
+        "code": "P01",
+        "moduleId": "RQM-9913EA625E9E",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-922CDCAE9337",
+        "code": "P02",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-922CDCAE9337",
+        "code": "P04",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-922CDCAE9337",
+        "code": "P06",
+        "moduleId": "RQM-9B283985D80E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-922CDCAE9337",
+        "code": "P07",
+        "moduleId": "RQM-F9F7B9FAA3B4",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-922CDCAE9337",
+        "code": "P08",
+        "moduleId": "RQM-CDFE062DD04E",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-922CDCAE9337",
+        "code": "P09",
+        "moduleId": "RQM-070396F558FD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-922CDCAE9337",
+        "code": "P10",
+        "moduleId": "RQM-467E1AF9AF41",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-9528E037FEA7",
+        "code": "P01",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-9528E037FEA7",
+        "code": "P02",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-9528E037FEA7",
+        "code": "P03",
+        "moduleId": "RQM-CDFE062DD04E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-9528E037FEA7",
+        "code": "P06",
+        "moduleId": "RQM-9B283985D80E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-9528E037FEA7",
+        "code": "P13",
+        "moduleId": "RQM-1A1E535ADE00",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P01",
+        "moduleId": "RQM-1ED251ADA864",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P02",
+        "moduleId": "RQM-6ED110AAFBB0",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P03",
+        "moduleId": "RQM-45F1034C455E",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P04",
+        "moduleId": "RQM-C97FCC59875C",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P06",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P07",
+        "moduleId": "RQM-5F28225F4C98",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P08",
+        "moduleId": "RQM-9555C97CBC43",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P09",
+        "moduleId": "RQM-9B283985D80E",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P10",
+        "moduleId": "RQM-3CF437DB0428",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P11",
+        "moduleId": "RQM-A805E6072730",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P12",
+        "moduleId": "RQM-25E84C5FDDBA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P13",
+        "moduleId": "RQM-386342038EA4",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P14",
+        "moduleId": "RQM-47C78D8480BF",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P15",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-98A481B50634",
+        "code": "P16",
+        "moduleId": "RQM-FE3734588299",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-A07D4C2FABDF",
+        "code": "P01",
+        "moduleId": "RQM-69EFF23103D5",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-A07D4C2FABDF",
+        "code": "P02",
+        "moduleId": "RQM-9FDABE9A3731",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-A07D4C2FABDF",
+        "code": "P03",
+        "moduleId": "RQM-467E1AF9AF41",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-A07D4C2FABDF",
+        "code": "P04",
+        "moduleId": "RQM-3CBE1C18D90D",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-A07D4C2FABDF",
+        "code": "P07",
+        "moduleId": "RQM-CDFE062DD04E",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-A07D4C2FABDF",
+        "code": "P08",
+        "moduleId": "RQM-53338A249C50",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-A07D4C2FABDF",
+        "code": "P10",
+        "moduleId": "RQM-935D1D6EBEFD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-A07D4C2FABDF",
+        "code": "P11",
+        "moduleId": "RQM-B6B672688C49",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-ABFA1E9A372B",
+        "code": "P02",
+        "moduleId": "RQM-7C96DA007C29",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-ABFA1E9A372B",
+        "code": "P03",
+        "moduleId": "RQM-6ED110AAFBB0",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-ABFA1E9A372B",
+        "code": "P04",
+        "moduleId": "RQM-56B6C1293FA2",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-ABFA1E9A372B",
+        "code": "P05",
+        "moduleId": "RQM-935D1D6EBEFD",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-ABFA1E9A372B",
+        "code": "P06",
+        "moduleId": "RQM-070396F558FD",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-ABFA1E9A372B",
+        "code": "P07",
+        "moduleId": "RQM-C97FCC59875C",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-ABFA1E9A372B",
+        "code": "P10",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-ABFA1E9A372B",
+        "code": "P11",
+        "moduleId": "RQM-94EF97152E2B",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-B305B1C0F9D1",
+        "code": "P01",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-B305B1C0F9D1",
+        "code": "P02",
+        "moduleId": "RQM-36A294466D67",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-B305B1C0F9D1",
+        "code": "P03",
+        "moduleId": "RQM-54F0D846F365",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-B305B1C0F9D1",
+        "code": "P04",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-B305B1C0F9D1",
+        "code": "P05",
+        "moduleId": "RQM-935D1D6EBEFD",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-B305B1C0F9D1",
+        "code": "P06",
+        "moduleId": "RQM-FE3734588299",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-B305B1C0F9D1",
+        "code": "P07",
+        "moduleId": "RQM-215EA3B96152",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-B305B1C0F9D1",
+        "code": "P08",
+        "moduleId": "RQM-25E84C5FDDBA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-B305B1C0F9D1",
+        "code": "P09",
+        "moduleId": "RQM-3CBE1C18D90D",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-B305B1C0F9D1",
+        "code": "P10",
+        "moduleId": "RQM-56B6C1293FA2",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-B305B1C0F9D1",
+        "code": "P11",
+        "moduleId": "RQM-5266FC1A2CC8",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-B305B1C0F9D1",
+        "code": "P12",
+        "moduleId": "RQM-070396F558FD",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-B305B1C0F9D1",
+        "code": "P13",
+        "moduleId": "RQM-1A1E535ADE00",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-B305B1C0F9D1",
+        "code": "P14",
+        "moduleId": "RQM-E809B874333E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-C39F87566C3B",
+        "code": "P01",
+        "moduleId": "RQM-215EA3B96152",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-C39F87566C3B",
+        "code": "P03",
+        "moduleId": "RQM-3CBE1C18D90D",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-C39F87566C3B",
+        "code": "P04",
+        "moduleId": "RQM-69EFF23103D5",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-C39F87566C3B",
+        "code": "P09",
+        "moduleId": "RQM-5266FC1A2CC8",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-C39F87566C3B",
+        "code": "P10",
+        "moduleId": "RQM-3576E488BF31",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-C39F87566C3B",
+        "code": "P11",
+        "moduleId": "RQM-94EF97152E2B",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-C39F87566C3B",
+        "code": "P12",
+        "moduleId": "RQM-0B270FCE7190",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-C5BBB5EC68A2",
+        "code": "P01",
+        "moduleId": "RQM-C728A8009DCD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-C5BBB5EC68A2",
+        "code": "P03",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-C5BBB5EC68A2",
+        "code": "P04",
+        "moduleId": "RQM-3CBE1C18D90D",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-C5BBB5EC68A2",
+        "code": "P05",
+        "moduleId": "RQM-386342038EA4",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-C5BBB5EC68A2",
+        "code": "P06",
+        "moduleId": "RQM-25E84C5FDDBA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-C5BBB5EC68A2",
+        "code": "P07",
+        "moduleId": "RQM-A805E6072730",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-C5BBB5EC68A2",
+        "code": "P08",
+        "moduleId": "RQM-6ED110AAFBB0",
+        "a": 1,
+        "b": 0
+      },
+      {
+        "profileId": "SYN-C5BBB5EC68A2",
+        "code": "P10",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-C5BBB5EC68A2",
+        "code": "P11",
+        "moduleId": "RQM-0BF6C9E304D5",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-C5BBB5EC68A2",
+        "code": "P12",
+        "moduleId": "RQM-4C1B281AD645",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-C5BBB5EC68A2",
+        "code": "P13",
+        "moduleId": "RQM-A6D56EBA3698",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-C5BBB5EC68A2",
+        "code": "P14",
+        "moduleId": "RQM-45F1034C455E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-CBED36504900",
+        "code": "P03",
+        "moduleId": "RQM-F9F7B9FAA3B4",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-CBED36504900",
+        "code": "P04",
+        "moduleId": "RQM-467E1AF9AF41",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-CBED36504900",
+        "code": "P05",
+        "moduleId": "RQM-A13EFC8777BB",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-CBED36504900",
+        "code": "P08",
+        "moduleId": "RQM-36A294466D67",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-CBED36504900",
+        "code": "P09",
+        "moduleId": "RQM-AEC0B7987AFC",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-CBED36504900",
+        "code": "P10",
+        "moduleId": "RQM-49A8B9DC554E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-CBED36504900",
+        "code": "P11",
+        "moduleId": "RQM-B6B672688C49",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-CBED36504900",
+        "code": "P14",
+        "moduleId": "RQM-9555C97CBC43",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-CF601836CDAE",
+        "code": "P01",
+        "moduleId": "RQM-4C1B281AD645",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-CF601836CDAE",
+        "code": "P02",
+        "moduleId": "RQM-935D1D6EBEFD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-CF601836CDAE",
+        "code": "P03",
+        "moduleId": "RQM-1ED251ADA864",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-CF601836CDAE",
+        "code": "P05",
+        "moduleId": "RQM-1C35929CF055",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-CF601836CDAE",
+        "code": "P06",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-CF601836CDAE",
+        "code": "P07",
+        "moduleId": "RQM-25E84C5FDDBA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-CF601836CDAE",
+        "code": "P11",
+        "moduleId": "RQM-815D6FC46FF7",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-CF601836CDAE",
+        "code": "P12",
+        "moduleId": "RQM-5DD6DD6878EC",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-D446285BF762",
+        "code": "P03",
+        "moduleId": "RQM-E404CAA61743",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-D446285BF762",
+        "code": "P04",
+        "moduleId": "RQM-5F28225F4C98",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-D446285BF762",
+        "code": "P05",
+        "moduleId": "RQM-67572E5548A5",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-D446285BF762",
+        "code": "P06",
+        "moduleId": "RQM-36A294466D67",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-D446285BF762",
+        "code": "P07",
+        "moduleId": "RQM-0B270FCE7190",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-D446285BF762",
+        "code": "P08",
+        "moduleId": "RQM-5EC010180AD5",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-D446285BF762",
+        "code": "P09",
+        "moduleId": "RQM-935D1D6EBEFD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-D446285BF762",
+        "code": "P10",
+        "moduleId": "RQM-47C78D8480BF",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-D446285BF762",
+        "code": "P12",
+        "moduleId": "RQM-8DD629D58323",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-D446285BF762",
+        "code": "P13",
+        "moduleId": "RQM-467E1AF9AF41",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-D4BDAAEFC8F0",
+        "code": "P03",
+        "moduleId": "RQM-7C96DA007C29",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-D4BDAAEFC8F0",
+        "code": "P07",
+        "moduleId": "RQM-F9F7B9FAA3B4",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-D4BDAAEFC8F0",
+        "code": "P08",
+        "moduleId": "RQM-9555C97CBC43",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-D4BDAAEFC8F0",
+        "code": "P11",
+        "moduleId": "RQM-0B270FCE7190",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-D4BDAAEFC8F0",
+        "code": "P12",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-DB813A2E8BCA",
+        "code": "P03",
+        "moduleId": "RQM-FD52058090D1",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-DB813A2E8BCA",
+        "code": "P04",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-DB813A2E8BCA",
+        "code": "P10",
+        "moduleId": "RQM-070396F558FD",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-DB813A2E8BCA",
+        "code": "P11",
+        "moduleId": "RQM-B6B672688C49",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E0A849DA064A",
+        "code": "P01",
+        "moduleId": "RQM-1A1E535ADE00",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E0A849DA064A",
+        "code": "P02",
+        "moduleId": "RQM-C728A8009DCD",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E0A849DA064A",
+        "code": "P03",
+        "moduleId": "RQM-A805E6072730",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E0A849DA064A",
+        "code": "P04",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E0A849DA064A",
+        "code": "P06",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E0A849DA064A",
+        "code": "P07",
+        "moduleId": "RQM-69EFF23103D5",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E0A849DA064A",
+        "code": "P08",
+        "moduleId": "RQM-45F1034C455E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E0A849DA064A",
+        "code": "P09",
+        "moduleId": "RQM-0BF6C9E304D5",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E0A849DA064A",
+        "code": "P10",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E0A849DA064A",
+        "code": "P11",
+        "moduleId": "RQM-9555C97CBC43",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E5252CC72DAB",
+        "code": "P01",
+        "moduleId": "RQM-53338A249C50",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E5252CC72DAB",
+        "code": "P02",
+        "moduleId": "RQM-47EB270FF841",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E5252CC72DAB",
+        "code": "P03",
+        "moduleId": "RQM-45F1034C455E",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E5252CC72DAB",
+        "code": "P04",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E5252CC72DAB",
+        "code": "P05",
+        "moduleId": "RQM-5DD6DD6878EC",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E5252CC72DAB",
+        "code": "P06",
+        "moduleId": "RQM-D3B28CE0F87E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E5252CC72DAB",
+        "code": "P07",
+        "moduleId": "RQM-25E84C5FDDBA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E5252CC72DAB",
+        "code": "P09",
+        "moduleId": "RQM-F9F7B9FAA3B4",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E5252CC72DAB",
+        "code": "P11",
+        "moduleId": "RQM-5F28225F4C98",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E5252CC72DAB",
+        "code": "P12",
+        "moduleId": "RQM-F6DB2919E556",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E5252CC72DAB",
+        "code": "P13",
+        "moduleId": "RQM-1C35929CF055",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E5252CC72DAB",
+        "code": "P14",
+        "moduleId": "RQM-6ED110AAFBB0",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E5252CC72DAB",
+        "code": "P15",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E5D5946ABA4F",
+        "code": "P01",
+        "moduleId": "RQM-AEC0B7987AFC",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E5D5946ABA4F",
+        "code": "P02",
+        "moduleId": "RQM-9555C97CBC43",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E5D5946ABA4F",
+        "code": "P03",
+        "moduleId": "RQM-A20690381438",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E5D5946ABA4F",
+        "code": "P04",
+        "moduleId": "RQM-7C96DA007C29",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E5D5946ABA4F",
+        "code": "P05",
+        "moduleId": "RQM-45F1034C455E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E5D5946ABA4F",
+        "code": "P07",
+        "moduleId": "RQM-CDFE062DD04E",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E5D5946ABA4F",
+        "code": "P11",
+        "moduleId": "RQM-53338A249C50",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E72D831EEABD",
+        "code": "P02",
+        "moduleId": "RQM-467E1AF9AF41",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E72D831EEABD",
+        "code": "P03",
+        "moduleId": "RQM-54F0D846F365",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E72D831EEABD",
+        "code": "P04",
+        "moduleId": "RQM-991380A07B3B",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E72D831EEABD",
+        "code": "P06",
+        "moduleId": "RQM-815D6FC46FF7",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E72D831EEABD",
+        "code": "P07",
+        "moduleId": "RQM-A805E6072730",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E72D831EEABD",
+        "code": "P08",
+        "moduleId": "RQM-9B283985D80E",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E72D831EEABD",
+        "code": "P09",
+        "moduleId": "RQM-460DAAB7C11C",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-E72D831EEABD",
+        "code": "P10",
+        "moduleId": "RQM-B7884284AF1C",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E72D831EEABD",
+        "code": "P11",
+        "moduleId": "RQM-E227DD0C9E1B",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-E72D831EEABD",
+        "code": "P12",
+        "moduleId": "RQM-3CBE1C18D90D",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-EDE60B9F7ED5",
+        "code": "P02",
+        "moduleId": "RQM-B6B672688C49",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-EDE60B9F7ED5",
+        "code": "P05",
+        "moduleId": "RQM-5EC010180AD5",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-EDE60B9F7ED5",
+        "code": "P06",
+        "moduleId": "RQM-9FDABE9A3731",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-EDE60B9F7ED5",
+        "code": "P07",
+        "moduleId": "RQM-54F0D846F365",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-EDE60B9F7ED5",
+        "code": "P08",
+        "moduleId": "RQM-25E84C5FDDBA",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-EDE60B9F7ED5",
+        "code": "P12",
+        "moduleId": "RQM-386342038EA4",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-EDE60B9F7ED5",
+        "code": "P14",
+        "moduleId": "RQM-B7884284AF1C",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-F0A7807BE0F1",
+        "code": "P03",
+        "moduleId": "RQM-53338A249C50",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F0A7807BE0F1",
+        "code": "P06",
+        "moduleId": "RQM-9FDABE9A3731",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F0A7807BE0F1",
+        "code": "P07",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F0A7807BE0F1",
+        "code": "P08",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F0A7807BE0F1",
+        "code": "P09",
+        "moduleId": "RQM-A20690381438",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F0A7807BE0F1",
+        "code": "P10",
+        "moduleId": "RQM-FE3734588299",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F25754402CF9",
+        "code": "P01",
+        "moduleId": "RQM-1F23A4315BCA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F25754402CF9",
+        "code": "P02",
+        "moduleId": "RQM-54F0D846F365",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F25754402CF9",
+        "code": "P03",
+        "moduleId": "RQM-991380A07B3B",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F25754402CF9",
+        "code": "P04",
+        "moduleId": "RQM-F0EA6C643C74",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F25754402CF9",
+        "code": "P06",
+        "moduleId": "RQM-25E84C5FDDBA",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F25754402CF9",
+        "code": "P09",
+        "moduleId": "RQM-3CF437DB0428",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-F25754402CF9",
+        "code": "P10",
+        "moduleId": "RQM-3576E488BF31",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-F25754402CF9",
+        "code": "P11",
+        "moduleId": "RQM-070396F558FD",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F25754402CF9",
+        "code": "P12",
+        "moduleId": "RQM-F6DB2919E556",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F25754402CF9",
+        "code": "P14",
+        "moduleId": "RQM-935D1D6EBEFD",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F7852D2BB591",
+        "code": "P01",
+        "moduleId": "RQM-47EB270FF841",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F7852D2BB591",
+        "code": "P02",
+        "moduleId": "RQM-F6DB2919E556",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F7852D2BB591",
+        "code": "P03",
+        "moduleId": "RQM-9FAD42B7BAA5",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F7852D2BB591",
+        "code": "P04",
+        "moduleId": "RQM-E809B874333E",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-F7852D2BB591",
+        "code": "P05",
+        "moduleId": "RQM-1A1E535ADE00",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-F7852D2BB591",
+        "code": "P06",
+        "moduleId": "RQM-B6B672688C49",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-F7852D2BB591",
+        "code": "P07",
+        "moduleId": "RQM-8DB140806477",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-F7852D2BB591",
+        "code": "P08",
+        "moduleId": "RQM-935D1D6EBEFD",
+        "a": 0,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F7852D2BB591",
+        "code": "P09",
+        "moduleId": "RQM-69EFF23103D5",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F7852D2BB591",
+        "code": "P10",
+        "moduleId": "RQM-E227DD0C9E1B",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-F7852D2BB591",
+        "code": "P11",
+        "moduleId": "RQM-5266FC1A2CC8",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F7852D2BB591",
+        "code": "P12",
+        "moduleId": "RQM-467E1AF9AF41",
+        "a": 0,
+        "b": 1
+      },
+      {
+        "profileId": "SYN-F7852D2BB591",
+        "code": "P13",
+        "moduleId": "RQM-F9F7B9FAA3B4",
+        "a": 1,
+        "b": 2
+      },
+      {
+        "profileId": "SYN-F7852D2BB591",
+        "code": "P14",
+        "moduleId": "RQM-56B6C1293FA2",
+        "a": 0,
+        "b": 1
+      }
+    ]
+  },
+  "confusionRowsReviewer1ColsReviewer2": [
+    [
+      183,
+      185,
+      104
+    ],
+    [
+      1,
+      23,
+      135
+    ],
+    [
+      0,
+      0,
+      14
+    ]
+  ],
+  "disagreementCount": 433,
+  "reviewer2Summary": {
+    "profileCount": 50,
+    "positiveProfileCount": 50,
+    "means": {
+      "G": {
+        "hit": 1,
+        "hitStrict": 1,
+        "precision": 0.6839999999999999,
+        "precisionStrict": 0.6839999999999999,
+        "needCoverage": 0.9832539682539683,
+        "ndcg": 0.8200411019740863
+      },
+      "G0": {
+        "hit": 1,
+        "hitStrict": 1,
+        "precision": 0.736,
+        "precisionStrict": 0.736,
+        "needCoverage": 0.9483492063492064,
+        "ndcg": 0.9050383221799225
+      },
+      "C": {
+        "hit": 1,
+        "hitStrict": 1,
+        "precision": 0.524,
+        "precisionStrict": 0.524,
+        "needCoverage": 0.8576349206349206,
+        "ndcg": 0.8079148243342387
+      },
+      "R": {
+        "hit": 0.34,
+        "hitStrict": 0.34,
+        "precision": 0.11200000000000003,
+        "precisionStrict": 0.11200000000000003,
+        "needCoverage": 0.21238888888888888,
+        "ndcg": 0.3882986828495409
+      }
+    },
+    "paired": {
+      "G-C": {
+        "hit": {
+          "mean": 0,
+          "low": 0,
+          "high": 0
+        },
+        "needCoverage": {
+          "mean": 0.1256190476190476,
+          "low": 0.0742063492063492,
+          "high": 0.18151587301587305
+        },
+        "precision": {
+          "mean": 0.16000000000000006,
+          "low": 0.10400000000000002,
+          "high": 0.22
+        },
+        "wins": 19,
+        "ties": 30,
+        "losses": 1
+      },
+      "G-G0": {
+        "hit": {
+          "mean": 0,
+          "low": 0,
+          "high": 0
+        },
+        "needCoverage": {
+          "mean": 0.034904761904761904,
+          "low": 0.011611111111111107,
+          "high": 0.060515873015873016
+        },
+        "precision": {
+          "mean": -0.052000000000000005,
+          "low": -0.08000000000000002,
+          "high": -0.027999999999999994
+        },
+        "wins": 12,
+        "ties": 35,
+        "losses": 3
+      },
+      "G-R": {
+        "hit": {
+          "mean": 0.66,
+          "low": 0.52,
+          "high": 0.78
+        },
+        "needCoverage": {
+          "mean": 0.7708650793650794,
+          "low": 0.6768174603174603,
+          "high": 0.8605555555555554
+        },
+        "precision": {
+          "mean": 0.5719999999999998,
+          "low": 0.484,
+          "high": 0.66
+        },
+        "wins": 47,
+        "ties": 3,
+        "losses": 0
+      }
+    },
+    "byStratum": {
+      "STEPS_LE5": {
+        "n": 35,
+        "hit": {
+          "G": 1,
+          "G0": 1,
+          "C": 1,
+          "R": 0.2571428571428571
+        },
+        "needCoverage": {
+          "G": 1,
+          "G0": 0.9814285714285714,
+          "C": 0.8695238095238095,
+          "R": 0.18714285714285714
+        }
+      },
+      "STEPS_GT5": {
+        "n": 15,
+        "hit": {
+          "G": 1,
+          "G0": 1,
+          "C": 1,
+          "R": 0.5333333333333333
+        },
+        "needCoverage": {
+          "G": 0.9441798941798942,
+          "G0": 0.8711640211640213,
+          "C": 0.8298941798941798,
+          "R": 0.2712962962962963
+        }
+      }
+    },
+    "byRoleLevel": {
+      "Junior": {
+        "n": 17,
+        "hit": {
+          "G": 1,
+          "G0": 1,
+          "C": 1,
+          "R": 0.29411764705882354
+        },
+        "needCoverage": {
+          "G": 0.9787581699346406,
+          "G0": 0.9585901027077497,
+          "C": 0.7971521942110177,
+          "R": 0.1769607843137255
+        }
+      },
+      "Middle": {
+        "n": 17,
+        "hit": {
+          "G": 1,
+          "G0": 1,
+          "C": 1,
+          "R": 0.4117647058823529
+        },
+        "needCoverage": {
+          "G": 0.9934640522875817,
+          "G0": 0.9305788982259571,
+          "C": 0.8695611577964518,
+          "R": 0.30835667600373484
+        }
+      },
+      "Senior": {
+        "n": 16,
+        "hit": {
+          "G": 1,
+          "G0": 1,
+          "C": 1,
+          "R": 0.3125
+        },
+        "needCoverage": {
+          "G": 0.9771825396825398,
+          "G0": 0.9563492063492064,
+          "C": 0.9092261904761905,
+          "R": 0.14806547619047616
+        }
+      }
+    },
+    "agreement": null
+  },
+  "note": "Reviewer 2 scored alone. Not adjudicated; the registered result needs the adjudicated form."
+}

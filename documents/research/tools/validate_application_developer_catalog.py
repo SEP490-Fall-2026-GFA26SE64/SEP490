@@ -1,6 +1,6 @@
 """Read-only structural validation. Not expert approval or RQ1 scoring."""
 from pathlib import Path
-import argparse, json, hashlib, copy
+import argparse, json, hashlib, copy, re
 from collections import Counter, defaultdict
 ROOT=Path(__file__).resolve().parents[1]
 DEFAULT=ROOT/'data/rq1/application-developer-v0.1'
@@ -27,7 +27,16 @@ def validate(d):
    m=modules[b['moduleId']];check(b['skillVersion']==skills[b['skillId']]['version'],'skill version mismatch')
    check(m['knowledgeLevel']==b['knowledgeLevel'],'module knowledge mismatch')
    check(set(b['outcomeCodes'])==set(outcomes[key]),'incomplete or invalid outcome coverage')
-   check(m['learningOutcomes']==[outcomes[key][c] for c in b['outcomeCodes'] if c in outcomes[key]],'text and mapping outcomes mismatch')
+   if d['manifest'].get('moduleTextPolicy')=='INDEPENDENT_WORDING':
+    # v0.2+: one module outcome per bound skill outcome, worded independently (no shared 4-word sequence)
+    check(len(m['learningOutcomes'])==len(b['outcomeCodes']),'module outcome count does not match bound outcome codes')
+    def grams(t):
+     w=re.findall(r'[a-z0-9]+',t.lower());return {tuple(w[i:i+4]) for i in range(len(w)-3)}
+    shared=set().union(*[grams(o) for o in m['learningOutcomes']])&set().union(*[grams(t) for t in outcomes[key].values()])
+    check(not shared,'module outcomes copy skill outcome wording '+m['id'])
+    check(skills[b['skillId']]['researchFocus'].lower() not in m['description'].lower(),'module description embeds skill researchFocus '+m['id'])
+   else:
+    check(m['learningOutcomes']==[outcomes[key][c] for c in b['outcomeCodes'] if c in outcomes[key]],'text and mapping outcomes mismatch')
  check(all(coverage[p]>=1 for p in pairs),'uncovered skill knowledge pair')
  for m in d['modules']:
   check(len(bindings[m['id']])==1,'module teaching cardinality')
@@ -83,6 +92,11 @@ def negative_checks(d):
   e=copy.deepcopy(c['prerequisites'][0]);e['id']='NEGATIVE-CYCLE';e['dependentSkillId'],e['prerequisiteSkillId']=e['prerequisiteSkillId'],e['dependentSkillId'];e['dependentKnowledgeLevel'],e['prerequisiteKnowledgeLevel']=e['prerequisiteKnowledgeLevel'],e['dependentKnowledgeLevel'];c['prerequisites'].append(e)
  run('cycle',cycle)
  run('initial prerequisite expansion',lambda c:c['prerequisites'][0].update(applyToInitialGapExpansion=True))
+ if d['manifest'].get('moduleTextPolicy')=='INDEPENDENT_WORDING':
+  def copied(c):
+   s={x['id']:x for x in c['skills']};bd={x['moduleId']:x for x in c['teaching-bindings']};m=c['modules'][0];bb=bd[m['id']]
+   m['learningOutcomes']=[o['text'] for o in s[bb['skillId']]['knowledgeOutcomes'][bb['knowledgeLevel']]]
+  run('copied skill outcome wording',copied)
  return cases
 
 def main():

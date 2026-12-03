@@ -1,0 +1,3226 @@
+{
+  "version": "research-ad-0.2",
+  "accessedOn": "2026-12-03",
+  "levelMapping": {
+    "roleToDdat": {
+      "Junior": "Junior developer",
+      "Middle": "Developer",
+      "Senior": "Senior developer (technical)"
+    },
+    "compatibleHighestGroupByDdatLevel": {
+      "Awareness": [
+        "FOUNDATION"
+      ],
+      "Working": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "Practitioner": [
+        "INTERMEDIATE",
+        "ADVANCED"
+      ],
+      "Expert": [
+        "ADVANCED"
+      ]
+    },
+    "noteVi": "Đây là quy ước đối chiếu của nhóm, không phải tương đương chính thức giữa DDaT và catalog."
+  },
+  "skills": [
+    {
+      "skillId": "MS-CORE01",
+      "name": "Implement programs and scripts",
+      "whyNeededVi": "Viết và kiểm tra logic chạy được là hoạt động cốt lõi của mọi cấp developer. SFIA PROG mức 2 mô tả việc thiết kế, viết, kiểm tra và refactor chương trình hoặc script đơn giản.",
+      "ddat": [
+        {
+          "skill": "Programming and build (software engineering)",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#programming-and-build-software-engineering",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-PROG",
+          "title": "SFIA 9: Programming/software development (PROG)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/programming-software-development",
+          "basis": "PAGE_READ",
+          "levelsDefined": "2-6"
+        }
+      ],
+      "technical": []
+    },
+    {
+      "skillId": "MS-CORE02",
+      "name": "Manage source changes with version control",
+      "whyNeededVi": "Quản lý phiên bản là module Core số 9 của MDN Curriculum. Nó là điều kiện để xác định được bản đã kiểm thử và quay lại bản trước (SFIA CFMG: định danh và kiểm soát cấu hình).",
+      "ddat": [
+        {
+          "skill": "Modern development standards",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#modern-development-standards",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-CFMG",
+          "title": "SFIA 9: Configuration management (CFMG)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/configuration-management",
+          "basis": "INDEX_ONLY",
+          "levelsDefined": null
+        }
+      ],
+      "technical": [
+        "MDN-CORE"
+      ]
+    },
+    {
+      "skillId": "MS-CORE03",
+      "name": "Translate requirements into verifiable changes",
+      "whyNeededVi": "Chuyển nhu cầu người dùng thành thay đổi kiểm chứng được. SFIA REQM mức 2 mô tả việc dùng kỹ thuật chuẩn để thu thập, đặc tả và ghi lại yêu cầu cho phạm vi đơn giản.",
+      "ddat": [
+        {
+          "skill": "User focus",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#user-focus",
+          "levels": {
+            "Junior developer": "Awareness",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-REQM",
+          "title": "SFIA 9: Requirements definition and management (REQM)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/requirements-definition-and-management",
+          "basis": "PAGE_READ",
+          "levelsDefined": "2-6"
+        }
+      ],
+      "technical": []
+    },
+    {
+      "skillId": "MS-CORE04",
+      "name": "Deploy a controlled software release",
+      "whyNeededVi": "DDaT yêu cầu Developer vận hành dịch vụ mình xây và phát hiện lỗi production. SFIA tách riêng Release management và Deployment. Ánh xạ sang DDaT là diễn giải của nhóm vì DDaT không có skill phát hành riêng.",
+      "ddat": [
+        {
+          "skill": "Service support",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#service-support",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Working",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        },
+        {
+          "skill": "Availability and capacity management",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#availability-and-capacity-management",
+          "levels": {
+            "Junior developer": "Awareness",
+            "Developer": "Working",
+            "Senior developer (technical)": "Working"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-RELM",
+          "title": "SFIA 9: Release management (RELM)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/release-and-deployment",
+          "basis": "INDEX_ONLY",
+          "levelsDefined": null
+        },
+        {
+          "sourceId": "SFIA-DEPL",
+          "title": "SFIA 9: Deployment (DEPL)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/deployment",
+          "basis": "INDEX_ONLY",
+          "levelsDefined": null
+        }
+      ],
+      "technical": []
+    },
+    {
+      "skillId": "MS-FS01",
+      "name": "design user interface",
+      "whyNeededVi": "Đặc tả cấu trúc và tương tác giao diện cho một tác vụ người dùng. Tương ứng Prototyping và User focus của DDaT, SFIA HCEV và module Core 8 \"Design for developers\" của MDN.",
+      "ddat": [
+        {
+          "skill": "Prototyping",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#prototyping",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        },
+        {
+          "skill": "User focus",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#user-focus",
+          "levels": {
+            "Junior developer": "Awareness",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-HCEV",
+          "title": "SFIA 9: User experience design (HCEV)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/user-experience-design",
+          "basis": "INDEX_ONLY",
+          "levelsDefined": null
+        }
+      ],
+      "technical": [
+        "MDN-CORE"
+      ]
+    },
+    {
+      "skillId": "MS-FS02",
+      "name": "Implement accessible user interfaces",
+      "whyNeededVi": "Accessibility là module Core 7 của MDN Curriculum. SFIA có skill riêng là Accessibility and inclusion (ACIN).",
+      "ddat": [
+        {
+          "skill": "User focus",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#user-focus",
+          "levels": {
+            "Junior developer": "Awareness",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-ACIN",
+          "title": "SFIA 9: Accessibility and inclusion (ACIN)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/accessibility-and-inclusion",
+          "basis": "INDEX_ONLY",
+          "levelsDefined": null
+        }
+      ],
+      "technical": [
+        "MDN-CORE"
+      ]
+    },
+    {
+      "skillId": "MS-FS03",
+      "name": "design application interfaces",
+      "whyNeededVi": "Thiết kế giao diện trao đổi giữa các thành phần. SFIA SWDN mức 2 mô tả thiết kế chi tiết cho ứng dụng hoặc thành phần đơn giản. Ở DDaT, Systems design ở mức Awareness với Junior và Practitioner với Senior.",
+      "ddat": [
+        {
+          "skill": "Systems design",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#systems-design",
+          "levels": {
+            "Junior developer": "Awareness",
+            "Developer": "Working",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-SWDN",
+          "title": "SFIA 9: Software design (SWDN)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/software-design",
+          "basis": "PAGE_READ",
+          "levelsDefined": "2-6"
+        }
+      ],
+      "technical": []
+    },
+    {
+      "skillId": "MS-FS04",
+      "name": "use query languages",
+      "whyNeededVi": "Truy xuất và xử lý dữ liệu bằng ngôn ngữ truy vấn. SFIA DBDS bao gồm cơ chế lưu trữ và truy cập dữ liệu. Ánh xạ sang DDaT Programming and build là diễn giải của nhóm.",
+      "ddat": [
+        {
+          "skill": "Programming and build (software engineering)",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#programming-and-build-software-engineering",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-DBDS",
+          "title": "SFIA 9: Database design (DBDS)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/database-design",
+          "basis": "INDEX_ONLY",
+          "levelsDefined": null
+        }
+      ],
+      "technical": []
+    },
+    {
+      "skillId": "MS-FS05",
+      "name": "integrate system components",
+      "whyNeededVi": "DDaT có skill Systems integration (Junior Awareness, Developer Working, Senior Practitioner) và mô tả Senior developer là người tích hợp phần mềm thành dịch vụ hoàn chỉnh. SFIA SINT tương ứng.",
+      "ddat": [
+        {
+          "skill": "Systems integration",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#systems-integration",
+          "levels": {
+            "Junior developer": "Awareness",
+            "Developer": "Working",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-SINT",
+          "title": "SFIA 9: Systems integration and build (SINT)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/systems-integration-and-build",
+          "basis": "PAGE_READ",
+          "levelsDefined": "2-6"
+        }
+      ],
+      "technical": []
+    },
+    {
+      "skillId": "MS-FS06",
+      "name": "debug software",
+      "whyNeededVi": "Mô tả vai trò Developer của DDaT nêu việc vận hành dịch vụ và phát hiện lỗi production. SFIA PROG mức 2 bao gồm kiểm tra và sửa đổi chương trình.",
+      "ddat": [
+        {
+          "skill": "Service support",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#service-support",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Working",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        },
+        {
+          "skill": "Programming and build (software engineering)",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#programming-and-build-software-engineering",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-PROG",
+          "title": "SFIA 9: Programming/software development (PROG)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/programming-software-development",
+          "basis": "PAGE_READ",
+          "levelsDefined": "2-6"
+        }
+      ],
+      "technical": []
+    },
+    {
+      "skillId": "MS-FS07",
+      "name": "perform software unit testing",
+      "whyNeededVi": "Mô tả Junior developer của DDaT nêu việc thành thạo nhiều loại kiểm thử. SFIA TEST được định nghĩa từ mức 1. MDN có Extension \"Testing\".",
+      "ddat": [
+        {
+          "skill": "Modern development standards",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#modern-development-standards",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        },
+        {
+          "skill": "Programming and build (software engineering)",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#programming-and-build-software-engineering",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-TEST",
+          "title": "SFIA 9: Functional testing (TEST)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/functional-testing",
+          "basis": "PAGE_READ",
+          "levelsDefined": "1-6"
+        }
+      ],
+      "technical": [
+        "MDN-CORE"
+      ]
+    },
+    {
+      "skillId": "MS-FS08",
+      "name": "conduct ICT code review",
+      "whyNeededVi": "Review mã là thực hành của chuẩn phát triển hiện đại. Ánh xạ sang DDaT và SFIA PROG là diễn giải của nhóm vì nguồn đã đọc không nêu tên code review.",
+      "ddat": [
+        {
+          "skill": "Modern development standards",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#modern-development-standards",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-PROG",
+          "title": "SFIA 9: Programming/software development (PROG)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/programming-software-development",
+          "basis": "PAGE_READ",
+          "levelsDefined": "2-6"
+        }
+      ],
+      "technical": []
+    },
+    {
+      "skillId": "MS-FS09",
+      "name": "Implement responsive layouts",
+      "whyNeededVi": "Layout thích ứng là nội dung module Core 5 \"CSS layout\" của MDN Curriculum.",
+      "ddat": [
+        {
+          "skill": "Programming and build (software engineering)",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#programming-and-build-software-engineering",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-PROG",
+          "title": "SFIA 9: Programming/software development (PROG)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/programming-software-development",
+          "basis": "PAGE_READ",
+          "levelsDefined": "2-6"
+        }
+      ],
+      "technical": [
+        "MDN-CORE"
+      ]
+    },
+    {
+      "skillId": "MS-FS10",
+      "name": "Use semantic HTML",
+      "whyNeededVi": "Semantic HTML là module Core 2 của MDN Curriculum, đứng trước CSS layout và Accessibility.",
+      "ddat": [
+        {
+          "skill": "Programming and build (software engineering)",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#programming-and-build-software-engineering",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-PROG",
+          "title": "SFIA 9: Programming/software development (PROG)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/programming-software-development",
+          "basis": "PAGE_READ",
+          "levelsDefined": "2-6"
+        }
+      ],
+      "technical": [
+        "MDN-CORE"
+      ]
+    },
+    {
+      "skillId": "MS-FS11",
+      "name": "Handle asynchronous web requests",
+      "whyNeededVi": "Xử lý request bất đồng bộ dựa trên JavaScript fundamentals (Core 6) và Web APIs (Extension) của MDN.",
+      "ddat": [
+        {
+          "skill": "Programming and build (software engineering)",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#programming-and-build-software-engineering",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-PROG",
+          "title": "SFIA 9: Programming/software development (PROG)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/programming-software-development",
+          "basis": "PAGE_READ",
+          "levelsDefined": "2-6"
+        }
+      ],
+      "technical": [
+        "MDN-CORE"
+      ]
+    },
+    {
+      "skillId": "MS-FS12",
+      "name": "Validate application inputs",
+      "whyNeededVi": "DDaT yêu cầu Information security ở mức Working với Junior và Practitioner với Developer. Kiểm tra đầu vào thuộc phạm vi xác minh của OWASP ASVS 5.0.0.",
+      "ddat": [
+        {
+          "skill": "Information security",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#information-security",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-SCTY",
+          "title": "SFIA 9: Information security (SCTY)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/information-security",
+          "basis": "INDEX_ONLY",
+          "levelsDefined": null
+        }
+      ],
+      "technical": [
+        "OWASP-ASVS5"
+      ]
+    },
+    {
+      "skillId": "MS-FS13",
+      "name": "Enforce application authorization",
+      "whyNeededVi": "Kiểm soát quyền truy cập tài nguyên thuộc Information security của DDaT và phạm vi xác minh của OWASP ASVS 5.0.0.",
+      "ddat": [
+        {
+          "skill": "Information security",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#information-security",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-SCTY",
+          "title": "SFIA 9: Information security (SCTY)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/information-security",
+          "basis": "INDEX_ONLY",
+          "levelsDefined": null
+        }
+      ],
+      "technical": [
+        "OWASP-ASVS5"
+      ]
+    },
+    {
+      "skillId": "MS-FS14",
+      "name": "Use database transactions",
+      "whyNeededVi": "Tài liệu PostgreSQL mô tả transaction gộp nhiều bước thành một thao tác \"all-or-nothing\". Ánh xạ sang DDaT Systems design là diễn giải của nhóm.",
+      "ddat": [
+        {
+          "skill": "Systems design",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#systems-design",
+          "levels": {
+            "Junior developer": "Awareness",
+            "Developer": "Working",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-DBDS",
+          "title": "SFIA 9: Database design (DBDS)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/database-design",
+          "basis": "INDEX_ONLY",
+          "levelsDefined": null
+        }
+      ],
+      "technical": [
+        "PG"
+      ]
+    },
+    {
+      "skillId": "MS-FS15",
+      "name": "Improve existing software structure",
+      "whyNeededVi": "SFIA PROG mức 2 nêu rõ việc \"amends and refactors\" chương trình. Đây là nguồn trực tiếp nhất cho skill này.",
+      "ddat": [
+        {
+          "skill": "Modern development standards",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#modern-development-standards",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-PROG",
+          "title": "SFIA 9: Programming/software development (PROG)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/programming-software-development",
+          "basis": "PAGE_READ",
+          "levelsDefined": "2-6"
+        }
+      ],
+      "technical": []
+    },
+    {
+      "skillId": "MS-FS16",
+      "name": "Configure continuous integration",
+      "whyNeededVi": "SFIA SINT mức 2 mô tả việc tạo build bằng công cụ tự động và chạy integration test. Tài liệu GitHub Actions mô tả workflow kích hoạt khi push hoặc mở pull request.",
+      "ddat": [
+        {
+          "skill": "Development process optimisation",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#development-process-optimisation",
+          "levels": {
+            "Junior developer": null,
+            "Developer": "Awareness",
+            "Senior developer (technical)": "Working"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        },
+        {
+          "skill": "Modern development standards",
+          "url": "https://understand-digital-data-roles-skills.service.gov.uk/skills/#modern-development-standards",
+          "levels": {
+            "Junior developer": "Working",
+            "Developer": "Practitioner",
+            "Senior developer (technical)": "Practitioner"
+          },
+          "basis": "TITLE_MATCH_BY_TEAM"
+        }
+      ],
+      "sfia": [
+        {
+          "sourceId": "SFIA-SINT",
+          "title": "SFIA 9: Systems integration and build (SINT)",
+          "url": "https://sfia-online.org/en/sfia-9/skills/systems-integration-and-build",
+          "basis": "PAGE_READ",
+          "levelsDefined": "2-6"
+        }
+      ],
+      "technical": [
+        "GH"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "requirementId": "RQR-JUNIOR-CORE01",
+      "skillId": "MS-CORE01",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-CORE02",
+      "skillId": "MS-CORE02",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-CORE03",
+      "skillId": "MS-CORE03",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Awareness",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Awareness."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-CORE04",
+      "skillId": "MS-CORE04",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-FS01",
+      "skillId": "MS-FS01",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-FS02",
+      "skillId": "MS-FS02",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Awareness",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Awareness."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-FS03",
+      "skillId": "MS-FS03",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Awareness",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Awareness."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-FS04",
+      "skillId": "MS-FS04",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-FS05",
+      "skillId": "MS-FS05",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Awareness",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Awareness."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-FS06",
+      "skillId": "MS-FS06",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-FS07",
+      "skillId": "MS-FS07",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-FS09",
+      "skillId": "MS-FS09",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-FS10",
+      "skillId": "MS-FS10",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-FS11",
+      "skillId": "MS-FS11",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-FS12",
+      "skillId": "MS-FS12",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-FS13",
+      "skillId": "MS-FS13",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-FS14",
+      "skillId": "MS-FS14",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Awareness",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Awareness."
+    },
+    {
+      "requirementId": "RQR-JUNIOR-FS16",
+      "skillId": "MS-FS16",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nền tảng nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-CORE01",
+      "skillId": "MS-CORE01",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-CORE02",
+      "skillId": "MS-CORE02",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-CORE03",
+      "skillId": "MS-CORE03",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-CORE04",
+      "skillId": "MS-CORE04",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS01",
+      "skillId": "MS-FS01",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS02",
+      "skillId": "MS-FS02",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS03",
+      "skillId": "MS-FS03",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS04",
+      "skillId": "MS-FS04",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS05",
+      "skillId": "MS-FS05",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS06",
+      "skillId": "MS-FS06",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS07",
+      "skillId": "MS-FS07",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS08",
+      "skillId": "MS-FS08",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS09",
+      "skillId": "MS-FS09",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS10",
+      "skillId": "MS-FS10",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "BELOW_DDAT_SCOPE_DECISION",
+      "noteVi": "DDaT Practitioner gợi ý mức cao hơn Nền tảng: nhóm cố ý thu hẹp vì skill này hẹp hơn skill DDaT được ánh xạ."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS11",
+      "skillId": "MS-FS11",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS12",
+      "skillId": "MS-FS12",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS13",
+      "skillId": "MS-FS13",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS14",
+      "skillId": "MS-FS14",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Working",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Working."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS15",
+      "skillId": "MS-FS15",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-MIDDLE-FS16",
+      "skillId": "MS-FS16",
+      "roleLevel": "Middle",
+      "ddatRole": "Developer",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-CORE01",
+      "skillId": "MS-CORE01",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE",
+        "ADVANCED"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nâng cao nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-CORE02",
+      "skillId": "MS-CORE02",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-CORE03",
+      "skillId": "MS-CORE03",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE",
+        "ADVANCED"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nâng cao nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-CORE04",
+      "skillId": "MS-CORE04",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS01",
+      "skillId": "MS-FS01",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS02",
+      "skillId": "MS-FS02",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS03",
+      "skillId": "MS-FS03",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE",
+        "ADVANCED"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nâng cao nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS04",
+      "skillId": "MS-FS04",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS05",
+      "skillId": "MS-FS05",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE",
+        "ADVANCED"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nâng cao nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS06",
+      "skillId": "MS-FS06",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE",
+        "ADVANCED"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nâng cao nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS07",
+      "skillId": "MS-FS07",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE",
+        "ADVANCED"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nâng cao nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS08",
+      "skillId": "MS-FS08",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "INTERMEDIATE",
+        "ADVANCED"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nâng cao nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS09",
+      "skillId": "MS-FS09",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS10",
+      "skillId": "MS-FS10",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "BELOW_DDAT_SCOPE_DECISION",
+      "noteVi": "DDaT Practitioner gợi ý mức cao hơn Nền tảng: nhóm cố ý thu hẹp vì skill này hẹp hơn skill DDaT được ánh xạ."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS11",
+      "skillId": "MS-FS11",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Trung cấp nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS12",
+      "skillId": "MS-FS12",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE",
+        "ADVANCED"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nâng cao nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS13",
+      "skillId": "MS-FS13",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE",
+        "ADVANCED"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nâng cao nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS14",
+      "skillId": "MS-FS14",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE",
+        "ADVANCED"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nâng cao nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS15",
+      "skillId": "MS-FS15",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "INTERMEDIATE",
+        "ADVANCED"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nâng cao nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": "RQR-SENIOR-FS16",
+      "skillId": "MS-FS16",
+      "roleLevel": "Senior",
+      "ddatRole": "Senior developer (technical)",
+      "requiredKnowledgeLevels": [
+        "FOUNDATION",
+        "INTERMEDIATE",
+        "ADVANCED"
+      ],
+      "ddatLevel": "Practitioner",
+      "status": "CONSISTENT",
+      "noteVi": "Mức cao nhất Nâng cao nằm trong khoảng của DDaT Practitioner."
+    },
+    {
+      "requirementId": null,
+      "skillId": "MS-FS08",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [],
+      "ddatLevel": "Working",
+      "status": "NOT_REQUIRED_TEAM_DECISION",
+      "noteVi": "Catalog không yêu cầu ở cấp này; skill DDaT ánh xạ rộng hơn nên đây là quyết định phạm vi của nhóm."
+    },
+    {
+      "requirementId": null,
+      "skillId": "MS-FS15",
+      "roleLevel": "Junior",
+      "ddatRole": "Junior developer",
+      "requiredKnowledgeLevels": [],
+      "ddatLevel": "Working",
+      "status": "NOT_REQUIRED_TEAM_DECISION",
+      "noteVi": "Catalog không yêu cầu ở cấp này; skill DDaT ánh xạ rộng hơn nên đây là quyết định phạm vi của nhóm."
+    }
+  ],
+  "prerequisites": [
+    {
+      "edgeId": "RQP-001",
+      "dependent": "MS-FS01/FOUNDATION",
+      "prerequisite": "MS-CORE03/FOUNDATION",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Interface states require an understood user task."
+    },
+    {
+      "edgeId": "RQP-002",
+      "dependent": "MS-FS02/FOUNDATION",
+      "prerequisite": "MS-FS10/FOUNDATION",
+      "basis": "SOURCE_SUPPORTED",
+      "sourceId": "MDN-CORE",
+      "noteVi": "MDN xếp Semantic HTML (Core 2) trước Accessibility (Core 7)."
+    },
+    {
+      "edgeId": "RQP-003",
+      "dependent": "MS-FS02/INTERMEDIATE",
+      "prerequisite": "MS-FS10/FOUNDATION",
+      "basis": "SOURCE_SUPPORTED",
+      "sourceId": "MDN-CORE",
+      "noteVi": "MDN xếp Semantic HTML (Core 2) trước Accessibility (Core 7)."
+    },
+    {
+      "edgeId": "RQP-004",
+      "dependent": "MS-FS09/FOUNDATION",
+      "prerequisite": "MS-FS10/FOUNDATION",
+      "basis": "SOURCE_SUPPORTED",
+      "sourceId": "MDN-CORE",
+      "noteVi": "MDN xếp Semantic HTML (Core 2) trước CSS layout (Core 5)."
+    },
+    {
+      "edgeId": "RQP-005",
+      "dependent": "MS-FS09/INTERMEDIATE",
+      "prerequisite": "MS-FS10/FOUNDATION",
+      "basis": "SOURCE_SUPPORTED",
+      "sourceId": "MDN-CORE",
+      "noteVi": "MDN xếp Semantic HTML (Core 2) trước CSS layout (Core 5)."
+    },
+    {
+      "edgeId": "RQP-006",
+      "dependent": "MS-FS03/FOUNDATION",
+      "prerequisite": "MS-CORE01/FOUNDATION",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Request processing examples assume basic executable logic."
+    },
+    {
+      "edgeId": "RQP-007",
+      "dependent": "MS-FS03/INTERMEDIATE",
+      "prerequisite": "MS-CORE03/FOUNDATION",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: API behavior must reflect stated requirements."
+    },
+    {
+      "edgeId": "RQP-008",
+      "dependent": "MS-FS05/FOUNDATION",
+      "prerequisite": "MS-FS03/FOUNDATION",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Integration interpretation requires an interface contract."
+    },
+    {
+      "edgeId": "RQP-009",
+      "dependent": "MS-FS05/INTERMEDIATE",
+      "prerequisite": "MS-FS03/INTERMEDIATE",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Independent coordination requires explicit failure contracts."
+    },
+    {
+      "edgeId": "RQP-010",
+      "dependent": "MS-FS11/FOUNDATION",
+      "prerequisite": "MS-CORE01/FOUNDATION",
+      "basis": "SOURCE_SUPPORTED",
+      "sourceId": "MDN-CORE",
+      "noteVi": "MDN xếp JavaScript fundamentals ở Core 6, còn Web APIs ở phần Extensions."
+    },
+    {
+      "edgeId": "RQP-011",
+      "dependent": "MS-FS11/INTERMEDIATE",
+      "prerequisite": "MS-FS03/FOUNDATION",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Client failures must distinguish response contract meanings."
+    },
+    {
+      "edgeId": "RQP-012",
+      "dependent": "MS-FS12/FOUNDATION",
+      "prerequisite": "MS-CORE01/FOUNDATION",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Validation examples rely on predicates and branches."
+    },
+    {
+      "edgeId": "RQP-013",
+      "dependent": "MS-FS13/FOUNDATION",
+      "prerequisite": "MS-CORE01/FOUNDATION",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Permission decisions require conditional logic."
+    },
+    {
+      "edgeId": "RQP-014",
+      "dependent": "MS-FS13/INTERMEDIATE",
+      "prerequisite": "MS-FS03/FOUNDATION",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Protected operations need a defined request boundary."
+    },
+    {
+      "edgeId": "RQP-015",
+      "dependent": "MS-FS14/FOUNDATION",
+      "prerequisite": "MS-FS04/FOUNDATION",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Atomic updates assume knowledge of data manipulation."
+    },
+    {
+      "edgeId": "RQP-016",
+      "dependent": "MS-FS14/INTERMEDIATE",
+      "prerequisite": "MS-FS04/INTERMEDIATE",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Concurrent update scenarios require independent query construction."
+    },
+    {
+      "edgeId": "RQP-017",
+      "dependent": "MS-FS06/FOUNDATION",
+      "prerequisite": "MS-CORE01/FOUNDATION",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Diagnosis requires interpreting the failing program."
+    },
+    {
+      "edgeId": "RQP-018",
+      "dependent": "MS-FS07/FOUNDATION",
+      "prerequisite": "MS-CORE01/FOUNDATION",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Unit assertions require understanding program outputs."
+    },
+    {
+      "edgeId": "RQP-019",
+      "dependent": "MS-FS08/INTERMEDIATE",
+      "prerequisite": "MS-CORE01/INTERMEDIATE",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Review of implementation depends on independent code comprehension."
+    },
+    {
+      "edgeId": "RQP-020",
+      "dependent": "MS-FS15/INTERMEDIATE",
+      "prerequisite": "MS-FS07/INTERMEDIATE",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Restructuring relies on regression checks around collaborators."
+    },
+    {
+      "edgeId": "RQP-021",
+      "dependent": "MS-FS16/FOUNDATION",
+      "prerequisite": "MS-CORE02/FOUNDATION",
+      "basis": "SOURCE_SUPPORTED",
+      "sourceId": "GH",
+      "noteVi": "GitHub Actions mô tả workflow được kích hoạt bởi push commit hoặc mở pull request, tức là cần thay đổi đã được quản lý phiên bản."
+    },
+    {
+      "edgeId": "RQP-022",
+      "dependent": "MS-FS16/INTERMEDIATE",
+      "prerequisite": "MS-FS07/FOUNDATION",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Build verification needs interpretable automated test results."
+    },
+    {
+      "edgeId": "RQP-023",
+      "dependent": "MS-CORE04/INTERMEDIATE",
+      "prerequisite": "MS-CORE02/FOUNDATION",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: A repeatable release requires an identifiable revision."
+    },
+    {
+      "edgeId": "RQP-024",
+      "dependent": "MS-FS03/ADVANCED",
+      "prerequisite": "MS-CORE03/INTERMEDIATE",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Compatibility decisions depend on explicit workflow constraints."
+    },
+    {
+      "edgeId": "RQP-025",
+      "dependent": "MS-FS05/ADVANCED",
+      "prerequisite": "MS-FS03/INTERMEDIATE",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Recovery across services requires stable failure contracts."
+    },
+    {
+      "edgeId": "RQP-026",
+      "dependent": "MS-FS11/ADVANCED",
+      "prerequisite": "MS-FS03/INTERMEDIATE",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Client coordination must respect repeat-request behavior."
+    },
+    {
+      "edgeId": "RQP-027",
+      "dependent": "MS-FS13/ADVANCED",
+      "prerequisite": "MS-FS03/INTERMEDIATE",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Distributed permission checks need explicit operation contracts."
+    },
+    {
+      "edgeId": "RQP-028",
+      "dependent": "MS-FS14/ADVANCED",
+      "prerequisite": "MS-FS04/INTERMEDIATE",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Isolation analysis depends on understanding concurrent queries."
+    },
+    {
+      "edgeId": "RQP-029",
+      "dependent": "MS-FS15/ADVANCED",
+      "prerequisite": "MS-FS07/INTERMEDIATE",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Legacy restructuring requires independent regression-test design."
+    },
+    {
+      "edgeId": "RQP-030",
+      "dependent": "MS-FS16/ADVANCED",
+      "prerequisite": "MS-CORE02/INTERMEDIATE",
+      "basis": "SOURCE_SUPPORTED",
+      "sourceId": "GH",
+      "noteVi": "Workflow CI gắn với nhánh và sự kiện thay đổi mã nguồn."
+    },
+    {
+      "edgeId": "RQP-031",
+      "dependent": "MS-CORE04/ADVANCED",
+      "prerequisite": "MS-CORE02/INTERMEDIATE",
+      "basis": "TEAM_RATIONALE",
+      "sourceId": null,
+      "noteVi": "Lý do logic do nhóm biên soạn: Coexisting releases require reliable revision management."
+    }
+  ],
+  "modules": [
+    {
+      "moduleId": "RQM-36A294466D67",
+      "title": "Tracing a shopping-basket calculator",
+      "skillId": "MS-CORE01",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Follow if/else decisions and loops over basket lines to predict the final total",
+          "coversSkillOutcome": "MS-CORE01-FOUNDATION-01",
+          "skillOutcomeText": "Trace branching and collection operations for a small order calculator"
+        },
+        {
+          "moduleOutcome": "Choose edge-case baskets, such as an empty basket or the largest permitted quantity, and state what the program should print",
+          "coversSkillOutcome": "MS-CORE01-FOUNDATION-02",
+          "skillOutcomeText": "Identify boundary inputs and explain the expected result"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-9913EA625E9E",
+      "title": "Implementing a subscription price engine",
+      "skillId": "MS-CORE01",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Break a plan-pricing rule sheet into small functions that raise clear errors for invalid plans or coupons",
+          "coversSkillOutcome": "MS-CORE01-INTERMEDIATE-01",
+          "skillOutcomeText": "Implement decomposed pricing logic with explicit error handling"
+        },
+        {
+          "moduleOutcome": "Exercise zero-month, expired-coupon and unknown-plan inputs while keeping every documented pricing rule intact",
+          "coversSkillOutcome": "MS-CORE01-INTERMEDIATE-02",
+          "skillOutcomeText": "Verify empty, invalid and boundary cases without changing the stated rules"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-E404CAA61743",
+      "title": "Evolving promotion rules safely",
+      "skillId": "MS-CORE01",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Compare a conditional chain with a rule-table design as seasonal promotions are added and combined",
+          "coversSkillOutcome": "MS-CORE01-ADVANCED-01",
+          "skillOutcomeText": "Evaluate alternative implementations under changing discount policies"
+        },
+        {
+          "moduleOutcome": "Argue for one design using recorded failures, runtime cost and the effort needed to add a new promotion",
+          "coversSkillOutcome": "MS-CORE01-ADVANCED-02",
+          "skillOutcomeText": "Justify complexity and maintainability trade-offs using failure cases"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-54F0D846F365",
+      "title": "Recovering a local edit",
+      "skillId": "MS-CORE02",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Describe what a commit records, what a branch points to and how unstaged edits differ from staged ones",
+          "coversSkillOutcome": "MS-CORE02-FOUNDATION-01",
+          "skillOutcomeText": "Explain commits, branches and working-tree changes"
+        },
+        {
+          "moduleOutcome": "Restore one wrongly edited file from the last commit while keeping other uncommitted work in place",
+          "coversSkillOutcome": "MS-CORE02-FOUNDATION-02",
+          "skillOutcomeText": "Recover a mistaken local edit without losing unrelated work"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-CFMG"
+      ]
+    },
+    {
+      "moduleId": "RQM-F9F7B9FAA3B4",
+      "title": "Reconciling two checkout changes",
+      "skillId": "MS-CORE02",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Settle a merge conflict in a shared checkout function so that both features still pass their checks",
+          "coversSkillOutcome": "MS-CORE02-INTERMEDIATE-01",
+          "skillOutcomeText": "Resolve a conflicting feature change while preserving both intended behaviors"
+        },
+        {
+          "moduleOutcome": "Arrange commits into a readable sequence and mark which commit was tested before asking for review",
+          "coversSkillOutcome": "MS-CORE02-INTERMEDIATE-02",
+          "skillOutcomeText": "Prepare a reviewable history and identify the tested revision"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-CFMG"
+      ]
+    },
+    {
+      "moduleId": "RQM-49A8B9DC554E",
+      "title": "Coordinating a hotfix across releases",
+      "skillId": "MS-CORE02",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Propose a branching and tagging scheme that lets an urgent fix ship to several supported versions",
+          "coversSkillOutcome": "MS-CORE02-ADVANCED-01",
+          "skillOutcomeText": "Design a branching and hotfix strategy for concurrent releases"
+        },
+        {
+          "moduleOutcome": "Assess the risk of missed back-ports, unclear provenance and failed reverts in each scheme",
+          "coversSkillOutcome": "MS-CORE02-ADVANCED-02",
+          "skillOutcomeText": "Evaluate rollback and traceability risks across maintained versions"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-CFMG"
+      ]
+    },
+    {
+      "moduleId": "RQM-070396F558FD",
+      "title": "Specifying a password-change request",
+      "skillId": "MS-CORE03",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "List the user roles, data entered and system responses in a short feature request",
+          "coversSkillOutcome": "MS-CORE03-FOUNDATION-01",
+          "skillOutcomeText": "Identify actors, inputs and outputs in a small user request"
+        },
+        {
+          "moduleOutcome": "Write given/when/then examples for a password change, including a rejected attempt",
+          "coversSkillOutcome": "MS-CORE03-FOUNDATION-02",
+          "skillOutcomeText": "Write observable acceptance examples including one failure case"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-REQM"
+      ]
+    },
+    {
+      "moduleId": "RQM-A6D56EBA3698",
+      "title": "Clarifying a booking workflow",
+      "skillId": "MS-CORE03",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Find unclear or contradictory steps in a multi-stage booking request and record the agreed answers",
+          "coversSkillOutcome": "MS-CORE03-INTERMEDIATE-01",
+          "skillOutcomeText": "Resolve ambiguities in a multi-step user workflow"
+        },
+        {
+          "moduleOutcome": "State booking rules together with their limits so each rule can be checked by a test",
+          "coversSkillOutcome": "MS-CORE03-INTERMEDIATE-02",
+          "skillOutcomeText": "Define testable business rules and boundaries before implementation"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-REQM"
+      ]
+    },
+    {
+      "moduleId": "RQM-CC34569CE6A5",
+      "title": "Negotiating a constrained product release",
+      "skillId": "MS-CORE03",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Balance feature requests against performance, privacy and deadline constraints that pull in different directions",
+          "coversSkillOutcome": "MS-CORE03-ADVANCED-01",
+          "skillOutcomeText": "Reconcile conflicting functional and quality constraints"
+        },
+        {
+          "moduleOutcome": "Define a reduced release that links each item to acceptance criteria and names the risks left open",
+          "coversSkillOutcome": "MS-CORE03-ADVANCED-02",
+          "skillOutcomeText": "Prioritize a bounded release with traceable acceptance and explicit residual risk"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-REQM"
+      ]
+    },
+    {
+      "moduleId": "RQM-25E84C5FDDBA",
+      "title": "Reading a release checklist",
+      "skillId": "MS-CORE04",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Explain the part played by a build artifact, environment settings and a health endpoint during deployment",
+          "coversSkillOutcome": "MS-CORE04-FOUNDATION-01",
+          "skillOutcomeText": "Explain configuration, artifact and health-check roles in a release"
+        },
+        {
+          "moduleOutcome": "Point to the step in a written procedure after which the previous version can still be restored",
+          "coversSkillOutcome": "MS-CORE04-FOUNDATION-02",
+          "skillOutcomeText": "Identify the rollback point in a supplied deployment procedure"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-DEPL",
+        "SFIA-RELM"
+      ]
+    },
+    {
+      "moduleId": "RQM-67572E5548A5",
+      "title": "Rolling out a booking service",
+      "skillId": "MS-CORE04",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Prepare a repeatable rollout plan in which staging and production differ only by settings",
+          "coversSkillOutcome": "MS-CORE04-INTERMEDIATE-01",
+          "skillOutcomeText": "Plan a reproducible application rollout with environment-specific configuration"
+        },
+        {
+          "moduleOutcome": "Choose health signals to watch after release and set the conditions that trigger a revert",
+          "coversSkillOutcome": "MS-CORE04-INTERMEDIATE-02",
+          "skillOutcomeText": "Verify service health and define rollback triggers"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-DEPL",
+        "SFIA-RELM"
+      ]
+    },
+    {
+      "moduleId": "RQM-386342038EA4",
+      "title": "Planning a staged release with schema changes",
+      "skillId": "MS-CORE04",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Compare blue-green, canary and expand-and-contract rollouts when the database schema must change",
+          "coversSkillOutcome": "MS-CORE04-ADVANCED-01",
+          "skillOutcomeText": "Evaluate staged rollout alternatives under migration and availability constraints"
+        },
+        {
+          "moduleOutcome": "Specify the checks proving that old and new application versions can run against the same data",
+          "coversSkillOutcome": "MS-CORE04-ADVANCED-02",
+          "skillOutcomeText": "Specify evidence for safe rollback when versions coexist"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-DEPL",
+        "SFIA-RELM"
+      ]
+    },
+    {
+      "moduleId": "RQM-460DAAB7C11C",
+      "title": "Mapping a registration journey",
+      "skillId": "MS-FS01",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Sketch the screens and transitions a user passes through when registering",
+          "coversSkillOutcome": "MS-FS01-FOUNDATION-01",
+          "skillOutcomeText": "Identify interface states and navigation for a simple user task"
+        },
+        {
+          "moduleOutcome": "Explain how clear labels and helpful messages guide a user to the next action",
+          "coversSkillOutcome": "MS-FS01-FOUNDATION-02",
+          "skillOutcomeText": "Explain the purpose of clear labels and actionable feedback"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-HCEV"
+      ]
+    },
+    {
+      "moduleId": "RQM-4C1B281AD645",
+      "title": "Designing resumable checkout",
+      "skillId": "MS-FS01",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Model the saved, interrupted and resumed states of a checkout that spans several screens",
+          "coversSkillOutcome": "MS-FS01-INTERMEDIATE-01",
+          "skillOutcomeText": "Specify interaction states for an interrupted multi-step task"
+        },
+        {
+          "moduleOutcome": "Use a flow diagram to settle navigation and recovery after errors or interruptions",
+          "coversSkillOutcome": "MS-FS01-INTERMEDIATE-02",
+          "skillOutcomeText": "Resolve navigation and error-recovery ambiguities with a flow model"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-HCEV"
+      ]
+    },
+    {
+      "moduleId": "RQM-FD52058090D1",
+      "title": "Reviewing complex account-management flows",
+      "skillId": "MS-FS01",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Weigh alternative designs that serve novice and expert users with conflicting expectations",
+          "coversSkillOutcome": "MS-FS01-ADVANCED-01",
+          "skillOutcomeText": "Compare interaction alternatives for conflicting user needs"
+        },
+        {
+          "moduleOutcome": "Defend choices about undo, confirmation and consistent behaviour across several related screens",
+          "coversSkillOutcome": "MS-FS01-ADVANCED-02",
+          "skillOutcomeText": "Justify recovery and consistency decisions across complex workflows"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-HCEV"
+      ]
+    },
+    {
+      "moduleId": "RQM-9AD7623CFB27",
+      "title": "Finding barriers in a sign-up form",
+      "skillId": "MS-FS02",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Describe why native controls, programmatic names and a logical tab sequence matter to assistive technology users",
+          "coversSkillOutcome": "MS-FS02-FOUNDATION-01",
+          "skillOutcomeText": "Explain semantic controls, accessible names and keyboard order"
+        },
+        {
+          "moduleOutcome": "Find the parts of a short form that cannot be used with a keyboard or a screen reader",
+          "coversSkillOutcome": "MS-FS02-FOUNDATION-02",
+          "skillOutcomeText": "Identify inaccessible interactions in a small form"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-ACIN"
+      ]
+    },
+    {
+      "moduleId": "RQM-3576E488BF31",
+      "title": "Managing focus in a confirmation dialog",
+      "skillId": "MS-FS02",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Implement focus placement, trapping and return for a modal confirmation dialog",
+          "coversSkillOutcome": "MS-FS02-INTERMEDIATE-01",
+          "skillOutcomeText": "Specify keyboard and focus behavior for a dialog and validation flow"
+        },
+        {
+          "moduleOutcome": "Test that error messages and status updates are announced and that every control has a name",
+          "coversSkillOutcome": "MS-FS02-INTERMEDIATE-02",
+          "skillOutcomeText": "Check accessible names and dynamic feedback against observable criteria"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-ACIN"
+      ]
+    },
+    {
+      "moduleId": "RQM-215EA3B96152",
+      "title": "Reviewing an interactive data workspace",
+      "skillId": "MS-FS02",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Judge accessibility compromises in a grid with sorting, drag-and-drop and live updates",
+          "coversSkillOutcome": "MS-FS02-ADVANCED-01",
+          "skillOutcomeText": "Evaluate accessibility trade-offs in a complex interactive widget"
+        },
+        {
+          "moduleOutcome": "Plan testing that covers keyboard, voice control and screen reader use for one complex component",
+          "coversSkillOutcome": "MS-FS02-ADVANCED-02",
+          "skillOutcomeText": "Design a verification strategy across input methods and assistive use"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-ACIN"
+      ]
+    },
+    {
+      "moduleId": "RQM-1F23A4315BCA",
+      "title": "Describing a notes API",
+      "skillId": "MS-FS03",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Document methods, status codes and error bodies for a simple notes resource",
+          "coversSkillOutcome": "MS-FS03-FOUNDATION-01",
+          "skillOutcomeText": "Explain request, response and error conventions for a resource API"
+        },
+        {
+          "moduleOutcome": "Match create, read, update and delete actions to fitting HTTP methods and responses",
+          "coversSkillOutcome": "MS-FS03-FOUNDATION-02",
+          "skillOutcomeText": "Select suitable operations and response meanings for basic CRUD"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-SWDN"
+      ]
+    },
+    {
+      "moduleId": "RQM-F0EA6C643C74",
+      "title": "A library lending endpoint",
+      "skillId": "MS-FS03",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Describe how an identifier, a status code and an error body work together in a lending endpoint",
+          "coversSkillOutcome": "MS-FS03-FOUNDATION-01",
+          "skillOutcomeText": "Explain request, response and error conventions for a resource API"
+        },
+        {
+          "moduleOutcome": "Choose responses for missing books, loans that already exist and successful returns",
+          "coversSkillOutcome": "MS-FS03-FOUNDATION-02",
+          "skillOutcomeText": "Select suitable operations and response meanings for basic CRUD"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-SWDN"
+      ]
+    },
+    {
+      "moduleId": "RQM-1ED251ADA864",
+      "title": "Specifying a paginated inventory API",
+      "skillId": "MS-FS03",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Define page size, cursors and validation errors for a stock listing endpoint",
+          "coversSkillOutcome": "MS-FS03-INTERMEDIATE-01",
+          "skillOutcomeText": "Specify pagination, validation and repeat-request behavior for an API"
+        },
+        {
+          "moduleOutcome": "Review request and response examples so that success and error formats stay consistent",
+          "coversSkillOutcome": "MS-FS03-INTERMEDIATE-02",
+          "skillOutcomeText": "Check examples for consistent success and failure contracts"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-SWDN"
+      ]
+    },
+    {
+      "moduleId": "RQM-815D6FC46FF7",
+      "title": "A support-ticket search endpoint",
+      "skillId": "MS-FS03",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Specify how combined filters, empty results and invalid filter values are answered",
+          "coversSkillOutcome": "MS-FS03-INTERMEDIATE-01",
+          "skillOutcomeText": "Specify pagination, validation and repeat-request behavior for an API"
+        },
+        {
+          "moduleOutcome": "Make ticket creation safe against duplicate submission by using an idempotency key",
+          "coversSkillOutcome": "MS-FS03-INTERMEDIATE-02",
+          "skillOutcomeText": "Check examples for consistent success and failure contracts"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-SWDN"
+      ]
+    },
+    {
+      "moduleId": "RQM-8DB140806477",
+      "title": "Evolving a reservation API contract",
+      "skillId": "MS-FS03",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Compare versioning approaches for an API whose client apps upgrade at different times",
+          "coversSkillOutcome": "MS-FS03-ADVANCED-01",
+          "skillOutcomeText": "Evaluate versioning and compatibility strategies for changing consumers"
+        },
+        {
+          "moduleOutcome": "Define retry and failure behaviour when a reservation request completes only in part",
+          "coversSkillOutcome": "MS-FS03-ADVANCED-02",
+          "skillOutcomeText": "Justify idempotency and failure semantics under partial completion"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-SWDN"
+      ]
+    },
+    {
+      "moduleId": "RQM-5BFAC5D874C2",
+      "title": "A partner-facing billing contract",
+      "skillId": "MS-FS03",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Plan a deprecation and migration path for partners that depend on an existing billing interface",
+          "coversSkillOutcome": "MS-FS03-ADVANCED-01",
+          "skillOutcomeText": "Evaluate versioning and compatibility strategies for changing consumers"
+        },
+        {
+          "moduleOutcome": "Decide how duplicate charges are prevented when a partner retries after a timeout",
+          "coversSkillOutcome": "MS-FS03-ADVANCED-02",
+          "skillOutcomeText": "Justify idempotency and failure semantics under partial completion"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-SWDN"
+      ]
+    },
+    {
+      "moduleId": "RQM-FD5BC7D33325",
+      "title": "Reading customer and order queries",
+      "skillId": "MS-FS04",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Read WHERE, JOIN and GROUP BY clauses over customer and order tables",
+          "coversSkillOutcome": "MS-FS04-FOUNDATION-01",
+          "skillOutcomeText": "Explain filtering, joining and aggregation on related tables"
+        },
+        {
+          "moduleOutcome": "Work out statement output by hand when rows contain NULLs or duplicates",
+          "coversSkillOutcome": "MS-FS04-FOUNDATION-02",
+          "skillOutcomeText": "Predict the result of a query with missing or duplicate rows"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-DBDS"
+      ]
+    },
+    {
+      "moduleId": "RQM-9FAD42B7BAA5",
+      "title": "Building a stock movement report",
+      "skillId": "MS-FS04",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Write grouped SQL for a weekly stock report and decide how NULL values are counted",
+          "coversSkillOutcome": "MS-FS04-INTERMEDIATE-01",
+          "skillOutcomeText": "Construct queries for grouped business reports with explicit null handling"
+        },
+        {
+          "moduleOutcome": "Confirm a report is correct by comparing it with expected totals on a small sample",
+          "coversSkillOutcome": "MS-FS04-INTERMEDIATE-02",
+          "skillOutcomeText": "Check result correctness against a small reference dataset"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-DBDS"
+      ]
+    },
+    {
+      "moduleId": "RQM-19EB174400CE",
+      "title": "Reviewing a high-volume reporting query",
+      "skillId": "MS-FS04",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Compare rewritten forms of a slow report using execution plans on unevenly distributed data",
+          "coversSkillOutcome": "MS-FS04-ADVANCED-01",
+          "skillOutcomeText": "Compare equivalent query formulations under skewed data and access constraints"
+        },
+        {
+          "moduleOutcome": "Show that a proposed speed-up returns exactly the same rows as the original statement",
+          "coversSkillOutcome": "MS-FS04-ADVANCED-02",
+          "skillOutcomeText": "Justify an optimization while preserving result semantics"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-DBDS"
+      ]
+    },
+    {
+      "moduleId": "RQM-935D1D6EBEFD",
+      "title": "Following an order notification",
+      "skillId": "MS-FS05",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Name the sender, receiver and message content when an order triggers a notification",
+          "coversSkillOutcome": "MS-FS05-FOUNDATION-01",
+          "skillOutcomeText": "Identify producer, consumer and exchanged data in an integration"
+        },
+        {
+          "moduleOutcome": "Describe what a customer experiences when a downstream service is unavailable",
+          "coversSkillOutcome": "MS-FS05-FOUNDATION-02",
+          "skillOutcomeText": "Explain how a failed dependency affects a user operation"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-SINT"
+      ]
+    },
+    {
+      "moduleId": "RQM-94EF97152E2B",
+      "title": "Connecting checkout to a notification service",
+      "skillId": "MS-FS05",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Coordinate checkout and notification calls with timeouts and handling for partial success",
+          "coversSkillOutcome": "MS-FS05-INTERMEDIATE-01",
+          "skillOutcomeText": "Specify component coordination with timeouts and partial-failure handling"
+        },
+        {
+          "moduleOutcome": "Write contract and end-to-end checks covering the two services working together",
+          "coversSkillOutcome": "MS-FS05-INTERMEDIATE-02",
+          "skillOutcomeText": "Define contract and integration checks for the combined workflow"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-SINT"
+      ]
+    },
+    {
+      "moduleId": "RQM-162A3783727F",
+      "title": "Recovering a distributed fulfillment workflow",
+      "skillId": "MS-FS05",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Compare deduplication, sequencing and compensation approaches for messages between fulfilment services",
+          "coversSkillOutcome": "MS-FS05-ADVANCED-01",
+          "skillOutcomeText": "Evaluate recovery strategies for repeated or out-of-order messages"
+        },
+        {
+          "moduleOutcome": "Argue how tightly services should depend on one another given the consistency each step needs",
+          "coversSkillOutcome": "MS-FS05-ADVANCED-02",
+          "skillOutcomeText": "Justify consistency and coupling trade-offs across service boundaries"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-SINT"
+      ]
+    },
+    {
+      "moduleId": "RQM-991380A07B3B",
+      "title": "Diagnosing an incorrect total",
+      "skillId": "MS-FS06",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Reproduce a wrong invoice total reliably from one specific input",
+          "coversSkillOutcome": "MS-FS06-FOUNDATION-01",
+          "skillOutcomeText": "Reproduce a defect from a bounded input and observed output"
+        },
+        {
+          "moduleOutcome": "Turn an observed symptom into a possible cause that can be confirmed or ruled out",
+          "coversSkillOutcome": "MS-FS06-FOUNDATION-02",
+          "skillOutcomeText": "Distinguish symptoms from a testable causal hypothesis"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-69EFF23103D5",
+      "title": "Tracing a lost form update",
+      "skillId": "MS-FS06",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Follow a lost update through the browser, API and database layers to locate the fault",
+          "coversSkillOutcome": "MS-FS06-INTERMEDIATE-01",
+          "skillOutcomeText": "Trace a failure across UI, API and persistence boundaries"
+        },
+        {
+          "moduleOutcome": "Apply the smallest justified fix and add a test that would have caught the defect",
+          "coversSkillOutcome": "MS-FS06-INTERMEDIATE-02",
+          "skillOutcomeText": "Verify the smallest justified correction with a regression case"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-6379AC5A32BF",
+      "title": "Investigating an intermittent duplicate order",
+      "skillId": "MS-FS06",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Rank competing explanations for a fault that appears only occasionally",
+          "coversSkillOutcome": "MS-FS06-ADVANCED-01",
+          "skillOutcomeText": "Evaluate competing explanations for an intermittent production-like fault"
+        },
+        {
+          "moduleOutcome": "Design observations that separate the explanations and confirm the fix under realistic load",
+          "coversSkillOutcome": "MS-FS06-ADVANCED-02",
+          "skillOutcomeText": "Design discriminating observations and validate a fix under recurrence conditions"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-3CBE1C18D90D",
+      "title": "Checking a quantity validator",
+      "skillId": "MS-FS07",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Write independent assertions for a quantity-checking function",
+          "coversSkillOutcome": "MS-FS07-FOUNDATION-01",
+          "skillOutcomeText": "Explain assertions, test isolation and boundary cases"
+        },
+        {
+          "moduleOutcome": "Pick edge values such as zero, the maximum and one above it as test inputs",
+          "coversSkillOutcome": "MS-FS07-FOUNDATION-02",
+          "skillOutcomeText": "Identify useful tests for a pure validation function"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-TEST"
+      ]
+    },
+    {
+      "moduleId": "RQM-A805E6072730",
+      "title": "A date-range validator",
+      "skillId": "MS-FS07",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Write separate tests for valid, empty and reversed date ranges",
+          "coversSkillOutcome": "MS-FS07-FOUNDATION-01",
+          "skillOutcomeText": "Explain assertions, test isolation and boundary cases"
+        },
+        {
+          "moduleOutcome": "Explain why each test should run on its own without shared state",
+          "coversSkillOutcome": "MS-FS07-FOUNDATION-02",
+          "skillOutcomeText": "Identify useful tests for a pure validation function"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-TEST"
+      ]
+    },
+    {
+      "moduleId": "RQM-FE3734588299",
+      "title": "Testing a stock reservation service",
+      "skillId": "MS-FS07",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Use fakes for the repository and clock so reservation tests give the same result on every run",
+          "coversSkillOutcome": "MS-FS07-INTERMEDIATE-01",
+          "skillOutcomeText": "Design deterministic unit tests around service collaborators"
+        },
+        {
+          "moduleOutcome": "Check error handling through public methods rather than internal helpers",
+          "coversSkillOutcome": "MS-FS07-INTERMEDIATE-02",
+          "skillOutcomeText": "Verify error behavior without coupling tests to private implementation details"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-TEST"
+      ]
+    },
+    {
+      "moduleId": "RQM-A20690381438",
+      "title": "A notification scheduling unit",
+      "skillId": "MS-FS07",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Control time in tests of a reminder scheduler instead of waiting for real time to pass",
+          "coversSkillOutcome": "MS-FS07-INTERMEDIATE-01",
+          "skillOutcomeText": "Design deterministic unit tests around service collaborators"
+        },
+        {
+          "moduleOutcome": "Simulate a failing delivery service and check the scheduler's reaction",
+          "coversSkillOutcome": "MS-FS07-INTERMEDIATE-02",
+          "skillOutcomeText": "Verify error behavior without coupling tests to private implementation details"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-TEST"
+      ]
+    },
+    {
+      "moduleId": "RQM-9555C97CBC43",
+      "title": "Reviewing tests for a pricing state machine",
+      "skillId": "MS-FS07",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Find untested transitions and over-mocked dependencies in an existing suite",
+          "coversSkillOutcome": "MS-FS07-ADVANCED-01",
+          "skillOutcomeText": "Evaluate a unit-test suite for blind spots and brittle doubles"
+        },
+        {
+          "moduleOutcome": "Choose the few extra tests that would catch the most likely faults in state changes",
+          "coversSkillOutcome": "MS-FS07-ADVANCED-02",
+          "skillOutcomeText": "Select high-value cases for complex state transitions and mutation risks"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-TEST"
+      ]
+    },
+    {
+      "moduleId": "RQM-7C96DA007C29",
+      "title": "An entitlement decision suite",
+      "skillId": "MS-FS07",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Judge whether the fakes in an entitlement suite behave like the real service",
+          "coversSkillOutcome": "MS-FS07-ADVANCED-01",
+          "skillOutcomeText": "Evaluate a unit-test suite for blind spots and brittle doubles"
+        },
+        {
+          "moduleOutcome": "Prioritise tests for plan upgrades, downgrades and expiry using mutation results",
+          "coversSkillOutcome": "MS-FS07-ADVANCED-02",
+          "skillOutcomeText": "Select high-value cases for complex state transitions and mutation risks"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-TEST"
+      ]
+    },
+    {
+      "moduleId": "RQM-B6B672688C49",
+      "title": "Commenting on a small validation patch",
+      "skillId": "MS-FS08",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Tell a genuine defect apart from a formatting or naming preference in a short patch",
+          "coversSkillOutcome": "MS-FS08-FOUNDATION-01",
+          "skillOutcomeText": "Distinguish correctness defects from style preferences in a patch"
+        },
+        {
+          "moduleOutcome": "Write review comments that state the risk and suggest a concrete change",
+          "coversSkillOutcome": "MS-FS08-FOUNDATION-02",
+          "skillOutcomeText": "Write actionable feedback tied to an observable risk"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-467E1AF9AF41",
+      "title": "Reviewing an account-update feature",
+      "skillId": "MS-FS08",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Review a feature change for edge cases, missing tests and long-term maintainability",
+          "coversSkillOutcome": "MS-FS08-INTERMEDIATE-01",
+          "skillOutcomeText": "Review a feature diff for boundary behavior, tests and maintainability"
+        },
+        {
+          "moduleOutcome": "Separate must-fix comments from suggestions and justify each requested change",
+          "coversSkillOutcome": "MS-FS08-INTERMEDIATE-02",
+          "skillOutcomeText": "Prioritize blocking findings and explain suggested corrections"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-C728A8009DCD",
+      "title": "Reviewing a cross-service permission change",
+      "skillId": "MS-FS08",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Spot security and design risks that span several services when one big change lands",
+          "coversSkillOutcome": "MS-FS08-ADVANCED-01",
+          "skillOutcomeText": "Evaluate cross-cutting design and security risks in a large change"
+        },
+        {
+          "moduleOutcome": "Decide on approval and the amount of extra verification in proportion to the risk",
+          "coversSkillOutcome": "MS-FS08-ADVANCED-02",
+          "skillOutcomeText": "Justify review decisions with evidence and proportionate verification"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-5266FC1A2CC8",
+      "title": "Understanding a flexible product grid",
+      "skillId": "MS-FS09",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Explain how flexible units, wrapping and media queries change a product grid",
+          "coversSkillOutcome": "MS-FS09-FOUNDATION-01",
+          "skillOutcomeText": "Explain flexible sizing, flow and viewport-dependent layout"
+        },
+        {
+          "moduleOutcome": "Find the cause of horizontal overflow on a narrow screen",
+          "coversSkillOutcome": "MS-FS09-FOUNDATION-02",
+          "skillOutcomeText": "Identify overflow causes in a simple page"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-0B270FCE7190",
+      "title": "Adapting a management screen",
+      "skillId": "MS-FS09",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Plan breakpoints for a management screen used on phones and wide monitors",
+          "coversSkillOutcome": "MS-FS09-INTERMEDIATE-01",
+          "skillOutcomeText": "Specify a responsive layout across narrow and wide viewports"
+        },
+        {
+          "moduleOutcome": "Keep reading sequence and usable buttons when labels are long and tables are wide",
+          "coversSkillOutcome": "MS-FS09-INTERMEDIATE-02",
+          "skillOutcomeText": "Preserve content order and usable controls with long text and tables"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-E809B874333E",
+      "title": "Reviewing a localized analytics layout",
+      "skillId": "MS-FS09",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Compare layout approaches for crowded dashboards translated into longer or right-to-left languages",
+          "coversSkillOutcome": "MS-FS09-ADVANCED-01",
+          "skillOutcomeText": "Evaluate layout strategies for dense data and localization constraints"
+        },
+        {
+          "moduleOutcome": "Define checks that catch clipped content, broken reflow and controls that shift under the pointer",
+          "coversSkillOutcome": "MS-FS09-ADVANCED-02",
+          "skillOutcomeText": "Define checks for content loss, reflow and interaction stability"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-1A1E535ADE00",
+      "title": "Structuring a contact page",
+      "skillId": "MS-FS10",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Mark up headings, navigation and a form with elements that match their purpose",
+          "coversSkillOutcome": "MS-FS10-FOUNDATION-01",
+          "skillOutcomeText": "Choose elements matching headings, navigation and form intent"
+        },
+        {
+          "moduleOutcome": "Choose a link or a button depending on whether the element navigates or performs an action",
+          "coversSkillOutcome": "MS-FS10-FOUNDATION-02",
+          "skillOutcomeText": "Explain the difference between a link and an action control"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-E227DD0C9E1B",
+      "title": "Marking up a grouped application form",
+      "skillId": "MS-FS10",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Organise a long form with sections, fieldsets, legends and linked help text",
+          "coversSkillOutcome": "MS-FS10-INTERMEDIATE-01",
+          "skillOutcomeText": "Structure a complex document and form with meaningful relationships"
+        },
+        {
+          "moduleOutcome": "Check labels, groupings and built-in element behaviour with validators and browser tools",
+          "coversSkillOutcome": "MS-FS10-INTERMEDIATE-02",
+          "skillOutcomeText": "Validate labels, groups and native interaction semantics"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-56B6C1293FA2",
+      "title": "Reviewing reusable page primitives",
+      "skillId": "MS-FS10",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Compare markup choices for reusable card, tab and menu components",
+          "coversSkillOutcome": "MS-FS10-ADVANCED-01",
+          "skillOutcomeText": "Evaluate competing markup structures for reusable components"
+        },
+        {
+          "moduleOutcome": "Argue when native elements must be kept and how nesting components can break their meaning",
+          "coversSkillOutcome": "MS-FS10-ADVANCED-02",
+          "skillOutcomeText": "Justify native-element choices and semantic constraints during composition"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-6ED110AAFBB0",
+      "title": "Reading a remote-list request",
+      "skillId": "MS-FS11",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Identify the loading, loaded and failed states of a fetch call that loads a list",
+          "coversSkillOutcome": "MS-FS11-FOUNDATION-01",
+          "skillOutcomeText": "Explain pending, success and failure states of a browser request"
+        },
+        {
+          "moduleOutcome": "Explain why a 200 response with no items differs from a 404 or 500 response",
+          "coversSkillOutcome": "MS-FS11-FOUNDATION-02",
+          "skillOutcomeText": "Distinguish HTTP failure from a successful empty response"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-C97FCC59875C",
+      "title": "A remote weather panel",
+      "skillId": "MS-FS11",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Describe what a weather panel should display while waiting, on success and on failure",
+          "coversSkillOutcome": "MS-FS11-FOUNDATION-01",
+          "skillOutcomeText": "Explain pending, success and failure states of a browser request"
+        },
+        {
+          "moduleOutcome": "Separate a network error from a valid response that contains no forecast",
+          "coversSkillOutcome": "MS-FS11-FOUNDATION-02",
+          "skillOutcomeText": "Distinguish HTTP failure from a successful empty response"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-1C35929CF055",
+      "title": "Preventing stale search results",
+      "skillId": "MS-FS11",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Cancel or ignore outdated requests so older search results never replace newer ones",
+          "coversSkillOutcome": "MS-FS11-INTERMEDIATE-01",
+          "skillOutcomeText": "Handle cancellation and stale responses in an interactive search"
+        },
+        {
+          "moduleOutcome": "Design matching loading, no-results and retry displays for a live search box",
+          "coversSkillOutcome": "MS-FS11-INTERMEDIATE-02",
+          "skillOutcomeText": "Specify consistent loading, empty and retry states"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-5DD6DD6878EC",
+      "title": "A dependent address selector",
+      "skillId": "MS-FS11",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Abort pending region or city requests when the parent selection changes",
+          "coversSkillOutcome": "MS-FS11-INTERMEDIATE-01",
+          "skillOutcomeText": "Handle cancellation and stale responses in an interactive search"
+        },
+        {
+          "moduleOutcome": "Keep dependent drop-downs consistent while new options are loading",
+          "coversSkillOutcome": "MS-FS11-INTERMEDIATE-02",
+          "skillOutcomeText": "Specify consistent loading, empty and retry states"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-BAD2447DD7AB",
+      "title": "Coordinating edits during unreliable connectivity",
+      "skillId": "MS-FS11",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Compare queueing, debouncing and optimistic updates for overlapping saves on an unstable connection",
+          "coversSkillOutcome": "MS-FS11-ADVANCED-01",
+          "skillOutcomeText": "Evaluate coordination strategies for overlapping browser operations"
+        },
+        {
+          "moduleOutcome": "Set rules for which version wins and how the interface recovers after reconnecting",
+          "coversSkillOutcome": "MS-FS11-ADVANCED-02",
+          "skillOutcomeText": "Justify freshness and recovery rules under races and intermittent connectivity"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-095282DD9FC2",
+      "title": "An offline-tolerant draft editor",
+      "skillId": "MS-FS11",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Design how an offline draft is merged with changes saved meanwhile in another tab",
+          "coversSkillOutcome": "MS-FS11-ADVANCED-01",
+          "skillOutcomeText": "Evaluate coordination strategies for overlapping browser operations"
+        },
+        {
+          "moduleOutcome": "Justify when the user must be asked to resolve a conflicting save",
+          "coversSkillOutcome": "MS-FS11-ADVANCED-02",
+          "skillOutcomeText": "Justify freshness and recovery rules under races and intermittent connectivity"
+        }
+      ],
+      "sourceIds": [
+        "MDN-CORE",
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-9B283985D80E",
+      "title": "Checking a registration payload",
+      "skillId": "MS-FS12",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Classify registration values as missing, badly formatted or outside allowed limits",
+          "coversSkillOutcome": "MS-FS12-FOUNDATION-01",
+          "skillOutcomeText": "Distinguish required, malformed and out-of-range input"
+        },
+        {
+          "moduleOutcome": "Explain why a request crafted outside the browser must still be checked by the server",
+          "coversSkillOutcome": "MS-FS12-FOUNDATION-02",
+          "skillOutcomeText": "Explain why client checks do not replace server validation"
+        }
+      ],
+      "sourceIds": [
+        "OWASP-ASVS5",
+        "SFIA-SCTY"
+      ]
+    },
+    {
+      "moduleId": "RQM-5F28225F4C98",
+      "title": "Validating a nested order request",
+      "skillId": "MS-FS12",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Apply one validation scheme with consistent error messages where order requests enter the API",
+          "coversSkillOutcome": "MS-FS12-INTERMEDIATE-01",
+          "skillOutcomeText": "Specify consistent validation and feedback at request boundaries"
+        },
+        {
+          "moduleOutcome": "Test nested, incomplete and malicious payloads without relying on browser checks",
+          "coversSkillOutcome": "MS-FS12-INTERMEDIATE-02",
+          "skillOutcomeText": "Check nested, missing and adversarial input without trusting the client"
+        }
+      ],
+      "sourceIds": [
+        "OWASP-ASVS5",
+        "SFIA-SCTY"
+      ]
+    },
+    {
+      "moduleId": "RQM-A13EFC8777BB",
+      "title": "Reviewing validation across evolving clients",
+      "skillId": "MS-FS12",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Assess where validation belongs when web, mobile and partner clients use different schema versions",
+          "coversSkillOutcome": "MS-FS12-ADVANCED-01",
+          "skillOutcomeText": "Evaluate validation policy across multiple entry points and schema versions"
+        },
+        {
+          "moduleOutcome": "Decide how Unicode, whitespace and encoding variants are normalised before checks run",
+          "coversSkillOutcome": "MS-FS12-ADVANCED-02",
+          "skillOutcomeText": "Justify canonicalization and compatibility decisions against ambiguous input"
+        }
+      ],
+      "sourceIds": [
+        "OWASP-ASVS5",
+        "SFIA-SCTY"
+      ]
+    },
+    {
+      "moduleId": "RQM-0BF6C9E304D5",
+      "title": "Explaining access to a private note",
+      "skillId": "MS-FS13",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Explain the difference between proving identity and being permitted to read a specific note",
+          "coversSkillOutcome": "MS-FS13-FOUNDATION-01",
+          "skillOutcomeText": "Distinguish authentication from permission to act on a resource"
+        },
+        {
+          "moduleOutcome": "Find the missing owner check that lets one user open another user's note",
+          "coversSkillOutcome": "MS-FS13-FOUNDATION-02",
+          "skillOutcomeText": "Identify missing ownership checks in a simple access scenario"
+        }
+      ],
+      "sourceIds": [
+        "OWASP-ASVS5",
+        "SFIA-SCTY"
+      ]
+    },
+    {
+      "moduleId": "RQM-53338A249C50",
+      "title": "Protecting a multi-tenant project API",
+      "skillId": "MS-FS13",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Add checks on user, tenant and project for each protected API operation",
+          "coversSkillOutcome": "MS-FS13-INTERMEDIATE-01",
+          "skillOutcomeText": "Specify trusted actor, organization and resource checks for protected operations"
+        },
+        {
+          "moduleOutcome": "Write tests for permitted, refused and cross-tenant requests",
+          "coversSkillOutcome": "MS-FS13-INTERMEDIATE-02",
+          "skillOutcomeText": "Verify allowed and denied cases including cross-organization access"
+        }
+      ],
+      "sourceIds": [
+        "OWASP-ASVS5",
+        "SFIA-SCTY"
+      ]
+    },
+    {
+      "moduleId": "RQM-45F1034C455E",
+      "title": "Reviewing delegated access during permission changes",
+      "skillId": "MS-FS13",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Evaluate whether delegated users and background jobs follow the same permission policy",
+          "coversSkillOutcome": "MS-FS13-ADVANCED-01",
+          "skillOutcomeText": "Evaluate authorization consistency across delegated and asynchronous actions"
+        },
+        {
+          "moduleOutcome": "Decide how revoked or outdated grants are handled while operations are still in progress",
+          "coversSkillOutcome": "MS-FS13-ADVANCED-02",
+          "skillOutcomeText": "Justify policy decisions under stale grants and concurrent changes"
+        }
+      ],
+      "sourceIds": [
+        "OWASP-ASVS5",
+        "SFIA-SCTY"
+      ]
+    },
+    {
+      "moduleId": "RQM-F6DB2919E556",
+      "title": "Reasoning about an account transfer",
+      "skillId": "MS-FS14",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Describe how commit and rollback keep two account balances in step during a transfer",
+          "coversSkillOutcome": "MS-FS14-FOUNDATION-01",
+          "skillOutcomeText": "Explain commit and rollback for related database changes"
+        },
+        {
+          "moduleOutcome": "Spot the failure point where money could disappear if the two updates were not grouped",
+          "coversSkillOutcome": "MS-FS14-FOUNDATION-02",
+          "skillOutcomeText": "Identify a partial-update failure that violates a business invariant"
+        }
+      ],
+      "sourceIds": [
+        "PG",
+        "SFIA-DBDS"
+      ]
+    },
+    {
+      "moduleId": "RQM-47EB270FF841",
+      "title": "A booking and payment record",
+      "skillId": "MS-FS14",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Explain why a booking row and its payment row must be saved or discarded together",
+          "coversSkillOutcome": "MS-FS14-FOUNDATION-01",
+          "skillOutcomeText": "Explain commit and rollback for related database changes"
+        },
+        {
+          "moduleOutcome": "Trace what is left in the database when the second write fails and nothing is undone",
+          "coversSkillOutcome": "MS-FS14-FOUNDATION-02",
+          "skillOutcomeText": "Identify a partial-update failure that violates a business invariant"
+        }
+      ],
+      "sourceIds": [
+        "PG",
+        "SFIA-DBDS"
+      ]
+    },
+    {
+      "moduleId": "RQM-8DD629D58323",
+      "title": "Protecting inventory reservations",
+      "skillId": "MS-FS14",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Decide transaction start and end points for reserving the last unit of stock",
+          "coversSkillOutcome": "MS-FS14-INTERMEDIATE-01",
+          "skillOutcomeText": "Define transaction boundaries for a concurrent reservation"
+        },
+        {
+          "moduleOutcome": "Test simultaneous reservations to show that stock can never become negative",
+          "coversSkillOutcome": "MS-FS14-INTERMEDIATE-02",
+          "skillOutcomeText": "Check rollback and competing updates against a stated invariant"
+        }
+      ],
+      "sourceIds": [
+        "PG",
+        "SFIA-DBDS"
+      ]
+    },
+    {
+      "moduleId": "RQM-47C78D8480BF",
+      "title": "A limited-seat booking transaction",
+      "skillId": "MS-FS14",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Implement seat booking so that clashing attempts cannot oversell an event",
+          "coversSkillOutcome": "MS-FS14-INTERMEDIATE-01",
+          "skillOutcomeText": "Define transaction boundaries for a concurrent reservation"
+        },
+        {
+          "moduleOutcome": "Retry a failed booking attempt without creating a second reservation",
+          "coversSkillOutcome": "MS-FS14-INTERMEDIATE-02",
+          "skillOutcomeText": "Check rollback and competing updates against a stated invariant"
+        }
+      ],
+      "sourceIds": [
+        "PG",
+        "SFIA-DBDS"
+      ]
+    },
+    {
+      "moduleId": "RQM-D3B28CE0F87E",
+      "title": "Reviewing a contended allocation workflow",
+      "skillId": "MS-FS14",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Compare isolation levels, explicit locking and retries for a heavily competed allocation",
+          "coversSkillOutcome": "MS-FS14-ADVANCED-01",
+          "skillOutcomeText": "Evaluate isolation, lock and retry alternatives under contention"
+        },
+        {
+          "moduleOutcome": "Weigh correctness against throughput when choosing among these approaches",
+          "coversSkillOutcome": "MS-FS14-ADVANCED-02",
+          "skillOutcomeText": "Justify correctness and throughput trade-offs for overlapping transactions"
+        }
+      ],
+      "sourceIds": [
+        "PG",
+        "SFIA-DBDS"
+      ]
+    },
+    {
+      "moduleId": "RQM-3CF437DB0428",
+      "title": "A concurrent credit-allocation process",
+      "skillId": "MS-FS14",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Identify lost updates and write skew in parallel credit allocation",
+          "coversSkillOutcome": "MS-FS14-ADVANCED-01",
+          "skillOutcomeText": "Evaluate isolation, lock and retry alternatives under contention"
+        },
+        {
+          "moduleOutcome": "Choose a locking sequence that prevents deadlock between overlapping allocations",
+          "coversSkillOutcome": "MS-FS14-ADVANCED-02",
+          "skillOutcomeText": "Justify correctness and throughput trade-offs for overlapping transactions"
+        }
+      ],
+      "sourceIds": [
+        "PG",
+        "SFIA-DBDS"
+      ]
+    },
+    {
+      "moduleId": "RQM-AEC0B7987AFC",
+      "title": "Recognizing duplication in order rules",
+      "skillId": "MS-FS15",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Point out repeated logic and mixed concerns inside one long order-rule function",
+          "coversSkillOutcome": "MS-FS15-FOUNDATION-01",
+          "skillOutcomeText": "Identify duplication and mixed responsibilities in a small function"
+        },
+        {
+          "moduleOutcome": "Explain how tests that capture today's output protect the code during later edits",
+          "coversSkillOutcome": "MS-FS15-FOUNDATION-02",
+          "skillOutcomeText": "Explain how characterization checks protect existing behavior"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-CDFE062DD04E",
+      "title": "Separating a coupled checkout service",
+      "skillId": "MS-FS15",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Plan a sequence of small steps to separate pricing, payment and email logic",
+          "coversSkillOutcome": "MS-FS15-INTERMEDIATE-01",
+          "skillOutcomeText": "Plan incremental restructuring of a coupled service"
+        },
+        {
+          "moduleOutcome": "Keep the service's public behaviour unchanged using targeted regression tests",
+          "coversSkillOutcome": "MS-FS15-INTERMEDIATE-02",
+          "skillOutcomeText": "Preserve public behavior with focused regression checks"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-3EB85A87E1C3",
+      "title": "Restructuring a legacy pricing subsystem",
+      "skillId": "MS-FS15",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Compare ways to divide a legacy pricing subsystem into clearer modules",
+          "coversSkillOutcome": "MS-FS15-ADVANCED-01",
+          "skillOutcomeText": "Evaluate alternative decompositions for a legacy subsystem"
+        },
+        {
+          "moduleOutcome": "Plan a step-by-step migration with compatibility checks while feature work continues",
+          "coversSkillOutcome": "MS-FS15-ADVANCED-02",
+          "skillOutcomeText": "Justify migration steps and compatibility checks under ongoing change"
+        }
+      ],
+      "sourceIds": [
+        "SFIA-PROG"
+      ]
+    },
+    {
+      "moduleId": "RQM-5EC010180AD5",
+      "title": "Reading a pull-request check",
+      "skillId": "MS-FS16",
+      "knowledgeLevel": "FOUNDATION",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Explain what event starts a pipeline and which build and test jobs it runs",
+          "coversSkillOutcome": "MS-FS16-FOUNDATION-01",
+          "skillOutcomeText": "Explain triggers, jobs and build-test artifacts in a pipeline"
+        },
+        {
+          "moduleOutcome": "Describe how a failed check prevents a risky change from being merged",
+          "coversSkillOutcome": "MS-FS16-FOUNDATION-02",
+          "skillOutcomeText": "Identify how a failing check blocks an unsafe merge"
+        }
+      ],
+      "sourceIds": [
+        "GH",
+        "SFIA-SINT"
+      ]
+    },
+    {
+      "moduleId": "RQM-9FDABE9A3731",
+      "title": "Building a repeatable verification pipeline",
+      "skillId": "MS-FS16",
+      "knowledgeLevel": "INTERMEDIATE",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Create a pipeline that installs pinned dependencies, builds the app and runs its tests the same way each time",
+          "coversSkillOutcome": "MS-FS16-INTERMEDIATE-01",
+          "skillOutcomeText": "Specify a reproducible build and test workflow for a web application"
+        },
+        {
+          "moduleOutcome": "Keep logs, test reports and screenshots as downloadable artifacts when a job fails",
+          "coversSkillOutcome": "MS-FS16-INTERMEDIATE-02",
+          "skillOutcomeText": "Handle dependency setup and diagnostic artifacts on failure"
+        }
+      ],
+      "sourceIds": [
+        "GH",
+        "SFIA-SINT"
+      ]
+    },
+    {
+      "moduleId": "RQM-B7884284AF1C",
+      "title": "Reviewing a secure parallel build workflow",
+      "skillId": "MS-FS16",
+      "knowledgeLevel": "ADVANCED",
+      "outcomeMap": [
+        {
+          "moduleOutcome": "Judge caching, parallel jobs and isolation in a slow shared pipeline",
+          "coversSkillOutcome": "MS-FS16-ADVANCED-01",
+          "skillOutcomeText": "Evaluate pipeline isolation, caching and parallelization trade-offs"
+        },
+        {
+          "moduleOutcome": "Decide how to keep checks reliable when untrusted contributions run on limited build machines",
+          "coversSkillOutcome": "MS-FS16-ADVANCED-02",
+          "skillOutcomeText": "Justify reliable checks under untrusted changes and constrained runners"
+        }
+      ],
+      "sourceIds": [
+        "GH",
+        "SFIA-SINT"
+      ]
+    }
+  ],
+  "textIndependence": {
+    "rule": "No 4-word sequence shared between a module outcome and the outcomes of its skill-knowledge pair; description must not contain the skill researchFocus phrase.",
+    "modulesWithShared4grams": []
+  }
+}

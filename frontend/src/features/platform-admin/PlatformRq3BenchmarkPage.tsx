@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { CheckCircle2, Download, FlaskConical, RotateCcw } from 'lucide-react'
+import { CheckCircle2, Download, FlaskConical, Play } from 'lucide-react'
 import { useTranslation } from '../../shared/i18n/LanguageContext'
 import { useToast } from '../../shared/hooks/useToast'
 import { WorkspaceLayout } from '../../shared/layouts/WorkspaceLayout'
@@ -8,6 +8,7 @@ import { Button } from '../../shared/components/ui/Button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../shared/components/ui/Card'
 import { PageHeader } from '../../shared/components/ui/PageHeader'
 import { PageLoader } from '../../shared/components/ui/PageLoader'
+import { Select } from '../../shared/components/ui/Select'
 import { StatCard } from '../../shared/components/ui/StatCard'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../shared/components/ui/Tabs'
 import {
@@ -19,6 +20,10 @@ import {
 import { Rq3LearnerInspectorTab } from './Rq3LearnerInspectorTab'
 import { Rq3StrataAndSensitivityTab } from './Rq3StrataAndSensitivityTab'
 import { demoStamp } from './researchDemoStamp'
+import { fetchRq3Replay, RQ3_REPLAY_RUNS, type Rq3ReplayData } from './rq3ReplayEngine'
+import { Rq3CompletionSummary, Rq3LearnerReplay } from './Rq3ReplayPanel'
+
+const ALL_LEARNERS = 'ALL'
 
 export function PlatformRq3BenchmarkPage() {
   const { language } = useTranslation()
@@ -31,7 +36,14 @@ export function PlatformRq3BenchmarkPage() {
   const [isRunning, setIsRunning] = React.useState<boolean>(false)
   const [loadError, setLoadError] = React.useState<string | null>(null)
   const [activeTab, setActiveTab] = React.useState<string>('overview')
-  const [runCount, setRunCount] = React.useState<number>(1)
+  // Run configuration: which saved run to replay, which learner, which replicate.
+  const [runId, setRunId] = React.useState<string>(RQ3_REPLAY_RUNS[0].runId)
+  const [learner, setLearner] = React.useState<string>(ALL_LEARNERS)
+  const [replicate, setReplicate] = React.useState<number>(1)
+  const [replays, setReplays] = React.useState<Record<string, Rq3ReplayData>>({})
+  const [runToken, setRunToken] = React.useState<number>(0)
+  const [shown, setShown] = React.useState<{ runId: string; learner: string; replicate: number } | null>(null)
+  const runConfig = RQ3_REPLAY_RUNS.find((r) => r.runId === runId) ?? RQ3_REPLAY_RUNS[0]
 
   React.useEffect(() => {
     let mounted = true
@@ -51,29 +63,26 @@ export function PlatformRq3BenchmarkPage() {
     }
   }, [])
 
-  const handleReloadResults = async () => {
+  const handleRun = async () => {
     if (isRunning) return
     setIsRunning(true)
     setLoadError(null)
     try {
-      const fresh = await fetchBuiltInRq3Report()
-      setReport(fresh)
-      setRunCount((c) => c + 1)
+      const data = replays[runId] ?? (await fetchRq3Replay(runId))
+      if (!replays[runId]) setReplays((prev) => ({ ...prev, [runId]: data }))
+      setShown({ runId, learner, replicate })
+      setRunToken((n) => n + 1)
       toast({
-        title: copy('Đã tải lại kết quả RQ3', 'RQ3 results reloaded'),
+        title: copy('Đang phát lại mô phỏng đã lưu', 'Replaying the saved simulation'),
         description: copy(
-          `Kết quả đã lưu của lần chạy ${fresh.experimentId}: 100 hồ sơ × ${fresh.replicates} lần lặp, ΔD trung bình = ${formatSigned(fresh.deltaTargetDistanceA0vsS0.mean)}.`,
-          `Saved results of run ${fresh.experimentId}: 100 profiles × ${fresh.replicates} replicates, mean ΔD = ${formatSigned(fresh.deltaTargetDistanceA0vsS0.mean)}.`,
+          `Run ${data.runId} · seed ${data.baseSeed} · ${learner === ALL_LEARNERS ? '100 hồ sơ' : learner} · không mô phỏng lại, số liệu trùng với báo cáo.`,
+          `Run ${data.runId} · seed ${data.baseSeed} · ${learner === ALL_LEARNERS ? '100 profiles' : learner} · not re-simulated; numbers match the report.`,
         ),
       })
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Unable to reload results'
+      const msg = err instanceof Error ? err.message : 'Unable to load the saved run'
       setLoadError(msg)
-      toast({
-        variant: 'destructive',
-        title: copy('Không thể tải lại kết quả RQ3', 'Unable to reload RQ3 results'),
-        description: msg,
-      })
+      toast({ variant: 'destructive', title: copy('Không thể tải run đã lưu', 'Unable to load the saved run'), description: msg })
     } finally {
       setIsRunning(false)
     }
@@ -115,23 +124,6 @@ export function PlatformRq3BenchmarkPage() {
           )}
           actions={
             <div className="flex flex-wrap items-center gap-2">
-              <Button
-                variant="primary"
-                onClick={handleReloadResults}
-                disabled={loading || isRunning}
-                data-testid="rq3-run-button"
-                title={copy(
-                  'Trang hiển thị kết quả do Rq3SimulationRunner tính sẵn. Nút này chỉ tải lại kết quả, không chạy lại mô phỏng.',
-                  'This page shows results precomputed by Rq3SimulationRunner. This button reloads them; it does not rerun the simulation.',
-                )}
-              >
-                <RotateCcw aria-hidden size={16} className={isRunning ? 'animate-spin' : undefined} />
-                <span className="ml-1.5">
-                  {isRunning
-                    ? copy('Đang tải kết quả...', 'Loading results...')
-                    : copy('Tải lại kết quả đã lưu', 'Reload saved results')}
-                </span>
-              </Button>
               <Button variant="outline" onClick={handleDownloadCsv} disabled={!report} data-testid="rq3-export-csv">
                 <Download aria-hidden size={16} />
                 <span className="ml-1.5">{copy('Xuất CSV (100 hồ sơ)', 'Export CSV (100 profiles)')}</span>
@@ -153,13 +145,81 @@ export function PlatformRq3BenchmarkPage() {
               <CardDescription>{loadError}</CardDescription>
             </CardHeader>
             <CardContent>
-              <Button variant="primary" onClick={handleReloadResults}>
+              <Button variant="primary" onClick={() => window.location.reload()}>
                 {copy('Thử tải lại', 'Retry loading')}
               </Button>
             </CardContent>
           </Card>
         ) : (
           <>
+            <Card data-testid="rq3-run-config">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base">{copy('Cấu hình chạy', 'Run configuration')}</CardTitle>
+                <CardDescription>
+                  {copy(
+                    'Chọn chế độ, học viên và lần lặp rồi bấm Chạy mô phỏng. Trang phát lại nhật ký sự kiện mà Rq3SimulationRunner đã lưu, nên mọi con số trùng với báo cáo; không có mô phỏng mới nào được chạy.',
+                    'Pick a mode, learner and replicate, then press Run. The page replays the event log saved by Rq3SimulationRunner, so every number matches the report; nothing is re-simulated.',
+                  )}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid items-end gap-3 md:grid-cols-[1.4fr_1.4fr_0.6fr_auto]">
+                  <label className="space-y-1 text-body-sm font-medium">
+                    <span>{copy('Chế độ', 'Mode')}</span>
+                    <Select
+                      aria-label={copy('Chế độ chạy', 'Run mode')}
+                      value={runId}
+                      onChange={setRunId}
+                      options={RQ3_REPLAY_RUNS.map((r) => ({ value: r.runId, label: isVi ? r.labelVi : r.labelEn, description: r.runId }))}
+                    />
+                  </label>
+                  <label className="space-y-1 text-body-sm font-medium">
+                    <span>{copy('Học viên', 'Learner')}</span>
+                    <Select
+                      aria-label={copy('Học viên', 'Learner')}
+                      value={learner}
+                      onChange={setLearner}
+                      options={[
+                        { value: ALL_LEARNERS, label: copy('Tất cả 100 học viên (tổng hợp)', 'All 100 learners (aggregate)') },
+                        ...report.profiles.map((p) => ({ value: p.profileId, label: `${p.profileId} · ${p.roleLevel} · ${copy('lỗ hổng', 'gap')} ${p.initialGapCount}` })),
+                      ]}
+                    />
+                  </label>
+                  <label className="space-y-1 text-body-sm font-medium">
+                    <span>{copy('Lần lặp', 'Replicate')}</span>
+                    <Select
+                      aria-label={copy('Lần lặp', 'Replicate')}
+                      value={String(replicate)}
+                      onChange={(v) => setReplicate(Number(v))}
+                      disabled={learner === ALL_LEARNERS}
+                      options={Array.from({ length: report.replicates }, (_, i) => ({ value: String(i + 1), label: `${i + 1} / ${report.replicates}` }))}
+                    />
+                  </label>
+                  <Button variant="primary" onClick={handleRun} disabled={isRunning} data-testid="rq3-run-button">
+                    <Play aria-hidden size={16} />
+                    <span className="ml-1.5">{isRunning ? copy('Đang tải run...', 'Loading run...') : copy('Chạy mô phỏng', 'Run simulation')}</span>
+                  </Button>
+                </div>
+                <p className="mt-2 text-caption text-muted-foreground">
+                  {runConfig.mode === 'BUDGET'
+                    ? copy('Ngân sách 40: mỗi lượt học hoặc thi tốn 1 đơn vị; dừng khi hết 40 đơn vị hoặc khi lộ trình hoàn tất.', 'Budget 40: each learning action or assessment costs 1 unit; stops at 40 units or when the pathway is released.')
+                    : copy('Chạy tới khi hoàn thành: không giới hạn ngân sách (trần an toàn 1.000), mỗi lượt chạy tới khi lộ trình hoàn tất.', 'Until completion: no budget limit (safety cap 1,000); each run continues until the pathway is released.')}
+                </p>
+                {shown && replays[shown.runId] && (
+                  <p className="mt-1 text-caption font-medium text-foreground" data-testid="rq3-run-status">
+                    {copy('Đang hiển thị', 'Showing')}: run {shown.runId} · seed {replays[shown.runId].baseSeed} ·{' '}
+                    {shown.learner === ALL_LEARNERS ? copy('100 học viên', '100 learners') : `${shown.learner} · ${copy('lần lặp', 'replicate')} ${shown.replicate}`}
+                  </p>
+                )}
+              </CardContent>
+            </Card>
+
+            {shown && shown.learner !== ALL_LEARNERS && replays[shown.runId] ? (
+              <Rq3LearnerReplay key={`${shown.runId}|${shown.learner}|${shown.replicate}|${runToken}`} data={replays[shown.runId]} profileId={shown.learner} replicate={shown.replicate} isVi={isVi} autoPlay />
+            ) : shown && replays[shown.runId]?.untilCompletion ? (
+              <Rq3CompletionSummary data={replays[shown.runId]} isVi={isVi} />
+            ) : (
+            <>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <StatCard
                 title={copy('Hồ sơ & Lần lặp', 'Cohort & Replicates')}
@@ -219,7 +279,7 @@ export function PlatformRq3BenchmarkPage() {
                       </div>
                       <Badge variant="success">
                         <CheckCircle2 aria-hidden size={13} className="mr-1" />
-                        {copy(`Kết quả đã lưu · lần tải #${runCount}`, `Saved results · load #${runCount}`)}
+                        {copy('Run đã đăng ký 20261125-r2 · ngân sách 40', 'Registered run 20261125-r2 · budget 40')}
                       </Badge>
                     </div>
                   </CardHeader>
@@ -319,6 +379,8 @@ export function PlatformRq3BenchmarkPage() {
                 <Rq3LearnerInspectorTab report={report} isVi={isVi} />
               </TabsContent>
             </Tabs>
+            </>
+            )}
           </>
         )}
       </div>

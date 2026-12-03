@@ -51,6 +51,8 @@ describe('PlatformRq1BenchmarkPage UI Flow', () => {
     await waitFor(() => {
       expect(screen.getByText('20 Skills • 72 Modules')).toBeTruthy()
     })
+    // The v0.2 flow lives in the history view; v0.3 is the default.
+    fireEvent.click(screen.getByTestId('rq1-view-v2'))
 
     // Step 2 button should be disabled before Step 1 upload
     const step2Btn = screen.getByTestId('rq1-step2-upload-btn') as HTMLButtonElement
