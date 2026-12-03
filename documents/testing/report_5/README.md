@@ -7,6 +7,26 @@
 | [excel/](./excel) | Report 5 workbook with test values, P/F results and executed dates. |
 | [evidence/](./evidence) | Recorded videos, per-UTCID screenshots and Playwright `results.json`. |
 
+## TC-WF05 — Seven feature evidence videos
+
+Recorded on 2026-12-03 against the real local Docker UI, authenticated APIs and persistence. The Test Report defines the functional cases; BM04 supplies state-code cross-references. E2E is deferred at the user's request.
+
+| Feature | Functional cases | Video |
+| --- | --- | --- |
+| Baseline assessment | F01–F03 | [Baseline](./evidence/TC-WF05/videos/TC-WF05-baseline-assessment.webm) |
+| Role selection | F04–F06 | [Role selection](./evidence/TC-WF05/videos/TC-WF05-role-selection.webm) |
+| Pathway generation and review | F07–F09 | [Pathway](./evidence/TC-WF05/videos/TC-WF05-pathway-generation-and-review.webm) |
+| Adaptive learning | F10–F12 | [Adaptive learning](./evidence/TC-WF05/videos/TC-WF05-adaptive-learning.webm) |
+| Skill provision and assessment | F13–F15 | [Skill assessment](./evidence/TC-WF05/videos/TC-WF05-skill-provision-and-assessment.webm) |
+| RIASEC | F16–F18 | [RIASEC and Local AI](./evidence/TC-WF05/videos/TC-WF05-riasec.webm) |
+| Certificate submission and review | F19–F20 | [Certificates](./evidence/TC-WF05/videos/TC-WF05-certificate-submission-and-review.webm) |
+
+[Screenshots](./evidence/TC-WF05/screenshots) and [results.json](./evidence/TC-WF05/results.json) accompany the videos. Outcome-verification segments reopen saved results after loading finishes. Some videos join separately recorded segments of the actual executions; they are not a single uninterrupted E2E run. Task-created recording scripts, downloads and intermediate runs are removed after artifact validation.
+
+Controlled development inputs include mandatory assessment questions, real staff-approved assessment settings, one released content successor and a synthetic certificate attachment. Outcomes are produced through the real application; no request mocks or database outcome seeding are used. Historical attempts, reviews and achievements are retained. The Role and Adaptive scenarios additionally verify preservation of non-empty achievement history, which the initial Baseline pilot did not exercise.
+
+State evidence covers S01–S03 and S05–S07. S04 includes generation success and Expert approval/rejection; its failed-generation/retry branch was not exercised. This is functional-scenario evidence, not a claim that every unit decision-table combination or the deferred E2E has been rerun.
+
 ## TC-WF01 — Organization onboarding
 
 | Feature | Test cases | Result | Run date | Video |

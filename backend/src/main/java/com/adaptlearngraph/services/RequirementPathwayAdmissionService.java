@@ -14,8 +14,14 @@ import org.springframework.data.domain.PageRequest;
 public final class RequirementPathwayAdmissionService {
     public static final String VERSION="REQUIREMENT_PATHWAY_V1";
     public record Binding(String roleId,String roleName,String levelId,String levelName,String jobPositionId,String catalogFingerprint) {}
-    public record Baseline(UUID attemptId,UUID policyId,String policyHash,String finishedAt,Map<String,Boolean> passed) {
-        public Baseline {passed=Collections.unmodifiableMap(new TreeMap<>(passed));}
+    public record Baseline(UUID attemptId,UUID policyId,String policyHash,String finishedAt,Map<String,Boolean> passed,Map<String,UUID> groupIds) {
+        public Baseline(UUID attemptId,UUID policyId,String policyHash,String finishedAt,Map<String,Boolean> passed) {
+            this(attemptId,policyId,policyHash,finishedAt,passed,Map.of());
+        }
+        public Baseline {
+            passed=Collections.unmodifiableMap(new TreeMap<>(passed));
+            groupIds=groupIds==null?Map.of():Collections.unmodifiableMap(new TreeMap<>(groupIds));
+        }
     }
     public record Carried(UUID bypassId,Requirement requirement,String reason,List<AssessedSource> assessedSources) {
         public Carried(UUID bypassId,Requirement requirement,String reason){this(bypassId,requirement,reason,List.of());}
@@ -181,7 +187,7 @@ public final class RequirementPathwayAdmissionService {
         var official=new TreeMap<String,UUID>();
         var lookups=new ArrayList<>(selected);parallel.forEach(item->lookups.add(item.requirement()));
         rules.official(actor.organizationId(),actor.accountId(),revisions.encode(lookups)).forEach(row->official.put(read(row.getRequirementSnapshot(),Requirement.class).proofKey(),row.getEvidenceId()));
-        Baseline baseline=null;var passed=new TreeMap<String,Boolean>();
+        Baseline baseline=null;var passed=new TreeMap<String,Boolean>();var groupIds=new TreeMap<String,UUID>();
         var prior=attempts.latestTargetBaseline(actor.organizationId(),actor.accountId(),roleId,levelId,role.fingerprint(),PageRequest.of(0,1));
         if(!prior.isEmpty()) {
             var attempt=prior.getFirst();var context=readTree(attempt.getContextSnapshot()).path("context");
@@ -195,10 +201,12 @@ public final class RequirementPathwayAdmissionService {
                     var current=snapshot.requirements().stream().filter(requirement->requirement.key().equals(pair)).findFirst();
                     if(!"TARGET".equals(result.getRole()) || current.isEmpty() || definition==null)continue;
                     var pinned=json.convertValue(definition.path("requirement"),RuleAssessment.Requirement.class);
-                    if(Objects.equals(current.get().skillVersion(),definition.path("skillVersion").asText()))passed.put(pair,result.getPassed());
+                    if(Objects.equals(current.get().skillVersion(),definition.path("skillVersion").asText())) {
+                        passed.put(pair,result.getPassed());groupIds.put(pair,result.getGroupId());
+                    }
                 }
             }
-            baseline=new Baseline(attempt.getId(),attempt.getPolicyId(),attempt.getPolicyHash(),attempt.getFinishedAt().toString(),passed);
+            baseline=new Baseline(attempt.getId(),attempt.getPolicyId(),attempt.getPolicyHash(),attempt.getFinishedAt().toString(),passed,groupIds);
         }
         boolean baselineRequired=false;var needs=new ArrayList<Requirement>();
         for(var requirement:selected) {

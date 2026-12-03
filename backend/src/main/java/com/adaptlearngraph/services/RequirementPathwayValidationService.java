@@ -44,6 +44,9 @@ public final class RequirementPathwayValidationService {
             carried.put(gap.getBypassId()+"\n"+need.key(),need);
         }
         var sources=new LinkedHashSet<Origin>();
+        var initialDependencies=RequirementPathwayGenerationService.initialDependencies(row.getRequestId(),input);
+        for(var dependency:initialDependencies)if(!plan.dependencies().contains(dependency))
+            issues.add(new Issue(dependency.dependentStepId(),"INITIAL_LEVEL_DEPENDENCY_MISSING",true));
         for(var step:plan.steps()) {
             var original=step.kind()==Kind.REQUIRED?initial.get(step.requirement().key()):carried.get(step.sourceBypassId()+"\n"+step.requirement().key());
             boolean established=original!=null && original.key().equals(step.requirement().key());
@@ -59,6 +62,8 @@ public final class RequirementPathwayValidationService {
             }
         }
         for(var dependency:plan.dependencies()) {
+            // These edges come from the trusted frozen Baseline, not a Skill Assessment prerequisite group.
+            if(initialDependencies.contains(dependency))continue;
             var prerequisite=byId.get(dependency.prerequisiteStepId());
             var source=prerequisite.assessedSources().stream().filter(item->item.attemptId().equals(dependency.attemptId()) && item.groupId().equals(dependency.groupId()))
                     .findFirst().orElse(new AssessedSource(dependency.attemptId(),dependency.groupId(),dependency.dependentStepId()));

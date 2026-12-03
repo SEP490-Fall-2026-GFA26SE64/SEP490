@@ -62,6 +62,8 @@ The hierarchy becomes **skill/requirement → module alternatives** (or the assi
 
 ## Baseline/pathway/Skill Assessment — source update, 2026-11-18
 
+The allowlisted local demo action **Complete remaining requirements** continues accepted work after reload, navigation or closing the page; reopening retrieves the saved running/final status. Concurrent clicks reuse active work. Genuine certificate/video/configuration or authorization blockers retain progress and an explicit error for later retry.
+
 Current source freezes baseline papers/timing, binds Role/Level at pathway request, shows only accepted learning choices and preserves exact per-module progress/assessment history. Admin placement and the learning target remain separate. Official evidence is exact Skill+knowledge+Skill version; baseline pass stays diagnostic. MAIN pass, content completion and official achievement are separate while mandatory supplements remain.
 
 PathwayTimingSummary displays NOT_STARTED, LEGACY_UNTIMED, IN_PROGRESS/OVERDUE or COMPLETED with UTC start/deadline/completion and on-time outcome. First actual approval starts the clock; later revision does not reset it. Expert rejection retains the bound target and no new proposal learning access is granted. Per-module Open/Resume/Retake/history uses server context and independent allowance/wait; a new retake includes every configured prerequisite group.

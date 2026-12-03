@@ -45,6 +45,20 @@ const attempt: BaselineAttempt = {
   groups: [],
   results: [],
 }
+
+it('Skill Assessment hides all mandatory indicators while preserving saved answers and flags', () => {
+  const skill: BaselineAttempt = { ...attempt, purpose: 'SKILL_ASSESSMENT', items: attempt.items.map(item => ({ ...item, mandatory: true })) }
+  const run = vi.fn()
+  const view = render(<BaselineAttemptPanel attempt={skill} seconds={3540} locked={false} run={run} />)
+  expect(view.container.textContent).not.toContain('*')
+  expect(screen.queryByText('employeeBaseline.mandatoryLegend')).toBeNull()
+  expect(screen.queryByText('employeeBaseline.mandatoryQuestion')).toBeNull()
+  expect(screen.getByRole('navigation').querySelector('sup')).toBeNull()
+  expect(screen.getByRole('button', { name: /baselineUi.question 1:/ }).getAttribute('aria-label')).not.toContain('mandatory')
+  expect((screen.getByRole('radio', { name: 'Saved response' }) as HTMLInputElement).checked).toBe(true)
+  expect(skill.items[0].mandatory).toBe(true)
+  expect(run).not.toHaveBeenCalled()
+})
 it('MM05/AB-A09 submitted answer review remains readonly and cannot issue another answer', () => {
   const run = vi.fn()
   render(<BaselineAttemptPanel attempt={attempt} seconds={3540} locked run={run} />)

@@ -19,6 +19,7 @@
     <modelmapper.version>3.2.4</modelmapper.version>
     <modelmapper-module-record.version>1.0.0</modelmapper-module-record.version>
     <argLine></argLine>
+    <surefire.reportsDirectory>${project.build.directory}/surefire-reports</surefire.reportsDirectory>
   </properties>
   <dependencies>
     <dependency><groupId>io.minio</groupId><artifactId>minio</artifactId><version>8.5.17</version></dependency>
@@ -128,16 +129,42 @@
       <id>bm04-wf05</id>
       <build><plugins>
         <plugin>
-          <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId>
-          <configuration><testIncludes>
-            <testInclude>**/WF05*.java</testInclude>
-            <testInclude>**/support/JpaTestContext.java</testInclude>
-          </testIncludes></configuration>
-        </plugin>
-        <plugin>
           <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId>
           <configuration>
-            <includes><include>**/WF05*Test.java</include></includes>
+            <includes>
+              <include>**/RuleAssessmentAttemptPersistenceTest.java</include>
+              <include>**/ScopedAssessmentPolicyPersistenceTest.java</include>
+              <include>**/RequirementPathwayPersistenceTest.java</include>
+              <include>**/CertificateEvidencePersistenceTest.java</include>
+              <include>**/SharedSkillAssessmentPolicyPersistenceTest.java</include>
+              <include>**/SkillKnowledgeEvidencePersistenceTest.java</include>
+              <include>**/RuleAssessmentContextTest.java</include>
+              <include>**/RequirementPathwayWorkflowTest.java</include>
+              <include>**/RuleAssessmentOutcomePersistenceTest.java</include>
+              <include>**/SharedRoleBaselinePolicyTest.java</include>
+              <include>**/RuleAssessmentDomainTest.java</include>
+              <include>**/RiasecWorkflowTest.java</include>
+              <include>**/RequirementPathwayLevelOrderTest.java</include>
+              <include>**/RequirementPathwayLevelOrderPersistenceTest.java</include>
+              <include>**/BaselinePolicyEditorTest.java</include>
+              <include>**/RoleBaselineFlowUnitTest.java</include>
+              <include>**/RuleAssessmentAttemptServiceTest.java</include>
+              <include>**/CurrentRoleSelectionStoreTest.java</include>
+              <include>**/RequirementPathwayAdmissionServiceTest.java</include>
+              <include>**/RequirementPathwayGenerationServiceTest.java</include>
+              <include>**/RequirementPathwayGenerationPersistenceTest.java</include>
+              <include>**/RequirementPathwayReviewServiceTest.java</include>
+              <include>**/LearningContentServiceUnitTest.java</include>
+              <include>**/SkillLearningServiceUnitTest.java</include>
+              <include>**/RequirementPathwayPlanningServiceTest.java</include>
+              <include>**/SharedSkillAssessmentServiceTest.java</include>
+              <include>**/ScopedAssessmentPolicyServiceTest.java</include>
+              <include>**/RuleAssessmentTest.java</include>
+              <include>**/RiasecServiceTest.java</include>
+              <include>**/RiasecAiClientTest.java</include>
+              <include>**/CertificateSubmissionServiceTest.java</include>
+              <include>**/CertificateReviewServiceTest.java</include>
+            </includes>
             <groups>bm04-wf05</groups>
             <failIfNoTests>true</failIfNoTests>
             <systemPropertyVariables><bm04.wf05>true</bm04.wf05></systemPropertyVariables>
@@ -149,10 +176,10 @@
       <id>riasec</id>
       <build><plugins>
         <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId>
-          <configuration><testIncludes><testInclude>**/Riasec*Test.java</testInclude></testIncludes></configuration>
+          <configuration><testIncludes><testInclude>**/RiasecFlowTest.java</testInclude><testInclude>**/RiasecRulesTest.java</testInclude><testInclude>**/RiasecServiceTest.java</testInclude><testInclude>**/RiasecAiClientTest.java</testInclude><testInclude>**/ServiceUnitTestSupport.java</testInclude></testIncludes></configuration>
         </plugin>
         <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId>
-          <configuration><includes><include>**/Riasec*Test.java</include></includes><failIfNoTests>true</failIfNoTests></configuration>
+          <configuration><includes><include>**/RiasecFlowTest.java</include><include>**/RiasecRulesTest.java</include><include>**/RiasecServiceTest.java</include><include>**/RiasecAiClientTest.java</include></includes><failIfNoTests>true</failIfNoTests></configuration>
         </plugin>
       </plugins></build>
     </profile>
@@ -160,15 +187,41 @@
       <id>wf05</id>
       <build><plugins>
         <plugin>
-          <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId>
-          <configuration><testIncludes>
-            <testInclude>**/WF05*.java</testInclude>
-            <testInclude>**/support/JpaTestContext.java</testInclude>
-          </testIncludes></configuration>
-        </plugin>
-        <plugin>
           <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId>
-          <configuration><includes><include>**/WF05*Test.java</include></includes><failIfNoTests>true</failIfNoTests></configuration>
+          <configuration><includes>
+              <include>**/RuleAssessmentAttemptPersistenceTest.java</include>
+              <include>**/ScopedAssessmentPolicyPersistenceTest.java</include>
+              <include>**/RequirementPathwayPersistenceTest.java</include>
+              <include>**/CertificateEvidencePersistenceTest.java</include>
+              <include>**/SharedSkillAssessmentPolicyPersistenceTest.java</include>
+              <include>**/SkillKnowledgeEvidencePersistenceTest.java</include>
+              <include>**/RuleAssessmentContextTest.java</include>
+              <include>**/RequirementPathwayWorkflowTest.java</include>
+              <include>**/RuleAssessmentOutcomePersistenceTest.java</include>
+              <include>**/SharedRoleBaselinePolicyTest.java</include>
+              <include>**/RuleAssessmentDomainTest.java</include>
+              <include>**/RiasecWorkflowTest.java</include>
+              <include>**/RequirementPathwayLevelOrderTest.java</include>
+              <include>**/RequirementPathwayLevelOrderPersistenceTest.java</include>
+              <include>**/BaselinePolicyEditorTest.java</include>
+              <include>**/RoleBaselineFlowUnitTest.java</include>
+              <include>**/RuleAssessmentAttemptServiceTest.java</include>
+              <include>**/CurrentRoleSelectionStoreTest.java</include>
+              <include>**/RequirementPathwayAdmissionServiceTest.java</include>
+              <include>**/RequirementPathwayGenerationServiceTest.java</include>
+              <include>**/RequirementPathwayGenerationPersistenceTest.java</include>
+              <include>**/RequirementPathwayReviewServiceTest.java</include>
+              <include>**/LearningContentServiceUnitTest.java</include>
+              <include>**/SkillLearningServiceUnitTest.java</include>
+              <include>**/RequirementPathwayPlanningServiceTest.java</include>
+              <include>**/SharedSkillAssessmentServiceTest.java</include>
+              <include>**/ScopedAssessmentPolicyServiceTest.java</include>
+              <include>**/RuleAssessmentTest.java</include>
+              <include>**/RiasecServiceTest.java</include>
+              <include>**/RiasecAiClientTest.java</include>
+              <include>**/CertificateSubmissionServiceTest.java</include>
+              <include>**/CertificateReviewServiceTest.java</include>
+            </includes><failIfNoTests>true</failIfNoTests></configuration>
         </plugin>
       </plugins></build>
     </profile>
@@ -199,7 +252,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <configuration><argLine>@{argLine} -javaagent:"${org.mockito:mockito-core:jar}" -Xshare:off</argLine></configuration>
+        <configuration><argLine>@{argLine} -javaagent:"${org.mockito:mockito-core:jar}" -Xshare:off</argLine><reportsDirectory>${surefire.reportsDirectory}</reportsDirectory></configuration>
       </plugin>
       <plugin>
         <groupId>org.springframework.boot</groupId>

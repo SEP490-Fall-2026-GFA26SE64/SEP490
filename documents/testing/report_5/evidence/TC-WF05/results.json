@@ -1,0 +1,1006 @@
+{
+    "config":  {
+                   "argv":  [
+                                "C:\\Program Files\\nodejs\\node.exe",
+                                "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\node_modules\\@playwright\\test\\cli.js",
+                                "test",
+                                "--config=playwright.evidence-wf05.config.ts"
+                            ],
+                   "configFile":  "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\playwright.evidence-wf05.config.ts",
+                   "rootDir":  "D:/Study/capstone_project/project/SEP490/frontend/system-tests",
+                   "failOnFlakyTests":  false,
+                   "forbidOnly":  false,
+                   "fullyParallel":  false,
+                   "globalSetup":  null,
+                   "globalTeardown":  null,
+                   "globalTimeout":  0,
+                   "grep":  {
+
+                            },
+                   "grepInvert":  null,
+                   "maxFailures":  0,
+                   "metadata":  {
+                                    "actualWorkers":  1
+                                },
+                   "preserveOutput":  "always",
+                   "projects":  [
+                                    {
+                                        "outputDir":  "D:/Study/capstone_project/project/SEP490/frontend/test-results/evidence-wf05",
+                                        "repeatEach":  1,
+                                        "retries":  0,
+                                        "metadata":  {
+                                                         "actualWorkers":  1
+                                                     },
+                                        "id":  "",
+                                        "name":  "",
+                                        "testDir":  "D:/Study/capstone_project/project/SEP490/frontend/system-tests",
+                                        "testIgnore":  [
+
+                                                       ],
+                                        "testMatch":  [
+                                                          "EVIDENCE-WF05-baseline.spec.ts"
+                                                      ],
+                                        "timeout":  900000
+                                    }
+                                ],
+                   "quiet":  false,
+                   "reporter":  [
+                                    [
+                                        "list",
+                                        null
+                                    ],
+                                    [
+                                        "json",
+                                        {
+                                            "outputFile":  "D:\\Study\\capstone_project\\project\\SEP490\\documents\\testing\\report_5\\evidence\\TC-WF05\\runs\\20261203-145733\\results.json"
+                                        }
+                                    ]
+                                ],
+                   "reportSlowTests":  {
+                                           "max":  5,
+                                           "threshold":  300000
+                                       },
+                   "shard":  null,
+                   "tags":  [
+
+                            ],
+                   "updateSnapshots":  "missing",
+                   "updateSourceMethod":  "patch",
+                   "version":  "1.63.0",
+                   "workers":  1,
+                   "webServer":  null
+               },
+    "suites":  [
+                   {
+                       "title":  "EVIDENCE-WF05-baseline.spec.ts",
+                       "file":  "EVIDENCE-WF05-baseline.spec.ts",
+                       "column":  0,
+                       "line":  0,
+                       "specs":  [
+                                     {
+                                         "title":  "Baseline feature evidence Ã¢â‚¬â€ F01Ã¢â‚¬â€œF03 and S01Ã¢â‚¬â€œS02, real local persistence",
+                                         "ok":  true,
+                                         "tags":  [
+
+                                                  ],
+                                         "tests":  [
+                                                       {
+                                                           "timeout":  900000,
+                                                           "annotations":  [
+
+                                                                           ],
+                                                           "expectedStatus":  "passed",
+                                                           "projectId":  "",
+                                                           "projectName":  "",
+                                                           "results":  [
+                                                                           {
+                                                                               "workerIndex":  0,
+                                                                               "parallelIndex":  0,
+                                                                               "status":  "passed",
+                                                                               "duration":  321767,
+                                                                               "errors":  [
+
+                                                                                          ],
+                                                                               "stdout":  [
+                                                                                              {
+                                                                                                  "text":  "WF05: authenticating real local actors\n"
+                                                                                              },
+                                                                                              {
+                                                                                                  "text":  "WF05: preconditions ready; starting recorder\n"
+                                                                                              },
+                                                                                              {
+                                                                                                  "text":  "WF05: recording F01\n"
+                                                                                              },
+                                                                                              {
+                                                                                                  "text":  "WF05: recording F02\n"
+                                                                                              },
+                                                                                              {
+                                                                                                  "text":  "WF05: recording F03 and natural deadline expiry\n"
+                                                                                              },
+                                                                                              {
+                                                                                                  "text":  "WF05 evidence run: D:\\Study\\capstone_project\\project\\SEP490\\documents\\testing\\report_5\\evidence\\TC-WF05\\runs\\20261203-145733\n"
+                                                                                              }
+                                                                                          ],
+                                                                               "stderr":  [
+
+                                                                                          ],
+                                                                               "retry":  0,
+                                                                               "startTime":  "2026-12-03T07:57:35.273Z",
+                                                                               "annotations":  [
+
+                                                                                               ],
+                                                                               "attachments":  [
+                                                                                                   {
+                                                                                                       "name":  "case-results",
+                                                                                                       "contentType":  "application/json",
+                                                                                                       "body":  "WwogIHsKICAgICJpZCI6ICJTMDEtRFJBRlQiLAogICAgInN0YXR1cyI6ICJQYXNzZWQiLAogICAgImRldGFpbCI6IHsKICAgICAgImRyYWZ0SWQiOiAiM2E4OTJiNTQtYzRhMC00NzljLWJkODQtZGY5NzA3NTEyMTQyIiwKICAgICAgInJldmlzaW9uIjogMgogICAgfQogIH0sCiAgewogICAgImlkIjogIlRDLVdGMDUtRjAxIiwKICAgICJzdGF0dXMiOiAiUGFzc2VkIgogIH0sCiAgewogICAgImlkIjogIlRDLVdGMDUtUzAxIiwKICAgICJzdGF0dXMiOiAiUGFzc2VkIgogIH0sCiAgewogICAgImlkIjogIlRDLVdGMDUtRjAyIiwKICAgICJzdGF0dXMiOiAiUGFzc2VkIiwKICAgICJkZXRhaWwiOiB7CiAgICAgICJhdHRlbXB0SWQiOiAiNmU5OWM2ZjQtMzRlMy00OTM3LWEyZWQtM2NiY2Q5Y2ExMGM1IiwKICAgICAgImRlYWRsaW5lIjogIjIwMjYtMTItMDNUMDg6MzI6MjguNTQ5NjU0WiIsCiAgICAgICJzYXZlZEFuc3dlcnMiOiAyLAogICAgICAicGVlclN0YXR1cyI6IDQwNAogICAgfQogIH0sCiAgewogICAgImlkIjogIlRDLVdGMDUtRjAzIiwKICAgICJzdGF0dXMiOiAiUGFzc2VkIiwKICAgICJkZXRhaWwiOiB7CiAgICAgICJzdWJtaXR0ZWQiOiAiNmU5OWM2ZjQtMzRlMy00OTM3LWEyZWQtM2NiY2Q5Y2ExMGM1IiwKICAgICAgInRpbWVkT3V0IjogIjBmODdhOWU0LWYwOTQtNGZlOS04ZTM2LWI5OWYxNDNkODQxMSIsCiAgICAgICJsYXRlQW5zd2VyU3RhdHVzIjogMjAwLAogICAgICAiZXhpc3RpbmdPZmZpY2lhbEV2aWRlbmNlQSI6IDAsCiAgICAgICJleGlzdGluZ09mZmljaWFsRXZpZGVuY2VCIjogMAogICAgfQogIH0sCiAgewogICAgImlkIjogIlRDLVdGMDUtUzAyIiwKICAgICJzdGF0dXMiOiAiUGFzc2VkIgogIH0KXQ=="
+                                                                                                   }
+                                                                                               ]
+                                                                           }
+                                                                       ],
+                                                           "status":  "expected"
+                                                       }
+                                                   ],
+                                         "id":  "cb975ccd6fd0d0dc881a-c0f9d6410e4a32df8a02",
+                                         "file":  "EVIDENCE-WF05-baseline.spec.ts",
+                                         "line":  76,
+                                         "column":  1
+                                     }
+                                 ]
+                   }
+               ],
+    "errors":  [
+
+               ],
+    "stats":  {
+                  "startTime":  "2026-12-03T07:57:34.313Z",
+                  "duration":  323548.54000000004,
+                  "expected":  1,
+                  "skipped":  0,
+                  "unexpected":  0,
+                  "flaky":  0
+              },
+    "wf05FeatureEvidence":  [
+                                {
+                                    "slug":  "riasec",
+                                    "title":  "RIASEC assessment and Local AI",
+                                    "cases":  [
+                                                  "TC-WF05-F17",
+                                                  "TC-WF05-F16",
+                                                  "TC-WF05-F18"
+                                              ],
+                                    "status":  "Passed",
+                                    "finishedAt":  "2026-12-03T09:31:01.473Z",
+                                    "realApi":  true,
+                                    "video":  "videos/TC-WF05-riasec.webm"
+                                },
+                                {
+                                    "slug":  "pathway-generation-and-review",
+                                    "cases":  [
+                                                  "TC-WF05-F07",
+                                                  "TC-WF05-F08",
+                                                  "TC-WF05-F09"
+                                              ],
+                                    "status":  "Passed",
+                                    "recordingSegments":  2,
+                                    "realApi":  true,
+                                    "note":  "Repeated and concurrent creates return HTTP 202 with the same request ID; no duplicate is created."
+                                },
+                                {
+                                    "slug":  "certificate-submission-and-review",
+                                    "title":  "Certificate evidence submission and review",
+                                    "cases":  [
+                                                  "TC-WF05-F19",
+                                                  "TC-WF05-F20 / S06 / S07"
+                                              ],
+                                    "status":  "Passed",
+                                    "finishedAt":  "2026-12-03T09:48:47.822Z",
+                                    "realApi":  true,
+                                    "video":  "videos/TC-WF05-certificate-submission-and-review.webm"
+                                },
+                                {
+                                    "slug":  "role-selection",
+                                    "title":  "Role selection and preserved evidence",
+                                    "cases":  [
+                                                  "TC-WF05-F04 / S03",
+                                                  "TC-WF05-F05",
+                                                  "TC-WF05-F06"
+                                              ],
+                                    "status":  "Passed",
+                                    "finishedAt":  "2026-12-03T09:53:32.078Z",
+                                    "realApi":  true,
+                                    "video":  "videos/TC-WF05-role-selection.webm"
+                                },
+                                {
+                                    "slug":  "skill-provision-and-assessment",
+                                    "cases":  [
+                                                  "TC-WF05-F13",
+                                                  "TC-WF05-F14",
+                                                  "TC-WF05-F15"
+                                              ],
+                                    "status":  "Passed",
+                                    "finishedAt":  "2026-12-03T09:56:15.443Z",
+                                    "realApi":  true,
+                                    "recordingSegments":  2
+                                },
+                                {
+                                    "slug":  "adaptive-learning",
+                                    "title":  "Adaptive learning",
+                                    "cases":  [
+                                                  "TC-WF05-F10",
+                                                  "TC-WF05-F11",
+                                                  "TC-WF05-F12"
+                                              ],
+                                    "status":  "Passed",
+                                    "finishedAt":  "2026-12-03T10:09:39.008Z",
+                                    "realApi":  true,
+                                    "video":  "videos/TC-WF05-adaptive-learning.webm",
+                                    "recordingSegments":  2,
+                                    "contentSuccessorVerified":  true
+                                }
+                            ],
+    "visualVerification":  {
+                               "checkedAt":  "2026-12-03T10:19:55.143Z",
+                               "dataLoadingFinishedBeforeFinalCaptures":  true,
+                               "readOnlyOutcomeSegmentsAdded":  true
+                           },
+    "wf05Delivery":  {
+                         "checkedAt":  "2026-12-03T10:20:40.887Z",
+                         "timezone":  "Asia/Bangkok",
+                         "featureCount":  7,
+                         "newFeatures":  6,
+                         "e2e":  "Deferred by user; not executed",
+                         "sources":  {
+                                         "functionalCases":  "Report5_Test Report.xlsx",
+                                         "stateCrossReferenceOnly":  "SWP490_R2_BM04_Review2_Commitment_1.docx"
+                                     },
+                         "execution":  {
+                                           "baseUrl":  "http://127.0.0.1:8088",
+                                           "realAuthenticatedApis":  true,
+                                           "realPersistence":  true,
+                                           "requestMocks":  false,
+                                           "outcomeSeeding":  false,
+                                           "controlledDevelopmentInputs":  [
+                                                                               "Mandatory questions authored and approved through staff APIs",
+                                                                               "Assessment settings and one genuine module content successor",
+                                                                               "Synthetic HTTPS certificate reference and owned PNG test attachment"
+                                                                           ],
+                                           "historicalEvidencePreserved":  true
+                                       },
+                         "features":  [
+                                          {
+                                              "slug":  "baseline-assessment",
+                                              "title":  "Baseline assessment",
+                                              "cases":  [
+                                                            "TC-WF05-F01",
+                                                            "TC-WF05-F02",
+                                                            "TC-WF05-F03"
+                                                        ],
+                                              "status":  "Passed",
+                                              "video":  "videos/TC-WF05-baseline-assessment.webm",
+                                              "durationSeconds":  297.24,
+                                              "bytes":  20103501,
+                                              "sha256":  "2239e86d1517f02f0b9fa8232677904cba79c00bc17aa65b8c0c2f6e8a3d2cbb",
+                                              "screenshots":  [
+                                                                  "screenshots/TC-WF05-F01-active.png",
+                                                                  "screenshots/TC-WF05-F01-pass-above-count.png",
+                                                                  "screenshots/TC-WF05-F01-policy-review.png",
+                                                                  "screenshots/TC-WF05-F01-zero-pass-mark.png",
+                                                                  "screenshots/TC-WF05-F01-zero-questions.png",
+                                                                  "screenshots/TC-WF05-F02-owner-denied.png",
+                                                                  "screenshots/TC-WF05-F02-resumed.png",
+                                                                  "screenshots/TC-WF05-F02-saved-answers.png",
+                                                                  "screenshots/TC-WF05-F03-achievements-unchanged.png",
+                                                                  "screenshots/TC-WF05-F03-before-timeout.png",
+                                                                  "screenshots/TC-WF05-F03-submitted.png"
+                                                              ],
+                                              "mediaValidation":  "Decoded successfully; 1280x800"
+                                          },
+                                          {
+                                              "slug":  "role-selection",
+                                              "title":  "Role selection",
+                                              "cases":  [
+                                                            "TC-WF05-F04",
+                                                            "TC-WF05-F05",
+                                                            "TC-WF05-F06"
+                                                        ],
+                                              "status":  "Passed",
+                                              "video":  "videos/TC-WF05-role-selection.webm",
+                                              "durationSeconds":  215.96,
+                                              "bytes":  13007242,
+                                              "sha256":  "be40581e6885c71ba0c52642c38ad481774af925a326ccb3f8a24a5dbca239b7",
+                                              "screenshots":  [
+                                                                  "screenshots/TC-WF05-F04-S03-target-saved.png",
+                                                                  "screenshots/TC-WF05-F05-target-locked.png",
+                                                                  "screenshots/TC-WF05-F06-nonempty-evidence-preserved.png",
+                                                                  "screenshots/TC-WF05-F06-reopened.png"
+                                                              ],
+                                              "mediaValidation":  "Decoded successfully; 1280x800"
+                                          },
+                                          {
+                                              "slug":  "pathway-generation-and-review",
+                                              "title":  "Pathway generation and review",
+                                              "cases":  [
+                                                            "TC-WF05-F07",
+                                                            "TC-WF05-F08",
+                                                            "TC-WF05-F09"
+                                                        ],
+                                              "status":  "Passed",
+                                              "video":  "videos/TC-WF05-pathway-generation-and-review.webm",
+                                              "durationSeconds":  177.48,
+                                              "bytes":  11798305,
+                                              "sha256":  "9189c36c15dd8ee60f12937d1d8a54abcda06630e8d06a1042ff5b496743733c",
+                                              "screenshots":  [
+                                                                  "screenshots/TC-WF05-F07-pending.png",
+                                                                  "screenshots/TC-WF05-F08-approved.png",
+                                                                  "screenshots/TC-WF05-F08-rejected.png",
+                                                                  "screenshots/TC-WF05-F08-review.png",
+                                                                  "screenshots/TC-WF05-F09-concurrent-one-request.png",
+                                                                  "screenshots/TC-WF05-F09-current-idempotent.png"
+                                                              ],
+                                              "mediaValidation":  "Decoded successfully; 1280x800"
+                                          },
+                                          {
+                                              "slug":  "adaptive-learning",
+                                              "title":  "Adaptive learning",
+                                              "cases":  [
+                                                            "TC-WF05-F10",
+                                                            "TC-WF05-F11",
+                                                            "TC-WF05-F12"
+                                                        ],
+                                              "status":  "Passed",
+                                              "video":  "videos/TC-WF05-adaptive-learning.webm",
+                                              "durationSeconds":  432.88,
+                                              "bytes":  29836012,
+                                              "sha256":  "968bc6958e7b65b6e48313ac6dd4d141b7772555bac5f9f7b34245534dc48e5c",
+                                              "screenshots":  [
+                                                                  "screenshots/TC-WF05-F10-new-content-after-update.png",
+                                                                  "screenshots/TC-WF05-F10-old-content-after-update.png",
+                                                                  "screenshots/TC-WF05-F10-separate-progress.png",
+                                                                  "screenshots/TC-WF05-F11-fresh-pass.png",
+                                                                  "screenshots/TC-WF05-F11-partial-prerequisite-result.png",
+                                                                  "screenshots/TC-WF05-F12-with-prior.png",
+                                                                  "screenshots/TC-WF05-F12-without-prior.png"
+                                                              ],
+                                              "mediaValidation":  "Decoded successfully; 1280x800"
+                                          },
+                                          {
+                                              "slug":  "skill-provision-and-assessment",
+                                              "title":  "Skill provision and assessment",
+                                              "cases":  [
+                                                            "TC-WF05-F13",
+                                                            "TC-WF05-F14",
+                                                            "TC-WF05-F15"
+                                                        ],
+                                              "status":  "Passed",
+                                              "video":  "videos/TC-WF05-skill-provision-and-assessment.webm",
+                                              "durationSeconds":  300.4,
+                                              "bytes":  18269045,
+                                              "sha256":  "638e07972fed7d19528a8df121517efbe5e5043d7ce2d33791bc28c445dc2e0f",
+                                              "screenshots":  [
+                                                                  "screenshots/TC-WF05-F13-active-frozen.png",
+                                                                  "screenshots/TC-WF05-F13-draft.png",
+                                                                  "screenshots/TC-WF05-F14-content-completed.png",
+                                                                  "screenshots/TC-WF05-F14-passed.png",
+                                                                  "screenshots/TC-WF05-F15-mandatory-failed.png"
+                                                              ],
+                                              "mediaValidation":  "Decoded successfully; 1280x800"
+                                          },
+                                          {
+                                              "slug":  "riasec",
+                                              "title":  "RIASEC",
+                                              "cases":  [
+                                                            "TC-WF05-F16",
+                                                            "TC-WF05-F17",
+                                                            "TC-WF05-F18"
+                                                        ],
+                                              "status":  "Passed",
+                                              "video":  "videos/TC-WF05-riasec.webm",
+                                              "durationSeconds":  379.32,
+                                              "bytes":  18583258,
+                                              "sha256":  "6c905072e634f1412dd0a7dca782e87c6f439e2296c074ee844ff43f88c0e44b",
+                                              "screenshots":  [
+                                                                  "screenshots/TC-WF05-F16-scores.png",
+                                                                  "screenshots/TC-WF05-F16-sixty-valid-answers.png",
+                                                                  "screenshots/TC-WF05-F17-draft-resumed.png",
+                                                                  "screenshots/TC-WF05-F17-history-recovered.png",
+                                                                  "screenshots/TC-WF05-F17-permanent-delete.png",
+                                                                  "screenshots/TC-WF05-F18-ai-failed.png",
+                                                                  "screenshots/TC-WF05-F18-real-ai-suggestions.png"
+                                                              ],
+                                              "mediaValidation":  "Decoded successfully; 1280x800"
+                                          },
+                                          {
+                                              "slug":  "certificate-submission-and-review",
+                                              "title":  "Certificate submission and review",
+                                              "cases":  [
+                                                            "TC-WF05-F19",
+                                                            "TC-WF05-F20"
+                                                        ],
+                                              "status":  "Passed",
+                                              "video":  "videos/TC-WF05-certificate-submission-and-review.webm",
+                                              "durationSeconds":  148.8,
+                                              "bytes":  10864166,
+                                              "sha256":  "a248218e5cc4b37ca070be5e037f229e83a3d5a1d699ebfb100b581f79cd22d2",
+                                              "screenshots":  [
+                                                                  "screenshots/TC-WF05-F19-link-pending.png",
+                                                                  "screenshots/TC-WF05-F19-owned-file-private.png"
+                                                              ],
+                                              "mediaValidation":  "Decoded successfully; 1280x800"
+                                          }
+                                      ],
+                         "observations":  [
+                                              {
+                                                  "learner":  "A",
+                                                  "currentTarget":  {
+                                                                        "roleId":  "ROLE-88FA0D759F84",
+                                                                        "levelId":  "LV-88FA0D759F84-J",
+                                                                        "selectionId":  "b0853049-1891-4a87-b659-83f7209e3c25"
+                                                                    },
+                                                  "officialEvidence":  [
+                                                                           {
+                                                                               "id":  "db43b230-843d-4adc-9304-28e8e3d6c579",
+                                                                               "skillId":  "MS-CORE01",
+                                                                               "knowledgeLevel":  "FOUNDATION",
+                                                                               "sourceId":  "90344e6f-365a-4b44-b312-28005d24a3cf",
+                                                                               "sourceKind":  "MODULE_ASSESSMENT"
+                                                                           }
+                                                                       ],
+                                                  "outcomes":  [
+                                                                   {
+                                                                       "attemptId":  "3674ff05-858d-4559-a941-2c384a5047f7",
+                                                                       "state":  "FINALIZED",
+                                                                       "finishedAt":  "2026-12-03T10:08:52.799197Z",
+                                                                       "finishReason":  "SUBMITTED",
+                                                                       "target":  {
+                                                                                      "selectionId":  null,
+                                                                                      "selectionRevision":  0,
+                                                                                      "roleId":  "",
+                                                                                      "roleName":  "",
+                                                                                      "levelId":  "",
+                                                                                      "levelName":  "",
+                                                                                      "jobPositionId":  "",
+                                                                                      "jobPositionName":  "",
+                                                                                      "stepId":  null,
+                                                                                      "moduleId":  "MOD-FS03-FOUNDATION-01",
+                                                                                      "moduleRevision":  1
+                                                                                  },
+                                                                       "results":  [
+                                                                                       {
+                                                                                           "groupId":  "4d370ba4-3a41-4cd3-8705-f60f01fbce86",
+                                                                                           "requirement":  {
+                                                                                                               "skillId":  "MS-FS03",
+                                                                                                               "knowledgeLevel":  "FOUNDATION",
+                                                                                                               "outcomeCodes":  [
+
+                                                                                                                                ]
+                                                                                                           },
+                                                                                           "role":  "MAIN",
+                                                                                           "correctCount":  3,
+                                                                                           "totalCount":  3,
+                                                                                           "mandatorySatisfied":  true,
+                                                                                           "passed":  true,
+                                                                                           "vetoTriggered":  false,
+                                                                                           "reasons":  [
+
+                                                                                                       ]
+                                                                                       },
+                                                                                       {
+                                                                                           "groupId":  "bfbfabb2-f021-4b7b-999b-fc7c17b067da",
+                                                                                           "requirement":  {
+                                                                                                               "skillId":  "MS-CORE01",
+                                                                                                               "knowledgeLevel":  "ADVANCED",
+                                                                                                               "outcomeCodes":  [
+
+                                                                                                                                ]
+                                                                                                           },
+                                                                                           "role":  "PREREQUISITE",
+                                                                                           "correctCount":  0,
+                                                                                           "totalCount":  3,
+                                                                                           "mandatorySatisfied":  false,
+                                                                                           "passed":  false,
+                                                                                           "vetoTriggered":  true,
+                                                                                           "reasons":  [
+                                                                                                           "CORRECT_COUNT_BELOW_RULE",
+                                                                                                           "MANDATORY_NOT_SATISFIED",
+                                                                                                           "PREREQUISITE_ALL_WRONG_VETO"
+                                                                                                       ]
+                                                                                       }
+                                                                                   ]
+                                                                   }
+                                                               ]
+                                              },
+                                              {
+                                                  "learner":  "B",
+                                                  "currentTarget":  {
+                                                                        "roleId":  "ROLE-F72E5464F9B3",
+                                                                        "levelId":  "LV-F72E5464F9B3-M",
+                                                                        "selectionId":  "c408ca48-3e19-47ce-9c75-4f021a66ed56"
+                                                                    },
+                                                  "officialEvidence":  [
+                                                                           {
+                                                                               "id":  "62686e37-055f-48c7-98ff-a75477c9fddb",
+                                                                               "skillId":  "MS-FS03",
+                                                                               "knowledgeLevel":  "FOUNDATION",
+                                                                               "sourceId":  "7e89527b-b736-4d0c-bad8-656413bd0d46",
+                                                                               "sourceKind":  "MODULE_ASSESSMENT"
+                                                                           },
+                                                                           {
+                                                                               "id":  "e3b2028e-7666-4880-b8bf-7e152e767628",
+                                                                               "skillId":  "MS-CORE01",
+                                                                               "knowledgeLevel":  "ADVANCED",
+                                                                               "sourceId":  "5312f444-179a-4022-95cb-218a4ce2013a",
+                                                                               "sourceKind":  "MODULE_ASSESSMENT"
+                                                                           },
+                                                                           {
+                                                                               "id":  "1f32bd18-71be-4fa9-8e1f-ccf706f8c069",
+                                                                               "skillId":  "MS-FS07",
+                                                                               "knowledgeLevel":  "FOUNDATION",
+                                                                               "sourceId":  "e13c07fd-05e5-4c6a-a5a4-2c267aae76d3",
+                                                                               "sourceKind":  "MODULE_ASSESSMENT"
+                                                                           },
+                                                                           {
+                                                                               "id":  "8e80dd56-ad77-488b-99dc-e8fddcc47933",
+                                                                               "skillId":  "MS-CORE01",
+                                                                               "knowledgeLevel":  "FOUNDATION",
+                                                                               "sourceId":  "baaaaffd-22bc-4702-b3e3-93b0ffd27f56",
+                                                                               "sourceKind":  "MODULE_ASSESSMENT"
+                                                                           },
+                                                                           {
+                                                                               "id":  "ed29281a-e00b-449b-8a25-abdf914c9303",
+                                                                               "skillId":  "MS-FS12",
+                                                                               "knowledgeLevel":  "INTERMEDIATE",
+                                                                               "sourceId":  "9d8e3d74-0db1-4220-8bf4-b9311b5c14c7",
+                                                                               "sourceKind":  "CERTIFICATE"
+                                                                           }
+                                                                       ],
+                                                  "outcomes":  [
+                                                                   {
+                                                                       "attemptId":  "76f6c07f-8a6f-4074-84d5-031c2eaf6ff9",
+                                                                       "state":  "FINALIZED",
+                                                                       "finishedAt":  "2026-12-03T10:09:28.698377Z",
+                                                                       "finishReason":  "SUBMITTED",
+                                                                       "target":  {
+                                                                                      "selectionId":  null,
+                                                                                      "selectionRevision":  0,
+                                                                                      "roleId":  "",
+                                                                                      "roleName":  "",
+                                                                                      "levelId":  "",
+                                                                                      "levelName":  "",
+                                                                                      "jobPositionId":  "",
+                                                                                      "jobPositionName":  "",
+                                                                                      "stepId":  null,
+                                                                                      "moduleId":  "MOD-FS03-FOUNDATION-02",
+                                                                                      "moduleRevision":  1
+                                                                                  },
+                                                                       "results":  [
+                                                                                       {
+                                                                                           "groupId":  "69640538-a368-4a9e-a7c9-ab7cdae2b223",
+                                                                                           "requirement":  {
+                                                                                                               "skillId":  "MS-FS03",
+                                                                                                               "knowledgeLevel":  "FOUNDATION",
+                                                                                                               "outcomeCodes":  [
+
+                                                                                                                                ]
+                                                                                                           },
+                                                                                           "role":  "MAIN",
+                                                                                           "correctCount":  3,
+                                                                                           "totalCount":  3,
+                                                                                           "mandatorySatisfied":  true,
+                                                                                           "passed":  true,
+                                                                                           "vetoTriggered":  false,
+                                                                                           "reasons":  [
+
+                                                                                                       ]
+                                                                                       },
+                                                                                       {
+                                                                                           "groupId":  "f178de9c-296c-4c37-9bf7-cfdbc9740fdc",
+                                                                                           "requirement":  {
+                                                                                                               "skillId":  "MS-CORE01",
+                                                                                                               "knowledgeLevel":  "ADVANCED",
+                                                                                                               "outcomeCodes":  [
+
+                                                                                                                                ]
+                                                                                                           },
+                                                                                           "role":  "PREREQUISITE",
+                                                                                           "correctCount":  0,
+                                                                                           "totalCount":  3,
+                                                                                           "mandatorySatisfied":  false,
+                                                                                           "passed":  false,
+                                                                                           "vetoTriggered":  true,
+                                                                                           "reasons":  [
+                                                                                                           "CORRECT_COUNT_BELOW_RULE",
+                                                                                                           "MANDATORY_NOT_SATISFIED",
+                                                                                                           "PREREQUISITE_ALL_WRONG_VETO"
+                                                                                                       ]
+                                                                                       }
+                                                                                   ]
+                                                                   },
+                                                                   {
+                                                                       "attemptId":  "7e89527b-b736-4d0c-bad8-656413bd0d46",
+                                                                       "state":  "FINALIZED",
+                                                                       "finishedAt":  "2026-12-03T10:08:01.634569Z",
+                                                                       "finishReason":  "SUBMITTED",
+                                                                       "target":  {
+                                                                                      "selectionId":  "c408ca48-3e19-47ce-9c75-4f021a66ed56",
+                                                                                      "selectionRevision":  2,
+                                                                                      "roleId":  "ROLE-F72E5464F9B3",
+                                                                                      "roleName":  "Application Developer",
+                                                                                      "levelId":  "LV-F72E5464F9B3-M",
+                                                                                      "levelName":  "Middle",
+                                                                                      "jobPositionId":  "OCC-15-1252.00",
+                                                                                      "jobPositionName":  "Software Developers",
+                                                                                      "stepId":  "3a449409-f544-3163-b83c-0fa62e58275a",
+                                                                                      "moduleId":  "MOD-FS03-FOUNDATION-01",
+                                                                                      "moduleRevision":  1
+                                                                                  },
+                                                                       "results":  [
+                                                                                       {
+                                                                                           "groupId":  "7814cfd1-ef24-4e51-b418-0d42c95ba484",
+                                                                                           "requirement":  {
+                                                                                                               "skillId":  "MS-FS03",
+                                                                                                               "knowledgeLevel":  "FOUNDATION",
+                                                                                                               "outcomeCodes":  [
+
+                                                                                                                                ]
+                                                                                                           },
+                                                                                           "role":  "MAIN",
+                                                                                           "correctCount":  3,
+                                                                                           "totalCount":  3,
+                                                                                           "mandatorySatisfied":  true,
+                                                                                           "passed":  true,
+                                                                                           "vetoTriggered":  false,
+                                                                                           "reasons":  [
+
+                                                                                                       ]
+                                                                                       },
+                                                                                       {
+                                                                                           "groupId":  "cdba14c0-50fb-4e7c-b5ec-e4ebbe6f1506",
+                                                                                           "requirement":  {
+                                                                                                               "skillId":  "MS-CORE01",
+                                                                                                               "knowledgeLevel":  "ADVANCED",
+                                                                                                               "outcomeCodes":  [
+
+                                                                                                                                ]
+                                                                                                           },
+                                                                                           "role":  "PREREQUISITE",
+                                                                                           "correctCount":  3,
+                                                                                           "totalCount":  3,
+                                                                                           "mandatorySatisfied":  true,
+                                                                                           "passed":  true,
+                                                                                           "vetoTriggered":  false,
+                                                                                           "reasons":  [
+
+                                                                                                       ]
+                                                                                       }
+                                                                                   ]
+                                                                   },
+                                                                   {
+                                                                       "attemptId":  "c6a576eb-9d49-4740-91be-0a8a3807012c",
+                                                                       "state":  "FINALIZED",
+                                                                       "finishedAt":  "2026-12-03T10:06:37.439969Z",
+                                                                       "finishReason":  "SUBMITTED",
+                                                                       "target":  {
+                                                                                      "selectionId":  "c408ca48-3e19-47ce-9c75-4f021a66ed56",
+                                                                                      "selectionRevision":  2,
+                                                                                      "roleId":  "ROLE-F72E5464F9B3",
+                                                                                      "roleName":  "Application Developer",
+                                                                                      "levelId":  "LV-F72E5464F9B3-M",
+                                                                                      "levelName":  "Middle",
+                                                                                      "jobPositionId":  "OCC-15-1252.00",
+                                                                                      "jobPositionName":  "Software Developers",
+                                                                                      "stepId":  "3a449409-f544-3163-b83c-0fa62e58275a",
+                                                                                      "moduleId":  "MOD-FS03-FOUNDATION-01",
+                                                                                      "moduleRevision":  1
+                                                                                  },
+                                                                       "results":  [
+                                                                                       {
+                                                                                           "groupId":  "cfcc27bf-7647-4fda-9825-8400d8a5570d",
+                                                                                           "requirement":  {
+                                                                                                               "skillId":  "MS-FS03",
+                                                                                                               "knowledgeLevel":  "FOUNDATION",
+                                                                                                               "outcomeCodes":  [
+
+                                                                                                                                ]
+                                                                                                           },
+                                                                                           "role":  "MAIN",
+                                                                                           "correctCount":  3,
+                                                                                           "totalCount":  3,
+                                                                                           "mandatorySatisfied":  true,
+                                                                                           "passed":  true,
+                                                                                           "vetoTriggered":  false,
+                                                                                           "reasons":  [
+
+                                                                                                       ]
+                                                                                       },
+                                                                                       {
+                                                                                           "groupId":  "a8b6f54a-3795-435d-9404-4a7af3f65bd7",
+                                                                                           "requirement":  {
+                                                                                                               "skillId":  "MS-CORE01",
+                                                                                                               "knowledgeLevel":  "ADVANCED",
+                                                                                                               "outcomeCodes":  [
+
+                                                                                                                                ]
+                                                                                                           },
+                                                                                           "role":  "PREREQUISITE",
+                                                                                           "correctCount":  1,
+                                                                                           "totalCount":  3,
+                                                                                           "mandatorySatisfied":  true,
+                                                                                           "passed":  false,
+                                                                                           "vetoTriggered":  false,
+                                                                                           "reasons":  [
+                                                                                                           "CORRECT_COUNT_BELOW_RULE"
+                                                                                                       ]
+                                                                                       }
+                                                                                   ]
+                                                                   },
+                                                                   {
+                                                                       "attemptId":  "5312f444-179a-4022-95cb-218a4ce2013a",
+                                                                       "state":  "FINALIZED",
+                                                                       "finishedAt":  "2026-12-03T10:07:31.475343Z",
+                                                                       "finishReason":  "SUBMITTED",
+                                                                       "target":  {
+                                                                                      "selectionId":  "c408ca48-3e19-47ce-9c75-4f021a66ed56",
+                                                                                      "selectionRevision":  2,
+                                                                                      "roleId":  "ROLE-F72E5464F9B3",
+                                                                                      "roleName":  "Application Developer",
+                                                                                      "levelId":  "LV-F72E5464F9B3-M",
+                                                                                      "levelName":  "Middle",
+                                                                                      "jobPositionId":  "OCC-15-1252.00",
+                                                                                      "jobPositionName":  "Software Developers",
+                                                                                      "stepId":  "fda877e3-0290-3b13-82d8-e4a87d224022",
+                                                                                      "moduleId":  "MOD-CORE01-ADVANCED-01",
+                                                                                      "moduleRevision":  1
+                                                                                  },
+                                                                       "results":  [
+                                                                                       {
+                                                                                           "groupId":  "cec4319e-e869-4289-94e5-4f1c8c386cb1",
+                                                                                           "requirement":  {
+                                                                                                               "skillId":  "MS-CORE01",
+                                                                                                               "knowledgeLevel":  "ADVANCED",
+                                                                                                               "outcomeCodes":  [
+
+                                                                                                                                ]
+                                                                                                           },
+                                                                                           "role":  "MAIN",
+                                                                                           "correctCount":  3,
+                                                                                           "totalCount":  3,
+                                                                                           "mandatorySatisfied":  true,
+                                                                                           "passed":  true,
+                                                                                           "vetoTriggered":  false,
+                                                                                           "reasons":  [
+
+                                                                                                       ]
+                                                                                       },
+                                                                                       {
+                                                                                           "groupId":  "f34f8e45-7079-4c09-b7ff-ca8fe60ff0d4",
+                                                                                           "requirement":  {
+                                                                                                               "skillId":  "MS-CORE01",
+                                                                                                               "knowledgeLevel":  "FOUNDATION",
+                                                                                                               "outcomeCodes":  [
+
+                                                                                                                                ]
+                                                                                                           },
+                                                                                           "role":  "PREREQUISITE",
+                                                                                           "correctCount":  3,
+                                                                                           "totalCount":  3,
+                                                                                           "mandatorySatisfied":  true,
+                                                                                           "passed":  true,
+                                                                                           "vetoTriggered":  false,
+                                                                                           "reasons":  [
+
+                                                                                                       ]
+                                                                                       },
+                                                                                       {
+                                                                                           "groupId":  "e5b76938-2327-4d89-8ada-42444403161b",
+                                                                                           "requirement":  {
+                                                                                                               "skillId":  "MS-CORE01",
+                                                                                                               "knowledgeLevel":  "INTERMEDIATE",
+                                                                                                               "outcomeCodes":  [
+
+                                                                                                                                ]
+                                                                                                           },
+                                                                                           "role":  "PREREQUISITE",
+                                                                                           "correctCount":  3,
+                                                                                           "totalCount":  3,
+                                                                                           "mandatorySatisfied":  true,
+                                                                                           "passed":  true,
+                                                                                           "vetoTriggered":  false,
+                                                                                           "reasons":  [
+
+                                                                                                       ]
+                                                                                       }
+                                                                                   ]
+                                                                   },
+                                                                   {
+                                                                       "attemptId":  "e13c07fd-05e5-4c6a-a5a4-2c267aae76d3",
+                                                                       "state":  "FINALIZED",
+                                                                       "finishedAt":  "2026-12-03T10:05:43.726974Z",
+                                                                       "finishReason":  "SUBMITTED",
+                                                                       "target":  {
+                                                                                      "selectionId":  "c408ca48-3e19-47ce-9c75-4f021a66ed56",
+                                                                                      "selectionRevision":  2,
+                                                                                      "roleId":  "ROLE-F72E5464F9B3",
+                                                                                      "roleName":  "Application Developer",
+                                                                                      "levelId":  "LV-F72E5464F9B3-M",
+                                                                                      "levelName":  "Middle",
+                                                                                      "jobPositionId":  "OCC-15-1252.00",
+                                                                                      "jobPositionName":  "Software Developers",
+                                                                                      "stepId":  "a2301953-6844-3de2-832e-4032b283433b",
+                                                                                      "moduleId":  "MOD-FS07-FOUNDATION-01",
+                                                                                      "moduleRevision":  1
+                                                                                  },
+                                                                       "results":  [
+                                                                                       {
+                                                                                           "groupId":  "50dad958-ea23-45d5-9bf7-549598d00d59",
+                                                                                           "requirement":  {
+                                                                                                               "skillId":  "MS-FS07",
+                                                                                                               "knowledgeLevel":  "FOUNDATION",
+                                                                                                               "outcomeCodes":  [
+
+                                                                                                                                ]
+                                                                                                           },
+                                                                                           "role":  "MAIN",
+                                                                                           "correctCount":  3,
+                                                                                           "totalCount":  3,
+                                                                                           "mandatorySatisfied":  true,
+                                                                                           "passed":  true,
+                                                                                           "vetoTriggered":  false,
+                                                                                           "reasons":  [
+
+                                                                                                       ]
+                                                                                       }
+                                                                                   ]
+                                                                   },
+                                                                   {
+                                                                       "attemptId":  "55ba3667-75ed-455e-94cf-f45d58f2bee2",
+                                                                       "state":  "FINALIZED",
+                                                                       "finishedAt":  "2026-12-03T09:56:00.375654Z",
+                                                                       "finishReason":  "SUBMITTED",
+                                                                       "target":  {
+                                                                                      "selectionId":  "c408ca48-3e19-47ce-9c75-4f021a66ed56",
+                                                                                      "selectionRevision":  2,
+                                                                                      "roleId":  "ROLE-F72E5464F9B3",
+                                                                                      "roleName":  "Application Developer",
+                                                                                      "levelId":  "LV-F72E5464F9B3-M",
+                                                                                      "levelName":  "Middle",
+                                                                                      "jobPositionId":  "OCC-15-1252.00",
+                                                                                      "jobPositionName":  "Software Developers",
+                                                                                      "stepId":  "bf54344e-defe-388f-a3c1-f59cf0a41922",
+                                                                                      "moduleId":  "MOD-CORE02-FOUNDATION-01",
+                                                                                      "moduleRevision":  1
+                                                                                  },
+                                                                       "results":  [
+                                                                                       {
+                                                                                           "groupId":  "981c6d4a-054b-4b9e-a7bb-14fafbde2f33",
+                                                                                           "requirement":  {
+                                                                                                               "skillId":  "MS-CORE02",
+                                                                                                               "knowledgeLevel":  "FOUNDATION",
+                                                                                                               "outcomeCodes":  [
+
+                                                                                                                                ]
+                                                                                                           },
+                                                                                           "role":  "MAIN",
+                                                                                           "correctCount":  2,
+                                                                                           "totalCount":  3,
+                                                                                           "mandatorySatisfied":  false,
+                                                                                           "passed":  false,
+                                                                                           "vetoTriggered":  false,
+                                                                                           "reasons":  [
+                                                                                                           "MANDATORY_NOT_SATISFIED"
+                                                                                                       ]
+                                                                                       }
+                                                                                   ]
+                                                                   },
+                                                                   {
+                                                                       "attemptId":  "3fbde3cc-2fa4-4464-b8dc-77dd25c14871",
+                                                                       "state":  "FINALIZED",
+                                                                       "finishedAt":  "2026-12-03T09:54:03.687814Z",
+                                                                       "finishReason":  "DEADLINE",
+                                                                       "target":  {
+                                                                                      "selectionId":  "c408ca48-3e19-47ce-9c75-4f021a66ed56",
+                                                                                      "selectionRevision":  2,
+                                                                                      "roleId":  "ROLE-F72E5464F9B3",
+                                                                                      "roleName":  "Application Developer",
+                                                                                      "levelId":  "LV-F72E5464F9B3-M",
+                                                                                      "levelName":  "Middle",
+                                                                                      "jobPositionId":  "OCC-15-1252.00",
+                                                                                      "jobPositionName":  "Software Developers",
+                                                                                      "stepId":  "bf54344e-defe-388f-a3c1-f59cf0a41922",
+                                                                                      "moduleId":  "MOD-CORE02-FOUNDATION-01",
+                                                                                      "moduleRevision":  1
+                                                                                  },
+                                                                       "results":  [
+                                                                                       {
+                                                                                           "groupId":  "1328f8e3-c3fc-4343-ba62-f06c57e2d6c3",
+                                                                                           "requirement":  {
+                                                                                                               "skillId":  "MS-CORE02",
+                                                                                                               "knowledgeLevel":  "FOUNDATION",
+                                                                                                               "outcomeCodes":  [
+
+                                                                                                                                ]
+                                                                                                           },
+                                                                                           "role":  "MAIN",
+                                                                                           "correctCount":  1,
+                                                                                           "totalCount":  3,
+                                                                                           "mandatorySatisfied":  false,
+                                                                                           "passed":  false,
+                                                                                           "vetoTriggered":  false,
+                                                                                           "reasons":  [
+                                                                                                           "CORRECT_COUNT_BELOW_RULE",
+                                                                                                           "MANDATORY_NOT_SATISFIED"
+                                                                                                       ]
+                                                                                       }
+                                                                                   ]
+                                                                   }
+                                                               ]
+                                              }
+                                          ],
+                         "certificateHistory":  [
+                                                    {
+                                                        "id":  "9d8e3d74-0db1-4220-8bf4-b9311b5c14c7",
+                                                        "status":  "APPROVED",
+                                                        "replacesSubmissionId":  "0d253e34-427c-4829-868d-67c265caa7db",
+                                                        "submittedAt":  "2026-12-03T09:48:08.391437Z",
+                                                        "decision":  {
+                                                                         "decision":  "APPROVED",
+                                                                         "reason":  "",
+                                                                         "expertId":  "a0000000-0000-0000-0000-000000000002",
+                                                                         "decidedAt":  "2026-12-03T09:48:30.563081Z"
+                                                                     }
+                                                    },
+                                                    {
+                                                        "id":  "0d253e34-427c-4829-868d-67c265caa7db",
+                                                        "status":  "REJECTED",
+                                                        "replacesSubmissionId":  "11e6e6c0-2c58-4b1a-a405-45ba544e355c",
+                                                        "submittedAt":  "2026-12-03T09:47:31.823929Z",
+                                                        "decision":  {
+                                                                         "decision":  "REJECTED",
+                                                                         "reason":  "WF05 controlled review: replace this synthetic link with the owned PNG test attachment.",
+                                                                         "expertId":  "a0000000-0000-0000-0000-000000000002",
+                                                                         "decidedAt":  "2026-12-03T09:47:58.483946Z"
+                                                                     }
+                                                    },
+                                                    {
+                                                        "id":  "11e6e6c0-2c58-4b1a-a405-45ba544e355c",
+                                                        "status":  "REJECTED",
+                                                        "replacesSubmissionId":  null,
+                                                        "submittedAt":  "2026-12-03T09:41:28.780217Z",
+                                                        "decision":  {
+                                                                         "decision":  "REJECTED",
+                                                                         "reason":  "WF05 controlled review: replace this synthetic link with the owned PNG test attachment.",
+                                                                         "expertId":  "a0000000-0000-0000-0000-000000000002",
+                                                                         "decidedAt":  "2026-12-03T09:45:20.397180Z"
+                                                                     }
+                                                    }
+                                                ],
+                         "stateCoverage":  {
+                                               "S01":  "Passed: draft and activation/replacement",
+                                               "S02":  "Passed: in-progress and submit/deadline finalization",
+                                               "S03":  "Passed: target selection replacement and preserved evidence",
+                                               "S04":  "Partial: generation success and approval/rejection observed; failed-generation/retry not exercised",
+                                               "S05":  "Passed: supplementation and fresh main retake",
+                                               "S06":  "Passed: pending certificate rejected and replaced",
+                                               "S07":  "Passed: certificate approval and requirement fulfillment"
+                                           },
+                         "limitations":  [
+                                             "Functional-scenario evidence is not an exhaustive execution of every unit decision-table combination.",
+                                             "Some videos combine separately recorded actual executions and read-only saved-outcome verification segments.",
+                                             "S04 failed-generation/retry branch remains unverified."
+                                         ],
+                         "persistedPathwayRejection":  {
+                                                           "requestId":  "4990ada0-e663-4a09-adf8-4f99b4cc86dd",
+                                                           "createdAt":  "2026-12-03T09:33:13.855352+00:00",
+                                                           "reason":  "WF05 evidence: return this separate plan for another target decision."
+                                                       },
+                         "screenshotCount":  49
+                     },
+    "taskCleanup":  {
+                        "temporaryScriptsAndIntermediateRunsRemoved":  true,
+                        "taskDownloadsRemoved":  true,
+                        "temporaryBriefRemoved":  true,
+                        "removedBytes":  3445298194,
+                        "applicationTestHistoryPreserved":  true,
+                        "checkedAt":  "2026-12-03T10:21:17.0694220Z"
+                    }
+}

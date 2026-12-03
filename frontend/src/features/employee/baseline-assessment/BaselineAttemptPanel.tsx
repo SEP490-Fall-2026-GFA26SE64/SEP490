@@ -16,6 +16,7 @@ export function BaselineAttemptPanel({ attempt, seconds, locked, busy = false, r
 }) {
   const { t } = useTranslation(), tr = (key: string) => t(`employeeBaseline.${key}`)
   const autoFillAllowed = useAutoFillAccess()
+  const showMandatory = attempt.purpose !== 'SKILL_ASSESSMENT'
   const pending = attempt.items.find(value => value.selectedOptionId === null)
   const [navigation, setNavigation] = useState({ attemptId: attempt.id, position: pending?.position ?? attempt.items.at(-1)?.position })
   const position = navigation.attemptId === attempt.id ? navigation.position : pending?.position ?? attempt.items.at(-1)?.position
@@ -105,17 +106,17 @@ export function BaselineAttemptPanel({ attempt, seconds, locked, busy = false, r
               ref={value.position === position ? currentQuestionRef : undefined}
               className={value.selectedOptionId !== null && value.position !== position ? 'h-9 w-full min-w-0 border-primary bg-secondary' : 'h-9 w-full min-w-0'}
               aria-current={value.position === position ? 'step' : undefined}
-              aria-label={`${ui('question')} ${value.position}: ${ui(value.selectedOptionId === null ? 'unanswered' : 'answered')}${value.mandatory ? ', ' + tr('mandatoryQuestion') : ''}`}
-              disabled={busy} onClick={() => changeQuestion(value.position)}>{value.position}{value.mandatory && <sup aria-hidden="true" className="font-bold">*</sup>}</Button>)}
+              aria-label={`${ui('question')} ${value.position}: ${ui(value.selectedOptionId === null ? 'unanswered' : 'answered')}${showMandatory && value.mandatory ? ', ' + tr('mandatoryQuestion') : ''}`}
+              disabled={busy} onClick={() => changeQuestion(value.position)}>{value.position}{showMandatory && value.mandatory && <sup aria-hidden="true" className="font-bold">*</sup>}</Button>)}
           </nav>
-          {attempt.items.some(value => value.mandatory) && <Text variant="caption">{tr('mandatoryLegend')}</Text>}
+          {showMandatory && attempt.items.some(value => value.mandatory) && <Text variant="caption">{tr('mandatoryLegend')}</Text>}
           <div className="space-y-3 border-t border-border pt-4"><Text variant="caption">{ui('savedHint')}</Text>
             {busy && <Text variant="caption" role="status">{tr('savingAnswer')}</Text>}
             <Button className="w-full" disabled={locked || expired} onClick={() => changeQuestion('submit')}>{tr('submit')}</Button></div>
         </CardContent></Card>
-      <Card aria-busy={busy} className="min-w-0 lg:col-span-3"><CardHeader className="border-b border-border p-5"><div className="flex flex-wrap gap-2"><Badge variant="outline">{ui('question')} {item?.position ?? '—'}{item?.mandatory && <span aria-hidden="true" className="ml-1 font-bold">*</span>}</Badge>{changed ? <Badge variant="warning">{tr('unsavedChanges')}</Badge> : review && <Badge variant="secondary">{tr('savedAnswer')}</Badge>}</div></CardHeader>
+      <Card aria-busy={busy} className="min-w-0 lg:col-span-3"><CardHeader className="border-b border-border p-5"><div className="flex flex-wrap gap-2"><Badge variant="outline">{ui('question')} {item?.position ?? '—'}{showMandatory && item?.mandatory && <span aria-hidden="true" className="ml-1 font-bold">*</span>}</Badge>{changed ? <Badge variant="warning">{tr('unsavedChanges')}</Badge> : review && <Badge variant="secondary">{tr('savedAnswer')}</Badge>}</div></CardHeader>
     <CardContent className="p-5"><div ref={questionRef} tabIndex={-1} className="space-y-4" style={{ outline: 'none' }}>
-      {expired ? <p role="status">{tr('expired')}</p> : item ? <AssessmentQuestionContent mandatory={item.mandatory} mandatoryLabel={tr('mandatoryQuestion')} idPrefix="baseline" prompt={item.prompt} options={item.options} value={choice} onChange={setChoice} disabled={locked} answerLabel={tr('chooseAnswer')} /> : <p role="status">{tr('refreshNeeded')}</p>}
+      {expired ? <p role="status">{tr('expired')}</p> : item ? <AssessmentQuestionContent mandatory={showMandatory && item.mandatory} mandatoryLabel={tr('mandatoryQuestion')} idPrefix="baseline" prompt={item.prompt} options={item.options} value={choice} onChange={setChoice} disabled={locked} answerLabel={tr('chooseAnswer')} /> : <p role="status">{tr('refreshNeeded')}</p>}
       {!expired && item && attempt.state === 'IN_PROGRESS' && <Text variant="caption">{tr(index === attempt.items.length - 1 ? 'keyboardLastHint' : 'keyboardHint')}</Text>}
     </div></CardContent>
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-card p-5">
