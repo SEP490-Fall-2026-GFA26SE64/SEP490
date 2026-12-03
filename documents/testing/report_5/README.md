@@ -2,7 +2,8 @@
 
 | Folder | Content |
 | --- | --- |
-| [test-cases/](./test-cases) | Test case definitions and decision tables (UTCIDs). |
+| [TC-WF01/](./TC-WF01) | WF01 functional & backend unit test case specifications (per feature). |
+| [TC-WF02/](./TC-WF02) | WF02 functional & backend unit test case specifications (per feature). |
 | [excel/](./excel) | Report 5 workbook with test values, P/F results and executed dates. |
 | [evidence/](./evidence) | Recorded videos, per-UTCID screenshots and Playwright `results.json`. |
 
@@ -127,7 +128,12 @@ Specs: [EVIDENCE-WF01-organization-registration.spec.ts](../../../frontend/syste
 
 Last run: 2026-12-01 on Docker (`http://127.0.0.1:8088`), Playwright `143 passed (0 failed, 0 unexpected errors)`.
 
-- Test cases: [TC-WF02-target-role-and-ontology.md](./test-cases/TC-WF02-target-role-and-ontology.md)
+- Test cases (Functional + Backend Unit Tests):
+  - [TC-WF02-competency-management.md](./TC-WF02/TC-WF02-competency-management.md) (`TC-WF02-F01` – `TC-WF02-F04`)
+  - [TC-WF02-micro-skill-management.md](./TC-WF02/TC-WF02-micro-skill-management.md) (`TC-WF02-F05` – `TC-WF02-F08`)
+  - [TC-WF02-skill-prerequisites.md](./TC-WF02/TC-WF02-skill-prerequisites.md) (`TC-WF02-F09`)
+  - [TC-WF02-target-role-management.md](./TC-WF02/TC-WF02-target-role-management.md) (`TC-WF02-F10` – `TC-WF02-F17`)
+  - [TC-WF02-ontology-graph.md](./TC-WF02/TC-WF02-ontology-graph.md) (`TC-WF02-F18` – `TC-WF02-F20`)
 - Workbook: [Report5_TC-WF02_Unit Test.xlsx](./excel/Report5_TC-WF02_Unit%20Test.xlsx)
 - Screenshots: [evidence/TC-WF02/screenshots](./evidence/TC-WF02/screenshots). The names follow `TC-WF02-Fxx-UTCIDnn.png` (143 screenshots).
 - Results JSON: [evidence/TC-WF02/results.json](./evidence/TC-WF02/results.json).
