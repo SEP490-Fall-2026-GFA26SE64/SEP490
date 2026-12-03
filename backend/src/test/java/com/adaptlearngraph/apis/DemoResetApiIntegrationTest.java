@@ -170,6 +170,33 @@ class DemoResetApiIntegrationTest {
         reset();
     }
 
+    @Test
+    void graphResetRemovesLargeTenantSubgraphAcrossMultipleBatches() throws Exception {
+        int fanOut = 12_000;
+        try (var session = neo4j.session()) {
+            session.run("""
+                    CREATE (hub:MicroSkill {organizationId:$org, code:'HUB'})
+                    WITH hub UNWIND range(1, $n) AS i
+                    CREATE (hub)-[:REQUIRES]->(:Competency {organizationId:$org, code:'C-' + i})
+                    """, java.util.Map.of("org", "rq2-benchmark-isolated", "n", fanOut)).consume();
+            session.run("""
+                    MATCH (keep:Competency {organizationId:$keep, code:'KEEP'}), (hub:MicroSkill {code:'HUB'})
+                    CREATE (keep)-[:REQUIRES]->(hub)
+                    """, java.util.Map.of("keep", TECHNOVA.toString())).consume();
+        }
+
+        JsonNode body = json.readTree(reset().body());
+
+        assertThat(body.get("warnings")).isEmpty();
+        assertThat(body.get("graphNodesRemoved").asInt()).isEqualTo(fanOut + 1 + 2);
+        try (var session = neo4j.session()) {
+            assertThat(session.run("MATCH (n) RETURN collect(DISTINCT n.organizationId) AS orgs").single().get("orgs").asList())
+                    .containsOnly(TECHNOVA.toString(), SEEDED.toString());
+            assertThat(session.run("MATCH (n {organizationId:$keep, code:'KEEP'}) RETURN count(n) AS c",
+                    java.util.Map.of("keep", TECHNOVA.toString())).single().get("c").asInt()).isPositive();
+        }
+    }
+
     private HttpResponse<String> reset() throws Exception {
         return HttpClient.newHttpClient().send(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + DemoResetController.PATH))
                 .POST(HttpRequest.BodyPublishers.noBody()).build(), HttpResponse.BodyHandlers.ofString());

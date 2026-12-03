@@ -25,6 +25,7 @@ public class DemoResetStore {
 
     private static final String SCHEMA = "platform";
     private static final int MAX_ORPHAN_PASSES = 50;
+    static final int GRAPH_DELETE_BATCH = 5_000;
 
     private final JdbcTemplate jdbc;
     private final TransactionTemplate transactions;
@@ -77,12 +78,28 @@ public class DemoResetStore {
 
     public int resetGraph(Set<String> remainingOrganizations) {
         if (neo4j == null) return 0;
+        var keep = Values.parameters("keep", List.copyOf(remainingOrganizations), "batch", GRAPH_DELETE_BATCH);
+        // Bounded batches, each in its own transaction, so large tenants (and supernodes) stay under the transaction memory limit.
         try (var session = neo4j.session()) {
-            return session.executeWrite(tx -> tx.run("""
+            deleteInBatches(session, """
+                    MATCH (n)-[r]-() WHERE n.organizationId IS NOT NULL AND NOT n.organizationId IN $keep
+                    WITH DISTINCT r LIMIT $batch DELETE r RETURN count(*) AS deleted
+                    """, keep);
+            return deleteInBatches(session, """
                     MATCH (n) WHERE n.organizationId IS NOT NULL AND NOT n.organizationId IN $keep
-                    DETACH DELETE n RETURN count(*) AS deleted
-                    """, Values.parameters("keep", List.copyOf(remainingOrganizations))).single().get("deleted").asInt());
+                    WITH n LIMIT $batch DETACH DELETE n RETURN count(*) AS deleted
+                    """, keep);
         }
+    }
+
+    private static int deleteInBatches(org.neo4j.driver.Session session, String cypher, org.neo4j.driver.Value parameters) {
+        int total = 0;
+        int deleted;
+        do {
+            deleted = session.executeWrite(tx -> tx.run(cypher, parameters).single().get("deleted").asInt());
+            total += deleted;
+        } while (deleted > 0);
+        return total;
     }
 
     public int resetFiles(Set<String> remainingOrganizations) throws Exception {

@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Profile;
@@ -18,7 +19,8 @@ import java.util.Map;
 
 /**
  * Idempotent automatic seed bootstrap for Research Question 2 (Graph Latency Benchmark).
- * Runs at application startup during deployment or local dev, provisioning 1k, 5k, and 10k
+ * Runs at application startup only when {@code rq2-benchmark.seed-enabled=true} (local dev; never
+ * production/deployment, where the ~650k benchmark relationships pollute the main graph), provisioning 1k, 5k, and 10k
  * isolated multi-layer benchmark subgraphs in Neo4j covering all 8 catalog node labels
  * (Department, JobPosition, TargetRole, Level, Competency, MicroSkill, LearningModule, Certificate)
  * and all 9 relationship types without affecting real business entities.
@@ -26,6 +28,7 @@ import java.util.Map;
 @Component
 @Profile("!migrate")
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
+@ConditionalOnProperty(name = "rq2-benchmark.seed-enabled", havingValue = "true")
 @Order(Ordered.LOWEST_PRECEDENCE)
 public class Rq2BenchmarkSeedBootstrap implements ApplicationRunner {
 
