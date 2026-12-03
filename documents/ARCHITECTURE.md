@@ -1,5 +1,9 @@
 # Current Project Architecture
 
+## Local demo pathway completion — 2026-12-04
+
+The allowlisted workspace demo completion action now starts durable work in the existing PostgreSQL outbox/job queue. A server scheduler advances the ordinary learning/assessment lifecycle, independently of browser polling, with owner-scoped status reads, live Employee authorization, serialized starts and fenced transactional ticks. No schema migration or dependency was added. [API, persistence and worker contract](technical/Pathway%20demo%20background%20completion.md) · [Local verification and deferred deploy checklist](testing/system/REQ-008-F01-demo-background-20261204.md).
+
 ## Baseline/pathway rule-flow update — 2026-11-18
 
 Current learning uses one Baseline configuration per organization and Role, shared Skill Assessment settings and retained question papers. Baseline assesses target Skills through the required level, including certificate-mode Skills. Assessment history and retake allowance are shared by Employee, Skill, knowledge level and version. Certificate publication, learner evidence review and automatic pathway supplementation have separate responsibilities.

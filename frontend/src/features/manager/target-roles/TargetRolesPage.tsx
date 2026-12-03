@@ -1198,6 +1198,7 @@ export function TargetRolesPage() {
 
   React.useEffect(() => {
     if (!roleToUnpublish) {
+      // oxlint-disable-next-line react/set-state-in-effect -- Clear the external active-learner request state when the dialog closes.
       setUnpublishActiveLearnerCount(null)
       setIsCheckingUnpublishLearners(false)
       return

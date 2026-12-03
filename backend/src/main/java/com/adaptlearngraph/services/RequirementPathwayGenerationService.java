@@ -69,13 +69,36 @@ public final class RequirementPathwayGenerationService {
     }
     public static Plan initialPlan(UUID request,RequirementPathwayAdmissionService.Input input) {
         var steps=new ArrayList<Step>();
-        for(var requirement:input.required())steps.add(step(request,requirement,Kind.REQUIRED,null,input.catalog(),null));
+        // Admission lists target levels before lower diagnostic gaps. Present each Skill from low to high,
+        // retaining the original relative order of independent Skills rather than ranking them.
+        var bySkill=new LinkedHashMap<String,List<Requirement>>();
+        for(var requirement:input.required())bySkill.computeIfAbsent(requirement.skillId(),key->new ArrayList<>()).add(requirement);
+        for(var requirements:bySkill.values())for(var requirement:requirements.stream().sorted(Comparator.comparing(Requirement::knowledgeLevel)).toList())
+            steps.add(step(request,requirement,Kind.REQUIRED,null,input.catalog(),null));
         for(var carried:input.parallel()) {
             var next=step(request,carried.requirement(),Kind.PARALLEL_SUPPLEMENT,carried.bypassId(),input.catalog(),input.official().get(carried.requirement().proofKey()));
             if(next.state()==State.NEEDS_EXPERT_ACTION)continue; // The retained gap stays on the profile until real provision exists.
             steps.add(new Step(next.id(),next.requirement(),next.kind(),next.sourceBypassId(),next.state(),next.reason(),next.fulfilledEvidenceId(),next.options(),next.certificate(),carried.assessedSources()));
         }
-        return new Plan(steps,List.of());
+        return new Plan(steps,initialDependencies(request,input));
+    }
+    /** Chain only diagnosed missing levels of the same Skill/version; never expand graph prerequisites. */
+    public static List<Dependency> initialDependencies(UUID request,RequirementPathwayAdmissionService.Input input) {
+        var requirements=input.required().stream().sorted(Comparator.comparing(Requirement::skillId)
+                .thenComparing(requirement->Objects.toString(requirement.skillVersion(),""))
+                .thenComparing(Requirement::knowledgeLevel)).toList();
+        var dependencies=new ArrayList<Dependency>();
+        for(int i=1;i<requirements.size();i++) {
+            var lower=requirements.get(i-1);var higher=requirements.get(i);
+            if(!lower.skillId().equals(higher.skillId()) || !Objects.equals(lower.skillVersion(),higher.skillVersion()))continue;
+            var baseline=input.baseline();
+            if(baseline==null || !Boolean.FALSE.equals(baseline.passed().get(lower.key()))
+                    || !Boolean.FALSE.equals(baseline.passed().get(higher.key())) || baseline.groupIds().get(lower.key())==null)
+                throw new Failure(503,"BASELINE_DEPENDENCY_SOURCE_REQUIRED");
+            dependencies.add(new Dependency(RequirementPathway.stepId(request,lower,Kind.REQUIRED,null),
+                    RequirementPathway.stepId(request,higher,Kind.REQUIRED,null),baseline.attemptId(),baseline.groupIds().get(lower.key())));
+        }
+        return List.copyOf(dependencies);
     }
     public static Step step(UUID request,Requirement requirement,Kind kind,UUID bypass,RulePathwayCatalog.Snapshot catalog,UUID official) {
         var options=requirement.provision()==Provision.MODULE_ONLY?catalog.options().getOrDefault(requirement.key(),List.of()).stream().filter(option->option.matches(requirement)).toList():List.<Option>of();

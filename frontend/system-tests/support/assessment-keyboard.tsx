@@ -16,6 +16,7 @@ export function AssessmentKeyboardFixture() {
     observedAt: '2026-11-18T00:00:00Z', finishedAt: null, finishReason: null, previousAttemptId: null,
     expired: false, maxQuestions: 2, answeredCount: 0, groups: [], results: [],
     items: [1, 2].map(position => ({ position, itemVersionId: `fixture-item-${position}`, groupId: 'fixture-group',
+      mandatory: params.get('mandatory') === '1',
       prompt: `Question fixture ${position}`, selectedOptionId: null,
       options: ['a', 'b', 'c', 'd'].map(id => ({ id, text: `Option ${id}` })) })),
   }))

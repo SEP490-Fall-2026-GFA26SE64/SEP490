@@ -142,8 +142,8 @@ export class EvidenceRecorder {
     return this.page.evaluate(value => (window as unknown as OverlayWindow).evidence.step(value), text)
   }
 
-  async intro(feature: string, cases: EvidenceCase[]) {
-    await this.card('Test evidence · TC-WF01', feature,
+  async intro(feature: string, cases: EvidenceCase[], workflow = 'TC-WF01') {
+    await this.card(`Test evidence · ${workflow}`, feature,
       [['FUNCTIONAL TEST CASES IN THIS VIDEO', cases.map(c => `${c.id} — ${c.title}`)]], '#0F172A')
     await this.page.waitForTimeout(this.pause * 1.5)
     await this.hideCard()

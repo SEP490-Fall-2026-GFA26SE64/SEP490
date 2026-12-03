@@ -1,5 +1,13 @@
 # Organization-rule assessment and pathway — current source contract
 
+## Initial same-Skill level dependencies — 2026-12-03
+
+New requirement pathways chain the missing knowledge levels established by the selected Baseline, within the same Skill and Skill version. Missing F/I/A creates F → I → A; subsets chain only the missing levels. Required steps are presented low-to-high within each Skill, retaining the encounter order of independent Skills. Passed levels are not recreated as prerequisite steps, and this does not expand unassessed cross-Skill prerequisites or rank modules.
+
+`RequirementPathwayAdmissionService.Baseline.groupIds` retains actual TARGET group IDs in the internal immutable planning snapshot. `RequirementPathwayGenerationService.initialDependencies` attaches each initial edge to the real Baseline attempt and lower-level group. Existing dependency UUID fields and PostgreSQL projections are unchanged; no DDL or historical backfill is introduced. `RequirementPathwayValidationService` checks these edges against the frozen input and rejects missing/replaced initial dependencies, while later Skill Assessment edges retain their existing source validation.
+
+Existing access guards and Employee lock fields enforce the new edges; review treats dependency-bound positions as fixed. Previously started authentic content keeps its existing read access. Recalculation keeps initial edges and deduplicates dependency pairs. This is a new-pathway development slice; verification and remaining gates are recorded in [the dedicated evidence](../testing/integration/REQ-042-F01-initial-level-order-2026-12-03.md).
+
 > Current source separates Skill Assessment configuration by Role. The unchanged Expert editor activates common settings for currently assigned Roles; a shared Skill uses its learning Role's configuration. Attempt history, used attempts and waiting periods still share the same Employee + Skill + knowledge level + Skill version across Roles and modules. Configuration isolation is implemented; full attempt isolation by Role is not. Existing papers retain their original settings. Runtime behavior has not been verified.
 
 Source checkpoint: 2026-11-07, `61d334c307e0a6a604c13b9d265f3e9d3749722c`, branch `Generate-Initial-Adaptive-Pathway-v3`. Confirmed decisions and the later configuration-scope decisions define intended behavior. The observations below describe checked-in implementation; they do not establish applied DB state, runtime acceptance or new business approval. The Docker Linux engine was unavailable during this read-only review; no service was started and no migration/seed was applied.

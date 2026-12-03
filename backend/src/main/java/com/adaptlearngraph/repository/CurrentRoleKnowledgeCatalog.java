@@ -143,7 +143,8 @@ public final class CurrentRoleKnowledgeCatalog implements Contexts {
     @Override public void assertCurrent(RoleBaselineFlow.Actor actor,Context context) {
         try {
             var command=json.treeToValue(json.readTree(context.snapshot()).get("start"),Start.class);
-            if(!resolve(actor,command).snapshot().equals(context.snapshot()))throw new Failure(409,"ASSESSMENT_CONTEXT_CHANGED");
+            // JSONB may reorder object fields. Compare complete values, preserving array order and every guard.
+            if(!json.readTree(resolve(actor,command).snapshot()).equals(json.readTree(context.snapshot())))throw new Failure(409,"ASSESSMENT_CONTEXT_CHANGED");
         }catch(java.io.IOException invalid){throw new Failure(503,"CONTEXT_INTEGRITY_FAILURE");}
     }
     private void requireFoundations(RoleBaselineFlow.Actor actor,Definition main) {

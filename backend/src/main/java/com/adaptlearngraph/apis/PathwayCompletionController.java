@@ -12,10 +12,12 @@ import java.util.*;
 @ConditionalOnProperty(name="assessment.baseline.workspace.enabled",havingValue="true")
 @RequestMapping("/api/v1/employee/pathways")
 public final class PathwayCompletionController {
-    private final PathwayCompletionService completion;
-    public PathwayCompletionController(PathwayCompletionService completion){this.completion=completion;}
+    private final PathwayCompletionJobs completion;
+    public PathwayCompletionController(PathwayCompletionJobs completion){this.completion=completion;}
     @PostMapping("/{id}/complete-remaining")
-    public ResponseEntity<?> advance(@PathVariable UUID id){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(completion.advance(id));}
+    public ResponseEntity<?> start(@PathVariable UUID id){return ResponseEntity.accepted().cacheControl(CacheControl.noStore()).body(completion.start(id));}
+    @GetMapping("/{id}/complete-remaining")
+    public ResponseEntity<?> status(@PathVariable UUID id){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(completion.status(id));}
     @ExceptionHandler(AssessmentPolicyService.Failure.class)
     ResponseEntity<?> failure(AssessmentPolicyService.Failure f){return ResponseEntity.status(f.status).body(Map.of("code",f.code));}
     @ExceptionHandler(com.adaptlearngraph.exception.InitialPathwayFailure.class)

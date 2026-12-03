@@ -21,15 +21,21 @@ public final class PathwayCompletionService {
         this.identity=identity;this.members=members;this.pathways=pathways;this.content=content;this.attempts=attempts;
     }
     private boolean allowed(RoleBaselineFlow.Actor actor){return members.autoFillEmployee(actor.organizationId(),actor.learnerId());}
-    private void authorize(){if(!allowed(identity.requireEmployee()))throw new AssessmentPolicyService.Failure(403,"FORBIDDEN");}
+    public void authorize(){if(!allowed(identity.requireEmployee()))throw new AssessmentPolicyService.Failure(403,"FORBIDDEN");}
     public record Progress(String phase,String detail) {}
-    /** Bounded tick: retries discover saved progress; no completion flags, results or evidence are fabricated. */
-    public Progress advance(UUID id) {
+    public RequirementPathwayView.View requirePathway(UUID id) {
         authorize();
         var path=pathways.current().filter(p->p.requestId().equals(id) && !p.archived())
                 .orElseThrow(()->new AssessmentPolicyService.Failure(409,"PATHWAY_NOT_CURRENT"));
+        if(path.timing()==null || !"COMPLETED".equals(path.timing().state())) {
+            if(!"APPROVED".equals(path.reviewStatus()))throw new AssessmentPolicyService.Failure(409,"PATHWAY_NOT_APPROVED");
+        }
+        return path;
+    }
+    /** Bounded tick: retries discover saved progress; no completion flags, results or evidence are fabricated. */
+    public Progress advance(UUID id) {
+        var path=requirePathway(id);
         if(path.timing()!=null && "COMPLETED".equals(path.timing().state()))return ok("COMPLETED","");
-        if(!"APPROVED".equals(path.reviewStatus()))throw new AssessmentPolicyService.Failure(409,"PATHWAY_NOT_APPROVED");
         var missing=path.steps().stream().filter(s->s.kind()==com.adaptlearngraph.entities.domain.RequirementPathway.Kind.REQUIRED
                 && !Set.of("FULFILLED","ASSESSED_SATISFIED","BYPASSED").contains(s.state().name())).toList();
         if(missing.isEmpty())return ok("FINALIZING","");
