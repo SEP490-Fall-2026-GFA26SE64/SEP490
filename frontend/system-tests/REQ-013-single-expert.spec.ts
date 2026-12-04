@@ -80,7 +80,7 @@ test('one responsible Expert manages a module; another can only view its creator
     for (const name of ['Submit for review', 'Delete draft', 'Request archive']) await expect(card.getByRole('button', { name, exact: true })).toHaveCount(0)
     await card.getByRole('button', { name: 'Details & history', exact: true }).click()
     const history = page.getByRole('dialog', { name: 'Module details' })
-    await expect(history.getByText('Created by / Responsible Expert: Dev DOMAIN_EXPERT', { exact: false })).toBeVisible()
+    await expect(history.getByText('Responsible Expert: Dev DOMAIN_EXPERT', { exact: false })).toBeVisible()
     await expect(history.getByText('Decision by: Dev LD_MANAGER', { exact: false })).toBeVisible()
     await expect(history.getByText('Edited by: Dev DOMAIN_EXPERT', { exact: false }).first()).toBeVisible()
     await history.getByRole('button', { name: 'Close dialog' }).click()

@@ -68,7 +68,7 @@ describe('REQ-013 module workspace', () => {
     for (const label of ['Lesson 1: Introduction', 'Lesson 2: Practice video', 'Lesson 3: Summary']) expect(within(dialog).getByRole('region', { name: label })).toBeTruthy()
     expect(within(dialog).queryByText('Preview this content version')).toBeNull()
     fireEvent.click(within(dialog).getByRole('tab', { name: 'Module information' }))
-    expect(within(dialog).getByText(/Responsible person: expert-a/)).toBeTruthy()
+    expect(within(dialog).getByText(/Responsible Expert: expert-a/)).toBeTruthy()
     fireEvent.click(within(dialog).getByRole('tab', { name: 'View as learner' }))
     expect(await within(dialog).findByText('First review body')).toBeTruthy()
     fireEvent.click(within(dialog).getByRole('button', { name: 'Next lesson' }))

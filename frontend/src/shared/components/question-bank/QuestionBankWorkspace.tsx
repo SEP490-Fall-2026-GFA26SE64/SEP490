@@ -37,6 +37,9 @@ import { Pagination } from '../ui/Pagination'
 import { Select } from '../ui/Select'
 import { QuestionImportUpload, type ImportFileInfo } from './QuestionImportPanels'
 import { StatCard } from '../ui/StatCard'
+import { StatusBadge } from '../ui/StatusBadge'
+import { BatchReviewDialog } from '../review/BatchReviewDialog'
+import { statusTone } from '../ui/StatusBadge.helpers'
 
 const fieldClass = 'w-full rounded-lg border border-border bg-background px-3 py-2 text-[length:var(--text-body-sm)] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
 const emptyContent = (): BankContent => ({ prompt: '', options: ['', '', '', ''], correctAnswer: null, skillId: '', skillName: null, knowledgeLevel: null, mandatory: false, explanation: '' })
@@ -136,7 +139,8 @@ function OwnedQuestionBankWorkspace() {
   const [approvalFeedback, setApprovalFeedback] = useState<{ issues: { id: string; code: string; reason: string }[]; serverError: string | null } | null>(null)
   const [batchReviewOpen, setBatchReviewOpen] = useState(false), [batchReviewIds, setBatchReviewIds] = useState<string[]>([])
   const [batchSkillFilter, setBatchSkillFilter] = useState('all'), [batchOwnerFilter, setBatchOwnerFilter] = useState('all'), [batchLevelFilter, setBatchLevelFilter] = useState('all')
-  const [batchCompactView, setBatchCompactView] = useState(true), [expandedBatchIds, setExpandedBatchIds] = useState<string[]>([]), [batchPage, setBatchPage] = useState(1)
+  const [batchViewedIds, setBatchViewedIds] = useState<ReadonlySet<string>>(() => new Set()), [batchSearch, setBatchSearch] = useState('')
+  const markBatchViewed = useCallback((id: string) => setBatchViewedIds(prev => prev.has(id) ? prev : new Set(prev).add(id)), [])
   const lock = useRef(false), loadEpoch = useRef(0)
   const load = useCallback(async (signal?: AbortSignal) => {
     const epoch = ++loadEpoch.current
@@ -173,7 +177,7 @@ function OwnedQuestionBankWorkspace() {
   const detailQ = questions.find(q => q.id === detail), detailV = detailQ && (detailQ.versions.find(v => v.id === versionId) ?? current(detailQ))
   const person = (id: string | null) => id ? session?.people.find(p => p.id === id)?.name ?? (seedPublishers.has(id) ? copy('System Curriculum', 'Hệ thống đào tạo') : id === session?.actor.id ? copy('You', 'Bạn') : copy('Person unavailable', 'Chưa có thông tin người dùng')) : '–'
   const date = (value: string | null) => value && Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleString(vi ? 'vi-VN' : 'en-GB') : '–'
-  const stateName = (v: BankVersion) => v.state === 'DRAFT' ? copy('Draft', 'Bản nháp') : v.state === 'SUBMITTED' ? copy('Pending review', 'Chờ duyệt') : copy('Published', 'Đã xuất bản')
+  const stateName = (v: BankVersion) => v.state === 'DRAFT' ? copy('Draft', 'Bản nháp') : v.state === 'SUBMITTED' ? copy('Pending review', 'Chờ duyệt') : copy('Published', 'Đã phát hành')
   const knowledgeLevel = (value: string | null) => ({ FOUNDATION: copy('Foundation', 'Nền tảng'), INTERMEDIATE: copy('Intermediate', 'Trung cấp'), ADVANCED: copy('Advanced', 'Nâng cao') })[value ?? ''] ?? copy('Unclassified', 'Chưa phân loại')
   const own = (q: BankQuestion) => session?.actor.role === 'DOMAIN_EXPERT' && q.owner === session.actor.id
   const edit = (q?: BankQuestion) => { setEditorShowErrors(false); setEditor(q ? { id: q.id, revision: q.revision, code: q.code, content: { ...current(q).content, options: [...current(q).content.options] }, acknowledged: false } : { id: null, revision: null, code: '', content: emptyContent(), acknowledged: false }); setError('') }
@@ -302,12 +306,12 @@ function OwnedQuestionBankWorkspace() {
           <FormField label={copy('Search', 'Tìm kiếm')}><Input className="h-8 text-xs bg-card" aria-label={copy('Search questions', 'Tìm câu hỏi')} leftIcon={<Search className="size-3.5" />} placeholder={copy('Search questions…', 'Tìm câu hỏi…')} value={search} onChange={e => { setSearch(e.target.value); setPage(1) }} /></FormField>
           <FormField label="MicroSkill"><Combobox size="sm" clearable={false} aria-label={copy('Filter skill', 'Lọc kỹ năng')} value={skill} onChange={value => { setSkill(value); setPage(1) }} options={[{ value: 'all', label: copy('All skills', 'Tất cả kỹ năng') }, ...session.skills.map(s => ({ value: s.id, label: s.name }))]} placeholder={copy('All skills', 'Tất cả kỹ năng')} searchPlaceholder={copy('Search skill…', 'Tìm kỹ năng…')} emptyMessage={copy('No matching skill.', 'Không tìm thấy kỹ năng.')} /></FormField>
           <FormField label={copy('Knowledge level', 'Mức kiến thức')}><Select size="sm" aria-label={copy('Filter knowledge level', 'Lọc mức kiến thức')} value={levelFilter} onChange={value => { setLevelFilter(value); setPage(1) }} options={[{ value: 'all', label: copy('All knowledge levels', 'Tất cả mức kiến thức') }, ...['FOUNDATION', 'INTERMEDIATE', 'ADVANCED', 'UNCLASSIFIED'].map(value => ({ value, label: knowledgeLevel(value === 'UNCLASSIFIED' ? null : value) }))]} /></FormField>
-          <FormField label={copy('Status', 'Trạng thái')}><Select size="sm" aria-label={copy('Filter status', 'Lọc trạng thái')} value={status} onChange={value => { setStatus(value); setPage(1) }} options={[{ value: 'all', label: copy('All states', 'Tất cả trạng thái') }, ...['DRAFT', 'SUBMITTED', 'PUBLISHED', 'RETIRED'].map(s => ({ value: s, label: s === 'RETIRED' ? copy('Retired', 'Ngừng sử dụng') : s === 'DRAFT' ? copy('Draft', 'Bản nháp') : s === 'SUBMITTED' ? copy('Pending review', 'Chờ duyệt') : copy('Published', 'Đã xuất bản') }))]} /></FormField>
+          <FormField label={copy('Status', 'Trạng thái')}><Select size="sm" aria-label={copy('Filter status', 'Lọc trạng thái')} value={status} onChange={value => { setStatus(value); setPage(1) }} options={[{ value: 'all', label: copy('All states', 'Tất cả trạng thái') }, ...['DRAFT', 'SUBMITTED', 'PUBLISHED', 'RETIRED'].map(s => ({ value: s, label: s === 'RETIRED' ? copy('Retired', 'Ngừng sử dụng') : s === 'DRAFT' ? copy('Draft', 'Bản nháp') : s === 'SUBMITTED' ? copy('Pending review', 'Chờ duyệt') : copy('Published', 'Đã phát hành') }))]} /></FormField>
           <FormField label={copy('Responsible Expert', 'Expert phụ trách')}><Combobox size="sm" clearable={false} aria-label={copy('Filter responsible Expert', 'Lọc người phụ trách')} value={owner} onChange={value => { setOwner(value); setPage(1) }} options={[{ value: 'all', label: copy('All Experts', 'Tất cả Expert') }, { value: 'unassigned', label: copy('Unassigned', 'Chưa phân công') }, ...session.experts.map(s => ({ value: s.id, label: s.name }))]} placeholder={copy('All Experts', 'Tất cả Expert')} searchPlaceholder={copy('Search Expert…', 'Tìm Expert…')} emptyMessage={copy('No matching Expert.', 'Không tìm thấy Expert.')} /></FormField>
         </div>
         {manager && pendingQuestions.length > 0 && (
           <div className="shrink-0 pb-0.5">
-            <Button size="sm" variant="outline" className="h-8 gap-1.5 border-warning/50 bg-warning/10 text-warning hover:bg-warning/20 font-medium" disabled={busy} onClick={() => { setBatchReviewIds(pendingQuestions.map(q => q.id)); setBatchReviewOpen(true) }}>
+            <Button size="sm" variant="outline" className="h-8 gap-1.5 border-warning/50 bg-warning/10 text-warning hover:bg-warning/20 font-medium" disabled={busy} onClick={() => { setBatchReviewIds(pendingQuestions.map(q => q.id)); setBatchViewedIds(new Set()); setBatchSearch(''); setBatchReviewOpen(true) }}>
               <CheckCheck className="size-4" aria-hidden="true" />
               {copy('Batch review', 'Duyệt hàng loạt')} ({pendingQuestions.length})
             </Button>
@@ -344,7 +348,7 @@ function OwnedQuestionBankWorkspace() {
             <dl className="grid grid-cols-2 gap-x-5 gap-y-3 text-sm">
               <div className="col-span-2"><dt className="text-xs text-muted-foreground">{copy('Question ID', 'Mã câu hỏi')}</dt><dd><QuestionId code={detailQ.code} compact vi={vi} /></dd></div>
               <div><dt className="mb-1 text-xs text-muted-foreground">{detailV.id === current(detailQ).id ? copy('Current version', 'Phiên bản hiện tại') : copy('Historical version', 'Phiên bản lịch sử')}</dt><dd className="font-medium">v{detailV.number}</dd></div>
-              <div><dt className="mb-1 text-xs text-muted-foreground">{copy('Status', 'Trạng thái')}</dt><dd>{detailQ.retired ? <Badge variant="outline" className="border-muted-foreground/40 text-muted-foreground font-bold">RETIRED</Badge> : detailV.state === 'PUBLISHED' ? <Badge variant="success">PUBLISHED</Badge> : detailV.state === 'SUBMITTED' ? <Badge variant="primary" className="bg-sky-500/10 text-sky-600 border-sky-500/20 font-bold dark:text-sky-400">SUBMITTED</Badge> : <Badge variant="warning">DRAFT</Badge>}</dd></div>
+              <div><dt className="mb-1 text-xs text-muted-foreground">{copy('Status', 'Trạng thái')}</dt><dd><StatusBadge tone={detailQ.retired ? 'archived' : statusTone(detailV.state)}>{detailQ.retired ? copy('Retired', 'Ngừng sử dụng') : stateName(detailV)}</StatusBadge></dd></div>
               <div><dt className="mb-1 text-xs text-muted-foreground">MicroSkill</dt><dd className="break-words font-medium">{detailV.content.skillName || session?.skills.find(skill => skill.id === detailV.content.skillId)?.name || copy('Skill unavailable', 'Chưa có tên kỹ năng')}</dd></div>
               <div><dt className="mb-1 text-xs text-muted-foreground">{copy('Knowledge level', 'Mức kiến thức')}</dt><dd className="break-words font-medium">{knowledgeLevel(detailV.content.knowledgeLevel)}</dd></div>
             </dl>
@@ -416,89 +420,97 @@ function OwnedQuestionBankWorkspace() {
       </div></DialogBody>
       <DialogFooter><Button variant="outline" onClick={() => setApprovalFeedback(null)}>{copy('Back to list', 'Quay lại danh sách')}</Button>{approvalFeedback?.issues.some(issue => questions.some(q => q.id === issue.id)) && <Button onClick={() => { const q = questions.find(q => q.id === approvalFeedback.issues[0].id); setApprovalFeedback(null); if (q) openDetail(q) }}>{copy('Open first question', 'Mở câu hỏi đầu tiên')}</Button>}{approvalFeedback?.serverError && <Button onClick={() => { setApprovalFeedback(null); refresh() }}>{copy('Reload latest data', 'Tải lại dữ liệu mới nhất')}</Button>}</DialogFooter>
     </Dialog>
-    <Dialog open={batchReviewOpen} onOpenChange={open => { if (!open && !busy) setBatchReviewOpen(false) }} size="wide" className="w-[96vw] max-w-5xl max-h-[90dvh]" closeLabel={copy('Close', 'Đóng')}>
-      {(() => {
-        const batchFiltered = pendingQuestions.filter(q => {
-          const v = current(q)
-          if (batchSkillFilter !== 'all' && v.content.skillId !== batchSkillFilter) return false
-          if (batchOwnerFilter !== 'all' && q.owner !== batchOwnerFilter) return false
-          if (batchLevelFilter !== 'all' && (v.content.knowledgeLevel ?? 'UNCLASSIFIED') !== batchLevelFilter) return false
-          return true
-        })
-        const batchPageSize = 25
-        const batchTotalPages = Math.max(1, Math.ceil(batchFiltered.length / batchPageSize))
-        const activeBatchPage = Math.min(batchPage, batchTotalPages)
-        const batchVisible = batchFiltered.slice((activeBatchPage - 1) * batchPageSize, activeBatchPage * batchPageSize)
-        const selectedVisible = batchFiltered.filter(q => batchReviewIds.includes(q.id))
-        const batchOwners = Array.from(new Set(pendingQuestions.map(q => q.owner).filter(Boolean))) as string[]
-        const batchSkills = Array.from(new Set(pendingQuestions.map(q => current(q).content.skillId).filter(Boolean)))
-        return <>
-          <DialogHeader>
-            <DialogTitle className="text-[length:var(--text-card)] font-semibold">{copy('Batch review & approve', 'Rà soát & duyệt hàng loạt')}</DialogTitle>
-            <DialogDescription>{copy('Filter by skill, expert, or level, review items in compact or full view, then approve the selected questions in one step.', 'Lọc theo kỹ năng, chuyên gia hoặc mức độ, xem nhanh dạng rút gọn hoặc chi tiết rồi phê duyệt hàng loạt trong một bước.')}</DialogDescription>
-          </DialogHeader>
-          <DialogBody className="space-y-3 py-4">
-            <div className="grid gap-2 sm:grid-cols-3">
-              <select aria-label={copy('Filter batch by skill', 'Lọc lô theo kỹ năng')} className="h-8 rounded-md border border-border bg-card px-2 text-xs" value={batchSkillFilter} disabled={busy} onChange={e => { setBatchSkillFilter(e.target.value); setBatchPage(1) }}>
-                <option value="all">{copy('All skills', 'Tất cả kỹ năng')}</option>
-                {batchSkills.map(id => <option key={id} value={id}>{session?.skills.find(s => s.id === id)?.name ?? id}</option>)}
-              </select>
-              <select aria-label={copy('Filter batch by expert', 'Lọc lô theo chuyên gia')} className="h-8 rounded-md border border-border bg-card px-2 text-xs" value={batchOwnerFilter} disabled={busy} onChange={e => { setBatchOwnerFilter(e.target.value); setBatchPage(1) }}>
-                <option value="all">{copy('All Experts', 'Tất cả Expert')}</option>
-                {batchOwners.map(id => <option key={id} value={id}>{person(id)}</option>)}
-              </select>
-              <select aria-label={copy('Filter batch by knowledge level', 'Lọc lô theo mức kiến thức')} className="h-8 rounded-md border border-border bg-card px-2 text-xs" value={batchLevelFilter} disabled={busy} onChange={e => { setBatchLevelFilter(e.target.value); setBatchPage(1) }}>
-                <option value="all">{copy('All levels', 'Tất cả mức độ')}</option>
-                {['FOUNDATION', 'INTERMEDIATE', 'ADVANCED', 'UNCLASSIFIED'].map(lvl => <option key={lvl} value={lvl}>{knowledgeLevel(lvl === 'UNCLASSIFIED' ? null : lvl)}</option>)}
-              </select>
+    {batchReviewOpen && session && (() => {
+      const batchQuery = batchSearch.trim().toLocaleLowerCase()
+      const batchFiltered = pendingQuestions.filter(q => {
+        const v = current(q)
+        if (batchSkillFilter !== 'all' && v.content.skillId !== batchSkillFilter) return false
+        if (batchOwnerFilter !== 'all' && q.owner !== batchOwnerFilter) return false
+        if (batchLevelFilter !== 'all' && (v.content.knowledgeLevel ?? 'UNCLASSIFIED') !== batchLevelFilter) return false
+        if (batchQuery && !`${q.code} ${v.content.prompt}`.toLocaleLowerCase().includes(batchQuery)) return false
+        return true
+      })
+      const skillName = (q: BankQuestion) => current(q).content.skillName || session.skills.find(s => s.id === current(q).content.skillId)?.name || current(q).content.skillId || copy('No skill', 'Chưa có kỹ năng')
+      batchFiltered.sort((a, b) => skillName(a).localeCompare(skillName(b), language) || a.code.localeCompare(b.code))
+      const batchOwners = Array.from(new Set(pendingQuestions.map(q => q.owner).filter(Boolean))) as string[]
+      const batchSkills = Array.from(new Set(pendingQuestions.map(q => current(q).content.skillId).filter(Boolean)))
+      const approveOne = (q: BankQuestion) => void run(async () => {
+        setBank(await bankRequest<BankView>('/approve', { questions: [{ id: q.id, expectedRevision: q.revision, action: 'APPROVE' }], markReviewed: true }))
+        setBatchReviewIds(prev => prev.filter(id => id !== q.id))
+        setMessage(copy('Question approved and published.', 'Đã duyệt và phát hành câu hỏi.'))
+      })
+      const filtersActive = batchSearch || batchSkillFilter !== 'all' || batchOwnerFilter !== 'all' || batchLevelFilter !== 'all'
+      return <BatchReviewDialog<BankQuestion>
+        open
+        onOpenChange={open => { if (!open) setBatchReviewOpen(false) }}
+        title={copy('Batch approve questions', 'Duyệt hàng loạt câu hỏi')}
+        description={copy('Open each question in the preview to review it. Approving with unopened questions selected asks for confirmation.', 'Mở từng câu hỏi ở khung xem trước để duyệt. Nếu còn câu chưa mở xem, hệ thống sẽ hỏi xác nhận trước khi duyệt.')}
+        items={batchFiltered}
+        getId={q => q.id}
+        renderRow={q => ({ title: `${q.code} · ${current(q).content.prompt}`, meta: `${knowledgeLevel(current(q).content.knowledgeLevel)} · ${person(q.owner)}` })}
+        groupBy={q => { const label = skillName(q); return { key: label, label } }}
+        renderPreview={q => <div className="space-y-3">
+          <div className="flex flex-wrap items-start justify-between gap-2 border-b border-border pb-3">
+            <div className="min-w-0 space-y-1">
+              <QuestionId code={q.code} vi={vi} />
+              <Text variant="caption" className="text-muted-foreground">{skillName(q)} · {knowledgeLevel(current(q).content.knowledgeLevel)} · {person(q.owner)}</Text>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 px-3 py-2 text-xs">
-              <span>{copy(`${selectedVisible.length} of ${batchFiltered.length} shown selected (${pendingQuestions.length} total pending)`, `Đã chọn ${selectedVisible.length}/${batchFiltered.length} đang lọc (tổng ${pendingQuestions.length} chờ duyệt)`)}</span>
-              <div className="flex flex-wrap gap-2">
-                <Button size="sm" variant="outline" disabled={busy} onClick={() => setBatchCompactView(v => !v)}>{batchCompactView ? copy('Full preview', 'Xem đầy đủ') : copy('Compact list', 'Danh sách rút gọn')}</Button>
-                <Button size="sm" variant="outline" disabled={busy} onClick={() => setBatchReviewIds(prev => Array.from(new Set([...prev, ...batchFiltered.map(q => q.id)])))}>{copy('Select filtered', 'Chọn tất cả đang lọc')}</Button>
-                <Button size="sm" variant="ghost" disabled={busy} onClick={() => setBatchReviewIds(prev => prev.filter(id => !batchFiltered.some(q => q.id === id)))}>{copy('Clear filtered', 'Bỏ chọn đang lọc')}</Button>
-              </div>
+            <div className="flex shrink-0 gap-2">
+              <Button size="sm" variant="outline" disabled={busy} onClick={() => ask(q, 'RETURN')}>{copy('Return with reason', 'Trả lại kèm lý do')}</Button>
+              <Button size="sm" variant="outline" leftIcon={<CheckCircle2 className="size-4 text-success" aria-hidden="true" />} disabled={busy || !q.owner} onClick={() => approveOne(q)}>{copy('Approve this question', 'Duyệt câu này')}</Button>
             </div>
-            {batchVisible.map(q => {
-              const v = current(q)
-              const checked = batchReviewIds.includes(q.id)
-              const expanded = !batchCompactView || expandedBatchIds.includes(q.id)
-              const skillName = v.content.skillName || session?.skills.find(s => s.id === v.content.skillId)?.name || v.content.skillId
-              return <Card key={q.id} className={checked ? 'border-primary/40' : 'opacity-70'}>
-                <CardContent className="space-y-2 p-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <label className="flex items-center gap-2 cursor-pointer font-medium text-sm min-w-0">
-                      <input type="checkbox" checked={checked} disabled={busy} onChange={e => setBatchReviewIds(prev => e.target.checked ? [...prev, q.id] : prev.filter(id => id !== q.id))} />
-                      <QuestionId code={q.code} compact vi={vi} />
-                      {batchCompactView && <span className="truncate text-xs font-normal text-foreground">{v.content.prompt}</span>}
-                    </label>
-                    <div className="flex items-center gap-2">
-                      <Text variant="caption" className="text-muted-foreground">{skillName} · {knowledgeLevel(v.content.knowledgeLevel)} · {person(q.owner)}</Text>
-                      {batchCompactView && <Button size="sm" variant="ghost" className="h-6 px-2 text-xs" onClick={() => setExpandedBatchIds(prev => prev.includes(q.id) ? prev.filter(id => id !== q.id) : [...prev, q.id])}>{expanded ? copy('Hide', 'Thu gọn') : copy('Preview', 'Xem')}</Button>}
-                    </div>
-                  </div>
-                  {expanded && <QuestionContentPreview content={v.content} vi={vi} variant="details" />}
-                </CardContent>
-              </Card>
-            })}
-            {batchTotalPages > 1 && <Pagination currentPage={activeBatchPage} totalPages={batchTotalPages} totalItems={batchFiltered.length} pageSize={batchPageSize} onPageChange={setBatchPage} itemLabel={copy('questions', 'câu hỏi')} locale={vi ? 'vi' : 'en'} />}
-          </DialogBody>
-          <DialogFooter>
-            <Button variant="outline" disabled={busy} onClick={() => setBatchReviewOpen(false)}>{copy('Cancel', 'Huỷ')}</Button>
-            <Button disabled={busy || !selectedVisible.length} onClick={() => void run(async () => {
-              const chosen = batchFiltered.filter(q => batchReviewIds.includes(q.id))
-              if (!chosen.length) return
-              const updated = await bankRequest<BankView>('/approve', { questions: chosen.map(q => ({ id: q.id, expectedRevision: q.revision, action: 'APPROVE' })), markReviewed: true })
-              setBank(updated)
-              setSelected([])
-              setBatchReviewOpen(false)
-              setMessage(copy(`Approved and published ${chosen.length} questions.`, `Đã duyệt và xuất bản ${chosen.length} câu hỏi.`))
-            })}>{busy ? copy('Approving…', 'Đang duyệt…') : `${copy('Confirm reviewed & approve', 'Xác nhận đã rà soát & duyệt')} (${selectedVisible.length})`}</Button>
-          </DialogFooter>
-        </>
-      })()}
-    </Dialog>
+          </div>
+          {!q.owner && <Text variant="caption" className="text-destructive">{copy('Assign a responsible Expert before approval.', 'Cần phân công Expert phụ trách trước khi duyệt.')}</Text>}
+          <QuestionContentPreview content={current(q).content} vi={vi} variant="details" />
+        </div>}
+        selectedIds={batchReviewIds}
+        onSelectedChange={setBatchReviewIds}
+        viewedIds={batchViewedIds}
+        onView={markBatchViewed}
+        busy={busy}
+        filters={<div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <div className="col-span-2 lg:col-span-1"><Input className="h-8 bg-card text-xs" aria-label={copy('Search questions in batch', 'Tìm câu hỏi trong lô duyệt')} leftIcon={<Search className="size-3.5" />} placeholder={copy('Search code or content…', 'Tìm mã hoặc nội dung…')} value={batchSearch} onChange={e => setBatchSearch(e.target.value)} /></div>
+          <Combobox size="sm" clearable={false} aria-label={copy('Filter batch by skill', 'Lọc lô theo kỹ năng')} value={batchSkillFilter} disabled={busy} onChange={setBatchSkillFilter} options={[{ value: 'all', label: copy('All skills', 'Tất cả kỹ năng') }, ...batchSkills.map(id => ({ value: id, label: session.skills.find(s => s.id === id)?.name ?? id }))]} placeholder={copy('All skills', 'Tất cả kỹ năng')} searchPlaceholder={copy('Search skill…', 'Tìm kỹ năng…')} emptyMessage={copy('No matching skill.', 'Không tìm thấy kỹ năng.')} />
+          <Select size="sm" aria-label={copy('Filter batch by expert', 'Lọc lô theo chuyên gia')} value={batchOwnerFilter} disabled={busy} onChange={setBatchOwnerFilter} options={[{ value: 'all', label: copy('All experts', 'Tất cả chuyên gia') }, ...batchOwners.map(id => ({ value: id, label: person(id) }))]} />
+          <div className="col-span-2 flex items-center gap-2 lg:col-span-1">
+            <div className="min-w-0 flex-1"><Select size="sm" aria-label={copy('Filter batch by knowledge level', 'Lọc lô theo mức kiến thức')} value={batchLevelFilter} disabled={busy} onChange={setBatchLevelFilter} options={[{ value: 'all', label: copy('All levels', 'Tất cả mức độ') }, ...['FOUNDATION', 'INTERMEDIATE', 'ADVANCED', 'UNCLASSIFIED'].map(lvl => ({ value: lvl, label: knowledgeLevel(lvl === 'UNCLASSIFIED' ? null : lvl) }))]} /></div>
+            {filtersActive && <Button variant="ghost" size="sm" className="h-8 shrink-0 px-2 text-xs text-muted-foreground" onClick={() => { setBatchSearch(''); setBatchSkillFilter('all'); setBatchOwnerFilter('all'); setBatchLevelFilter('all') }}>{copy('Clear filters', 'Xoá bộ lọc')}</Button>}
+          </div>
+        </div>}
+        alert={error && batchReviewOpen && !action ? <div role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-xs text-destructive">{questionBankMessage(error, vi)}</div> : undefined}
+        approveLabel={busy ? copy('Approving…', 'Đang duyệt…') : copy('Approve', 'Duyệt')} allowUnviewed
+        onApprove={ids => void run(async () => {
+          const chosen = batchFiltered.filter(q => ids.includes(q.id))
+          if (!chosen.length) return
+          const updated = await bankRequest<BankView>('/approve', { questions: chosen.map(q => ({ id: q.id, expectedRevision: q.revision, action: 'APPROVE' })), markReviewed: true })
+          setBank(updated)
+          setSelected([])
+          setBatchReviewIds(prev => prev.filter(id => !ids.includes(id)))
+          if (chosen.length === pendingQuestions.length) setBatchReviewOpen(false)
+          setMessage(copy(`Approved and published ${chosen.length} questions.`, `Đã duyệt và phát hành ${chosen.length} câu hỏi.`))
+        })}
+        labels={{
+          list: copy('Questions awaiting approval', 'Câu hỏi chờ duyệt'),
+          selectAll: copy('Select all shown', 'Chọn tất cả đang hiển thị'),
+          selectGroup: group => copy(`Select all in ${group}`, `Chọn tất cả trong ${group}`),
+          selectItem: title => copy(`Select ${title}`, `Chọn ${title}`),
+          viewed: copy('Reviewed', 'Đã xem'),
+          notViewed: copy('Not reviewed yet', 'Chưa xem'),
+          summary: (selected, viewed) => copy(`${selected} selected · ${viewed}/${selected} reviewed`, `Đã chọn ${selected} · Đã xem ${viewed}/${selected}`),
+          unviewedHint: count => copy(`${count} selected question(s) not opened yet.`, `${count} câu đã chọn chưa mở xem.`),
+          nextUnviewed: copy('Open next unreviewed', 'Mở câu chưa xem tiếp theo'),
+          confirmTitle: copy('Some questions are not reviewed yet', 'Còn câu hỏi chưa xem'),
+          confirmUnviewed: (n, total) => copy(`${n} of ${total} selected question(s) have not been opened. Approving publishes them without review.`, `${n}/${total} câu hỏi đã chọn chưa được mở xem. Nếu duyệt, các câu hỏi này sẽ được phát hành mà chưa qua xem xét.`),
+          confirmAcknowledge: copy('I take responsibility for approving the unopened questions too.', 'Tôi chịu trách nhiệm duyệt cả các câu hỏi chưa mở xem.'),
+          confirmOnlyViewed: (_ready, n) => copy(`${n} selected question(s) have not been opened.`, `${n} câu hỏi đã chọn chưa được mở xem.`),
+          backToReview: copy('Review remaining', 'Xem các câu hỏi còn lại'),
+          emptyPreview: copy('Select a question to preview it.', 'Chọn một câu hỏi để xem trước.'),
+          empty: copy('No pending questions match these filters.', 'Không có câu hỏi chờ duyệt phù hợp bộ lọc.'),
+          loading: copy('Loading…', 'Đang tải…'),
+          cancel: copy('Close', 'Đóng'),
+        }}
+      />
+    })()}
   </div></WorkspaceLayout>
 }
 

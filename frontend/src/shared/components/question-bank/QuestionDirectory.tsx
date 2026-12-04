@@ -4,6 +4,8 @@ import { Eye, ChevronDown, ChevronRight, CornerDownRight } from 'lucide-react'
 import { QuestionId } from './QuestionId'
 import type { BankAudit, BankQuestion, BankSession, BankVersion } from '../../api/questionBankApi'
 import { Badge } from '../ui/Badge'
+import { StatusBadge } from '../ui/StatusBadge'
+import { statusTone } from '../ui/StatusBadge.helpers'
 import { Button } from '../ui/Button'
 import { ResponsibleExpert } from './ResponsibleExpert'
 import { QuestionRowActions } from './QuestionRowActions'
@@ -116,15 +118,7 @@ export function QuestionDirectory({ questions, history, session, selected, onSel
                   </td>
                   <td className="min-w-0 xl:px-3 xl:py-3" data-testid="question-status" title={statusText}>
                     <span className="mb-1 block text-xs text-muted-foreground xl:hidden">{labels[4]}</span>
-                    {q.retired ? (
-                      <Badge variant="outline" className="border-muted-foreground/40 text-muted-foreground font-bold whitespace-normal">RETIRED</Badge>
-                    ) : primaryVersion.state === 'PUBLISHED' ? (
-                      <Badge variant="success" className="whitespace-normal">PUBLISHED</Badge>
-                    ) : primaryVersion.state === 'SUBMITTED' ? (
-                      <Badge variant="primary" className="bg-sky-500/10 text-sky-600 border-sky-500/20 font-bold dark:text-sky-400 whitespace-normal">SUBMITTED</Badge>
-                    ) : (
-                      <Badge variant="warning" className="whitespace-normal">DRAFT</Badge>
-                    )}
+                    <StatusBadge tone={q.retired ? 'archived' : statusTone(primaryVersion.state)}>{statusText}</StatusBadge>
                     {q.request && <span title={copy('Availability request pending', 'Chờ duyệt yêu cầu sử dụng')} className="ml-2 inline-block size-2 rounded-full bg-warning" />}
                   </td>
                   <td className="min-w-0 break-words text-xs text-muted-foreground xl:px-3 xl:py-3" title={copy('Latest recorded content or activity change', 'Thay đổi nội dung hoặc hoạt động được ghi nhận gần nhất')}>
@@ -208,13 +202,7 @@ export function QuestionDirectory({ questions, history, session, selected, onSel
                       </td>
                       <td className="min-w-0 xl:px-3 xl:py-3" data-testid="question-child-status">
                         <span className="mb-1 block text-xs text-muted-foreground xl:hidden">{labels[4]}</span>
-                        {childV.state === 'PUBLISHED' ? (
-                          <Badge variant="success" className="whitespace-normal">PUBLISHED</Badge>
-                        ) : childV.state === 'SUBMITTED' ? (
-                          <Badge variant="primary" className="bg-sky-500/10 text-sky-600 border-sky-500/20 font-bold dark:text-sky-400 whitespace-normal">SUBMITTED</Badge>
-                        ) : (
-                          <Badge variant="warning" className="whitespace-normal">DRAFT</Badge>
-                        )}
+                        <StatusBadge tone={statusTone(childV.state)}>{stateName(childV)}</StatusBadge>
                       </td>
                       <td className="min-w-0 break-words text-xs text-muted-foreground xl:px-3 xl:py-3">
                         <span className="mb-1 block xl:hidden">{labels[5]}</span>
