@@ -10,6 +10,7 @@ sequenceDiagram
   participant Svc as :TargetRoleService
   participant Repo as :Neo4jTargetRoleRepository
   participant Graph as :Neo4jClient
+  participant DB as Neo4j
 
   Expert->>+UI: 1: Configure levels & click Submit
   UI->>+Ctrl: 2: PUT /target-roles/{roleId} (SUBMITTED)
@@ -22,13 +23,17 @@ sequenceDiagram
   end
   App->>+Svc: 8: updateTargetRole(command)
   Svc->>+Repo: 9: findById(orgId, targetRoleId)
-  Repo-->>-Svc: 10: TargetRole
-  Svc->>Svc: 11: TargetRole.updateDetails(command)
-  Svc->>+Repo: 12: save(updatedRole)
-  Repo->>+Graph: 13: syncLevels(), syncCompetencies(), syncSkills()
-  Graph-->>-Repo: 14: persisted
-  Repo-->>-Svc: 15: TargetRole
-  Svc-->>-App: 16: Optional<TargetRole>
-  App-->>-Ctrl: 17: TargetRoleResponse
-  Ctrl-->>-UI: 18: 200 OK (TargetRoleResponse)
-  UI-->>-Expert: 19: Display SUBMITTED status
+  Repo->>+DB: 10: MATCH (:TargetRole) by id
+  DB-->>-Repo: 11: TargetRole node
+  Repo-->>-Svc: 12: TargetRole
+  Svc->>Svc: 13: TargetRole.updateDetails(command)
+  Svc->>+Repo: 14: save(updatedRole)
+  Repo->>+Graph: 15: syncLevels(), syncCompetencies(), syncSkills()
+  Graph->>+DB: 16: Execute Cypher MERGE relationships
+  DB-->>-Graph: 17: committed
+  Graph-->>-Repo: 18: persisted
+  Repo-->>-Svc: 19: TargetRole
+  Svc-->>-App: 20: Optional<TargetRole>
+  App-->>-Ctrl: 21: TargetRoleResponse
+  Ctrl-->>-UI: 22: 200 OK (TargetRoleResponse)
+  UI-->>-Expert: 23: Display SUBMITTED status

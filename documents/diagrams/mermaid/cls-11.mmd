@@ -1,0 +1,159 @@
+---
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"14px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","classText":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"layout":"elk","class":{"hideEmptyMembersBox":true,"nodeSpacing":44,"rankSpacing":70,"padding":12,"diagramPadding":24}}
+---
+
+classDiagram
+  direction TB
+  class ModuleAuthoringController {
+    -ModuleAuthoringApplicationService service
+    +session() ActorResponse
+    +catalog(kind) List~ChoiceResponse~
+    +grants() List~GrantResponse~
+    +grant(input) ResponseEntity~Void~
+    +contents() List~ContentResponse~
+    +content(input) ResponseEntity~ContentResponse~
+    +lessons(input) ResponseEntity~ContentResponse~
+    +list(...) PageResponse
+    +detail(id) DocumentResponse
+    +create(input) ResponseEntity~DocumentResponse~
+    +update(id, input) DocumentResponse
+    +action(id, input) DocumentResponse
+    +batchApprove(input) BatchApproveResponse
+    +transferResponsibility(id, input) DocumentResponse
+    +delete(id, expectedVersion) ResponseEntity~Void~
+    +learning(id) RevisionResponse
+    +start(id) RevisionResponse
+  }
+
+  class ModuleAuthoringApplicationService {
+    -ModuleAuthoringService modules
+    -ModelMapper mapper
+    +lessons(title, lessons, jobPositionIds) ContentResponse
+    +create(input) DocumentResponse
+    +update(id, expectedVersion, input) DocumentResponse
+    +action(id, expectedVersion, action, feedback) DocumentResponse
+    +batchApprove(items) BatchApproveResponse
+    +transferResponsibility(id, expectedVersion, expertId) DocumentResponse
+    +learning(id, start) RevisionResponse
+  }
+
+  class ModuleAuthoringService {
+    -ModuleAuthoringPort port
+    -LearningContentPort learningContent
+    -ReviewSubmissionNotifications submissionNotices
+    +lessons(title, lessons, jobPositions) Content
+    +content(title, markdown, jobPositions) Content
+    +create(input) Document
+    +importModule(id, input, confirmed, expected) Document
+    +update(id, expected, input) Document
+    +action(id, expected, action, feedback) Document
+    -publish(id) Document
+    +delete(id, expected) void
+    +learningPreview(id) Revision
+    +learning(id, start) Revision
+  }
+
+  class ModuleAuthoringPort {
+    <<interface>>
+    +actor() Actor
+    +transaction(work) T
+    +documents(organizationId) List~Document~
+    +lock(organizationId, id) Optional~Document~
+    +save(document) void
+    +delete(document) void
+    +saveContent(organizationId, content) void
+    +requireKnowledge(orgId, skillId, level, outcomes) KnowledgeDefinition
+    +project(document, revision, archived) void
+    +retainsCoverage(document) boolean
+    +pin(orgId, learnerId, moduleId, revision) void
+    +pinned(orgId, learnerId, moduleId) Optional~Integer~
+  }
+
+  class LearningContentPort {
+    <<interface>>
+    +prepare(orgId, actorId, lessons, requireValid) List~Lesson~
+    +assigned(orgId, learnerId, moduleId) boolean
+    +assignedRevision(orgId, learnerId, moduleId, rev) boolean
+    +progress(orgId, learnerId, moduleId, rev) List~Progress~
+    +asset(orgId, id) Optional~Asset~
+  }
+
+  class JpaModuleAuthoringAdapter {
+    -ModuleAuthoringRepositories repositories
+    -TransactionTemplate transactions
+    -ObjectMapper mapper
+    -Neo4jModuleCatalogGraph graph
+    +transaction(work) T
+    +lock(organizationId, id) Optional~Document~
+    +save(document) void
+    +project(document, revision, archived) void
+    +pin(orgId, learnerId, moduleId, revision) void
+  }
+
+  class JpaLearningContentAdapter {
+    -LearningContentRepositories repositories
+    -ObjectMapper json
+    +prepare(orgId, actorId, lessons, requireValid) List~Lesson~
+    +assigned(orgId, learnerId, moduleId) boolean
+  }
+
+  class Neo4jModuleCatalogGraph {
+    -Neo4jClient client
+    +modules(organizationId) List~CatalogModule~
+    +project(document, revision, archived) void
+    +retainsCoverage(document) boolean
+  }
+
+  class Document {
+    +String id
+    +String organizationId
+    +String responsibleExpertId
+    +long lockVersion
+    +boolean everReleased
+    +boolean archived
+    +Integer releasedRevision
+    +List~Revision~ revisions
+    +List~Event~ history
+  }
+
+  class Revision {
+    +int number
+    +String state
+    +Package payload
+    +String editedBy
+    +String decidedBy
+    +String feedback
+  }
+
+  class Package {
+    +Metadata metadata
+    +String title
+    +String moduleType
+    +int duration
+    +KnowledgeLevel knowledgeLevel
+    +List~String~ outcomeCodes
+    +String skillVersion
+    +List~Teaching~ teachings
+    +Content content
+  }
+
+  class Content {
+    +String id
+    +String title
+    +String markdown
+    +String contentType
+    +String contentVersion
+    +List~Lesson~ lessons
+  }
+
+  ModuleAuthoringController --> ModuleAuthoringApplicationService
+  ModuleAuthoringApplicationService --> ModuleAuthoringService
+  ModuleAuthoringService --> ModuleAuthoringPort
+  ModuleAuthoringService --> LearningContentPort
+  JpaModuleAuthoringAdapter ..|> ModuleAuthoringPort
+  JpaLearningContentAdapter ..|> LearningContentPort
+  JpaModuleAuthoringAdapter --> Neo4jModuleCatalogGraph
+  ModuleAuthoringService ..> Document : manages
+  Document *-- Revision : revisions
+  Revision *-- Package : payload
+  Package *-- Content : content

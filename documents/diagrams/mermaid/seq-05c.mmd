@@ -10,6 +10,7 @@ sequenceDiagram
   participant Svc as :TargetRoleService
   participant Repo as :Neo4jTargetRoleRepository
   participant Graph as :Neo4jClient
+  participant DB as Neo4j
 
   LD->>+UI: 1: Review role & click Approve & Publish
   UI->>+Ctrl: 2: PUT /target-roles/{roleId} (PUBLISHED)
@@ -19,13 +20,17 @@ sequenceDiagram
   App->>App: 6: validateLevelsReadyForPublish(req, existing)
   App->>+Svc: 7: updateTargetRole(command)
   Svc->>+Repo: 8: findById(orgId, targetRoleId)
-  Repo-->>-Svc: 9: TargetRole
-  Svc->>Svc: 10: TargetRole.updateDetails(PUBLISHED)
-  Svc->>+Repo: 11: save(publishedRole)
-  Repo->>+Graph: 12: MERGE (:TargetRole), supersedeOtherVersions()
-  Graph-->>-Repo: 13: persisted
-  Repo-->>-Svc: 14: TargetRole
-  Svc-->>-App: 15: Optional<TargetRole>
-  App-->>-Ctrl: 16: TargetRoleResponse
-  Ctrl-->>-UI: 17: 200 OK (TargetRoleResponse)
-  UI-->>-LD: 18: Show PUBLISHED status
+  Repo->>+DB: 9: MATCH (:TargetRole) by id
+  DB-->>-Repo: 10: TargetRole node
+  Repo-->>-Svc: 11: TargetRole
+  Svc->>Svc: 12: TargetRole.updateDetails(PUBLISHED)
+  Svc->>+Repo: 13: save(publishedRole)
+  Repo->>+Graph: 14: MERGE (:TargetRole), supersedeOtherVersions()
+  Graph->>+DB: 15: Execute Cypher publish & supersede
+  DB-->>-Graph: 16: committed
+  Graph-->>-Repo: 17: persisted
+  Repo-->>-Svc: 18: TargetRole
+  Svc-->>-App: 19: Optional<TargetRole>
+  App-->>-Ctrl: 20: TargetRoleResponse
+  Ctrl-->>-UI: 21: 200 OK (TargetRoleResponse)
+  UI-->>-LD: 22: Show PUBLISHED status

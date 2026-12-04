@@ -446,7 +446,7 @@ function mermaidSource(title, flow) {
 
 function svgSource(title, flow, geometry) {
   const { width, height, margin, laneWidth } = geometry;
-  const monochrome = flow.id === 'act-03';
+  const monochrome = flow.id === 'act-03' || flow.id === 'act-01' || flow.id === 'act-04' || flow.id === 'act-10' || flow.id === 'act-05';
   const laneStroke = monochrome ? '#000000' : '#cbd5e1';
   const laneHeaderFill = monochrome ? '#ffffff' : '#fef3eb';
   const textMain = monochrome ? '#000000' : '#0f1729';
@@ -482,8 +482,36 @@ function svgSource(title, flow, geometry) {
     }
     svg += '</g>';
   }
+  const verticals = [];
+  for (const other of flow.edges) {
+    for (let i = 1; i < other.points.length; i++) {
+      const [a, b] = [other.points[i - 1], other.points[i]];
+      if (a[0] === b[0]) verticals.push([a[0], Math.min(a[1], b[1]), Math.max(a[1], b[1]), other]);
+    }
+  }
+  const edgePath = edge => {
+    const r = 5;
+    let d = `M${edge.points[0][0]} ${edge.points[0][1]}`;
+    for (let i = 1; i < edge.points.length; i++) {
+      const [p, q] = [edge.points[i - 1], edge.points[i]];
+      if (p[1] === q[1] && Math.abs(q[0] - p[0]) > r * 4) {
+        const dir = q[0] > p[0] ? 1 : -1;
+        const xMin = Math.min(p[0], q[0]) + r + 3, xMax = Math.max(p[0], q[0]) - r - 3;
+        const xs = [...new Set(verticals.filter(([vx, vy1, vy2, owner]) => owner !== edge && vx >= xMin && vx <= xMax && p[1] > vy1 + 3 && p[1] < vy2 - 3).map(v => v[0]))];
+        xs.sort((a, b) => (a - b) * dir);
+        let cursor = p[0];
+        for (const cx of xs) {
+          if (Math.abs(cx - cursor) < r * 2 + 2) continue;
+          d += ` L${cx - r * dir} ${p[1]} A${r} ${r} 0 0 ${dir > 0 ? 1 : 0} ${cx + r * dir} ${p[1]}`;
+          cursor = cx + r * dir;
+        }
+      }
+      d += ` L${q[0]} ${q[1]}`;
+    }
+    return d;
+  };
   for (const edge of flow.edges) {
-    const d = edge.points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+    const d = edgePath(edge);
     svg += `<path d="${d}" fill="none" stroke="white" stroke-width="4"/><path data-edge="${escape(edgeKey(edge))}" d="${d}" fill="none" stroke="${edgeStroke}" stroke-width="1.3"/><polygon data-arrowhead="${escape(edgeKey(edge))}" points="${edge.head.map(p => p.join(',')).join(' ')}" fill="${edgeStroke}"/>`;
   }
   for (const edge of flow.edges.filter(e => e.label)) {

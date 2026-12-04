@@ -1,6 +1,6 @@
 ---
 title: "ACT-05 - Role-Level assessment, evidence and requirement pathway"
-config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"16px","primaryColor":"#ffffff","primaryTextColor":"#0f1729","primaryBorderColor":"#64748b","secondaryColor":"#fef3eb","tertiaryColor":"#ffffff","lineColor":"#64748b","textColor":"#0f1729","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#64748b","edgeLabelBackground":"#ffffff","titleColor":"#0f1729","noteBkgColor":"#fef3eb","noteTextColor":"#0f1729","noteBorderColor":"#e6650f","secondaryBorderColor":"#64748b","tertiaryBorderColor":"#64748b","secondaryTextColor":"#0f1729","tertiaryTextColor":"#0f1729"},"layout":"dagre","elk":{"mergeEdges":false,"nodePlacementStrategy":"NETWORK_SIMPLEX"},"flowchart":{"htmlLabels":true,"nodeSpacing":48,"rankSpacing":40,"curve":"linear","diagramPadding":24,"padding":16,"wrappingWidth":250}}
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"16px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"layout":"dagre","elk":{"mergeEdges":false,"nodePlacementStrategy":"NETWORK_SIMPLEX"},"flowchart":{"htmlLabels":true,"nodeSpacing":48,"rankSpacing":40,"curve":"linear","diagramPadding":24,"padding":16,"wrappingWidth":250}}
 ---
 
 flowchart TD
@@ -31,25 +31,25 @@ flowchart TD
   start --> config --> choose --> evidence --> need
   skillStart(("Start"))
   skillStart --> skillPolicy
-  need -->|yes| baseline --> finish --> confirm
-  need -->|no| confirm
+  need -->|"[yes]"| baseline --> finish --> confirm
+  need -->|"[no]"| confirm
   required{"<b>System</b><br/>Required learning remains?"}
   confirm --> bind --> required
-  required -->|yes| admission
-  required -->|no| release
-  admission -->|repair needed| repair --> admission
+  required -->|"[yes]"| admission
+  required -->|"[no]"| release
+  admission -->|"[repair needed]"| repair --> admission
   reviewed{"<b>System</b><br/>Valid approval basis retained?"}
-  admission -->|ready| reviewed
-  reviewed -->|yes| option
-  reviewed -->|no| review --> option
-  option -->|module| learn --> assess --> evaluate
+  admission -->|"[ready]"| reviewed
+  reviewed -->|"[yes]"| option
+  reviewed -->|"[no]"| review --> option
+  option -->|"[module]"| learn --> assess --> evaluate
   skillPolicy -.-> assess
-  evaluate -->|main fail or veto| assess
-  evaluate -->|passing main waits for B| recalc
-  evaluate -->|completion and prerequisites qualify| award
-  option -->|certificate| cert --> certReview
-  certReview -->|reject with reason| cert
-  certReview -->|approve| award
+  evaluate -->|"[main fail or veto]"| assess
+  evaluate -->|"[passing main waits for B]"| recalc
+  evaluate -->|"[completion and prerequisites qualify]"| award
+  option -->|"[certificate]"| cert --> certReview
+  certReview -->|"[reject with reason]"| cert
+  certReview -->|"[approve]"| award
   award --> recalc --> block
-  block -->|yes| admission
-  block -->|no| release --> done
+  block -->|"[yes]"| admission
+  block -->|"[no]"| release --> done

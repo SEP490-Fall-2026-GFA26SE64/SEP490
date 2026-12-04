@@ -1,0 +1,140 @@
+---
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"14px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","classText":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"layout":"elk","class":{"hideEmptyMembersBox":true,"nodeSpacing":44,"rankSpacing":70,"padding":12,"diagramPadding":24}}
+---
+
+classDiagram
+  direction LR
+  class QuestionBankController {
+    -QuestionBankApplicationService bank
+    +session() SessionResponse
+    +read() ViewResponse
+    +save(input) ViewResponse
+    +command(input) ViewResponse
+    +approve(input) ViewResponse
+    +preview(input) ImportBatchResponse
+    +confirm(input) ViewResponse
+    +template(lang) ResponseEntity~byte[]~
+  }
+
+  class QuestionBankApplicationService {
+    -QuestionBankUseCase bank
+    -ModelMapper mapper
+    +session() SessionResponse
+    +template(lang) byte[]
+    +read() ViewResponse
+    +save(input) ViewResponse
+    +command(input) ViewResponse
+    +approve(input) ViewResponse
+    +preview(input) ImportBatchResponse
+    +confirm(input) ViewResponse
+  }
+
+  class QuestionBankUseCase {
+    <<interface>>
+    +session() Session
+    +read() View
+    +save(input) View
+    +command(input) View
+    +approve(input) View
+    +preview(input) ImportBatch
+    +confirm(input) View
+  }
+
+  class QuestionBankService {
+    -Actors actors
+    -Catalog catalog
+    -Store store
+    -Clock clock
+    -ReviewSubmissionNotifications submissionNotices
+    +session() Session
+    +read() View
+    +save(input) View
+    +command(input) View
+    +approve(input) View
+    +preview(input) ImportBatch
+    +confirm(input) View
+  }
+
+  class QuestionBankStore {
+    <<interface>>
+    +atomic(actor, command) T
+  }
+
+  class QuestionBankCatalog {
+    <<interface>>
+    +skills(actor) List~Choice~
+    +knowledge(actor) List~KnowledgeChoice~
+    +requireSkill(actor, id) String
+    +requireKnowledge(actor, skill, level) String
+    +requireExpert(actor, id) void
+  }
+
+  class JpaQuestionBankStore {
+    -QuestionBankJpaRepository banks
+    -ItemVersionJpaRepository items
+    -PostgresAdvisoryLocks locks
+    -TransactionTemplate tx
+    -ObjectMapper json
+    +atomic(actor, command) T
+  }
+
+  class Neo4jQuestionBankSkillReader {
+    -Neo4jClient neo4j
+    +skills(actor) List~Choice~
+    +knowledge(actor) List~KnowledgeChoice~
+    +requireSkill(actor, id) String
+    +requireKnowledge(actor, skill, level) String
+  }
+
+  class QuestionBank {
+    +UUID id
+    +UUID organization
+    +String name
+    +List~Question~ questions
+    +List~Audit~ history
+    +List~ImportBatch~ imports
+  }
+
+  class Question {
+    +UUID id
+    +UUID sourceBankId
+    +String code
+    +UUID owner
+    +long revision
+    +boolean retired
+    +String request
+    +List~Version~ versions
+  }
+
+  class Version {
+    +UUID id
+    +int number
+    +String state
+    +Content content
+    +UUID submittedBy
+    +UUID reviewedBy
+    +String reason
+  }
+
+  class Content {
+    +String prompt
+    +List~String~ options
+    +Integer correctAnswer
+    +String skillId
+    +String knowledgeLevel
+    +String skillVersion
+    +boolean mandatory
+    +String explanation
+  }
+
+  QuestionBankController --> QuestionBankApplicationService
+  QuestionBankApplicationService --> QuestionBankUseCase
+  QuestionBankService ..|> QuestionBankUseCase
+  QuestionBankService --> QuestionBankStore
+  QuestionBankService --> QuestionBankCatalog
+  JpaQuestionBankStore ..|> QuestionBankStore
+  Neo4jQuestionBankSkillReader ..|> QuestionBankCatalog
+  QuestionBankService ..> QuestionBank : manages
+  QuestionBank *-- Question : questions
+  Question *-- Version : versions
+  Version *-- Content : content

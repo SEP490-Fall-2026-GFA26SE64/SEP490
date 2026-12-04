@@ -1,0 +1,20 @@
+---
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"16px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","labelColor":"#000000","compositeBackground":"#ffffff","compositeTitleBackground":"#ffffff","compositeBorder":"#000000","altBackground":"#ffffff","nodeBorder":"#000000","nodeTextColor":"#000000","cScale0":"#ffffff","cScaleLabel0":"#000000","cScale1":"#ffffff","cScaleLabel1":"#000000","cScale2":"#ffffff","cScaleLabel2":"#000000","cScale3":"#ffffff","cScaleLabel3":"#000000","cScale4":"#ffffff","cScaleLabel4":"#000000","cScale5":"#ffffff","cScaleLabel5":"#000000","cScale6":"#ffffff","cScaleLabel6":"#000000","cScale7":"#ffffff","cScaleLabel7":"#000000","cScale8":"#ffffff","cScaleLabel8":"#000000","cScale9":"#ffffff","cScaleLabel9":"#000000","cScale10":"#ffffff","cScaleLabel10":"#000000","cScale11":"#ffffff","cScaleLabel11":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"state":{"nodeSpacing":42,"rankSpacing":64,"padding":16,"fontSize":16,"wrappingWidth":250}}
+---
+
+stateDiagram-v2
+  state "DRAFT" as SDD_ST_16_Draft
+  state "SUBMITTED" as SDD_ST_16_Submitted
+  state "PUBLISHED" as SDD_ST_16_Published
+  state "RETIRED" as SDD_ST_16_Retired
+  [*] --> SDD_ST_16_Draft : create version or successor
+  SDD_ST_16_Draft --> SDD_ST_16_Draft : Expert edits draft
+  SDD_ST_16_Draft --> SDD_ST_16_Submitted : Expert submits complete question, not retired
+  SDD_ST_16_Submitted --> SDD_ST_16_Draft : L and D returns with reason
+  SDD_ST_16_Submitted --> SDD_ST_16_Draft : Expert withdraws with reason
+  SDD_ST_16_Submitted --> SDD_ST_16_Published : L and D approves viewed version, not retired
+  SDD_ST_16_Published --> SDD_ST_16_Retired : Expert requests retire,<br/>L and D confirms
+  SDD_ST_16_Retired --> SDD_ST_16_Published : Expert requests reactivate,<br/>L and D rechecks and confirms
+
+  classDef mono fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1.5px
+  class SDD_ST_16_Draft,SDD_ST_16_Submitted,SDD_ST_16_Published,SDD_ST_16_Retired mono

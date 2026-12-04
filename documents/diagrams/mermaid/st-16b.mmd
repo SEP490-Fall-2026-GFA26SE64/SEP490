@@ -1,6 +1,5 @@
 ---
-title: "ST-16B - Question Availability Lifecycle"
-config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"16px","primaryColor":"#ffffff","primaryTextColor":"#0f1729","primaryBorderColor":"#64748b","secondaryColor":"#fef3eb","tertiaryColor":"#ffffff","lineColor":"#64748b","textColor":"#0f1729","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#64748b","edgeLabelBackground":"#ffffff","titleColor":"#0f1729","noteBkgColor":"#fef3eb","noteTextColor":"#0f1729","noteBorderColor":"#e6650f","labelColor":"#0f1729","compositeBackground":"#ffffff","compositeTitleBackground":"#ffffff","compositeBorder":"#64748b","altBackground":"#ffffff","nodeBorder":"#64748b","nodeTextColor":"#0f1729","cScale0":"#ffffff","cScaleLabel0":"#0f1729","cScale1":"#ffffff","cScaleLabel1":"#0f1729","cScale2":"#ffffff","cScaleLabel2":"#0f1729","cScale3":"#ffffff","cScaleLabel3":"#0f1729","cScale4":"#ffffff","cScaleLabel4":"#0f1729","cScale5":"#ffffff","cScaleLabel5":"#0f1729","cScale6":"#ffffff","cScaleLabel6":"#0f1729","cScale7":"#ffffff","cScaleLabel7":"#0f1729","cScale8":"#ffffff","cScaleLabel8":"#0f1729","cScale9":"#ffffff","cScaleLabel9":"#0f1729","cScale10":"#ffffff","cScaleLabel10":"#0f1729","cScale11":"#ffffff","cScaleLabel11":"#0f1729","secondaryBorderColor":"#64748b","tertiaryBorderColor":"#64748b","secondaryTextColor":"#0f1729","tertiaryTextColor":"#0f1729"},"state":{"nodeSpacing":42,"rankSpacing":64,"padding":16,"fontSize":16,"wrappingWidth":250}}
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"16px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","labelColor":"#000000","compositeBackground":"#ffffff","compositeTitleBackground":"#ffffff","compositeBorder":"#000000","altBackground":"#ffffff","nodeBorder":"#000000","nodeTextColor":"#000000","cScale0":"#ffffff","cScaleLabel0":"#000000","cScale1":"#ffffff","cScaleLabel1":"#000000","cScale2":"#ffffff","cScaleLabel2":"#000000","cScale3":"#ffffff","cScaleLabel3":"#000000","cScale4":"#ffffff","cScaleLabel4":"#000000","cScale5":"#ffffff","cScaleLabel5":"#000000","cScale6":"#ffffff","cScaleLabel6":"#000000","cScale7":"#ffffff","cScaleLabel7":"#000000","cScale8":"#ffffff","cScaleLabel8":"#000000","cScale9":"#ffffff","cScaleLabel9":"#000000","cScale10":"#ffffff","cScaleLabel10":"#000000","cScale11":"#ffffff","cScaleLabel11":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"state":{"nodeSpacing":42,"rankSpacing":64,"padding":16,"fontSize":16,"wrappingWidth":250}}
 ---
 
 stateDiagram-v2
@@ -15,9 +14,9 @@ stateDiagram-v2
   SDD_ST_16B_Retired --> SDD_ST_16B_ReactivatePending : Expert requests with reason
   SDD_ST_16B_ReactivatePending --> SDD_ST_16B_Retired : L and D returns with reason
   SDD_ST_16B_ReactivatePending --> SDD_ST_16B_Available : L and D confirms, published content eligible
-  classDef working fill:#fef3eb,stroke:#e6650f,color:#0f1729,stroke-width:1.5px
-  classDef accepted fill:#eaf6ef,stroke:#1a9e4a,color:#0f1729,stroke-width:1.5px
-  classDef attention fill:#fdf2f2,stroke:#dc2828,color:#0f1729,stroke-width:1.5px
+  classDef working fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1.5px
+  classDef accepted fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1.5px
+  classDef attention fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1.5px
   class SDD_ST_16B_RetirePending,SDD_ST_16B_ReactivatePending working
   class SDD_ST_16B_Available accepted
   class SDD_ST_16B_Retired attention

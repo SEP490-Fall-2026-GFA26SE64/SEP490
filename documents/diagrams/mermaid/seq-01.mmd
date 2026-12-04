@@ -1,31 +1,44 @@
 ---
-title: "SEQ-01 - Registration and verification"
-config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"16px","primaryColor":"#ffffff","primaryTextColor":"#0f1729","primaryBorderColor":"#64748b","secondaryColor":"#fef3eb","tertiaryColor":"#ffffff","lineColor":"#64748b","textColor":"#0f1729","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#64748b","edgeLabelBackground":"#ffffff","titleColor":"#0f1729","noteBkgColor":"#fef3eb","noteTextColor":"#0f1729","noteBorderColor":"#e6650f","actorBkg":"#fef3eb","actorBorder":"#e6650f","actorTextColor":"#0f1729","actorLineColor":"#64748b","signalColor":"#64748b","signalTextColor":"#0f1729","labelBoxBkgColor":"#ffffff","labelBoxBorderColor":"#64748b","labelTextColor":"#0f1729","loopTextColor":"#0f1729","activationBkgColor":"#fef3eb","activationBorderColor":"#e6650f","sequenceNumberColor":"#ffffff","secondaryBorderColor":"#64748b","tertiaryBorderColor":"#64748b","secondaryTextColor":"#0f1729","tertiaryTextColor":"#0f1729"},"sequence":{"actorMargin":40,"width":170,"height":56,"diagramMarginX":24,"diagramMarginY":24,"boxMargin":12,"boxTextMargin":8,"noteMargin":16,"messageMargin":38,"mirrorActors":false,"wrap":true,"wrapPadding":12,"actorFontSize":15,"messageFontSize":14,"noteFontSize":14,"actorFontFamily":"Segoe UI, Arial, sans-serif","messageFontFamily":"Segoe UI, Arial, sans-serif","noteFontFamily":"Segoe UI, Arial, sans-serif"},"themeCSS":".actor-line { stroke-width: 1px; }"}
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"15px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","actorBkg":"#ffffff","actorBorder":"#000000","actorTextColor":"#000000","actorLineColor":"#000000","signalColor":"#000000","signalTextColor":"#000000","labelBoxBkgColor":"#ffffff","labelBoxBorderColor":"#000000","labelTextColor":"#000000","loopTextColor":"#000000","activationBkgColor":"#ffffff","activationBorderColor":"#000000","sequenceNumberColor":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"sequence":{"actorMargin":95,"width":225,"height":54,"diagramMarginX":28,"diagramMarginY":24,"boxMargin":12,"boxTextMargin":8,"noteMargin":16,"messageMargin":46,"mirrorActors":false,"wrap":false,"actorFontSize":14,"messageFontSize":13,"noteFontSize":13},"themeCSS":".actor-line { stroke-width: 1px; stroke: #000000; stroke-dasharray: 4, 4; } .loopLine { stroke-dasharray: none !important; stroke: #000000 !important; stroke-width: 1.2px !important; } .labelBox { fill: #ffffff !important; stroke: #000000 !important; } .activation0, .activation1, .activation2 { fill: #ffffff !important; stroke: #000000 !important; stroke-width: 1.2px !important; } .messageText { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }"}
 ---
+
 sequenceDiagram
-  autonumber
-  actor SDD_SEQ_01_Guest as Guest
-  participant SDD_SEQ_01_UI as Registration UI
-  participant SDD_SEQ_01_API as RegistrationController
-  participant SDD_SEQ_01_Service as RegistrationService
-  participant SDD_SEQ_01_DB as RegistrationStore /<br/>PostgreSQL
-  participant SDD_SEQ_01_Ports as Secrets and delivery ports
-  SDD_SEQ_01_Guest->>SDD_SEQ_01_UI: submit organization/account fields
-  SDD_SEQ_01_UI->>SDD_SEQ_01_API: register command
-  SDD_SEQ_01_API->>SDD_SEQ_01_Service: register(validated fields, password, address)
-  SDD_SEQ_01_Service->>SDD_SEQ_01_Ports: require configuration, hash password
-  SDD_SEQ_01_Service->>SDD_SEQ_01_DB: transaction, lock email, insert account/registration
-  SDD_SEQ_01_Service->>SDD_SEQ_01_DB: queue proof delivery, audit
-  SDD_SEQ_01_DB-->>SDD_SEQ_01_Service: committed registration
-  SDD_SEQ_01_Service-->>SDD_SEQ_01_UI: resumable stage
-  SDD_SEQ_01_Guest->>SDD_SEQ_01_UI: enter received email code
-  SDD_SEQ_01_UI->>SDD_SEQ_01_API: verify email
-  SDD_SEQ_01_API->>SDD_SEQ_01_Service: verifyEmail(actor, code, address)
-  SDD_SEQ_01_Service->>SDD_SEQ_01_DB: lock proof and registration
-  SDD_SEQ_01_Service->>SDD_SEQ_01_Ports: compare proof digest and validity
-  alt valid unconsumed proof
-  SDD_SEQ_01_Service->>SDD_SEQ_01_DB: consume proof, record verification
-  SDD_SEQ_01_Service-->>SDD_SEQ_01_UI: MFA enrollment stage
-  else invalid / expired / rate-limited
-  SDD_SEQ_01_Service-->>SDD_SEQ_01_UI: explicit failure, stage unchanged
+  actor Guest as Guest
+  participant UI as RegistrationPage
+  participant Ctrl as :RegistrationController
+  participant App as :RegistrationApplicationService
+  participant Svc as :RegistrationService
+  participant Secrets as :RegistrationSecrets
+  participant Store as :RegistrationStore
+  participant DB as PostgreSQL
+
+  Guest->>+UI: 1: Submit organization & admin details
+  UI->>+Ctrl: 2: POST /registration (SignupRequest)
+  Ctrl->>+App: 3: register(input, request)
+  App->>+Svc: 4: register(fields, password, address, orgStructure)
+  Svc->>+Secrets: 5: hashPassword(password)
+  Secrets-->>-Svc: 6: passwordHash
+  Svc->>+Store: 7: lockEmail(adminEmail) & insertAccount()
+  Store->>+DB: 8: INSERT account & lock email
+  DB-->>-Store: 9: accountId
+  Store-->>-Svc: 10: accountId
+  Svc->>+Store: 11: insertRegistration(registrationId, slug)
+  Store->>+DB: 12: INSERT organization_registration
+  DB-->>-Store: 13: committed
+  Store-->>-Svc: 14: true
+  opt organizationStructure is present
+    Svc->>+Store: 15: saveOrganizationStructure(registrationId)
+    Store->>+DB: 16: INSERT registration_org_structure
+    DB-->>-Store: 17: saved
+    Store-->>-Svc: 18: saved
   end
+  opt emailVerificationEnabled
+    Svc->>+Store: 19: queueVerification(accountId, address)
+    Store->>+DB: 20: INSERT email_verification
+    DB-->>-Store: 21: queued
+    Store-->>-Svc: 22: queued
+  end
+  Svc-->>-App: 23: RegistrationActor
+  App-->>-Ctrl: 24: ViewResponse
+  Ctrl-->>-UI: 25: 201 Created (ViewResponse)
+  UI-->>-Guest: 26: Show email verification step

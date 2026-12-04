@@ -1,0 +1,40 @@
+---
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"15px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","actorBkg":"#ffffff","actorBorder":"#000000","actorTextColor":"#000000","actorLineColor":"#000000","signalColor":"#000000","signalTextColor":"#000000","labelBoxBkgColor":"#ffffff","labelBoxBorderColor":"#000000","labelTextColor":"#000000","loopTextColor":"#000000","activationBkgColor":"#ffffff","activationBorderColor":"#000000","sequenceNumberColor":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"sequence":{"actorMargin":95,"width":225,"height":54,"diagramMarginX":28,"diagramMarginY":24,"boxMargin":12,"boxTextMargin":8,"noteMargin":16,"messageMargin":46,"mirrorActors":false,"wrap":false,"actorFontSize":14,"messageFontSize":13,"noteFontSize":13},"themeCSS":".actor-line { stroke-width: 1px; stroke: #000000; stroke-dasharray: 4, 4; } .loopLine { stroke-dasharray: none !important; stroke: #000000 !important; stroke-width: 1.2px !important; } .labelBox { fill: #ffffff !important; stroke: #000000 !important; } .activation0, .activation1, .activation2 { fill: #ffffff !important; stroke: #000000 !important; stroke-width: 1.2px !important; } .messageText { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }"}
+---
+
+sequenceDiagram
+  actor Expert as Expert
+  participant UI as QuestionImportPanels
+  participant Ctrl as :QuestionBankController
+  participant App as :QuestionBankApplicationService
+  participant Svc as :QuestionBankService
+  participant Cat as :Neo4jQuestionBankSkillReader
+  participant Store as :JpaQuestionBankStore
+  participant N4J as Neo4j
+  participant PG as PostgreSQL
+
+  Expert->>+UI: 1: Confirm validated Excel import batch
+  UI->>+Ctrl: 2: POST /imports/confirm (Confirmation)
+  Ctrl->>+App: 3: confirm(input)
+  App->>+Svc: 4: confirm(input)
+  Svc->>+Store: 5: atomic(actor, action)
+  Store->>+PG: 6: Lock & load QuestionBank + ImportBatch
+  PG-->>-Store: 7: QuestionBank
+  Store-->>-Svc: 8: QuestionBank
+  Svc->>Svc: 9: Verify batch expiry, fileHash & duplicates
+  Svc->>+Cat: 10: Validate skill & knowledge for imported rows
+  Cat->>+N4J: 11: MATCH (:MicroSkill)
+  N4J-->>-Cat: 12: validated mappings
+  Cat-->>-Svc: 13: validated
+  Svc->>Svc: 14: Create DRAFT questions from batch rows
+  opt submitForReview is true
+    Svc->>Svc: 15: Validate complete rows & transition to SUBMITTED
+  end
+  Svc->>+Store: 16: persist QuestionBank & mark batch committed
+  Store->>+PG: 17: UPDATE question_bank_documents
+  PG-->>-Store: 18: committed
+  Store-->>-Svc: 19: View
+  Svc-->>-App: 20: View
+  App-->>-Ctrl: 21: ViewResponse
+  Ctrl-->>-UI: 22: 200 OK (ViewResponse)
+  UI-->>-Expert: 23: Show imported questions in Question Bank
