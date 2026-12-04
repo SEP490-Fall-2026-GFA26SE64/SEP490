@@ -13,3 +13,10 @@ export function provisionPayload(form: ProvisionForm): SkillProvisionPayload {
     certificateOnlyKnowledgeLevels: levels.filter(level => form[level].mode === 'CERTIFICATE_ONLY'),
   }
 }
+
+export function validateSkillProvision(form: ProvisionForm): { valid: boolean; missingLevels: Level[] } {
+  const missingLevels = levels.filter(
+    (level) => form[level]?.mode !== 'MODULE_ONLY' && form[level]?.mode !== 'CERTIFICATE_ONLY',
+  )
+  return { valid: missingLevels.length === 0, missingLevels }
+}

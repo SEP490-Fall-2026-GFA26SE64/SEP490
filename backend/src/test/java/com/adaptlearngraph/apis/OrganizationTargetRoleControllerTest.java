@@ -390,7 +390,11 @@ class OrganizationTargetRoleControllerTest {
 
         com.adaptlearngraph.dtos.UpdateTargetRoleRequest request =
                 new com.adaptlearngraph.dtos.UpdateTargetRoleRequest(
-                        "AI Spec", "expert-alpha", "Desc", "ACTIVE");
+                        "AI Spec", "expert-alpha", "Desc", List.of(), "ACTIVE", "1.0",
+                        List.of(java.util.Map.of("level", "FOUNDATION", "skillId", "sk-1")),
+                        null, List.of("FOUNDATION"),
+                        java.util.Map.of("FOUNDATION", List.of("comp-1")),
+                        List.of("comp-1"), null);
 
         mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/v1/organizations/org-1/target-roles/" + roleId)
                         .with(csrf())
@@ -423,7 +427,11 @@ class OrganizationTargetRoleControllerTest {
 
         com.adaptlearngraph.dtos.UpdateTargetRoleRequest request =
                 new com.adaptlearngraph.dtos.UpdateTargetRoleRequest(
-                        "AI Spec", "expert-alpha", "Desc", "ACTIVE");
+                        "AI Spec", "expert-alpha", "Desc", List.of(), "ACTIVE", "1.0",
+                        List.of(java.util.Map.of("level", "FOUNDATION", "skillId", "sk-1")),
+                        null, List.of("FOUNDATION"),
+                        java.util.Map.of("FOUNDATION", List.of("comp-1")),
+                        List.of("comp-1"), null);
 
         mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/v1/organizations/org-1/target-roles/" + roleId)
                         .with(csrf())
