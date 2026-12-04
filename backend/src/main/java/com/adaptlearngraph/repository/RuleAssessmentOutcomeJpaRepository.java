@@ -23,6 +23,17 @@ public interface RuleAssessmentOutcomeJpaRepository extends Repository<RuleAsses
             ORDER BY j.next_retry_at,j.created_at,j.job_id LIMIT 1 FOR UPDATE OF j SKIP LOCKED
             """,nativeQuery=true)
     Optional<Work> lockNext();
+    @Query(value="""
+            SELECT j.job_id AS jobId,e.event_id AS eventId,e.source_revision AS sourceRevision,a.id AS attemptId,
+                a.organization_id AS organizationId,a.learner_id AS learnerId
+            FROM platform.processing_job j JOIN platform.outbox_event e ON e.event_id=j.event_id
+            JOIN platform.rule_assessment_attempt a ON a.id=e.aggregate_id AND a.state='FINALIZED'
+            WHERE j.handler='RULE_ASSESSMENT_OUTCOME' AND e.event_type='RULE_ASSESSMENT_FINALIZED'
+                AND a.processing_status='PENDING' AND j.status='PENDING'
+                AND a.organization_id=:org AND a.learner_id=:learner AND a.id=:attempt
+            FOR UPDATE OF j
+            """, nativeQuery=true)
+    Optional<Work> lockAttemptResult(@Param("org") UUID org, @Param("learner") UUID learner, @Param("attempt") UUID attempt);
     interface Work { UUID getJobId();UUID getEventId();long getSourceRevision();UUID getAttemptId();UUID getOrganizationId();UUID getLearnerId(); }
     @Query(value="""
             SELECT g.group_id AS groupId,g.skill_id AS skillId,g.knowledge_level AS knowledgeLevel,g.outcome_codes::text AS outcomeCodes,
