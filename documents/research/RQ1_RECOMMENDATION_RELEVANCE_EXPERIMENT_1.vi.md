@@ -2,9 +2,114 @@
 
 > Bản dịch tiếng Việt để tham khảo. Bản chính là [RQ1_RECOMMENDATION_RELEVANCE_EXPERIMENT_1.md](RQ1_RECOMMENDATION_RELEVANCE_EXPERIMENT_1.md); nếu hai bản khác nhau thì theo bản tiếng Anh.
 
-Protocol phiên bản 0.3, ngày 03/12/2026. Chỗ nào khác với v0.2 thì theo v0.3. Nội dung v0.2 bên dưới được giữ làm lịch sử.
+Protocol phiên bản 0.4.1, ngày 04/12/2026. v0.4 (sửa thành 0.4.1 cùng ngày, trước khi chấm chính thức) là một thực nghiệm mới, được đăng ký trước khi chấm. Run v0.3 và kết quả của nó giữ nguyên, được báo cáo là thực nghiệm trước. Nội dung v0.2 bên dưới được giữ làm lịch sử.
 
-## Protocol 0.3 (hiện hành)
+## Protocol 0.4.1 (hiện hành, đăng ký 04/12/2026; kết quả tạm thời từ một phiếu có AI hỗ trợ)
+
+**Vì sao có v0.4 và 0.4.1**
+1. Ở v0.3, người chấm chấm thẻ module của các phương pháp theo danh sách nhu cầu do đồ thị tính. Phiếu hiện trạng thái suy ra, nhu cầu `N1…` và cấp của module. Người chấm thứ hai cho mức 2 cả 247 thẻ khớp liên kết: có thể người chấm đã khớp cấp với danh sách thay vì đánh giá nội dung.
+2. Trong bộ gold, 118/214 lỗ hổng (55%, ở 32/50 hồ sơ) là lỗ hổng cấp độ: người học đã có kỹ năng ở cấp khác.
+3. v0.4 để chuyên gia tự chọn module trong toàn bộ catalog mà không thấy cấp của module.
+4. **0.4.1 (quyết định của người dùng ngày 04/12/2026, trước khi chấm chính thức) làm phép so sánh công bằng ở bốn điểm:**
+   - **Thông tin.** Mọi phương pháp đều nhận lỗ hổng kèm mức, nên giấu mức khỏi phương pháp nội dung sẽ biến nó thành hình nộm. Thêm C+ (nội dung có cấp); so sánh chính là G − C+. Giữ C (không cấp) để đo giá trị của cấp độ: C+ − C.
+   - **Ngân sách.** Mọi phương pháp đề xuất đúng 5 module. G lấy module theo thứ tự bước; ở v0.3, một bước của G có thể chứa 2 module thay thế mà chỉ tính một lần.
+   - **Đáp án.** Với mỗi lỗ hổng, chuyên gia ghi tất cả module phù hợp, không giới hạn, để một module thay thế đúng không bị tính là sai. Danh sách "5 module học trước" là phần phụ, đo việc ưu tiên.
+   - **Độc lập.** Phiếu yêu cầu cam kết bằng văn bản (không xem kết quả thuật toán, `rankings.json`, liên kết catalog, không dùng AI hay script) và giờ bắt đầu, kết thúc. Trang cảnh báo khi lựa chọn gần như trùng hoàn toàn liên kết catalog.
+   - Phiếu thử của 0.4 (một người chấm, run `20261204-v04`) trùng liên kết catalog ở cả 214 lỗ hổng. Phiếu được giữ làm thử nghiệm, không tính vào kết quả.
+
+**Mỗi bên nhận gì**
+
+| | Lỗ hổng của người học | Cấp của module | Đầu vào khác |
+|---|---|---|---|
+| G | Kỹ năng × cấp | Có (liên kết TEACHES) | Quan hệ tiên quyết |
+| C+ | Kỹ năng × cấp | Không: văn bản module gồm tiêu đề, mô tả, đầu ra | không |
+| C | Chỉ kỹ năng thiếu, không có cấp | Không | không |
+| Chuyên gia | Kỹ năng × cấp, kèm mục tiêu cần đạt ở cấp đó | **Không**: mã ngẫu nhiên M01–M72 với tiêu đề, mô tả, đầu ra; không cấp, không kỹ năng, không liên kết | Mục tiêu nghề nghiệp (Application Developer và cấp, kèm phạm vi) và yêu cầu của cấp theo Nền tảng / Trung cấp / Nâng cao, đánh dấu đã đạt hay còn thiếu |
+
+- Lỗ hổng là các yêu cầu của cấp chưa có bằng chứng chính thức hay kết quả đầu vào Đạt, suy ra từ dữ kiện thô; engine kiểm tra chúng trùng lỗ hổng của bộ dữ liệu.
+- Đã quét văn bản module tìm chữ chỉ cấp: chỉ 2 cách dùng thông thường ("intermediate values", "expert users"), không sửa nội dung.
+
+**Phương pháp (mỗi phương pháp 5 module)**
+
+| Mã | Đề xuất |
+|---|---|
+| G | Lỗ hổng theo thứ tự tiên quyết; mỗi bước liệt kê mọi module DẠY lỗ hổng; lấy 5 module đầu theo thứ tự bước. |
+| C+ | Mỗi lỗ hổng một truy vấn TF-IDF (tên kỹ năng, định nghĩa, đầu ra của đúng mức) so với văn bản module không cấp; điểm = cosine lớn nhất. Không liên kết, không cạnh. |
+| C | Mỗi kỹ năng thiếu một truy vấn (tên, định nghĩa, đầu ra của mọi mức); còn lại như C+. |
+| G0 | Khớp liên kết chính xác trên lỗ hổng (tham chiếu). |
+| R | Ngẫu nhiên có seed (kiểm tra). |
+
+Seed `rq1-v04-20261204` (giữ nguyên để mã M01… giống 0.4). Engine: `frontend/src/features/platform-admin/rq1PanelEngineV4.ts`, dùng chung cho trang và `tools/rq1_v04.mjs`. Run `20261204-v041`: 50 hồ sơ, 214 lỗ hổng (118 lỗ hổng cấp độ ở 32 hồ sơ).
+
+**Tham chiếu: nhóm thẩm định nội bộ**
+- Một phiếu `RQ1_v041_Phieu_Chon_Module.xlsx`, giống nhau cho mọi người chấm: `Huong_dan`, `Tong_quan`, `Catalog_module`, `HS01`–`HS50`, `Nguoi_cham`.
+- Phần ②: với từng lỗ hổng `L01…`, mã tất cả module lấp được lỗ hổng ở đúng mức, hoặc "Không". Ô trống bị từ chối.
+- Phần ③: "nếu người học chỉ học được 5 module", mỗi dòng T1–T5 một mã theo thứ tự học; được ít hơn 5, tối thiểu 1, không trùng.
+- `Nguoi_cham`: bí danh, ngày, có tham gia dựng catalog không, cam kết độc lập (Có/Không), giờ bắt đầu và kết thúc, ghi chú minh bạch.
+- Hai người làm độc lập. Đồng thuận: số lỗ hổng chọn giống hệt, Jaccard trung bình theo lỗ hổng, κ Cohen trên mọi quyết định lỗ hổng × module; với phần ③: số danh sách giống hệt kể cả thứ tự, và Jaccard trung bình.
+- Người thứ ba phân xử mọi lỗ hổng và mọi Top 5 mà hai người khác nhau. Phiếu cuối giữ các câu trả lời trùng nhau.
+
+**Thước đo (so với phiếu sau phân xử)**
+- **Phủ lỗ hổng@5 (thước đo chính đã đăng ký):** tỷ lệ lỗ hổng của hồ sơ có ít nhất một module chuyên gia chọn nằm trong 5 module của phương pháp. Lỗ hổng ghi "Không" bị bỏ qua.
+- Phủ / trần: số lỗ hổng được phủ chia cho min(5, số lỗ hổng), cùng trần cho mọi phương pháp. Phủ lỗ hổng cấp độ@5.
+- HR@5, P@5, recall của module được chọn, nDCG@5 (nhị phân).
+- So với phần ③ (phụ, mô tả): trùng Top 5 và khớp thứ tự (nDCG có trọng số, gain = 6 − thứ hạng của chuyên gia). Thứ tự tiên quyết cho G lợi thế ở đây; chỉ báo cáo, không kiểm định.
+- G tính theo bước (đơn vị v0.3, tính cả module thay thế): chỉ để tham khảo.
+- **So cặp:** G − C+ (chính), C+ − C, G − C, G − G0, G − R; 10.000 lần bootstrap hồ sơ có seed, khoảng phân vị 95%; thắng/hòa/thua theo phủ lỗ hổng.
+- **Phân tầng:** có/không lỗ hổng cấp độ (32/18), lộ trình ≤5 và >5 bước, Junior/Middle/Senior.
+- **Chẩn đoán (liên kết catalog, phụ):**
+  - Chuyên gia so với catalog: trong các module được chọn, bao nhiêu gắn với đúng kỹ năng ở đúng cấp, cùng kỹ năng khác cấp, hay kỹ năng khác; và bao nhiêu lỗ hổng trùng nguyên tập của catalog.
+  - Top 5 đúng cấp trước khi chấm: G 184/184 (vài hồ sơ có ít hơn 5 module); C+ 127/250, 50 cùng kỹ năng khác cấp, 73 kỹ năng khác; C 78/250, 141, 31; G0 184/250; R 15/250.
+
+**Giả thuyết**
+- H1 (chính): phủ lỗ hổng@5 của G − C+ > 0 (khoảng 95% không chứa 0).
+- H2: C+ − C > 0: biết cấp giúp ích ngay cả khi không có đồ thị.
+- H3: chênh lệch G − C+ lớn hơn ở hồ sơ có lỗ hổng cấp độ.
+- H4 (mô tả): phần lớn lựa chọn của chuyên gia gắn với đúng kỹ năng và đúng cấp của lỗ hổng.
+
+**Hạn chế cần báo cáo**
+- Nhóm thẩm định là nội bộ, không phải chuyên gia độc lập; một vai trò và một nhóm hồ sơ tổng hợp.
+- Lỗ hổng được cho sẵn; v0.4.1 kiểm tra việc đề xuất, không kiểm tra việc tìm lỗ hổng.
+- Tiêu đề và đầu ra module vẫn có thể gợi độ sâu; nhiệm vụ chỉ mù cấp ở nhãn.
+- Cam kết độc lập là tự khai.
+- C và C+ là một thiết kế dựa trên nội dung; cách biểu diễn văn bản khác có thể tốt hơn.
+
+**Lệnh**
+```sh
+node documents/research/tools/rq1_v04.mjs form 20261204-v041                                  # đã chạy
+node documents/research/tools/rq1_v04.mjs adjudicate 20261204-v041 <phieu-A.xlsx> <phieu-B.xlsx>
+node documents/research/tools/rq1_v04.mjs score 20261204-v041 <phieu-A.xlsx> [<phieu-B.xlsx> [<phan-xu.xlsx>]]
+```
+
+### Kết quả tạm thời (run 20261204-v041, một phiếu có AI hỗ trợ, chốt ngày 04/12/2026)
+
+**Trạng thái.** Một phiếu (bí danh UE-01) được chấm bằng `rq1_v04.mjs score 20261204-v041 inputs/RQ1_v041_UE-01.xlsx`. Phiếu tự ghi vai trò là "Đánh giá tham khảo do AI hỗ trợ; không phải chuyên gia độc lập" và để trống cam kết độc lập, giờ bắt đầu/kết thúc và mục tham gia dựng catalog. Người dùng chốt các con số này làm kết quả tạm thời ngày 04/12/2026. Đây **không** phải kết quả nhóm thẩm định đã đăng ký: chỉ một người chấm, chưa phân xử, phiếu không độc lập. SHA-256 đầu vào bắt đầu bằng `5a2879dbeb98`; `report.json` có `preliminary: true`.
+
+**Tên gọi.** Thước đo chính được trình bày là **Gap Hit Rate@5 (GHR@5)**, "tỷ lệ trúng Top 5 theo lỗ hổng": tỷ lệ lỗ hổng của người học mà 5 module gợi ý có chứa module được chọn cho lỗ hổng đó. Đây chính là phủ lỗ hổng@5 đã đăng ký, với tên rõ hơn. HR@5 chuẩn (theo người học) vẫn được tính và đưa vào phụ lục: nó bão hòa (G, C+ và G0 đều 100%).
+
+| Phương pháp | GHR@5 | GHR@5 / trần | GHR@5 ở lỗ hổng cấp độ | HR@5 (chuẩn) | Trùng Top 5 |
+|---|---|---|---|---|---|
+| G | **84,2%** | 93,1% | 84,7% | 100% | 70,5% |
+| C+ | 69,2% | 76,8% | 71,4% | 100% | 54,0% |
+| C | 47,9% | 52,3% | 44,3% | 92% | 40,0% |
+| G0 | 86,3% | 96,0% | 85,9% | 100% | 77,1% |
+| R | 5,5% | 7,0% | 4,2% | 26% | 5,0% |
+
+| Chênh lệch so cặp (GHR@5, điểm %, KTC 95% bootstrap) | Mọi lỗ hổng | Lỗ hổng cấp độ | Thắng / hòa / thua |
+|---|---|---|---|
+| **G − C+ (H1)** | **+15,0 [9,9; 20,4]** | +13,3 [6,1; 21,5] | 24 / 25 / 1 |
+| C+ − C (H2) | +21,3 [14,8; 28,5] | +27,1 [16,7; 38,2] | 29 / 21 / 0 |
+| G − C | +36,3 [28,9; 44,0] | +40,4 [28,4; 52,7] | 39 / 11 / 0 |
+| G − G0 | −2,1 [−4,1; −0,3] | −1,2 [−4,9; 2,8] | 1 / 41 / 8 |
+| G − R | +78,7 [71,1; 85,8] | +80,5 [71,0; 89,4] | 50 / 0 / 0 |
+
+- H1 và H2 được ủng hộ trên phiếu này. H3 thì không: G − C+ là +10,4 điểm % ở 32 hồ sơ có lỗ hổng cấp độ (84,1% so với 73,7%) và +23,1 điểm % ở 18 hồ sơ không có (84,4% so với 61,3%).
+- G − G0 hơi âm: với 5 module, G dành chỗ cho module thay thế của cùng một lỗ hổng. Tính theo bước (đơn vị v0.3), G đạt 89,5%.
+- Độ dài lộ trình: >5 bước (n=15) G 54,3%, C+ 45,4%, C 29,3%; ≤5 bước (n=35) G 97,0%, C+ 79,4%, C 55,9%.
+- Chuyên gia so với catalog (H4): 251/280 module được chọn đúng kỹ năng và cấp của lỗ hổng, 22 cùng kỹ năng khác cấp, 7 kỹ năng khác; 172/214 lỗ hổng trùng nguyên tập của catalog.
+- Cách đọc: biết cấp độ giúp nhiều nhất (C+ ≫ C), liên kết của đồ thị cải thiện thêm (G > C+), còn thứ tự tiên quyết không làm tăng độ phủ khi chỉ có 5 module.
+
+## Protocol 0.3 (trước đó)
 
 **Trạng thái:** đã tính điểm ngày 03/12/2026 từ phiếu của một người chấm (`results/rq1/20261203-v03/report.json`). Kết quả sơ bộ cho tới khi xử lý xong các mục còn mở ở phần "Kết quả".
 

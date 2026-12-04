@@ -1,8 +1,113 @@
 # Experiment 1 Recommendation relevance
 
-Protocol version 0.3, 3 December 2026. Version 0.3 replaces the design of v0.2 where they conflict. The v0.2 text below is kept as history.
+Protocol version 0.4.1, 4 December 2026. Version 0.4 (revised to 0.4.1 the same day, before any official grading) is a new experiment registered before any v0.4 grading. The v0.3 run and its results stay as they are and are reported as the previous experiment. The v0.2 text below is kept as history.
 
-## Protocol 0.3 (current)
+## Protocol 0.4.1 (current, registered 2026-12-04; provisional result from one AI-assisted form)
+
+**Why v0.4, and why 0.4.1**
+1. In v0.3 the panel graded the methods' own cards against a need list the graph had computed. The form showed derived states, the needs `N1…` and each module's level. The second reviewer graded 2 on all 247 binding-matched cards: the panel may have matched levels to the list instead of judging content.
+2. In the gold set, 118 of the 214 gaps (55%, in 32 of 50 profiles) are level gaps: the learner holds the skill at another level.
+3. v0.4 lets the panel choose modules itself, from the whole catalog, without seeing any module level.
+4. **0.4.1 (user decision, 2026-12-04, before any official grading) makes the comparison fair on four points:**
+   - **Information.** Every method receives the gaps with their level, so withholding the level from the content method would make it a straw man. C+ (content with level) is added; G − C+ is the primary comparison. C (no level) is kept to measure the value of the level: C+ − C.
+   - **Budget.** Every method recommends exactly five modules. G takes modules in step order; in v0.3 one G step could hold two alternatives and count once.
+   - **Reference.** For each gap the panel writes every suitable module, with no limit, so a valid alternative is never counted as wrong. A separate, secondary "five to learn first" list measures prioritisation.
+   - **Independence.** The form asks for a written commitment (no algorithm output, `rankings.json`, catalog bindings, AI or scripts) and start and end times. The page flags a form whose choices are nearly identical to the catalog bindings.
+   - A pilot form for 0.4 (one reviewer, run `20261204-v04`) matched the catalog bindings on all 214 gaps. It is kept as a pilot and is not part of the results.
+
+**What each party receives**
+
+| | Learner gaps | Module levels | Other inputs |
+|---|---|---|---|
+| G | Skill × level | Yes (TEACHES bindings) | Prerequisite edges |
+| C+ | Skill × level | No: module text is title, description and outcomes | none |
+| C | Lacking skills only, no level | No | none |
+| Panel | Skill × level, with the target outcomes of that level | **No**: random codes M01–M72 with title, description and outcomes; no level, skill or binding | Career goal (Application Developer and its level, with the level scope) and the level's requirements across Foundation / Intermediate / Advanced, marked met or missing |
+
+- The gaps are the role-level requirements without official evidence or a passed baseline, derived from the raw facts; the engine checks that they equal the dataset gaps.
+- Module text was scanned for level words before registration: two benign uses ("intermediate values", "expert users"), no text changed.
+
+**Methods (five modules each)**
+
+| Id | Recommendation |
+|---|---|
+| G | Gaps in prerequisite order; each step lists every module that TEACHES the gap; the first five modules in step order. |
+| C+ | One TF-IDF query per gap (skill name, definition, outcomes of that level) against module text without the level; score = maximum cosine. No bindings or edges. |
+| C | One query per lacking skill (name, definition, outcomes of all levels); otherwise as C+. |
+| G0 | Exact-binding ablation on the gaps (reference). |
+| R | Seeded random (sanity check). |
+
+Seed `rq1-v04-20261204` (unchanged, so the codes M01… are the same as in 0.4). Engine: `frontend/src/features/platform-admin/rq1PanelEngineV4.ts`, shared by the page and `tools/rq1_v04.mjs`. Run `20261204-v041`: 50 profiles, 214 gaps (118 level gaps in 32 profiles).
+
+**Reference: internal panel**
+- One form, `RQ1_v041_Phieu_Chon_Module.xlsx`, the same for every reviewer: `Huong_dan`, `Tong_quan`, `Catalog_module`, `HS01`–`HS50`, `Nguoi_cham`.
+- Part ②: for each gap `L01…`, the codes of every module that fills it at that level, or "Không". A blank cell is refused.
+- Part ③: "if the learner can take only five modules", one code per row T1–T5 in learning order; fewer than five allowed, at least one required, no duplicates.
+- `Nguoi_cham`: alias, date, catalog involvement, independence commitment (Có/Không), start and end time, transparency note.
+- Two reviewers work independently. Agreement: identical gaps, mean Jaccard per gap, Cohen's κ over every gap × module decision; for part ③, identical ordered lists and mean Jaccard.
+- A third member adjudicates every gap and every Top 5 where the two answers differ. The final form keeps the agreed answers.
+
+**Metrics (against the adjudicated form)**
+- **Gap coverage@5 (registered primary):** share of a profile's gaps that have at least one panel-chosen module in the method's five. Gaps marked "Không" are left out.
+- Coverage / ceiling: covered gaps divided by min(5, gaps), the same ceiling for every method. Level-gap coverage@5.
+- HR@5, P@5, recall of the chosen modules, nDCG@5 (binary).
+- Against part ③ (secondary, descriptive): Top-5 overlap and order agreement (graded nDCG, gain 6 − panel rank). G's prerequisite order gives it an advantage here; this is reported, not tested.
+- G by steps (v0.3 unit, alternatives included): reference only.
+- **Paired analysis:** G − C+ (primary), C+ − C, G − C, G − G0, G − R; 10,000 seeded bootstrap resamples of profiles, 95% percentile interval; wins/ties/losses on gap coverage.
+- **Strata:** level gaps yes/no (32/18), pathway ≤5 vs >5 steps, Junior/Middle/Senior.
+- **Diagnostics (catalog bindings, secondary):**
+  - Panel vs catalog: of the chosen modules, how many are bound to the gap's skill at its level, the same skill at another level, or another skill; and how many gaps match the catalog set exactly.
+  - Top-5 level match before grading: G 184/184 at the right level (some profiles have fewer than five modules); C+ 127/250, 50 same skill other level, 73 other skill; C 78/250, 141, 31; G0 184/250; R 15/250.
+
+**Hypotheses**
+- H1 (primary): G − C+ gap coverage@5 > 0 (the 95% interval excludes 0).
+- H2: C+ − C gap coverage@5 > 0: knowing the level helps even without the graph.
+- H3: the G − C+ difference is larger in profiles with level gaps.
+- H4 (descriptive): most panel choices are bound to the gap's skill at the gap's level.
+
+**Known limitations to report**
+- The panel is internal, not independent experts; one role and one synthetic cohort.
+- The gaps are given, not judged by the panel; v0.4.1 tests recommendation, not gap detection.
+- Module titles and outcomes may still hint at depth; the task is level-blind only on labels.
+- The independence commitment is self-reported.
+- C and C+ are one content-based design; another text representation could do better.
+
+**Commands**
+```sh
+node documents/research/tools/rq1_v04.mjs form 20261204-v041                                  # already run
+node documents/research/tools/rq1_v04.mjs adjudicate 20261204-v041 <form-A.xlsx> <form-B.xlsx>
+node documents/research/tools/rq1_v04.mjs score 20261204-v041 <form-A.xlsx> [<form-B.xlsx> [<adjudication.xlsx>]]
+```
+
+### Provisional results (run 20261204-v041, one AI-assisted form, accepted 2026-12-04)
+
+**Status.** One form (alias UE-01) scored with `rq1_v04.mjs score 20261204-v041 inputs/RQ1_v041_UE-01.xlsx`. The form states its role as "AI-assisted reference assessment; not an independent expert" and leaves the independence commitment, start/end times and catalog involvement blank. The user accepted these figures as the provisional result on 2026-12-04. They are **not** the registered panel result: there is one reviewer, no adjudication, and the form is not independent. Input SHA-256 prefix `5a2879dbeb98`; `report.json` has `preliminary: true`.
+
+**Naming.** The primary metric is presented as **Gap Hit Rate@5 (GHR@5)**: the share of a learner's gaps for which the five recommended modules include a module chosen for that gap ("tỷ lệ trúng Top 5 theo lỗ hổng"). It is the registered gap coverage@5 under a clearer name. Standard HR@5 (per learner) is still computed and reported in the appendix: it saturates (G, C+ and G0 all reach 100%).
+
+| Method | GHR@5 | GHR@5 / ceiling | GHR@5 on level gaps | HR@5 (standard) | Top-5 overlap |
+|---|---|---|---|---|---|
+| G | **84.2%** | 93.1% | 84.7% | 100% | 70.5% |
+| C+ | 69.2% | 76.8% | 71.4% | 100% | 54.0% |
+| C | 47.9% | 52.3% | 44.3% | 92% | 40.0% |
+| G0 | 86.3% | 96.0% | 85.9% | 100% | 77.1% |
+| R | 5.5% | 7.0% | 4.2% | 26% | 5.0% |
+
+| Paired difference (GHR@5, pp, 95% bootstrap CI) | All gaps | Level gaps | W / T / L |
+|---|---|---|---|
+| **G − C+ (H1)** | **+15.0 [9.9; 20.4]** | +13.3 [6.1; 21.5] | 24 / 25 / 1 |
+| C+ − C (H2) | +21.3 [14.8; 28.5] | +27.1 [16.7; 38.2] | 29 / 21 / 0 |
+| G − C | +36.3 [28.9; 44.0] | +40.4 [28.4; 52.7] | 39 / 11 / 0 |
+| G − G0 | −2.1 [−4.1; −0.3] | −1.2 [−4.9; 2.8] | 1 / 41 / 8 |
+| G − R | +78.7 [71.1; 85.8] | +80.5 [71.0; 89.4] | 50 / 0 / 0 |
+
+- H1 and H2 are supported on this form. H3 is not: G − C+ is +10.4 pp in the 32 profiles with level gaps (84.1% vs 73.7%) and +23.1 pp in the 18 without (84.4% vs 61.3%).
+- G − G0 is slightly negative: with five modules, G spends slots on alternative modules of the same gap. Scored by steps (v0.3 unit), G reaches 89.5%.
+- Pathway length: >5 steps (n=15) G 54.3%, C+ 45.4%, C 29.3%; ≤5 steps (n=35) G 97.0%, C+ 79.4%, C 55.9%.
+- Panel vs catalog (H4): 251/280 chosen modules at the gap's skill and level, 22 same skill other level, 7 other skill; 172/214 gaps equal the catalog set.
+- Reading: knowing the level helps most (C+ ≫ C), the graph's bindings add to it (G > C+), and the prerequisite order adds nothing to coverage under a five-module budget.
+
+## Protocol 0.3 (previous)
 
 **Status:** scored on 2026-12-03 from one reviewer's form (`results/rq1/20261203-v03/report.json`). Preliminary until the open items under "Results" are closed.
 

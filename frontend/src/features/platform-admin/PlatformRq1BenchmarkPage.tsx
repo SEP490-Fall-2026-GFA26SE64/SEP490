@@ -1,6 +1,7 @@
 import { readTop5Reference } from './rq1Top5Reference'
 import * as React from 'react'
 import {
+  AlertTriangle,
   BookOpen,
   CheckCircle2,
   Database,
@@ -42,6 +43,7 @@ import {
 } from './rq1BenchmarkEngine'
 import { Rq1CatalogRepositoryTab } from './Rq1CatalogRepositoryTab'
 import { Rq1PanelV3Tab } from './Rq1PanelV3Tab'
+import { Rq1PanelV4Tab } from './Rq1PanelV4Tab'
 import { Rq1ProfilePathwayInspector } from './Rq1ProfilePathwayInspector'
 import { Rq1ComparisonOverviewTab } from './Rq1ComparisonOverviewTab'
 import { buildRq1WebDemoReport, downloadRq1ShortlistExcel, downloadRq1ShortlistJson } from './rq1ShortlistExport'
@@ -67,8 +69,8 @@ export function PlatformRq1BenchmarkPage() {
   const uploadRevision = React.useRef(0)
 
   const [activeTab, setActiveTab] = React.useState<string>('pathway-inspector')
-  // Top-level view: the current v0.3 protocol first, the stored catalog, and the superseded v0.2 flow as history.
-  const [view, setView] = React.useState<'v3' | 'catalog' | 'v2'>('v3')
+  // Top-level view: the current v0.4 protocol first, the stored catalog, then v0.3 and v0.2 as history.
+  const [view, setView] = React.useState<'v4' | 'catalog' | 'v3' | 'v2'>('v4')
 
   const step1InputRef = React.useRef<HTMLInputElement>(null)
   const step2InputRef = React.useRef<HTMLInputElement>(null)
@@ -293,8 +295,8 @@ export function PlatformRq1BenchmarkPage() {
           }
           description={
             isVi
-              ? 'Protocol v0.3: cùng 50 hồ sơ, cùng danh sách nhu cầu học cho mọi phương pháp; nhóm thẩm định chấm mù các module rồi so Hit Rate@5 của đồ thị (G), lọc nội dung (C) và ngẫu nhiên (R).'
-              : 'Protocol v0.3: the same 50 profiles and learning needs for every method; a panel grades modules blind, then Hit Rate@5 of graph (G), content (C) and random (R) is compared.'
+              ? 'Protocol v0.4.1: đồ thị (G), nội dung có cấp (C+), nội dung không cấp (C) và chuyên gia nhận cùng lỗ hổng của 50 hồ sơ; mỗi phương pháp đề xuất 5 module. Chuyên gia tự chọn module trong 72 module không ghi cấp. So sánh chính: G với C+.'
+              : 'Protocol v0.4.1: graph (G), content with level (C+), content without level (C) and the panel get the same gaps of 50 profiles; each method recommends five modules. The panel picks from the 72 modules shown without levels. Primary comparison: G vs C+.'
           }
           actions={
             <div className="flex items-center gap-2 flex-wrap">
@@ -332,23 +334,39 @@ export function PlatformRq1BenchmarkPage() {
           }
         />
 
-        <Tabs value={view} onValueChange={(v) => setView(v as 'v3' | 'catalog' | 'v2')} className="space-y-4">
+        <Tabs value={view} onValueChange={(v) => setView(v as 'v4' | 'catalog' | 'v3' | 'v2')} className="space-y-4">
           <TabsList className="flex h-auto flex-wrap gap-1 bg-muted p-1" aria-label={isVi ? 'Chế độ xem RQ1' : 'RQ1 views'}>
-            <TabsTrigger value="v3" className="text-xs sm:text-sm" data-testid="rq1-view-v3">
+            <TabsTrigger value="v4" className="text-xs sm:text-sm" data-testid="rq1-view-v4">
               <Users size={14} className="mr-1.5" />
-              {isVi ? 'Thực nghiệm v0.3 (hiện hành)' : 'Experiment v0.3 (current)'}
+              {isVi ? 'Thực nghiệm v0.4 (hiện hành)' : 'Experiment v0.4 (current)'}
             </TabsTrigger>
             <TabsTrigger value="catalog" className="text-xs sm:text-sm" data-testid="rq1-view-catalog">
               <BookOpen size={14} className="mr-1.5" />
-              {isVi ? 'Kho 20 kỹ năng & 72 học phần' : 'Catalog: 20 skills & 72 modules'}
+              {isVi ? 'Kho 20 kỹ năng · 72 học phần' : 'Catalog: 20 skills · 72 modules'}
+            </TabsTrigger>
+            <TabsTrigger value="v3" className="text-xs sm:text-sm" data-testid="rq1-view-v3">
+              <GitFork size={14} className="mr-1.5" />
+              {isVi ? 'Lịch sử v0.3 (nhu cầu chung)' : 'History v0.3 (shared needs)'}
             </TabsTrigger>
             <TabsTrigger value="v2" className="text-xs sm:text-sm" data-testid="rq1-view-v2">
               <GitFork size={14} className="mr-1.5" />
-              {isVi ? 'Lịch sử v0.2 (G0 · C0 · danh sách đồng thuận)' : 'History v0.2 (G0 · C0 · consensus list)'}
+              {isVi ? 'Lịch sử v0.2 (G0 · C0)' : 'History v0.2 (G0 · C0)'}
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="v3" forceMount>
+          <TabsContent value="v4" forceMount>
+            <Rq1PanelV4Tab isVi={isVi} />
+          </TabsContent>
+
+          <TabsContent value="v3" forceMount className="space-y-4">
+            <Card className="border-warning/40 bg-warning/5">
+              <CardContent className="flex items-start gap-2 py-3 text-sm">
+                <AlertTriangle size={16} className="mt-0.5 shrink-0 text-warning" />
+                {isVi
+                  ? 'Thực nghiệm v0.3 (đã chấm 03/12/2026): mọi phương pháp và người chấm dùng chung danh sách nhu cầu do đồ thị tính. Giữ để đối chiếu; thực nghiệm hiện hành là v0.4.'
+                  : 'Experiment v0.3 (graded 3 Dec 2026): every method and the panel shared the needs computed by the graph. Kept for reference; the current experiment is v0.4.'}
+              </CardContent>
+            </Card>
             <Rq1PanelV3Tab isVi={isVi} />
           </TabsContent>
 
@@ -360,8 +378,8 @@ export function PlatformRq1BenchmarkPage() {
         <Card className="border-warning/40 bg-warning/5">
           <CardContent className="py-3 text-sm text-foreground">
             {isVi
-              ? 'Đây là luồng của protocol v0.2, chỉ giữ để đối chiếu. Kết quả RQ1 hiện hành nằm ở tab "Thực nghiệm v0.3".'
-              : 'This is the protocol v0.2 flow, kept for reference only. The current RQ1 result is in the "Experiment v0.3" tab.'}
+              ? 'Đây là luồng của protocol v0.2, chỉ giữ để đối chiếu. Thực nghiệm hiện hành nằm ở tab "Thực nghiệm v0.4".'
+              : 'This is the protocol v0.2 flow, kept for reference only. The current experiment is in the "Experiment v0.4" tab.'}
           </CardContent>
         </Card>
         {/* Hidden File Inputs */}

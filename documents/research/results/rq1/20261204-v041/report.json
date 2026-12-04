@@ -1,0 +1,5322 @@
+{
+  "runId": "20261204-v041",
+  "scoredForm": {
+    "reviewer": "UE-01",
+    "reviewedOn": "2026-12-04",
+    "adjudicated": false
+  },
+  "preliminary": true,
+  "summary": {
+    "profileCount": 50,
+    "means": {
+      "G": {
+        "gapCoverage": 0.8418174603174603,
+        "gapCoverageCeil": 0.9309999999999998,
+        "levelGapCoverage": 0.8466641865079366,
+        "hit": 1,
+        "precision": 0.7119999999999999,
+        "recall": 0.736367243867244,
+        "ndcg": 0.9359934262424768,
+        "top5Overlap": 0.7046666666666668,
+        "top5Ndcg": 0.6589420990582788
+      },
+      "CL": {
+        "gapCoverage": 0.6922301587301587,
+        "gapCoverageCeil": 0.768,
+        "levelGapCoverage": 0.7137524801587304,
+        "hit": 1,
+        "precision": 0.5119999999999999,
+        "recall": 0.5749891774891774,
+        "ndcg": 0.7186769229412419,
+        "top5Overlap": 0.5403333333333332,
+        "top5Ndcg": 0.5338843841743562
+      },
+      "C": {
+        "gapCoverage": 0.47919047619047617,
+        "gapCoverageCeil": 0.5233333333333333,
+        "levelGapCoverage": 0.4429811507936508,
+        "hit": 0.92,
+        "precision": 0.33599999999999997,
+        "recall": 0.413634199134199,
+        "ndcg": 0.41529968682894514,
+        "top5Overlap": 0.3999999999999998,
+        "top5Ndcg": 0.3277526859152689
+      },
+      "G0": {
+        "gapCoverage": 0.862809523809524,
+        "gapCoverageCeil": 0.96,
+        "levelGapCoverage": 0.858717757936508,
+        "hit": 1,
+        "precision": 0.72,
+        "recall": 0.7482243867243867,
+        "ndcg": 0.942184724560263,
+        "top5Overlap": 0.7713333333333334,
+        "top5Ndcg": 0.7414292131453654
+      },
+      "R": {
+        "gapCoverage": 0.05512698412698413,
+        "gapCoverageCeil": 0.07,
+        "levelGapCoverage": 0.04151785714285714,
+        "hit": 0.26,
+        "precision": 0.064,
+        "recall": 0.04543867243867243,
+        "ndcg": 0.061339170778984896,
+        "top5Overlap": 0.05000000000000001,
+        "top5Ndcg": 0.032214150390325415
+      }
+    },
+    "gStepGapCoverage": 0.8946428571428574,
+    "paired": {
+      "G-CL": {
+        "gapCoverage": {
+          "mean": 0.14958730158730157,
+          "low": 0.09901587301587304,
+          "high": 0.20361904761904764
+        },
+        "levelGapCoverage": {
+          "mean": 0.13291170634920638,
+          "low": 0.0613095238095238,
+          "high": 0.21453373015873015
+        },
+        "top5Overlap": {
+          "mean": 0.16433333333333333,
+          "low": 0.095,
+          "high": 0.23633333333333334
+        },
+        "wins": 24,
+        "ties": 25,
+        "losses": 1
+      },
+      "CL-C": {
+        "gapCoverage": {
+          "mean": 0.21303968253968253,
+          "low": 0.1484920634920635,
+          "high": 0.2851666666666667
+        },
+        "levelGapCoverage": {
+          "mean": 0.27077132936507936,
+          "low": 0.16703869047619047,
+          "high": 0.3815104166666667
+        },
+        "top5Overlap": {
+          "mean": 0.14033333333333334,
+          "low": 0.06633333333333334,
+          "high": 0.21899999999999997
+        },
+        "wins": 29,
+        "ties": 21,
+        "losses": 0
+      },
+      "G-C": {
+        "gapCoverage": {
+          "mean": 0.36262698412698413,
+          "low": 0.28853174603174603,
+          "high": 0.43974603174603183
+        },
+        "levelGapCoverage": {
+          "mean": 0.4036830357142857,
+          "low": 0.2836309523809524,
+          "high": 0.5270461309523808
+        },
+        "top5Overlap": {
+          "mean": 0.30466666666666664,
+          "low": 0.214,
+          "high": 0.39666666666666667
+        },
+        "wins": 39,
+        "ties": 11,
+        "losses": 0
+      },
+      "G-G0": {
+        "gapCoverage": {
+          "mean": -0.020992063492063496,
+          "low": -0.04073809523809525,
+          "high": -0.0029126984126984067
+        },
+        "levelGapCoverage": {
+          "mean": -0.012053571428571434,
+          "low": -0.04851190476190477,
+          "high": 0.027604166666666666
+        },
+        "top5Overlap": {
+          "mean": -0.06666666666666668,
+          "low": -0.10800000000000003,
+          "high": -0.028000000000000004
+        },
+        "wins": 1,
+        "ties": 41,
+        "losses": 8
+      },
+      "G-R": {
+        "gapCoverage": {
+          "mean": 0.7866904761904762,
+          "low": 0.7114999999999999,
+          "high": 0.858
+        },
+        "levelGapCoverage": {
+          "mean": 0.8051463293650795,
+          "low": 0.7098338293650793,
+          "high": 0.8943948412698413
+        },
+        "top5Overlap": {
+          "mean": 0.6546666666666668,
+          "low": 0.5759999999999998,
+          "high": 0.7323333333333334
+        },
+        "wins": 50,
+        "ties": 0,
+        "losses": 0
+      }
+    },
+    "byLevelGap": {
+      "HAS_LEVEL_GAP": {
+        "n": 32,
+        "gapCoverage": {
+          "G": 0.8406746031746033,
+          "CL": 0.7365823412698413,
+          "C": 0.4959325396825397,
+          "G0": 0.8684399801587303,
+          "R": 0.05106646825396825
+        }
+      },
+      "NO_LEVEL_GAP": {
+        "n": 18,
+        "gapCoverage": {
+          "G": 0.8438492063492062,
+          "CL": 0.6133818342151676,
+          "C": 0.4494268077601411,
+          "G0": 0.8527998236331569,
+          "R": 0.06234567901234568
+        }
+      }
+    },
+    "byStratum": {
+      "STEPS_GT5": {
+        "n": 15,
+        "gapCoverage": {
+          "G": 0.5427248677248677,
+          "CL": 0.45410052910052906,
+          "C": 0.29285714285714287,
+          "G0": 0.596031746031746,
+          "R": 0.0970899470899471
+        }
+      },
+      "STEPS_LE5": {
+        "n": 35,
+        "gapCoverage": {
+          "G": 0.9700000000000001,
+          "CL": 0.7942857142857144,
+          "C": 0.559047619047619,
+          "G0": 0.9771428571428572,
+          "R": 0.03714285714285714
+        }
+      }
+    },
+    "byRoleLevel": {
+      "Junior": {
+        "n": 17,
+        "gapCoverage": {
+          "G": 0.8346638655462185,
+          "CL": 0.590639589169001,
+          "C": 0.4170401493930906,
+          "G0": 0.844140989729225,
+          "R": 0.06601307189542484
+        }
+      },
+      "Middle": {
+        "n": 17,
+        "gapCoverage": {
+          "G": 0.8514472455648926,
+          "CL": 0.7393090569561157,
+          "C": 0.4699813258636788,
+          "G0": 0.867203548085901,
+          "R": 0.06475256769374416
+        }
+      },
+      "Senior": {
+        "n": 16,
+        "gapCoverage": {
+          "G": 0.839186507936508,
+          "CL": 0.7501488095238096,
+          "C": 0.5550099206349207,
+          "G0": 0.8779761904761905,
+          "R": 0.03333333333333333
+        }
+      }
+    },
+    "panelLevels": {
+      "rightLevel": 251,
+      "sameSkillOtherLevel": 22,
+      "otherSkill": 7,
+      "total": 280,
+      "gapsWithoutChoice": 0,
+      "exactSets": 172,
+      "gaps": 214
+    },
+    "agreement": null
+  },
+  "levelMatch": {
+    "G": {
+      "rightLevel": 184,
+      "sameSkillOtherLevel": 0,
+      "otherSkill": 0,
+      "total": 184
+    },
+    "CL": {
+      "rightLevel": 127,
+      "sameSkillOtherLevel": 50,
+      "otherSkill": 73,
+      "total": 250
+    },
+    "C": {
+      "rightLevel": 78,
+      "sameSkillOtherLevel": 141,
+      "otherSkill": 31,
+      "total": 250
+    },
+    "G0": {
+      "rightLevel": 184,
+      "sameSkillOtherLevel": 2,
+      "otherSkill": 64,
+      "total": 250
+    },
+    "R": {
+      "rightLevel": 15,
+      "sameSkillOtherLevel": 39,
+      "otherSkill": 196,
+      "total": 250
+    }
+  },
+  "perProfile": [
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": false,
+      "chosenCount": 1,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 0.6309297535714575,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.6309297535714575
+        },
+        "C": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 0.43067655807339306,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.43067655807339306
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": null,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": true,
+      "chosenCount": 8,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.5714285714285714,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.5714285714285714,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.625,
+          "ndcg": 1,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.22913290353536797
+        },
+        "CL": {
+          "gapCoverage": 0.42857142857142855,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": 0.42857142857142855,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.375,
+          "ndcg": 0.6843515475204855,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.3534809469115993
+        },
+        "C": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        },
+        "G0": {
+          "gapCoverage": 0.7142857142857143,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 0.7142857142857143,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.625,
+          "ndcg": 1,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.822307259187953
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 0.7142857142857143
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": false,
+      "chosenCount": 11,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.4444444444444444,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.45454545454545453,
+          "ndcg": 1,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.37897368646450197
+        },
+        "CL": {
+          "gapCoverage": 0.3333333333333333,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.2727272727272727,
+          "ndcg": 0.7227265726449519,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.3071136896930767
+        },
+        "C": {
+          "gapCoverage": 0.2222222222222222,
+          "gapCoverageCeil": 0.4,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.18181818181818182,
+          "ndcg": 0.36005461457723403,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.2096377069959408
+        },
+        "G0": {
+          "gapCoverage": 0.5555555555555556,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.45454545454545453,
+          "ndcg": 1,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.4339968484496134
+        },
+        "R": {
+          "gapCoverage": 0.1111111111111111,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.09090909090909091,
+          "ndcg": 0.16958010263680806,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.24338184081081995
+        }
+      },
+      "gStepGapCoverage": 0.5555555555555556
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 1,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "C": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 0.5,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.5
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": false,
+      "chosenCount": 2,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.6131471927654584,
+          "top5Overlap": 0.5,
+          "top5Ndcg": 0.6645649565734895
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 0.8772153153380493,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.8935349950641011
+        },
+        "C": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 0.9197207891481876,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.9303909392028853
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.6131471927654584,
+          "top5Overlap": 0.5,
+          "top5Ndcg": 0.6645649565734895
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": null,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 3,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 1,
+          "ndcg": 0.9674679834891693,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.9360529099703984
+        },
+        "CL": {
+          "gapCoverage": 0.6666666666666666,
+          "gapCoverageCeil": 0.6666666666666666,
+          "levelGapCoverage": 0.6666666666666666,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.49818925746641285,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.40066578838327094
+        },
+        "C": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 1,
+          "ndcg": 0.9674679834891693,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.8507691554334583
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 3,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.9036904578863014
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 1,
+          "ndcg": 0.9469024295259745,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.9353350294142029
+        },
+        "C": {
+          "gapCoverage": 0.6666666666666666,
+          "gapCoverageCeil": 0.6666666666666666,
+          "levelGapCoverage": 0.6666666666666666,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.4776237035032179,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.4782071763016252
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.9854904886373149
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": false,
+      "chosenCount": 3,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.7653606369886217,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.6820523509335344
+        },
+        "CL": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.46927872602275644,
+          "top5Overlap": 0.3333333333333333,
+          "top5Ndcg": 0.5540952673819174
+        },
+        "C": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.6508205185601091,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.7255779151115724
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.7653606369886217,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.7638523816845478
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": null,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": true,
+      "chosenCount": 12,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.4444444444444444,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.4444444444444444,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.4166666666666667,
+          "ndcg": 1,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        },
+        "CL": {
+          "gapCoverage": 0.5555555555555556,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 0.5555555555555556,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.4166666666666667,
+          "ndcg": 1,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.34073457713514793
+        },
+        "C": {
+          "gapCoverage": 0.1111111111111111,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": 0.1111111111111111,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.08333333333333333,
+          "ndcg": 0.21398626473452756,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.12284547587723067
+        },
+        "G0": {
+          "gapCoverage": 0.4444444444444444,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.4444444444444444,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.4166666666666667,
+          "ndcg": 1,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.5018191623417325
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 0.5555555555555556
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 5,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.6927129565477466
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.8155584324249772
+        },
+        "C": {
+          "gapCoverage": 0.75,
+          "gapCoverageCeil": 0.75,
+          "levelGapCoverage": 0.6666666666666666,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.6,
+          "ndcg": 0.639945385422766,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.5731012291228343
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.724954522863625
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": false,
+      "chosenCount": 7,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.7034994661900285
+        },
+        "CL": {
+          "gapCoverage": 0.8,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.5714285714285714,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.5991718986660606
+        },
+        "C": {
+          "gapCoverage": 0.4,
+          "gapCoverageCeil": 0.4,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.2857142857142857,
+          "ndcg": 0.36005461457723403,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.39390592081178677
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.6523406333250464
+        },
+        "R": {
+          "gapCoverage": 0.2,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.14285714285714285,
+          "ndcg": 0.21398626473452756,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.12284547587723067
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 1,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "C": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": false,
+      "chosenCount": 7,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.5437467037409207
+        },
+        "CL": {
+          "gapCoverage": 0.75,
+          "gapCoverageCeil": 0.75,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.42857142857142855,
+          "ndcg": 0.7227265726449519,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.4867636816216399
+        },
+        "C": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.2857142857142857,
+          "ndcg": 0.34519134224686937,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.3071136896930767
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.7031502153805566
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": null,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": true,
+      "chosenCount": 7,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.6666666666666666,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.6666666666666666,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.5714285714285714,
+          "ndcg": 0.830419897363192,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.3403852605991415
+        },
+        "CL": {
+          "gapCoverage": 0.6666666666666666,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.6666666666666666,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.5714285714285714,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.6942155240467472
+        },
+        "C": {
+          "gapCoverage": 0.6666666666666666,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.6666666666666666,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.5714285714285714,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.6942155240467472
+        },
+        "G0": {
+          "gapCoverage": 0.8333333333333334,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 0.8333333333333334,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "ndcg": 1,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.656730241758012
+        },
+        "R": {
+          "gapCoverage": 0.16666666666666666,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": 0.16666666666666666,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.14285714285714285,
+          "ndcg": 0.21398626473452756,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.12284547587723067
+        }
+      },
+      "gStepGapCoverage": 0.8333333333333334
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": false,
+      "chosenCount": 2,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.9509457695419297
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 0.8772153153380493,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.817864513372056
+        },
+        "C": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.3065735963827292,
+          "top5Overlap": 0.5,
+          "top5Ndcg": 0.26582598262939583
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.9509457695419297
+        },
+        "R": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.2640681225725909,
+          "top5Overlap": 0.5,
+          "top5Ndcg": 0.2289700384906115
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 2,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "C": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.38685280723454163,
+          "top5Overlap": 0.5,
+          "top5Ndcg": 0.41929380428313806
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.9509457695419297
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": true,
+      "chosenCount": 12,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.4444444444444444,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.5,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.4166666666666667,
+          "ndcg": 1,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.11724990007724899
+        },
+        "CL": {
+          "gapCoverage": 0.3333333333333333,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": 0.16666666666666666,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.25,
+          "ndcg": 0.7227265726449519,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.3071136896930767
+        },
+        "C": {
+          "gapCoverage": 0.2222222222222222,
+          "gapCoverageCeil": 0.4,
+          "levelGapCoverage": 0,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.16666666666666666,
+          "ndcg": 0.30078518014914984,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        },
+        "G0": {
+          "gapCoverage": 0.4444444444444444,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.3333333333333333,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.830419897363192,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.1726750950023888
+        },
+        "R": {
+          "gapCoverage": 0.1111111111111111,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": 0.16666666666666666,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.08333333333333333,
+          "ndcg": 0.21398626473452756,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.061422737938615336
+        }
+      },
+      "gStepGapCoverage": 0.5555555555555556
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": true,
+      "chosenCount": 11,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.4444444444444444,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.4,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.45454545454545453,
+          "ndcg": 1,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.1812078191227043
+        },
+        "CL": {
+          "gapCoverage": 0.4444444444444444,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.4,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.36363636363636365,
+          "ndcg": 0.8539316501572937,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.3894109452973119
+        },
+        "C": {
+          "gapCoverage": 0.2222222222222222,
+          "gapCoverageCeil": 0.4,
+          "levelGapCoverage": 0.2,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.18181818181818182,
+          "ndcg": 0.30078518014914984,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.38301136934380803
+        },
+        "G0": {
+          "gapCoverage": 0.4444444444444444,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.4,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.45454545454545453,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.5533799624202085
+        },
+        "R": {
+          "gapCoverage": 0.1111111111111111,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": 0,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.09090909090909091,
+          "ndcg": 0.14606834984270645,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 0.5555555555555556
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 3,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.9036904578863014
+        },
+        "CL": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": 0.5,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.46927872602275644,
+          "top5Overlap": 0.3333333333333333,
+          "top5Ndcg": 0.44327621390553396
+        },
+        "C": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": 0.5,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.38364913903790027,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.40526198374270916
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 1,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 0.5,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.5
+        },
+        "C": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 0.5,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.5
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": false,
+      "chosenCount": 7,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.8,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.5219423962578522
+        },
+        "CL": {
+          "gapCoverage": 0.4,
+          "gapCoverageCeil": 0.4,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.2857142857142857,
+          "ndcg": 0.5087403079104241,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.09735273632432798
+        },
+        "C": {
+          "gapCoverage": 0.2,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.14285714285714285,
+          "ndcg": 0.16958010263680806,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        },
+        "G0": {
+          "gapCoverage": 0.6,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "ndcg": 1,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.4856103649321112
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": null,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 4,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.75,
+          "ndcg": 0.8318724637288826,
+          "top5Overlap": 0.75,
+          "top5Ndcg": 0.8249458031522124
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.75,
+          "ndcg": 0.75369761125927,
+          "top5Overlap": 0.75,
+          "top5Ndcg": 0.7236550928489685
+        },
+        "C": {
+          "gapCoverage": 0.3333333333333333,
+          "gapCoverageCeil": 0.3333333333333333,
+          "levelGapCoverage": 0,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.25,
+          "ndcg": 0.24630238874073,
+          "top5Overlap": 0.25,
+          "top5Ndcg": 0.2553060798126296
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.75,
+          "ndcg": 0.8318724637288826,
+          "top5Overlap": 0.75,
+          "top5Ndcg": 0.7105379628604126
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": false,
+      "chosenCount": 7,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.8,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.5773675911829921
+        },
+        "CL": {
+          "gapCoverage": 0.2,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.14285714285714285,
+          "ndcg": 0.3391602052736161,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        },
+        "C": {
+          "gapCoverage": 0.2,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.14285714285714285,
+          "ndcg": 0.16958010263680806,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        },
+        "G0": {
+          "gapCoverage": 0.8,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "ndcg": 1,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.7521758343521925
+        },
+        "R": {
+          "gapCoverage": 0.2,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.14285714285714285,
+          "ndcg": 0.14606834984270645,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.2096377069959408
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": false,
+      "chosenCount": 8,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.7142857142857143,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.625,
+          "ndcg": 1,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.36738056765104476
+        },
+        "CL": {
+          "gapCoverage": 0.5714285714285714,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.5,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.2561282105872713
+        },
+        "C": {
+          "gapCoverage": 0.42857142857142855,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.375,
+          "ndcg": 0.5147714448836774,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.17152184403939466
+        },
+        "G0": {
+          "gapCoverage": 0.7142857142857143,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.625,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.5736791591131579
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": null,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 0.7142857142857143
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": false,
+      "chosenCount": 2,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "CL": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.6131471927654584,
+          "top5Overlap": 0.5,
+          "top5Ndcg": 0.6645649565734895
+        },
+        "C": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.23719771276929622,
+          "top5Overlap": 0.5,
+          "top5Ndcg": 0.2570888190401556
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.9509457695419297
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": null,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 7,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.8,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.75,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "ndcg": 1,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.6014784005920489
+        },
+        "CL": {
+          "gapCoverage": 0.8,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.75,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.5714285714285714,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.4245896599335242
+        },
+        "C": {
+          "gapCoverage": 0.4,
+          "gapCoverageCeil": 0.4,
+          "levelGapCoverage": 0.25,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.2857142857142857,
+          "ndcg": 0.4703652827859579,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.09735273632432798
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.7142857142857143,
+          "ndcg": 1,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.5428194572145907
+        },
+        "R": {
+          "gapCoverage": 0.2,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": 0,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.14285714285714285,
+          "ndcg": 0.16958010263680806,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.04867636816216399
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": true,
+      "chosenCount": 9,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.7142857142857143,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 0.7142857142857143,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.5555555555555556,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.4270721246363423
+        },
+        "CL": {
+          "gapCoverage": 0.42857142857142855,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": 0.42857142857142855,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.6992148198508501,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.3071136896930767
+        },
+        "C": {
+          "gapCoverage": 0.42857142857142855,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": 0.42857142857142855,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.5296347172140421,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.2096377069959408
+        },
+        "G0": {
+          "gapCoverage": 0.7142857142857143,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 0.7142857142857143,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.5555555555555556,
+          "ndcg": 1,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.3824360483711375
+        },
+        "R": {
+          "gapCoverage": 0.42857142857142855,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": 0.42857142857142855,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.7227265726449519,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.061422737938615336
+        }
+      },
+      "gStepGapCoverage": 0.7142857142857143
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 3,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.7653606369886217,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.7928714044099179
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.7653606369886217,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.7928714044099179
+        },
+        "C": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": 0.5,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.46927872602275644,
+          "top5Overlap": 0.3333333333333333,
+          "top5Ndcg": 0.44327621390553396
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 1,
+          "ndcg": 0.9674679834891693,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.9769529253459049
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": false,
+      "chosenCount": 11,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.5555555555555556,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.45454545454545453,
+          "ndcg": 1,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.37897368646450197
+        },
+        "CL": {
+          "gapCoverage": 0.4444444444444444,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.36363636363636365,
+          "ndcg": 0.8539316501572937,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.4867636816216399
+        },
+        "C": {
+          "gapCoverage": 0.2222222222222222,
+          "gapCoverageCeil": 0.4,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.18181818181818182,
+          "ndcg": 0.3156484524795145,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.24338184081081995
+        },
+        "G0": {
+          "gapCoverage": 0.5555555555555556,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.45454545454545453,
+          "ndcg": 1,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.2966738218426136
+        },
+        "R": {
+          "gapCoverage": 0.1111111111111111,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.09090909090909091,
+          "ndcg": 0.13120507751234178,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 0.5555555555555556
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 5,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 1,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.7649222041286439
+        },
+        "CL": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": 0.5,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.4,
+          "ndcg": 0.5087403079104241,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.6327927861081318
+        },
+        "C": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": 0.5,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.4,
+          "ndcg": 0.3156484524795145,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.36916446500838446
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 1,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.7832641497050769
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": false,
+      "chosenCount": 4,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.75,
+          "ndcg": 0.8318724637288826,
+          "top5Overlap": 0.75,
+          "top5Ndcg": 0.7852102043086681
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.5,
+          "ndcg": 0.5585075862632192,
+          "top5Overlap": 0.5,
+          "top5Ndcg": 0.6800867149564599
+        },
+        "C": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.25,
+          "ndcg": 0.3903800499921017,
+          "top5Overlap": 0.25,
+          "top5Ndcg": 0.5058132033864255
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.75,
+          "ndcg": 0.8318724637288826,
+          "top5Overlap": 0.75,
+          "top5Ndcg": 0.8622819238763403
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": null,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": true,
+      "chosenCount": 12,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.4444444444444444,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.375,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.4166666666666667,
+          "ndcg": 1,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.18830589669515202
+        },
+        "CL": {
+          "gapCoverage": 0.4444444444444444,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.375,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.3204880968462205
+        },
+        "C": {
+          "gapCoverage": 0.3333333333333333,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": 0.25,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.25,
+          "ndcg": 0.6992148198508501,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.24569095175446135
+        },
+        "G0": {
+          "gapCoverage": 0.5555555555555556,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 0.625,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.4166666666666667,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.3879083777983113
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 0.5555555555555556
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 5,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.8679232326569755
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 1,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.8472220687505321
+        },
+        "C": {
+          "gapCoverage": 0.25,
+          "gapCoverageCeil": 0.25,
+          "levelGapCoverage": 0,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.2,
+          "ndcg": 0.16958010263680806,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.04867636816216399
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.8155584324249772
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": false,
+      "chosenCount": 5,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.5893626772099432
+        },
+        "CL": {
+          "gapCoverage": 0.6666666666666666,
+          "gapCoverageCeil": 0.6666666666666666,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.4,
+          "ndcg": 0.48522855511632257,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.3069904433202688
+        },
+        "C": {
+          "gapCoverage": 0.6666666666666666,
+          "gapCoverageCeil": 0.6666666666666666,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.4,
+          "ndcg": 0.4703652827859579,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.28565863301948
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.6604713902318681
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": null,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": false,
+      "chosenCount": 11,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.625,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.45454545454545453,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.6130715194055061
+        },
+        "CL": {
+          "gapCoverage": 0.375,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.2727272727272727,
+          "ndcg": 0.6992148198508501,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        },
+        "C": {
+          "gapCoverage": 0.25,
+          "gapCoverageCeil": 0.4,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.18181818181818182,
+          "ndcg": 0.36005461457723403,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        },
+        "G0": {
+          "gapCoverage": 0.625,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.45454545454545453,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.76198505580831
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": null,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 0.625
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 3,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.7653606369886217,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.7928714044099179
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.7653606369886217,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.7928714044099179
+        },
+        "C": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.5307212739772434,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.5567237860944659
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.7653606369886217,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.8337714197854247
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": false,
+      "chosenCount": 6,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.75,
+          "gapCoverageCeil": 0.75,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.8532196117640075
+        },
+        "CL": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.5531464700081437,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.4403964244031173
+        },
+        "C": {
+          "gapCoverage": 0.25,
+          "gapCoverageCeil": 0.25,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.16666666666666666,
+          "ndcg": 0.21398626473452756,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.12284547587723067
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.8333333333333334,
+          "ndcg": 1,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.8192468644948114
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": null,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 3,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.7653606369886217,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.8337714197854247
+        },
+        "CL": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": 0,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.7653606369886217,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.6530333282081644
+        },
+        "C": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": 0,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.7039180890341347,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.5540952673819174
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.7653606369886217,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.8337714197854247
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 5,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "ndcg": 0.8539316501572937,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.6113403384521883
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "ndcg": 0.8539316501572937,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.5528020324298849
+        },
+        "C": {
+          "gapCoverage": 0.75,
+          "gapCoverageCeil": 0.75,
+          "levelGapCoverage": 0.75,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.6,
+          "ndcg": 0.6843515475204855,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.5533799624202085
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 1,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.9018959799261715
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 5,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.8,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.8,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.870983627350117
+        },
+        "CL": {
+          "gapCoverage": 0.6,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": 0.6,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.6,
+          "ndcg": 0.639945385422766,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.6484235878008952
+        },
+        "C": {
+          "gapCoverage": 0.2,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": 0.2,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.2,
+          "ndcg": 0.16958010263680806,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.24338184081081995
+        },
+        "G0": {
+          "gapCoverage": 0.8,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.8,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "ndcg": 0.7860137352654724,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.7102482929530043
+        },
+        "R": {
+          "gapCoverage": 0.2,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": 0.2,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.2,
+          "ndcg": 0.16958010263680806,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.24338184081081995
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 5,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 1,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.8337244152245806
+        },
+        "CL": {
+          "gapCoverage": 0.75,
+          "gapCoverageCeil": 0.75,
+          "levelGapCoverage": 0.75,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.6,
+          "ndcg": 0.6164336326286644,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.3581492761852509
+        },
+        "C": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": 0.5,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.4,
+          "ndcg": 0.27727342735504823,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.12151626213740674
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 1,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.7802037550119353
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 2,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.6131471927654584,
+          "top5Overlap": 0.5,
+          "top5Ndcg": 0.5316519652587917
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.6131471927654584,
+          "top5Overlap": 0.5,
+          "top5Ndcg": 0.5316519652587917
+        },
+        "C": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 0.8772153153380493,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.817864513372056
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.5,
+          "ndcg": 0.6131471927654584,
+          "top5Overlap": 0.5,
+          "top5Ndcg": 0.5316519652587917
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": false,
+      "chosenCount": 3,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.7653606369886217,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.7638523816845478
+        },
+        "CL": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.46927872602275644,
+          "top5Overlap": 0.3333333333333333,
+          "top5Ndcg": 0.5540952673819174
+        },
+        "C": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.5,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.46927872602275644,
+          "top5Overlap": 0.3333333333333333,
+          "top5Ndcg": 0.5540952673819174
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "ndcg": 0.7653606369886217,
+          "top5Overlap": 0.6666666666666666,
+          "top5Ndcg": 0.6820523509335344
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": null,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": true,
+      "chosenCount": 9,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": 0.5,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.5555555555555556,
+          "ndcg": 1,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.23449980015449798
+        },
+        "CL": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": 0.5,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.7227265726449519,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.14602910448649198
+        },
+        "C": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": 0.5,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.3333333333333333,
+          "ndcg": 0.6992148198508501,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.29205820897298396
+        },
+        "G0": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.6,
+          "levelGapCoverage": 0.5,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.5555555555555556,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.7773193230956232
+        },
+        "R": {
+          "gapCoverage": 0.16666666666666666,
+          "gapCoverageCeil": 0.2,
+          "levelGapCoverage": 0.16666666666666666,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 0.1111111111111111,
+          "ndcg": 0.14606834984270645,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.08385508279837632
+        }
+      },
+      "gStepGapCoverage": 0.8333333333333334
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 2,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.9509457695419297
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "C": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 0.5437713091520254,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.5379535335188693
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.9509457695419297
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": true,
+      "chosenCount": 10,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.8,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.5,
+          "ndcg": 1,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.528691223020828
+        },
+        "CL": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.6,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.4,
+          "ndcg": 0.830419897363192,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.23236665198768638
+        },
+        "C": {
+          "gapCoverage": 0.25,
+          "gapCoverageCeil": 0.4,
+          "levelGapCoverage": 0.2,
+          "hit": 1,
+          "precision": 0.6,
+          "recall": 0.3,
+          "ndcg": 0.4912596920895758,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.07532235867806082
+        },
+        "G0": {
+          "gapCoverage": 0.625,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 0.4,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.5,
+          "ndcg": 1,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.9623388206609695
+        },
+        "R": {
+          "gapCoverage": 0.25,
+          "gapCoverageCeil": 0.4,
+          "levelGapCoverage": 0.2,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.2,
+          "ndcg": 0.36005461457723403,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.184268213815846
+        }
+      },
+      "gStepGapCoverage": 0.625
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 1,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "CL": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 0.43067655807339306,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.43067655807339306
+        },
+        "C": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.2,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 1
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "roleLevel": "Middle",
+      "stratum": "STEPS_LE5",
+      "hasLevelGap": true,
+      "chosenCount": 4,
+      "methods": {
+        "G": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 1,
+          "ndcg": 0.9558295932317544,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.8586839939593159
+        },
+        "CL": {
+          "gapCoverage": 0.6666666666666666,
+          "gapCoverageCeil": 0.6666666666666666,
+          "levelGapCoverage": 0.6666666666666666,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.5,
+          "ndcg": 0.34620964322385606,
+          "top5Overlap": 0.5,
+          "top5Ndcg": 0.3703117562930137
+        },
+        "C": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        },
+        "G0": {
+          "gapCoverage": 1,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 1,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 1,
+          "ndcg": 1,
+          "top5Overlap": 1,
+          "top5Ndcg": 0.8513081327552833
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 1
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "roleLevel": "Junior",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": false,
+      "chosenCount": 11,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.45454545454545453,
+          "ndcg": 1,
+          "top5Overlap": 0.4,
+          "top5Ndcg": 0.3339857503721721
+        },
+        "CL": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.8,
+          "recall": 0.36363636363636365,
+          "ndcg": 0.8687949224876582,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.4867636816216399
+        },
+        "C": {
+          "gapCoverage": 0.25,
+          "gapCoverageCeil": 0.4,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.18181818181818182,
+          "ndcg": 0.3156484524795145,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.24338184081081995
+        },
+        "G0": {
+          "gapCoverage": 0.5,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": null,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.45454545454545453,
+          "ndcg": 1,
+          "top5Overlap": 0.8,
+          "top5Ndcg": 0.6384410125856009
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": null,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 0.625
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "roleLevel": "Senior",
+      "stratum": "STEPS_GT5",
+      "hasLevelGap": true,
+      "chosenCount": 8,
+      "methods": {
+        "G": {
+          "gapCoverage": 0.5714285714285714,
+          "gapCoverageCeil": 0.8,
+          "levelGapCoverage": 0.5714285714285714,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.625,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.4201499441141899
+        },
+        "CL": {
+          "gapCoverage": 0.2857142857142857,
+          "gapCoverageCeil": 0.4,
+          "levelGapCoverage": 0.2857142857142857,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.25,
+          "ndcg": 0.48522855511632257,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.4867636816216399
+        },
+        "C": {
+          "gapCoverage": 0.2857142857142857,
+          "gapCoverageCeil": 0.4,
+          "levelGapCoverage": 0.2857142857142857,
+          "hit": 1,
+          "precision": 0.4,
+          "recall": 0.25,
+          "ndcg": 0.3156484524795145,
+          "top5Overlap": 0.2,
+          "top5Ndcg": 0.24338184081081995
+        },
+        "G0": {
+          "gapCoverage": 0.7142857142857143,
+          "gapCoverageCeil": 1,
+          "levelGapCoverage": 0.7142857142857143,
+          "hit": 1,
+          "precision": 1,
+          "recall": 0.625,
+          "ndcg": 1,
+          "top5Overlap": 0.6,
+          "top5Ndcg": 0.46704241491901416
+        },
+        "R": {
+          "gapCoverage": 0,
+          "gapCoverageCeil": 0,
+          "levelGapCoverage": 0,
+          "hit": 0,
+          "precision": 0,
+          "recall": 0,
+          "ndcg": 0,
+          "top5Overlap": 0,
+          "top5Ndcg": 0
+        }
+      },
+      "gStepGapCoverage": 0.7142857142857143
+    }
+  ],
+  "selections": [
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "gapKey": "MS-FS04|FOUNDATION",
+      "moduleIds": [
+        "RQM-FD5BC7D33325"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "gapKey": "MS-CORE04|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-67572E5548A5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "gapKey": "MS-FS02|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-3576E488BF31"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "gapKey": "MS-FS04|FOUNDATION",
+      "moduleIds": [
+        "RQM-FD5BC7D33325"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "gapKey": "MS-FS05|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-94EF97152E2B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "gapKey": "MS-FS07|FOUNDATION",
+      "moduleIds": [
+        "RQM-3CBE1C18D90D",
+        "RQM-A805E6072730"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "gapKey": "MS-FS12|FOUNDATION",
+      "moduleIds": [
+        "RQM-9B283985D80E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "gapKey": "MS-FS16|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-9FDABE9A3731"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "gapKey": "MS-CORE01|FOUNDATION",
+      "moduleIds": [
+        "RQM-36A294466D67"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "gapKey": "MS-CORE02|FOUNDATION",
+      "moduleIds": [
+        "RQM-54F0D846F365"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "gapKey": "MS-CORE04|FOUNDATION",
+      "moduleIds": [
+        "RQM-25E84C5FDDBA"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "gapKey": "MS-FS03|FOUNDATION",
+      "moduleIds": [
+        "RQM-1F23A4315BCA",
+        "RQM-F0EA6C643C74"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "gapKey": "MS-FS09|FOUNDATION",
+      "moduleIds": [
+        "RQM-5266FC1A2CC8"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "gapKey": "MS-FS10|FOUNDATION",
+      "moduleIds": [
+        "RQM-1A1E535ADE00",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "gapKey": "MS-FS12|FOUNDATION",
+      "moduleIds": [
+        "RQM-9B283985D80E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "gapKey": "MS-FS13|FOUNDATION",
+      "moduleIds": [
+        "RQM-0BF6C9E304D5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "gapKey": "MS-FS16|FOUNDATION",
+      "moduleIds": [
+        "RQM-5EC010180AD5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "gapKey": "MS-FS06|FOUNDATION",
+      "moduleIds": [
+        "RQM-991380A07B3B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "gapKey": "MS-FS10|FOUNDATION",
+      "moduleIds": [
+        "RQM-1A1E535ADE00",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "gapKey": "MS-CORE01|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-9913EA625E9E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "gapKey": "MS-FS04|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-9FAD42B7BAA5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "gapKey": "MS-FS07|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-FE3734588299"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "gapKey": "MS-CORE02|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-F9F7B9FAA3B4"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "gapKey": "MS-FS01|FOUNDATION",
+      "moduleIds": [
+        "RQM-460DAAB7C11C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "gapKey": "MS-FS16|FOUNDATION",
+      "moduleIds": [
+        "RQM-5EC010180AD5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "gapKey": "MS-FS05|FOUNDATION",
+      "moduleIds": [
+        "RQM-935D1D6EBEFD"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "gapKey": "MS-FS10|FOUNDATION",
+      "moduleIds": [
+        "RQM-1A1E535ADE00",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "gapKey": "MS-CORE03|FOUNDATION",
+      "moduleIds": [
+        "RQM-070396F558FD",
+        "RQM-A6D56EBA3698"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "gapKey": "MS-CORE04|FOUNDATION",
+      "moduleIds": [
+        "RQM-25E84C5FDDBA"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "gapKey": "MS-FS02|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-3576E488BF31"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "gapKey": "MS-FS06|FOUNDATION",
+      "moduleIds": [
+        "RQM-991380A07B3B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "gapKey": "MS-FS07|FOUNDATION",
+      "moduleIds": [
+        "RQM-3CBE1C18D90D",
+        "RQM-A805E6072730"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "gapKey": "MS-FS11|FOUNDATION",
+      "moduleIds": [
+        "RQM-6ED110AAFBB0",
+        "RQM-C97FCC59875C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "gapKey": "MS-FS13|FOUNDATION",
+      "moduleIds": [
+        "RQM-0BF6C9E304D5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "gapKey": "MS-FS16|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-9FDABE9A3731"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "gapKey": "MS-FS16|ADVANCED",
+      "moduleIds": [
+        "RQM-B7884284AF1C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "gapKey": "MS-CORE04|FOUNDATION",
+      "moduleIds": [
+        "RQM-25E84C5FDDBA"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "gapKey": "MS-FS10|FOUNDATION",
+      "moduleIds": [
+        "RQM-1A1E535ADE00",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "gapKey": "MS-FS12|ADVANCED",
+      "moduleIds": [
+        "RQM-A13EFC8777BB"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "gapKey": "MS-FS16|FOUNDATION",
+      "moduleIds": [
+        "RQM-5EC010180AD5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "gapKey": "MS-CORE02|FOUNDATION",
+      "moduleIds": [
+        "RQM-54F0D846F365"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "gapKey": "MS-CORE03|FOUNDATION",
+      "moduleIds": [
+        "RQM-070396F558FD",
+        "RQM-A6D56EBA3698"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "gapKey": "MS-FS06|FOUNDATION",
+      "moduleIds": [
+        "RQM-991380A07B3B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "gapKey": "MS-FS10|FOUNDATION",
+      "moduleIds": [
+        "RQM-1A1E535ADE00",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "gapKey": "MS-FS16|FOUNDATION",
+      "moduleIds": [
+        "RQM-5EC010180AD5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "gapKey": "MS-FS03|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-1ED251ADA864"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "gapKey": "MS-CORE03|FOUNDATION",
+      "moduleIds": [
+        "RQM-070396F558FD",
+        "RQM-A6D56EBA3698"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "gapKey": "MS-FS02|FOUNDATION",
+      "moduleIds": [
+        "RQM-9AD7623CFB27",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "gapKey": "MS-FS03|FOUNDATION",
+      "moduleIds": [
+        "RQM-1F23A4315BCA",
+        "RQM-F0EA6C643C74"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "gapKey": "MS-FS06|FOUNDATION",
+      "moduleIds": [
+        "RQM-991380A07B3B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "gapKey": "MS-CORE03|ADVANCED",
+      "moduleIds": [
+        "RQM-CC34569CE6A5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "gapKey": "MS-FS02|FOUNDATION",
+      "moduleIds": [
+        "RQM-9AD7623CFB27",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "gapKey": "MS-FS03|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-1ED251ADA864"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "gapKey": "MS-FS05|ADVANCED",
+      "moduleIds": [
+        "RQM-162A3783727F"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "gapKey": "MS-FS13|ADVANCED",
+      "moduleIds": [
+        "RQM-45F1034C455E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "gapKey": "MS-FS15|ADVANCED",
+      "moduleIds": [
+        "RQM-3EB85A87E1C3"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "gapKey": "MS-FS01|FOUNDATION",
+      "moduleIds": [
+        "RQM-460DAAB7C11C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "gapKey": "MS-FS04|FOUNDATION",
+      "moduleIds": [
+        "RQM-FD5BC7D33325"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "gapKey": "MS-FS11|FOUNDATION",
+      "moduleIds": [
+        "RQM-6ED110AAFBB0",
+        "RQM-C97FCC59875C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "gapKey": "MS-FS01|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-4C1B281AD645"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "gapKey": "MS-FS03|FOUNDATION",
+      "moduleIds": [
+        "RQM-1F23A4315BCA",
+        "RQM-F0EA6C643C74"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "gapKey": "MS-FS03|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-1ED251ADA864"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "gapKey": "MS-FS05|FOUNDATION",
+      "moduleIds": [
+        "RQM-935D1D6EBEFD"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "gapKey": "MS-FS07|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-FE3734588299"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "gapKey": "MS-FS08|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-467E1AF9AF41",
+        "RQM-B6B672688C49"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "gapKey": "MS-FS12|FOUNDATION",
+      "moduleIds": [
+        "RQM-9B283985D80E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "gapKey": "MS-FS14|FOUNDATION",
+      "moduleIds": [
+        "RQM-F6DB2919E556",
+        "RQM-47EB270FF841"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "gapKey": "MS-FS16|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-9FDABE9A3731"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "gapKey": "MS-CORE02|FOUNDATION",
+      "moduleIds": [
+        "RQM-54F0D846F365"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "gapKey": "MS-FS01|FOUNDATION",
+      "moduleIds": [
+        "RQM-460DAAB7C11C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "gapKey": "MS-FS01|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-4C1B281AD645"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "gapKey": "MS-FS05|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-94EF97152E2B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "gapKey": "MS-FS06|FOUNDATION",
+      "moduleIds": [
+        "RQM-991380A07B3B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "gapKey": "MS-FS11|FOUNDATION",
+      "moduleIds": [
+        "RQM-6ED110AAFBB0",
+        "RQM-C97FCC59875C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "gapKey": "MS-FS11|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-1C35929CF055",
+        "RQM-5DD6DD6878EC"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "gapKey": "MS-FS14|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-8DD629D58323"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "gapKey": "MS-FS16|FOUNDATION",
+      "moduleIds": [
+        "RQM-5EC010180AD5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "gapKey": "MS-FS13|FOUNDATION",
+      "moduleIds": [
+        "RQM-0BF6C9E304D5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "gapKey": "MS-FS14|ADVANCED",
+      "moduleIds": [
+        "RQM-D3B28CE0F87E",
+        "RQM-3CF437DB0428"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "gapKey": "MS-FS16|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-9FDABE9A3731"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "gapKey": "MS-CORE02|FOUNDATION",
+      "moduleIds": [
+        "RQM-54F0D846F365"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "gapKey": "MS-FS01|FOUNDATION",
+      "moduleIds": [
+        "RQM-460DAAB7C11C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "gapKey": "MS-FS04|FOUNDATION",
+      "moduleIds": [
+        "RQM-FD5BC7D33325"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "gapKey": "MS-FS07|FOUNDATION",
+      "moduleIds": [
+        "RQM-3CBE1C18D90D",
+        "RQM-A805E6072730"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "gapKey": "MS-FS11|FOUNDATION",
+      "moduleIds": [
+        "RQM-6ED110AAFBB0",
+        "RQM-C97FCC59875C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "gapKey": "MS-FS09|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-0B270FCE7190"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "gapKey": "MS-FS10|FOUNDATION",
+      "moduleIds": [
+        "RQM-1A1E535ADE00",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "gapKey": "MS-FS12|FOUNDATION",
+      "moduleIds": [
+        "RQM-9B283985D80E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "gapKey": "MS-CORE02|FOUNDATION",
+      "moduleIds": [
+        "RQM-54F0D846F365"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "gapKey": "MS-CORE03|FOUNDATION",
+      "moduleIds": [
+        "RQM-070396F558FD",
+        "RQM-A6D56EBA3698"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "gapKey": "MS-FS03|FOUNDATION",
+      "moduleIds": [
+        "RQM-1F23A4315BCA",
+        "RQM-F0EA6C643C74"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "gapKey": "MS-FS04|FOUNDATION",
+      "moduleIds": [
+        "RQM-FD5BC7D33325"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "gapKey": "MS-FS09|FOUNDATION",
+      "moduleIds": [
+        "RQM-5266FC1A2CC8"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "gapKey": "MS-CORE02|FOUNDATION",
+      "moduleIds": [
+        "RQM-54F0D846F365"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "gapKey": "MS-CORE04|FOUNDATION",
+      "moduleIds": [
+        "RQM-25E84C5FDDBA"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "gapKey": "MS-FS01|FOUNDATION",
+      "moduleIds": [
+        "RQM-460DAAB7C11C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "gapKey": "MS-FS02|FOUNDATION",
+      "moduleIds": [
+        "RQM-9AD7623CFB27",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "gapKey": "MS-FS05|FOUNDATION",
+      "moduleIds": [
+        "RQM-935D1D6EBEFD"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "gapKey": "MS-FS09|FOUNDATION",
+      "moduleIds": [
+        "RQM-5266FC1A2CC8"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "gapKey": "MS-FS10|FOUNDATION",
+      "moduleIds": [
+        "RQM-1A1E535ADE00",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "gapKey": "MS-FS06|FOUNDATION",
+      "moduleIds": [
+        "RQM-991380A07B3B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "gapKey": "MS-FS13|FOUNDATION",
+      "moduleIds": [
+        "RQM-0BF6C9E304D5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "gapKey": "MS-CORE01|FOUNDATION",
+      "moduleIds": [
+        "RQM-36A294466D67"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "gapKey": "MS-FS10|FOUNDATION",
+      "moduleIds": [
+        "RQM-1A1E535ADE00",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "gapKey": "MS-FS11|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-1C35929CF055",
+        "RQM-5DD6DD6878EC"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "gapKey": "MS-FS12|FOUNDATION",
+      "moduleIds": [
+        "RQM-9B283985D80E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "gapKey": "MS-FS15|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-CDFE062DD04E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "gapKey": "MS-CORE01|FOUNDATION",
+      "moduleIds": [
+        "RQM-36A294466D67"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "gapKey": "MS-FS01|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-4C1B281AD645"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "gapKey": "MS-FS02|FOUNDATION",
+      "moduleIds": [
+        "RQM-9AD7623CFB27",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "gapKey": "MS-FS03|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-1ED251ADA864"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "gapKey": "MS-FS09|FOUNDATION",
+      "moduleIds": [
+        "RQM-5266FC1A2CC8"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "gapKey": "MS-FS12|FOUNDATION",
+      "moduleIds": [
+        "RQM-9B283985D80E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "gapKey": "MS-FS14|FOUNDATION",
+      "moduleIds": [
+        "RQM-F6DB2919E556",
+        "RQM-47EB270FF841"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "gapKey": "MS-FS02|FOUNDATION",
+      "moduleIds": [
+        "RQM-9AD7623CFB27",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "gapKey": "MS-FS12|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-5F28225F4C98"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "gapKey": "MS-CORE01|FOUNDATION",
+      "moduleIds": [
+        "RQM-36A294466D67"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "gapKey": "MS-CORE02|FOUNDATION",
+      "moduleIds": [
+        "RQM-54F0D846F365"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "gapKey": "MS-CORE04|FOUNDATION",
+      "moduleIds": [
+        "RQM-25E84C5FDDBA"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "gapKey": "MS-FS01|FOUNDATION",
+      "moduleIds": [
+        "RQM-460DAAB7C11C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "gapKey": "MS-FS03|FOUNDATION",
+      "moduleIds": [
+        "RQM-1F23A4315BCA",
+        "RQM-F0EA6C643C74"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "gapKey": "MS-FS06|FOUNDATION",
+      "moduleIds": [
+        "RQM-991380A07B3B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "gapKey": "MS-FS12|FOUNDATION",
+      "moduleIds": [
+        "RQM-9B283985D80E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "gapKey": "MS-FS14|FOUNDATION",
+      "moduleIds": [
+        "RQM-F6DB2919E556",
+        "RQM-47EB270FF841"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "gapKey": "MS-FS16|FOUNDATION",
+      "moduleIds": [
+        "RQM-5EC010180AD5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "gapKey": "MS-CORE01|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-9913EA625E9E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "gapKey": "MS-CORE02|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-F9F7B9FAA3B4"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "gapKey": "MS-FS03|FOUNDATION",
+      "moduleIds": [
+        "RQM-1F23A4315BCA",
+        "RQM-F0EA6C643C74"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "gapKey": "MS-FS15|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-CDFE062DD04E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "gapKey": "MS-FS03|FOUNDATION",
+      "moduleIds": [
+        "RQM-1F23A4315BCA",
+        "RQM-F0EA6C643C74"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "gapKey": "MS-FS10|FOUNDATION",
+      "moduleIds": [
+        "RQM-1A1E535ADE00",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "gapKey": "MS-CORE04|FOUNDATION",
+      "moduleIds": [
+        "RQM-25E84C5FDDBA"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "gapKey": "MS-FS03|FOUNDATION",
+      "moduleIds": [
+        "RQM-1F23A4315BCA",
+        "RQM-F0EA6C643C74"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "gapKey": "MS-FS07|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-FE3734588299"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "gapKey": "MS-FS10|FOUNDATION",
+      "moduleIds": [
+        "RQM-1A1E535ADE00",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "gapKey": "MS-FS11|FOUNDATION",
+      "moduleIds": [
+        "RQM-6ED110AAFBB0",
+        "RQM-C97FCC59875C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "gapKey": "MS-FS12|FOUNDATION",
+      "moduleIds": [
+        "RQM-9B283985D80E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "gapKey": "MS-FS12|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-5F28225F4C98"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "gapKey": "MS-FS13|ADVANCED",
+      "moduleIds": [
+        "RQM-45F1034C455E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "gapKey": "MS-FS14|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-8DD629D58323"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "gapKey": "MS-FS06|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-69EFF23103D5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "gapKey": "MS-FS08|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-467E1AF9AF41",
+        "RQM-B6B672688C49"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "gapKey": "MS-FS13|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-53338A249C50"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "gapKey": "MS-FS15|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-CDFE062DD04E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "gapKey": "MS-CORE03|FOUNDATION",
+      "moduleIds": [
+        "RQM-070396F558FD",
+        "RQM-A6D56EBA3698"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "gapKey": "MS-FS05|FOUNDATION",
+      "moduleIds": [
+        "RQM-935D1D6EBEFD"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "gapKey": "MS-FS11|FOUNDATION",
+      "moduleIds": [
+        "RQM-6ED110AAFBB0",
+        "RQM-C97FCC59875C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "gapKey": "MS-CORE01|FOUNDATION",
+      "moduleIds": [
+        "RQM-36A294466D67"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "gapKey": "MS-CORE02|FOUNDATION",
+      "moduleIds": [
+        "RQM-54F0D846F365"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "gapKey": "MS-CORE03|FOUNDATION",
+      "moduleIds": [
+        "RQM-070396F558FD",
+        "RQM-A6D56EBA3698"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "gapKey": "MS-CORE04|FOUNDATION",
+      "moduleIds": [
+        "RQM-25E84C5FDDBA"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "gapKey": "MS-FS03|FOUNDATION",
+      "moduleIds": [
+        "RQM-1F23A4315BCA",
+        "RQM-F0EA6C643C74"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "gapKey": "MS-FS05|FOUNDATION",
+      "moduleIds": [
+        "RQM-935D1D6EBEFD"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "gapKey": "MS-FS07|FOUNDATION",
+      "moduleIds": [
+        "RQM-3CBE1C18D90D",
+        "RQM-A805E6072730"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "gapKey": "MS-FS09|FOUNDATION",
+      "moduleIds": [
+        "RQM-5266FC1A2CC8"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "gapKey": "MS-FS02|FOUNDATION",
+      "moduleIds": [
+        "RQM-9AD7623CFB27",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "gapKey": "MS-FS06|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-69EFF23103D5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "gapKey": "MS-CORE04|FOUNDATION",
+      "moduleIds": [
+        "RQM-25E84C5FDDBA"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "gapKey": "MS-FS03|FOUNDATION",
+      "moduleIds": [
+        "RQM-1F23A4315BCA",
+        "RQM-F0EA6C643C74"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "gapKey": "MS-FS07|FOUNDATION",
+      "moduleIds": [
+        "RQM-3CBE1C18D90D",
+        "RQM-A805E6072730"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "gapKey": "MS-FS13|FOUNDATION",
+      "moduleIds": [
+        "RQM-0BF6C9E304D5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "gapKey": "MS-CORE01|FOUNDATION",
+      "moduleIds": [
+        "RQM-36A294466D67"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "gapKey": "MS-FS08|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-467E1AF9AF41",
+        "RQM-B6B672688C49"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "gapKey": "MS-CORE04|FOUNDATION",
+      "moduleIds": [
+        "RQM-25E84C5FDDBA"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "gapKey": "MS-FS01|FOUNDATION",
+      "moduleIds": [
+        "RQM-460DAAB7C11C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "gapKey": "MS-FS03|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-1ED251ADA864"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "gapKey": "MS-FS11|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-1C35929CF055",
+        "RQM-5DD6DD6878EC"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "gapKey": "MS-CORE01|FOUNDATION",
+      "moduleIds": [
+        "RQM-36A294466D67"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "gapKey": "MS-FS09|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-0B270FCE7190"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "gapKey": "MS-FS12|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-5F28225F4C98"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "gapKey": "MS-FS14|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-8DD629D58323"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "gapKey": "MS-FS16|FOUNDATION",
+      "moduleIds": [
+        "RQM-5EC010180AD5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "gapKey": "MS-CORE02|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-F9F7B9FAA3B4"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "gapKey": "MS-CORE04|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-67572E5548A5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "gapKey": "MS-FS01|FOUNDATION",
+      "moduleIds": [
+        "RQM-460DAAB7C11C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "gapKey": "MS-FS07|ADVANCED",
+      "moduleIds": [
+        "RQM-9555C97CBC43",
+        "RQM-7C96DA007C29"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "gapKey": "MS-CORE03|FOUNDATION",
+      "moduleIds": [
+        "RQM-070396F558FD",
+        "RQM-A6D56EBA3698"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "gapKey": "MS-FS02|FOUNDATION",
+      "moduleIds": [
+        "RQM-9AD7623CFB27",
+        "RQM-E227DD0C9E1B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "gapKey": "MS-FS13|FOUNDATION",
+      "moduleIds": [
+        "RQM-0BF6C9E304D5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "gapKey": "MS-CORE04|FOUNDATION",
+      "moduleIds": [
+        "RQM-25E84C5FDDBA"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "gapKey": "MS-FS03|FOUNDATION",
+      "moduleIds": [
+        "RQM-1F23A4315BCA",
+        "RQM-F0EA6C643C74"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "gapKey": "MS-FS11|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-1C35929CF055",
+        "RQM-5DD6DD6878EC"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "gapKey": "MS-FS13|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-53338A249C50"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "gapKey": "MS-FS13|ADVANCED",
+      "moduleIds": [
+        "RQM-45F1034C455E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "gapKey": "MS-FS14|FOUNDATION",
+      "moduleIds": [
+        "RQM-F6DB2919E556",
+        "RQM-47EB270FF841"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "gapKey": "MS-FS13|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-53338A249C50"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "gapKey": "MS-FS15|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-CDFE062DD04E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "gapKey": "MS-CORE02|FOUNDATION",
+      "moduleIds": [
+        "RQM-54F0D846F365"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "gapKey": "MS-FS01|FOUNDATION",
+      "moduleIds": [
+        "RQM-460DAAB7C11C"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "gapKey": "MS-FS03|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-1ED251ADA864"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "gapKey": "MS-FS06|FOUNDATION",
+      "moduleIds": [
+        "RQM-991380A07B3B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "gapKey": "MS-FS07|FOUNDATION",
+      "moduleIds": [
+        "RQM-3CBE1C18D90D",
+        "RQM-A805E6072730"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "gapKey": "MS-FS08|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-467E1AF9AF41",
+        "RQM-B6B672688C49"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "gapKey": "MS-FS12|FOUNDATION",
+      "moduleIds": [
+        "RQM-9B283985D80E"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "gapKey": "MS-FS12|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-5F28225F4C98"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "gapKey": "MS-CORE02|FOUNDATION",
+      "moduleIds": [
+        "RQM-54F0D846F365"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "gapKey": "MS-FS03|FOUNDATION",
+      "moduleIds": [
+        "RQM-1F23A4315BCA",
+        "RQM-F0EA6C643C74"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "gapKey": "MS-FS07|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-FE3734588299"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "gapKey": "MS-FS13|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-53338A249C50"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "gapKey": "MS-CORE02|FOUNDATION",
+      "moduleIds": [
+        "RQM-54F0D846F365"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "gapKey": "MS-CORE03|FOUNDATION",
+      "moduleIds": [
+        "RQM-070396F558FD",
+        "RQM-A6D56EBA3698"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "gapKey": "MS-CORE04|FOUNDATION",
+      "moduleIds": [
+        "RQM-25E84C5FDDBA"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "gapKey": "MS-FS03|FOUNDATION",
+      "moduleIds": [
+        "RQM-1F23A4315BCA",
+        "RQM-F0EA6C643C74"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "gapKey": "MS-FS05|FOUNDATION",
+      "moduleIds": [
+        "RQM-935D1D6EBEFD"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "gapKey": "MS-FS06|FOUNDATION",
+      "moduleIds": [
+        "RQM-991380A07B3B"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "gapKey": "MS-FS14|FOUNDATION",
+      "moduleIds": [
+        "RQM-F6DB2919E556",
+        "RQM-47EB270FF841"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "gapKey": "MS-FS16|FOUNDATION",
+      "moduleIds": [
+        "RQM-5EC010180AD5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "gapKey": "MS-CORE01|ADVANCED",
+      "moduleIds": [
+        "RQM-E404CAA61743"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "gapKey": "MS-CORE02|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-F9F7B9FAA3B4"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "gapKey": "MS-FS04|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-9FAD42B7BAA5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "gapKey": "MS-FS05|FOUNDATION",
+      "moduleIds": [
+        "RQM-935D1D6EBEFD"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "gapKey": "MS-FS06|INTERMEDIATE",
+      "moduleIds": [
+        "RQM-69EFF23103D5"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "gapKey": "MS-FS09|FOUNDATION",
+      "moduleIds": [
+        "RQM-5266FC1A2CC8"
+      ],
+      "note": null
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "gapKey": "MS-FS14|FOUNDATION",
+      "moduleIds": [
+        "RQM-F6DB2919E556",
+        "RQM-47EB270FF841"
+      ],
+      "note": null
+    }
+  ]
+}
