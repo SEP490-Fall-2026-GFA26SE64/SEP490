@@ -1,0 +1,46 @@
+---
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"16px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","labelColor":"#000000","compositeBackground":"#ffffff","compositeTitleBackground":"#ffffff","compositeBorder":"#000000","altBackground":"#ffffff","nodeBorder":"#000000","nodeTextColor":"#000000","cScale0":"#ffffff","cScaleLabel0":"#000000","cScale1":"#ffffff","cScaleLabel1":"#000000","cScale2":"#ffffff","cScaleLabel2":"#000000","cScale3":"#ffffff","cScaleLabel3":"#000000","cScale4":"#ffffff","cScaleLabel4":"#000000","cScale5":"#ffffff","cScaleLabel5":"#000000","cScale6":"#ffffff","cScaleLabel6":"#000000","cScale7":"#ffffff","cScaleLabel7":"#000000","cScale8":"#ffffff","cScaleLabel8":"#000000","cScale9":"#ffffff","cScaleLabel9":"#000000","cScale10":"#ffffff","cScaleLabel10":"#000000","cScale11":"#ffffff","cScaleLabel11":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"state":{"nodeSpacing":42,"rankSpacing":64,"padding":16,"fontSize":16,"wrappingWidth":250}}
+---
+
+stateDiagram-v2
+  direction TB
+  state "PENDING" as Pending
+  state "GENERATING" as Generating
+  state "FAILED_RETRYABLE" as FailedRetryable
+  state "BLOCKED" as Blocked
+  state "STALE" as Stale
+  state "NO_LEARNING_REQUIRED" as NoLearning
+  state "AWAITING_EXPERT_REVIEW" as AwaitingReview
+  state "REJECTED" as Rejected
+  state "APPROVED" as Approved
+  state "IN_PROGRESS" as InProgress
+  state "COMPLETED" as Completed
+  state "ARCHIVED" as Archived
+
+  [*] --> Pending : Employee confirms target role & request
+  Pending --> Generating : Worker claims request with lease token
+  Generating --> FailedRetryable : Recoverable generation failure
+  FailedRetryable --> Generating : Retry generation
+  Generating --> Blocked : Max attempts exhausted (RETRY_EXHAUSTED)
+  Generating --> Stale : Role selection changed (SELECTION_CHANGED)
+  Generating --> NoLearning : No required skill gaps remain
+  Generating --> AwaitingReview : Initial pathway revision published (SUCCEEDED)
+
+  AwaitingReview --> AwaitingReview : Expert edits selections or refreshes
+  AwaitingReview --> Rejected : Expert rejects with reason
+  Rejected --> AwaitingReview : Expert repairs or refreshes proposal
+  AwaitingReview --> Approved : Expert approves exact revision & hash
+
+  Approved --> InProgress : Employee starts module or submits certificate
+  InProgress --> InProgress : Assessment recalculation publishes successor revision
+  InProgress --> AwaitingReview : Recalculation invalidates approval basis
+  InProgress --> Completed : All blocking REQUIRED steps fulfilled or bypassed
+
+  Completed --> Archived : Employee switches target role
+  NoLearning --> [*]
+  Blocked --> [*]
+  Stale --> [*]
+  Archived --> [*]
+
+  classDef mono fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1.5px
+  class Pending,Generating,FailedRetryable,Blocked,Stale,NoLearning,AwaitingReview,Rejected,Approved,InProgress,Completed,Archived mono

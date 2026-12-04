@@ -1,0 +1,503 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=playwright.evidence-wf02.config.ts",
+      "EVIDENCE-WF02-system-tests"
+    ],
+    "configFile": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\playwright.evidence-wf02.config.ts",
+    "rootDir": "D:/Semesters/Fall2026/SEP490/Project/SEP490/frontend/system-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Semesters/Fall2026/SEP490/Project/SEP490/frontend/test-results/evidence-wf02",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "evidence-chrome",
+        "name": "evidence-chrome",
+        "testDir": "D:/Semesters/Fall2026/SEP490/Project/SEP490/frontend/system-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "EVIDENCE-WF02-*.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../documents/testing/report_5/evidence/TC-WF02/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "EVIDENCE-WF02-system-tests.spec.ts",
+      "file": "EVIDENCE-WF02-system-tests.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-WF02-ST01 Expert creates and edits a Competency",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "evidence-chrome",
+              "projectName": "evidence-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 39466,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T18:52:34.286Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd81ec29e90117965ad1-8f94a476b78a4c048efd",
+          "file": "EVIDENCE-WF02-system-tests.spec.ts",
+          "line": 88,
+          "column": 1
+        },
+        {
+          "title": "TC-WF02-ST02 Expert deletes isolated Competency and linked Competency deletion is blocked",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "evidence-chrome",
+              "projectName": "evidence-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20324,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T18:53:23.701Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd81ec29e90117965ad1-723769eec0456857cfac",
+          "file": "EVIDENCE-WF02-system-tests.spec.ts",
+          "line": 121,
+          "column": 1
+        },
+        {
+          "title": "TC-WF02-ST03 Expert creates Micro-skill and searches catalog",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "evidence-chrome",
+              "projectName": "evidence-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36488,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T18:53:44.070Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd81ec29e90117965ad1-7f346e9816c199e68244",
+          "file": "EVIDENCE-WF02-system-tests.spec.ts",
+          "line": 145,
+          "column": 1
+        },
+        {
+          "title": "TC-WF02-ST04 Expert deletes unused Micro-skill and verifies referenced skill guard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "evidence-chrome",
+              "projectName": "evidence-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15709,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T18:54:20.604Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd81ec29e90117965ad1-26f12f5976825dca4a85",
+          "file": "EVIDENCE-WF02-system-tests.spec.ts",
+          "line": 180,
+          "column": 1
+        },
+        {
+          "title": "TC-WF02-ST05 L&D Manager creates Target Role and opens Role lifecycle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "evidence-chrome",
+              "projectName": "evidence-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 33417,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T18:54:36.345Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd81ec29e90117965ad1-bf839bc754be3d4d65a3",
+          "file": "EVIDENCE-WF02-system-tests.spec.ts",
+          "line": 193,
+          "column": 1
+        },
+        {
+          "title": "TC-WF02-ST06 L&D Manager inspects Target Role details and lifecycle status",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "evidence-chrome",
+              "projectName": "evidence-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15620,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T18:55:09.797Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd81ec29e90117965ad1-598e7dde000b53fb213b",
+          "file": "EVIDENCE-WF02-system-tests.spec.ts",
+          "line": 217,
+          "column": 1
+        },
+        {
+          "title": "TC-WF02-ST07 Expert opens Ontology Knowledge Graph Playground",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "evidence-chrome",
+              "projectName": "evidence-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 29140,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T18:55:25.444Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd81ec29e90117965ad1-864442184cd39a48a568",
+          "file": "EVIDENCE-WF02-system-tests.spec.ts",
+          "line": 232,
+          "column": 1
+        },
+        {
+          "title": "TC-WF02-ST08 Expert opens Skill Prerequisites management tab",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "evidence-chrome",
+              "projectName": "evidence-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15838,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T18:55:54.645Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\Semesters\\Fall2026\\SEP490\\Project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF02-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cd81ec29e90117965ad1-9104f2edd3a1fbf6410d",
+          "file": "EVIDENCE-WF02-system-tests.spec.ts",
+          "line": 245,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T18:52:33.223Z",
+    "duration": 219418.88700000002,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

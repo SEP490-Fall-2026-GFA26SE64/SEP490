@@ -128,6 +128,21 @@ Specs: [EVIDENCE-WF01-organization-registration.spec.ts](../../../frontend/syste
 
 ## TC-WF02 — Target Role & Competency Ontology
 
+### Report 5 WF-02 Test Suite (Nguyễn Anh Khôi — `SE192491`, 31/31 Passed)
+
+The full WF-02 Report 5 set (31 test cases) is in [Khoi](./Khoi/WF-02_Test_Checklist.md) ([run log](./evidence/TC-WF02/run-log-2026-12-05.md)).
+
+| Scope | Test cases | Result | Run date | Evidence |
+| --- | --- | --- | --- | --- |
+| Backend UT + IT + STT (Spring + Testcontainers Neo4j) | `TC-WF02-UT01`–`UT12`, `TC-WF02-IT01`–`IT08`, `TC-WF02-STT01` | 176 tests, 0 failures | 2026-12-05 | [Unit-Test](./Khoi/Unit-Test/WF-02_Unit_Test_Cases.md), [API-Integration](./Khoi/API-Integration/WF-02_API_Integration_Test_Cases.md), [State-Transitions](./Khoi/State-Transitions/WF-02_State_Transition_Test_Cases.md) |
+| WF-02 system tests (`FR-WF02-01`..`04`, 2 use cases each) | `TC-WF02-ST01` – `TC-WF02-ST08` | 8 Passed | 2026-12-05 | [TC-WF02-system-tests.webm](./evidence/TC-WF02/videos/TC-WF02-system-tests.webm) (3.7 min) |
+| WF-02 end-to-end ontology & role flow | `TC-WF02-E2E01` | 1 Passed | 2026-12-05 | [TC-WF02-E2E01.webm](./evidence/TC-WF02/videos/TC-WF02-E2E01.webm) (1.9 min) |
+| `NFR-P02` Neo4j query latency | `TC-WF02-NFR01` | 1 Passed | 2026-12-05 | No video; [measurement report](./Khoi/NFRs/TC-WF02-NFR01-response-time.md) |
+
+Workbooks: [SEP490_Report5_Test_Cases_WF02_Khoi.xlsx](./Khoi/SEP490_Report5_Test_Cases_WF02_Khoi.xlsx) and [SEP490_Report5_Unit_Test_WF02_Khoi.xlsx](./Khoi/SEP490_Report5_Unit_Test_WF02_Khoi.xlsx).
+
+### Earlier functional evidence (TC-WF02-F01 – F20)
+
 | TC | Function | UTCIDs | Result | Video |
 | --- | --- | --- | --- | --- |
 | TC-WF02-F01 | Create competency | 01–09 | 9 Passed | [TC-WF02-F01.webm](./evidence/TC-WF02/videos/TC-WF02-F01.webm) |
