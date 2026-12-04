@@ -1,5 +1,7 @@
 # Report 5 — Test evidence
 
+Step-by-step guide (test design → automation → evidence → Excel workbooks): [Report5_Testing_Guide.md](./Report5_Testing_Guide.md).
+
 | Folder | Content |
 | --- | --- |
 | [TC-WF01/](./TC-WF01) | WF01 functional & backend unit test case specifications (per feature). |
@@ -33,8 +35,11 @@ State evidence covers S01–S03 and S05–S07. S04 includes generation success a
 | --- | --- | --- | --- | --- |
 | Organization Registration | TC-WF01-F01, TC-WF01-F02, TC-WF01-F03 | 3 Passed | 2026-12-03 | [TC-WF01-organization-registration.webm](./evidence/TC-WF01/videos/TC-WF01-organization-registration.webm) (1 min 42 s) |
 | Subscription Selection | TC-WF01-F04, TC-WF01-F05, TC-WF01-F06 | 3 Passed | 2026-12-03 | [TC-WF01-subscription-selection.webm](./evidence/TC-WF01/videos/TC-WF01-subscription-selection.webm) (1 min 15 s) |
+| WF-01 system tests (FR-WF01-01..08, 2 use cases each) | TC-WF01-ST01 – TC-WF01-ST16 | 16 Passed | 2026-12-04 | [TC-WF01-system-tests.webm](./evidence/TC-WF01/videos/TC-WF01-system-tests.webm) (20.2 min) |
+| WF-01 end-to-end onboarding | TC-WF01-E2E01 | 1 Passed | 2026-12-04 | [TC-WF01-E2E01.webm](./evidence/TC-WF01/videos/TC-WF01-E2E01.webm) (2.9 min) |
+| NFR-P01 response time | TC-WF01-NFR01 | 1 Passed | 2026-12-04 | No video; [measurement report](./Hoang/NFRs/TC-WF01-NFR01-response-time.md) |
 
-Last run: 2026-12-03, Playwright `6 passed (3.1m)`.
+Last run: 2026-12-03, Playwright `6 passed (3.1m)` for F01–F06; 2026-12-04 for ST01–ST16, E2E01 and NFR01 ([run log](./evidence/TC-WF01/run-log-2026-12-04.md)). The full WF-01 Report 5 set (59 test cases) is in [Hoang](./Hoang/WF-01_Test_Checklist.md).
 
 - Test cases: Part 1 of [TC-WF01-organization-registration.md](./TC-WF01/TC-WF01-organization-registration.md#1-functional-test-cases) and [TC-WF01-subscription-selection.md](./TC-WF01/TC-WF01-subscription-selection.md#1-functional-test-cases)
 - Backend unit test specification: [Part 2 of TC-WF01-organization-registration.md](./TC-WF01/TC-WF01-organization-registration.md#2-unit-test-cases-backend) (`UT-WF01-01` – `UT-WF01-11`, 109 UTCIDs, not yet executed)

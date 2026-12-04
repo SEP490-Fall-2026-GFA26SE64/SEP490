@@ -33,6 +33,8 @@ class PaymentOrderPostgresIntegrationTest {
     private static final UUID PLAN = UUID.fromString("10000000-0000-4000-8000-000000000001");
     private static UUID VERSION;
     private static final Instant NOW = Instant.parse("2026-10-22T12:00:00.123456Z");
+    /** Accepted seat add-on amount that exceeds any quote, whichever test plans are effective. */
+    private static final long SEAT_BUDGET = 1_000_000_000_000L;
     private static JdbcTemplate jdbc;
     private static JpaPaymentOrderStore orders;
     private static JpaPaymentProcessingStore processing;
@@ -360,8 +362,8 @@ class PaymentOrderPostgresIntegrationTest {
             jdbc.update("INSERT INTO platform.subscription_plan VALUES (?,?,?)",plan,"test-"+plan,version);
             jdbc.update("""
                     INSERT INTO platform.subscription_plan_version(version_id,plan_id,revision,name,description,
-                      price_vnd,currency,duration_months,employee_seats,created_at,creation_source)
-                    VALUES (?,?,1,'Test lower capacity','Isolated test terms',4900000,'VND',1,1,now(),'SYSTEM')
+                      price_vnd,currency,duration_months,employee_seats,created_at,creation_source,effective_from)
+                    VALUES (?,?,1,'Test lower capacity','Isolated test terms',4900000,'VND',1,1,now(),'SYSTEM',TIMESTAMPTZ '2026-01-01 00:00:00+00')
                     """,version,plan);
         });
         employee(org,true);
@@ -457,6 +459,34 @@ class PaymentOrderPostgresIntegrationTest {
         assertEquals("RUNNING",jdbc.queryForObject("SELECT status FROM platform.processing_job WHERE job_id=?",String.class,claimed.jobId()));
         processing.finish(claimed,NOW);
         assertEquals("SUCCEEDED",jdbc.queryForObject("SELECT status FROM platform.processing_job WHERE job_id=?",String.class,claimed.jobId()));
+    }
+
+    @Test
+    void jobForARemovedOrderIsFailedAndDoesNotBlockLaterOrders() {
+        Instant early=Instant.parse("2000-01-01T00:00:00Z");
+        UUID orphanEvent=UUID.randomUUID();
+        UUID orphanJob=UUID.randomUUID();
+        jdbc.update("""
+                INSERT INTO platform.outbox_event(event_id,event_type,aggregate_id,source_revision,payload,correlation_id,created_at)
+                VALUES (?,'SUBSCRIPTION_WORK',?,1,'{}'::jsonb,?,?)
+                """,orphanEvent,UUID.randomUUID(),UUID.randomUUID(),java.sql.Timestamp.from(early));
+        jdbc.update("""
+                INSERT INTO platform.processing_job(job_id,event_id,handler,status,next_retry_at,created_at)
+                VALUES (?,?,'PAYMENT_CREATE','PENDING',?,?)
+                """,orphanJob,orphanEvent,java.sql.Timestamp.from(early),java.sql.Timestamp.from(early));
+        var order=orders.create(registrant(),command(UUID.randomUUID(),null),NOW);
+        jdbc.update("""
+                UPDATE platform.processing_job SET next_retry_at=?,created_at=?
+                WHERE event_id IN (SELECT event_id FROM platform.outbox_event WHERE aggregate_id=?)
+                """,java.sql.Timestamp.from(early.plusSeconds(1)),java.sql.Timestamp.from(early.plusSeconds(1)),order.orderId());
+
+        var claimed=processing.claim(NOW).orElseThrow();
+
+        assertEquals(order.orderId(),claimed.order().orderId());
+        assertEquals("FAILED",jdbc.queryForObject("SELECT status FROM platform.processing_job WHERE job_id=?",String.class,orphanJob));
+        assertEquals("ORDER_NOT_FOUND",jdbc.queryForObject("SELECT failure_code FROM platform.processing_job WHERE job_id=?",String.class,orphanJob));
+        assertEquals(Boolean.TRUE,jdbc.queryForObject("SELECT lease_owner IS NULL FROM platform.processing_job WHERE job_id=?",Boolean.class,orphanJob));
+        processing.finish(claimed,NOW);
     }
 
     @Test
@@ -696,8 +726,10 @@ class PaymentOrderPostgresIntegrationTest {
         UUID org=context.actor().organizationId();
         var quote=orders.quoteSeatAddon(context,org,"CURRENT",3,NOW.plusSeconds(60));
         assertEquals("INCREASE",quote.kind());
-        assertEquals(245,quote.perSeatVnd());
-        assertTrue(quote.amountVnd()>0 && quote.amountVnd()<=735);
+        long remaining=(quote.endsAt().getEpochSecond()-NOW.plusSeconds(60).getEpochSecond())/86_400;
+        assertEquals(Math.max(1,remaining),quote.days());
+        assertEquals(expectedSeatAmount(3,quote.days(),NOW.plusSeconds(60)),quote.amountVnd());
+        assertEquals(expectedDailyRate(NOW.plusSeconds(60)),quote.dailySeatRateVnd());
         var addon=orders.createSeatAddon(context,new SeatAddonCommand(org,UUID.randomUUID(),"CURRENT",3,quote.amountVnd()),NOW.plusSeconds(61));
         assertEquals("SEAT_ADDON",addon.kind());
         assertEquals(3,addon.terms().employeeSeats());
@@ -710,14 +742,18 @@ class PaymentOrderPostgresIntegrationTest {
         assertEquals(23,summary.allocatedSeats());
         assertEquals(23,summary.admissionLimit());
         assertEquals(3,summary.desiredAddonSeats());
+        long renewalAddon=expectedSeatAmount(3,30,NOW.plusSeconds(63));
+        assertEquals(renewalAddon,summary.renewalAddonAmountVnd());
         assertEquals(1,jdbc.queryForObject("SELECT count(*) FROM platform.subscription_seat_addon WHERE order_id=?",Integer.class,addon.orderId()));
         assertEquals(SubscriptionFailure.Code.CONFLICT,assertThrows(SubscriptionFailure.class,()->orders.create(context,
                 new Command(org,PLAN,VERSION,UUID.randomUUID(),null,0),NOW.plusSeconds(64))).code());
-        var renewal=orders.create(context,new Command(org,PLAN,VERSION,UUID.randomUUID(),null,3),NOW.plusSeconds(65));
+        assertEquals(SubscriptionFailure.Code.CONFLICT,assertThrows(SubscriptionFailure.class,()->orders.create(context,
+                new Command(org,PLAN,VERSION,UUID.randomUUID(),null,3,renewalAddon-1),NOW.plusSeconds(64))).code());
+        var renewal=orders.create(context,new Command(org,PLAN,VERSION,UUID.randomUUID(),null,3,renewalAddon),NOW.plusSeconds(65));
         assertEquals(23,renewal.terms().employeeSeats());
-        assertEquals(4_900+735,renewal.terms().priceVnd());
+        assertEquals(4_900+renewalAddon,renewal.terms().priceVnd());
         assertEquals(3,renewal.addonSeats());
-        assertEquals(735,renewal.addonAmountVnd());
+        assertEquals(renewalAddon,renewal.addonAmountVnd());
         pay(renewal,NOW.plusSeconds(66));
         var renewed=workspaces.summary(org,NOW.plusSeconds(67));
         assertEquals(20,renewed.scheduled().terms().employeeSeats());
@@ -740,22 +776,22 @@ class PaymentOrderPostgresIntegrationTest {
         var employee=new Context(new Actor(context.actor().accountId(),org,true,true,
                 Set.of(com.adaptlearngraph.entities.domain.SubscriptionAccessPolicy.Role.EMPLOYEE),true),null);
         assertEquals(SubscriptionFailure.Code.FORBIDDEN,assertThrows(SubscriptionFailure.class,()->orders.createSeatAddon(employee,
-                new SeatAddonCommand(org,UUID.randomUUID(),"CURRENT",1,10_000L),NOW.plusSeconds(1))).code());
+                new SeatAddonCommand(org,UUID.randomUUID(),"CURRENT",1,SEAT_BUDGET),NOW.plusSeconds(1))).code());
         var foreign=provisioned();
         assertEquals(SubscriptionFailure.Code.FORBIDDEN,assertThrows(SubscriptionFailure.class,()->orders.createSeatAddon(foreign,
-                new SeatAddonCommand(org,UUID.randomUUID(),"CURRENT",1,10_000L),NOW.plusSeconds(1))).code());
+                new SeatAddonCommand(org,UUID.randomUUID(),"CURRENT",1,SEAT_BUDGET),NOW.plusSeconds(1))).code());
         assertEquals(SubscriptionFailure.Code.CONFLICT,assertThrows(SubscriptionFailure.class,()->orders.createSeatAddon(context,
                 new SeatAddonCommand(org,UUID.randomUUID(),"CURRENT",2,1L),NOW.plusSeconds(1))).code());
         UUID key=UUID.randomUUID();
-        var pending=orders.createSeatAddon(context,new SeatAddonCommand(org,key,"CURRENT",2,10_000L),NOW.plusSeconds(2));
-        assertEquals(pending.orderId(),orders.createSeatAddon(context,new SeatAddonCommand(org,key,"CURRENT",2,10_000L),NOW.plusSeconds(3)).orderId());
+        var pending=orders.createSeatAddon(context,new SeatAddonCommand(org,key,"CURRENT",2,SEAT_BUDGET),NOW.plusSeconds(2));
+        assertEquals(pending.orderId(),orders.createSeatAddon(context,new SeatAddonCommand(org,key,"CURRENT",2,SEAT_BUDGET),NOW.plusSeconds(3)).orderId());
         assertEquals(SubscriptionFailure.Code.CONFLICT,assertThrows(SubscriptionFailure.class,()->orders.createSeatAddon(context,
-                new SeatAddonCommand(org,UUID.randomUUID(),"CURRENT",1,10_000L),NOW.plusSeconds(4))).code());
+                new SeatAddonCommand(org,UUID.randomUUID(),"CURRENT",1,SEAT_BUDGET),NOW.plusSeconds(4))).code());
         assertEquals(SubscriptionFailure.Code.CONFLICT,assertThrows(SubscriptionFailure.class,()->orders.create(context,
                 new Command(org,PLAN,VERSION,UUID.randomUUID(),null),NOW.plusSeconds(4))).code());
         assertTrue(workspaces.summary(org,NOW.plusSeconds(5)).seatChangeBlocked());
         processing.record(observation(pending,"EXPIRED",0L,null,"QUERY"),NOW.plusSeconds(1803));
-        var retry=orders.createSeatAddon(context,new SeatAddonCommand(org,UUID.randomUUID(),"CURRENT",1,10_000L),NOW.plusSeconds(1804));
+        var retry=orders.createSeatAddon(context,new SeatAddonCommand(org,UUID.randomUUID(),"CURRENT",1,SEAT_BUDGET),NOW.plusSeconds(1804));
         assertEquals(pending.intentId(),retry.intentId());
         assertEquals(2,retry.attempt());
     }
@@ -785,8 +821,8 @@ class PaymentOrderPostgresIntegrationTest {
             jdbc.update("INSERT INTO platform.subscription_plan VALUES (?,?,?)",plan,"test-"+plan,version);
             jdbc.update("""
                     INSERT INTO platform.subscription_plan_version(version_id,plan_id,revision,name,description,
-                      price_vnd,currency,duration_months,employee_seats,created_at,creation_source)
-                    VALUES (?,?,1,'Test larger plan','Isolated test terms',9800,'VND',1,40,now(),'SYSTEM')
+                      price_vnd,currency,duration_months,employee_seats,created_at,creation_source,effective_from)
+                    VALUES (?,?,1,'Test larger plan','Isolated test terms',9800,'VND',1,40,now(),'SYSTEM',TIMESTAMPTZ '2026-01-01 00:00:00+00')
                     """,version,plan);
         });
         var otherQuote=orders.quoteSeatAddon(other,otherOrg,"CURRENT",2,NOW.plusSeconds(1));
@@ -816,9 +852,10 @@ class PaymentOrderPostgresIntegrationTest {
                 orders.quoteSeatAddon(context,org,"SCHEDULED",1,NOW.plusSeconds(7))).code());
         var shortfall=orders.quoteSeatAddon(context,org,"SCHEDULED",2,NOW.plusSeconds(7));
         assertEquals("SHORTFALL",shortfall.kind());
-        assertEquals(490,shortfall.amountVnd());
+        assertEquals(30,shortfall.days());
+        assertEquals(expectedSeatAmount(2,30,NOW.plusSeconds(7)),shortfall.amountVnd());
         assertEquals(summary.scheduled().periodId(),shortfall.periodId());
-        pay(orders.createSeatAddon(context,new SeatAddonCommand(org,UUID.randomUUID(),"SCHEDULED",2,490L),NOW.plusSeconds(8)),NOW.plusSeconds(9));
+        pay(orders.createSeatAddon(context,new SeatAddonCommand(org,UUID.randomUUID(),"SCHEDULED",2,shortfall.amountVnd()),NOW.plusSeconds(8)),NOW.plusSeconds(9));
         var after=workspaces.summary(org,NOW.plusSeconds(10));
         assertEquals(2,after.scheduled().addonSeats());
         assertEquals(0,after.scheduledShortfall());
@@ -842,6 +879,27 @@ class PaymentOrderPostgresIntegrationTest {
     private static void pay(PaymentOrder order,Instant at) {
         processing.record(observation(order,"PAID",order.terms().priceVnd(),"VND","WEBHOOK"),at);
         processing.apply(order.orderId(),at);
+    }
+
+    /** Average effective plan price / average seats / average (months x 30) days, computed straight from the database. */
+    private static java.math.BigDecimal[] seatRateParts(Instant at) {
+        return jdbc.queryForObject("""
+                SELECT count(*)*sum(v.price_vnd), sum(v.employee_seats)*sum(v.duration_months)*30
+                FROM platform.subscription_plan_version v
+                WHERE v.revision=(SELECT max(x.revision) FROM platform.subscription_plan_version x
+                                  WHERE x.plan_id=v.plan_id AND x.effective_from<=?)
+                """,(rs,i)->new java.math.BigDecimal[]{rs.getBigDecimal(1),rs.getBigDecimal(2)},java.sql.Timestamp.from(at));
+    }
+
+    private static long expectedSeatAmount(int seats,long days,Instant at) {
+        var parts=seatRateParts(at);
+        return Math.max(1,parts[0].multiply(java.math.BigDecimal.valueOf((long)seats*days))
+                .divide(parts[1],0,java.math.RoundingMode.CEILING).longValueExact());
+    }
+
+    private static java.math.BigDecimal expectedDailyRate(Instant at) {
+        var parts=seatRateParts(at);
+        return parts[0].divide(parts[1],2,java.math.RoundingMode.HALF_UP);
     }
 
     private static Context provisioned() {

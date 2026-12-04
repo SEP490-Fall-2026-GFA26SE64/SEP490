@@ -1,0 +1,894 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=playwright.report5-wf01.config.ts",
+      "REPORT5-WF01-subscription-selection"
+    ],
+    "configFile": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\playwright.report5-wf01.config.ts",
+    "rootDir": "C:/Users/WIN11/Documents/FPT/SEP490_3/SEP490/frontend/system-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/WIN11/Documents/FPT/SEP490_3/SEP490/frontend/test-results/report5-wf01",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "report5-chrome",
+        "name": "report5-chrome",
+        "testDir": "C:/Users/WIN11/Documents/FPT/SEP490_3/SEP490/frontend/system-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "REPORT5-WF01-*.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../documents/testing/report_5/evidence/TC-WF01/results-subscription-selection.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "REPORT5-WF01-subscription-selection.spec.ts",
+      "file": "REPORT5-WF01-subscription-selection.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "TC-WF01-F04 View available plans",
+          "file": "REPORT5-WF01-subscription-selection.spec.ts",
+          "line": 45,
+          "column": 6,
+          "specs": [
+            {
+              "title": "UTCID01 [N] Three plan cards",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 22940,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:52:52.069Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-e2f420f7d883742b286c",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "UTCID02 [N] Order already exists",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 26044,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:53:53.258Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-dd5243fa60c42de62325",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 70,
+              "column": 3
+            },
+            {
+              "title": "UTCID03 [A] Registration incomplete (MFA not enrolled)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16042,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:54:19.357Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-adb3c511f3b20bdd147c",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 86,
+              "column": 3
+            },
+            {
+              "title": "UTCID04 [B] No plans configured",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21109,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:54:35.470Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-21fb940473dfb0c93223",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 104,
+              "column": 3
+            },
+            {
+              "title": "UTCID05 [A] Database unavailable",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 45323,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert').filter({ hasText: 'Unable to complete this operation' })\nExpected substring: \u001b[32m\"\u001b[7mService is temporarily unavailable. Please retry in a few moments\u001b[27m.\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7mUnable to complete this operationRegistration request failed (500)\u001b[27m.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('alert').filter({ hasText: 'Unable to complete this operation' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert').filter({ hasText: 'Unable to complete this operation' })\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"alert\" class=\"space-y-3 rounded-lg border border-destructive/30 bg-card p-4\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Unable to complete this operationRegistration request failed (500).\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert').filter({ hasText: 'Unable to complete this operation' })\nExpected substring: \u001b[32m\"\u001b[7mService is temporarily unavailable. Please retry in a few moments\u001b[27m.\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7mUnable to complete this operationRegistration request failed (500)\u001b[27m.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('alert').filter({ hasText: 'Unable to complete this operation' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert').filter({ hasText: 'Unable to complete this operation' })\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"alert\" class=\"space-y-3 rounded-lg border border-destructive/30 bg-card p-4\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Unable to complete this operationRegistration request failed (500).\"\u001b[22m\n\n    at C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-subscription-selection.spec.ts:134:27",
+                        "location": {
+                          "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-subscription-selection.spec.ts",
+                          "column": 27,
+                          "line": 134
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 132 |\u001b[39m       \u001b[36mconst\u001b[39m alert \u001b[33m=\u001b[39m r\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[32m'Unable to complete this operation'\u001b[39m })\n \u001b[90m 133 |\u001b[39m       \u001b[36mawait\u001b[39m expect(alert)\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m90\u001b[39m_000 })\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 134 |\u001b[39m       \u001b[36mawait\u001b[39m expect(alert)\u001b[33m.\u001b[39mtoContainText(message)\n \u001b[90m     |\u001b[39m                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 135 |\u001b[39m       \u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mprove(\u001b[32m`Error alert \"${message}\"`\u001b[39m\u001b[33m,\u001b[39m [alert])\n \u001b[90m 136 |\u001b[39m     } \u001b[36mfinally\u001b[39m {\n \u001b[90m 137 |\u001b[39m       \u001b[36mawait\u001b[39m startDatabase()\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-subscription-selection.spec.ts",
+                            "column": 27,
+                            "line": 134
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert').filter({ hasText: 'Unable to complete this operation' })\nExpected substring: \u001b[32m\"\u001b[7mService is temporarily unavailable. Please retry in a few moments\u001b[27m.\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7mUnable to complete this operationRegistration request failed (500)\u001b[27m.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('alert').filter({ hasText: 'Unable to complete this operation' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert').filter({ hasText: 'Unable to complete this operation' })\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"alert\" class=\"space-y-3 rounded-lg border border-destructive/30 bg-card p-4\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Unable to complete this operationRegistration request failed (500).\"\u001b[22m\n\n\n  132 |       const alert = r.page.getByRole('alert').filter({ hasText: 'Unable to complete this operation' })\n  133 |       await expect(alert).toBeVisible({ timeout: 90_000 })\n> 134 |       await expect(alert).toContainText(message)\n      |                           ^\n  135 |       await r.prove(`Error alert \"${message}\"`, [alert])\n  136 |     } finally {\n  137 |       await startDatabase()\n    at C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-subscription-selection.spec.ts:134:27"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:54:56.698Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\test-results\\report5-wf01\\REPORT5-WF01-subscription--28dd2-ID05-A-Database-unavailable-report5-chrome\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\test-results\\report5-wf01\\REPORT5-WF01-subscription--28dd2-ID05-A-Database-unavailable-report5-chrome\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\test-results\\report5-wf01\\REPORT5-WF01-subscription--28dd2-ID05-A-Database-unavailable-report5-chrome\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-subscription-selection.spec.ts",
+                        "column": 27,
+                        "line": 134
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-c21349da2a41c4a78fc4",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 122,
+              "column": 3
+            },
+            {
+              "title": "UTCID06 [A] Browser offline",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 30241,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:55:47.750Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-de080ffef8b6f864d208",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 141,
+              "column": 3
+            },
+            {
+              "title": "UTCID07 [B] Signed out",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14492,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:56:27.359Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-945dc310c2b99e7a156f",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 160,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "TC-WF01-F05 Select plan",
+          "file": "REPORT5-WF01-subscription-selection.spec.ts",
+          "line": 174,
+          "column": 6,
+          "specs": [
+            {
+              "title": "UTCID01 [N] Select Starter",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 23590,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:56:43.198Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-2538cd02f00b4e7e0092",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 207,
+              "column": 5
+            },
+            {
+              "title": "UTCID02 [N] Select Growth",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7595,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:57:16.153Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-febd1c899d809e2c269b",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 207,
+              "column": 5
+            },
+            {
+              "title": "UTCID03 [N] Select Enterprise",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7301,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:57:23.865Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-56b447b74dfcc67b823a",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 207,
+              "column": 5
+            },
+            {
+              "title": "UTCID04 [B] Select then close with X",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8947,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:57:31.274Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-d75a051f8c469fa4cc25",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 219,
+              "column": 3
+            },
+            {
+              "title": "UTCID05 [B] Select then press Esc",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8217,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:57:40.293Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-1d55ad504e5279a4992b",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 230,
+              "column": 3
+            },
+            {
+              "title": "UTCID06 [B] Starter, close, then Growth",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8599,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:57:48.570Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-4efc2468aee73a77d31b",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 241,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "TC-WF01-F06 Create payment order",
+          "file": "REPORT5-WF01-subscription-selection.spec.ts",
+          "line": 256,
+          "column": 6,
+          "specs": [
+            {
+              "title": "UTCID01 [N] Create payment order",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 33498,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:57:58.378Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-d8a1f43aa4efc84957b0",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 283,
+              "column": 3
+            },
+            {
+              "title": "UTCID02 [B] Double-click Create payment order",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 33021,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:58:42.763Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-30267d5fcf3d1aa479a2",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 291,
+              "column": 3
+            },
+            {
+              "title": "UTCID03 [A] Plan changed after page load",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 29666,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:59:15.849Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-f9e5626f032a01d834a1",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 299,
+              "column": 3
+            },
+            {
+              "title": "UTCID04 [A] Order created in another tab",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 117399,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Confirm purchase terms' }).getByRole('alert')\nExpected: visible\nTimeout: 90000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('dialog', { name: 'Confirm purchase terms' }).getByRole('alert') with timeout 90000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Confirm purchase terms' }).getByRole('alert')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Confirm purchase terms' }).getByRole('alert')\nExpected: visible\nTimeout: 90000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('dialog', { name: 'Confirm purchase terms' }).getByRole('alert') with timeout 90000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Confirm purchase terms' }).getByRole('alert')\u001b[22m\n\n    at dialogError (C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-subscription-selection.spec.ts:278:25)\n    at C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-subscription-selection.spec.ts:326:25",
+                        "location": {
+                          "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-subscription-selection.spec.ts",
+                          "column": 25,
+                          "line": 278
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 276 |\u001b[39m   \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m dialogError(message\u001b[33m:\u001b[39m string) {\n \u001b[90m 277 |\u001b[39m     \u001b[36mconst\u001b[39m alert \u001b[33m=\u001b[39m dialog(r\u001b[33m.\u001b[39mpage)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'alert'\u001b[39m)\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 278 |\u001b[39m     \u001b[36mawait\u001b[39m expect(alert)\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m90\u001b[39m_000 })\n \u001b[90m     |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 279 |\u001b[39m     \u001b[36mawait\u001b[39m expect(alert)\u001b[33m.\u001b[39mtoContainText(message)\n \u001b[90m 280 |\u001b[39m     \u001b[36mreturn\u001b[39m alert\n \u001b[90m 281 |\u001b[39m   }\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-subscription-selection.spec.ts",
+                            "column": 25,
+                            "line": 278
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: 'Confirm purchase terms' }).getByRole('alert')\nExpected: visible\nTimeout: 90000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('dialog', { name: 'Confirm purchase terms' }).getByRole('alert') with timeout 90000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Confirm purchase terms' }).getByRole('alert')\u001b[22m\n\n\n  276 |   async function dialogError(message: string) {\n  277 |     const alert = dialog(r.page).getByRole('alert')\n> 278 |     await expect(alert).toBeVisible({ timeout: 90_000 })\n      |                         ^\n  279 |     await expect(alert).toContainText(message)\n  280 |     return alert\n  281 |   }\n    at dialogError (C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-subscription-selection.spec.ts:278:25)\n    at C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-subscription-selection.spec.ts:326:25"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\support\\report5.ts",
+                            "column": 17,
+                            "line": 199
+                          },
+                          "message": "Error: video.saveAs: ENOSPC: no space left on device, copyfile 'C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\test-results\\report5-wf01\\videos-raw\\page@f45b00d8d8a63d519d18beb511f6a9c1.webm' -> 'C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\documents\\testing\\report_5\\evidence\\TC-WF01\\videos\\TC-WF01-F06.webm'\n\n   at support\\report5.ts:199\n\n  197 |     let target = path.join(EVIDENCE, 'videos', `${code}.webm`)\n  198 |     for (let part = 2; existsSync(target); part++) target = path.join(EVIDENCE, 'videos', `${code}-part${part}.webm`)\n> 199 |     await video.saveAs(target)\n      |                 ^\n  200 |   })\n  201 |   return r\n  202 | }\n    at C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\support\\report5.ts:199:17"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T12:59:45.582Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\test-results\\report5-wf01\\REPORT5-WF01-subscription--93b94-rder-created-in-another-tab-report5-chrome\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\test-results\\report5-wf01\\REPORT5-WF01-subscription--93b94-rder-created-in-another-tab-report5-chrome\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\test-results\\report5-wf01\\REPORT5-WF01-subscription--93b94-rder-created-in-another-tab-report5-chrome\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\system-tests\\REPORT5-WF01-subscription-selection.spec.ts",
+                        "column": 25,
+                        "line": 278
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-6900874f7340665c584e",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 317,
+              "column": 3
+            },
+            {
+              "title": "UTCID05 [A] Database unavailable",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 34315,
+                      "error": {
+                        "message": "Error: Command failed: docker exec alg-report5-wf01-postgres-1 psql -X -v ON_ERROR_STOP=1 -At -U adapt_learn_graph -d adapt_learn_graph -c UPDATE platform.organization_registration SET organization_name='Acme Learning', workspace_slug='acme-2d83847c',\n    admin_name='QA Admin' WHERE registration_id='2d83847c-3ca3-4f7f-b972-6b22002a93c5'\n",
+                        "stack": "Error: Command failed: docker exec alg-report5-wf01-postgres-1 psql -X -v ON_ERROR_STOP=1 -At -U adapt_learn_graph -d adapt_learn_graph -c UPDATE platform.organization_registration SET organization_name='Acme Learning', workspace_slug='acme-2d83847c',\n    admin_name='QA Admin' WHERE registration_id='2d83847c-3ca3-4f7f-b972-6b22002a93c5'\n"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: Command failed: docker exec alg-report5-wf01-postgres-1 psql -X -v ON_ERROR_STOP=1 -At -U adapt_learn_graph -d adapt_learn_graph -c UPDATE platform.organization_registration SET organization_name='Acme Learning', workspace_slug='acme-2d83847c',\n    admin_name='QA Admin' WHERE registration_id='2d83847c-3ca3-4f7f-b972-6b22002a93c5'\n"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:02:06.776Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\test-results\\report5-wf01\\REPORT5-WF01-subscription--b756e-ID05-A-Database-unavailable-report5-chrome\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\test-results\\report5-wf01\\REPORT5-WF01-subscription--b756e-ID05-A-Database-unavailable-report5-chrome\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\test-results\\report5-wf01\\REPORT5-WF01-subscription--b756e-ID05-A-Database-unavailable-report5-chrome\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-ba4014470b600985a1a7",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 331,
+              "column": 3
+            },
+            {
+              "title": "UTCID06 [N] Try again with the latest terms",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "report5-chrome",
+                  "projectName": "report5-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 34222,
+                      "error": {
+                        "message": "Error: Command failed: docker exec alg-report5-wf01-postgres-1 psql -X -v ON_ERROR_STOP=1 -At -U adapt_learn_graph -d adapt_learn_graph -c UPDATE platform.organization_registration SET organization_name='Acme Learning', workspace_slug='acme-39a41641',\n    admin_name='QA Admin' WHERE registration_id='39a41641-6731-4dc7-9bdd-17fca28bf024'\n",
+                        "stack": "Error: Command failed: docker exec alg-report5-wf01-postgres-1 psql -X -v ON_ERROR_STOP=1 -At -U adapt_learn_graph -d adapt_learn_graph -c UPDATE platform.organization_registration SET organization_name='Acme Learning', workspace_slug='acme-39a41641',\n    admin_name='QA Admin' WHERE registration_id='39a41641-6731-4dc7-9bdd-17fca28bf024'\n"
+                      },
+                      "errors": [
+                        {
+                          "message": "Error: Command failed: docker exec alg-report5-wf01-postgres-1 psql -X -v ON_ERROR_STOP=1 -At -U adapt_learn_graph -d adapt_learn_graph -c UPDATE platform.organization_registration SET organization_name='Acme Learning', workspace_slug='acme-39a41641',\n    admin_name='QA Admin' WHERE registration_id='39a41641-6731-4dc7-9bdd-17fca28bf024'\n"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:03:01.406Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\test-results\\report5-wf01\\REPORT5-WF01-subscription--d7f8b-again-with-the-latest-terms-report5-chrome\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\test-results\\report5-wf01\\REPORT5-WF01-subscription--d7f8b-again-with-the-latest-terms-report5-chrome\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\WIN11\\Documents\\FPT\\SEP490_3\\SEP490\\frontend\\test-results\\report5-wf01\\REPORT5-WF01-subscription--d7f8b-again-with-the-latest-terms-report5-chrome\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3216aad530e97f5b27a8-0b9b0fc4eaebf9a371e7",
+              "file": "REPORT5-WF01-subscription-selection.spec.ts",
+              "line": 353,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-02T12:52:50.686Z",
+    "duration": 659148.595,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

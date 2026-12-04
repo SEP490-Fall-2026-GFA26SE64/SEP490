@@ -1,5 +1,6 @@
 package com.adaptlearngraph.services;
 
+import com.adaptlearngraph.dtos.SubscriptionDto.CancelScheduledPlanChangeRequest;
 import com.adaptlearngraph.dtos.SubscriptionDto.SubscriptionPlanResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.UpdatePlanRequest;
 import com.adaptlearngraph.entities.domain.PlanTerms;
@@ -36,6 +37,10 @@ public class SubscriptionPlanApplicationService {
         var terms = new PlanTerms(input.name(), input.description(), input.priceVnd(), input.currency(),
                 input.durationMonths(), input.employeeSeats());
         return toResponse(catalog.update(planId, input.expectedVersionId(), terms));
+    }
+
+    public SubscriptionPlanResponse cancelScheduledChange(UUID planId, CancelScheduledPlanChangeRequest input) {
+        return toResponse(catalog.cancelScheduledChange(planId, input.expectedVersionId()));
     }
 
     private List<SubscriptionPlanResponse> toResponses(List<SubscriptionPlan> plans) {

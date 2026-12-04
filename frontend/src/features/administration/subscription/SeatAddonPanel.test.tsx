@@ -23,7 +23,7 @@ const period = (addonSeats: number, startsAt = '2026-11-01T00:00:00Z') =>
 function summary(overrides: Partial<Summary> = {}): Summary {
   return { organizationId: 'org', organizationName: 'Org', workspaceStatus: 'ACTIVE', subscriptionStatus: 'ACTIVE', current: period(3), scheduled: null,
     usedSeats: 5, allocatedSeats: 23, admissionLimit: 23, paymentHistory: [], desiredAddonSeats: 3, scheduledShortfall: 0, renewalPlanId: 'plan',
-    seatChangeBlocked: false, ...overrides }
+    seatChangeBlocked: false, renewalAddonAmountVnd: 463, ...overrides }
 }
 function show(value: Summary, refresh = vi.fn()) {
   render(<QueryClientProvider client={new QueryClient()}><LanguageProvider><MemoryRouter>
@@ -32,7 +32,7 @@ function show(value: Summary, refresh = vi.fn()) {
   return refresh
 }
 const quote = { target: 'CURRENT' as const, kind: 'INCREASE', periodId: 'p', planName: 'Starter', startsAt: '2026-11-01T00:00:00Z',
-  endsAt: '2026-12-01T00:00:00Z', seats: 2, perSeatVnd: 245, amountVnd: 300 }
+  endsAt: '2026-12-01T00:00:00Z', seats: 2, dailySeatRateVnd: 5.14, days: 29, amountVnd: 299 }
 
 describe('Seat add-on panel', () => {
   afterEach(() => { cleanup(); vi.clearAllMocks() })
@@ -57,7 +57,8 @@ describe('Seat add-on panel', () => {
     await userEvent.clear(input); await userEvent.type(input, '2')
     await userEvent.click(screen.getByRole('button', { name: 'Calculate price' }))
     expect(getSeatAddonQuote).toHaveBeenCalledWith('org', 'CURRENT', 2)
-    expect((await screen.findByTestId('seat-addon-quote')).textContent).toContain('300')
+    expect((await screen.findByTestId('seat-addon-quote')).textContent).toContain('299')
+    expect(screen.getByTestId('seat-addon-rate').textContent).toBe(`Price per seat per day: ${(5.14).toLocaleString('vi-VN', { minimumFractionDigits: 2 })} VND · Days charged: 29`)
     await userEvent.click(screen.getByRole('button', { name: 'Create payment order' }))
     await waitFor(() => expect(refresh).toHaveBeenCalled())
     expect(vi.mocked(createSeatAddonOrder).mock.calls[0].slice(0, 2)).toEqual(['org', quote])

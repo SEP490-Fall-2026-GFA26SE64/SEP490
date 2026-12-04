@@ -1,5 +1,6 @@
 package com.adaptlearngraph.apis;
 
+import com.adaptlearngraph.dtos.SubscriptionDto.CancelScheduledPlanChangeRequest;
 import com.adaptlearngraph.dtos.SubscriptionDto.SubscriptionPlanResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.UpdatePlanRequest;
 import com.adaptlearngraph.services.SubscriptionPlanApplicationService;
@@ -11,6 +12,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplicat
 import org.springframework.context.annotation.Profile;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -40,6 +42,12 @@ public class SubscriptionPlanController {
     @PutMapping("/api/v1/platform/subscription-plans/{planId}")
     SubscriptionPlanResponse update(@PathVariable UUID planId, @Valid @RequestBody UpdatePlanRequest input) {
         return catalog.update(planId, input);
+    }
+
+    @PostMapping("/api/v1/platform/subscription-plans/{planId}/scheduled-change/cancel")
+    SubscriptionPlanResponse cancelScheduledChange(@PathVariable UUID planId,
+                                                   @Valid @RequestBody CancelScheduledPlanChangeRequest input) {
+        return catalog.cancelScheduledChange(planId, input);
     }
 
     @ModelAttribute

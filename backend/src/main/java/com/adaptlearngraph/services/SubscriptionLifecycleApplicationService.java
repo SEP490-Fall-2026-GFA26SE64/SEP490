@@ -39,14 +39,14 @@ public class SubscriptionLifecycleApplicationService {
     /** Creates a purchase order ({@code organizationId == null}) or a renewal order for the path organization. */
     public OrderStatusResponse create(UUID organizationId, OrderRequest input) {
         var command = new PaymentOrderStore.Command(organizationId, input.planId(), input.expectedVersionId(),
-                input.idempotencyKey(), input.replacesOrderId(), input.expectedAddonSeats());
+                input.idempotencyKey(), input.replacesOrderId(), input.expectedAddonSeats(), input.expectedAddonAmountVnd());
         return toResponse(lifecycle.create(command));
     }
 
     public SeatAddonQuoteResponse quoteSeatAddon(UUID organizationId, String target, int seats) {
         var quote = lifecycle.quoteSeatAddon(organizationId, target, seats);
         return new SeatAddonQuoteResponse(quote.target(), quote.kind(), quote.periodId(), quote.planName(), quote.startsAt(),
-                quote.endsAt(), quote.seats(), quote.perSeatVnd(), quote.amountVnd());
+                quote.endsAt(), quote.seats(), quote.dailySeatRateVnd(), quote.days(), quote.amountVnd());
     }
 
     public OrderStatusResponse createSeatAddon(UUID organizationId, SeatAddonOrderRequest input) {

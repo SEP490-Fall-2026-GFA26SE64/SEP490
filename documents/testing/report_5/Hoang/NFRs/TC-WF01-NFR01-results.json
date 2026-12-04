@@ -1,0 +1,45 @@
+{
+  "testCase": "TC-WF01-NFR01",
+  "requirement": "NFR-P01",
+  "warmup": 5,
+  "environment": {
+    "measuredAt": "2026-12-04T15:15:15.676Z",
+    "baseURL": "http://127.0.0.1:8092",
+    "client": "Playwright APIRequestContext, 1 user, sequential",
+    "os": "Windows_NT 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1355U × 12",
+    "ramGb": 31.7,
+    "node": "v22.15.0",
+    "docker": "Docker version 28.1.1, build 4eba377",
+    "stack": "docker compose -p alg-report5-wf01 (compose.dev.yml + compose.subscription-test.yml)"
+  },
+  "results": [
+    {
+      "endpoint": "GET /api/v1/registration/subscription/plans",
+      "samples": 30,
+      "errors": 0,
+      "minMs": 422.2,
+      "medianMs": 542.9,
+      "p95Ms": 764.6,
+      "maxMs": 816.5
+    },
+    {
+      "endpoint": "GET /api/v1/registration/current",
+      "samples": 30,
+      "errors": 0,
+      "minMs": 449.7,
+      "medianMs": 602.4,
+      "p95Ms": 870,
+      "maxMs": 878.6
+    },
+    {
+      "endpoint": "POST /api/v1/registration/org-structure/validate",
+      "samples": 30,
+      "errors": 0,
+      "minMs": 424.8,
+      "medianMs": 588.4,
+      "p95Ms": 1098.5,
+      "maxMs": 1146.3
+    }
+  ]
+}

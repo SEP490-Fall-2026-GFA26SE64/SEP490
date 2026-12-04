@@ -31,7 +31,7 @@ public final class SubscriptionCatalogService implements SubscriptionCatalogUseC
                 && actor.organizationId() != null && actor.membershipActive() && actor.satisfiesMfa();
         boolean registrant = context.registrationId() != null && actor.satisfiesMfa();
         if (!platform && !administrator && !registrant) throw forbidden();
-        return plans.currentPlans();
+        return purchasablePlans();
     }
 
     @Override
@@ -39,16 +39,17 @@ public final class SubscriptionCatalogService implements SubscriptionCatalogUseC
         var actor = requireIdentity().actor();
         if (organizationId == null || !organizationId.equals(actor.organizationId()) || !actor.membershipActive()
                 || !actor.satisfiesMfa() || !actor.roles().contains(Role.ORGANIZATION_ADMINISTRATOR)) throw forbidden();
-        return plans.currentPlans();
+        return purchasablePlans();
     }
 
     @Override
     public List<SubscriptionPlan> administrativePlans() {
         var actor = requireIdentity().actor();
         if (!actor.roles().contains(Role.PLATFORM_ADMINISTRATOR)) throw forbidden();
-        return plans.currentPlans();
+        return plans.currentPlans(clock.instant());
     }
 
+    /** Edits never change the terms of new orders before the first day of the next billing-calendar month. */
     @Override
     public SubscriptionPlan update(UUID planId, UUID expectedVersionId, PlanTerms terms) {
         var actor = requireIdentity().actor();
@@ -58,8 +59,24 @@ public final class SubscriptionCatalogService implements SubscriptionCatalogUseC
                     "A plan, its expected version and all commercial terms are required.");
         }
         var now = clock.instant();
-        BillingCalendar.endOfPeriod(now, terms.durationMonths(), BillingCalendar.anniversaryDay(now));
-        return plans.update(planId, expectedVersionId, terms, actor.accountId(), now);
+        var effectiveFrom = BillingCalendar.startOfNextMonth(now);
+        BillingCalendar.endOfPeriod(effectiveFrom, terms.durationMonths(), BillingCalendar.anniversaryDay(effectiveFrom));
+        return plans.update(planId, expectedVersionId, terms, actor.accountId(), now, effectiveFrom);
+    }
+
+    @Override
+    public SubscriptionPlan cancelScheduledChange(UUID planId, UUID expectedVersionId) {
+        var actor = requireIdentity().actor();
+        if (!actor.roles().contains(Role.PLATFORM_ADMINISTRATOR)) throw forbidden();
+        if (planId == null || expectedVersionId == null) {
+            throw new SubscriptionFailure(SubscriptionFailure.Code.INVALID_INPUT,
+                    "A plan and its expected version are required.", "expectedVersionId");
+        }
+        return plans.cancelScheduled(planId, expectedVersionId, actor.accountId(), clock.instant());
+    }
+
+    private List<SubscriptionPlan> purchasablePlans() {
+        return plans.currentPlans(clock.instant()).stream().map(SubscriptionPlan::withoutSchedule).toList();
     }
 
     private SubscriptionIdentity.Context requireIdentity() {

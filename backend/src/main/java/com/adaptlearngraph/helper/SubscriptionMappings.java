@@ -5,6 +5,7 @@ import com.adaptlearngraph.dtos.SubscriptionDto.OrderStatusResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.PaidPeriodResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.PaymentOrderResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.PlanTermsResponse;
+import com.adaptlearngraph.dtos.SubscriptionDto.ScheduledPlanChangeResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.SubscriptionPlanResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.SummaryResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.WorkspaceResponse;
@@ -32,8 +33,11 @@ public final class SubscriptionMappings implements ModelMapperRegistrar {
         });
         mapper.typeMap(SubscriptionPlan.class, SubscriptionPlanResponse.class).setConverter(context -> {
             SubscriptionPlan source = context.getSource();
+            var next = source.scheduled();
             return new SubscriptionPlanResponse(source.planId(), source.code(), source.versionId(), source.revision(),
-                    nested(context, source.terms(), PlanTermsResponse.class));
+                    nested(context, source.terms(), PlanTermsResponse.class), source.effectiveFrom(),
+                    next == null ? null : new ScheduledPlanChangeResponse(next.versionId(), next.revision(),
+                            nested(context, next.terms(), PlanTermsResponse.class), next.effectiveFrom()));
         });
         mapper.typeMap(PaymentOrder.class, PaymentOrderResponse.class).setConverter(context -> {
             PaymentOrder source = context.getSource();
@@ -67,7 +71,8 @@ public final class SubscriptionMappings implements ModelMapperRegistrar {
                     source.subscriptionStatus(), nested(context, source.current(), PaidPeriodResponse.class),
                     nested(context, source.scheduled(), PaidPeriodResponse.class), source.usedSeats(),
                     source.allocatedSeats(), source.admissionLimit(), history, source.desiredAddonSeats(),
-                    source.scheduledShortfall(), source.renewalPlanId(), source.seatChangeBlocked());
+                    source.scheduledShortfall(), source.renewalPlanId(), source.seatChangeBlocked(),
+                    source.renewalAddonAmountVnd());
         });
         mapper.typeMap(Workspace.class, WorkspaceResponse.class).setConverter(context -> {
             Workspace source = context.getSource();

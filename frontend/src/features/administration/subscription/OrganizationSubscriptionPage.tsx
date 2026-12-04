@@ -103,7 +103,8 @@ function SubscriptionContent({ identity, organization, principal }: { identity: 
             {value.scheduled.terms.employeeSeats} {c('included', 'trong gói')} + {value.scheduled.addonSeats} {c('additional', 'mua thêm')}</p>}
           <p className="mt-2 text-body-sm">{date(value.scheduled.startsAt)} → {date(value.scheduled.endsAt)} (Asia/Ho_Chi_Minh)</p></CardContent></Card>}
       {renew && canRenew && <PlanCatalog base={base} principal={principal} onCreated={() => { setRenew(false); refresh() }}
-        addon={value.renewalPlanId ? { planId: value.renewalPlanId, seats: value.desiredAddonSeats } : undefined} />}
+        addon={value.renewalPlanId && value.renewalAddonAmountVnd !== null
+          ? { planId: value.renewalPlanId, seats: value.desiredAddonSeats, amountVnd: value.renewalAddonAmountVnd } : undefined} />}
       {order.isError && <Failure error={order.error} retry={() => void order.refetch()} />}
       {order.data?.order && <section aria-label={c('Latest payment', 'Thanh toán mới nhất')} className="space-y-3">
         <h2 className="text-section font-semibold">{c('Latest payment', 'Thanh toán mới nhất')}</h2>

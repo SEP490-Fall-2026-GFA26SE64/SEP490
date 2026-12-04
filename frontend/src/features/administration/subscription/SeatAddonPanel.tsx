@@ -14,6 +14,7 @@ import { changeAddonSeats,createSeatAddonOrder,getSeatAddonQuote,type SeatAddonQ
 
 const MAX_SEATS_PER_PURCHASE = 50
 const vnd = (value: number) => `${value.toLocaleString('vi-VN')} VND`
+const rate = (value: number) => `${value.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} VND`
 const date = (value: string) => new Date(value).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
 const whole = (value: string) => /^\d+$/.test(value.trim()) ? Number(value.trim()) : NaN
 
@@ -101,8 +102,8 @@ function PurchaseDialog({ purchase, summary, organization, onClose, onDone }:
   return <Dialog open ariaLabel={title} onOpenChange={open => { if (!open && !busy) onClose() }}>
     <DialogHeader><DialogTitle>{title}</DialogTitle>
       <DialogDescription>{scheduledTarget
-        ? c('Keep your additional seats available in the scheduled period. The full-period seat price applies.', 'Giữ số chỗ mua thêm cho kỳ tiếp theo. Áp dụng giá chỗ cho toàn kỳ.')
-        : c('The price is prorated for the time left in the current period. Seats are added once payment is confirmed.', 'Giá được tính theo thời gian còn lại của kỳ hiện tại. Chỗ được cộng sau khi xác nhận thanh toán.')}</DialogDescription>
+        ? c('Keep your additional seats available in the scheduled period. The platform daily seat rate applies to the whole period.', 'Giữ số chỗ mua thêm cho kỳ tiếp theo. Áp dụng giá chỗ theo ngày của nền tảng cho toàn kỳ.')
+        : c('The platform daily seat rate applies to the days left in the current period. Seats are added once payment is confirmed.', 'Giá chỗ theo ngày của nền tảng được tính cho số ngày còn lại của kỳ hiện tại. Chỗ được cộng sau khi xác nhận thanh toán.')}</DialogDescription>
     </DialogHeader>
     <div className="space-y-4">
       <label className="block space-y-2">
@@ -118,7 +119,10 @@ function PurchaseDialog({ purchase, summary, organization, onClose, onDone }:
       {quote.data && <div className="space-y-2 rounded-xl border border-border bg-muted/30 p-4" data-testid="seat-addon-quote">
         <p className="font-semibold">{quote.data.planName} · +{quote.data.seats} {c('seat(s)', 'chỗ')}</p>
         <p className="text-caption text-muted-foreground">{date(quote.data.startsAt)} → {date(quote.data.endsAt)} (Asia/Ho_Chi_Minh)</p>
-        <p className="text-body-sm text-muted-foreground">{c('Full-period price per seat', 'Giá mỗi chỗ cho toàn kỳ')}: {vnd(quote.data.perSeatVnd)}</p>
+        <p className="text-body-sm text-muted-foreground" data-testid="seat-addon-rate">
+          {c('Price per seat per day', 'Giá mỗi chỗ mỗi ngày')}: {rate(quote.data.dailySeatRateVnd)} · {c('Days charged', 'Số ngày tính phí')}: {quote.data.days}
+        </p>
+        <p className="text-caption text-muted-foreground">{c('Average of all platform plans; the total is rounded up to whole VND.', 'Trung bình các gói của nền tảng; tổng tiền được làm tròn lên đến đồng.')}</p>
         <Heading level={3} size="section" className="border-t border-border pt-3 tabular-nums">{vnd(quote.data.amountVnd)}</Heading>
       </div>}
       {quote.isError && <Failure error={quote.error} retry={() => quote.mutate()} />}

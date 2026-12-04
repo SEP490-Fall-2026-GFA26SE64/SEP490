@@ -12,6 +12,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Set;
@@ -24,7 +25,13 @@ public final class SubscriptionDto {
     public record PlanTermsResponse(String name, String description, long priceVnd, String currency,
                                     int durationMonths, int employeeSeats) {}
 
-    public record SubscriptionPlanResponse(UUID planId, String code, UUID versionId, long revision, PlanTermsResponse terms) {}
+    public record SubscriptionPlanResponse(UUID planId, String code, UUID versionId, long revision, PlanTermsResponse terms,
+                                           Instant effectiveFrom, ScheduledPlanChangeResponse scheduled) {}
+
+    /** A saved plan version that new orders only use from {@code effectiveFrom}; exposed to Platform Administrators. */
+    public record ScheduledPlanChangeResponse(UUID versionId, long revision, PlanTermsResponse terms, Instant effectiveFrom) {}
+
+    public record CancelScheduledPlanChangeRequest(@NotNull UUID expectedVersionId) {}
 
     /** Mirrors the payment order exposed before the DTO boundary; provider credentials and webhook signatures never reach it. */
     public record PaymentOrderResponse(UUID orderId, UUID intentId, String kind, UUID registrationId,
@@ -62,18 +69,19 @@ public final class SubscriptionDto {
                                   String subscriptionStatus, PaidPeriodResponse current, PaidPeriodResponse scheduled,
                                   int usedSeats, int allocatedSeats, int admissionLimit,
                                   List<PaymentOrderResponse> paymentHistory, int desiredAddonSeats,
-                                  int scheduledShortfall, UUID renewalPlanId, boolean seatChangeBlocked) {
+                                  int scheduledShortfall, UUID renewalPlanId, boolean seatChangeBlocked,
+                                  Long renewalAddonAmountVnd) {
         public SummaryResponse(UUID organizationId, String organizationName, String workspaceStatus,
                                String subscriptionStatus, PaidPeriodResponse current, PaidPeriodResponse scheduled,
                                int usedSeats, int allocatedSeats, int admissionLimit,
                                List<PaymentOrderResponse> paymentHistory) {
             this(organizationId, organizationName, workspaceStatus, subscriptionStatus, current, scheduled, usedSeats,
-                    allocatedSeats, admissionLimit, paymentHistory, 0, 0, null, false);
+                    allocatedSeats, admissionLimit, paymentHistory, 0, 0, null, false, null);
         }
     }
 
     public record SeatAddonQuoteResponse(String target, String kind, UUID periodId, String planName, Instant startsAt,
-                                         Instant endsAt, int seats, long perSeatVnd, long amountVnd) {}
+                                         Instant endsAt, int seats, BigDecimal dailySeatRateVnd, long days, long amountVnd) {}
 
     public record SeatAddonOrderRequest(@NotNull UUID idempotencyKey,
                                         @NotNull @JsonDeserialize(using = WholeInteger.class) Integer seats,
@@ -129,9 +137,15 @@ public final class SubscriptionDto {
     }
 
     public record OrderRequest(@NotNull UUID planId, @NotNull UUID expectedVersionId, @NotNull UUID idempotencyKey,
-                               UUID replacesOrderId, @JsonDeserialize(using = WholeInteger.class) Integer expectedAddonSeats) {
+                               UUID replacesOrderId, @JsonDeserialize(using = WholeInteger.class) Integer expectedAddonSeats,
+                               @JsonDeserialize(using = WholeLong.class) Long expectedAddonAmountVnd) {
         public OrderRequest(UUID planId, UUID expectedVersionId, UUID idempotencyKey, UUID replacesOrderId) {
-            this(planId, expectedVersionId, idempotencyKey, replacesOrderId, null);
+            this(planId, expectedVersionId, idempotencyKey, replacesOrderId, null, null);
+        }
+
+        public OrderRequest(UUID planId, UUID expectedVersionId, UUID idempotencyKey, UUID replacesOrderId,
+                            Integer expectedAddonSeats) {
+            this(planId, expectedVersionId, idempotencyKey, replacesOrderId, expectedAddonSeats, null);
         }
     }
 

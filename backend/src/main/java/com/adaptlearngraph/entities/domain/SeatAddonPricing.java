@@ -1,16 +1,22 @@
 package com.adaptlearngraph.entities.domain;
 
+import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.math.RoundingMode;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 
 /**
- * Prices additional Employee seats from the period's plan terms: the per-seat price is the plan price divided by
- * its included seats, prorated by the remaining period time for the current period and rounded up to whole VND.
+ * Prices additional Employee seats from one platform-wide daily seat rate: the average plan price divided by the
+ * average plan seats and the average plan length (months x 30 days). An amount is seats x charged days x that rate,
+ * rounded up once to whole VND and at least 1 VND.
  */
 public final class SeatAddonPricing {
     public static final int MIN_SEATS = 1;
     public static final int MAX_SEATS = 50;
+    public static final int DAYS_PER_MONTH = 30;
+    private static final long SECONDS_PER_DAY = 86_400;
 
     private SeatAddonPricing() {}
 
@@ -18,35 +24,49 @@ public final class SeatAddonPricing {
         return seats >= MIN_SEATS && seats <= MAX_SEATS;
     }
 
-    /** Per-seat price for one full period, rounded up to whole VND. */
-    public static long perSeat(long planPriceVnd, int planSeats) {
-        return fullPeriod(planPriceVnd, planSeats, 1);
-    }
-
-    public static long fullPeriod(long planPriceVnd, int planSeats, int seats) {
-        requireTerms(planPriceVnd, planSeats, seats);
-        return ceil(BigInteger.valueOf(planPriceVnd).multiply(BigInteger.valueOf(seats)), BigInteger.valueOf(planSeats));
-    }
-
-    /** Price for the rest of [startsAt, endsAt) as of {@code now}; at least 1 VND while the period is open. */
-    public static long prorated(long planPriceVnd, int planSeats, int seats, Instant startsAt, Instant endsAt, Instant now) {
-        requireTerms(planPriceVnd, planSeats, seats);
-        if (!endsAt.isAfter(startsAt)) throw new IllegalArgumentException("Invalid period.");
+    /** Whole days left before {@code endsAt}, rounded down and at least 1 while the period is open. */
+    public static long remainingDays(Instant endsAt, Instant now) {
         if (!endsAt.isAfter(now)) throw new IllegalArgumentException("The period has ended.");
-        Instant from = now.isBefore(startsAt) ? startsAt : now;
-        long remaining = Duration.between(from, endsAt).getSeconds();
-        long total = Duration.between(startsAt, endsAt).getSeconds();
-        long amount = ceil(BigInteger.valueOf(planPriceVnd).multiply(BigInteger.valueOf(seats)).multiply(BigInteger.valueOf(remaining)),
-                BigInteger.valueOf(planSeats).multiply(BigInteger.valueOf(total)));
-        return Math.max(1L, amount);
+        return Math.max(1L, Duration.between(now, endsAt).getSeconds() / SECONDS_PER_DAY);
     }
 
-    private static void requireTerms(long planPriceVnd, int planSeats, int seats) {
-        if (planPriceVnd <= 0 || planSeats <= 0 || seats < 0) throw new IllegalArgumentException("Invalid seat price terms.");
+    public static long periodDays(int durationMonths) {
+        if (durationMonths <= 0) throw new IllegalArgumentException("Invalid period length.");
+        return (long) durationMonths * DAYS_PER_MONTH;
     }
 
-    private static long ceil(BigInteger numerator, BigInteger denominator) {
-        var division = numerator.divideAndRemainder(denominator);
-        return (division[1].signum() == 0 ? division[0] : division[0].add(BigInteger.ONE)).longValueExact();
+    /**
+     * Exact daily rate {@code plans x sum(price) / (sum(seats) x sum(months) x 30)}, i.e. average price / average seats /
+     * average days, kept as a fraction so rounding happens only on the final amount.
+     */
+    public record Rate(BigInteger numerator, BigInteger denominator) {
+        public Rate {
+            if (numerator.signum() <= 0 || denominator.signum() <= 0) throw new IllegalArgumentException("Invalid seat rate.");
+        }
+
+        public static Rate of(List<PlanTerms> plans) {
+            if (plans == null || plans.isEmpty()) throw new IllegalArgumentException("No subscription plans to price seats.");
+            BigInteger price = BigInteger.ZERO, seats = BigInteger.ZERO, months = BigInteger.ZERO;
+            for (PlanTerms plan : plans) {
+                price = price.add(BigInteger.valueOf(plan.priceVnd()));
+                seats = seats.add(BigInteger.valueOf(plan.employeeSeats()));
+                months = months.add(BigInteger.valueOf(plan.durationMonths()));
+            }
+            return new Rate(price.multiply(BigInteger.valueOf(plans.size())),
+                    seats.multiply(months).multiply(BigInteger.valueOf(DAYS_PER_MONTH)));
+        }
+
+        public long amount(int seats, long days) {
+            if (seats <= 0 || days <= 0) throw new IllegalArgumentException("Invalid seat quantity or days.");
+            BigInteger total = numerator.multiply(BigInteger.valueOf(seats)).multiply(BigInteger.valueOf(days));
+            var division = total.divideAndRemainder(denominator);
+            BigInteger rounded = division[1].signum() == 0 ? division[0] : division[0].add(BigInteger.ONE);
+            return Math.max(1L, rounded.longValueExact());
+        }
+
+        /** Display-only daily price per seat, rounded half up to 2 decimals; charges use {@link #amount}. */
+        public BigDecimal dailyVnd() {
+            return new BigDecimal(numerator).divide(new BigDecimal(denominator), 2, RoundingMode.HALF_UP);
+        }
     }
 }

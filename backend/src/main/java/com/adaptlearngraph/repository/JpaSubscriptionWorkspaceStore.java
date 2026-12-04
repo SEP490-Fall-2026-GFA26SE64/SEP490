@@ -4,6 +4,7 @@ import com.adaptlearngraph.entities.AuditEventEntity;
 import com.adaptlearngraph.entities.domain.MemberProfileUpdate;
 import com.adaptlearngraph.entities.OrganizationMembershipRoleEntity;
 import com.adaptlearngraph.entities.domain.PlanTerms;
+import com.adaptlearngraph.entities.domain.SeatAddonPricing;
 import com.adaptlearngraph.entities.domain.SubscriptionAccessPolicy;
 import com.adaptlearngraph.entities.domain.SubscriptionAccessPolicy.Action;
 import com.adaptlearngraph.entities.domain.SubscriptionAccessPolicy.Actor;
@@ -81,8 +82,19 @@ public final class JpaSubscriptionWorkspaceStore implements SubscriptionWorkspac
         int shortfall = next == null ? 0 : Math.max(0, desired - next.addonSeats());
         UUID renewalPlan = data.subscriptions().latestPaidPeriod(organizationId, org.springframework.data.domain.PageRequest.of(0, 1))
                 .stream().findFirst().map(SubscriptionJpaRepository.PaidPeriodRow::planId).orElse(null);
+        Long renewalAddonAmount = renewalPlan == null ? null : desired == 0 ? 0L
+                : data.plans().effective(renewalPlan, now).map(plan -> seatRate(data, now)
+                        .amount(desired, SeatAddonPricing.periodDays(plan.durationMonths()))).orElse(null);
         return new Summary(organizationId, name, status, current == null ? "EXPIRED" : "ACTIVE", current, next, used, allocated, limit,
-                history, desired, shortfall, renewalPlan, data.orders().unresolvedChange(organizationId));
+                history, desired, shortfall, renewalPlan, data.orders().unresolvedChange(organizationId), renewalAddonAmount);
+    }
+
+    /** Platform-wide additional seat rate from the currently effective version of every subscription plan. */
+    static SeatAddonPricing.Rate seatRate(SubscriptionRepositories data, Instant now) {
+        return SeatAddonPricing.Rate.of(data.plans().effectivePlans(now).stream()
+                .map(plan -> new PlanTerms(plan.name(), plan.description(), plan.priceVnd(), plan.currency(),
+                        plan.durationMonths(), plan.employeeSeats()))
+                .toList());
     }
 
     /** Splits a paid period into its plan part and all of its add-on seats (renewal-included and purchased later). */

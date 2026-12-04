@@ -70,6 +70,7 @@ public class DemoResetStore {
                 if (tableExists(table)) rows += jdbc.update("DELETE FROM " + qualified(table));
             }
             rows += deleteOrphans();
+            rows += deletePaymentOutboxWithoutOrder();
             Set<String> remaining = new LinkedHashSet<>(jdbc.queryForList(
                     "SELECT organization_id::text FROM platform.organization ORDER BY 1", String.class));
             return new PostgresResult(organizations, accounts, registrations, rows, remaining);
@@ -148,6 +149,21 @@ public class DemoResetStore {
             if (deleted == 0) return total;
         }
         throw new IllegalStateException("Orphan cleanup did not converge");
+    }
+
+    /**
+     * outbox_event.aggregate_id is polymorphic and has no foreign key, so payment-order events (and their jobs/receipts)
+     * survive the FK cleanup and would otherwise be claimed by the payment worker for orders that no longer exist.
+     */
+    private int deletePaymentOutboxWithoutOrder() {
+        String orphanEvents = """
+                SELECT e.event_id FROM platform.outbox_event e
+                WHERE e.event_type IN ('SUBSCRIPTION_WORK', 'SUBSCRIPTION_PAYMENT_CONFIRMED')
+                  AND NOT EXISTS (SELECT 1 FROM platform.payment_order o WHERE o.order_id = e.aggregate_id)
+                """;
+        int deleted = jdbc.update("DELETE FROM platform.processing_job WHERE event_id IN (" + orphanEvents + ")");
+        deleted += jdbc.update("DELETE FROM platform.processing_receipt WHERE event_id IN (" + orphanEvents + ")");
+        return deleted + jdbc.update("DELETE FROM platform.outbox_event WHERE event_id IN (" + orphanEvents + ")");
     }
 
     private boolean tableExists(String table) {

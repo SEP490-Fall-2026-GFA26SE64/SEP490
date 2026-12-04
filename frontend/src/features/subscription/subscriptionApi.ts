@@ -6,7 +6,11 @@ export interface Terms {
   durationMonths: number
   employeeSeats: number
 }
-export interface Plan { planId: string; versionId: string; code: string; revision: number; terms: Terms }
+export interface ScheduledPlanChange { versionId: string; revision: number; terms: Terms; effectiveFrom: string }
+export interface Plan {
+  planId: string; versionId: string; code: string; revision: number; terms: Terms
+  effectiveFrom: string | null; scheduled: ScheduledPlanChange | null
+}
 export interface Identity {
   accountId: string | null
   organizationId: string | null
@@ -31,11 +35,14 @@ export interface Summary {
   organizationId: string; organizationName: string; workspaceStatus: string; subscriptionStatus: string; current: Period | null
   scheduled: Period | null; usedSeats: number; allocatedSeats: number; admissionLimit: number; paymentHistory: Order[]
   desiredAddonSeats: number; scheduledShortfall: number; renewalPlanId: string | null; seatChangeBlocked: boolean
+  /** Server price of the desired additional seats at the next same-plan renewal; null without a renewal plan. */
+  renewalAddonAmountVnd: number | null
 }
 export type SeatAddonTarget = 'CURRENT' | 'SCHEDULED'
+/** `dailySeatRateVnd` is the display-rounded platform rate per seat per day; `amountVnd` is the exact charge for `days`. */
 export interface SeatAddonQuote {
   target: SeatAddonTarget; kind: string; periodId: string; planName: string; startsAt: string; endsAt: string
-  seats: number; perSeatVnd: number; amountVnd: number
+  seats: number; dailySeatRateVnd: number; days: number; amountVnd: number
 }
 export interface Workspace {
   organizationId: string; name: string; status: string; setupState: string
@@ -95,6 +102,10 @@ function number(value: unknown): number {
   if (typeof value !== 'number' || !Number.isSafeInteger(value)) throw new Error('Invalid server number.')
   return value
 }
+function decimal(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) throw new Error('Invalid server number.')
+  return value
+}
 function boolean(value: unknown): boolean {
   if (typeof value !== 'boolean') throw new Error('Invalid server state.')
   return value
@@ -112,7 +123,12 @@ export function parseTerms(value: unknown): Terms {
 }
 export function parsePlan(value: unknown): Plan {
   const v = object(value)
-  return { planId: text(v.planId), versionId: text(v.versionId), code: text(v.code), revision: number(v.revision), terms: parseTerms(v.terms) }
+  return { planId: text(v.planId), versionId: text(v.versionId), code: text(v.code), revision: number(v.revision), terms: parseTerms(v.terms),
+    effectiveFrom: optional(v.effectiveFrom, text), scheduled: optional(v.scheduled, parseScheduledPlanChange) }
+}
+function parseScheduledPlanChange(value: unknown): ScheduledPlanChange {
+  const v = object(value)
+  return { versionId: text(v.versionId), revision: number(v.revision), terms: parseTerms(v.terms), effectiveFrom: text(v.effectiveFrom) }
 }
 function parseIdentity(value: unknown): Identity {
   const v = object(value)
@@ -155,14 +171,16 @@ function parseSummary(value: unknown): Summary {
     current: nullable(v.current, parsePeriod), scheduled: nullable(v.scheduled, parsePeriod), usedSeats: number(v.usedSeats),
     allocatedSeats: number(v.allocatedSeats), admissionLimit: number(v.admissionLimit), paymentHistory: list(v.paymentHistory, parseOrder),
     desiredAddonSeats: optional(v.desiredAddonSeats, number) ?? 0, scheduledShortfall: optional(v.scheduledShortfall, number) ?? 0,
-    renewalPlanId: optional(v.renewalPlanId, text), seatChangeBlocked: optional(v.seatChangeBlocked, boolean) ?? false }
+    renewalPlanId: optional(v.renewalPlanId, text), seatChangeBlocked: optional(v.seatChangeBlocked, boolean) ?? false,
+    renewalAddonAmountVnd: optional(v.renewalAddonAmountVnd, number) }
 }
 function parseSeatAddonQuote(value: unknown): SeatAddonQuote {
   const v = object(value)
   const target = text(v.target)
   if (target !== 'CURRENT' && target !== 'SCHEDULED') throw new Error('Invalid seat target.')
   return { target, kind: text(v.kind), periodId: text(v.periodId), planName: text(v.planName), startsAt: text(v.startsAt),
-    endsAt: text(v.endsAt), seats: number(v.seats), perSeatVnd: number(v.perSeatVnd), amountVnd: number(v.amountVnd) }
+    endsAt: text(v.endsAt), seats: number(v.seats), dailySeatRateVnd: decimal(v.dailySeatRateVnd), days: number(v.days),
+    amountVnd: number(v.amountVnd) }
 }
 async function read(response: Response): Promise<unknown> {
   if (response.ok && (response.status === 204 || response.headers.get('content-length') === '0')) return null
@@ -219,15 +237,24 @@ export async function enterWorkspace(): Promise<Identity> {
   return parseIdentity(await request('/api/v1/registration/workspace-session', 'POST'))
 }
 export async function getPlans(path: string): Promise<Plan[]> { return list(await request(path), parsePlan) }
+/** Saves terms that take effect on the first day of next month; a pending change is replaced, not stacked. */
 export async function updatePlan(plan: Plan, terms: Terms): Promise<Plan> {
-  return parsePlan(await request(`/api/v1/platform/subscription-plans/${plan.planId}`, 'PUT', { expectedVersionId: plan.versionId, ...terms }))
+  const expectedVersionId = plan.scheduled?.versionId ?? plan.versionId
+  return parsePlan(await request(`/api/v1/platform/subscription-plans/${plan.planId}`, 'PUT', { expectedVersionId, ...terms }))
+}
+export async function cancelScheduledPlanChange(plan: Plan): Promise<Plan> {
+  if (!plan.scheduled) throw new Error('This plan has no scheduled change.')
+  return parsePlan(await request(`/api/v1/platform/subscription-plans/${plan.planId}/scheduled-change/cancel`, 'POST',
+    { expectedVersionId: plan.scheduled.versionId }))
 }
 export async function getStatus(base: string, orderId?: string): Promise<Status> {
   return parseStatus(await request(orderId ? `/api/v1/${base.includes('/registration/') ? 'registration/' : ''}subscription/orders/${encodeURIComponent(orderId)}` :
     base.includes('/registration/') ? `${base}/current` : `${base}/current-order`))
 }
-export async function createOrder(base: string, plan: Plan, idempotencyKey: string, replacesOrderId?: string, expectedAddonSeats?: number): Promise<Status> {
-  return parseStatus(await request(`${base}/orders`, 'POST', { planId: plan.planId, expectedVersionId: plan.versionId, idempotencyKey, replacesOrderId, expectedAddonSeats }))
+export async function createOrder(base: string, plan: Plan, idempotencyKey: string, replacesOrderId?: string, expectedAddonSeats?: number,
+  expectedAddonAmountVnd?: number): Promise<Status> {
+  return parseStatus(await request(`${base}/orders`, 'POST', { planId: plan.planId, expectedVersionId: plan.versionId, idempotencyKey, replacesOrderId,
+    expectedAddonSeats, expectedAddonAmountVnd }))
 }
 export async function getSeatAddonQuote(organization: string, target: SeatAddonTarget, seats: number): Promise<SeatAddonQuote> {
   const query = new URLSearchParams({ target, seats: String(seats) })

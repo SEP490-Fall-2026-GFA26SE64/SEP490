@@ -294,8 +294,11 @@ async function proveRejected(page: Page, c: Case, message: string) {
 test.beforeAll(async ({ baseURL }) => {
   if (baseURL !== 'http://127.0.0.1:8089') throw new Error('Use the isolated registration-test stack (http://127.0.0.1:8089).')
   rmSync(STATE_FILE, { force: true })
-  rmSync(path.join(EVIDENCE, 'videos'), { recursive: true, force: true })
-  rmSync(path.join(EVIDENCE, 'screenshots'), { recursive: true, force: true })
+  for (const folder of ['videos', 'screenshots']) {
+    const dir = path.join(EVIDENCE, folder)
+    if (!existsSync(dir)) continue
+    for (const file of readdirSync(dir)) if (/^TC-WF01-F0[1-3][.-]/.test(file)) rmSync(path.join(dir, file))
+  }
   // Frees the fixed test emails and workspace address on the isolated test database; rows are renamed, not deleted.
   const list = Object.values(emails).map(email => `'${email}'`).join(',')
   await psql(`UPDATE platform.organization_registration

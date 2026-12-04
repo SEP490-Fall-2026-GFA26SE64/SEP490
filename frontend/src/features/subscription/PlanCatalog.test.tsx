@@ -42,16 +42,16 @@ describe('Plan catalog state handling', () => {
       return new Response(JSON.stringify({ order: null, applicationState: 'NOT_APPLIED', workspace: null }), { status: 409 })
     }))
     render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-      <LanguageProvider><MemoryRouter><PlanCatalog base="/api/v1/organizations/o/subscription" principal="test" addon={{ planId: 'same', seats: 3 }} /></MemoryRouter></LanguageProvider>
+      <LanguageProvider><MemoryRouter><PlanCatalog base="/api/v1/organizations/o/subscription" principal="test" addon={{ planId: 'same', seats: 3, amountVnd: 463 }} /></MemoryRouter></LanguageProvider>
     </QueryClientProvider>)
     await userEvent.click(await screen.findByRole('button', { name: 'Select Starter' }))
     const line = screen.getByTestId('renewal-addon').textContent
     expect(line).toContain('+3 additional seat(s)')
-    expect(line).toContain((735).toLocaleString('vi-VN'))
-    expect(line).toContain((5635).toLocaleString('vi-VN'))
+    expect(line).toContain((463).toLocaleString('vi-VN'))
+    expect(line).toContain((5363).toLocaleString('vi-VN'))
     await userEvent.click(screen.getByRole('button', { name: 'Create payment order' }))
     await waitFor(() => expect(bodies).toHaveLength(1))
-    expect(bodies[0]).toMatchObject({ planId: 'same', expectedAddonSeats: 3 })
+    expect(bodies[0]).toMatchObject({ planId: 'same', expectedAddonSeats: 3, expectedAddonAmountVnd: 463 })
     await userEvent.keyboard('{Escape}')
     await userEvent.click(screen.getByRole('button', { name: 'Select Growth' }))
     expect(screen.queryByTestId('renewal-addon')).toBeNull()

@@ -10,4 +10,5 @@ public interface SubscriptionCatalogUseCase {
     List<SubscriptionPlan> organizationPlans(UUID organizationId);
     List<SubscriptionPlan> administrativePlans();
     SubscriptionPlan update(UUID planId, UUID expectedVersionId, PlanTerms terms);
+    SubscriptionPlan cancelScheduledChange(UUID planId, UUID expectedVersionId);
 }

@@ -40,4 +40,10 @@ public final class BillingCalendar {
     public static boolean contains(Instant start, Instant end, Instant now) {
         return start != null && end != null && !now.isBefore(start) && now.isBefore(end);
     }
+
+    /** Midnight of the first day of the month following {@code now}, in the billing zone. */
+    public static Instant startOfNextMonth(Instant now) {
+        return YearMonth.from(Objects.requireNonNull(now, "now").atZone(ZONE)).plusMonths(1)
+                .atDay(1).atStartOfDay(ZONE).toInstant();
+    }
 }
