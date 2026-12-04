@@ -14,11 +14,21 @@ import { StatCard } from '../../shared/components/ui/StatCard'
 import { Heading } from '../../shared/components/typography/Heading'
 import { Text } from '../../shared/components/typography/Text'
 import { WorkspaceLayout } from '../../shared/layouts/WorkspaceLayout'
-import { getIdentity, getPlans, request, updatePlan, type Plan, type Terms } from './subscriptionApi'
+import { cancelScheduledPlanChange, getIdentity, getPlans, request, updatePlan, type Plan, type Terms } from './subscriptionApi'
 import { Failure, Loading } from "./SubscriptionFeedback";
 import { useCopy } from "./SubscriptionFeedback.helpers";
 
 const signOut = () => request('/api/v1/workspace-auth/sign-out', 'POST')
+
+const BILLING_ZONE = 'Asia/Ho_Chi_Minh'
+
+/** First day of the month after today in the billing zone, as a display date (the server decides the real instant). */
+function nextMonthStart(): Date {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: BILLING_ZONE, year: 'numeric', month: 'numeric' }).formatToParts(new Date())
+  const year = Number(parts.find(part => part.type === 'year')?.value)
+  const month = Number(parts.find(part => part.type === 'month')?.value)
+  return new Date(Date.UTC(year, month, 1, 12))
+}
 
 function PlanDetail({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return <div className="flex items-center justify-between gap-3 py-2">
@@ -39,6 +49,12 @@ function PlanCatalogAdministration({ principal }: { principal: string }) {
     },
     onSuccess: async () => { setEditing(null); await cache.invalidateQueries({ queryKey: ['platform-plans'] }) },
   })
+  const cancelSchedule = useMutation({
+    mutationFn: (plan: Plan) => cancelScheduledPlanChange(plan),
+    onSettled: async () => { await cache.invalidateQueries({ queryKey: ['platform-plans'] }) },
+  })
+  const day = (value: string | Date) => new Intl.DateTimeFormat(c('en-GB', 'vi-VN'), { dateStyle: 'medium', timeZone: BILLING_ZONE })
+    .format(typeof value === 'string' ? new Date(value) : value)
   const vnd = (value: number) => `${value.toLocaleString('vi-VN')} VND`
   const months = (value: number) => `${value} ${c(value === 1 ? 'month' : 'months', 'tháng')}`
   const setTerm = <K extends keyof Terms>(key: K, value: Terms[K]) => {
@@ -56,8 +72,8 @@ function PlanCatalogAdministration({ principal }: { principal: string }) {
     <div role="note" className="flex items-start gap-3 rounded-xl border border-primary/20 bg-secondary px-4 py-3">
       <Info size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary" />
       <Text className="text-body-sm text-foreground">
-        {c('Saving creates a new plan version. Changes affect new orders only. Purchased terms remain unchanged.',
-          'Lưu sẽ tạo phiên bản gói mới. Thay đổi chỉ áp dụng cho đơn mới. Điều khoản đã mua không đổi.')}
+        {c('Saved changes take effect on the first day of next month. Until then, new orders use the current terms. Purchased terms remain unchanged.',
+          'Thay đổi đã lưu có hiệu lực từ ngày đầu tiên của tháng sau. Trước đó, đơn mới vẫn dùng điều khoản hiện tại. Điều khoản đã mua không đổi.')}
       </Text>
     </div>
 
@@ -94,10 +110,34 @@ function PlanCatalogAdministration({ principal }: { principal: string }) {
               <PlanDetail icon={<CalendarClock size={15} aria-hidden="true" />} label={c('Duration', 'Thời hạn')}>{months(plan.terms.durationMonths)}</PlanDetail>
               <PlanDetail icon={<Users size={15} aria-hidden="true" />} label={c('Employee seats', 'Chỗ Nhân viên')}>{plan.terms.employeeSeats}</PlanDetail>
             </dl>
+            {plan.scheduled && <div role="status" aria-label={c('Scheduled change', 'Thay đổi đã lên lịch')}
+              className="space-y-2 rounded-lg border border-warning/40 bg-warning/10 px-3 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Text className="text-caption font-semibold text-foreground">
+                  {c('Scheduled change', 'Thay đổi đã lên lịch')}
+                </Text>
+                <Badge variant="warning">{c('Effective', 'Hiệu lực')} {day(plan.scheduled.effectiveFrom)}</Badge>
+              </div>
+              <dl className="space-y-1 text-caption text-muted-foreground">
+                <div className="flex justify-between gap-2"><dt>{c('Name', 'Tên')}</dt><dd className="font-semibold text-foreground break-words text-right">{plan.scheduled.terms.name}</dd></div>
+                <div className="flex justify-between gap-2"><dt>{c('Price', 'Giá')}</dt><dd className="font-semibold text-foreground">{vnd(plan.scheduled.terms.priceVnd)}</dd></div>
+                <div className="flex justify-between gap-2"><dt>{c('Duration', 'Thời hạn')}</dt><dd className="font-semibold text-foreground">{months(plan.scheduled.terms.durationMonths)}</dd></div>
+                <div className="flex justify-between gap-2"><dt>{c('Employee seats', 'Chỗ Nhân viên')}</dt><dd className="font-semibold text-foreground">{plan.scheduled.terms.employeeSeats}</dd></div>
+              </dl>
+              <Button type="button" variant="outline" size="sm" className="w-full"
+                isLoading={cancelSchedule.isPending && cancelSchedule.variables?.planId === plan.planId}
+                disabled={cancelSchedule.isPending}
+                aria-label={`${c('Cancel scheduled change for', 'Hủy thay đổi đã lên lịch của')} ${plan.terms.name}`}
+                onClick={() => cancelSchedule.mutate(plan)}>
+                {c('Cancel scheduled change', 'Hủy thay đổi đã lên lịch')}
+              </Button>
+              {cancelSchedule.isError && cancelSchedule.variables?.planId === plan.planId &&
+                <Failure error={cancelSchedule.error} retry={() => { cancelSchedule.reset(); void plans.refetch() }} />}
+            </div>}
           </CardContent>
           <CardFooter className="pt-0">
             <Button variant="outline" className="w-full" aria-label={`${c('Edit', 'Sửa')} ${plan.terms.name}`}
-              onClick={() => { update.reset(); setEditing({ plan, terms: { ...plan.terms } }) }}>
+              onClick={() => { update.reset(); setEditing({ plan, terms: { ...(plan.scheduled?.terms ?? plan.terms) } }) }}>
               <Pencil size={15} aria-hidden="true" />{c('Edit plan', 'Sửa gói')}
             </Button>
           </CardFooter>
@@ -108,7 +148,8 @@ function PlanCatalogAdministration({ principal }: { principal: string }) {
       <DialogHeader>
         <DialogTitle>{c('Edit subscription plan', 'Sửa gói đăng ký')}</DialogTitle>
         {editing && <DialogDescription>
-          {editing.plan.code} · {c('Current version', 'Phiên bản hiện tại')} {editing.plan.revision}
+          {editing.plan.code} · {c('Current version', 'Phiên bản hiện tại')} {editing.plan.revision} · {c('New terms take effect on', 'Điều khoản mới có hiệu lực từ')} {day(nextMonthStart())}
+          {editing.plan.scheduled && <> · {c('replaces the pending scheduled change', 'thay thế thay đổi đang chờ')}</>}
         </DialogDescription>}
       </DialogHeader>
       {editing && <form className="flex min-h-0 flex-1 flex-col" onSubmit={event => { event.preventDefault(); update.mutate() }}>
@@ -140,7 +181,7 @@ function PlanCatalogAdministration({ principal }: { principal: string }) {
         </DialogBody>
         <DialogFooter>
           <Button type="button" variant="outline" disabled={update.isPending} onClick={() => close(false)}>{c('Cancel', 'Hủy')}</Button>
-          <Button type="submit" isLoading={update.isPending}>{c('Save new version', 'Lưu phiên bản mới')}</Button>
+          <Button type="submit" isLoading={update.isPending}>{c('Schedule change', 'Lên lịch thay đổi')}</Button>
         </DialogFooter>
       </form>}
     </Dialog>

@@ -151,6 +151,7 @@ public class SubscriptionConfiguration {
     SecurityFilterChain subscriptionPlanSecurity(HttpSecurity http) throws Exception {
         return http.securityMatcher("/api/v1/registration/subscription/**",
                         "/api/v1/platform/subscription-plans", "/api/v1/platform/subscription-plans/*",
+                        "/api/v1/platform/subscription-plans/*/scheduled-change/cancel",
                         "/api/v1/organizations/*/subscription","/api/v1/organizations/*/subscription/**",
                         "/api/v1/subscription/**","/api/v1/platform/workspaces","/api/v1/platform/workspaces/*/suspension",
                         "/api/v1/platform/finance/summary",
@@ -163,6 +164,7 @@ public class SubscriptionConfiguration {
                                 "/api/v1/platform/benchmark", "/api/v1/platform/benchmark/**").permitAll()
                         .requestMatchers(HttpMethod.POST,"/api/v1/registration/subscription/**","/api/v1/organizations/*/subscription/**",
                                 "/api/v1/subscription/**","/api/v1/payments/payos/webhook",
+                                "/api/v1/platform/subscription-plans/*/scheduled-change/cancel",
                                 "/api/v1/platform/benchmark", "/api/v1/platform/benchmark/**").permitAll()
                         .requestMatchers(HttpMethod.PUT, "/api/v1/platform/subscription-plans/*",
                                 "/api/v1/platform/workspaces/*/suspension","/api/v1/organizations/*/subscription/members/*",

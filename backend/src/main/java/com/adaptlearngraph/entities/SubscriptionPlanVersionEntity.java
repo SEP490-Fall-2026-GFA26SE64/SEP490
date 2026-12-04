@@ -40,13 +40,16 @@ public class SubscriptionPlanVersionEntity {
     private UUID createdBy;
     @Column(name = "creation_source", nullable = false)
     private String creationSource;
+    @Column(name = "effective_from", nullable = false)
+    private Instant effectiveFrom;
 
     protected SubscriptionPlanVersionEntity() {
     }
 
     public SubscriptionPlanVersionEntity(UUID versionId, UUID planId, long revision, String name, String description,
             long priceVnd, String currency, int durationMonths, int employeeSeats, Instant createdAt, UUID createdBy,
-            String creationSource) {
+            String creationSource, Instant effectiveFrom) {
+        this.effectiveFrom = effectiveFrom;
         this.versionId = versionId;
         this.planId = planId;
         this.revision = revision;
@@ -73,4 +76,5 @@ public class SubscriptionPlanVersionEntity {
     public Instant getCreatedAt() { return createdAt; }
     public UUID getCreatedBy() { return createdBy; }
     public String getCreationSource() { return creationSource; }
+    public Instant getEffectiveFrom() { return effectiveFrom; }
 }

@@ -30,18 +30,19 @@ public interface SubscriptionWorkspaceStore {
         }
     }
     /**
-     * {@code desiredAddonSeats} are kept at the next same-plan renewal of {@code renewalPlanId}; {@code scheduledShortfall}
-     * are desired seats not yet paid for the scheduled period; {@code seatChangeBlocked} while a renewal or seat add-on
-     * order is unresolved.
+     * {@code desiredAddonSeats} are kept at the next same-plan renewal of {@code renewalPlanId} and cost
+     * {@code renewalAddonAmountVnd} there (null without a renewal plan); {@code scheduledShortfall} are desired seats not
+     * yet paid for the scheduled period; {@code seatChangeBlocked} while a renewal or seat add-on order is unresolved.
      */
     record Summary(UUID organizationId, String organizationName, String workspaceStatus, String subscriptionStatus, PaidPeriod current,
                    PaidPeriod scheduled, int usedSeats, int allocatedSeats, int admissionLimit, List<PaymentOrder> paymentHistory,
-                   int desiredAddonSeats, int scheduledShortfall, UUID renewalPlanId, boolean seatChangeBlocked) {
+                   int desiredAddonSeats, int scheduledShortfall, UUID renewalPlanId, boolean seatChangeBlocked,
+                   Long renewalAddonAmountVnd) {
         public Summary(UUID organizationId, String organizationName, String workspaceStatus, String subscriptionStatus,
                        PaidPeriod current, PaidPeriod scheduled, int usedSeats, int allocatedSeats, int admissionLimit,
                        List<PaymentOrder> paymentHistory) {
             this(organizationId, organizationName, workspaceStatus, subscriptionStatus, current, scheduled, usedSeats,
-                    allocatedSeats, admissionLimit, paymentHistory, 0, 0, null, false);
+                    allocatedSeats, admissionLimit, paymentHistory, 0, 0, null, false, null);
         }
     }
     record Setup(UUID organizationId, String state, Instant readyAt, String failureCode) {}

@@ -21,7 +21,8 @@ export function PlanCatalog({ base, principal, replacesOrderId, onCreated, disab
   const create = useMutation({
     mutationFn: async () => {
       if (!selection) throw new Error('Select a plan first.')
-      const result = await createOrder(base, selection.plan, selection.key, replacesOrderId, selectedAddon?.seats)
+      const result = await createOrder(base, selection.plan, selection.key, replacesOrderId, selectedAddon?.seats,
+        selectedAddon && selectedAddon.seats > 0 ? selectedAddon.amountVnd : undefined)
       if (!result.order) throw new Error(c('The service did not return a payment order. Refresh the status before retrying.', 'Dịch vụ chưa trả về đơn thanh toán. Kiểm tra trạng thái trước khi thử lại.'))
       return result
     },

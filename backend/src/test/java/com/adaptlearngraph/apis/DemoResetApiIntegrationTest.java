@@ -197,6 +197,26 @@ class DemoResetApiIntegrationTest {
         }
     }
 
+    @Test
+    void resetRemovesPaymentWorkWhoseOrderNoLongerExistsAndKeepsOtherEvents() throws Exception {
+        UUID paymentEvent = UUID.randomUUID();
+        UUID paymentJob = UUID.randomUUID();
+        UUID otherEvent = UUID.randomUUID();
+        jdbc.update("""
+                INSERT INTO platform.outbox_event(event_id, event_type, aggregate_id, source_revision, payload, correlation_id)
+                VALUES (?, 'SUBSCRIPTION_WORK', ?, 1, '{}'::jsonb, ?), (?, 'UNRELATED_EVENT', ?, 1, '{}'::jsonb, ?)
+                """, paymentEvent, UUID.randomUUID(), UUID.randomUUID(), otherEvent, UUID.randomUUID(), UUID.randomUUID());
+        jdbc.update("INSERT INTO platform.processing_job(job_id, event_id, handler) VALUES (?, ?, 'PAYMENT_CREATE')", paymentJob, paymentEvent);
+        jdbc.update("INSERT INTO platform.processing_receipt(event_id, handler, source_revision) VALUES (?, 'PAYMENT_CREATE', 1)", paymentEvent);
+
+        assertThat(reset().statusCode()).isEqualTo(200);
+
+        assertThat(count("SELECT count(*) FROM platform.outbox_event WHERE event_id = ?", paymentEvent)).isZero();
+        assertThat(count("SELECT count(*) FROM platform.processing_job WHERE job_id = ?", paymentJob)).isZero();
+        assertThat(count("SELECT count(*) FROM platform.processing_receipt WHERE event_id = ?", paymentEvent)).isZero();
+        assertThat(count("SELECT count(*) FROM platform.outbox_event WHERE event_id = ?", otherEvent)).isOne();
+    }
+
     private HttpResponse<String> reset() throws Exception {
         return HttpClient.newHttpClient().send(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + DemoResetController.PATH))
                 .POST(HttpRequest.BodyPublishers.noBody()).build(), HttpResponse.BodyHandlers.ofString());

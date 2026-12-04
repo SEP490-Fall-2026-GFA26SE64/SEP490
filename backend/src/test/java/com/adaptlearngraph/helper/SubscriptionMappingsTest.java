@@ -7,6 +7,7 @@ import com.adaptlearngraph.dtos.SubscriptionDto.OrderStatusResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.PaidPeriodResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.PaymentOrderResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.PlanTermsResponse;
+import com.adaptlearngraph.dtos.SubscriptionDto.ScheduledPlanChangeResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.SubscriptionPlanResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.SummaryResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.WorkspaceResponse;
@@ -44,12 +45,18 @@ class SubscriptionMappingsTest {
         UUID planId = UUID.randomUUID();
         UUID versionId = UUID.randomUUID();
         UUID createdBy = UUID.randomUUID();
-        var plan = new SubscriptionPlan(planId, "GROWTH", versionId, 3, TERMS, Instant.parse("2026-11-01T00:00:00Z"), createdBy);
+        var created = Instant.parse("2026-11-01T00:00:00Z");
+        var effective = Instant.parse("2026-11-30T17:00:00Z");
+        UUID scheduledVersion = UUID.randomUUID();
+        var plan = new SubscriptionPlan(planId, "GROWTH", versionId, 3, TERMS, created, createdBy, created,
+                new SubscriptionPlan.ScheduledChange(scheduledVersion, 4, TERMS, effective, created, createdBy));
 
         SubscriptionPlanResponse response = mapper.map(plan, SubscriptionPlanResponse.class);
 
-        assertThat(response).isEqualTo(new SubscriptionPlanResponse(planId, "GROWTH", versionId, 3, TERMS_RESPONSE));
-        assertThat(componentNames(SubscriptionPlanResponse.class)).containsExactly("planId", "code", "versionId", "revision", "terms");
+        assertThat(response).isEqualTo(new SubscriptionPlanResponse(planId, "GROWTH", versionId, 3, TERMS_RESPONSE, created,
+                new ScheduledPlanChangeResponse(scheduledVersion, 4, TERMS_RESPONSE, effective)));
+        assertThat(componentNames(SubscriptionPlanResponse.class))
+                .containsExactly("planId", "code", "versionId", "revision", "terms", "effectiveFrom", "scheduled");
         assertThat(json.writeValueAsString(response)).doesNotContain(createdBy.toString()).contains("\"priceVnd\":12000000");
     }
 

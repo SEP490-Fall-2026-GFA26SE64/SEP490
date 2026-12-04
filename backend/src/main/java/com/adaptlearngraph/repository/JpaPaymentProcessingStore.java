@@ -30,6 +30,8 @@ import org.springframework.transaction.support.TransactionTemplate;
  */
 public final class JpaPaymentProcessingStore implements PaymentProcessingStore {
     private static final Set<String> PAYMENT_HANDLERS = Set.of("PAYMENT_CREATE", "PAYMENT_RECONCILE", "PAYMENT_APPLY");
+    private static final int MAX_ORPHAN_SKIPS_PER_CLAIM = 10;
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(JpaPaymentProcessingStore.class);
     private final SubscriptionRepositories data;
     private final TransactionTemplate transactions;
     private final PaymentOrderStore orders;
@@ -50,13 +52,22 @@ public final class JpaPaymentProcessingStore implements PaymentProcessingStore {
     @Override
     public Optional<Work> claim(Instant now) {
         return transactions.execute(tx -> {
-            var locked = data.jobs().lockNextPaymentJob(now);
-            if (locked.isEmpty()) return Optional.<Work>empty();
-            var job = data.jobs().claimed(locked.get()).orElseThrow();
-            String lease = UUID.randomUUID().toString();
-            data.jobs().lease(job.jobId(), lease, now.plusSeconds(120));
-            return Optional.of(new Work(job.jobId(), lease, job.handler(), job.attempts() + 1,
-                    orders.find(job.aggregateId()).orElseThrow()));
+            for (int skipped = 0; skipped < MAX_ORPHAN_SKIPS_PER_CLAIM; skipped++) {
+                var locked = data.jobs().lockNextPaymentJob(now);
+                if (locked.isEmpty()) return Optional.<Work>empty();
+                var job = data.jobs().claimed(locked.get()).orElseThrow();
+                var order = orders.find(job.aggregateId());
+                if (order.isEmpty()) {
+                    // The order was removed (e.g. Demo Reset); fail the job so it cannot block newer orders.
+                    data.jobs().failUnleased(job.jobId(), "ORDER_NOT_FOUND");
+                    LOG.warn("Payment job {} ({}) failed: order {} no longer exists", job.jobId(), job.handler(), job.aggregateId());
+                    continue;
+                }
+                String lease = UUID.randomUUID().toString();
+                data.jobs().lease(job.jobId(), lease, now.plusSeconds(120));
+                return Optional.of(new Work(job.jobId(), lease, job.handler(), job.attempts() + 1, order.get()));
+            }
+            return Optional.<Work>empty();
         });
     }
 

@@ -16,17 +16,38 @@ async function latestOrder(page: Page, org: string, kind: string) {
   if (!order) throw new Error(`No ${kind} order`)
   return order
 }
+/** Expected charge: average plan price / average seats / average (months x 30) days, x seats x days, rounded up once, min 1 VND. */
+async function seatPricing(page: Page, org: string) {
+  const response = await page.request.get(`/api/v1/organizations/${org}/subscription/plans`)
+  expect(response.ok()).toBeTruthy()
+  const plans = (await response.json() as unknown[]).map(plan => record(record(plan).terms))
+  expect(plans.length).toBeGreaterThan(0)
+  const sum = (field: string) => plans.reduce((total, terms) => total + BigInt(Number(terms[field])), 0n)
+  const numerator = BigInt(plans.length) * sum('priceVnd')
+  const denominator = sum('employeeSeats') * sum('durationMonths') * 30n
+  return {
+    daily: Number(numerator * 100n / denominator) / 100,
+    amount: (seats: number, days: number) => {
+      const total = numerator * BigInt(seats) * BigInt(days)
+      const rounded = total / denominator + (total % denominator === 0n ? 0n : 1n)
+      return Math.max(1, Number(rounded))
+    },
+  }
+}
 async function buySeats(page: Page, seats: string | null) {
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
   if (seats !== null) await dialog.getByRole('spinbutton').fill(seats)
+  const quoted = page.waitForResponse(response => response.url().includes('/seat-addons/quote'))
   await dialog.getByRole('button', { name: 'Calculate price' }).click()
+  const quote = record(await (await quoted).json())
   await expect(dialog.getByTestId('seat-addon-quote')).toBeVisible()
+  await expect(dialog.getByTestId('seat-addon-rate')).toContainText(`Days charged: ${Number(quote.days)}`)
   await dialog.getByRole('button', { name: 'Create payment order' }).click()
   await expect(page).toHaveURL(/\/admin\/subscription\/payment-result\?order=/, { timeout: 30000 })
   const orderId = new URL(page.url()).searchParams.get('order')
   if (!orderId) throw new Error('No seat add-on order id')
-  return orderId
+  return { orderId, quote }
 }
 
 test('Organization Administrator buys, keeps, reduces and renews additional Employee seats', async ({ page }, testInfo) => {
@@ -41,6 +62,8 @@ test('Organization Administrator buys, keeps, reduces and renews additional Empl
   const initial = await summary(page, org)
   const planSeats = Number(record(record(initial.current).terms).employeeSeats)
   const planPrice = Number(record(record(initial.current).terms).priceVnd)
+  const planDays = Number(record(record(initial.current).terms).durationMonths) * 30
+  const pricing = await seatPricing(page, org)
   expect(record(initial.current).addonSeats).toBe(0)
   expect(initial.desiredAddonSeats).toBe(0)
   await expect(page.getByRole('button', { name: 'Reduce at renewal' })).toBeDisabled()
@@ -54,10 +77,15 @@ test('Organization Administrator buys, keeps, reduces and renews additional Empl
   await page.setViewportSize({ width: 390, height: 844 })
   await page.screenshot({ path: testInfo.outputPath('seat-addon-invalid-mobile.png'), fullPage: true })
   await page.setViewportSize({ width: 1280, height: 900 })
-  const increase = await buySeats(page, '2')
+  const { orderId: increase, quote: increaseQuote } = await buySeats(page, '2')
+  const remainingDays = Math.max(1, Math.floor((Date.parse(text(increaseQuote.endsAt)) - Date.now()) / 86_400_000))
+  expect(Math.abs(Number(increaseQuote.days) - remainingDays)).toBeLessThanOrEqual(1)
+  expect(Number(increaseQuote.dailySeatRateVnd)).toBeCloseTo(pricing.daily, 1)
+  expect(increaseQuote.amountVnd).toBe(pricing.amount(2, Number(increaseQuote.days)))
   await expect(page.getByRole('link', { name: 'Open payOS checkout' })).toBeVisible({ timeout: 30000 })
   const pending = await latestOrder(page, org, 'SEAT_ADDON')
   expect(pending.orderId).toBe(increase)
+  expect(record(pending.terms).priceVnd).toBe(increaseQuote.amountVnd)
   expect(pending.addonSeats).toBe(2)
   expect(pending.seatAddonKind).toBe('INCREASE')
   expect((await summary(page, org)).seatChangeBlocked).toBe(true)
@@ -95,19 +123,21 @@ test('Organization Administrator buys, keeps, reduces and renews additional Empl
   await expect(page.getByTestId('desired-addon-seats')).toContainText('1')
   const reduced = await summary(page, org)
   expect(reduced.desiredAddonSeats).toBe(1)
+  expect(reduced.renewalAddonAmountVnd).toBe(pricing.amount(1, planDays))
   expect(record(reduced.current).addonSeats).toBe(2)
 
-  // A same-plan renewal includes the kept additional seat at the full-period seat price.
+  // A same-plan renewal includes the kept additional seat at the platform daily seat rate for the whole period.
   await page.getByRole('button', { name: 'Renew subscription', exact: true }).click()
   await page.getByRole('button', { name: 'Select Starter', exact: true }).click()
   await expect(page.getByTestId('renewal-addon')).toContainText('+1 additional seat(s)')
+  await expect(page.getByTestId('renewal-addon')).toContainText(pricing.amount(1, planDays).toLocaleString('vi-VN'))
   await page.getByRole('dialog').getByRole('button', { name: 'Create payment order' }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'Open payOS checkout' })).toBeVisible({ timeout: 30000 })
   const renewal = record(record(await (await page.request.get(`/api/v1/organizations/${org}/subscription/current-order`)).json()).order)
   expect(renewal.addonSeats).toBe(1)
-  expect(renewal.addonAmountVnd).toBe(Math.ceil(planPrice / planSeats))
-  expect(record(renewal.terms).priceVnd).toBe(planPrice + Math.ceil(planPrice / planSeats))
+  expect(renewal.addonAmountVnd).toBe(pricing.amount(1, planDays))
+  expect(record(renewal.terms).priceVnd).toBe(planPrice + pricing.amount(1, planDays))
   await confirmPayment(page, text(renewal.orderId))
   await expect.poll(async () => (await summary(page, org)).scheduled !== null, { timeout: 30000 }).toBe(true)
   const scheduled = record((await summary(page, org)).scheduled)
@@ -118,7 +148,7 @@ test('Organization Administrator buys, keeps, reduces and renews additional Empl
   await page.reload()
   await page.getByRole('button', { name: 'Buy extra seats' }).click()
   await expect(page.getByRole('dialog')).toContainText('A next period is already scheduled')
-  const second = await buySeats(page, '1')
+  const { orderId: second } = await buySeats(page, '1')
   await confirmPayment(page, second)
   await expect.poll(async () => (await summary(page, org)).scheduledShortfall, { timeout: 30000 }).toBe(1)
   const withShortfall = await summary(page, org)
@@ -130,11 +160,12 @@ test('Organization Administrator buys, keeps, reduces and renews additional Empl
   await page.screenshot({ path: testInfo.outputPath('seat-addon-shortfall-desktop.png'), fullPage: true })
   await page.getByRole('button', { name: 'Pay for the scheduled period' }).click()
   await expect(page.getByRole('dialog').getByRole('spinbutton')).toBeDisabled()
-  const shortfall = await buySeats(page, null)
+  const { orderId: shortfall, quote: shortfallQuote } = await buySeats(page, null)
+  expect(shortfallQuote.days).toBe(planDays)
   const shortfallOrder = await latestOrder(page, org, 'SEAT_ADDON')
   expect(shortfallOrder.orderId).toBe(shortfall)
   expect(shortfallOrder.seatAddonKind).toBe('SHORTFALL')
-  expect(record(shortfallOrder.terms).priceVnd).toBe(Math.ceil(planPrice / planSeats))
+  expect(record(shortfallOrder.terms).priceVnd).toBe(pricing.amount(1, planDays))
   await confirmPayment(page, shortfall)
   await expect.poll(async () => (await summary(page, org)).scheduledShortfall, { timeout: 30000 }).toBe(0)
   const final = await summary(page, org)

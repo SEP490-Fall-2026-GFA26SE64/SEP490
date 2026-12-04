@@ -70,7 +70,7 @@ public final class JpaPaymentOrderStore implements PaymentOrderStore {
                 throw conflict("Reconcile the existing order before starting another payment.");
             }
             if (previous == null && command.replacesOrderId() != null) throw conflict("The replacement order does not match this purchase.");
-            PlanTerms terms = lockCurrentTerms(command.planId(), command.expectedVersionId());
+            PlanTerms terms = lockCurrentTerms(command.planId(), command.expectedVersionId(), now);
             BillingCalendar.endOfPeriod(now, terms.durationMonths(), BillingCalendar.anniversaryDay(now));
             int addonSeats = 0;
             long addonAmount = 0;
@@ -83,7 +83,13 @@ public final class JpaPaymentOrderStore implements PaymentOrderStore {
                 if (command.expectedAddonSeats() != null && command.expectedAddonSeats() != addonSeats) {
                     throw conflict("Additional Employee seats changed. Review the renewal total.");
                 }
-                if (addonSeats > 0) addonAmount = SeatAddonPricing.fullPeriod(terms.priceVnd(), terms.employeeSeats(), addonSeats);
+                if (addonSeats > 0) {
+                    addonAmount = JpaSubscriptionWorkspaceStore.seatRate(data, clockNow)
+                            .amount(addonSeats, SeatAddonPricing.periodDays(terms.durationMonths()));
+                }
+                if (command.expectedAddonAmountVnd() != null && addonAmount > command.expectedAddonAmountVnd()) {
+                    throw conflict("The additional seat price changed. Review the renewal total.");
+                }
                 if (data.memberships().distinctEmployeeAccounts(command.organizationId()) > terms.employeeSeats() + addonSeats) {
                     throw new SubscriptionFailure(SubscriptionFailure.Code.CAPACITY_EXCEEDED,
                             "Reduce used Employee seats before selecting this plan.", "employeeSeats");
@@ -213,6 +219,7 @@ public final class JpaPaymentOrderStore implements PaymentOrderStore {
     // Periods start at the untruncated apply instant, so selection must not use the second-truncated audit time.
     private SeatAddonQuote price(UUID organizationId, UUID subscription, String target, int seats, Instant now) {
         var periods = data.subscriptions().openPeriods(organizationId, now).stream().map(JpaSubscriptionWorkspaceStore::paidPeriod).toList();
+        var rate = JpaSubscriptionWorkspaceStore.seatRate(data, now);
         if ("CURRENT".equals(target)) {
             var current = periods.stream().filter(p -> !p.startsAt().isAfter(now)).findFirst()
                     .orElseThrow(() -> conflict("An active subscription period is required to add seats."));
@@ -220,10 +227,9 @@ public final class JpaPaymentOrderStore implements PaymentOrderStore {
                 throw new SubscriptionFailure(SubscriptionFailure.Code.INVALID_INPUT, "Choose between "
                         + SeatAddonPricing.MIN_SEATS + " and " + SeatAddonPricing.MAX_SEATS + " seats.", "seats");
             }
-            var plan = current.terms();
-            return new SeatAddonQuote("CURRENT", "INCREASE", current.periodId(), plan.name(), current.startsAt(), current.endsAt(),
-                    seats, SeatAddonPricing.perSeat(plan.priceVnd(), plan.employeeSeats()),
-                    SeatAddonPricing.prorated(plan.priceVnd(), plan.employeeSeats(), seats, current.startsAt(), current.endsAt(), now));
+            long days = SeatAddonPricing.remainingDays(current.endsAt(), now);
+            return new SeatAddonQuote("CURRENT", "INCREASE", current.periodId(), current.terms().name(), current.startsAt(),
+                    current.endsAt(), seats, rate.dailyVnd(), days, rate.amount(seats, days));
         }
         if ("SCHEDULED".equals(target)) {
             var next = periods.stream().filter(p -> p.startsAt().isAfter(now)).findFirst()
@@ -234,10 +240,9 @@ public final class JpaPaymentOrderStore implements PaymentOrderStore {
                 throw new SubscriptionFailure(SubscriptionFailure.Code.INVALID_INPUT,
                         "The scheduled period needs exactly " + shortfall + " additional seat(s).", "seats");
             }
-            var plan = next.terms();
-            return new SeatAddonQuote("SCHEDULED", "SHORTFALL", next.periodId(), plan.name(), next.startsAt(), next.endsAt(),
-                    seats, SeatAddonPricing.perSeat(plan.priceVnd(), plan.employeeSeats()),
-                    SeatAddonPricing.fullPeriod(plan.priceVnd(), plan.employeeSeats(), seats));
+            long days = SeatAddonPricing.periodDays(next.terms().durationMonths());
+            return new SeatAddonQuote("SCHEDULED", "SHORTFALL", next.periodId(), next.terms().name(), next.startsAt(),
+                    next.endsAt(), seats, rate.dailyVnd(), days, rate.amount(seats, days));
         }
         throw new SubscriptionFailure(SubscriptionFailure.Code.INVALID_INPUT, "Choose the current or scheduled period.", "target");
     }
@@ -301,9 +306,9 @@ public final class JpaPaymentOrderStore implements PaymentOrderStore {
         return locked.stream().findFirst().flatMap(data.intents()::open).orElse(null);
     }
 
-    private PlanTerms lockCurrentTerms(UUID planId, UUID expectedVersionId) {
+    private PlanTerms lockCurrentTerms(UUID planId, UUID expectedVersionId, Instant now) {
         if (data.plans().lock(planId).isEmpty()) throw new SubscriptionFailure(SubscriptionFailure.Code.NOT_FOUND, "The plan does not exist.");
-        var current = data.plans().current(planId).orElseThrow();
+        var current = data.plans().effective(planId, now).orElseThrow();
         if (!current.versionId().equals(expectedVersionId)) throw conflict("Plan terms changed. Review and confirm the latest version.");
         return new PlanTerms(current.name(), current.description(), current.priceVnd(), current.currency(),
                 current.durationMonths(), current.employeeSeats());
@@ -331,7 +336,8 @@ public final class JpaPaymentOrderStore implements PaymentOrderStore {
     private static String digest(SubscriptionIdentity.Context context, Command command) {
         String value = context.actor().accountId() + ":" + context.registrationId() + ":" + command.organizationId()
                 + ":" + command.planId() + ":" + command.expectedVersionId() + ":" + command.replacesOrderId()
-                + (command.expectedAddonSeats() == null ? "" : ":addon=" + command.expectedAddonSeats());
+                + (command.expectedAddonSeats() == null ? "" : ":addon=" + command.expectedAddonSeats())
+                + (command.expectedAddonAmountVnd() == null ? "" : ":addonAmount=" + command.expectedAddonAmountVnd());
         return sha256(value);
     }
 
