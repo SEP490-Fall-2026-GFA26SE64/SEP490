@@ -110,5 +110,5 @@ export function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLD
 }
 
 export function DialogBody({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div tabIndex={0} className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-hidden', className)} {...props} />
+  return <div tabIndex={0} className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-hidden px-1 -mx-1 py-0.5', className)} {...props} />
 }
