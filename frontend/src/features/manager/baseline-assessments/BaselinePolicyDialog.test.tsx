@@ -49,7 +49,7 @@ it('a failed explicit Save keeps edits and never closes or activates', async () 
 })
 it('requires successful explicit save before activation and activates exactly its saved revision', async () => {
   await open(); counts(); fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-  for (const [label, value] of [['Seconds per question', '30'], ['Retake wait (seconds)', '0'], ['Maximum attempts', '3']]) fireEvent.change(screen.getByLabelText(label), { target: { value } })
+  for (const [label, value] of [['Seconds per question', '30'], ['Wait before retake (minutes)', '0'], ['Maximum attempts', '3']]) fireEvent.change(screen.getByLabelText(label), { target: { value } })
   fireEvent.click(screen.getByRole('button', { name: 'Next' }))
   expect((screen.getByRole('button', { name: 'Activate' }) as HTMLButtonElement).disabled).toBe(true)
   const saved = workspace()

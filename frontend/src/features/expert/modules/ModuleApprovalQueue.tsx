@@ -1,11 +1,10 @@
 import type { ModuleDocument } from '../../../shared/api/moduleAuthoringApi'
 import { Eye } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '../../../shared/components/ui/Card'
-import { Badge } from '../../../shared/components/ui/Badge'
+import { StatusBadge } from '../../../shared/components/ui/StatusBadge'
 import { Button } from '../../../shared/components/ui/Button'
 import { CopyableId } from '../../../shared/components/ui/CopyableId'
 import { approvalRequest } from './moduleApprovalPresentation'
-import { cn } from '../../../shared/lib/utils'
 
 type Copy = (en: string, vi: string) => string
 export function ModuleApprovalQueue({ documents, total, loading, showHeading = true, busy, onReview, person, formatTime, labels, copy, vi }: {
@@ -78,9 +77,9 @@ export function ModuleApprovalQueue({ documents, total, loading, showHeading = t
                       {formatTime(request.event?.occurredAt)}
                     </td>
                     <td className="xl:px-3 xl:py-3">
-                      <Badge variant={request.retry ? 'warning' : 'primary'} className={cn('whitespace-normal font-semibold', !request.retry && 'bg-sky-500/10 text-sky-600 border-sky-500/20 font-bold dark:text-sky-400')}>
-                        {request.retry ? 'ACTION NEEDED' : 'SUBMITTED'}
-                      </Badge>
+                      <StatusBadge tone={request.retry ? 'returned' : 'pending'}>
+                        {request.retry ? copy('Action needed', 'Cần xử lý') : request.archive ? copy('Archive requested', 'Chờ duyệt lưu trữ') : copy('Pending review', 'Chờ duyệt')}
+                      </StatusBadge>
                       {request.retry && <p className="mt-1 text-muted-foreground">{labels[request.revision.state] ?? request.revision.state}</p>}
                     </td>
                     <td className="col-span-2 xl:px-3 xl:py-3">
