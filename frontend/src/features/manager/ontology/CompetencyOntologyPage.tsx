@@ -82,7 +82,7 @@ import { roleRequirements } from '../target-roles/roleRequirements'
 import { cleanJobPositionTitle,extractJobPositionCode } from './CompetencyOntologyPage.helpers'
 import { OntologyGraphPlayground } from './components/OntologyGraphPlayground'
 import { SkillProvisionFields } from './SkillProvisionFields'
-import { provisionForm,provisionPayload } from './skillProvisionForm'
+import { provisionForm, provisionPayload, validateSkillProvision } from './skillProvisionForm'
 
 const ONTOLOGY_PRESETS: ImportPreset[] = [
   {
@@ -867,6 +867,16 @@ function OwnedCompetencyOntologyPage() {
       toast({
         title: 'Validation Error',
         description: 'Micro-skill code must be 2–64 characters using letters, numbers, hyphens, or underscores.',
+        variant: 'destructive',
+      })
+      return
+    }
+
+    const provisionCheck = validateSkillProvision(knowledgeForm)
+    if (!provisionCheck.valid) {
+      toast({
+        title: 'Knowledge Verification Required',
+        description: `Select Module and assessment or Certificate for: ${provisionCheck.missingLevels.join(', ')}.`,
         variant: 'destructive',
       })
       return
