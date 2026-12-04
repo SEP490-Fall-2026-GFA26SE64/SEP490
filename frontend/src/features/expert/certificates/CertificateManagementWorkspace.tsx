@@ -1,9 +1,9 @@
 import { CertificateFacts } from './CertificateFacts'
 import type { ReactNode } from 'react'
-import { useContext, useRef, useState } from 'react'
+import { useCallback, useContext, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router-dom'
-import { Award, CheckCheck, CheckCircle2, Clock, Eye, Layers, Pencil, Plus, RefreshCw, Search, Upload } from 'lucide-react'
+import { Award, CheckCheck, CheckCircle2, Clock, Eye, Layers, Pencil, Plus, RefreshCw, Search, Upload, XCircle } from 'lucide-react'
 import { WorkspaceSessionContext } from '../../../shared/auth/workspaceSession'
 import { certificateDirectory, decideCertificates, markCertificateViewed, type CertificateDraft, type CertificateInput } from '../../../shared/api/certificateAuthoringApi'
 import type { CertificateDefinition } from '../../../shared/api/certificates'
@@ -15,10 +15,15 @@ import { Button } from '../../../shared/components/ui/Button'
 import { Input } from '../../../shared/components/ui/Input'
 import { Select } from '../../../shared/components/ui/Select'
 import { Badge } from '../../../shared/components/ui/Badge'
+import { StatusBadge } from '../../../shared/components/ui/StatusBadge'
+import { statusTone } from '../../../shared/components/ui/StatusBadge.helpers'
 import { Pagination } from '../../../shared/components/ui/Pagination'
 import { CopyableId } from '../../../shared/components/ui/CopyableId'
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from '../../../shared/components/ui/Dialog'
-import { ManagementSection } from '../../../shared/components/ui/ManagementUi'
+import { PageHeader } from '../../../shared/components/ui/PageHeader'
+import { FormField } from '../../../shared/components/ui/FormField'
+import { Combobox } from '../../../shared/components/ui/Combobox'
+import { BatchReviewDialog } from '../../../shared/components/review/BatchReviewDialog'
 import { PageLoader } from '../../../shared/components/ui/PageLoader'
 import { CertificateImportDialog } from './CertificateImportDialog'
 import { CertificateEditor } from './CertificateEditor'
@@ -31,13 +36,15 @@ export function CertificateManagementWorkspace({ manager = false, navigation, ev
  const [search, setSearch] = useState(''), [status, setStatus] = useState(params.get('status') ?? ''), [skill, setSkill] = useState(''), [level, setLevel] = useState(''), [page, setPage] = useState(1)
  const [importOpen, setImportOpen] = useState(false), [editor, setEditor] = useState<{ draft?: CertificateDraft; previous?: CertificateDefinition } | null>(null)
  const [detail, setDetail] = useState<Row | null>(null)
- const [busy, setBusy] = useState(false), [batchOpen, setBatchOpen] = useState(false), [batchConfirm, setBatchConfirm] = useState(false), [error, setError] = useState('')
- const [batchExpert, setBatchExpert] = useState(''), [batchSkill, setBatchSkill] = useState('')
+ const [busy, setBusy] = useState(false), [batchOpen, setBatchOpen] = useState(false), [error, setError] = useState('')
+ const [batchExpert, setBatchExpert] = useState(''), [batchSkill, setBatchSkill] = useState(''), [batchSearch, setBatchSearch] = useState('')
+ const [batchSelected, setBatchSelected] = useState<string[]>([]), [batchViewed, setBatchViewed] = useState<ReadonlySet<string>>(() => new Set())
+ const [rejectTarget, setRejectTarget] = useState<CertificateDraft | null>(null), [rejectReason, setRejectReason] = useState('')
  const mutation = useRef(false)
  const data = query.data
  const refresh = () => void client.invalidateQueries({ queryKey: ['certificate-authoring'] })
  const publishedIds = new Set(data?.published.map(p => p.id))
- const states: Record<string, string> = { DRAFT: copy('Draft', 'Bản nháp'), SUBMITTED: copy('Submitted', 'Chờ duyệt'), REJECTED: copy('Rejected', 'Bị từ chối'), PUBLISHING: copy('Approved · publishing', 'Đã duyệt · đang phát hành'), PUBLISH_FAILED: copy('Action needed', 'Cần xử lý'), PUBLISHED: copy('Published', 'Đã phát hành'), SUPERSEDED: copy('Previous version', 'Bản trước') }
+ const states: Record<string, string> = { DRAFT: copy('Draft', 'Bản nháp'), SUBMITTED: copy('Pending review', 'Chờ duyệt'), REJECTED: copy('Rejected', 'Bị từ chối'), PUBLISHING: copy('Approved · publishing', 'Đã duyệt · đang phát hành'), PUBLISH_FAILED: copy('Action needed', 'Cần xử lý'), PUBLISHED: copy('Published', 'Đã phát hành'), SUPERSEDED: copy('Previous version', 'Bản trước') }
  const draftDefinitionIds = new Set(data?.drafts.map(d => d.definitionId).filter(Boolean))
  const rows: Row[] = (data?.drafts ?? []).map(d => ({ id: d.id, name: d.input.name, skillId: d.input.skillId, skillName: d.skillName, level: d.input.knowledgeLevel, state: d.state === 'PUBLISHED' && !publishedIds.has(d.definitionId ?? '') ? 'SUPERSEDED' : d.state, input: d.input, author: d.authorId, version: String(data?.published.find(p => p.id === d.definitionId)?.version ?? d.revision), draft: d }))
  for (const p of data?.published ?? []) if (!draftDefinitionIds.has(p.id)) rows.push({ id: p.id, name: p.name, skillId: p.skillId, skillName: p.skillName, level: p.knowledgeLevel, state: 'PUBLISHED', input: { skillId: p.skillId, knowledgeLevel: p.knowledgeLevel, name: p.name, description: p.description ?? '', referenceUrl: p.referenceUrl, expectedSkillVersion: p.skillVersion, replacesDefinitionId: p.id }, author: p.authoredBy, version: p.version, published: p })
@@ -45,8 +52,7 @@ export function CertificateManagementWorkspace({ manager = false, navigation, ev
  const filtered = rows.filter(r => (!status || r.state === status) && (!skill || r.skillId === skill) && (!level || r.level === level) && `${r.name} ${r.id} ${r.skillName}`.toLowerCase().includes(search.toLowerCase()))
  const currentPage = Math.min(page, Math.max(1, Math.ceil(filtered.length / 10))), visible = filtered.slice((currentPage - 1) * 10, currentPage * 10)
  const pending = rows.filter(r => r.draft && r.state === 'SUBMITTED')
- const batchVisible = pending.filter(r => (!batchExpert || r.author === batchExpert) && (!batchSkill || r.skillId === batchSkill))
- const batch = batchVisible.map(r => r.draft!)
+ const batchVisible = pending.filter(r => (!batchExpert || r.author === batchExpert) && (!batchSkill || r.skillId === batchSkill) && `${r.name} ${r.id}`.toLowerCase().includes(batchSearch.trim().toLowerCase())).sort((a, b) => a.skillName.localeCompare(b.skillName, language) || a.name.localeCompare(b.name, language))
  const linkId = params.get('certificate'), linkStatus = params.get('status'), [appliedLink, setAppliedLink] = useState('')
  if (query.data && linkId && appliedLink !== linkId) {
   const d = query.data.drafts.find(d => d.id === linkId)
@@ -54,35 +60,56 @@ export function CertificateManagementWorkspace({ manager = false, navigation, ev
  }
  const [previousStatusLink, setPreviousStatusLink] = useState(linkStatus)
  if (previousStatusLink !== linkStatus) { setPreviousStatusLink(linkStatus); if (linkStatus) { setStatus(linkStatus); setPage(1) } }
- async function approveBatch() { if (mutation.current || !batchConfirm || !batch.length || batch.length > 100) return; mutation.current = true; setBusy(true); setError('')
-  try { for (const draft of batch) await markCertificateViewed(draft); await decideCertificates(batch.map(d => ({ id: d.id, revision: d.revision, decision: 'APPROVE', reason: '' }))); toast({ variant: 'success', description: copy(`${batch.length} certificates approved. Publication is being completed.`, `Đã duyệt ${batch.length} chứng chỉ. Hệ thống đang hoàn tất phát hành.`) }); setDetail(null); setBatchOpen(false); setBatchConfirm(false); refresh() }
-  catch (e) { const message = e instanceof Error ? e.message : String(e); setError(message); setBatchConfirm(false); toast({ variant: 'destructive', description: message }); refresh() }
+ // L&D must open the exact revision before deciding; the server records that view and rejects unviewed decisions.
+ const markViewed = useCallback((draft: CertificateDraft) => markCertificateViewed(draft).catch(() => undefined), [])
+ const onBatchView = useCallback((id: string) => {
+  setBatchViewed(prev => prev.has(id) ? prev : new Set(prev).add(id))
+  const draft = data?.drafts.find(d => d.id === id && d.state === 'SUBMITTED')
+  if (draft) void markViewed(draft)
+ }, [data, markViewed])
+ async function decide(drafts: CertificateDraft[], decision: 'APPROVE' | 'REJECT', reason = '') {
+  if (mutation.current || !drafts.length || drafts.length > 100) return false
+  mutation.current = true; setBusy(true); setError('')
+  try {
+   for (const draft of drafts) await markCertificateViewed(draft)
+   await decideCertificates(drafts.map(d => ({ id: d.id, revision: d.revision, decision, reason })))
+   toast({ variant: 'success', description: decision === 'REJECT' ? copy('Certificate returned to the Expert.', 'Đã trả chứng chỉ về cho Expert.') : copy(`${drafts.length} certificate(s) approved. Publication is being completed.`, `Đã duyệt ${drafts.length} chứng chỉ. Hệ thống đang hoàn tất phát hành.`) })
+   const done = new Set(drafts.map(d => d.id)); setBatchSelected(prev => prev.filter(id => !done.has(id)))
+   refresh(); return true
+  } catch (e) { const message = e instanceof Error ? e.message : String(e); setError(message); toast({ variant: 'destructive', description: message }); refresh(); return false }
   finally { mutation.current = false; setBusy(false) }
  }
  function open(r: Row) { setDetail(r); setError('') }
  const shownDetail = detail ? rows.find(r => r.id === detail.id) ?? detail : null
- const statusBadge = (state: string) => <Badge className={state === 'SUBMITTED' || state === 'PUBLISHING' ? 'border-warning/60 text-foreground' : undefined} variant={state === 'PUBLISHED' ? 'success' : ['REJECTED', 'PUBLISH_FAILED'].includes(state) ? 'destructive' : ['SUBMITTED', 'PUBLISHING', 'DRAFT'].includes(state) ? 'warning' : 'outline'}>{states[state] ?? state}</Badge>
+ const statusBadge = (state: string) => <StatusBadge tone={statusTone(state)}>{states[state] ?? state}</StatusBadge>
  const versionLabel = (r: Row) => r.published || data?.published.some(p => p.id === r.draft?.definitionId) ? copy('Published version', 'Phiên bản đã phát hành') : copy('Content revision', 'Phiên bản nội dung')
  const person = (id: string) => data?.experts.find(e => e.id === id)?.name ?? id
  if (query.isPending) return <PageLoader />
  if (query.isError || !data || data.manager !== manager) return <Card><CardContent className="space-y-4 pt-6"><p role="alert">{query.error instanceof Error ? query.error.message : copy('Certificate access unavailable.', 'Không thể truy cập chứng chỉ.')}</p><Button onClick={() => void query.refetch()}>{copy('Retry', 'Thử lại')}</Button></CardContent></Card>
- return <div className="space-y-7">
-  {!manager && <div className="flex flex-wrap justify-end gap-3"><><Button variant="outline" onClick={() => setImportOpen(true)}><Upload size={16} />{copy('Import certificates', 'Nhập chứng chỉ')}</Button><Button onClick={() => setEditor({})}><Plus size={16} />{copy('Create certificate', 'Tạo chứng chỉ')}</Button></></div>}
-  <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-   <StatCard title={copy('Total certificates', 'Tổng chứng chỉ')} value={rows.filter(r => r.state !== 'SUPERSEDED').length} icon={<Award size={18} />} valueClassName="text-primary" description={copy('Across your workspace', 'Trong tổ chức')} />
-   <StatCard title={copy('Published certificates', 'Chứng chỉ đã phát hành')} value={data.published.length} icon={<CheckCircle2 size={18} className="text-success" />} valueClassName="text-success" description={copy('Available for new pathways', 'Dùng cho pathway tạo mới')} />
-   <StatCard title={copy('Pending review', 'Chờ duyệt')} value={rows.filter(r => r.state === 'SUBMITTED').length} icon={<Clock size={18} className="text-warning" />} valueClassName="text-warning" className="cursor-pointer hover:border-warning" role="button" tabIndex={0} onClick={() => { setStatus('SUBMITTED'); setPage(1) }} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setStatus('SUBMITTED'); setPage(1) } }} description={copy('Click to filter pending review', 'Bấm để lọc các mục chờ duyệt')} />
-   <StatCard title={copy('Micro-skills covered', 'Skill đã có chứng chỉ')} value={new Set(data.published.map(d => d.skillId)).size} icon={<Layers size={18} />} valueClassName="text-primary" description={copy('Skills in the certificate catalog', 'Skill trong danh mục chứng chỉ')} />
+ return <div className="space-y-6">
+  <PageHeader title={copy('Certificates', 'Chứng chỉ')} description={manager ? copy('Review certificate requests and browse the published catalog.', 'Duyệt yêu cầu chứng chỉ và tra cứu danh mục đã phát hành.') : copy('Create certificates for skill levels and track their review status.', 'Tạo chứng chỉ cho từng mức kỹ năng và theo dõi trạng thái duyệt.')} actions={manager ? undefined : <div className="flex flex-wrap items-center gap-2">
+   <Button variant="outline" size="sm" leftIcon={<Upload className="h-4 w-4" aria-hidden="true" />} onClick={() => setImportOpen(true)} className="border border-primary/20 bg-secondary font-semibold text-primary shadow-2xs hover:bg-secondary/80">{copy('Import certificates', 'Nhập chứng chỉ')}</Button>
+   <Button variant="primary" size="sm" leftIcon={<Plus className="h-4 w-4" aria-hidden="true" />} onClick={() => setEditor({})} className="font-semibold shadow-2xs">{copy('Create certificate', 'Tạo chứng chỉ')}</Button>
+  </div>} />
+  <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+   <StatCard title={copy('Total certificates', 'Tổng chứng chỉ')} value={rows.filter(r => r.state !== 'SUPERSEDED').length} variant="gradient" icon={<Award className="h-4 w-4 text-primary" aria-hidden="true" />} valueClassName="text-primary" description={copy('Across your workspace', 'Trong tổ chức')} />
+   <StatCard title={copy('Published certificates', 'Chứng chỉ đã phát hành')} value={data.published.length} variant="gradient" icon={<CheckCircle2 className="h-4 w-4 text-success" aria-hidden="true" />} valueClassName="text-success" description={copy('Available for new pathways', 'Dùng cho pathway tạo mới')} />
+   <StatCard title={copy('Pending review', 'Chờ duyệt')} value={rows.filter(r => r.state === 'SUBMITTED').length} variant="gradient" icon={<Clock className="h-4 w-4 text-warning" aria-hidden="true" />} valueClassName="text-warning" className="cursor-pointer hover:border-warning" role="button" tabIndex={0} onClick={() => { setStatus('SUBMITTED'); setPage(1) }} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setStatus('SUBMITTED'); setPage(1) } }} description={copy('Click to filter pending review', 'Bấm để lọc các mục chờ duyệt')} />
+   <StatCard title={copy('Micro-skills covered', 'Skill đã có chứng chỉ')} value={new Set(data.published.map(d => d.skillId)).size} variant="gradient" icon={<Layers className="h-4 w-4 text-primary" aria-hidden="true" />} valueClassName="text-primary" description={copy('Skills in the certificate catalog', 'Skill trong danh mục chứng chỉ')} />
   </div>
   {navigation}
-  {evidenceReview ?? <Card className="overflow-hidden"><CardHeader className="space-y-5 border-b border-border"><div><CardTitle className="flex items-center gap-2"><Award size={18} className="text-primary" />{copy('Certificate Directory', 'Danh mục chứng chỉ')}</CardTitle><CardDescription>{copy('Browse certificates by MicroSkill, track revisions, and manage review status.', 'Tra cứu chứng chỉ theo Skill, theo dõi phiên bản và trạng thái duyệt.')}</CardDescription></div>
-   <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[2fr_1fr_1fr_1.5fr_auto]">
-    <label className="space-y-2 text-body-sm font-medium">{copy('Search name or ID', 'Tìm tên hoặc mã')}<Input leftIcon={<Search size={16} />} value={search} onChange={e => { setSearch(e.target.value); setPage(1) }} placeholder={copy('Search name or ID…', 'Tìm tên hoặc mã…')} /></label>
-    <div className="space-y-2"><p className="text-body-sm font-medium">{copy('Status', 'Trạng thái')}</p><Select aria-label={copy('Status', 'Trạng thái')} value={status} onChange={v => { setStatus(v); setPage(1) }} options={[{ value: '', label: copy('All', 'Tất cả') }, ...Object.entries(states).map(([value, label]) => ({ value, label }))]} /></div>
-    <div className="space-y-2"><p className="text-body-sm font-medium">{copy('Knowledge level', 'Mức kiến thức')}</p><Select aria-label={copy('Knowledge level', 'Mức kiến thức')} value={level} onChange={v => { setLevel(v); setPage(1) }} options={[{ value: '', label: copy('All', 'Tất cả') }, ...['FOUNDATION', 'INTERMEDIATE', 'ADVANCED'].map(value => ({ value, label: t('knowledgeLevel.' + value) }))]} /></div>
-    <div className="space-y-2"><p className="text-body-sm font-medium">Skill</p><Select aria-label="Skill" value={skill} onChange={v => { setSkill(v); setPage(1) }} options={[{ value: '', label: copy('All', 'Tất cả') }, ...data.skills.map(s => ({ value: s.skillId, label: s.skillName }))]} /></div>
-    <div className="flex items-center gap-2 self-end">{manager && <Button variant="outline" disabled={!pending.length || busy} onClick={() => { setBatchExpert(''); setBatchSkill(''); setBatchConfirm(false); setError(''); setBatchOpen(true) }}><CheckCheck size={16} />{copy('Batch review', 'Duyệt hàng loạt')} ({pending.length})</Button>}<Button variant="outline" aria-label={copy('Refresh', 'Tải lại')} onClick={refresh}><RefreshCw size={16} /></Button></div>
-   </div>
+  {evidenceReview ?? <Card className="overflow-hidden"><CardHeader className="border-b border-border p-4"><div className="flex flex-col gap-3"><div><CardTitle className="flex items-center gap-2"><Award className="size-4 text-primary" aria-hidden="true" />{copy('Certificate Directory', 'Danh mục chứng chỉ')}</CardTitle><CardDescription>{copy('Browse certificates by MicroSkill, track revisions, and manage review status.', 'Tra cứu chứng chỉ theo MicroSkill, theo dõi phiên bản và trạng thái duyệt.')}</CardDescription></div>
+   <div className="flex flex-wrap items-end gap-2.5 pt-1">
+    <div className="min-w-[180px] max-w-xs flex-1"><FormField label={copy('Search name or ID', 'Tìm theo tên hoặc ID')}><Input className="h-8 bg-card text-xs" leftIcon={<Search className="size-3.5" />} value={search} onChange={e => { setSearch(e.target.value); setPage(1) }} placeholder={copy('Search name or ID…', 'Tìm theo tên hoặc ID…')} /></FormField></div>
+    <div className="w-40"><FormField label={copy('Status', 'Trạng thái')}><Select size="sm" aria-label={copy('Status', 'Trạng thái')} value={status} onChange={v => { setStatus(v); setPage(1) }} options={[{ value: '', label: copy('All', 'Tất cả') }, ...Object.entries(states).map(([value, label]) => ({ value, label }))]} /></FormField></div>
+    <div className="w-40"><FormField label={copy('Knowledge level', 'Mức kiến thức')}><Select size="sm" aria-label={copy('Knowledge level', 'Mức kiến thức')} value={level} onChange={v => { setLevel(v); setPage(1) }} options={[{ value: '', label: copy('All', 'Tất cả') }, ...['FOUNDATION', 'INTERMEDIATE', 'ADVANCED'].map(value => ({ value, label: t('knowledgeLevel.' + value) }))]} /></FormField></div>
+    <div className="w-52"><FormField label={copy('Skill', 'Kỹ năng')}><Combobox size="sm" clearable={false} aria-label={copy('Skill', 'Kỹ năng')} value={skill} onChange={v => { setSkill(v); setPage(1) }} options={[{ value: '', label: copy('All', 'Tất cả') }, ...data.skills.map(s => ({ value: s.skillId, label: s.skillName }))]} placeholder={copy('All', 'Tất cả')} searchPlaceholder={copy('Search skill…', 'Tìm kỹ năng…')} emptyMessage={copy('No matching skill.', 'Không tìm thấy kỹ năng.')} /></FormField></div>
+    {(search || status || level || skill) && <Button variant="ghost" size="sm" className="mb-0.5 h-8 px-2 text-xs text-muted-foreground hover:text-foreground" onClick={() => { setSearch(''); setStatus(''); setLevel(''); setSkill(''); setPage(1) }}>{copy('Clear filters', 'Xoá bộ lọc')}</Button>}
+    <div className="ml-auto flex shrink-0 items-center gap-2 pb-0.5">
+     {manager && pending.length > 0 && <Button size="sm" variant="outline" className="h-8 gap-1.5 border-primary/30 bg-secondary/40 font-medium text-primary hover:bg-secondary" disabled={busy} onClick={() => { setBatchExpert(''); setBatchSkill(''); setBatchSearch(''); setBatchSelected(pending.map(r => r.id)); setBatchViewed(new Set()); setError(''); setBatchOpen(true) }}><CheckCheck className="size-4" aria-hidden="true" />{copy('Batch approve', 'Duyệt hàng loạt')} ({pending.length})</Button>}
+     <Button variant="outline" size="icon" className="size-8" aria-label={copy('Refresh', 'Tải lại')} title={copy('Refresh', 'Tải lại')} onClick={refresh}><RefreshCw className="size-4" aria-hidden="true" /></Button>
+    </div>
+   </div></div>
   </CardHeader><CardContent className="p-0"><div className="overflow-x-auto"><table className="w-full text-left text-body-sm"><thead className="bg-muted/40 text-xs uppercase text-muted-foreground"><tr>{[copy('Certificate', 'Chứng chỉ'), copy('Responsible Expert', 'Expert phụ trách'), 'MicroSkill', copy('Knowledge level', 'Mức kiến thức'), copy('Reference URL', 'URL tham chiếu'), copy('Status', 'Trạng thái'), copy('Actions', 'Thao tác')].map(h => <th key={h} className="px-3 py-3 font-semibold last:text-right">{h}</th>)}</tr></thead>
    <tbody className="divide-y divide-border">{visible.map(r => <tr key={r.id} className="hover:bg-muted/20">
     <td className="min-w-64 px-3 py-4"><p className="font-semibold">{r.name}</p><CopyableId code={r.id} compact vi={vi} entity={copy('certificate ID', 'mã chứng chỉ')} /><Badge variant="outline" className="mt-2 text-primary">{versionLabel(r)} {r.version}</Badge></td><td className="max-w-48 break-words px-3 py-4">{person(r.author)}</td><td className="px-3 py-4">{r.skillName}</td><td className="px-3 py-4">{t('knowledgeLevel.' + r.level)}</td><td className="max-w-52 px-3 py-4"><a className="whitespace-nowrap font-medium text-primary underline" href={r.input.referenceUrl} target="_blank" rel="noopener noreferrer">{new URL(r.input.referenceUrl).hostname}</a></td>
@@ -98,19 +125,73 @@ export function CertificateManagementWorkspace({ manager = false, navigation, ev
     {shownDetail.state === 'PUBLISHING' && <p className="rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm font-medium">{copy('L&D has approved this certificate. Publication is in progress; it becomes available when the status is Published.', 'L&D đã duyệt chứng chỉ. Hệ thống đang phát hành; chứng chỉ sẽ khả dụng khi trạng thái chuyển thành Đã phát hành.')}</p>}
     {shownDetail.input.replacesDefinitionId && <section className="space-y-2 rounded-xl border border-primary/40 bg-secondary/40 p-4"><h3 className="font-semibold text-primary">{copy('Replaces a certificate for new pathways', 'Thay thế chứng chỉ cho lộ trình mới')}</h3><p className="text-xs font-semibold text-foreground">{copy('Original certificate', 'Chứng chỉ gốc')}</p><p className="font-medium">{data.published.find(p => p.id === shownDetail.input.replacesDefinitionId)?.name ?? rows.find(r => r.draft?.definitionId === shownDetail.input.replacesDefinitionId)?.name ?? shownDetail.input.replacesDefinitionId}</p><p className="text-sm text-foreground">{copy('Existing pathways keep the original certificate. This replacement applies only to pathways created after publication.', 'Lộ trình đã tạo giữ nguyên chứng chỉ gốc. Bản thay thế chỉ áp dụng cho lộ trình tạo sau khi phát hành.')}</p></section>}
     {shownDetail.draft?.reason && <p className="rounded-lg border border-destructive/30 p-3 text-destructive">{shownDetail.draft.reason}</p>}
-   </DialogBody><DialogFooter><Button variant="outline" onClick={() => setDetail(null)}>{batchOpen ? copy('Back to batch review', 'Quay lại duyệt hàng loạt') : copy('Close', 'Đóng')}</Button></DialogFooter>
+   </DialogBody><DialogFooter>{manager && shownDetail.draft && shownDetail.state === 'SUBMITTED' && <>
+    <Button variant="outline" disabled={busy} leftIcon={<XCircle className="size-4 text-destructive" aria-hidden="true" />} onClick={() => { setRejectTarget(shownDetail.draft!); setRejectReason(''); setError('') }}>{copy('Reject', 'Từ chối')}</Button>
+    <Button isLoading={busy} disabled={busy} onClick={() => void decide([shownDetail.draft!], 'APPROVE').then(ok => { if (ok) setDetail(null) })}>{copy('Approve and publish', 'Duyệt và phát hành')}</Button>
+   </>}<Button variant="outline" onClick={() => setDetail(null)}>{copy('Close', 'Đóng')}</Button></DialogFooter>
   </Dialog>}
-  {batchOpen && !detail && <Dialog open onOpenChange={v => { if (!v && !busy) setBatchOpen(false) }} size="wide" className="module-management-dialog max-w-3xl max-h-[90dvh]" ariaLabel={copy('Batch review certificates', 'Duyệt chứng chỉ hàng loạt')}>
-   <DialogHeader><DialogTitle><CheckCheck size={18} className="text-primary" />{copy('Batch review certificates', 'Duyệt chứng chỉ hàng loạt')}</DialogTitle><p className="text-xs text-muted-foreground">{copy('Filter the list, open certificate details, and confirm approval of the listed certificates.', 'Lọc danh sách, xem chi tiết chứng chỉ và xác nhận duyệt danh sách chứng chỉ.')}</p></DialogHeader>
-   <DialogBody className="space-y-4 px-1 py-1">
-    <ManagementSection title={copy('Review filters', 'Bộ lọc duyệt')}><div className="grid gap-3 sm:grid-cols-2"><Select aria-label={copy('Expert', 'Chuyên gia')} value={batchExpert} onChange={v => {setBatchExpert(v);setBatchConfirm(false)}} options={[{value:'',label:copy('All experts','Tất cả chuyên gia')},...data.experts.map(e=>({value:e.id,label:e.name}))]} /><Select aria-label="Skill" value={batchSkill} onChange={v => {setBatchSkill(v);setBatchConfirm(false)}} options={[{value:'',label:copy('All skills','Tất cả Skill')},...data.skills.map(e=>({value:e.skillId,label:e.skillName}))]} /></div></ManagementSection>
-    <div className="rounded-lg border border-primary/30 bg-secondary/50 p-4"><p className="font-semibold text-primary">{copy(`${batch.length} certificates to approve`, `${batch.length} chứng chỉ sẽ được duyệt`)}</p><p className="mt-1 text-sm text-foreground">{copy('All pending certificates matching these filters are included. Open details, then confirm below.', 'Toàn bộ chứng chỉ chờ duyệt phù hợp bộ lọc đều được đưa vào. Xem chi tiết, sau đó xác nhận bên dưới.')}</p></div>
-    {batchVisible.map(r => <ManagementSection key={r.id} title={copy('Certificate awaiting review', 'Chứng chỉ chờ duyệt')} aside={<Badge variant="warning" className="border-warning/60 text-foreground">{states.SUBMITTED}</Badge>}><div className="flex items-start justify-between gap-3"><div className="min-w-0 space-y-2"><p className="text-base font-semibold text-foreground">{r.name}</p><p className="text-sm"><span className="font-semibold">{copy('Skill: ', 'Kỹ năng: ')}</span>{r.skillName}</p><p className="text-sm"><span className="font-semibold">{copy('Knowledge level: ', 'Mức kiến thức: ')}</span>{t('knowledgeLevel.'+r.level)} · {copy('Content revision', 'Phiên bản nội dung')} {r.draft!.revision}</p><p className="text-xs text-foreground">{copy('Expert: ', 'Chuyên gia: ')}{person(r.author)}</p></div><Button size="sm" variant="outline" onClick={()=>open(r)}><Eye size={14}/>{copy('View details','Xem chi tiết')}</Button></div></ManagementSection>)}
-    {!batchVisible.length && <p className="text-xs text-muted-foreground">{copy('No pending certificates match these filters.','Không có chứng chỉ chờ duyệt phù hợp bộ lọc.')}</p>}
-    <label className="flex items-start gap-2 text-xs"><input type="checkbox" className="mt-0.5 accent-primary" disabled={busy} checked={batchConfirm} onChange={e=>setBatchConfirm(e.target.checked)} />{copy('I have reviewed all certificates listed above and confirm their approval.','Tôi đã xem lại toàn bộ chứng chỉ trong danh sách trên và xác nhận duyệt.')}</label>
-    {batch.length > 100 && <p className="text-destructive">{copy('Narrow the filters to approve at most 100 certificates at once.', 'Thu hẹp bộ lọc để duyệt tối đa 100 chứng chỉ mỗi lần.')}</p>}
-    {error && <p role="alert" className="text-destructive">{error}</p>}
-   </DialogBody><DialogFooter><Button variant="outline" disabled={busy} onClick={()=>setBatchOpen(false)}>{copy('Cancel','Hủy')}</Button><Button isLoading={busy} disabled={!batchConfirm||!batch.length||batch.length>100} onClick={()=>void approveBatch()}>{copy(`Approve all listed (${batch.length})`,`Duyệt danh sách (${batch.length})`)}</Button></DialogFooter>
+  {batchOpen && <BatchReviewDialog<Row>
+   open
+   onOpenChange={v => { if (!v) setBatchOpen(false) }}
+   title={copy('Batch approve certificates', 'Duyệt hàng loạt chứng chỉ')}
+   description={copy('Open each certificate in the preview to review it. Only certificates that are selected and opened are approved.', 'Mở từng chứng chỉ ở khung xem trước để duyệt. Chỉ những chứng chỉ được chọn và đã mở xem mới được duyệt.')}
+   items={batchVisible}
+   getId={r => r.id}
+   renderRow={r => ({ title: r.name, meta: `${t('knowledgeLevel.' + r.level)} · ${person(r.author)}`, aside: <Badge variant="outline" className="shrink-0 font-mono text-[10px] text-primary">v{r.draft?.revision ?? r.version}</Badge> })}
+   groupBy={r => ({ key: r.skillId, label: r.skillName })}
+   renderPreview={r => <div className="space-y-4">
+    <div className="flex flex-wrap items-start justify-between gap-2 border-b border-border pb-3">
+     <div className="min-w-0"><p className="break-words font-semibold text-foreground">{r.name}</p><CopyableId code={r.id} compact vi={vi} entity={copy('certificate ID', 'mã chứng chỉ')} /></div>
+     <div className="flex shrink-0 gap-2">
+      <Button size="sm" variant="outline" disabled={busy} leftIcon={<XCircle className="size-4 text-destructive" aria-hidden="true" />} onClick={() => { setRejectTarget(r.draft!); setRejectReason(''); setError('') }}>{copy('Reject', 'Từ chối')}</Button>
+      <Button size="sm" variant="outline" disabled={busy} leftIcon={<CheckCircle2 className="size-4 text-success" aria-hidden="true" />} onClick={() => void decide([r.draft!], 'APPROVE')}>{copy('Approve this certificate', 'Duyệt chứng chỉ này')}</Button>
+     </div>
+    </div>
+    <section className="rounded-xl border border-border bg-card p-4"><CertificateFacts input={r.input} skillName={r.skillName} version={r.version} versionLabel={versionLabel(r)} status={statusBadge(r.state)} /></section>
+    {r.input.replacesDefinitionId && <section className="space-y-1 rounded-xl border border-primary/40 bg-secondary/40 p-4 text-sm"><p className="font-semibold text-primary">{copy('Replaces a certificate for new pathways', 'Thay thế chứng chỉ cho lộ trình mới')}</p><p>{data.published.find(p => p.id === r.input.replacesDefinitionId)?.name ?? r.input.replacesDefinitionId}</p><p className="text-muted-foreground">{copy('Existing pathways keep the original certificate.', 'Lộ trình đã tạo giữ nguyên chứng chỉ gốc.')}</p></section>}
+   </div>}
+   selectedIds={batchSelected}
+   onSelectedChange={setBatchSelected}
+   viewedIds={batchViewed}
+   onView={onBatchView}
+   busy={busy}
+   filters={<div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
+    <div className="col-span-2 lg:col-span-1"><Input className="h-8 bg-card text-xs" aria-label={copy('Search certificates in batch', 'Tìm chứng chỉ trong lô duyệt')} leftIcon={<Search className="size-3.5" />} placeholder={copy('Search name or ID…', 'Tìm theo tên hoặc ID…')} value={batchSearch} onChange={e => setBatchSearch(e.target.value)} /></div>
+    <Select size="sm" aria-label={copy('Filter by expert', 'Lọc theo chuyên gia')} value={batchExpert} onChange={setBatchExpert} options={[{ value: '', label: copy('All experts', 'Tất cả chuyên gia') }, ...data.experts.map(e => ({ value: e.id, label: e.name }))]} />
+    <div className="flex items-center gap-2"><div className="min-w-0 flex-1"><Combobox size="sm" clearable={false} aria-label={copy('Filter by skill', 'Lọc theo kỹ năng')} value={batchSkill} onChange={setBatchSkill} options={[{ value: '', label: copy('All skills', 'Tất cả kỹ năng') }, ...data.skills.map(s => ({ value: s.skillId, label: s.skillName }))]} placeholder={copy('All skills', 'Tất cả kỹ năng')} searchPlaceholder={copy('Search skill…', 'Tìm kỹ năng…')} emptyMessage={copy('No matching skill.', 'Không tìm thấy kỹ năng.')} /></div>
+     {(batchSearch || batchExpert || batchSkill) && <Button variant="ghost" size="sm" className="h-8 shrink-0 px-2 text-xs text-muted-foreground" onClick={() => { setBatchSearch(''); setBatchExpert(''); setBatchSkill('') }}>{copy('Clear filters', 'Xoá bộ lọc')}</Button>}</div>
+   </div>}
+   alert={error && !rejectTarget ? <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-xs text-destructive">{error}</p> : undefined}
+   approveLabel={busy ? copy('Approving…', 'Đang duyệt…') : copy('Approve', 'Duyệt')}
+   onApprove={ids => { const drafts = batchVisible.filter(r => ids.includes(r.id)).map(r => r.draft!); if (drafts.length > 100) { setError(copy('Approve at most 100 certificates at once.', 'Duyệt tối đa 100 chứng chỉ mỗi lần.')); return } void decide(drafts, 'APPROVE').then(ok => { if (ok && drafts.length === pending.length) setBatchOpen(false) }) }}
+   labels={{
+    list: copy('Certificates awaiting approval', 'Chứng chỉ chờ duyệt'),
+    selectAll: copy('Select all shown', 'Chọn tất cả đang hiển thị'),
+    selectGroup: group => copy(`Select all in ${group}`, `Chọn tất cả trong ${group}`),
+    selectItem: title => copy(`Select ${title}`, `Chọn ${title}`),
+    viewed: copy('Reviewed', 'Đã xem'),
+    notViewed: copy('Not reviewed yet', 'Chưa xem'),
+    summary: (selected, viewed) => copy(`${selected} selected · ${viewed}/${selected} reviewed`, `Đã chọn ${selected} · Đã xem ${viewed}/${selected}`),
+    unviewedHint: count => copy(`${count} selected certificate(s) not opened yet will not be approved.`, `${count} chứng chỉ đã chọn nhưng chưa mở xem sẽ không được duyệt.`),
+    nextUnviewed: copy('Open next unreviewed', 'Mở chứng chỉ chưa xem tiếp theo'),
+    confirmTitle: copy('Some certificates are not reviewed yet', 'Còn chứng chỉ chưa xem'),
+    confirmUnviewed: n => copy(`${n} certificate(s) not opened.`, `${n} chứng chỉ chưa mở xem.`),
+    confirmAcknowledge: '',
+    confirmOnlyViewed: (ready, n) => ready ? copy(`${n} selected certificate(s) have not been opened. Each certificate must be opened before a decision, so only the ${ready} reviewed certificate(s) will be approved.`, `${n} chứng chỉ đã chọn chưa được mở xem. Mỗi chứng chỉ phải được mở trước khi quyết định, nên chỉ ${ready} chứng chỉ đã xem được duyệt.`) : copy(`None of the selected certificates has been opened. Each certificate must be opened before it can be approved.`, `Chưa mở xem chứng chỉ nào trong số đã chọn. Mỗi chứng chỉ phải được mở xem trước khi duyệt.`),
+    backToReview: copy('Review remaining', 'Xem các chứng chỉ còn lại'),
+    emptyPreview: copy('Select a certificate to preview it.', 'Chọn một chứng chỉ để xem trước.'),
+    empty: copy('No pending certificates match these filters.', 'Không có chứng chỉ chờ duyệt phù hợp bộ lọc.'),
+    loading: copy('Loading…', 'Đang tải…'),
+    cancel: copy('Close', 'Đóng'),
+   }}
+  />}
+  {rejectTarget && <Dialog open onOpenChange={v => { if (!v && !busy) setRejectTarget(null) }} ariaLabel={copy('Reject certificate', 'Từ chối chứng chỉ')}>
+   <DialogHeader><DialogTitle>{copy('Reject certificate', 'Từ chối chứng chỉ')}</DialogTitle><p className="break-words text-[length:var(--text-body-sm)] text-muted-foreground">{rejectTarget.input.name}</p></DialogHeader>
+   <form className="space-y-3" onSubmit={e => { e.preventDefault(); if (!rejectReason.trim()) return; void decide([rejectTarget], 'REJECT', rejectReason.trim()).then(ok => { if (ok) { setRejectTarget(null); setDetail(null) } }) }}>
+    <FormField label={copy('Reason sent to the Expert', 'Lý do gửi cho Expert')}><textarea required maxLength={2000} rows={4} disabled={busy} className="w-full rounded-lg border border-border bg-card px-3 py-2 text-[length:var(--text-body-sm)] focus:outline-none focus:ring-2 focus:ring-primary" value={rejectReason} onChange={e => setRejectReason(e.target.value)} /></FormField>
+    {error && <p role="alert" className="text-[length:var(--text-body-sm)] text-destructive">{error}</p>}
+    <DialogFooter><Button type="button" variant="outline" disabled={busy} onClick={() => setRejectTarget(null)}>{copy('Cancel', 'Hủy')}</Button><Button type="submit" variant="destructive" isLoading={busy} disabled={busy || !rejectReason.trim()}>{copy('Reject', 'Từ chối')}</Button></DialogFooter>
+   </form>
   </Dialog>}
 
  </div>

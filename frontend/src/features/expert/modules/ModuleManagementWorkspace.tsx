@@ -17,9 +17,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../..
 import { Button, buttonVariants } from '../../../shared/components/ui/Button'
 import { Combobox } from '../../../shared/components/ui/Combobox'
 import { Select } from '../../../shared/components/ui/Select'
-import { Badge, type BadgeProps } from '../../../shared/components/ui/Badge'
+import { Badge } from '../../../shared/components/ui/Badge'
+import { StatusBadge } from '../../../shared/components/ui/StatusBadge'
+import { statusTone, type StatusTone } from '../../../shared/components/ui/StatusBadge.helpers'
 import { Input } from '../../../shared/components/ui/Input'
-import { ManagementSection } from '../../../shared/components/ui/ManagementUi'
 import { Dialog, DialogBody, DialogHeader, DialogTitle, DialogFooter } from '../../../shared/components/ui/Dialog'
 import { Tabs, TabsContent } from '../../../shared/components/ui/Tabs'
 import { Pagination } from '../../../shared/components/ui/Pagination'
@@ -39,17 +40,12 @@ import { RowActions } from '../../../shared/components/ui/RowActions'
 import { useToast } from "../../../shared/hooks/useToast"
 import { CatalogModuleDetails } from './CatalogModuleDetails'
 import { PageLoader } from '../../../shared/components/ui/PageLoader'
+import { BatchReviewDialog } from '../../../shared/components/review/BatchReviewDialog'
 
 type Mode = 'modules' | 'content' | 'approvals' | 'learning'
 const control = 'min-h-10 w-full rounded-lg border border-border bg-card px-3 py-2 text-[length:var(--text-body-sm)] text-foreground focus:outline-none focus:ring-2 focus:ring-primary [color-scheme:light]'
 const latest = (doc: ModuleDocument) => doc.revisions[doc.revisions.length - 1]
 const initialForm = (): ModuleSave => ({ title: '', moduleType: 'LESSON_AND_PRACTICE', contentId: '', duration: 1, teachings: [{ skillId: '' }], knowledgeLevel: '' })
-const statusVariant = (state: string | null | undefined): BadgeProps['variant'] => {
-  if (['APPROVED', 'ACTIVE', 'RELEASED'].includes(state ?? '')) return 'success'
-  if (['SUBMITTED', 'NEEDS_EXPERT_REVIEW', 'PUBLISH_PENDING', 'ARCHIVE_PENDING', 'ARCHIVE_REQUESTED'].includes(state ?? '')) return 'primary'
-  if (['REJECTED', 'RETURNED'].includes(state ?? '')) return 'destructive'
-  return state === 'DRAFT' ? 'warning' : 'outline'
-}
 const errorText = (error: unknown) => error instanceof Error ? error.message : 'Unable to complete the request.'
 
 export function ModuleManagementWorkspace({ mode = 'modules' }: { mode?: Mode }) {
@@ -130,8 +126,10 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
   const [feedback, setFeedback] = useState('')
   const [learning, setLearning] = useState<ModuleRevision | null>(null)
   const [batchApprovalOpen, setBatchApprovalOpen] = useState(false)
-  const [batchReviewed, setBatchReviewed] = useState(false)
-  const [batchDetail, setBatchDetail] = useState<string | null>(null)
+  const [batchViewedIds, setBatchViewedIds] = useState<ReadonlySet<string>>(() => new Set())
+  const [batchSearch, setBatchSearch] = useState('')
+  const [batchGroup, setBatchGroup] = useState<'skill' | 'expert' | 'none'>('skill')
+  const markBatchViewed = useCallback((id: string) => setBatchViewedIds(prev => prev.has(id) ? prev : new Set(prev).add(id)), [])
   const [batchApprovalIds, setBatchApprovalIds] = useState<string[]>([])
   const [batchPendingDocs, setBatchPendingDocs] = useState<ModuleDocument[]>([])
   const [batchLoading, setBatchLoading] = useState(false)
@@ -149,8 +147,8 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
   }
 
   async function openBatchApproval() {
-    setBatchReviewed(false)
-    setBatchDetail(null)
+    setBatchViewedIds(new Set())
+    setBatchSearch('')
     setBatchExpertFilter('')
     setBatchSkillFilter('')
     setBatchFailures([])
@@ -371,7 +369,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
     else if (value === 'NEEDS_EXPERT_REVIEW' || value === 'REJECTED') setFilters(old => ({ ...old, status: '', review: value }))
     else setFilters(old => ({ ...old, status: 'ALL', review: '' }))
   }
-  const resolveItemStatus = (item: ModuleCatalogItem) => {
+  const resolveItemStatus = (item: ModuleCatalogItem): { tone: StatusTone; note: string | null; needsContent: boolean } => {
     const needsContent = Boolean(
       item.authoring &&
       (!latest(item.authoring).payload.content.lessons?.length ||
@@ -383,46 +381,21 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
       const workingState = item.authoring && latest(item.authoring).state !== 'RELEASED'
         ? `${copy('Working workflow', 'Trạng thái soạn thảo')}: ${stateLabels[latest(item.authoring).state] ?? latest(item.authoring).state}`
         : null
-      return {
-        label: 'PUBLISHED',
-        variant: 'success' as BadgeProps['variant'],
-        className: 'font-semibold',
-        note: workingState,
-        needsContent: false,
-      }
+      return { tone: 'published', note: workingState, needsContent: false }
     }
     if (item.authoring) {
       const state = latest(item.authoring).state
       const note = item.authoring.releasedRevision != null && state !== 'RELEASED'
         ? `${copy('Published revision', 'Bản phát hành')} ${item.authoring.releasedRevision}`
         : null
-      const isPublished = ['RELEASED', 'ACTIVE', 'APPROVED'].includes(state)
-      const isDraft = state === 'DRAFT'
-      const isSubmitted = ['SUBMITTED', 'NEEDS_EXPERT_REVIEW', 'PUBLISH_PENDING'].includes(state)
-      const isReturned = ['RETURNED', 'REJECTED'].includes(state)
-      const isArchived = ['ARCHIVED', 'ARCHIVE_PENDING', 'ARCHIVE_REQUESTED'].includes(state)
-
-      return {
-        label: isPublished ? 'PUBLISHED' : isDraft ? 'DRAFT' : isSubmitted ? 'SUBMITTED' : isReturned ? 'CHANGES REQUESTED' : isArchived ? 'ARCHIVED' : state,
-        variant: (isPublished ? 'success' : isDraft ? 'warning' : isSubmitted ? 'primary' : isReturned ? 'destructive' : 'outline') as BadgeProps['variant'],
-        className: isSubmitted ? 'bg-sky-500/10 text-sky-600 border-sky-500/20 font-bold dark:text-sky-400' : isArchived ? 'border-muted-foreground/40 text-muted-foreground font-bold' : 'font-semibold',
-        note,
-        needsContent,
-      }
+      return { tone: statusTone(state), note, needsContent }
     }
     const metaStatus = item.module.metadata.status
     const metaReview = item.module.metadata.reviewStatus
-    const isPub = (metaStatus === 'ACTIVE' && metaReview === 'APPROVED') || metaStatus === 'RELEASED'
-    const isSub = metaStatus === 'ACTIVE' && metaReview === 'NEEDS_EXPERT_REVIEW'
-    const isRej = metaReview === 'REJECTED'
-    const isDft = metaStatus === 'DRAFT'
-    return {
-      label: isPub ? 'PUBLISHED' : isSub ? 'SUBMITTED' : isRej ? 'CHANGES REQUESTED' : isDft ? 'DRAFT' : 'ARCHIVED',
-      variant: (isPub ? 'success' : isSub ? 'primary' : isRej ? 'destructive' : isDft ? 'warning' : 'outline') as BadgeProps['variant'],
-      className: isSub ? 'bg-sky-500/10 text-sky-600 border-sky-500/20 font-bold dark:text-sky-400' : 'font-semibold',
-      note: copy('No authoring record', 'Chưa có hồ sơ soạn thảo'),
-      needsContent: false,
-    }
+    const tone: StatusTone = (metaStatus === 'ACTIVE' && metaReview === 'APPROVED') || metaStatus === 'RELEASED' ? 'published'
+      : metaStatus === 'ACTIVE' && metaReview === 'NEEDS_EXPERT_REVIEW' ? 'pending'
+        : metaReview === 'REJECTED' ? 'returned' : metaStatus === 'DRAFT' ? 'draft' : 'archived'
+    return { tone, note: copy('No authoring record', 'Chưa có hồ sơ soạn thảo'), needsContent: false }
   }
 
   const roleComboboxOptions = targetRoles.map(role => {
@@ -527,7 +500,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
             />
           </div>
 
-          {loading && managerLearning && <PageLoader label={copy('Loading learning content?', '?ang t?i n?i dung h?c t?p?')} />}
+          {loading && managerLearning && <PageLoader label={copy('Loading learning content…', 'Đang tải nội dung học tập…')} />}
           {mode === 'approvals' ? (
             listItems.length > 0 ? (
               <div className="space-y-3">
@@ -575,7 +548,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
                           onChange={applyStatusFilter}
                           options={[
                             { value: 'ALL', label: copy('All', 'Tất cả') },
-                            { value: 'RELEASED', label: copy('Published', 'Đã xuất bản') },
+                            { value: 'RELEASED', label: copy('Published', 'Đã phát hành') },
                             { value: 'NEEDS_EXPERT_REVIEW', label: copy('Pending review', 'Chờ duyệt') },
                             { value: 'REJECTED', label: copy('Changes requested', 'Cần chỉnh sửa') },
                             { value: 'DRAFT', label: copy('Draft', 'Bản nháp') },
@@ -735,7 +708,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
                                 </td>
                                 <td className="min-w-0 md:px-2.5 md:py-3" data-testid="module-status">
                                   <span className="mb-1 block text-muted-foreground md:hidden">{copy('Status', 'Trạng thái')}</span>
-                                  <Badge className={cn('whitespace-normal', statusInfo.className)} variant={statusInfo.variant}>{statusInfo.label}</Badge>
+                                  <StatusBadge tone={statusInfo.tone} vi={language === 'vi'} />
                                   {statusInfo.note && <p className="mt-1 text-xs text-muted-foreground">{statusInfo.note}</p>}
                                   {statusInfo.needsContent && <p className="mt-1 text-xs text-muted-foreground">{copy('Needs content', 'Cần bổ sung nội dung')}</p>}
                                 </td>
@@ -806,15 +779,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
                                   </td>
                                   <td className="min-w-0 md:px-2.5 md:py-3" data-testid="module-child-status">
                                     <span className="mb-1 block text-muted-foreground md:hidden">{copy('Status', 'Trạng thái')}</span>
-                                    {latestRev.state === 'RELEASED' ? (
-                                      <Badge variant="success" className="whitespace-normal">PUBLISHED</Badge>
-                                    ) : latestRev.state === 'SUBMITTED' ? (
-                                      <Badge variant="primary" className="bg-sky-500/10 text-sky-600 border-sky-500/20 font-bold dark:text-sky-400 whitespace-normal">SUBMITTED</Badge>
-                                    ) : latestRev.state === 'DRAFT' ? (
-                                      <Badge variant="warning" className="whitespace-normal">DRAFT</Badge>
-                                    ) : (
-                                      <Badge variant="destructive" className="whitespace-normal">CHANGES REQUESTED</Badge>
-                                    )}
+                                    <StatusBadge tone={statusTone(latestRev.state)} vi={language === 'vi'} />
                                   </td>
                                   <td className="col-span-2 md:px-2.5 md:py-3">
                                     <div className="flex items-center justify-end gap-1.5 [&>button]:shrink-0">
@@ -1049,7 +1014,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
     </Dialog>
 
     <Dialog open={Boolean(selected) && !editing} onOpenChange={open => { if (!open) setSelected(null) }} className="module-management-dialog w-[96vw] max-w-7xl max-h-[94dvh]" ariaLabel={mode === 'approvals' ? copy('Review module request', 'Duyệt yêu cầu module') : copy('Module details', 'Chi tiết module')}>
-      <DialogHeader><DialogTitle>{selected && latest(selected).payload.title}</DialogTitle>{selected && <div className="flex flex-wrap items-center gap-2"><CopyableId code={selected.id} vi={language === 'vi'} entity={copy('module ID', 'mã module')} /><span className="text-xs text-muted-foreground">{copy('Status', 'Trạng thái')}</span><Badge variant={statusVariant(latest(selected).state)} className={cn(['SUBMITTED', 'NEEDS_EXPERT_REVIEW', 'PUBLISH_PENDING'].includes(latest(selected).state) && 'bg-sky-500/10 text-sky-600 border-sky-500/20 font-bold dark:text-sky-400', ['ARCHIVED', 'ARCHIVE_PENDING', 'ARCHIVE_REQUESTED'].includes(latest(selected).state) && 'border-muted-foreground/40 text-muted-foreground font-bold')}>{['RELEASED', 'ACTIVE', 'APPROVED'].includes(latest(selected).state) ? 'PUBLISHED' : latest(selected).state === 'DRAFT' ? 'DRAFT' : ['RETURNED', 'REJECTED'].includes(latest(selected).state) ? 'CHANGES REQUESTED' : ['ARCHIVED', 'ARCHIVE_PENDING', 'ARCHIVE_REQUESTED'].includes(latest(selected).state) ? 'ARCHIVED' : 'SUBMITTED'}</Badge>{selected.releasedRevision != null && latest(selected).state !== 'RELEASED' && <span className="text-xs text-muted-foreground">({copy('Published revision', 'Bản phát hành')} {selected.releasedRevision})</span>}</div>}</DialogHeader>
+      <DialogHeader><DialogTitle>{selected && latest(selected).payload.title}</DialogTitle>{selected && <div className="flex flex-wrap items-center gap-2"><CopyableId code={selected.id} vi={language === 'vi'} entity={copy('module ID', 'mã module')} /><span className="text-xs text-muted-foreground">{copy('Status', 'Trạng thái')}</span><StatusBadge tone={statusTone(latest(selected).state)} vi={language === 'vi'}>{['SUBMITTED', 'RELEASED', 'DRAFT', 'RETURNED'].includes(latest(selected).state) ? undefined : stateLabels[latest(selected).state]}</StatusBadge>{selected.releasedRevision != null && latest(selected).state !== 'RELEASED' && <span className="text-xs text-muted-foreground">({copy('Published revision', 'Bản phát hành')} {selected.releasedRevision})</span>}</div>}</DialogHeader>
       {selected && mode === 'approvals' ? <ModuleApprovalReview key={selected.id + ':' + selected.lockVersion} doc={selected} staff={staff} person={person} formatTime={formatTime} labels={stateLabels} history={historyView(selected)} copy={copy} /> : selected && <DialogBody className="space-y-4 py-2">
         <CatalogModuleDetails key={selected.id + "-" + selected.lockVersion}
           module={latest(selected).payload} content={latest(selected).payload.content}
@@ -1057,7 +1022,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
           embedded hasHistory={selected.history.length > 0} onClose={() => { }} staff={staff}
           previewLabel={`${copy("Revision", "Phiên bản")} ${latest(selected).number} · ${stateLabels[latest(selected).state] ?? latest(selected).state}`}
           information={<>
-            <section className="space-y-2 text-xs"><p>{copy('Responsible person', 'Người phụ trách')}: {person(selected.responsibleExpertId ?? selected.createdBy)}</p><p>{copy('Created by / Responsible Expert: ', 'Người tạo / Chuyên gia phụ trách: ')}{person(selected.responsibleExpertId ?? selected.createdBy)}</p><p>{copy('Created/imported by', 'Người tạo/nhập')}: {person(selected.createdBy)}{!selected.intake && <> · {formatTime(selected.createdAt)}</>}</p><p>{copy('Released revision', 'Phiên bản đã phát hành')}: {selected.releasedRevision ?? '—'}</p><p>{copy('Revision', 'Phiên bản')}: {latest(selected).number} · {stateLabels[latest(selected).state] ?? latest(selected).state}</p><p>{copy('Last edited', 'Sửa gần nhất')}: {person(latest(selected).editedBy)} · {formatTime(latest(selected).editedAt)}</p>{latest(selected).feedback && <p className="rounded-md bg-muted/40 p-3">{latest(selected).feedback}</p>}</section>
+            <section className="space-y-2 text-xs"><p>{copy('Responsible Expert', 'Expert phụ trách')}: {person(selected.responsibleExpertId ?? selected.createdBy)}</p><p>{copy('Created/imported by', 'Người tạo/nhập')}: {person(selected.createdBy)}{!selected.intake && <> · {formatTime(selected.createdAt)}</>}</p><p>{copy('Released revision', 'Phiên bản đã phát hành')}: {selected.releasedRevision ?? '—'}</p><p>{copy('Revision', 'Phiên bản')}: {latest(selected).number} · {stateLabels[latest(selected).state] ?? latest(selected).state}</p><p>{copy('Last edited', 'Sửa gần nhất')}: {person(latest(selected).editedBy)} · {formatTime(latest(selected).editedAt)}</p>{latest(selected).feedback && <p className="rounded-md bg-muted/40 p-3">{latest(selected).feedback}</p>}</section>
             {selected.intake && <section className="space-y-2 rounded-lg bg-muted/30 p-3 text-xs"><p>{copy('Source', 'Nguồn')}: {copy('Imported catalog', 'Danh mục nhập vào')} · {selected.intake.source.metadata.id}</p><p>{copy('Assigned by', 'Người phân công')}: {person(selected.intake.assignedBy)} · {formatTime(selected.intake.assignedAt)}</p><p>{copy('Received by', 'Người tiếp nhận')}: {person(selected.intake.acceptedBy)} · {formatTime(selected.intake.acceptedAt)}</p><Button variant="outline" size="sm" onClick={() => { setCatalogSelection({ module: selected.intake!.source, authoring: selected, intake: selected.intake }); setSelected(null) }}>{copy('View original catalog record', 'Xem bản danh mục gốc')}</Button></section>}
           </>}
           history={<div className="space-y-4">
@@ -1068,97 +1033,116 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
       <DialogFooter><div className="flex flex-1 flex-wrap gap-2">{selected && controls(selected, false)}{selected && mode === 'approvals' && latest(selected).state === 'SUBMITTED' && page.items.some(d => d.id !== selected.id && latest(d).state === 'SUBMITTED') && <Button size="sm" variant="secondary" disabled={busy || contentBusy} onClick={() => void run(async () => { const next = page.items.find(d => d.id !== selected.id && latest(d).state === 'SUBMITTED'); await moduleRequest<ModuleDocument>(`/modules/${encodeURIComponent(selected.id)}/actions`, 'POST', { expectedVersion: selected.lockVersion, action: 'approve', feedback: null }); await load(); if (next) { setSelected(await moduleRequest<ModuleDocument>(`/modules/${next.id}`)) } else { setSelected(null) } toast({ description: copy('Approved and moved to next module.', 'Đã duyệt và chuyển sang module tiếp theo.'), variant: 'success', duration: 2500 }) })}>{copy('Approve & next', 'Duyệt & module tiếp')}</Button>}</div><Button size="sm" variant="outline" onClick={() => setSelected(null)}>{copy('Close', 'Đóng')}</Button></DialogFooter>
     </Dialog>
 
-    <Dialog open={batchApprovalOpen} onOpenChange={open => { if (!open && !busy) setBatchApprovalOpen(false) }} size="wide" className="module-management-dialog max-w-3xl max-h-[90dvh]" ariaLabel={copy('Batch approve modules', 'Duyệt hàng loạt module')}>
-      {(() => {
-        const filteredPending = batchPendingDocs.filter(doc => {
-          const rev = latest(doc)
-          const ownerId = doc.responsibleExpertId ?? doc.createdBy
-          if (batchExpertFilter && ownerId !== batchExpertFilter) return false
-          if (batchSkillFilter && !rev.payload.teachings.some(t => t.skillId === batchSkillFilter)) return false
-          return true
-        })
-        const selectedVisible = filteredPending.filter(d => batchApprovalIds.includes(d.id))
-        const expertOptions = Array.from(new Set(batchPendingDocs.map(d => d.responsibleExpertId ?? d.createdBy).filter((id): id is string => Boolean(id))))
-        const skillOptions = Array.from(new Map(batchPendingDocs.flatMap(d => latest(d).payload.teachings.map(t => [t.skillId, t.skillName] as const))).entries())
-        return <>
-          <DialogHeader>
-            <DialogTitle><CheckCheck size={18} className="text-primary" />{copy('Batch approve modules', 'Duyệt hàng loạt module')}</DialogTitle>
-            <p className="text-xs text-muted-foreground">{copy('Filter by expert or skill, review the list, and approve all selected modules in one request.', 'Lọc theo chuyên gia hoặc kỹ năng, kiểm tra danh sách và phê duyệt tất cả module đã chọn trong một lần.')}</p>
-          </DialogHeader>
-          <DialogBody className="space-y-3 py-3">
-            <ManagementSection title={copy('Review filters', 'Bộ lọc duyệt')}><div className="grid gap-3 sm:grid-cols-2">
-              <select aria-label={copy('Filter by expert', 'Lọc theo chuyên gia')} className={control} value={batchExpertFilter} disabled={busy || batchLoading} onChange={e => { setBatchExpertFilter(e.target.value); setBatchReviewed(false) }}>
-                <option value="">{copy('All experts', 'Tất cả chuyên gia')}</option>
-                {expertOptions.map(id => <option key={id} value={id}>{person(id)}</option>)}
-              </select>
-              <select aria-label={copy('Filter by skill', 'Lọc theo kỹ năng')} className={control} value={batchSkillFilter} disabled={busy || batchLoading} onChange={e => { setBatchSkillFilter(e.target.value); setBatchReviewed(false) }}>
-                <option value="">{copy('All skills', 'Tất cả kỹ năng')}</option>
-                {skillOptions.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-              </select>
-            </div></ManagementSection>
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/20 bg-secondary/40 p-4 text-xs">
-              <span>{batchLoading ? copy('Loading full queue…', 'Đang tải toàn bộ hàng chờ…') : copy(`${selectedVisible.length} of ${filteredPending.length} shown selected (${batchPendingDocs.length} total pending)`, `Đã chọn ${selectedVisible.length}/${filteredPending.length} đang hiển thị (tổng ${batchPendingDocs.length} chờ duyệt)`)}</span>
-              <div className="flex gap-2">
-                <Button size="sm" variant="outline" disabled={busy || batchLoading} onClick={() => { setBatchReviewed(false); setBatchApprovalIds(prev => Array.from(new Set([...prev, ...filteredPending.map(d => d.id)]))) }}>{copy('Select filtered', 'Chọn tất cả đang lọc')}</Button>
-                <Button size="sm" variant="ghost" disabled={busy || batchLoading} onClick={() => { setBatchReviewed(false); setBatchApprovalIds(prev => prev.filter(id => !filteredPending.some(d => d.id === id))) }}>{copy('Clear filtered', 'Bỏ chọn đang lọc')}</Button>
-              </div>
+    {batchApprovalOpen && (() => {
+      const batchQuery = batchSearch.trim().toLocaleLowerCase()
+      const filteredPending = batchPendingDocs.filter(doc => {
+        const rev = latest(doc)
+        const ownerId = doc.responsibleExpertId ?? doc.createdBy
+        if (batchExpertFilter && ownerId !== batchExpertFilter) return false
+        if (batchSkillFilter && !rev.payload.teachings.some(t => t.skillId === batchSkillFilter)) return false
+        if (batchQuery && !`${rev.payload.title} ${doc.id}`.toLocaleLowerCase().includes(batchQuery)) return false
+        return true
+      })
+      const skillLabel = (doc: ModuleDocument) => latest(doc).payload.teachings.map(t => t.skillName?.trim() || copy('Skill name unavailable', 'Chưa có tên kỹ năng')).join(', ') || copy('No skill', 'Chưa có kỹ năng')
+      const groupKey = (doc: ModuleDocument) => batchGroup === 'skill' ? skillLabel(doc) : person(doc.responsibleExpertId ?? doc.createdBy)
+      if (batchGroup !== 'none') filteredPending.sort((a, b) => groupKey(a).localeCompare(groupKey(b), language) || latest(a).payload.title.localeCompare(latest(b).payload.title, language))
+      const expertOptions = Array.from(new Set(batchPendingDocs.map(d => d.responsibleExpertId ?? d.createdBy).filter((id): id is string => Boolean(id))))
+      const skillOptions = Array.from(new Map(batchPendingDocs.flatMap(d => latest(d).payload.teachings.map(t => [t.skillId, t.skillName] as const))).entries())
+      const approveOne = (doc: ModuleDocument) => void run(async () => {
+        await moduleRequest<ModuleDocument>(`/modules/${encodeURIComponent(doc.id)}/actions`, 'POST', { expectedVersion: doc.lockVersion, action: 'approve', feedback: null })
+        setBatchPendingDocs(prev => prev.filter(d => d.id !== doc.id)); setBatchApprovalIds(prev => prev.filter(id => id !== doc.id))
+        await load()
+        toast({ description: copy('Module approved and published.', 'Đã duyệt và phát hành module.'), variant: 'success', duration: 2500 })
+      })
+      return <BatchReviewDialog<ModuleDocument>
+        open
+        onOpenChange={open => { if (!open) setBatchApprovalOpen(false) }}
+        title={copy('Batch approve modules', 'Duyệt hàng loạt module')}
+        description={copy('Open each module in the preview to review it. Approving with unopened modules selected asks for confirmation.', 'Mở từng module ở khung xem trước để duyệt. Nếu còn module chưa mở xem, hệ thống sẽ hỏi xác nhận trước khi duyệt.')}
+        items={filteredPending}
+        getId={doc => doc.id}
+        renderRow={doc => { const rev = latest(doc); return { title: rev.payload.title?.trim() || copy('Untitled module', 'Module chưa có tên'), meta: [batchGroup === 'skill' ? null : skillLabel(doc), stateLabels[rev.payload.knowledgeLevel ?? ''] ?? rev.payload.knowledgeLevel ?? '—', `${rev.payload.duration} ${copy('min', 'phút')}`, batchGroup === 'expert' ? null : person(doc.responsibleExpertId ?? doc.createdBy)].filter(Boolean).join(' · '), aside: <Badge variant="outline" className="shrink-0 font-mono text-[10px] text-primary">v{rev.number}</Badge> } }}
+        groupBy={batchGroup === 'none' ? undefined : doc => { const label = groupKey(doc); return { key: label, label } }}
+        renderPreview={doc => <div className="flex min-h-0 flex-1 flex-col gap-3">
+          <div className="flex shrink-0 flex-wrap items-start justify-between gap-2 border-b border-border pb-3">
+            <div className="min-w-0">
+              <Heading level={3} size="card" className="break-words">{latest(doc).payload.title}</Heading>
+              <CopyableId code={doc.id} compact vi={language === 'vi'} entity={copy('module ID', 'mã module')} />
             </div>
-            {batchFailures.length > 0 && (
-              <div role="alert" className="space-y-1 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-xs text-destructive">
-                <p className="font-semibold">{copy(`${batchFailures.length} module(s) could not be approved:`, `${batchFailures.length} module chưa thể duyệt:`)}</p>
-                <ul className="list-disc pl-4 space-y-0.5">
-                  {batchFailures.map(item => <li key={item.id}><span className="font-medium">{item.title}</span>: {item.message}</li>)}
-                </ul>
-              </div>
-            )}
-            <div className="space-y-2">
-              {filteredPending.map(doc => {
-                const rev = latest(doc)
-                const checked = batchApprovalIds.includes(doc.id)
-                return <ManagementSection key={doc.id} title={rev.payload.teachings.map(t => t.skillName).join(', ')} aside={<Badge variant="outline" className="text-primary">v{rev.number}</Badge>}>
-                  <div className="flex items-start gap-3">
-                    <input aria-label={copy(`Select ${rev.payload.title}`, `Chọn ${rev.payload.title}`)} type="checkbox" className="mt-1 accent-primary" checked={checked} disabled={busy} onChange={e => { setBatchReviewed(false); setBatchApprovalIds(prev => e.target.checked ? [...prev, doc.id] : prev.filter(id => id !== doc.id)) }} />
-                    <div className="min-w-0 flex-1 space-y-1 text-xs"><p className="text-sm font-medium break-words">{rev.payload.title}</p><p className="text-muted-foreground">{rev.payload.knowledgeLevel ?? '—'} · {rev.payload.duration} {copy('min', 'phút')} · {person(doc.responsibleExpertId ?? doc.createdBy)}</p></div>
-                    <Button size="sm" variant="outline" disabled={busy} onClick={() => setBatchDetail(previous => previous === doc.id ? null : doc.id)}><Eye size={14} />{copy('View details', 'Xem chi tiết')}</Button>
-                  </div>
-                  {batchDetail === doc.id && <div className="border-t border-border pt-3"><CatalogModuleDetails module={rev.payload} content={rev.payload.content} hasHistory={false} embedded staff={staff} onClose={() => setBatchDetail(null)} /></div>}
-                </ManagementSection>
-              })}
+            <div className="flex shrink-0 gap-2">
+              <Button size="sm" variant="outline" disabled={busy || contentBusy} onClick={() => ask(doc, 'return')}>{actionLabels.return}</Button>
+              <Button size="sm" variant="outline" leftIcon={<CheckCircle2 className="size-4 text-success" aria-hidden="true" />} disabled={busy || contentBusy} onClick={() => approveOne(doc)}>{copy('Approve this module', 'Duyệt module này')}</Button>
             </div>
-            <label className="flex items-start gap-2 text-xs"><input type="checkbox" className="mt-0.5 accent-primary" disabled={busy || batchLoading} checked={batchReviewed} onChange={e => setBatchReviewed(e.target.checked)} />{copy('I have reviewed all selected modules shown in this list.', 'Tôi đã xem lại toàn bộ module được chọn trong danh sách đang hiển thị.')}</label>
-          </DialogBody>
-          <DialogFooter>
-            <Button variant="outline" disabled={busy} onClick={() => setBatchApprovalOpen(false)}>{copy('Cancel', 'Huỷ')}</Button>
-            <Button disabled={busy || batchLoading || !selectedVisible.length || !batchReviewed} onClick={() => void run(async () => {
-              const chosen = filteredPending.filter(d => batchApprovalIds.includes(d.id))
-              if (!chosen.length) return
-              setBatchFailures([])
-              setBatchReviewed(false)
-              const result = await moduleRequest<{ approved: ModuleDocument[]; failed: Array<{ id: string; message: string }> }>('/modules/batch-approve', 'POST', {
-                items: chosen.map(doc => ({ id: doc.id, expectedVersion: doc.lockVersion })),
-              })
-              const approvedIds = new Set(result.approved.map(d => d.id))
-              await load()
-              if (result.failed.length > 0) {
-                setBatchPendingDocs(prev => prev.filter(d => !approvedIds.has(d.id)))
-                setBatchApprovalIds(result.failed.map(f => f.id))
-                setBatchFailures(result.failed.map(f => {
-                  const found = chosen.find(d => d.id === f.id)
-                  return { id: f.id, title: found ? latest(found).payload.title : f.id, message: f.message }
-                }))
-                const msg = copy(`Approved ${result.approved.length} module(s); ${result.failed.length} failed.`, `Đã duyệt ${result.approved.length} module; ${result.failed.length} module bị lỗi.`)
-                toast({ description: msg, variant: 'destructive', duration: 4000 })
-              } else {
-                setBatchApprovalOpen(false)
-                setBatchApprovalIds([])
-                const msg = copy(`Approved and published ${result.approved.length} modules.`, `Đã duyệt và xuất bản ${result.approved.length} module.`)
-                toast({ description: msg, variant: 'success', duration: 3000 })
-              }
-            })}>{busy ? copy('Approving…', 'Đang duyệt…') : `${copy('Approve selected', 'Duyệt đã chọn')} (${selectedVisible.length})`}</Button>
-          </DialogFooter>
-        </>
-      })()}
-    </Dialog>
+          </div>
+          <ModuleApprovalReview doc={doc} staff={staff} person={person} formatTime={formatTime} labels={stateLabels} history={historyView(doc)} copy={copy} />
+        </div>}
+        selectedIds={batchApprovalIds}
+        onSelectedChange={setBatchApprovalIds}
+        viewedIds={batchViewedIds}
+        onView={markBatchViewed}
+        busy={busy}
+        loading={batchLoading}
+        filters={<div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <div className="col-span-2 lg:col-span-1"><Input className="h-8 bg-card text-xs" aria-label={copy('Search modules in batch', 'Tìm module trong lô duyệt')} leftIcon={<Search className="size-3.5" />} placeholder={copy('Search name or ID…', 'Tìm theo tên hoặc ID…')} value={batchSearch} onChange={e => setBatchSearch(e.target.value)} /></div>
+          <Select size="sm" aria-label={copy('Filter by expert', 'Lọc theo chuyên gia')} value={batchExpertFilter} disabled={busy || batchLoading} onChange={setBatchExpertFilter} options={[{ value: '', label: copy('All experts', 'Tất cả chuyên gia') }, ...expertOptions.map(id => ({ value: id, label: person(id) }))]} />
+          <Combobox size="sm" clearable={false} aria-label={copy('Filter by skill', 'Lọc theo kỹ năng')} value={batchSkillFilter} disabled={busy || batchLoading} onChange={setBatchSkillFilter} options={[{ value: '', label: copy('All skills', 'Tất cả kỹ năng') }, ...skillOptions.map(([id, name]) => ({ value: id, label: name ?? id }))]} placeholder={copy('All skills', 'Tất cả kỹ năng')} searchPlaceholder={copy('Search skill…', 'Tìm kỹ năng…')} emptyMessage={copy('No matching skill.', 'Không tìm thấy kỹ năng.')} />
+          <div className="col-span-2 flex items-center gap-2 lg:col-span-1">
+            <div className="min-w-0 flex-1"><Select size="sm" aria-label={copy('Group modules', 'Nhóm module')} value={batchGroup} onChange={value => setBatchGroup(value as 'skill' | 'expert' | 'none')} options={[{ value: 'skill', label: copy('Group by skill', 'Nhóm theo kỹ năng') }, { value: 'expert', label: copy('Group by expert', 'Nhóm theo chuyên gia') }, { value: 'none', label: copy('No grouping', 'Không nhóm') }]} /></div>
+            {(batchSearch || batchExpertFilter || batchSkillFilter) && <Button variant="ghost" size="sm" className="h-8 shrink-0 px-2 text-xs text-muted-foreground" onClick={() => { setBatchSearch(''); setBatchExpertFilter(''); setBatchSkillFilter('') }}>{copy('Clear filters', 'Xoá bộ lọc')}</Button>}
+          </div>
+        </div>}
+        alert={batchFailures.length > 0 && <div role="alert" className="space-y-1 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-xs text-destructive">
+          <p className="font-semibold">{copy(`${batchFailures.length} module(s) could not be approved:`, `${batchFailures.length} module chưa thể duyệt:`)}</p>
+          <ul className="list-disc space-y-0.5 pl-4">{batchFailures.map(item => <li key={item.id}><span className="font-medium">{item.title}</span>: {item.message}</li>)}</ul>
+        </div>}
+        approveLabel={busy ? copy('Approving…', 'Đang duyệt…') : copy('Approve', 'Duyệt')} allowUnviewed
+        onApprove={ids => void run(async () => {
+          const chosen = filteredPending.filter(d => ids.includes(d.id))
+          if (!chosen.length) return
+          setBatchFailures([])
+          const result = await moduleRequest<{ approved: ModuleDocument[]; failed: Array<{ id: string; message: string }> }>('/modules/batch-approve', 'POST', {
+            items: chosen.map(doc => ({ id: doc.id, expectedVersion: doc.lockVersion })),
+          })
+          const approvedIds = new Set(result.approved.map(d => d.id))
+          // Update the batch list immediately; the page reload below can be slow.
+          setBatchPendingDocs(prev => prev.filter(d => !approvedIds.has(d.id)))
+          setBatchApprovalIds(prev => prev.filter(id => !approvedIds.has(id)))
+          if (result.failed.length > 0) {
+            setBatchFailures(result.failed.map(f => {
+              const found = chosen.find(d => d.id === f.id)
+              return { id: f.id, title: found ? latest(found).payload.title : f.id, message: f.message }
+            }))
+            toast({ description: copy(`Approved ${result.approved.length} module(s); ${result.failed.length} failed.`, `Đã duyệt ${result.approved.length} module; ${result.failed.length} module bị lỗi.`), variant: 'destructive', duration: 4000 })
+          } else if (chosen.length < batchPendingDocs.length) {
+            toast({ description: copy(`Approved and published ${result.approved.length} modules.`, `Đã duyệt và xuất bản ${result.approved.length} module.`), variant: 'success', duration: 3000 })
+          } else {
+            setBatchApprovalOpen(false)
+            toast({ description: copy(`Approved and published ${result.approved.length} modules.`, `Đã duyệt và xuất bản ${result.approved.length} module.`), variant: 'success', duration: 3000 })
+          }
+          await load()
+        })}
+        labels={{
+          list: copy('Modules awaiting approval', 'Module chờ duyệt'),
+          selectAll: copy('Select all shown', 'Chọn tất cả đang hiển thị'),
+          selectGroup: group => copy(`Select all in ${group}`, `Chọn tất cả trong ${group}`),
+          selectItem: title => copy(`Select ${title}`, `Chọn ${title}`),
+          viewed: copy('Reviewed', 'Đã xem'),
+          notViewed: copy('Not reviewed yet', 'Chưa xem'),
+          summary: (selected, viewed) => copy(`${selected} selected · ${viewed}/${selected} reviewed`, `Đã chọn ${selected} · Đã xem ${viewed}/${selected}`),
+          unviewedHint: count => copy(`${count} selected module(s) not opened yet.`, `${count} module đã chọn chưa mở xem.`),
+          nextUnviewed: copy('Open next unreviewed', 'Mở module chưa xem tiếp theo'),
+          confirmTitle: copy('Some modules are not reviewed yet', 'Còn module chưa xem'),
+          confirmUnviewed: (n, total) => copy(`${n} of ${total} selected module(s) have not been opened. Approving publishes them without review.`, `${n}/${total} module đã chọn chưa được mở xem. Nếu duyệt, các module này sẽ được phát hành mà chưa qua xem xét.`),
+          confirmAcknowledge: copy('I take responsibility for approving the unopened modules too.', 'Tôi chịu trách nhiệm duyệt cả các module chưa mở xem.'),
+          confirmOnlyViewed: (_ready, n) => copy(`${n} selected module(s) have not been opened.`, `${n} module đã chọn chưa được mở xem.`),
+          backToReview: copy('Review remaining', 'Xem các module còn lại'),
+          emptyPreview: copy('Select a module to preview it.', 'Chọn một module để xem trước.'),
+          empty: copy('No pending modules match these filters.', 'Không có module chờ duyệt phù hợp bộ lọc.'),
+          loading: copy('Loading full queue…', 'Đang tải toàn bộ hàng chờ…'),
+          cancel: copy('Close', 'Đóng'),
+        }}
+      />
+    })()}
 
     <Dialog open={responsibilityDoc !== null} onOpenChange={open => { if (!open && !busy) setResponsibilityDoc(null) }} ariaLabel={copy('Change responsible person', 'Đổi người phụ trách')}>
       <DialogHeader><DialogTitle>{copy('Change responsible person', 'Đổi người phụ trách')}</DialogTitle></DialogHeader>
@@ -1214,6 +1198,8 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
         event.preventDefault(); if (!confirm) return; void run(async () => {
           if (confirm.action === 'delete') await moduleRequest(`/modules/${confirm.doc.id}?expectedVersion=${confirm.doc.lockVersion}`, 'DELETE')
           else await moduleRequest(`/modules/${confirm.doc.id}/actions`, 'POST', { expectedVersion: confirm.doc.lockVersion, action: confirm.action, feedback })
+          const handledId = confirm.doc.id
+          setBatchPendingDocs(prev => prev.filter(d => d.id !== handledId)); setBatchApprovalIds(prev => prev.filter(id => id !== handledId))
           setConfirm(null); setSelected(null); await load(); setNotice(copy('Action completed.', 'Đã hoàn tất thao tác.'))
         })
       }}>

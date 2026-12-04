@@ -65,7 +65,7 @@ test('merge: real role login, scoped module intake, CSRF, approval, reload and s
   await page.getByLabel('Search name or ID', { exact: true }).fill(fixture.moduleId)
   await moduleCard.getByRole('button', { name: 'Details & history', exact: true }).click()
   const history = page.getByRole('dialog', { name: 'Module details' })
-  await expect(history.getByText('Created by / Responsible Expert: Merge DOMAIN_EXPERT', { exact: true })).toBeVisible()
+  await expect(history.getByText('Responsible Expert: Merge DOMAIN_EXPERT', { exact: true })).toBeVisible()
   await expect(history.getByText('Received by: Merge DOMAIN_EXPERT', { exact: false })).toBeVisible()
   await history.getByRole('button', { name: 'Close dialog' }).click()
   await moduleCard.getByRole('button', { name: 'Approve and release', exact: true }).click()

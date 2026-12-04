@@ -5,6 +5,7 @@ import { Button } from '../../../shared/components/ui/Button'
 import { Input } from '../../../shared/components/ui/Input'
 import { Text } from '../../../shared/components/typography/Text'
 import { useTranslation } from '../../../shared/i18n/LanguageContext'
+import { AssessmentTimingFields, AssessmentTimingSummary } from './AssessmentTimingFields'
 import type { BaselineEditorState, PolicyWorkspace } from './scopedAssessmentPolicyApi'
 
 export interface BaselineFormHandle { save: (dismiss?: boolean) => void; saveAndActivate: () => void }
@@ -78,9 +79,9 @@ export const BaselinePolicyForm = forwardRef<BaselineFormHandle, {
       })}</tbody></table></div>}
       {values.levels.length > 0 && <Text variant="caption">{copy('The same count applies to every Skill at that level. The maximum is determined by the Skill with the fewest eligible Published questions.', 'Số câu áp dụng chung cho mọi kỹ năng ở cùng mức kiến thức. Giới hạn tối đa dựa trên kỹ năng có ít câu hỏi đã xuất bản hợp lệ nhất.')}</Text>}
     </ManagementSection>}
-    {(step === 2 || step === 3) && <ManagementSection title={copy('Time & retakes', 'Thời gian và làm lại')}><div className="grid gap-3 sm:grid-cols-3">{([
-      ['seconds', copy('Seconds per question', 'Giây mỗi câu'), 1, '60'], ['wait', copy('Retake wait (minutes)', 'Chờ làm lại (phút)'), 0, '1'], ['attempts', copy('Maximum attempts', 'Số lượt tối đa'), 1, '3'],
-    ] as const).map(([field, label, min, example]) => <label key={field} className="flex flex-col gap-2 text-body-sm"><span>{label} *</span><Input type="number" required min={min} step={field === 'wait' ? 'any' : 1} placeholder={copy(`e.g. ${example}`, `VD: ${example}`)} aria-label={label} value={values[field]} disabled={locked || step === 3} onChange={event => setValues(previous => ({ ...previous, [field]: event.target.value }))} /></label>)}</div><Text variant="caption">{copy('Use at least 1 second per question and 1 attempt. Retake wait can be 0 minutes. Test duration = seconds per question × total questions for the employee’s Role level.', 'Mỗi câu ít nhất 1 giây, số lượt ít nhất 1; thời gian chờ có thể là 0 phút. Thời lượng bài thi = giây mỗi câu × tổng số câu theo cấp độ vị trí của nhân viên.')}</Text></ManagementSection>}
+    {(step === 2 || step === 3) && <ManagementSection title={copy('Time & retakes', 'Thời gian và làm lại')}>{step === 2
+      ? <AssessmentTimingFields values={values} disabled={locked} onChange={(field, value) => setValues(previous => ({ ...previous, [field]: value }))} note={copy('Use at least 1 second per question and 1 attempt. Retake wait can be 0 minutes. Test duration = seconds per question × total questions for the employee’s Role level.', 'Mỗi câu ít nhất 1 giây, số lượt ít nhất 1; thời gian chờ có thể là 0 phút. Thời lượng bài thi = giây mỗi câu × tổng số câu theo cấp độ vị trí của nhân viên.')} />
+      : <AssessmentTimingSummary seconds={values.seconds} attempts={values.attempts} waitMinutes={values.wait} />}</ManagementSection>}
     {workspace.scope.memberLevels && <details className="rounded-lg border border-border p-3 text-caption"><summary className="cursor-pointer">{copy('Role levels covered', 'Các Role Level áp dụng')} ({workspace.scope.memberLevels.length})</summary><ul className="mt-2 space-y-1">{workspace.scope.memberLevels.map(member => <li key={member.id}>{member.name} · {member.groups.length} {copy('required Skill–knowledge groups', 'nhóm Skill–kiến thức yêu cầu')}</li>)}</ul></details>}
     <div className="flex justify-between gap-3"><Button variant="outline" disabled={locked || step === 1} onClick={() => setStep(value => value - 1)}>{copy('Back', 'Quay lại')}</Button>{step < 3 && <Button variant="secondary" disabled={locked || !values.levels.length || workspace.capacities.some(item => item.maxQuestions < 1)} onClick={() => move(step + 1)}>{copy('Next', 'Tiếp theo')}</Button>}</div>
   </DialogBody>
