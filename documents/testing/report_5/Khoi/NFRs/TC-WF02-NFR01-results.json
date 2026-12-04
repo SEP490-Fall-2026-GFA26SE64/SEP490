@@ -1,0 +1,51 @@
+{
+  "measuredAt": "2026-12-04T18:28:50.741Z",
+  "warmup": 5,
+  "samples": 30,
+  "environment": {
+    "os": "Windows_NT 10.0.22621 x64",
+    "cpu": "AMD Ryzen 7 6800H with Radeon Graphics          x 16",
+    "ramGb": 27.7,
+    "node": "v25.2.1",
+    "docker": "Docker version 29.9.2, build a82e528",
+    "stack": "docker compose -p alg-report5-wf02 (compose.dev.yml) at http://127.0.0.1:8093"
+  },
+  "results": [
+    {
+      "endpoint": "GET /api/v1/organizations/{orgId}/competencies",
+      "samples": 30,
+      "errors": 0,
+      "minMs": 226.7,
+      "medianMs": 302.1,
+      "p95Ms": 697.9,
+      "maxMs": 899.3
+    },
+    {
+      "endpoint": "GET /api/v1/organizations/{orgId}/micro-skills",
+      "samples": 30,
+      "errors": 0,
+      "minMs": 219.6,
+      "medianMs": 294.1,
+      "p95Ms": 876.9,
+      "maxMs": 917.1
+    },
+    {
+      "endpoint": "GET /api/v1/organizations/{orgId}/target-roles",
+      "samples": 30,
+      "errors": 0,
+      "minMs": 211.3,
+      "medianMs": 337.8,
+      "p95Ms": 725.5,
+      "maxMs": 874
+    },
+    {
+      "endpoint": "GET /api/v1/organizations/{orgId}/target-roles/{roleId}/graph",
+      "samples": 30,
+      "errors": 0,
+      "minMs": 201.4,
+      "medianMs": 290.9,
+      "p95Ms": 541.9,
+      "maxMs": 896.6
+    }
+  ]
+}
