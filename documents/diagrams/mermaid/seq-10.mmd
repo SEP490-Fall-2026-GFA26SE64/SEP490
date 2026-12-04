@@ -1,28 +1,34 @@
 ---
-title: "SEQ-10 - Current rule evidence and pathway adaptation"
-config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"16px","primaryColor":"#ffffff","primaryTextColor":"#0f1729","primaryBorderColor":"#64748b","secondaryColor":"#fef3eb","tertiaryColor":"#ffffff","lineColor":"#64748b","textColor":"#0f1729","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#64748b","edgeLabelBackground":"#ffffff","titleColor":"#0f1729","noteBkgColor":"#fef3eb","noteTextColor":"#0f1729","noteBorderColor":"#e6650f","actorBkg":"#fef3eb","actorBorder":"#e6650f","actorTextColor":"#0f1729","actorLineColor":"#64748b","signalColor":"#64748b","signalTextColor":"#0f1729","labelBoxBkgColor":"#ffffff","labelBoxBorderColor":"#64748b","labelTextColor":"#0f1729","loopTextColor":"#0f1729","activationBkgColor":"#fef3eb","activationBorderColor":"#e6650f","sequenceNumberColor":"#ffffff","secondaryBorderColor":"#64748b","tertiaryBorderColor":"#64748b","secondaryTextColor":"#0f1729","tertiaryTextColor":"#0f1729"},"sequence":{"actorMargin":40,"width":170,"height":56,"diagramMarginX":24,"diagramMarginY":24,"boxMargin":12,"boxTextMargin":8,"noteMargin":16,"messageMargin":38,"mirrorActors":false,"wrap":true,"wrapPadding":12,"actorFontSize":15,"messageFontSize":14,"noteFontSize":14,"actorFontFamily":"Segoe UI, Arial, sans-serif","messageFontFamily":"Segoe UI, Arial, sans-serif","noteFontFamily":"Segoe UI, Arial, sans-serif"},"themeCSS":".actor-line { stroke-width: 1px; }"}
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"15px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","actorBkg":"#ffffff","actorBorder":"#000000","actorTextColor":"#000000","actorLineColor":"#000000","signalColor":"#000000","signalTextColor":"#000000","labelBoxBkgColor":"#ffffff","labelBoxBorderColor":"#000000","labelTextColor":"#000000","loopTextColor":"#000000","activationBkgColor":"#ffffff","activationBorderColor":"#000000","sequenceNumberColor":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"sequence":{"actorMargin":95,"width":225,"height":54,"diagramMarginX":28,"diagramMarginY":24,"boxMargin":12,"boxTextMargin":8,"noteMargin":16,"messageMargin":46,"mirrorActors":false,"wrap":false,"actorFontSize":14,"messageFontSize":13,"noteFontSize":13},"themeCSS":".actor-line { stroke-width: 1px; stroke: #000000; stroke-dasharray: 4, 4; } .loopLine { stroke-dasharray: none !important; stroke: #000000 !important; stroke-width: 1.2px !important; } .labelBox { fill: #ffffff !important; stroke: #000000 !important; } .activation0, .activation1, .activation2 { fill: #ffffff !important; stroke: #000000 !important; stroke-width: 1.2px !important; } .messageText { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }"}
 ---
 
 sequenceDiagram
-  autonumber
-  participant Attempt as Finalized Skill Assessment
-  participant Outcome as RuleAssessmentOutcomeService
-  participant Evidence as Official evidence and review store
-  participant Pathway as RequirementPathway recalculation
-  participant PG as Revision and work store
-  Attempt->>Outcome: Group results; create required B work before main/veto check
-  alt Main failure or all-wrong prerequisite veto
-    Outcome->>PG: Keep failure and required B work; full retake
-  else Main passes
-    alt Unachieved prerequisite B fails
-      Outcome->>Pathway: Add or reuse B from actual attempt and group
-      Pathway->>PG: Keep passing A pending required B evidence
-    else Previously achieved B fails
-      Outcome->>Evidence: NEED_REVIEW without revoking prior achievement
-    end
-    Outcome->>Evidence: Award only when exact completion and supplements qualify
-    Evidence->>Pathway: Durable accepted evidence event
-    Pathway->>PG: Immutable successor, source event and valid approval basis
-  end
-  Note over Outcome,PG: Later A retake does not complete an already-assigned B learning step
-  Note over Pathway,PG: Parallel old bypass work never gates the new target
+  actor Emp as Employee
+  participant UI as RolePathwayRequest
+  participant Ctrl as :RequirementPathwayController
+  participant Adm as :RequirementPathwayAdmissionService
+  participant Sel as :CurrentRoleSelectionStore
+  participant Cat as :RulePathwayCatalog
+  participant Repo as :RequirementPathwayJpaRepository
+  participant N4J as Neo4j
+  participant PG as PostgreSQL
+
+  Emp->>+UI: 1: Confirm target role & request pathway
+  UI->>+Ctrl: 2: POST /employee/initial-pathway-requests (Idempotency-Key)
+  Ctrl->>+Adm: 3: confirmHttp(key, confirm)
+  Adm->>+Sel: 4: lock(actor)
+  Sel->>+PG: 5: SELECT ... FOR UPDATE role_selection
+  PG-->>-Sel: 6: Selection
+  Sel-->>-Adm: 7: Selection
+  Adm->>+Cat: 8: snapshot(orgId, roleId, levelId)
+  Cat->>+N4J: 9: MATCH (:TargetRole)-[:REQUIRES]->(:MicroSkill)
+  N4J-->>-Cat: 10: Snapshot
+  Cat-->>-Adm: 11: Snapshot
+  Adm->>Adm: 12: Freeze Input & verify planningInputHash
+  Adm->>+Repo: 13: save(PENDING request & idempotency receipt)
+  Repo->>+PG: 14: INSERT initial_pathway_requests & receipts
+  PG-->>-Repo: 15: committed
+  Repo-->>-Adm: 16: Accepted
+  Adm-->>-Ctrl: 17: RequirementPathwayHttpReceipt
+  Ctrl-->>-UI: 18: 202 Accepted (Accepted)
+  UI-->>-Emp: 19: Show pathway generation in progress

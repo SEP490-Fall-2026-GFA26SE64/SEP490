@@ -47,34 +47,34 @@ flowchart TD
   choose --> evidence
   evidence --> need
   skillStart --> skillPolicy
-  need -->|"yes"| baseline
+  need -->|"[yes]"| baseline
   baseline --> finish
   finish --> confirm
-  need -->|"no"| confirm
+  need -->|"[no]"| confirm
   confirm --> bind
   bind --> required
-  required -->|"yes"| admission
-  required -->|"no"| release
-  admission -->|"repair needed"| repair
+  required -->|"[yes]"| admission
+  required -->|"[no]"| release
+  admission -->|"[repair needed]"| repair
   repair --> admission
-  admission -->|"ready"| reviewed
-  reviewed -->|"yes"| option
-  reviewed -->|"no"| review
+  admission -->|"[ready]"| reviewed
+  reviewed -->|"[yes]"| option
+  reviewed -->|"[no]"| review
   review --> option
-  option -->|"module"| learn
+  option -->|"[module]"| learn
   learn --> assess
   assess --> evaluate
-  evaluate -->|"main fail or veto"| assess
-  evaluate -->|"passing main waits for B"| recalc
-  evaluate -->|"completion and prerequisites qualify"| award
-  option -->|"certificate"| cert
+  evaluate -->|"[main fail or veto]"| assess
+  evaluate -->|"[passing main waits for B]"| recalc
+  evaluate -->|"[completion and prerequisites qualify]"| award
+  option -->|"[certificate]"| cert
   cert --> certReview
-  certReview -->|"reject with reason"| cert
-  certReview -->|"approve"| award
+  certReview -->|"[reject with reason]"| cert
+  certReview -->|"[approve]"| award
   award --> recalc
   recalc --> block
-  block -->|"yes"| admission
-  block -->|"no"| release
+  block -->|"[yes]"| admission
+  block -->|"[no]"| release
   release --> done
 
   %% Fixed actor-column layout is exported by render-business-swimlanes.cjs.

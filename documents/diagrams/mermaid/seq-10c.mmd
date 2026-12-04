@@ -1,0 +1,37 @@
+---
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"15px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","actorBkg":"#ffffff","actorBorder":"#000000","actorTextColor":"#000000","actorLineColor":"#000000","signalColor":"#000000","signalTextColor":"#000000","labelBoxBkgColor":"#ffffff","labelBoxBorderColor":"#000000","labelTextColor":"#000000","loopTextColor":"#000000","activationBkgColor":"#ffffff","activationBorderColor":"#000000","sequenceNumberColor":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"sequence":{"actorMargin":95,"width":225,"height":54,"diagramMarginX":28,"diagramMarginY":24,"boxMargin":12,"boxTextMargin":8,"noteMargin":16,"messageMargin":46,"mirrorActors":false,"wrap":false,"actorFontSize":14,"messageFontSize":13,"noteFontSize":13},"themeCSS":".actor-line { stroke-width: 1px; stroke: #000000; stroke-dasharray: 4, 4; } .loopLine { stroke-dasharray: none !important; stroke: #000000 !important; stroke-width: 1.2px !important; } .labelBox { fill: #ffffff !important; stroke: #000000 !important; } .activation0, .activation1, .activation2 { fill: #ffffff !important; stroke: #000000 !important; stroke-width: 1.2px !important; } .messageText { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }"}
+---
+
+sequenceDiagram
+  participant Out as :RuleAssessmentOutcomeService
+  participant Recalc as :RequirementPathwayRecalculationService
+  participant Repo as :RequirementPathwayJpaRepository
+  participant Revis as :RequirementPathwayRevisions
+  participant Plan as :RequirementPathwayPlanningService
+  participant Cat as :RulePathwayCatalog
+  participant N4J as Neo4j
+  participant PG as PostgreSQL
+
+  Out->>+Recalc: 1: assessed(attempt, eventId, groups)
+  Recalc->>+Repo: 2: lock(orgId, requestId)
+  Repo->>+PG: 3: SELECT ... FOR UPDATE initial_pathway_requests
+  PG-->>-Repo: 4: Row
+  Repo-->>-Recalc: 5: Row
+  Recalc->>+Revis: 6: read(row)
+  Revis-->>-Recalc: 7: original Plan
+  Recalc->>Recalc: 8: supplement(requestId, original, parent, attemptId, failed)
+  Recalc->>+Plan: 9: refresh(row, supplementedPlan)
+  Plan->>+Cat: 10: candidates(orgId, skillId, level)
+  Cat->>+N4J: 11: MATCH (:LearningModule)-[:TEACHES]->(:MicroSkill)
+  N4J-->>-Cat: 12: eligible modules
+  Cat-->>-Plan: 13: options
+  Plan-->>-Recalc: 14: next Plan
+  opt next Plan differs from original
+    Recalc->>+Revis: 15: publish(row, next, runId, "ASSESSMENT", eventId, ...)
+    Revis->>+Repo: 16: save successor revision
+    Repo->>+PG: 17: INSERT pathway_revisions & UPDATE request
+    PG-->>-Repo: 18: committed
+    Repo-->>-Revis: 19: saved
+    Revis-->>-Recalc: 20: void
+  end
+  Recalc-->>-Out: 21: void

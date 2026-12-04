@@ -1,0 +1,42 @@
+---
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"15px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","actorBkg":"#ffffff","actorBorder":"#000000","actorTextColor":"#000000","actorLineColor":"#000000","signalColor":"#000000","signalTextColor":"#000000","labelBoxBkgColor":"#ffffff","labelBoxBorderColor":"#000000","labelTextColor":"#000000","loopTextColor":"#000000","activationBkgColor":"#ffffff","activationBorderColor":"#000000","sequenceNumberColor":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"sequence":{"actorMargin":95,"width":225,"height":54,"diagramMarginX":28,"diagramMarginY":24,"boxMargin":12,"boxTextMargin":8,"noteMargin":16,"messageMargin":46,"mirrorActors":false,"wrap":false,"actorFontSize":14,"messageFontSize":13,"noteFontSize":13},"themeCSS":".actor-line { stroke-width: 1px; stroke: #000000; stroke-dasharray: 4, 4; } .loopLine { stroke-dasharray: none !important; stroke: #000000 !important; stroke-width: 1.2px !important; } .labelBox { fill: #ffffff !important; stroke: #000000 !important; } .activation0, .activation1, .activation2 { fill: #ffffff !important; stroke: #000000 !important; stroke-width: 1.2px !important; } .messageText { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }"}
+---
+
+sequenceDiagram
+  actor LD as L&D Manager
+  participant UI as ModuleApprovalReview
+  participant Ctrl as :ModuleAuthoringController
+  participant App as :ModuleAuthoringApplicationService
+  participant Svc as :ModuleAuthoringService
+  participant Port as :JpaModuleAuthoringAdapter
+  participant Graph as :Neo4jModuleCatalogGraph
+  participant PG as PostgreSQL
+  participant N4J as Neo4j
+
+  LD->>+UI: 1: Approve submitted module
+  UI->>+Ctrl: 2: POST /modules/{id}/actions (action=approve)
+  Ctrl->>+App: 3: action(id, expectedVersion, "approve", feedback)
+  App->>+Svc: 4: action(id, expectedVersion, "approve", feedback)
+  Svc->>+Port: 5: lock(orgId, id)
+  Port->>+PG: 6: SELECT ... FOR UPDATE
+  PG-->>-Port: 7: Document (SUBMITTED)
+  Port-->>-Svc: 8: Document
+  Svc->>+Port: 9: save(PUBLISH_PENDING Document)
+  Port->>+PG: 10: UPDATE module_authoring_documents (PUBLISH_PENDING)
+  PG-->>-Port: 11: committed
+  Port-->>-Svc: 12: void
+  Svc->>Svc: 13: publish(id)
+  Svc->>+Port: 14: project(doc, RELEASED, false)
+  Port->>+Graph: 15: project(doc, projection, false)
+  Graph->>+N4J: 16: MERGE (:LearningModule)-[:TEACHES]->(:MicroSkill)
+  N4J-->>-Graph: 17: committed
+  Graph-->>-Port: 18: projected
+  Port-->>-Svc: 19: void
+  Svc->>+Port: 20: save(RELEASED Document)
+  Port->>+PG: 21: UPDATE module_authoring_documents (RELEASED)
+  PG-->>-Port: 22: committed
+  Port-->>-Svc: 23: void
+  Svc-->>-App: 24: Document (RELEASED)
+  App-->>-Ctrl: 25: DocumentResponse
+  Ctrl-->>-UI: 26: 200 OK (RELEASED)
+  UI-->>-LD: 27: Show released module in catalog

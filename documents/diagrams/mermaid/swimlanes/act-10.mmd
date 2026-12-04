@@ -28,9 +28,9 @@ flowchart TD
   EDIT --> SUBMIT
   SUBMIT --> REVIEW
   REVIEW --> DECISION
-  DECISION -->|"Return + reason"| RETURN
+  DECISION -->|"[Return + reason]"| RETURN
   RETURN --> EDIT
-  DECISION -->|"Approve"| PUBLISHED
+  DECISION -->|"[Approve]"| PUBLISHED
   PUBLISHED --> END
 
   %% Fixed actor-column layout is exported by render-business-swimlanes.cjs.

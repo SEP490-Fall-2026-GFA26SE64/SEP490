@@ -1,34 +1,131 @@
 ---
-title: "CLS-05 - Target selection and requirement pathway owners"
-config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"14px","primaryColor":"#ffffff","primaryTextColor":"#0f1729","primaryBorderColor":"#64748b","secondaryColor":"#fef3eb","tertiaryColor":"#ffffff","lineColor":"#64748b","textColor":"#0f1729","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#64748b","edgeLabelBackground":"#ffffff","titleColor":"#0f1729","noteBkgColor":"#fef3eb","noteTextColor":"#0f1729","noteBorderColor":"#e6650f","classText":"#0f1729","secondaryBorderColor":"#64748b","tertiaryBorderColor":"#64748b","secondaryTextColor":"#0f1729","tertiaryTextColor":"#0f1729"},"layout":"dagre","class":{"hideEmptyMembersBox":true,"nodeSpacing":44,"rankSpacing":70,"padding":12,"diagramPadding":24}}
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"14px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","classText":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"layout":"elk","class":{"hideEmptyMembersBox":true,"nodeSpacing":44,"rankSpacing":70,"padding":12,"diagramPadding":24}}
 ---
 
 classDiagram
-  direction TB
-  class CurrentRoleFlowController
-  class RoleBaselineFlow
-  class CurrentRoleCatalog
-  class CurrentRoleSelectionStore
-  class RequirementPathwayAdmissionService
-  class RequirementPathwayGenerationService
-  class RequirementPathwayPlanningService
-  class RequirementPathwayReviewService
-  class RequirementPathwayAccess
-  class RequirementPathwayRecalculationService
-  class RequirementPathwayRevisions
-  class RuleKnowledgeProfileService
-  class CertificateSubmissionService
-  class CertificateReviewService
-  CurrentRoleFlowController --> RoleBaselineFlow
-  RoleBaselineFlow --> CurrentRoleCatalog
-  RoleBaselineFlow --> CurrentRoleSelectionStore
+  direction LR
+  class RequirementPathwayController {
+    -RequirementPathwayAdmissionService admission
+    -RequirementPathwayView view
+    -RequirementPathwayReviewService review
+    -BypassedGapService gaps
+    +overview() ResponseEntity
+    +preview(roleId, levelId) ResponseEntity
+    +confirm(key, body) ResponseEntity
+    +retry(id, key) ResponseEntity
+    +current() ResponseEntity
+    +history(offset, limit) ResponseEntity
+    +queue(offset, limit) ResponseEntity
+    +detail(id) ResponseEntity
+    +saveSelection(id, key, body) ResponseEntity
+    +approve(id, key, body) ResponseEntity
+    +reject(id, key, body) ResponseEntity
+    +bypass(id, key, body) ResponseEntity
+    +refresh(id, key, body) ResponseEntity
+  }
+
+  class RequirementPathwayAdmissionService {
+    -Actors actors
+    -CurrentRoleSelectionStore selections
+    -RulePathwayCatalog catalog
+    -RequirementPathwayJpaRepository rules
+    -RequirementPathwayRevisions revisions
+    +overview() Overview
+    +preview(roleId, levelId) Preview
+    +confirmHttp(key, confirm) RequirementPathwayHttpReceipt
+    +retryHttp(id, key) RequirementPathwayHttpReceipt
+  }
+
+  class RequirementPathwayView {
+    -Actors actors
+    -RequirementPathwayJpaRepository rules
+    -RequirementPathwayRevisions revisions
+    +current() Optional~PathwayView~
+    +own(id) PathwayView
+    +history(offset, limit) List~PathwaySummary~
+  }
+
+  class RequirementPathwayReviewService {
+    -Actors actors
+    -ReviewAssignments assignments
+    -RequirementPathwayJpaRepository rules
+    -RequirementPathwayRevisions revisions
+    -RequirementPathwayValidationService validation
+    -RequirementPathwayPlanningService planning
+    +queue(offset, limit) List~Summary~
+    +detail(id) Detail
+    +saveSelectionHttp(id, key, sel) RequirementPathwayHttpReceipt
+    +approveHttp(id, key, exp) RequirementPathwayHttpReceipt
+    +rejectHttp(id, key, rej) RequirementPathwayHttpReceipt
+    +bypassHttp(id, key, bypass) RequirementPathwayHttpReceipt
+    +refreshHttp(id, key, exp) RequirementPathwayHttpReceipt
+  }
+
+  class RequirementPathwayGenerationService {
+    -RequirementPathwayJpaRepository rules
+    -RequirementPathwayPlanningService planning
+    -RequirementPathwayRevisions revisions
+    +generate(requestId) void
+  }
+
+  class RequirementPathwayPlanningService {
+    -RulePathwayCatalog catalog
+    +plan(input) Plan
+    +refresh(row, plan) Plan
+  }
+
+  class RequirementPathwayRecalculationService {
+    -RequirementPathwayJpaRepository rules
+    -RequirementPathwayRevisions revisions
+    -RequirementPathwayPlanningService planning
+    -RequirementPathwayReviewService review
+    +assessed(attempt, event, groups) void
+    +supplement(request, original, parent, attemptId, failed) Plan$
+  }
+
+  class RequirementPathwayRevisions {
+    -RequirementPathwayJpaRepository rules
+    -ObjectMapper json
+    +read(row) Plan
+    +publish(row, plan, runId, source, event, basis, status, reason) void
+  }
+
+  class RequirementPathwayJpaRepository {
+    <<interface>>
+    +lock(orgId, id) Optional~Row~
+    +assigned(orgId, ids, offset, limit) List~Row~
+    +sourceApplied(orgId, learnerId, reqId, event) boolean
+  }
+
+  class RulePathwayCatalog {
+    <<interface>>
+    +snapshot(orgId, roleId, levelId) Snapshot
+    +candidates(orgId, skillId, level) List~Option~
+  }
+
+  class CurrentRoleSelectionStore {
+    <<interface>>
+    +current(actor) Optional~Selection~
+    +lock(actor) Optional~Selection~
+  }
+
+  RequirementPathwayController --> RequirementPathwayAdmissionService
+  RequirementPathwayController --> RequirementPathwayView
+  RequirementPathwayController --> RequirementPathwayReviewService
   RequirementPathwayAdmissionService --> CurrentRoleSelectionStore
+  RequirementPathwayAdmissionService --> RulePathwayCatalog
+  RequirementPathwayAdmissionService --> RequirementPathwayJpaRepository
+  RequirementPathwayAdmissionService --> RequirementPathwayRevisions
   RequirementPathwayGenerationService --> RequirementPathwayPlanningService
   RequirementPathwayGenerationService --> RequirementPathwayRevisions
+  RequirementPathwayReviewService --> RequirementPathwayPlanningService
   RequirementPathwayReviewService --> RequirementPathwayRevisions
+  RequirementPathwayReviewService --> RequirementPathwayJpaRepository
+  RequirementPathwayRecalculationService --> RequirementPathwayPlanningService
+  RequirementPathwayRecalculationService --> RequirementPathwayReviewService
   RequirementPathwayRecalculationService --> RequirementPathwayRevisions
-  class ReviewAssignments
-  RequirementPathwayAccess --> ReviewAssignments : validates approval basis
-  RuleKnowledgeProfileService ..> RequirementPathwayAdmissionService : diagnostic and evidence inputs
-  CertificateSubmissionService --> RequirementPathwayAccess
-  CertificateReviewService ..> RequirementPathwayRecalculationService : accepted evidence event
+  RequirementPathwayRecalculationService --> RequirementPathwayJpaRepository
+  RequirementPathwayPlanningService --> RulePathwayCatalog
+  RequirementPathwayRevisions --> RequirementPathwayJpaRepository
+  RequirementPathwayView --> RequirementPathwayJpaRepository
+  RequirementPathwayView --> RequirementPathwayRevisions

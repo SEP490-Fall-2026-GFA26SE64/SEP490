@@ -10,6 +10,7 @@ sequenceDiagram
   participant Svc as :TargetRoleService
   participant Repo as :Neo4jTargetRoleRepository
   participant Graph as :Neo4jClient
+  participant DB as Neo4j
 
   LD->>+UI: 1: Create Target Role & assign Expert
   UI->>+Ctrl: 2: POST /target-roles (CreateTargetRoleRequest)
@@ -19,15 +20,19 @@ sequenceDiagram
   end
   App->>+Svc: 5: createTargetRole(command)
   Svc->>+Repo: 6: existsByCodeAndVersion(orgId, code, ver)
-  Repo-->>-Svc: 7: false
-  Svc->>Svc: 8: TargetRole.createNew(command)
-  Svc->>+Repo: 9: save(targetRole)
-  Repo->>+Graph: 10: MERGE (:TargetRole), levels, [:HAS_ROLE]
-  Graph-->>-Repo: 11: persisted
-  Repo-->>-Svc: 12: TargetRole
-  Svc-->>-App: 13: TargetRole
-  App-->>-Ctrl: 14: TargetRoleResponse
-  Ctrl->>+App: 15: markCreatedByRole(orgId, roleId, role)
-  App-->>-Ctrl: 16: void
-  Ctrl-->>-UI: 17: 201 Created (TargetRoleResponse)
-  UI-->>-LD: 18: Show created Target Role
+  Repo->>+DB: 7: MATCH (:TargetRole) count
+  DB-->>-Repo: 8: false
+  Repo-->>-Svc: 9: false
+  Svc->>Svc: 10: TargetRole.createNew(command)
+  Svc->>+Repo: 11: save(targetRole)
+  Repo->>+Graph: 12: MERGE (:TargetRole), levels, [:HAS_ROLE]
+  Graph->>+DB: 13: Execute Cypher write
+  DB-->>-Graph: 14: committed
+  Graph-->>-Repo: 15: persisted
+  Repo-->>-Svc: 16: TargetRole
+  Svc-->>-App: 17: TargetRole
+  App-->>-Ctrl: 18: TargetRoleResponse
+  Ctrl->>+App: 19: markCreatedByRole(orgId, roleId, role)
+  App-->>-Ctrl: 20: void
+  Ctrl-->>-UI: 21: 201 Created (TargetRoleResponse)
+  UI-->>-LD: 22: Show created Target Role
