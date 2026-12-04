@@ -446,30 +446,49 @@ function mermaidSource(title, flow) {
 
 function svgSource(title, flow, geometry) {
   const { width, height, margin, laneWidth } = geometry;
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc"><title id="title">${escape(title)}</title><desc id="desc">Actor-column swimlane activity diagram. All original steps, branches and return edges are retained. Line crossings do not indicate junctions.</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial, sans-serif"><text x="${width / 2}" y="30" text-anchor="middle" font-size="20" fill="#0f1729">${escape(title)}</text>`;
+  const monochrome = flow.id === 'act-03';
+  const laneStroke = monochrome ? '#000000' : '#cbd5e1';
+  const laneHeaderFill = monochrome ? '#ffffff' : '#fef3eb';
+  const textMain = monochrome ? '#000000' : '#0f1729';
+  const edgeStroke = monochrome ? '#000000' : '#64748b';
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc"><title id="title">${escape(title)}</title><desc id="desc">Actor-column swimlane activity diagram. All original steps, branches and return edges are retained. Line crossings do not indicate junctions.</desc><rect width="100%" height="100%" fill="white"/><g font-family="Arial, sans-serif">${monochrome ? '' : `<text x="${width / 2}" y="30" text-anchor="middle" font-size="20" fill="${textMain}">${escape(title)}</text>`}`;
   for (let i = 0; i < flow.actors.length; i++) {
     const x = margin + i * laneWidth;
-    svg += `<g data-lane="${escape(flow.actors[i])}"><rect x="${x}" y="58" width="${laneWidth}" height="${height - 115}" fill="white" stroke="#cbd5e1" stroke-width="1"/><rect x="${x}" y="58" width="${laneWidth}" height="52" fill="#fef3eb" stroke="#cbd5e1" stroke-width="1"/><text class="lane-header" x="${x + laneWidth / 2}" y="91" text-anchor="middle" font-size="19" font-weight="700" fill="#0f1729">${escape(flow.actors[i])}</text></g>`;
+    svg += `<g data-lane="${escape(flow.actors[i])}"><rect x="${x}" y="58" width="${laneWidth}" height="${height - 115}" fill="white" stroke="${laneStroke}" stroke-width="1"/><rect x="${x}" y="58" width="${laneWidth}" height="52" fill="${laneHeaderFill}" stroke="${laneStroke}" stroke-width="1"/><text class="lane-header" x="${x + laneWidth / 2}" y="91" text-anchor="middle" font-size="19" font-weight="700" fill="${textMain}">${escape(flow.actors[i])}</text></g>`;
   }
   for (const node of flow.nodes) {
     const x = node.x - node.w / 2, y = node.y - node.h / 2;
-    const fill = node.kind === 'terminal' ? '#c24a0a' : node.kind === 'decision' ? '#fef3eb' : node.original === 'PUBLISHED' ? '#f0fdf4' : '#ffffff';
-    const stroke = node.kind === 'terminal' ? '#c24a0a' : node.kind === 'decision' ? '#e6650f' : node.original === 'PUBLISHED' ? '#16a34a' : '#64748b';
+    const isEnd = node.kind === 'terminal' && plain(node.label) === 'End';
+    const fill = monochrome
+      ? (node.kind === 'terminal' ? (isEnd ? '#ffffff' : '#000000') : '#ffffff')
+      : (node.kind === 'terminal' ? '#c24a0a' : node.kind === 'decision' ? '#fef3eb' : node.original === 'PUBLISHED' ? '#f0fdf4' : '#ffffff');
+    const stroke = monochrome
+      ? '#000000'
+      : (node.kind === 'terminal' ? '#c24a0a' : node.kind === 'decision' ? '#e6650f' : node.original === 'PUBLISHED' ? '#16a34a' : '#64748b');
     svg += `<g class="node" data-node="${node.id}" data-original="${node.original}" data-actor="${escape(node.actor)}" data-kind="${node.kind}">`;
-    if (node.kind === 'terminal') svg += `<circle cx="${node.x}" cy="${node.y}" r="${node.w / 2}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
-    else if (node.kind === 'decision') svg += `<polygon points="${node.x},${y} ${x + node.w},${node.y} ${node.x},${y + node.h} ${x},${node.y}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
+    if (node.kind === 'terminal') {
+      if (monochrome && isEnd) {
+        const rOuter = node.w / 2;
+        const rInner = Math.round(rOuter * 0.62);
+        svg += `<circle cx="${node.x}" cy="${node.y}" r="${rOuter}" fill="#ffffff" stroke="#000000" stroke-width="2"/><circle cx="${node.x}" cy="${node.y}" r="${rInner}" fill="#000000"/>`;
+      } else {
+        svg += `<circle cx="${node.x}" cy="${node.y}" r="${node.w / 2}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
+      }
+    } else if (node.kind === 'decision') svg += `<polygon points="${node.x},${y} ${x + node.w},${node.y} ${node.x},${y + node.h} ${x},${node.y}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
     else svg += `<rect x="${x}" y="${y}" width="${node.w}" height="${node.h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
     const first = node.y - (node.lines.length - 1) * 10 + 5;
-    node.lines.forEach((line, i) => { svg += `<text x="${node.x}" y="${first + i * 20}" text-anchor="middle" font-size="15.5" fill="${node.kind === 'terminal' ? '#ffffff' : '#0f1729'}">${escape(line)}</text>`; });
+    if (!(monochrome && node.kind === 'terminal')) {
+      node.lines.forEach((line, i) => { svg += `<text x="${node.x}" y="${first + i * 20}" text-anchor="middle" font-size="15.5" fill="${node.kind === 'terminal' ? '#ffffff' : textMain}">${escape(line)}</text>`; });
+    }
     svg += '</g>';
   }
   for (const edge of flow.edges) {
     const d = edge.points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
-    svg += `<path d="${d}" fill="none" stroke="white" stroke-width="4"/><path data-edge="${escape(edgeKey(edge))}" d="${d}" fill="none" stroke="#64748b" stroke-width="1.3"/><polygon data-arrowhead="${escape(edgeKey(edge))}" points="${edge.head.map(p => p.join(',')).join(' ')}" fill="#64748b"/>`;
+    svg += `<path d="${d}" fill="none" stroke="white" stroke-width="4"/><path data-edge="${escape(edgeKey(edge))}" d="${d}" fill="none" stroke="${edgeStroke}" stroke-width="1.3"/><polygon data-arrowhead="${escape(edgeKey(edge))}" points="${edge.head.map(p => p.join(',')).join(' ')}" fill="${edgeStroke}"/>`;
   }
   for (const edge of flow.edges.filter(e => e.label)) {
     const [x, y] = edge.labelAt;
-    svg += `<text class="edge-label" x="${x}" y="${y}" text-anchor="middle" font-size="13" fill="#334155" style="paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round">${escape(edge.label)}</text>`;
+    svg += `<text class="edge-label" x="${x}" y="${y}" text-anchor="middle" font-size="13" fill="${monochrome ? '#000000' : '#334155'}" style="paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round">${escape(edge.label)}</text>`;
   }
   svg += `<text x="${margin}" y="${height - 27}" font-size="13" fill="#64748b">Each column is one actor. Crossings are not junctions; return arrows retain the original flow.</text>`;
   if (flow.nodes.some(n => n.id !== n.original)) svg += `<text x="${margin}" y="${height - 8}" font-size="13" fill="#64748b">Repeated steps in different actor columns are alternatives, not additional required actions.</text>`;

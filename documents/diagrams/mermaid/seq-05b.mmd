@@ -1,0 +1,34 @@
+---
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"15px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","actorBkg":"#ffffff","actorBorder":"#000000","actorTextColor":"#000000","actorLineColor":"#000000","signalColor":"#000000","signalTextColor":"#000000","labelBoxBkgColor":"#ffffff","labelBoxBorderColor":"#000000","labelTextColor":"#000000","loopTextColor":"#000000","activationBkgColor":"#ffffff","activationBorderColor":"#000000","sequenceNumberColor":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"sequence":{"actorMargin":95,"width":225,"height":54,"diagramMarginX":28,"diagramMarginY":24,"boxMargin":12,"boxTextMargin":8,"noteMargin":16,"messageMargin":46,"mirrorActors":false,"wrap":false,"actorFontSize":14,"messageFontSize":13,"noteFontSize":13},"themeCSS":".actor-line { stroke-width: 1px; stroke: #000000; stroke-dasharray: 4, 4; } .loopLine { stroke-dasharray: none !important; stroke: #000000 !important; stroke-width: 1.2px !important; } .labelBox { fill: #ffffff !important; stroke: #000000 !important; } .activation0, .activation1, .activation2 { fill: #ffffff !important; stroke: #000000 !important; stroke-width: 1.2px !important; } .messageText { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }"}
+---
+
+sequenceDiagram
+  actor Expert as Domain Expert
+  participant UI as ExpertAssignedRolesPage
+  participant Ctrl as :OrganizationTargetRoleController
+  participant App as :OrganizationTargetRoleApplicationService
+  participant Svc as :TargetRoleService
+  participant Repo as :Neo4jTargetRoleRepository
+  participant Graph as :Neo4jClient
+
+  Expert->>+UI: 1: Configure levels & click Submit
+  UI->>+Ctrl: 2: PUT /target-roles/{roleId} (SUBMITTED)
+  Ctrl->>+App: 3: getTargetRole(orgId, roleId)
+  App-->>-Ctrl: 4: existingRole
+  Ctrl->>Ctrl: 5: verifyAssignedExpert(userId)
+  Ctrl->>+App: 6: updateTargetRole(orgId, roleId, req)
+  opt competencyIds is empty
+    App->>App: 7: deriveCompetencyIds(levelCompetencies)
+  end
+  App->>+Svc: 8: updateTargetRole(command)
+  Svc->>+Repo: 9: findById(orgId, targetRoleId)
+  Repo-->>-Svc: 10: TargetRole
+  Svc->>Svc: 11: TargetRole.updateDetails(command)
+  Svc->>+Repo: 12: save(updatedRole)
+  Repo->>+Graph: 13: syncLevels(), syncCompetencies(), syncSkills()
+  Graph-->>-Repo: 14: persisted
+  Repo-->>-Svc: 15: TargetRole
+  Svc-->>-App: 16: Optional<TargetRole>
+  App-->>-Ctrl: 17: TargetRoleResponse
+  Ctrl-->>-UI: 18: 200 OK (TargetRoleResponse)
+  UI-->>-Expert: 19: Display SUBMITTED status

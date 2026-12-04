@@ -1,10 +1,29 @@
 ---
-title: "CLS-01 - Current registration and workspace identity"
-config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"14px","primaryColor":"#ffffff","primaryTextColor":"#0f1729","primaryBorderColor":"#64748b","secondaryColor":"#fef3eb","tertiaryColor":"#ffffff","lineColor":"#64748b","textColor":"#0f1729","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#64748b","edgeLabelBackground":"#ffffff","titleColor":"#0f1729","noteBkgColor":"#fef3eb","noteTextColor":"#0f1729","noteBorderColor":"#e6650f","classText":"#0f1729","secondaryBorderColor":"#64748b","tertiaryBorderColor":"#64748b","secondaryTextColor":"#0f1729","tertiaryTextColor":"#0f1729"},"layout":"elk","class":{"hideEmptyMembersBox":true,"nodeSpacing":44,"rankSpacing":70,"padding":12,"diagramPadding":24}}
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"14px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","classText":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"layout":"elk","class":{"hideEmptyMembersBox":true,"nodeSpacing":44,"rankSpacing":70,"padding":12,"diagramPadding":24}}
 ---
 classDiagram
   direction LR
-  class SDD_CLS_01_RegistrationController["RegistrationController"]
+  class SDD_CLS_01_RegistrationController["RegistrationController"] {
+    -RegistrationApplicationService registration
+    +current(request) ViewResponse
+    +register(input, request) ViewResponse
+    +validateOrganizationStructure(input) OrganizationStructureView
+    +signIn(input, request) ViewResponse
+    +verifyEmail(input, request) ViewResponse
+    +enrollment(request) EnrollmentResponse
+    +confirmEnrollment(input, request) CompletionResponse
+  }
+  class SDD_CLS_01_RegistrationApplicationService["RegistrationApplicationService"] {
+    -RegistrationUseCase registration
+    -ModelMapper mapper
+    +current(request) ViewResponse
+    +register(input, request) ViewResponse
+    +previewOrganizationStructure(input) OrganizationStructureView
+    +signIn(input, request) ViewResponse
+    +verifyEmail(input, request) ViewResponse
+    +prepareEnrollment(request) EnrollmentResponse
+    +confirmEnrollment(input, request) CompletionResponse
+  }
   class SDD_CLS_01_RegistrationUseCase["RegistrationUseCase"]
   <<interface>> SDD_CLS_01_RegistrationUseCase
   class SDD_CLS_01_RegistrationService["RegistrationService"] {
@@ -12,10 +31,17 @@ classDiagram
     -RegistrationSecrets secrets
     -RegistrationDelivery delivery
     -Clock clock
-    +register(fields, password, address) RegistrationActor
+    -AuthenticationAttemptGuard attempts
+    -IntegrationPolicy policy
+    +register(fields, password, address, organizationStructure) RegistrationActor
     +signIn(email, password, address) RegistrationActor
     +current(actor) View
+    +resend(actor, address)
     +verifyEmail(actor, code, address) RegistrationActor
+    +prepareEnrollment(actor, existingEncryptedSecret) Enrollment
+    +confirmEnrollment(actor, encryptedSecret, code, address) Completion
+    +verifyTotp(actor, code, address) RegistrationActor
+    +recover(actor, recoveryCode, address) RegistrationActor
   }
   class SDD_CLS_01_RegistrationFields["RegistrationFields"] {
     +String organizationName
@@ -24,6 +50,8 @@ classDiagram
     +String headcount
     +String adminName
     +String adminEmail
+    +String country
+    +String adminPhone
     +validatePassword(password)
   }
   class SDD_CLS_01_RegistrationStore["RegistrationStore"]
@@ -38,6 +66,11 @@ classDiagram
   class SDD_CLS_01_WorkspaceAuthenticationService["WorkspaceAuthenticationService"] {
     -WorkspaceIdentityStore identities
     -RegistrationStore security
+    -RegistrationSecrets secrets
+    -RegistrationUseCase registration
+    -Clock clock
+    -AuthenticationAttemptGuard attempts
+    -IntegrationPolicy policy
     +signIn(email, password, address) WorkspacePrincipal
     +current(principal) Identity
     +verifyTotp(principal, code, address) WorkspacePrincipal
@@ -48,8 +81,11 @@ classDiagram
     +UUID accountId
     +Scope scope
     +boolean mfaVerified
+    +long authVersion
+    +Instant issuedAt
   }
-  SDD_CLS_01_RegistrationController --> SDD_CLS_01_RegistrationUseCase
+  SDD_CLS_01_RegistrationController --> SDD_CLS_01_RegistrationApplicationService
+  SDD_CLS_01_RegistrationApplicationService --> SDD_CLS_01_RegistrationUseCase
   SDD_CLS_01_RegistrationService ..|> SDD_CLS_01_RegistrationUseCase
   SDD_CLS_01_RegistrationService --> SDD_CLS_01_RegistrationFields
   SDD_CLS_01_RegistrationService --> SDD_CLS_01_RegistrationStore
@@ -60,4 +96,5 @@ classDiagram
   SDD_CLS_01_WorkspaceAuthenticationService --> SDD_CLS_01_WorkspaceIdentityStore
   SDD_CLS_01_WorkspaceAuthenticationService --> SDD_CLS_01_RegistrationStore
   SDD_CLS_01_WorkspaceAuthenticationService --> SDD_CLS_01_RegistrationSecrets
+  SDD_CLS_01_WorkspaceAuthenticationService --> SDD_CLS_01_RegistrationUseCase
   SDD_CLS_01_WorkspaceAuthenticationService --> SDD_CLS_01_WorkspacePrincipal

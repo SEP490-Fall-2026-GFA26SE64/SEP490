@@ -1,5 +1,4 @@
 ---
-title: "Target Role Class Diagram"
 config:
   layout: elk
   theme: base
@@ -14,6 +13,7 @@ classDiagram
     +createTargetRole()
     +listTargetRoles()
     +getTargetRole()
+    +getActiveLearnerCount()
     +updateTargetRole()
     +deleteTargetRole()
   }
@@ -23,6 +23,7 @@ classDiagram
     +getTargetRole()
     +updateTargetRole()
     +deleteTargetRole()
+    +countActiveLearners()
     +markCreatedByRole()
     +filterVisibleRoles()
   }
@@ -48,19 +49,30 @@ classDiagram
     +deleteTargetRole()
   }
   class TargetRole {
+    -id
     -organizationId
+    -code
+    -name
     -familyCode
     -assignedExpertId
+    -description
+    -responsibilities
     -status
     -isStaffingEnabled
     -version
     -skillTargets
     -levels
     -levelCompetencies
+    -competencyIds
     -levelDurations
     -rejectionReason
     +createNew()
     +updateDetails()
+    +stage()
+    +markSent()
+    +reject()
+    +publish()
+    +unpublish()
   }
   class TargetRoleRepository {
     <<interface>>
@@ -71,7 +83,10 @@ classDiagram
     +deleteById()
   }
   class Neo4jTargetRoleRepository {
+    +existsByOrganizationIdAndCodeAndVersion()
+    +findByOrganizationId()
     +findById()
+    +findByCode()
     +save()
     +deleteById()
     -syncLevels()
@@ -92,11 +107,16 @@ classDiagram
     +mergeRequiredSkills()
   }
   class Neo4jClient
+  class EmployeeRoleSelectionJpaRepository {
+    <<interface>>
+    +countActiveLearnersForRole()
+  }
   OrganizationTargetRoleController --> OrganizationTargetRoleApplicationService
   OrganizationTargetRoleApplicationService --> CreateTargetRoleUseCase
   OrganizationTargetRoleApplicationService --> ViewTargetRolesUseCase
   OrganizationTargetRoleApplicationService --> ManageTargetRoleUseCase
   OrganizationTargetRoleApplicationService --> TargetRoleNodeRepository
+  OrganizationTargetRoleApplicationService --> EmployeeRoleSelectionJpaRepository
   TargetRoleService ..|> CreateTargetRoleUseCase
   TargetRoleService ..|> ViewTargetRolesUseCase
   TargetRoleService ..|> ManageTargetRoleUseCase
