@@ -41,6 +41,9 @@ import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.ListableBeanFactory;
+import org.springframework.beans.factory.BeanFactory;
+import org.springframework.beans.factory.BeanFactoryAware;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -61,7 +64,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 @Component
 @Profile("workspace-baseline & local & !prod")
 @Order(Ordered.LOWEST_PRECEDENCE)
-public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
+public class DemoOrganizationsSeedBootstrap implements ApplicationRunner, BeanFactoryAware {
     private static final Logger log = LoggerFactory.getLogger(DemoOrganizationsSeedBootstrap.class);
 
     public static final UUID DETAILED_ORG_ID = DemoOrganizationsSeedData.organizationId(1);
@@ -75,11 +78,10 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
     enum Scenario { NONE, TARGET_ONLY, BASELINE_RUNNING, AWAITING_REVIEW, REJECTED, EXPERT_BLOCKED, IN_PROGRESS, AT_RISK, OVERDUE,
         COMPLETED_ON_TIME, COMPLETED_LATE }
 
-    private static final Scenario[] DETAILED_CYCLE = Scenario.values();
     private static final Scenario[] LIGHT_CYCLE = {Scenario.IN_PROGRESS, Scenario.TARGET_ONLY, Scenario.AWAITING_REVIEW,
             Scenario.COMPLETED_ON_TIME, Scenario.NONE, Scenario.BASELINE_RUNNING, Scenario.OVERDUE};
 
-    private record Person(UUID id, String fullName, String email, String role, boolean active, Dept dept, Job job,
+    record Person(UUID id, String fullName, String email, String role, boolean active, Dept dept, Job job,
                           DemoOrganizationsSeedData.Role target, int level, Scenario scenario, Instant joinedAt) {}
 
     private final JdbcTemplate jdbc;
@@ -87,6 +89,9 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
     private final ObjectMapper json;
     private final RegistrationSecrets secrets;
     private final ObjectProvider<Neo4jCypher> graphProvider;
+    private ListableBeanFactory beans;
+    @Value("${workspace.lotus-seed.replace-legacy:false}")
+    private boolean replaceLegacyLotus;
     private final boolean enabled;
 
     public DemoOrganizationsSeedBootstrap(JdbcTemplate jdbc, ObjectMapper json, RegistrationSecrets secrets,
@@ -97,6 +102,10 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
         this.secrets = secrets;
         this.graphProvider = graphProvider;
         this.enabled = enabled;
+    }
+
+    @Override public void setBeanFactory(BeanFactory beanFactory) {
+        beans = (ListableBeanFactory) beanFactory;
     }
 
     /** TechNova plus every seeded demo organization; the demo reset keeps exactly these tenants. */
@@ -116,6 +125,13 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
         for (Org org : DemoOrganizationsSeedData.ORGANIZATIONS) {
             try {
                 var people = people(org, now);
+                if (org.detailed()) {
+                    if (beans != null && beans.getBeanProvider(com.adaptlearngraph.services.RequirementPathwayGenerationService.class).getIfAvailable() != null
+                            && newLotusOrPending(org, people, passwordHash, now))
+                        new LotusLearningSeed(beans, jdbc, json, graphProvider.getObject()).apply(org, people);
+                    seeded++;
+                    continue;
+                }
                 transactions.executeWithoutResult(status -> seedPostgres(org, people, passwordHash, now));
                 seedGraph(org, people, now);
                 seeded++;
@@ -125,6 +141,29 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
         }
         log.info("Demo organizations seeded: {}/{} (detailed: admin@lotus-digital.example.com / {})", seeded,
                 DemoOrganizationsSeedData.ORGANIZATIONS.size(), DEFAULT_PASSWORD);
+    }
+
+    private boolean newLotusOrPending(Org org, List<Person> people, String passwordHash, Instant now) {
+        return Boolean.TRUE.equals(transactions.execute(status -> {
+            jdbc.execute("SELECT pg_advisory_xact_lock(hashtext('lotus-learning-seed-v1'))");
+            var releases = jdbc.queryForList("SELECT completed,replaces_legacy FROM platform.lotus_seed_release WHERE organization_id=?",
+                    org.id());
+            if (!releases.isEmpty()) {
+                var release = releases.getFirst();
+                return Boolean.FALSE.equals(release.get("completed"))
+                        && (replaceLegacyLotus || Boolean.FALSE.equals(release.get("replaces_legacy")));
+            }
+            var current = jdbc.queryForList("SELECT code FROM platform.organization WHERE organization_id=?", String.class, org.id());
+            boolean replacing = !current.isEmpty();
+            if (replacing && !replaceLegacyLotus) return false;
+            if (replacing && !"SEED-LOTUS".equals(current.getFirst())) throw new IllegalStateException("Unexpected Lotus tenant code");
+            if (!replacing) {
+                seedPostgres(org, people, passwordHash, now);
+                update("UPDATE platform.organization_workspace SET setup_state='PROVISIONING',ready_at=NULL WHERE organization_id=?", org.id());
+            }
+            update("INSERT INTO platform.lotus_seed_release(organization_id, version, replaces_legacy) VALUES (?,1,?)", org.id(), replacing);
+            return true;
+        }));
     }
 
     // ---------------------------------------------------------------- people
@@ -140,13 +179,13 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
         var jobs = new ArrayList<Map.Entry<Dept, Job>>();
         org.departments().forEach(dept -> dept.jobs().forEach(job -> jobs.add(Map.entry(dept, job))));
         int inactive = org.detailed() ? 3 : (org.employees() >= 10 ? 1 : 0);
-        Scenario[] cycle = org.detailed() ? DETAILED_CYCLE : LIGHT_CYCLE;
+        Scenario[] cycle = LIGHT_CYCLE;
         for (int k = 0; k < org.employees(); k++) {
             var slot = jobs.get(k % jobs.size());
             var job = slot.getValue();
             var target = job.roles().get((k / jobs.size()) % job.roles().size());
             boolean active = k < org.employees() - inactive;
-            Scenario scenario = active ? cycle[k % cycle.length] : Scenario.NONE;
+            Scenario scenario = active && !org.detailed() ? cycle[k % cycle.length] : Scenario.NONE;
             String[] n = DemoOrganizationsSeedData.name(org.number(), 10 + k);
             people.add(new Person(id("account", org.id(), "employee", k), full(n), email(n, org.domain(), used), "EMPLOYEE", active,
                     slot.getKey(), job, target, k % 3, scenario, founded.plus(5 + (long) k * 3, ChronoUnit.DAYS)));
@@ -209,6 +248,7 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
         seedReferences(org);
         for (Person p : people) seedMembership(org, p);
         seedInvitations(org, admin, now);
+        if (org.detailed()) return;
         UUID baselinePolicy = policy(orgId, "BASELINE", admin, manager, founded);
         UUID skillPolicy = policy(orgId, "SKILL_ASSESSMENT", admin, manager, founded);
         UUID expert = people.stream().filter(p -> p.role().equals("DOMAIN_EXPERT")).findFirst().orElse(manager).id();
@@ -273,7 +313,7 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
                 // Admin-owned employment placement uses the existing "Name || TR:id::code::name::level" reference encoding.
                 DemoOrganizationsSeedData.Role placement = job.roles().get(0);
                 String name = job.name() + " || TR:" + Neo4jWorkspaceCatalogWriter.importedId(orgId, "TargetRole", placement.code())
-                        + "::" + placement.code() + "::" + placement.name() + "::";
+                        + "::" + placement.code() + "::" + placement.name() + "::" + (org.detailed() ? LEVEL_NAMES[0] : "");
                 update("""
                         INSERT INTO platform.job_position_department_reference(job_position_reference_id, job_position_id, organization_id,
                             department_id, name, active) VALUES (?,?,?,?,?,true)
@@ -285,7 +325,9 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
 
     private void seedMembership(Org org, Person p) {
         UUID membership = UUID.nameUUIDFromBytes(("membership:" + p.id()).getBytes(StandardCharsets.UTF_8));
-        UUID dept = p.dept() == null ? null : deptId(org, p.dept());
+        UUID dept = p.dept() == null
+                ? (org.detailed() && p.role().equals("LD_MANAGER") ? deptId(org, org.departments().getFirst()) : null)
+                : deptId(org, p.dept());
         UUID job = p.job() == null ? null : jobId(org, p.job());
         update("""
                 INSERT INTO platform.organization_membership(membership_id, account_id, organization_id, active, department_id,
@@ -695,7 +737,7 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner {
         return instant.atZone(ZoneOffset.UTC).plusMonths(months).toInstant();
     }
 
-    private static UUID id(String kind, Object... parts) {
+    static UUID id(String kind, Object... parts) {
         var key = new StringBuilder("demo-seed:").append(kind);
         for (Object part : parts) key.append(':').append(part);
         return UUID.nameUUIDFromBytes(key.toString().getBytes(StandardCharsets.UTF_8));

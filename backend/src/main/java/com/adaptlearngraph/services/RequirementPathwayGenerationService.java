@@ -23,21 +23,29 @@ public final class RequirementPathwayGenerationService {
         this.data=data;this.rules=rules;this.admission=admission;this.revisions=revisions;this.selections=selections;this.clock=clock;this.tx=tx;this.settings=settings;
     }
     public void runOne() {
+        generate(() -> rules.next().map(owner -> rules.own(owner.getOrganizationId(),owner.getLearnerId(),owner.getRequestId()).orElseThrow()));
+    }
+    /** A trusted caller can finish its own pending request without processing the shared queue. */
+    public void generateSubmitted(RoleBaselineFlow.Actor owner, UUID request) {
+        generate(() -> rules.lock(owner.organizationId(), request)
+                .filter(row -> owner.learnerId().equals(row.getLearnerId()) && "PENDING".equals(row.getGenerationStatus())
+                        && row.getArchivedAt()==null && row.getCurrentRevision()==null));
+    }
+    private void generate(java.util.function.Supplier<Optional<RequirementPathwayJpaRepository.Row>> next) {
         var claim=tx.execute(status->{
-            var next=rules.next();if(next.isEmpty())return Optional.<Claim>empty();var owner=next.get();
-            var row=rules.own(owner.getOrganizationId(),owner.getLearnerId(),owner.getRequestId()).orElseThrow();
+            var pending=next.get();if(pending.isEmpty())return Optional.<Claim>empty();var row=pending.get();
             // Counter is read while the queue row is locked; terminal exhaustion remains bound for repair.
-            int attempts=countAttempts(owner.getOrganizationId(),owner.getLearnerId(),owner.getRequestId());
-            if(rules.automaticAttempts(owner.getOrganizationId(),owner.getLearnerId(),owner.getRequestId()).orElseThrow()>=settings.maximumAttempts()) {
-                data.requests().block(owner.getOrganizationId(),owner.getLearnerId(),owner.getRequestId());
-                data.runs().insert(new InitialPathwayRunEntity(UUID.randomUUID(),owner.getRequestId(),UUID.randomUUID(),RequirementPathwayAdmissionService.VERSION,"BLOCKED","[\"RETRY_EXHAUSTED\"]",clock.clock()));
+            int attempts=countAttempts(row.getOrganizationId(),row.getLearnerId(),row.getRequestId());
+            if(rules.automaticAttempts(row.getOrganizationId(),row.getLearnerId(),row.getRequestId()).orElseThrow()>=settings.maximumAttempts()) {
+                data.requests().block(row.getOrganizationId(),row.getLearnerId(),row.getRequestId());
+                data.runs().insert(new InitialPathwayRunEntity(UUID.randomUUID(),row.getRequestId(),UUID.randomUUID(),RequirementPathwayAdmissionService.VERSION,"BLOCKED","[\"RETRY_EXHAUSTED\"]",clock.clock()));
                 revisions.event(row,attempts,"RULE_PATHWAY_BLOCKED",null,Map.of("reason","RETRY_EXHAUSTED","generationAttempt",attempts));
                 return Optional.<Claim>empty();
             }
             UUID token=UUID.randomUUID();
-            if(data.requests().startGeneration(owner.getOrganizationId(),owner.getLearnerId(),owner.getRequestId(),token,RequirementPathwayAdmissionService.VERSION,settings.lease().toMillis())!=1)
+            if(data.requests().startGeneration(row.getOrganizationId(),row.getLearnerId(),row.getRequestId(),token,RequirementPathwayAdmissionService.VERSION,settings.lease().toMillis())!=1)
                 throw new Failure(409,"STALE_GENERATION_CLAIM");
-            return Optional.of(new Claim(owner.getRequestId(),owner.getOrganizationId(),owner.getLearnerId(),token,admission.decode(row)));
+            return Optional.of(new Claim(row.getRequestId(),row.getOrganizationId(),row.getLearnerId(),token,admission.decode(row)));
         });
         if(claim==null || claim.isEmpty())return;var claimed=claim.get();
         Plan plan;

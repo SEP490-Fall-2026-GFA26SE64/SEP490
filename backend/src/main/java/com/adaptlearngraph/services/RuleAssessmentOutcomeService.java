@@ -52,6 +52,16 @@ public final class RuleAssessmentOutcomeService {
             }
         }
     }
+    /** Processes the newly submitted attempt of a trusted internal caller without consuming another owner's jobs. */
+    public void processSubmitted(RoleBaselineFlow.Actor owner, UUID attempt) {
+        selections.transaction(owner, () -> {
+            var work = effects.lockAttemptResult(owner.organizationId(), owner.learnerId(), attempt)
+                    .orElseThrow(RuleAssessmentOutcomeService::integrity);
+            apply(work);
+            return null;
+        });
+    }
+
     private void apply(RuleAssessmentOutcomeJpaRepository.Work work) {
         var a=attempts.lock(work.getOrganizationId(),work.getLearnerId(),work.getAttemptId()).orElseThrow(RuleAssessmentOutcomeService::integrity);
         if(!"FINALIZED".equals(a.getState()) || work.getSourceRevision()>a.getRevision())throw integrity();

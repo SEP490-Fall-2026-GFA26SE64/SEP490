@@ -225,6 +225,7 @@ public final class DevelopmentWorkspaceAccountBootstrap implements ApplicationRu
         try {
             graph.write(tx -> {
                 String org = TECHNOVA_ORG_ID.toString();
+                var legacyCatalog = Map.of("lotus", DemoOrganizationsSeedBootstrap.DETAILED_ORG_ID.toString());
 
                 // 1. Align all catalog nodes for TechNova organization
                 tx.execute("""
@@ -358,27 +359,29 @@ public final class DevelopmentWorkspaceAccountBootstrap implements ApplicationRu
                 // 5. Ensure all :Level nodes have default duration set according to rank
                 tx.execute("""
                     MATCH (l:Level)
+                    WHERE coalesce(l.organizationId, '') <> $lotus
                     SET l.duration = CASE
                         WHEN l.rank = 1 OR l.name = 'Senior' THEN '6 months'
                         WHEN l.rank = 2 OR l.name = 'Middle' THEN '4 months'
                         WHEN l.rank = 3 OR l.name = 'Junior' THEN '3 months'
                         ELSE coalesce(l.duration, '2 months')
                     END
-                    """, Map.of());
+                    """, legacyCatalog);
 
                 // 6. Assign Department and JobPosition to all Competencies via role hierarchy
                 tx.execute("""
                     MATCH (d:Department)-[:HAS_JOB_POSITION]->(jp:JobPosition)-[:HAS_ROLE]->(tr:TargetRole)-[:HAS_LEVEL]->(l:Level)-[:HAS_COMPETENCY]->(c:Competency)
+                    WHERE coalesce(c.organizationId, '') <> $lotus
                     SET c.departmentId = d.id,
                         c.departmentName = d.name,
                         c.jobPositionCode = jp.code,
                         c.jobPositionTitle = jp.name
-                    """, Map.of());
+                    """, legacyCatalog);
 
                 // Fallback for any competencies not directly reachable via complete role tree
                 tx.execute("""
                     MATCH (c:Competency)
-                    WHERE c.departmentId IS NULL OR c.departmentId = ''
+                    WHERE coalesce(c.organizationId, '') <> $lotus AND (c.departmentId IS NULL OR c.departmentId = '')
                     WITH c
                     OPTIONAL MATCH (d_soft:Department {organizationId: c.organizationId}) WHERE d_soft.code = 'ENG-COG' OR d_soft.code = 'DPT-01'
                     OPTIONAL MATCH (jp_dev:JobPosition {organizationId: c.organizationId, code: '15-1252.00'})
@@ -424,11 +427,12 @@ public final class DevelopmentWorkspaceAccountBootstrap implements ApplicationRu
                             WHEN toUpper(coalesce(c.code, '')) CONTAINS 'SGOV' OR toUpper(coalesce(c.code, '')) CONTAINS 'SEC' OR toLower(c.name) CONTAINS 'security' THEN sel_jp_sec.name
                             ELSE sel_jp_dev.name
                         END
-                    """, Map.of());
+                    """, legacyCatalog);
 
                 // 7. Deduplicate duplicate competencies with identical name within each organization
                 tx.execute("""
                     MATCH (c:Competency)
+                    WHERE coalesce(c.organizationId, '') <> $lotus
                     WITH c.organizationId AS orgId, c.name AS name, collect(c) AS comps
                     WHERE size(comps) > 1
                     WITH orgId, comps[0] AS canonical, comps[1..] AS duplicates
@@ -445,14 +449,15 @@ public final class DevelopmentWorkspaceAccountBootstrap implements ApplicationRu
                         MERGE (canonical)-[:HAS_SKILL {id: 'copy-link:' + canonical.id + ':' + sk.id, organizationId: orgId}]->(sk)
                     )
                     DETACH DELETE dup
-                    """, Map.of());
+                    """, legacyCatalog);
 
                 // 8. Refresh TargetRole competencyIds with the canonical competency IDs
                 tx.execute("""
                     MATCH (tr:TargetRole)-[:HAS_LEVEL]->(lvl:Level)-[:HAS_COMPETENCY]->(c:Competency)
+                    WHERE coalesce(tr.organizationId, '') <> $lotus
                     WITH tr, collect(DISTINCT c.id) AS canonicalCompIds
                     SET tr.competencyIds = canonicalCompIds
-                    """, Map.of());
+                    """, legacyCatalog);
 
                 return true;
             });
