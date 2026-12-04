@@ -121,7 +121,7 @@ public final class MainDevelopmentBankSeed {
     }
     static void prepareOwner(com.adaptlearngraph.repository.DevelopmentSeedJpaRepository seeds){
         UUID actor=id("bank-owner");
-        seeds.insertOrganizationIgnoringConflicts(ORGANIZATION,"TECHNOVA","TechNova Cognitive Labs");
+        seeds.upsertActiveOrganization(ORGANIZATION,"TECHNOVA","TechNova Cognitive Labs");
         require(seeds.activeOrganizationExists(ORGANIZATION,"TECHNOVA"),"TechNova owner tenant drift");
         seeds.insertAccountIgnoringConflicts(actor,ORGANIZATION,"technova-bank-seed-owner.invalid","technova-bank-seed-owner.invalid","DEVELOPMENT_NO_LOGIN");
         require(seeds.fixtureAccountExists(actor,ORGANIZATION,"technova-bank-seed-owner.invalid","DEVELOPMENT_NO_LOGIN"),"TechNova seed creator drift");

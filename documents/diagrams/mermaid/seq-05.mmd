@@ -1,59 +1,33 @@
 ---
-title: "Target Role Sequence Diagram"
-config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"16px","primaryColor":"#ffffff","primaryTextColor":"#0f1729","primaryBorderColor":"#64748b","secondaryColor":"#fef3eb","tertiaryColor":"#ffffff","lineColor":"#64748b","textColor":"#0f1729","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#64748b","edgeLabelBackground":"#ffffff","titleColor":"#0f1729","noteBkgColor":"#fef3eb","noteTextColor":"#0f1729","noteBorderColor":"#e6650f","actorBkg":"#fef3eb","actorBorder":"#e6650f","actorTextColor":"#0f1729","actorLineColor":"#64748b","signalColor":"#64748b","signalTextColor":"#0f1729","labelBoxBkgColor":"#ffffff","labelBoxBorderColor":"#64748b","labelTextColor":"#0f1729","loopTextColor":"#0f1729","activationBkgColor":"#fef3eb","activationBorderColor":"#e6650f","sequenceNumberColor":"#ffffff","secondaryBorderColor":"#64748b","tertiaryBorderColor":"#64748b","secondaryTextColor":"#0f1729","tertiaryTextColor":"#0f1729"},"sequence":{"actorMargin":40,"width":170,"height":56,"diagramMarginX":24,"diagramMarginY":24,"boxMargin":12,"boxTextMargin":8,"noteMargin":16,"messageMargin":38,"mirrorActors":false,"wrap":true,"wrapPadding":12,"actorFontSize":15,"messageFontSize":14,"noteFontSize":14,"actorFontFamily":"Segoe UI, Arial, sans-serif","messageFontFamily":"Segoe UI, Arial, sans-serif","noteFontFamily":"Segoe UI, Arial, sans-serif"},"themeCSS":".actor-line { stroke-width: 1px; }"}
+config: {"theme":"base","fontFamily":"Segoe UI, Arial, sans-serif","themeVariables":{"fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"15px","primaryColor":"#ffffff","primaryTextColor":"#000000","primaryBorderColor":"#000000","secondaryColor":"#ffffff","tertiaryColor":"#ffffff","lineColor":"#000000","textColor":"#000000","mainBkg":"#ffffff","background":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#000000","edgeLabelBackground":"#ffffff","titleColor":"#000000","noteBkgColor":"#ffffff","noteTextColor":"#000000","noteBorderColor":"#000000","actorBkg":"#ffffff","actorBorder":"#000000","actorTextColor":"#000000","actorLineColor":"#000000","signalColor":"#000000","signalTextColor":"#000000","labelBoxBkgColor":"#ffffff","labelBoxBorderColor":"#000000","labelTextColor":"#000000","loopTextColor":"#000000","activationBkgColor":"#ffffff","activationBorderColor":"#000000","sequenceNumberColor":"#000000","secondaryBorderColor":"#000000","tertiaryBorderColor":"#000000","secondaryTextColor":"#000000","tertiaryTextColor":"#000000"},"sequence":{"actorMargin":95,"width":225,"height":54,"diagramMarginX":28,"diagramMarginY":24,"boxMargin":12,"boxTextMargin":8,"noteMargin":16,"messageMargin":46,"mirrorActors":false,"wrap":false,"actorFontSize":14,"messageFontSize":13,"noteFontSize":13},"themeCSS":".actor-line { stroke-width: 1px; stroke: #000000; stroke-dasharray: 4, 4; } .loopLine { stroke-dasharray: none !important; stroke: #000000 !important; stroke-width: 1.2px !important; } .labelBox { fill: #ffffff !important; stroke: #000000 !important; } .activation0, .activation1, .activation2 { fill: #ffffff !important; stroke: #000000 !important; stroke-width: 1.2px !important; } .messageText { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }"}
 ---
 
 sequenceDiagram
-  autonumber
   actor LD as L&D Manager
-  actor Expert as Expert
-  participant UI as TargetRolesPage / ExpertAssignedRolesPage
-  participant Ctrl as OrganizationTargetRoleController
-  participant App as OrganizationTargetRoleApplicationService
-  participant Svc as TargetRoleService
-  participant Repo as Neo4jTargetRoleRepository
-  participant Graph as Neo4jClient / Neo4j
+  participant UI as TargetRolesPage
+  participant Ctrl as :OrganizationTargetRoleController
+  participant App as :OrganizationTargetRoleApplicationService
+  participant Svc as :TargetRoleService
+  participant Repo as :Neo4jTargetRoleRepository
+  participant Graph as :Neo4jClient
 
-  LD->>UI: Create draft, staged, or sent role and assign Expert
-  UI->>Ctrl: POST organization target-roles, CreateTargetRoleRequest
-  Ctrl->>App: createTargetRole(organizationId, request)
-  App->>Svc: createTargetRole(CreateTargetRoleCommand)
-  Svc->>Repo: existsByOrganizationIdAndCodeAndVersion(org, code, version)
-  Repo-->>Svc: exists
-  alt duplicate identity or active in-flight revision
-    Svc-->>Ctrl: DuplicateTargetRoleException / 409 Conflict
-    Ctrl-->>UI: 409 Conflict
-  else new role
-    Svc->>Svc: TargetRole.createNew(command)
-    Svc->>Repo: save(targetRole)
-    Repo->>Graph: Merge role and sync org-scoped levels, skills, HAS_ROLE
-    Repo-->>Svc: TargetRole
-    Ctrl->>App: markCreatedByRole(org, roleId, createdByRole)
-    Ctrl-->>UI: 201 Created
+  LD->>+UI: 1: Create Target Role & assign Expert
+  UI->>+Ctrl: 2: POST /target-roles (CreateTargetRoleRequest)
+  Ctrl->>+App: 3: createTargetRole(orgId, request)
+  opt code is blank
+    App->>App: 4: generateCode(name)
   end
-
-  loop Save configuration, submit, stage, or record L&D decision
-    alt Expert configuration or submission
-      Expert->>UI: handleSaveAuthoringDraft (keeps SENT/STAGED) or handleInitiateSubmitToManager
-      UI->>Ctrl: PUT roleId, configuration or status SUBMITTED
-    else L&D stage, send, approval, or rejection
-      LD->>UI: handleSaveEditRole / handleApproveAndPublishRole / handleConfirmManagerRejection
-      UI->>Ctrl: PUT roleId, status STAGED, SENT, ACTIVE, or REJECTED
-    end
-    Ctrl->>App: getTargetRole(organizationId, roleId)
-    App-->>Ctrl: Existing role and assignedExpertId
-    Ctrl->>Ctrl: role-header checks, assignment comparison when userId supplied
-    alt denied or Expert role missing
-      Ctrl-->>UI: 403 Forbidden or 404 Not Found
-    else allowed request
-      Ctrl->>App: updateTargetRole(org, roleId, UpdateTargetRoleRequest)
-      App->>Svc: updateTargetRole(UpdateTargetRoleCommand)
-      Svc->>Repo: findById(org, roleId)
-      Repo-->>Svc: Existing TargetRole
-      Svc->>Svc: TargetRole.updateDetails(command fields)
-      Svc->>Repo: save(updated)
-      Repo->>Graph: Merge role, sync org-scoped relationships, supersede if published
-      Repo-->>Svc: updated TargetRole
-      Ctrl-->>UI: 200 OK
-    end
-  end
+  App->>+Svc: 5: createTargetRole(command)
+  Svc->>+Repo: 6: existsByCodeAndVersion(orgId, code, ver)
+  Repo-->>-Svc: 7: false
+  Svc->>Svc: 8: TargetRole.createNew(command)
+  Svc->>+Repo: 9: save(targetRole)
+  Repo->>+Graph: 10: MERGE (:TargetRole), levels, [:HAS_ROLE]
+  Graph-->>-Repo: 11: persisted
+  Repo-->>-Svc: 12: TargetRole
+  Svc-->>-App: 13: TargetRole
+  App-->>-Ctrl: 14: TargetRoleResponse
+  Ctrl->>+App: 15: markCreatedByRole(orgId, roleId, role)
+  App-->>-Ctrl: 16: void
+  Ctrl-->>-UI: 17: 201 Created (TargetRoleResponse)
+  UI-->>-LD: 18: Show created Target Role
