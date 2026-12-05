@@ -31,14 +31,14 @@ export function EmployeeUpskillingPage() {
     <Tabs value={tab} onValueChange={changeTab} className="min-w-0 space-y-5 pb-8">
       <div className="flex justify-end">
         <TabsList role="tablist" aria-label={t('nav.upskilling')} className="w-auto gap-1">
-          {(['skills', 'roles'] as const).map(value => <TabsTrigger key={value} value={value}
+          {(['roles', 'skills'] as const).map(value => <TabsTrigger key={value} value={value}
             id={`upskilling-${value}-tab`} role="tab" aria-selected={tab === value}
             aria-controls={`upskilling-${value}-panel`} tabIndex={tab === value ? 0 : -1}
             className="gap-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             onKeyDown={event => {
               if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
               event.preventDefault()
-              const next = event.key === 'Home' ? 'skills' : event.key === 'End' ? 'roles' : value === 'roles' ? 'skills' : 'roles'
+              const next = event.key === 'Home' ? 'roles' : event.key === 'End' ? 'skills' : value === 'roles' ? 'skills' : 'roles'
               changeTab(next)
               document.getElementById(`upskilling-${next}-tab`)?.focus()
             }}>

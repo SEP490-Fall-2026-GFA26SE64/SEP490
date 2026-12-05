@@ -28,7 +28,8 @@ it('RB01 keyboard tabs use Arrow/Home/End and explicit Skills retains its existi
   show('?tab=skills&search=kept')
   const skills = screen.getByRole('tab', { name: 'upskillingUi.skills' }), roles = screen.getByRole('tab', { name: 'upskillingUi.roles' })
   expect(screen.getByText('Existing skills flow')).toBeTruthy()
-  for (const [key, target] of [['End', roles], ['ArrowRight', skills], ['ArrowLeft', roles], ['Home', skills]] as const) {
+  expect(screen.getAllByRole('tab').map(tab => tab.textContent)).toEqual(['upskillingUi.roles', 'upskillingUi.skills'])
+  for (const [key, target] of [['Home', roles], ['ArrowRight', skills], ['ArrowLeft', roles], ['End', skills]] as const) {
     fireEvent.keyDown(document.activeElement === roles ? roles : skills, { key })
     expect(target.getAttribute('aria-selected')).toBe('true'); expect(document.activeElement).toBe(target)
   }
