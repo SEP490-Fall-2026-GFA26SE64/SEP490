@@ -1,6 +1,7 @@
 package com.adaptlearngraph.repository;
 
 import com.adaptlearngraph.constants.TransactionManagers;
+import com.adaptlearngraph.entities.domain.PaymentInstructions;
 import com.adaptlearngraph.entities.domain.PaymentOrder;
 import com.adaptlearngraph.entities.PaymentOrderEntity;
 import com.adaptlearngraph.entities.domain.PlanTerms;
@@ -25,7 +26,8 @@ public interface PaymentOrderJpaRepository extends Repository<PaymentOrderEntity
                 i.registrationId, i.organizationId, i.ownerAccountId, o.planId, o.planVersionId, o.name, o.description,
                 o.priceVnd, o.currency, o.durationMonths, o.employeeSeats, o.providerOrderCode, o.paymentStatus,
                 o.paymentLinkId, o.checkoutUrl, o.observedPaidAmount, o.createdAt, o.expiresAt, o.paidAt, o.failureCode,
-                o.attempt, o.addonSeats, o.addonAmountVnd, o.seatAddonKind, o.targetPeriodId)
+                o.attempt, o.addonSeats, o.addonAmountVnd, o.seatAddonKind, o.targetPeriodId, o.qrCode, o.bankBin,
+                o.accountNumber, o.accountName, o.transferDescription)
             from PaymentOrderEntity o join SubscriptionIntentEntity i on i.intentId = o.intentId
             """;
 
@@ -34,12 +36,14 @@ public interface PaymentOrderJpaRepository extends Repository<PaymentOrderEntity
                Integer durationMonths, Integer employeeSeats, Long providerOrderCode, String paymentStatus,
                String paymentLinkId, String checkoutUrl, Long observedPaidAmount, Instant createdAt, Instant expiresAt,
                Instant paidAt, String failureCode, Integer attempt, Integer addonSeats, Long addonAmountVnd,
-               String seatAddonKind, UUID targetPeriodId) {
+               String seatAddonKind, UUID targetPeriodId, String qrCode, String bankBin, String accountNumber,
+               String accountName, String transferDescription) {
         public PaymentOrder order() {
             return new PaymentOrder(orderId, intentId, kind, registrationId, organizationId, ownerAccountId, planId,
                     planVersionId, new PlanTerms(name, description, priceVnd, currency, durationMonths, employeeSeats),
                     providerOrderCode, paymentStatus, paymentLinkId, checkoutUrl, observedPaidAmount, createdAt, expiresAt,
-                    paidAt, failureCode, attempt, addonSeats, addonAmountVnd, seatAddonKind, targetPeriodId);
+                    paidAt, failureCode, attempt, addonSeats, addonAmountVnd, seatAddonKind, targetPeriodId,
+                    PaymentInstructions.ofNullable(qrCode, bankBin, accountNumber, accountName, transferDescription));
         }
     }
 
@@ -128,6 +132,23 @@ public interface PaymentOrderJpaRepository extends Repository<PaymentOrderEntity
     @Transactional(TransactionManagers.JPA)
     @Query("update PaymentOrderEntity o set o.checkoutUrl = :url where o.orderId = :orderId")
     int checkoutUrl(@Param("orderId") UUID orderId, @Param("url") String checkoutUrl);
+
+    /** Records the create-time transfer instructions once; later observations never overwrite them. */
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Transactional(TransactionManagers.JPA)
+    @Query("""
+            update PaymentOrderEntity o set o.qrCode = :qr, o.bankBin = :bin, o.accountNumber = :account,
+                o.accountName = :accountName, o.transferDescription = :memo
+            where o.orderId = :orderId and o.qrCode is null
+            """)
+    int instructions(@Param("orderId") UUID orderId, @Param("qr") String qrCode, @Param("bin") String bankBin,
+            @Param("account") String accountNumber, @Param("accountName") String accountName,
+            @Param("memo") String transferDescription);
+
+    default int instructions(UUID orderId, PaymentInstructions value) {
+        return instructions(orderId, value.qrCode(), value.bankBin(), value.accountNumber(), value.accountName(),
+                value.transferDescription());
+    }
 
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Transactional(TransactionManagers.JPA)

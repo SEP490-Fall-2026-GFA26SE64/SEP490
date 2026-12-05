@@ -2,6 +2,7 @@ package com.adaptlearngraph.helper;
 
 import com.adaptlearngraph.exception.SubscriptionFailure;
 import com.adaptlearngraph.entities.domain.BillingCalendar;
+import com.adaptlearngraph.entities.domain.PaymentInstructions;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.net.URI;
@@ -81,9 +82,12 @@ public final class PayOsPaymentGateway implements PaymentGateway, AutoCloseable 
             }
             var fields = facts(result.getOrderCode(), result.getPaymentLinkId(), result.getAmount(),
                     null, result.getCurrency(), result.getStatus().name(), null);
+            var instructions = PaymentInstructions.ofNullable(result.getQrCode(), result.getBin(),
+                    result.getAccountNumber(), result.getAccountName(), result.getDescription());
+            if (instructions == null) LOG.warn("payOS create response had no complete transfer instructions");
             return new Observation(result.getOrderCode(), result.getPaymentLinkId(), result.getAmount(), null,
                     result.getCurrency(), result.getStatus().name(), null, result.getCheckoutUrl(), null,
-                    "CREATE", digest(fields));
+                    "CREATE", digest(fields), instructions);
         } catch (PayOSException failure) {
             throw providerFailure("create", failure);
         }

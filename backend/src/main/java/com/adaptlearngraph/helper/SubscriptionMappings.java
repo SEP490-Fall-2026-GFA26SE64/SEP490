@@ -3,6 +3,7 @@ package com.adaptlearngraph.helper;
 import com.adaptlearngraph.dtos.SubscriptionDto.MemberResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.OrderStatusResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.PaidPeriodResponse;
+import com.adaptlearngraph.dtos.SubscriptionDto.PaymentInstructionsResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.PaymentOrderResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.PlanTermsResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.ScheduledPlanChangeResponse;
@@ -41,12 +42,16 @@ public final class SubscriptionMappings implements ModelMapperRegistrar {
         });
         mapper.typeMap(PaymentOrder.class, PaymentOrderResponse.class).setConverter(context -> {
             PaymentOrder source = context.getSource();
+            var instructions = source.instructions();
             return new PaymentOrderResponse(source.orderId(), source.intentId(), source.kind(), source.registrationId(),
                     source.organizationId(), source.ownerAccountId(), source.planId(), source.planVersionId(),
                     nested(context, source.terms(), PlanTermsResponse.class), source.providerOrderCode(),
                     source.paymentStatus(), source.paymentLinkId(), source.checkoutUrl(), source.observedPaidAmount(),
                     source.createdAt(), source.expiresAt(), source.confirmedAt(), source.failureCode(), source.attempt(),
-                    source.addonSeats(), source.addonAmountVnd(), source.seatAddonKind());
+                    source.addonSeats(), source.addonAmountVnd(), source.seatAddonKind(),
+                    instructions == null ? null : new PaymentInstructionsResponse(instructions.qrCode(),
+                            instructions.bankBin(), instructions.accountNumber(), instructions.accountName(),
+                            instructions.transferDescription()));
         });
         mapper.typeMap(Setup.class, WorkspaceSetupResponse.class).setConverter(context -> {
             Setup source = context.getSource();

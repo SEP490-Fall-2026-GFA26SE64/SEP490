@@ -84,6 +84,16 @@ public class PaymentOrderEntity {
     private String seatAddonKind;
     @Column(name = "target_period_id", updatable = false)
     private UUID targetPeriodId;
+    @Column(name = "qr_code")
+    private String qrCode;
+    @Column(name = "bank_bin")
+    private String bankBin;
+    @Column(name = "account_number")
+    private String accountNumber;
+    @Column(name = "account_name")
+    private String accountName;
+    @Column(name = "transfer_description")
+    private String transferDescription;
 
     protected PaymentOrderEntity() {
     }
@@ -157,4 +167,9 @@ public class PaymentOrderEntity {
     public Long getAddonAmountVnd() { return addonAmountVnd; }
     public String getSeatAddonKind() { return seatAddonKind; }
     public UUID getTargetPeriodId() { return targetPeriodId; }
+    public String getQrCode() { return qrCode; }
+    public String getBankBin() { return bankBin; }
+    public String getAccountNumber() { return accountNumber; }
+    public String getAccountName() { return accountName; }
+    public String getTransferDescription() { return transferDescription; }
 }

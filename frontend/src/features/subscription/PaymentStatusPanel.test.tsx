@@ -14,8 +14,13 @@ vi.mock('./subscriptionApi', async importOriginal => ({
 
 const pending: Status = { order: { orderId: 'order', terms: { name: 'Starter', description: 'Description', priceVnd: 4900000, currency: 'VND', durationMonths: 1, employeeSeats: 20 },
   paymentStatus: 'PAID', checkoutUrl: null, providerOrderCode: 123456, confirmedAt: '2026-10-23T00:10:00Z', observedPaidAmount: 4900000, failureCode: null, createdAt: '2026-10-23T00:00:00Z', expiresAt: '2026-10-23T00:30:00Z',
-  kind: 'REGISTRATION', addonSeats: 0, addonAmountVnd: 0, seatAddonKind: null },
+  kind: 'REGISTRATION', addonSeats: 0, addonAmountVnd: 0, seatAddonKind: null, instructions: null },
 applicationState: 'NOT_APPLIED', workspace: { organizationId: null, state: 'NOT_STARTED', failureCode: null } }
+const instructions = { qrCode: '00020101021238570010A000000727', bankBin: '970422', accountNumber: '113366668888',
+  accountName: 'ADAPT LEARN GRAPH', transferDescription: 'STA123456' }
+const awaiting = (extra: Partial<NonNullable<Status['order']>>): Status => ({ ...pending, order: { ...pending.order!, paymentStatus: 'PENDING',
+  confirmedAt: null, observedPaidAmount: null, createdAt: new Date(Date.now() - 60_000).toISOString(),
+  expiresAt: new Date(Date.now() + 15 * 60_000).toISOString(), ...extra } })
 describe('Truthful payment status', () => {
   afterEach(() => { cleanup(); vi.unstubAllGlobals() })
   function show(status: Status) {
@@ -48,6 +53,37 @@ describe('Truthful payment status', () => {
     expect(screen.queryByRole('link', { name: 'Open payOS checkout' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Reconcile payment' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Enter workspace' })).toBeTruthy()
+  })
+  it('shows the in-app English bank transfer checkout instead of the payOS page', async () => {
+    const user = userEvent.setup()
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText')
+    show(awaiting({ checkoutUrl: 'https://pay.payos.vn/web/link', instructions }))
+    expect(screen.getByRole('tab', { name: 'Payment details' }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByText('Order total')).toBeTruthy()
+    expect(screen.queryByRole('img', { name: 'VietQR payment code' })).toBeNull()
+    await user.click(screen.getByRole('tab', { name: 'Pay now' }))
+    expect(screen.queryByText('Order total')).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Pay by bank transfer' })).toBeTruthy()
+    expect(screen.getByRole('img', { name: 'VietQR payment code' })).toBeTruthy()
+    expect(screen.getByText('MB Bank')).toBeTruthy()
+    expect(screen.getByText('STA123456')).toBeTruthy()
+    expect(screen.getByText('Waiting for your transfer')).toBeTruthy()
+    expect(screen.queryByRole('link', { name: 'Open payOS checkout' })).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Copy Transfer content' }))
+    expect(writeText).toHaveBeenCalledWith('STA123456')
+    expect(await screen.findByText('Copied')).toBeTruthy()
+  })
+  it('keeps the payOS link for orders created before in-app instructions existed', () => {
+    show(awaiting({ checkoutUrl: 'https://pay.payos.vn/web/link' }))
+    expect(screen.getByRole('link', { name: 'Open payOS checkout' })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Pay by bank transfer' })).toBeNull()
+    expect(screen.queryByRole('tab')).toBeNull()
+  })
+  it('hides transfer details after the checkout deadline', () => {
+    show(awaiting({ instructions, expiresAt: new Date(Date.now() - 1000).toISOString() }))
+    expect(screen.queryByRole('img', { name: 'VietQR payment code' })).toBeNull()
+    expect(screen.queryByRole('tab')).toBeNull()
+    expect(screen.getByText(/checkout deadline has passed/)).toBeTruthy()
   })
   it('enters the provisioned workspace under its slug URL', async () => {
     vi.mocked(enterWorkspace).mockResolvedValue({ accountId: 'owner', organizationId: 'organization', email: 'owner@example.test',
