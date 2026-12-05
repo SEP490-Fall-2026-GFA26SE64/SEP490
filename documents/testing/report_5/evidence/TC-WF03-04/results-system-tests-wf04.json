@@ -1,0 +1,408 @@
+{
+  "config": {
+    "argv": [
+      "/usr/local/bin/node",
+      "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/node_modules/.bin/playwright",
+      "test",
+      "--config=playwright.evidence-wf0304.config.ts",
+      "EVIDENCE-WF04-system-tests"
+    ],
+    "configFile": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/playwright.evidence-wf0304.config.ts",
+    "rootDir": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/test-results/evidence-wf0304",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "evidence-chrome",
+        "name": "evidence-chrome",
+        "testDir": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "EVIDENCE-WF0[34]-*.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../documents/testing/report_5/evidence/TC-WF03-04/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "EVIDENCE-WF04-system-tests.spec.ts",
+      "file": "EVIDENCE-WF04-system-tests.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "WF-04 system tests (TC-WF04-ST01 – ST06)",
+          "file": "EVIDENCE-WF04-system-tests.spec.ts",
+          "line": 52,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-WF04-ST01 Expert creates a complete question draft",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF04-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 33707,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T20:03:23.787Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF04-system-tests.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a00854d674722bb6a77e-7ffe90b9e6a5323aaa3d",
+              "file": "EVIDENCE-WF04-system-tests.spec.ts",
+              "line": 73,
+              "column": 3
+            },
+            {
+              "title": "TC-WF04-ST02 Incomplete question cannot be submitted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF04-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21904,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T20:04:06.719Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF04-system-tests.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a00854d674722bb6a77e-3b49c901916409ca3ac3",
+              "file": "EVIDENCE-WF04-system-tests.spec.ts",
+              "line": 94,
+              "column": 3
+            },
+            {
+              "title": "TC-WF04-ST03 Expert submits, L&D reviews and approves",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF04-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 32725,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T20:04:28.668Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF04-system-tests.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a00854d674722bb6a77e-6183ee0927339d3ae0c2",
+              "file": "EVIDENCE-WF04-system-tests.spec.ts",
+              "line": 113,
+              "column": 3
+            },
+            {
+              "title": "TC-WF04-ST04 L&D returns a question with a reason",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF04-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 37856,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T20:05:01.431Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF04-system-tests.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a00854d674722bb6a77e-324a01a1376fe4b0903c",
+              "file": "EVIDENCE-WF04-system-tests.spec.ts",
+              "line": 150,
+              "column": 3
+            },
+            {
+              "title": "TC-WF04-ST05 Expert requests retirement, L&D confirms",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF04-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 34964,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T20:05:39.319Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF04-system-tests.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a00854d674722bb6a77e-0cf51ced23daf4a2c61c",
+              "file": "EVIDENCE-WF04-system-tests.spec.ts",
+              "line": 186,
+              "column": 3
+            },
+            {
+              "title": "TC-WF04-ST06 Employee is blocked from the Question Bank",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF04-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 22804,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T20:06:14.336Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF04-system-tests.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a00854d674722bb6a77e-20737b28c4f98d930ad2",
+              "file": "EVIDENCE-WF04-system-tests.spec.ts",
+              "line": 219,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T20:03:23.115Z",
+    "duration": 195295.189,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
