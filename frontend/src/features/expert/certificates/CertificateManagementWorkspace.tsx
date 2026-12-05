@@ -134,7 +134,7 @@ export function CertificateManagementWorkspace({ manager = false, navigation, ev
    open
    onOpenChange={v => { if (!v) setBatchOpen(false) }}
    title={copy('Batch approve certificates', 'Duyệt hàng loạt chứng chỉ')}
-   description={copy('Open each certificate in the preview to review it. Only certificates that are selected and opened are approved.', 'Mở từng chứng chỉ ở khung xem trước để duyệt. Chỉ những chứng chỉ được chọn và đã mở xem mới được duyệt.')}
+   description={copy('Open each certificate in the preview to review it. Approving with unopened certificates selected asks for confirmation.', 'Mở từng chứng chỉ ở khung xem trước để duyệt. Nếu còn chứng chỉ chưa mở xem, hệ thống sẽ hỏi xác nhận trước khi duyệt.')}
    items={batchVisible}
    getId={r => r.id}
    renderRow={r => ({ title: r.name, meta: `${t('knowledgeLevel.' + r.level)} · ${person(r.author)}`, aside: <Badge variant="outline" className="shrink-0 font-mono text-[10px] text-primary">v{r.draft?.revision ?? r.version}</Badge> })}
@@ -162,7 +162,7 @@ export function CertificateManagementWorkspace({ manager = false, navigation, ev
      {(batchSearch || batchExpert || batchSkill) && <Button variant="ghost" size="sm" className="h-8 shrink-0 px-2 text-xs text-muted-foreground" onClick={() => { setBatchSearch(''); setBatchExpert(''); setBatchSkill('') }}>{copy('Clear filters', 'Xoá bộ lọc')}</Button>}</div>
    </div>}
    alert={error && !rejectTarget ? <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-xs text-destructive">{error}</p> : undefined}
-   approveLabel={busy ? copy('Approving…', 'Đang duyệt…') : copy('Approve', 'Duyệt')}
+   approveLabel={busy ? copy('Approving…', 'Đang duyệt…') : copy('Approve', 'Duyệt')} allowUnviewed
    onApprove={ids => { const drafts = batchVisible.filter(r => ids.includes(r.id)).map(r => r.draft!); if (drafts.length > 100) { setError(copy('Approve at most 100 certificates at once.', 'Duyệt tối đa 100 chứng chỉ mỗi lần.')); return } void decide(drafts, 'APPROVE').then(ok => { if (ok && drafts.length === pending.length) setBatchOpen(false) }) }}
    labels={{
     list: copy('Certificates awaiting approval', 'Chứng chỉ chờ duyệt'),
@@ -172,12 +172,12 @@ export function CertificateManagementWorkspace({ manager = false, navigation, ev
     viewed: copy('Reviewed', 'Đã xem'),
     notViewed: copy('Not reviewed yet', 'Chưa xem'),
     summary: (selected, viewed) => copy(`${selected} selected · ${viewed}/${selected} reviewed`, `Đã chọn ${selected} · Đã xem ${viewed}/${selected}`),
-    unviewedHint: count => copy(`${count} selected certificate(s) not opened yet will not be approved.`, `${count} chứng chỉ đã chọn nhưng chưa mở xem sẽ không được duyệt.`),
+    unviewedHint: count => copy(`${count} selected certificate(s) not opened yet.`, `${count} chứng chỉ đã chọn chưa mở xem.`),
     nextUnviewed: copy('Open next unreviewed', 'Mở chứng chỉ chưa xem tiếp theo'),
     confirmTitle: copy('Some certificates are not reviewed yet', 'Còn chứng chỉ chưa xem'),
-    confirmUnviewed: n => copy(`${n} certificate(s) not opened.`, `${n} chứng chỉ chưa mở xem.`),
-    confirmAcknowledge: '',
-    confirmOnlyViewed: (ready, n) => ready ? copy(`${n} selected certificate(s) have not been opened. Each certificate must be opened before a decision, so only the ${ready} reviewed certificate(s) will be approved.`, `${n} chứng chỉ đã chọn chưa được mở xem. Mỗi chứng chỉ phải được mở trước khi quyết định, nên chỉ ${ready} chứng chỉ đã xem được duyệt.`) : copy(`None of the selected certificates has been opened. Each certificate must be opened before it can be approved.`, `Chưa mở xem chứng chỉ nào trong số đã chọn. Mỗi chứng chỉ phải được mở xem trước khi duyệt.`),
+    confirmUnviewed: (n, total) => copy(`${n} of ${total} selected certificate(s) have not been opened. Approving publishes them without review.`, `${n}/${total} chứng chỉ đã chọn chưa được mở xem. Nếu duyệt, các chứng chỉ này sẽ được phát hành mà chưa qua xem xét.`),
+    confirmAcknowledge: copy('I take responsibility for approving the unopened certificates too.', 'Tôi chịu trách nhiệm duyệt cả các chứng chỉ chưa mở xem.'),
+    confirmOnlyViewed: (_ready, n) => copy(`${n} selected certificate(s) have not been opened.`, `${n} chứng chỉ đã chọn chưa được mở xem.`),
     backToReview: copy('Review remaining', 'Xem các chứng chỉ còn lại'),
     emptyPreview: copy('Select a certificate to preview it.', 'Chọn một chứng chỉ để xem trước.'),
     empty: copy('No pending certificates match these filters.', 'Không có chứng chỉ chờ duyệt phù hợp bộ lọc.'),
