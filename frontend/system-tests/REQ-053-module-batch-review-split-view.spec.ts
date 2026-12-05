@@ -85,6 +85,17 @@ for (const width of [1440, 390]) test(`split view keeps the list compact and app
   await expect(preview.getByRole('heading', { name: 'Module m05' })).toBeVisible()
   await expect(dialog.getByText('12 selected · 3/12 reviewed')).toBeVisible()
 
+  // Request overview: the request type is a highlighted heading line and labels are visually distinct from values.
+  const overview = preview.getByRole('region', { name: 'Request overview' })
+  await expect(overview.getByText('Publish revision', { exact: true })).toBeVisible()
+  await expect(overview.getByText('Revision 1', { exact: true })).toBeVisible()
+  const label = overview.getByRole('term').filter({ hasText: /^Submitted by$/ }), valueCell = label.locator('..').getByRole('definition')
+  const style = (l: typeof label) => l.evaluate(el => { const c = getComputedStyle(el); return { size: parseFloat(c.fontSize), transform: c.textTransform, color: c.color } })
+  const [labelStyle, valueStyle] = [await style(label), await style(valueCell)]
+  expect(labelStyle.transform).toBe('uppercase'); expect(valueStyle.transform).not.toBe('uppercase')
+  expect(labelStyle.size).toBeLessThan(valueStyle.size); expect(labelStyle.color).not.toBe(valueStyle.color)
+  await preview.screenshot({ path: info.outputPath('request-overview.png') })
+
   // Approve with unopened modules selected: a confirmation names them and requires an explicit acknowledgement.
   const approve = dialog.getByRole('button', { name: 'Approve', exact: true })
   await approve.click()
