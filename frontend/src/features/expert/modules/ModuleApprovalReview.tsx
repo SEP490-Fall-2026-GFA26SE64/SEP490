@@ -2,6 +2,8 @@ import { type ReactNode } from 'react'
 import type { CatalogChoice, ModuleDocument } from '../../../shared/api/moduleAuthoringApi'
 import { DialogBody } from '../../../shared/components/ui/Dialog'
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '../../../shared/components/ui/Accordion'
+import { Archive, PenLine, Send, Upload } from 'lucide-react'
+import { DetailList } from '../../../shared/components/ui/DetailList'
 import { CatalogModuleDetails } from './CatalogModuleDetails'
 import { approvalRequest, releasedComparison } from './moduleApprovalPresentation'
 
@@ -11,23 +13,40 @@ export function ModuleApprovalReview({ doc, staff, person, formatTime, labels, h
   formatTime: (date: string | null | undefined) => string; labels: Record<string,string>; history: ReactNode; copy: Copy
 }) {
   const request=approvalRequest(doc), revision=request.revision, released=releasedComparison(doc)
-  const metadata=[
-    [copy('Request','Yêu cầu'),request.archive?copy('Archive module','Lưu trữ module'):copy('Publish revision','Phát hành phiên bản')],
-    [copy('Reviewing revision','Phiên bản đang xem'),String(revision.number)],
-    [copy('Submitted by','Người gửi'),person(request.event?.actorId)],
-    [copy('Requested at','Thời điểm gửi'),formatTime(request.event?.occurredAt)],
-    [copy('Responsible Expert','Expert phụ trách'),person(doc.responsibleExpertId ?? doc.createdBy)],
-    [copy('Last editor','Người sửa cuối'),person(revision.editedBy)],
-    [copy('Last edited at','Thời điểm sửa cuối'),formatTime(revision.editedAt)],
-    [copy('Released revision','Phiên bản đã phát hành'),doc.releasedRevision==null?'—':String(doc.releasedRevision)],
+  const RequestIcon=request.archive?Archive:Upload
+  const submission=[
+    {label:copy('Submitted by','Người gửi'),value:person(request.event?.actorId)},
+    {label:copy('Requested at','Thời điểm gửi'),value:formatTime(request.event?.occurredAt)},
   ]
+  const authoring=[
+    {label:copy('Responsible Expert','Expert phụ trách'),value:person(doc.responsibleExpertId ?? doc.createdBy)},
+    {label:copy('Last editor','Người sửa cuối'),value:person(revision.editedBy)},
+    {label:copy('Last edited at','Thời điểm sửa cuối'),value:formatTime(revision.editedAt)},
+  ]
+  const group=(icon:ReactNode,title:string,items:typeof submission)=><div className="min-w-0 space-y-3"><h4 className="flex items-center gap-1.5 text-[length:var(--text-body-sm)] font-semibold text-foreground">{icon}{title}</h4><DetailList items={items} /></div>
   return <DialogBody className="space-y-4 py-1">
     <CatalogModuleDetails module={revision.payload} content={revision.payload.content}
       review={{by:revision.decidedBy,at:revision.decidedAt}} embedded
       hasHistory={doc.history.length>0} onClose={()=>{}} staff={staff}
       previewLabel={`${copy("Reviewing revision", "Phiên bản đang xem")} ${revision.number} · ${labels[revision.state] ?? revision.state}`}
       information={<>
-        <section aria-label={copy('Request overview','Tổng quan yêu cầu')} className="rounded-lg border border-border bg-muted/20 p-3"><dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">{metadata.map(([label,value])=><div key={label} className="min-w-0"><dt className="mb-1 text-xs text-muted-foreground">{label}</dt><dd className="break-words font-medium">{value}</dd></div>)}</dl>{request.event?.detail?.trim() && <p className="mt-3 break-words border-t border-border pt-3 text-xs"><span className="mr-1 font-medium">{copy('Request note', 'Ghi chú yêu cầu')}:</span>{request.event.detail}</p>}</section>
+        <section aria-label={copy('Request overview','Tổng quan yêu cầu')} className="overflow-hidden rounded-lg border border-border bg-card">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-secondary/60 px-4 py-3">
+            <div className="min-w-0">
+              <p className="text-[length:var(--text-eyebrow)] font-bold uppercase tracking-wide text-muted-foreground">{copy('Request','Yêu cầu')}</p>
+              <p className="mt-0.5 flex items-center gap-2 text-[length:var(--text-card)] font-semibold text-foreground"><RequestIcon aria-hidden="true" className="size-4 shrink-0 text-primary" />{request.archive?copy('Archive module','Lưu trữ module'):copy('Publish revision','Phát hành phiên bản')}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-[length:var(--text-caption)]">
+              <span className="rounded-full border border-primary/30 bg-card px-2.5 py-0.5 font-semibold text-primary">{copy('Revision','Phiên bản')} {revision.number}</span>
+              <span className="rounded-full border border-border bg-card px-2.5 py-0.5 text-muted-foreground">{doc.releasedRevision==null?copy('Never released','Chưa từng phát hành'):copy(`Released: revision ${doc.releasedRevision}`,`Đang phát hành: phiên bản ${doc.releasedRevision}`)}</span>
+            </div>
+          </div>
+          <div className="grid gap-5 p-4 md:grid-cols-2">
+            {group(<Send aria-hidden="true" className="size-3.5 text-primary" />,copy('Submission','Thông tin gửi duyệt'),submission)}
+            {group(<PenLine aria-hidden="true" className="size-3.5 text-primary" />,copy('Authoring','Thông tin soạn thảo'),authoring)}
+          </div>
+          {request.event?.detail?.trim() && <div className="border-t border-border px-4 py-3"><p className="text-[length:var(--text-eyebrow)] font-bold uppercase tracking-wide text-muted-foreground">{copy('Request note', 'Ghi chú yêu cầu')}</p><p className="mt-1 whitespace-pre-wrap break-words text-[length:var(--text-body-sm)] text-foreground">{request.event.detail}</p></div>}
+        </section>
         {revision.feedback?.trim() && <section aria-label={copy('Recorded revision feedback','Phản hồi đã ghi nhận')} className="space-y-1 rounded-lg bg-muted/30 p-3"><h3 className="text-xs font-semibold">{copy('Recorded revision feedback','Phản hồi đã ghi nhận')}</h3><p className="whitespace-pre-wrap break-words text-sm">{revision.feedback}</p></section>}
         {request.retry&&<p role="status" className="rounded-lg bg-warning/10 p-3 text-xs">{copy('This approved operation is waiting for projection. Retry uses the existing publication workflow.', 'Thao tác đã duyệt đang chờ đồng bộ. Thử lại sử dụng quy trình phát hành hiện tại.')}</p>}
       </>}
