@@ -33,7 +33,7 @@ async function certificates(page: Page) {
   return state
 }
 
-for (const width of [1440, 390]) test(`certificate batch approves only opened certificates and records the server view at ${width}px`, async ({ page }, info) => {
+for (const width of [1440, 390]) test(`certificate batch approves opened certificates directly and the rest after acknowledgement at ${width}px`, async ({ page }, info) => {
   test.setTimeout(180000)
   await page.setViewportSize({ width, height: 900 })
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message))
@@ -49,16 +49,34 @@ for (const width of [1440, 390]) test(`certificate batch approves only opened ce
   await expect.poll(() => [...new Set(state.viewed)].sort(), { timeout: 30000 }).toEqual(['c2', 'c4'])
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.screenshot({ path: info.outputPath('certificate-batch.png') })
-  // Certificates must be opened before a decision, so the confirmation explains that only opened ones are approved.
-  await dialog.getByRole('button', { name: 'Approve', exact: true }).click()
+  // Approving with unopened certificates selected asks for an explicit acknowledgement before anything is sent.
+  const approve = dialog.getByRole('button', { name: 'Approve', exact: true })
+  await approve.click()
   const confirm = page.getByRole('dialog', { name: 'Some certificates are not reviewed yet' })
-  await expect(confirm.getByRole('alert')).toContainText('only the 2 reviewed certificate(s) will be approved')
-  await expect(confirm.getByRole('checkbox')).toHaveCount(0)
-  await confirm.getByRole('button', { name: 'Approve', exact: true }).click()
+  await expect(confirm.getByRole('alert')).toContainText('4 of 6 selected certificate(s) have not been opened')
+  await expect(confirm.getByRole('button', { name: 'Approve', exact: true })).toBeDisabled()
+  await page.keyboard.press('Escape')
+  await expect(confirm).toBeHidden()
+  expect(state.decisions).toHaveLength(0)
+
+  // Only the opened certificates selected: Approve sends them straight away.
+  const list = dialog.getByRole('region', { name: 'Certificates awaiting approval' })
+  await dialog.getByRole('checkbox', { name: 'Select all shown' }).uncheck()
+  for (const n of [2, 4]) await list.getByRole('checkbox', { name: `Select Certificate ${n}` }).check()
+  await approve.click()
   await expect.poll(() => state.decisions, { timeout: 30000 }).toHaveLength(1)
   expect(state.decisions[0].map(d => d.id).sort()).toEqual(['c2', 'c4'])
   expect(state.decisions[0].every(d => d.decision === 'APPROVE')).toBe(true)
   await expect(dialog.getByTestId('batch-review-row')).toHaveCount(4, { timeout: 15000 })
+
+  // The unopened rest is approved in one batch after the acknowledgement; each revision's view is recorded first.
+  await dialog.getByRole('checkbox', { name: 'Select all shown' }).check()
+  await approve.click()
+  await confirm.getByRole('checkbox').check()
+  await confirm.getByRole('button', { name: 'Approve', exact: true }).click()
+  await expect.poll(() => state.decisions, { timeout: 30000 }).toHaveLength(2)
+  expect(state.decisions[1].map(d => d.id).sort()).toEqual(['c1', 'c3', 'c5', 'c6'])
+  expect([...new Set(state.viewed)].sort()).toEqual(['c1', 'c2', 'c3', 'c4', 'c5', 'c6'])
   expect(errors).toEqual([])
 })
 
