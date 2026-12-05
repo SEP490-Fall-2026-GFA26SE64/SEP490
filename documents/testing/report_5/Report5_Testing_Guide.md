@@ -198,6 +198,8 @@ Chạy trong `backend` (Docker phải đang chạy cho Testcontainers):
 
 Kết quả nằm trong `backend/target/surefire-reports/TEST-*.xml`. Mỗi `<testcase classname=… name=…>` có hoặc không có `<failure>`/`<error>`. Đây là nguồn dữ liệu để điền cột Round 1 trong Excel.
 
+**CI trên GitHub Actions:** workflow [report5-backend-tests.yml](../../../.github/workflows/report5-backend-tests.yml) tự chạy các test backend của cả 4 người. Workflow chạy mỗi khi có push hoặc PR thay đổi `backend/**`, và có thể chạy tay ở tab Actions bằng **Run workflow**. Mỗi workflow nghiệp vụ là một job riêng: WF-01, WF-02, WF-03-04, WF-05. Kết quả theo từng class hiện trong Summary của run. Thư mục `surefire-reports` được tải lên làm artifact `surefire-<WF>` và giữ 14 ngày. Khi thêm hoặc đổi tên class test, cập nhật danh sách `tests:` của workflow tương ứng trong file này. System, E2E và NFR (Playwright) chưa chạy trên CI.
+
 ### 6.2 Stack Docker cô lập cho System/E2E/NFR
 
 Dùng **project name riêng và port riêng** để không đụng vào database phát triển của người khác. Ví dụ WF-01 (chạy ở thư mục gốc repo):
