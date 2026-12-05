@@ -44,6 +44,9 @@ export function RoiForecastPage() {
       <div className="space-y-6 pb-16">
         {/* Actions Bar */}
         <PageHeader
+          title="Training ROI Forecast"
+          description="Evaluate projected training impact, skill-gap closure, and return on investment across your workforce."
+          icon={<Sparkles className="h-5 w-5" aria-hidden="true" />}
           actions={
             <div className="flex items-center gap-2">
               <Badge variant="secondary" className="font-mono text-xs">

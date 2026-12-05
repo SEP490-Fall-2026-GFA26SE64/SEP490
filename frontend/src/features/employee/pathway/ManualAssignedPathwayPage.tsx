@@ -29,6 +29,8 @@ export function ManualAssignedPathwayPage() {
       <div className="space-y-6 pb-16">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <PageHeader
+            title={vi ? 'Lộ trình học tập' : 'Learning Pathway'}
+            description={vi ? 'Theo dõi các học phần được phân công và tiến độ hoàn thành lộ trình.' : 'Follow your assigned learning modules and track pathway completion.'}
             actions={
               <div className="flex w-full flex-wrap items-center justify-between gap-3">
                 {selected && !loading && !error && (

@@ -220,6 +220,9 @@ export const IndividualSkillCatalogPage: React.FC = () => {
 
       {/* Actions Bar */}
       <PageHeader
+        title="Skills Catalog"
+        description="Explore available technical micro-skills, track your current proficiency, and discover career paths."
+        icon={<Sparkles className="w-5 h-5" aria-hidden="true" />}
         actions={
           <div className="flex items-center gap-2">
             <Link to="/employee/pathway">

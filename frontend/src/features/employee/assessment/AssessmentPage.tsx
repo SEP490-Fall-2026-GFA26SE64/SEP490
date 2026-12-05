@@ -1618,6 +1618,9 @@ export function AssessmentPage() {
           <div className="space-y-6">
             {/* Actions Bar */}
             <PageHeader
+              title="Assessments"
+              description="Review your baseline and skill assessments, check completion history, and track readiness."
+              icon={<Sparkles className="h-5 w-5" aria-hidden="true" />}
               actions={
                 <div className="w-full flex items-center justify-between gap-2.5 flex-wrap">
                   <TargetRoleSelector />

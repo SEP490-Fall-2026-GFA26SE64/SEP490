@@ -1,6 +1,6 @@
 import { Sparkles, Target } from 'lucide-react'
 import { Navigate, useLocation, useSearchParams } from 'react-router-dom'
-import { Heading } from '../../../shared/components/typography/Heading'
+import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../shared/components/ui/Tabs'
 import { useTranslation } from '../../../shared/i18n/LanguageContext'
 import { WorkspaceLayout } from '../../../shared/layouts/WorkspaceLayout'
@@ -19,7 +19,8 @@ export function EmployeeTargetRolesPage() {
 
 export function EmployeeUpskillingPage() {
   const [params, setParams] = useSearchParams()
-  const { t } = useTranslation()
+  const { language, t } = useTranslation()
+  const vi = language === 'vi'
   const tab = params.get('tab') === 'skills' ? 'skills' : 'roles'
   const changeTab = (value: string) => {
     const query = new URLSearchParams(params)
@@ -27,7 +28,16 @@ export function EmployeeUpskillingPage() {
     setParams(query)
   }
   return <WorkspaceLayout>
-    <Heading level={1} className="sr-only">{t('nav.upskilling')}</Heading>
+    <PageHeader
+      title={t('nav.upskilling')}
+      description={
+        vi
+          ? 'Khám phá vai trò mục tiêu phù hợp, theo dõi kỹ năng đang phát triển và bắt đầu lộ trình học tập cá nhân.'
+          : 'Explore target job roles, review active skills, and start your personalized upskilling journey.'
+      }
+      icon={<Target size={20} aria-hidden="true" />}
+      className="mb-5"
+    />
     <Tabs value={tab} onValueChange={changeTab} className="min-w-0 space-y-5 pb-8">
       <div className="flex justify-end">
         <TabsList role="tablist" aria-label={t('nav.upskilling')} className="w-auto gap-1">

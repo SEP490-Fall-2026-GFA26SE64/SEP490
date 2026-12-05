@@ -153,6 +153,8 @@ export function PlatformOrganizationsPage() {
       <div className="space-y-6 pb-16">
         {/* Actions Bar */}
         <PageHeader
+          title="Organizations"
+          description="Oversee registered organizations, workspace provisioning, and subscription statuses."
           actions={
             <Button
               variant="primary"

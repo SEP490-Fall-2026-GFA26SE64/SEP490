@@ -1582,6 +1582,8 @@ function OwnedCompetencyOntologyPage() {
       <div className="space-y-6 pb-16">
         {/* Actions Bar */}
         <PageHeader
+          title="Competency Ontology"
+          description="Manage domain competencies, technical micro-skills, and prerequisite relationships across your knowledge graph."
           actions={
             <div className="flex items-center gap-2">
               {activeTab === 'skills' && (

@@ -463,6 +463,8 @@ export function UserManagementPage() {
       <div className="space-y-6 pb-16">
         {/* Actions Bar */}
         <PageHeader
+          title="Team Members"
+          description="Manage employee accounts, role assignments, and seat allocation for your organization."
           actions={
             <div className="flex items-center gap-2">
               <Button

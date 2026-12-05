@@ -20,6 +20,8 @@ export function SystemStatusPage() {
       <div className="space-y-6 pb-16">
         {/* Actions Bar */}
         <PageHeader
+          title="System Status"
+          description="Monitor live service health, database connectivity, and runtime telemetry."
           actions={
             <Button
               variant="outline"
