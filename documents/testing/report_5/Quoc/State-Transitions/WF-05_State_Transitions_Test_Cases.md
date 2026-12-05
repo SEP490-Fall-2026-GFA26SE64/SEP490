@@ -13,13 +13,13 @@ These tests check how saved work moves through its main stages.
 
 | TC ID | Description | Covers | Type | Auto/Manual | Final result |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| [TC-WF05-STT01](#tc-wf05-stt01--activate-a-baseline-and-replace-it-with-an-updated-rule) | Activate a Baseline and replace it with an updated rule | `TC-WF05-S01` | State transition | Auto | Passed |
-| [TC-WF05-STT02](#tc-wf05-stt02--finish-a-baseline-by-submission-or-when-time-runs-out) | Finish a Baseline by submission or when time runs out | `TC-WF05-S02` | State transition | Auto | Passed |
-| [TC-WF05-STT03](#tc-wf05-stt03--change-a-target-only-after-required-work-is-complete) | Change a target only after required work is complete | `TC-WF05-S03` | State transition | Auto | Passed |
-| [TC-WF05-STT04](#tc-wf05-stt04--retry-a-failed-pathway-request-and-record-the-experts-decision) | Retry a failed pathway request and record the Expert's decision | `TC-WF05-S04` | State transition | Auto | Passed |
-| [TC-WF05-STT05](#tc-wf05-stt05--complete-extra-learning-and-pass-a-fresh-assessment) | Complete extra learning and pass a fresh assessment | `TC-WF05-S05` | State transition | Auto | Passed |
-| [TC-WF05-STT06](#tc-wf05-stt06--reject-a-certificate-and-accept-a-corrected-submission-for-review) | Reject a certificate and accept a corrected submission for review | `TC-WF05-S06` | State transition | Auto | Passed |
-| [TC-WF05-STT07](#tc-wf05-stt07--approve-a-certificate-and-complete-the-matching-requirement) | Approve a certificate and complete the matching requirement | `TC-WF05-S07` | State transition | Auto | Passed |
+| [TC-WF05-STT01](#tc-wf05-stt01--activate-a-baseline-and-replace-it-with-an-updated-rule) | Activate a Baseline and replace it with an updated rule | `TR-WF05-01` | State transition | Auto | Passed |
+| [TC-WF05-STT02](#tc-wf05-stt02--finish-a-baseline-by-submission-or-when-time-runs-out) | Finish a Baseline by submission or when time runs out | `TR-WF05-02` | State transition | Auto | Passed |
+| [TC-WF05-STT03](#tc-wf05-stt03--change-a-target-only-after-required-work-is-complete) | Change a target only after required work is complete | `TR-WF05-03` | State transition | Auto | Passed |
+| [TC-WF05-STT04](#tc-wf05-stt04--retry-a-failed-pathway-request-and-record-the-experts-decision) | Retry a failed pathway request and record the Expert's decision | `TR-WF05-04` | State transition | Auto | Passed |
+| [TC-WF05-STT05](#tc-wf05-stt05--complete-extra-learning-and-pass-a-fresh-assessment) | Complete extra learning and pass a fresh assessment | `TR-WF05-05` | State transition | Auto | Passed |
+| [TC-WF05-STT06](#tc-wf05-stt06--reject-a-certificate-and-accept-a-corrected-submission-for-review) | Reject a certificate and accept a corrected submission for review | `TR-WF05-06` | State transition | Auto | Passed |
+| [TC-WF05-STT07](#tc-wf05-stt07--approve-a-certificate-and-complete-the-matching-requirement) | Approve a certificate and complete the matching requirement | `TR-WF05-07` | State transition | Auto | Passed |
 
 ## 2. How to run
 
@@ -36,7 +36,7 @@ cd backend
 
 | Property | Value |
 | :--- | :--- |
-| Covers | `TC-WF05-S01` |
+| Covers | `TR-WF05-01` |
 | Type | State transition |
 | Level | Integration |
 | Technique | State transition |
@@ -68,7 +68,7 @@ Only valid versions become active. A paper already started keeps its rules.
 
 | Property | Value |
 | :--- | :--- |
-| Covers | `TC-WF05-S02` |
+| Covers | `TR-WF05-02` |
 | Type | State transition |
 | Level | Integration |
 | Technique | State transition |
@@ -101,7 +101,7 @@ Each paper has one saved result. A late answer cannot change it.
 
 | Property | Value |
 | :--- | :--- |
-| Covers | `TC-WF05-S03` |
+| Covers | `TR-WF05-03` |
 | Type | State transition |
 | Level | Integration |
 | Technique | State transition |
@@ -133,7 +133,7 @@ The change succeeds after completion. History and earlier proof remain.
 
 | Property | Value |
 | :--- | :--- |
-| Covers | `TC-WF05-S04` |
+| Covers | `TR-WF05-04` |
 | Type | State transition |
 | Level | Integration |
 | Technique | State transition |
@@ -166,7 +166,7 @@ The retry uses the same request. Only the assigned Expert can approve the curren
 
 | Property | Value |
 | :--- | :--- |
-| Covers | `TC-WF05-S05` |
+| Covers | `TR-WF05-05` |
 | Type | State transition |
 | Level | Integration |
 | Technique | State transition |
@@ -198,7 +198,7 @@ The pathway reaches Completed. The earlier failed result is still in history.
 
 | Property | Value |
 | :--- | :--- |
-| Covers | `TC-WF05-S06` |
+| Covers | `TR-WF05-06` |
 | Type | State transition |
 | Level | Integration |
 | Technique | State transition |
@@ -231,7 +231,7 @@ The correction is pending and the original rejection stays in history.
 
 | Property | Value |
 | :--- | :--- |
-| Covers | `TC-WF05-S07` |
+| Covers | `TR-WF05-07` |
 | Type | State transition |
 | Level | Integration |
 | Technique | State transition |
