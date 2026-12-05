@@ -177,6 +177,8 @@ export function recordedCase(code: string): Recorder {
     r.page = await r.context.newPage()
     await r.page.goto(process.env.REPORT5_START ?? '/').catch(() => undefined)
   })
+  // Playwright requires fixture destructuring, even when this hook uses no fixtures.
+  // eslint-disable-next-line no-empty-pattern
   test.afterEach(async ({}, testInfo: TestInfo) => {
     if (testInfo.status === testInfo.expectedStatus || !r.page || r.page.isClosed()) return
     const lines = (testInfo.error?.message ?? 'Failed').replace(ANSI, '').split('\n').map(line => line.trim()).filter(Boolean)
