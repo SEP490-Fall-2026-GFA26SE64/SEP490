@@ -1,0 +1,408 @@
+{
+  "config": {
+    "argv": [
+      "/usr/local/bin/node",
+      "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/node_modules/.bin/playwright",
+      "test",
+      "--config=playwright.evidence-wf0304.config.ts",
+      "EVIDENCE-WF03-system-tests"
+    ],
+    "configFile": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/playwright.evidence-wf0304.config.ts",
+    "rootDir": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/test-results/evidence-wf0304",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "evidence-chrome",
+        "name": "evidence-chrome",
+        "testDir": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "EVIDENCE-WF0[34]-*.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../documents/testing/report_5/evidence/TC-WF03-04/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "EVIDENCE-WF03-system-tests.spec.ts",
+      "file": "EVIDENCE-WF03-system-tests.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "WF-03 system tests (TC-WF03-ST01 – ST06)",
+          "file": "EVIDENCE-WF03-system-tests.spec.ts",
+          "line": 47,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-WF03-ST01 Expert creates a module draft",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF03-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 39531,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T20:00:02.629Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF03-system-tests.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e35d8b8492c9bc44e74e-0c53ff2bb357784bb6bc",
+              "file": "EVIDENCE-WF03-system-tests.spec.ts",
+              "line": 68,
+              "column": 3
+            },
+            {
+              "title": "TC-WF03-ST02 Module without skill and level cannot be saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF03-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 23393,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T20:00:52.756Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF03-system-tests.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e35d8b8492c9bc44e74e-6c1b94bfa73aaac98932",
+              "file": "EVIDENCE-WF03-system-tests.spec.ts",
+              "line": 100,
+              "column": 3
+            },
+            {
+              "title": "TC-WF03-ST03 Responsible Expert submits the module",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF03-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20050,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T20:01:16.180Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF03-system-tests.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e35d8b8492c9bc44e74e-d10331fd954f5abbbf08",
+              "file": "EVIDENCE-WF03-system-tests.spec.ts",
+              "line": 123,
+              "column": 3
+            },
+            {
+              "title": "TC-WF03-ST04 Peer Expert has read-only access",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF03-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 25415,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T20:01:36.266Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF03-system-tests.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e35d8b8492c9bc44e74e-90d8151c4314eb6edbf7",
+              "file": "EVIDENCE-WF03-system-tests.spec.ts",
+              "line": 138,
+              "column": 3
+            },
+            {
+              "title": "TC-WF03-ST05 L&D Manager approves and releases the module",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF03-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 27326,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T20:02:01.721Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF03-system-tests.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e35d8b8492c9bc44e74e-7b711dcb2d8557c45c9c",
+              "file": "EVIDENCE-WF03-system-tests.spec.ts",
+              "line": 160,
+              "column": 3
+            },
+            {
+              "title": "TC-WF03-ST06 L&D Manager returns a module with feedback",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF03-system-tests.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "evidence-chrome",
+                  "projectName": "evidence-chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 51421,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-04T20:02:29.074Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/Users/nguyenan/Documents/FINAL FPT/Project/SEP490/frontend/system-tests/EVIDENCE-WF03-system-tests.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e35d8b8492c9bc44e74e-2b2e2078894e28b739aa",
+              "file": "EVIDENCE-WF03-system-tests.spec.ts",
+              "line": 183,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T20:00:02.057Z",
+    "duration": 199390.80000000002,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

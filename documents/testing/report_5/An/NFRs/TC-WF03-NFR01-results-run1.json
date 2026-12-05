@@ -1,0 +1,567 @@
+{
+  "testCase": "TC-WF03-NFR01",
+  "requirement": "NFR-P03",
+  "environment": {
+    "measuredAt": "2026-12-04T19:58:05.725Z",
+    "baseURL": "http://127.0.0.1:8094",
+    "client": "Playwright APIRequestContext, 1 learner (an.pham@lotus-digital.example.com)",
+    "os": "Darwin 25.5.0 arm64",
+    "cpu": "Apple M1 × 8",
+    "ramGb": 8,
+    "node": "v22.16.0",
+    "docker": "Docker version 29.2.0, build 0b9d198",
+    "stack": "docker compose -p alg-report5-an (compose.dev.yml; API with PATHWAY_INITIAL_WORKER_ENABLED=false, WORKSPACE_DEVSEED_ENABLED=false)"
+  },
+  "workload": {
+    "progress": {
+      "modules": [
+        {
+          "moduleId": "faf1f21d-4d3a-3507-aff2-b92e4cdc2a6b",
+          "lessonId": "5a7e0fb5-2528-3662-bf97-3219718e9ab7-text",
+          "revision": 1,
+          "duration": 60
+        },
+        {
+          "moduleId": "d64b86cc-e33a-3edd-b0d2-3ff267555b96",
+          "lessonId": "b57fb9c2-90f1-3899-94e5-c1d1ce69b32c-text",
+          "revision": 1,
+          "duration": 60
+        },
+        {
+          "moduleId": "8d50a56f-4b7b-377b-a709-50934d168073",
+          "lessonId": "69f9dfad-9960-3504-bf7d-c0566a012f87-text",
+          "revision": 1,
+          "duration": 60
+        }
+      ],
+      "roundsPerPhase": 20,
+      "inFlight": 12
+    },
+    "answers": {
+      "attemptId": "1a97ee48-0aa6-448e-bda9-8e94f55a478f",
+      "openQuestions": 27,
+      "isolatedQuestions": 8,
+      "mixedQuestions": 19,
+      "duplicatesPerQuestion": 3,
+      "competitorsPerQuestion": 2
+    },
+    "submits": {
+      "concurrent": 3,
+      "sharedKey": true,
+      "statuses": [
+        200,
+        200,
+        200
+      ]
+    }
+  },
+  "results": [
+    {
+      "operation": "P1 progress only · PUT lesson progress",
+      "samples": 60,
+      "ok2xx": 60,
+      "conflict409": 0,
+      "other4xx": 0,
+      "errors5xxOrNetwork": 0,
+      "minMs": 264.8,
+      "medianMs": 593.4,
+      "p95Ms": 971,
+      "maxMs": 1057.8
+    },
+    {
+      "operation": "P2 answers only · POST answer",
+      "samples": 40,
+      "ok2xx": 18,
+      "conflict409": 22,
+      "other4xx": 0,
+      "errors5xxOrNetwork": 0,
+      "minMs": 57.9,
+      "medianMs": 96.4,
+      "p95Ms": 147,
+      "maxMs": 173.7
+    },
+    {
+      "operation": "P3 mixed · PUT lesson progress",
+      "samples": 60,
+      "ok2xx": 41,
+      "conflict409": 0,
+      "other4xx": 0,
+      "errors5xxOrNetwork": 19,
+      "minMs": 128.7,
+      "medianMs": 1286.4,
+      "p95Ms": 2542.1,
+      "maxMs": 2656.2
+    },
+    {
+      "operation": "P3 mixed · POST answer",
+      "samples": 95,
+      "ok2xx": 38,
+      "conflict409": 52,
+      "other4xx": 0,
+      "errors5xxOrNetwork": 5,
+      "minMs": 41,
+      "medianMs": 69,
+      "p95Ms": 1787.9,
+      "maxMs": 3010.2
+    },
+    {
+      "operation": "Submit · POST submit",
+      "samples": 3,
+      "ok2xx": 3,
+      "conflict409": 0,
+      "other4xx": 0,
+      "errors5xxOrNetwork": 0,
+      "minMs": 135.3,
+      "medianMs": 146.1,
+      "p95Ms": 154.1,
+      "maxMs": 154.1
+    }
+  ],
+  "rounds": [
+    {
+      "phase": "P2 answers only",
+      "position": 4,
+      "acceptedStates": 1,
+      "ok": 1,
+      "conflicts": 4,
+      "failures": 0,
+      "codes": [
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "200"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P2 answers only",
+      "position": 5,
+      "acceptedStates": 1,
+      "ok": 1,
+      "conflicts": 4,
+      "failures": 0,
+      "codes": [
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "200"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P2 answers only",
+      "position": 6,
+      "acceptedStates": 1,
+      "ok": 1,
+      "conflicts": 4,
+      "failures": 0,
+      "codes": [
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "200",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P2 answers only",
+      "position": 7,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P2 answers only",
+      "position": 8,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P2 answers only",
+      "position": 9,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P2 answers only",
+      "position": 10,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P2 answers only",
+      "position": 11,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 12,
+      "acceptedStates": 0,
+      "ok": 0,
+      "conflicts": 0,
+      "failures": 5,
+      "codes": [
+        "503 DEPENDENCY_UNAVAILABLE",
+        "503 DEPENDENCY_UNAVAILABLE",
+        "500",
+        "500",
+        "500"
+      ],
+      "recovered": true
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 13,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 14,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 15,
+      "acceptedStates": 1,
+      "ok": 1,
+      "conflicts": 4,
+      "failures": 0,
+      "codes": [
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "200",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 16,
+      "acceptedStates": 1,
+      "ok": 1,
+      "conflicts": 4,
+      "failures": 0,
+      "codes": [
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "200",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 17,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 18,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 19,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 20,
+      "acceptedStates": 1,
+      "ok": 1,
+      "conflicts": 4,
+      "failures": 0,
+      "codes": [
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "200",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 21,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 22,
+      "acceptedStates": 1,
+      "ok": 1,
+      "conflicts": 4,
+      "failures": 0,
+      "codes": [
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "200"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 23,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 24,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 25,
+      "acceptedStates": 1,
+      "ok": 1,
+      "conflicts": 4,
+      "failures": 0,
+      "codes": [
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "200",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 26,
+      "acceptedStates": 1,
+      "ok": 1,
+      "conflicts": 4,
+      "failures": 0,
+      "codes": [
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "200"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 27,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 28,
+      "acceptedStates": 1,
+      "ok": 1,
+      "conflicts": 4,
+      "failures": 0,
+      "codes": [
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "200",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 29,
+      "acceptedStates": 1,
+      "ok": 1,
+      "conflicts": 4,
+      "failures": 0,
+      "codes": [
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION",
+        "200",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    },
+    {
+      "phase": "P3 mixed",
+      "position": 30,
+      "acceptedStates": 1,
+      "ok": 3,
+      "conflicts": 2,
+      "failures": 0,
+      "codes": [
+        "200",
+        "200",
+        "200",
+        "409 STALE_ATTEMPT_REVISION",
+        "409 STALE_ATTEMPT_REVISION"
+      ],
+      "recovered": false
+    }
+  ],
+  "reconciliation": {
+    "learnerProgressRowsForModules": 3,
+    "expectedProgressRows": 3,
+    "progressDuplicateKeys": 0,
+    "answeredQuestionsAfter": 30,
+    "expectedAnsweredQuestions": 30,
+    "roundsWithMoreThanOneAcceptedState": 0,
+    "attemptRevisionBefore": 4,
+    "attemptRevisionAfterAnswers": 31,
+    "expectedRevisionAfterAnswers": 31,
+    "finalState": "FINALIZED",
+    "resultRows": 0
+  }
+}

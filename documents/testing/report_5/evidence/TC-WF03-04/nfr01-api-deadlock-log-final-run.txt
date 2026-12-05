@@ -1,0 +1,480 @@
+# docker logs alg-report5-an-api-1 during the final NFR run (learner duy.vo, 2026-12-04T20:09:30Z-20:10:05Z UTC = 2026-12-05 03:09-03:10 ICT); deadlock lines with the following 6 lines
+2026-12-04T20:09:51.493Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-21] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3535 waits for ShareLock on transaction 12099; blocked by process 3703.
+Process 3703 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3447.
+Process 3447 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3535.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"
+2026-12-04T20:09:51.493Z ERROR 1 --- [adapt-learn-graph] [nio-8080-exec-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3703 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3447.
+Process 3447 waits for ShareLock on transaction 12099; blocked by process 3703.
+  Hint: See server log for query details.
+2026-12-04T20:09:51.507Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-21] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception
+
+org.springframework.dao.CannotAcquireLockException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3535 waits for ShareLock on transaction 12099; blocked by process 3703.
+Process 3703 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3447.
+Process 3447 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3535.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"] [n/a]; SQL [n/a]
+	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.convertHibernateAccessException(HibernateJpaDialect.java:287) ~[spring-orm-6.2.19.jar!/:6.2.19]
+--
+Caused by: org.hibernate.exception.LockAcquisitionException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3535 waits for ShareLock on transaction 12099; blocked by process 3703.
+Process 3703 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3447.
+Process 3447 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3535.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"] [n/a]
+	at org.hibernate.dialect.PostgreSQLDialect.lambda$buildSQLExceptionConversionDelegate$1(PostgreSQLDialect.java:1086) ~[hibernate-core-6.6.53.Final.jar!/:na]
+--
+Caused by: org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3535 waits for ShareLock on transaction 12099; blocked by process 3703.
+Process 3703 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3447.
+Process 3447 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3535.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:52.509Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-26] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3477.
+Process 3477 waits for ShareLock on transaction 12101; blocked by process 3382.
+Process 3382 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3703.
+  Hint: See server log for query details.
+2026-12-04T20:09:52.515Z  WARN 1 --- [adapt-learn-graph] [nio-8080-exec-9] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 40P01
+2026-12-04T20:09:52.515Z ERROR 1 --- [adapt-learn-graph] [nio-8080-exec-9] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3535 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3477.
+Process 3477 waits for ShareLock on transaction 12101; blocked by process 3382.
+Process 3382 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3535.
+  Hint: See server log for query details.
+2026-12-04T20:09:52.513Z ERROR 1 --- [adapt-learn-graph] [nio-8080-exec-2] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: jakarta.persistence.OptimisticLockException: org.hibernate.exception.LockAcquisitionException: JDBC exception executing SQL [SELECT 1 FROM (SELECT pg_advisory_xact_lock(hashtextextended(?, 0))) l] [ERROR: deadlock detected
+  Detail: Process 3703 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3447.
+Process 3447 waits for ShareLock on transaction 12099; blocked by process 3703.
+  Hint: See server log for query details.] [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3703 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3447.
+Process 3447 waits for ShareLock on transaction 12099; blocked by process 3703.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2589) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:431) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:52.529Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-26] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.CannotAcquireLockException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3477.
+Process 3477 waits for ShareLock on transaction 12101; blocked by process 3382.
+Process 3382 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3703.
+  Hint: See server log for query details.] [n/a]; SQL [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3477.
+Process 3477 waits for ShareLock on transaction 12101; blocked by process 3382.
+Process 3382 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3703.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:52.546Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-15] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3477 waits for ShareLock on transaction 12101; blocked by process 3382.
+Process 3382 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3477.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"
+2026-12-04T20:09:52.551Z  WARN 1 --- [adapt-learn-graph] [io-8080-exec-19] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 40P01
+2026-12-04T20:09:52.549Z ERROR 1 --- [adapt-learn-graph] [nio-8080-exec-9] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.CannotAcquireLockException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3535 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3477.
+Process 3477 waits for ShareLock on transaction 12101; blocked by process 3382.
+Process 3382 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3535.
+  Hint: See server log for query details.] [n/a]; SQL [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3535 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3477.
+Process 3477 waits for ShareLock on transaction 12101; blocked by process 3382.
+Process 3382 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3535.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:52.551Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-19] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3382 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3609.
+Process 3609 waits for ShareLock on transaction 12101; blocked by process 3382.
+  Hint: See server log for query details.
+2026-12-04T20:09:52.566Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-15] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception
+
+org.springframework.dao.CannotAcquireLockException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3477 waits for ShareLock on transaction 12101; blocked by process 3382.
+Process 3382 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3477.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"] [n/a]; SQL [n/a]
+	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.convertHibernateAccessException(HibernateJpaDialect.java:287) ~[spring-orm-6.2.19.jar!/:6.2.19]
+--
+Caused by: org.hibernate.exception.LockAcquisitionException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3477 waits for ShareLock on transaction 12101; blocked by process 3382.
+Process 3382 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3477.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"] [n/a]
+	at org.hibernate.dialect.PostgreSQLDialect.lambda$buildSQLExceptionConversionDelegate$1(PostgreSQLDialect.java:1086) ~[hibernate-core-6.6.53.Final.jar!/:na]
+--
+Caused by: org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3477 waits for ShareLock on transaction 12101; blocked by process 3382.
+Process 3382 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3477.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:52.568Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-19] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: jakarta.persistence.OptimisticLockException: org.hibernate.exception.LockAcquisitionException: JDBC exception executing SQL [SELECT 1 FROM (SELECT pg_advisory_xact_lock(hashtextextended(?, 0))) l] [ERROR: deadlock detected
+  Detail: Process 3382 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3609.
+Process 3609 waits for ShareLock on transaction 12101; blocked by process 3382.
+  Hint: See server log for query details.] [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3382 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3609.
+Process 3609 waits for ShareLock on transaction 12101; blocked by process 3382.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2589) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:53.535Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-22] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3535 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3492.
+Process 3492 waits for ShareLock on transaction 12107; blocked by process 3609.
+Process 3609 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3535.
+  Hint: See server log for query details.
+2026-12-04T20:09:53.549Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-22] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: jakarta.persistence.OptimisticLockException: org.hibernate.exception.LockAcquisitionException: JDBC exception executing SQL [SELECT 1 FROM (SELECT pg_advisory_xact_lock(hashtextextended(?, 0))) l] [ERROR: deadlock detected
+  Detail: Process 3535 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3492.
+Process 3492 waits for ShareLock on transaction 12107; blocked by process 3609.
+Process 3609 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3535.
+  Hint: See server log for query details.] [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3535 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3492.
+Process 3492 waits for ShareLock on transaction 12107; blocked by process 3609.
+Process 3609 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3535.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:53.556Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-23] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3492 waits for ShareLock on transaction 12107; blocked by process 3609.
+Process 3609 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3492.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"
+2026-12-04T20:09:53.557Z  WARN 1 --- [adapt-learn-graph] [io-8080-exec-17] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 40P01
+2026-12-04T20:09:53.557Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-17] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3477 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3789.
+Process 3789 waits for ShareLock on transaction 12107; blocked by process 3609.
+Process 3609 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3477.
+  Hint: See server log for query details.
+2026-12-04T20:09:53.582Z  WARN 1 --- [adapt-learn-graph] [io-8080-exec-10] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 40P01
+2026-12-04T20:09:53.582Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-10] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3609 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3789.
+Process 3789 waits for ShareLock on transaction 12107; blocked by process 3609.
+  Hint: See server log for query details.
+2026-12-04T20:09:54.587Z  WARN 1 --- [adapt-learn-graph] [io-8080-exec-14] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 40P01
+2026-12-04T20:09:54.587Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-14] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3344 waits for ShareLock on transaction 12111; blocked by process 3789.
+Process 3789 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3344.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"
+2026-12-04T20:09:54.600Z  WARN 1 --- [adapt-learn-graph] [io-8080-exec-12] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 40P01
+2026-12-04T20:09:54.599Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-17] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: jakarta.persistence.OptimisticLockException: org.hibernate.exception.LockAcquisitionException: JDBC exception executing SQL [SELECT 1 FROM (SELECT pg_advisory_xact_lock(hashtextextended(?, 0))) l] [ERROR: deadlock detected
+  Detail: Process 3477 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3789.
+Process 3789 waits for ShareLock on transaction 12107; blocked by process 3609.
+Process 3609 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3477.
+  Hint: See server log for query details.] [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3477 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3789.
+Process 3789 waits for ShareLock on transaction 12107; blocked by process 3609.
+Process 3609 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3477.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:54.603Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-12] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3789 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12111; blocked by process 3789.
+  Hint: See server log for query details.
+2026-12-04T20:09:54.601Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-23] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.CannotAcquireLockException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3492 waits for ShareLock on transaction 12107; blocked by process 3609.
+Process 3609 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3492.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"] [n/a]; SQL [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3492 waits for ShareLock on transaction 12107; blocked by process 3609.
+Process 3609 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3492.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:54.607Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-10] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: jakarta.persistence.OptimisticLockException: org.hibernate.exception.LockAcquisitionException: JDBC exception executing SQL [SELECT 1 FROM (SELECT pg_advisory_xact_lock(hashtextextended(?, 0))) l] [ERROR: deadlock detected
+  Detail: Process 3609 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3789.
+Process 3789 waits for ShareLock on transaction 12107; blocked by process 3609.
+  Hint: See server log for query details.] [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3609 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3789.
+Process 3789 waits for ShareLock on transaction 12107; blocked by process 3609.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2589) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:54.612Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-12] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: jakarta.persistence.OptimisticLockException: org.hibernate.exception.LockAcquisitionException: JDBC exception executing SQL [SELECT 1 FROM (SELECT pg_advisory_xact_lock(hashtextextended(?, 0))) l] [ERROR: deadlock detected
+  Detail: Process 3789 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12111; blocked by process 3789.
+  Hint: See server log for query details.] [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3789 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12111; blocked by process 3789.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2589) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:431) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:54.617Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-14] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.CannotAcquireLockException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3344 waits for ShareLock on transaction 12111; blocked by process 3789.
+Process 3789 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3344.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"] [n/a]; SQL [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3344 waits for ShareLock on transaction 12111; blocked by process 3789.
+Process 3789 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3381.
+Process 3381 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3344.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:55.622Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-25] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3382 waits for ShareLock on transaction 12117; blocked by process 3703.
+Process 3703 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3447.
+Process 3447 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3382.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"
+2026-12-04T20:09:55.632Z  WARN 1 --- [adapt-learn-graph] [io-8080-exec-20] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 40P01
+2026-12-04T20:09:55.632Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-20] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3447 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3535.
+Process 3535 waits for ShareLock on transaction 12117; blocked by process 3703.
+Process 3703 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3447.
+  Hint: See server log for query details.
+2026-12-04T20:09:55.643Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-25] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.CannotAcquireLockException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3382 waits for ShareLock on transaction 12117; blocked by process 3703.
+Process 3703 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3447.
+Process 3447 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3382.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"] [n/a]; SQL [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3382 waits for ShareLock on transaction 12117; blocked by process 3703.
+Process 3703 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3447.
+Process 3447 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3382.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:57.318Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-26] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3609 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3609.
+  Hint: See server log for query details.
+2026-12-04T20:09:57.318Z  WARN 1 --- [adapt-learn-graph] [io-8080-exec-15] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 40P01
+2026-12-04T20:09:57.318Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-15] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3382 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3382.
+  Hint: See server log for query details.
+2026-12-04T20:09:57.319Z  WARN 1 --- [adapt-learn-graph] [io-8080-exec-21] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 40P01
+2026-12-04T20:09:57.319Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-21] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3789 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3789.
+  Hint: See server log for query details.
+2026-12-04T20:09:57.327Z  WARN 1 --- [adapt-learn-graph] [nio-8080-exec-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 40P01
+2026-12-04T20:09:57.327Z ERROR 1 --- [adapt-learn-graph] [nio-8080-exec-2] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3535 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3535.
+  Hint: See server log for query details.
+2026-12-04T20:09:57.332Z  WARN 1 --- [adapt-learn-graph] [io-8080-exec-25] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 40P01
+2026-12-04T20:09:57.334Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-25] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3447 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3447.
+  Hint: See server log for query details.
+2026-12-04T20:09:57.326Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-26] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.CannotAcquireLockException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3609 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3609.
+  Hint: See server log for query details.] [n/a]; SQL [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3609 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3609.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+org.springframework.dao.CannotAcquireLockException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3382 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3382.
+  Hint: See server log for query details.] [n/a]; SQL [n/a]
+	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.convertHibernateAccessException(HibernateJpaDialect.java:287) ~[spring-orm-6.2.19.jar!/:6.2.19]
+--
+Caused by: org.hibernate.exception.LockAcquisitionException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3382 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3382.
+  Hint: See server log for query details.] [n/a]
+	at org.hibernate.dialect.PostgreSQLDialect.lambda$buildSQLExceptionConversionDelegate$1(PostgreSQLDialect.java:1086) ~[hibernate-core-6.6.53.Final.jar!/:na]
+--
+Caused by: org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3382 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3382.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:57.336Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-19] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3477 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3477.
+  Hint: See server log for query details.
+2026-12-04T20:09:57.339Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-21] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.CannotAcquireLockException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3789 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3789.
+  Hint: See server log for query details.] [n/a]; SQL [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3789 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3789.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:57.345Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-19] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.CannotAcquireLockException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3477 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3477.
+  Hint: See server log for query details.] [n/a]; SQL [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3477 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3477.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:57.343Z ERROR 1 --- [adapt-learn-graph] [nio-8080-exec-2] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.CannotAcquireLockException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3535 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3535.
+  Hint: See server log for query details.] [n/a]; SQL [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3535 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3535.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:57.349Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-25] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.CannotAcquireLockException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3447 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3447.
+  Hint: See server log for query details.] [n/a]; SQL [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3447 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3447.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:57.428Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-24] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3492 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3492.
+  Hint: See server log for query details.
+2026-12-04T20:09:57.540Z  WARN 1 --- [adapt-learn-graph] [nio-8080-exec-9] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 40P01
+2026-12-04T20:09:57.540Z ERROR 1 --- [adapt-learn-graph] [nio-8080-exec-9] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"
+2026-12-04T20:09:57.569Z  WARN 1 --- [adapt-learn-graph] [nio-8080-exec-6] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 40P01
+2026-12-04T20:09:57.569Z ERROR 1 --- [adapt-learn-graph] [nio-8080-exec-6] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: deadlock detected
+  Detail: Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for ShareLock on transaction 12177; blocked by process 3344.
+  Hint: See server log for query details.
+2026-12-04T20:09:57.731Z ERROR 1 --- [adapt-learn-graph] [nio-8080-exec-9] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.CannotAcquireLockException: JDBC exception executing SQL [SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE] [ERROR: deadlock detected
+  Detail: Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"] [n/a]; SQL [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3381 waits for ShareLock on transaction 12177; blocked by process 3344.
+Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for AccessExclusiveLock on tuple (1,11) of relation 16419 of database 16384; blocked by process 3381.
+  Hint: See server log for query details.
+  Where: while locking tuple (1,11) in relation "account"
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+--
+2026-12-04T20:09:57.792Z ERROR 1 --- [adapt-learn-graph] [nio-8080-exec-6] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: jakarta.persistence.OptimisticLockException: org.hibernate.exception.LockAcquisitionException: JDBC exception executing SQL [SELECT 1 FROM (SELECT pg_advisory_xact_lock(hashtextextended(?, 0))) l] [ERROR: deadlock detected
+  Detail: Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for ShareLock on transaction 12177; blocked by process 3344.
+  Hint: See server log for query details.] [n/a]] with root cause
+
+org.postgresql.util.PSQLException: ERROR: deadlock detected
+  Detail: Process 3344 waits for ExclusiveLock on advisory lock [16384,567595334,112213158,1]; blocked by process 3703.
+Process 3703 waits for ShareLock on transaction 12177; blocked by process 3344.
+  Hint: See server log for query details.
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2904) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2589) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:431) ~[postgresql-42.7.11.jar!/:42.7.11]

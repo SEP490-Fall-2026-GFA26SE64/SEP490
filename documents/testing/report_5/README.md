@@ -8,6 +8,7 @@ Step-by-step guide (test design → automation → evidence → Excel workbooks)
 | [TC-WF02/](./TC-WF02) | WF02 functional & backend unit test case specifications (per feature). |
 | [excel/](./excel) | Report 5 workbook with test values, P/F results and executed dates. |
 | [evidence/](./evidence) | Recorded videos, per-UTCID screenshots and Playwright `results.json`. |
+| [An/](./An) | WF-03 Learning Module & WF-04 Question Bank: 47 Report 5 test cases, workbooks and generated Markdown (Nguyễn Trần Việt An). |
 
 ## TC-WF05 — Seven feature evidence videos
 
@@ -28,6 +29,18 @@ Recorded on 2026-12-03 against the real local Docker UI, authenticated APIs and 
 Controlled development inputs include mandatory assessment questions, real staff-approved assessment settings, one released content successor and a synthetic certificate attachment. Outcomes are produced through the real application; no request mocks or database outcome seeding are used. Historical attempts, reviews and achievements are retained. The Role and Adaptive scenarios additionally verify preservation of non-empty achievement history, which the initial Baseline pilot did not exercise.
 
 State evidence covers S01–S03 and S05–S07. S04 includes generation success and Expert approval/rejection; its failed-generation/retry branch was not exercised. This is functional-scenario evidence, not a claim that every unit decision-table combination or the deferred E2E has been rerun.
+
+## TC-WF03 / TC-WF04 — Learning Module & Question Bank
+
+| Scope | Test cases | Result | Run date | Video |
+| --- | --- | --- | --- | --- |
+| Unit + API integration + state transitions (backend) | TC-WF03/WF04-UT01..UT09, IT01..IT06, STT01 | 32 Passed | 2026-12-05 | No video; [surefire](./evidence/TC-WF03-04/surefire) |
+| WF-03 system tests (FR-WF03-01..03, 2 use cases each) | TC-WF03-ST01 – ST06 | 6 Passed | 2026-12-05 | [TC-WF03-system-tests.webm](./evidence/TC-WF03-04/videos/TC-WF03-system-tests.webm) (3.3 min) |
+| WF-04 system tests (FR-WF04-01..03, 2 use cases each) | TC-WF04-ST01 – ST06 | 6 Passed | 2026-12-05 | [TC-WF04-system-tests.webm](./evidence/TC-WF03-04/videos/TC-WF04-system-tests.webm) (3.3 min) |
+| WF-03 / WF-04 end-to-end | TC-WF03-E2E01, TC-WF04-E2E01 | 2 Passed | 2026-12-05 | [TC-WF03-E2E01.webm](./evidence/TC-WF03-04/videos/TC-WF03-E2E01.webm), [TC-WF04-E2E01.webm](./evidence/TC-WF03-04/videos/TC-WF04-E2E01.webm) |
+| NFR-P03 concurrent learning | TC-WF03-NFR01 | **1 Failed** (`DEF-WF03-01`, PostgreSQL deadlock → HTTP 5xx under concurrent progress + answers; data integrity held) | 2026-12-05 | No video; [measurement report](./An/NFRs/WF-03_NFR_Test_Cases.md) |
+
+Total 47 test cases: 46 Passed, 1 Failed. See the [run log](./evidence/TC-WF03-04/run-log-2026-12-05.md) and the [checklist](./An/WF-03-04_Test_Checklist.md).
 
 ## TC-WF01 — Organization onboarding
 
