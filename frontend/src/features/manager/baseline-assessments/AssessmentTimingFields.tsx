@@ -19,10 +19,11 @@ export function AssessmentTimingFields({ values, onChange, disabled, maxSeconds,
   note?: ReactNode
 }) {
   const { language } = useTranslation(), copy = (en: string, vi: string) => language === 'vi' ? vi : en
-  const field = (key: TimingField, label: string, hint: string, min: number, step: number | 'any', example: string, max?: number) =>
-    <label key={key} className="flex flex-col gap-1.5">
-      <Text as="span" tone="foreground" variant="body-sm" className="font-semibold">{label} <span aria-hidden="true" className="text-destructive">*</span></Text>
-      <Input type="number" required min={min} max={max} step={step} inputMode={step === 'any' ? 'decimal' : 'numeric'} aria-label={label} placeholder={copy(`e.g. ${example}`, `VD: ${example}`)} value={values[key]} disabled={disabled} onChange={event => onChange(key, event.target.value)} />
+  // `label` is the accessible name; a shorter `shown` label plus an in-field `unit` keeps every label on one line so the inputs align.
+  const field = (key: TimingField, label: string, hint: string, min: number, step: number | 'any', example: string, max?: number, shown = label, unit?: string) =>
+    <label key={key} className="flex flex-col gap-1.5 sm:row-span-3 sm:grid sm:grid-rows-subgrid sm:gap-1.5">
+      <Text as="span" tone="foreground" variant="body-sm" className="self-end font-semibold">{shown} <span aria-hidden="true" className="text-destructive">*</span></Text>
+      <Input className={unit ? 'pr-14' : undefined} rightIcon={unit && <span className="text-[length:var(--text-caption)]">{unit}</span>} type="number" required min={min} max={max} step={step} inputMode={step === 'any' ? 'decimal' : 'numeric'} aria-label={label} placeholder={copy(`e.g. ${example}`, `VD: ${example}`)} value={values[key]} disabled={disabled} onChange={event => onChange(key, event.target.value)} />
       <Text as="span" variant="caption">{hint}</Text>
     </label>
   const group = (icon: ReactNode, title: string, children: ReactNode) =>
@@ -35,9 +36,9 @@ export function AssessmentTimingFields({ values, onChange, disabled, maxSeconds,
       {group(<Clock3 aria-hidden="true" className="size-3.5 text-primary" />, copy('Duration', 'Thời gian làm bài'),
         field('seconds', copy('Seconds per question', 'Giây mỗi câu'), copy('At least 1 second.', 'Tối thiểu 1 giây.'), 1, 1, '60', maxSeconds))}
       {group(<RotateCcw aria-hidden="true" className="size-3.5 text-primary" />, copy('Retakes', 'Làm lại'),
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2 sm:grid-rows-[auto_auto_auto] sm:gap-y-0">
           {field('attempts', copy('Maximum attempts', 'Số lượt tối đa'), copy('At least 1 attempt.', 'Tối thiểu 1 lượt.'), 1, 1, '3')}
-          {field('wait', copy('Wait before retake (minutes)', 'Chờ trước khi làm lại (phút)'), copy('0 allows an immediate retake.', '0 = được làm lại ngay.'), 0, 'any', '10')}
+          {field('wait', copy('Wait before retake (minutes)', 'Chờ trước khi làm lại (phút)'), copy('0 allows an immediate retake.', '0 = được làm lại ngay.'), 0, 'any', '10', undefined, copy('Wait before retake', 'Chờ trước khi làm lại'), copy('min', 'phút'))}
         </div>)}
     </div>
     {note && <Text variant="caption">{note}</Text>}

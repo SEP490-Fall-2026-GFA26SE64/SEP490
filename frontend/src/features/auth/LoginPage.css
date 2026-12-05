@@ -487,6 +487,14 @@
   display: block;
   border: 0;
   padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* PageHeader wraps the title in a shrink-to-fit flex column; stretch it so the title and description share one centre. */
+.razor-card-header > div,
+.razor-card-header > div > div {
+  width: 100%;
 }
 
 .razor-card-header h1 {

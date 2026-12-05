@@ -23,7 +23,7 @@ for (const width of [1440, 390]) test(`Skill and Baseline time & retake steps sh
   }
   // Same relative arrangement: wide = attempts and wait side by side to the right of the duration; narrow = one column.
   for (const b of Object.values(boxes)) {
-    if (width >= 768) { expect(b[1].x).toBeGreaterThan(b[0].x); expect(b[2].x).toBeGreaterThan(b[1].x); expect(b[1].y).toBe(b[2].y) }
+    if (width >= 768) { expect(b[1].x).toBeGreaterThan(b[0].x); expect(b[2].x).toBeGreaterThan(b[1].x); expect(b[1].y).toBe(b[2].y); expect(b[0].y).toBe(b[1].y) }
     else { expect(b[1].y).toBeGreaterThan(b[0].y); expect(b[2].y).toBeGreaterThan(b[1].y) }
   }
 })
