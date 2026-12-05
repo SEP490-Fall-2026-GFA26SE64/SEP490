@@ -1,0 +1,253 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "playwright.report5-wf05.config.ts",
+      "-g",
+      "TC-WF05-ST(09|10) "
+    ],
+    "configFile": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\playwright.report5-wf05.config.ts",
+    "rootDir": "D:/Study/capstone_project/project/SEP490/frontend/system-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Study/capstone_project/project/SEP490/frontend/test-results/report5-wf05/revision-2-certificate",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/Study/capstone_project/project/SEP490/frontend/system-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/EVIDENCE-WF05-(system-tests|e2e|nfr-pathway-processing)\\.spec\\.ts/"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-certificate\\results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "EVIDENCE-WF05-system-tests.spec.ts",
+      "file": "EVIDENCE-WF05-system-tests.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-WF05-ST09 Activate Skill settings and qualify through assessment and certificate",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 60779,
+                  "error": {
+                    "message": "Error: page.waitForResponse: Target page, context or browser has been closed",
+                    "stack": "Error: page.waitForResponse: Target page, context or browser has been closed\n    at certificateDecision (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:345:24)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:310:3\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:415:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 24,
+                      "line": 345
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:345\n\n  343 |   await page.goto('/expert/certificates?tab=review')\n  344 |   const row = page.getByRole('row').filter({ hasText: submission.learnerName }).filter({ hasText: submission.requirement.skillName })\n> 345 |   const loading = page.waitForResponse(r => new URL(r.url()).pathname === detailUrl && r.request().method() === 'GET')\n      |                        ^\n  346 |   await row.getByRole('button', { name: 'Review', exact: true }).click()\n  347 |   expect((await loading).status()).toBe(200)\n  348 |   const dialog = page.getByRole('dialog', { name: 'Review certificate evidence' })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 24,
+                        "line": 345
+                      },
+                      "message": "Error: page.waitForResponse: Target page, context or browser has been closed\n\n   at support\\report5Wf05.ts:345\n\n  343 |   await page.goto('/expert/certificates?tab=review')\n  344 |   const row = page.getByRole('row').filter({ hasText: submission.learnerName }).filter({ hasText: submission.requirement.skillName })\n> 345 |   const loading = page.waitForResponse(r => new URL(r.url()).pathname === detailUrl && r.request().method() === 'GET')\n      |                        ^\n  346 |   await row.getByRole('button', { name: 'Review', exact: true }).click()\n  347 |   expect((await loading).status()).toBe(200)\n  348 |   const dialog = page.getByRole('dialog', { name: 'Review certificate evidence' })\n    at certificateDecision (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:345:24)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:310:3\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:415:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 66,
+                        "line": 346
+                      },
+                      "message": "Error: locator.click: Error: strict mode violation: getByRole('row').filter({ hasText: 'Report 5 qualify' }).filter({ hasText: 'Validate application inputs' }).getByRole('button', { name: 'Review', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\" title=\"Review\" aria-label=\"Review\" class=\"inline-flex items-center justify-center rounded-md text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer border border-input bg-background hover:bg-muted p-0 size-8 text-primary\">…</button> aka getByRole('row', { name: 'R5 Report 5 qualify Validate application inputs Development sample — Application input validation Intermediate Pending review 12/5/2026, 8:09:20 AM Review', exact: true }).getByLabel('Review')\n    2) <button type=\"button\" title=\"Review\" aria-label=\"Review\" class=\"inline-flex items-center justify-center rounded-md text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer border border-input bg-background hover:bg-muted p-0 size-8 text-primary\">…</button> aka getByRole('row', { name: 'R5 Report 5 qualify Validate application inputs Development sample — Application input validation Intermediate Pending review 12/5/2026, 8:13:01 AM Review', exact: true }).getByLabel('Review')\n\nCall log:\n\u001b[2m  - waiting for getByRole('row').filter({ hasText: 'Report 5 qualify' }).filter({ hasText: 'Validate application inputs' }).getByRole('button', { name: 'Review', exact: true })\u001b[22m\n\u001b[2m    - waiting for navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:28088/workspace/workspace-development/expert/certificates?tab=review\"\u001b[22m\n\n\n   at support\\report5Wf05.ts:346\n\n  344 |   const row = page.getByRole('row').filter({ hasText: submission.learnerName }).filter({ hasText: submission.requirement.skillName })\n  345 |   const loading = page.waitForResponse(r => new URL(r.url()).pathname === detailUrl && r.request().method() === 'GET')\n> 346 |   await row.getByRole('button', { name: 'Review', exact: true }).click()\n      |                                                                  ^\n  347 |   expect((await loading).status()).toBe(200)\n  348 |   const dialog = page.getByRole('dialog', { name: 'Review certificate evidence' })\n  349 |   if (reject) {\n    at certificateDecision (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:346:66)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:310:3\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:415:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T01:12:06.888Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-certificate\\EVIDENCE-WF05-system-tests-4d29c--assessment-and-certificate\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-certificate\\EVIDENCE-WF05-system-tests-4d29c--assessment-and-certificate\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-certificate\\EVIDENCE-WF05-system-tests-4d29c--assessment-and-certificate\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 24,
+                    "line": 345
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-c285e661ecbe4e29b641",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST10 Reject a wrong mandatory answer and replace rejected certificate evidence",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 37165,
+                  "error": {
+                    "message": "Error: page.waitForResponse: Target page, context or browser has been closed",
+                    "stack": "Error: page.waitForResponse: Target page, context or browser has been closed\n    at certificateDecision (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:345:24)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:326:3\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:415:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 24,
+                      "line": 345
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:345\n\n  343 |   await page.goto('/expert/certificates?tab=review')\n  344 |   const row = page.getByRole('row').filter({ hasText: submission.learnerName }).filter({ hasText: submission.requirement.skillName })\n> 345 |   const loading = page.waitForResponse(r => new URL(r.url()).pathname === detailUrl && r.request().method() === 'GET')\n      |                        ^\n  346 |   await row.getByRole('button', { name: 'Review', exact: true }).click()\n  347 |   expect((await loading).status()).toBe(200)\n  348 |   const dialog = page.getByRole('dialog', { name: 'Review certificate evidence' })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 24,
+                        "line": 345
+                      },
+                      "message": "Error: page.waitForResponse: Target page, context or browser has been closed\n\n   at support\\report5Wf05.ts:345\n\n  343 |   await page.goto('/expert/certificates?tab=review')\n  344 |   const row = page.getByRole('row').filter({ hasText: submission.learnerName }).filter({ hasText: submission.requirement.skillName })\n> 345 |   const loading = page.waitForResponse(r => new URL(r.url()).pathname === detailUrl && r.request().method() === 'GET')\n      |                        ^\n  346 |   await row.getByRole('button', { name: 'Review', exact: true }).click()\n  347 |   expect((await loading).status()).toBe(200)\n  348 |   const dialog = page.getByRole('dialog', { name: 'Review certificate evidence' })\n    at certificateDecision (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:345:24)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:326:3\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:415:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 66,
+                        "line": 346
+                      },
+                      "message": "Error: locator.click: Error: strict mode violation: getByRole('row').filter({ hasText: 'Report 5 mandatory' }).filter({ hasText: 'Validate application inputs' }).getByRole('button', { name: 'Review', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\" title=\"Review\" aria-label=\"Review\" class=\"inline-flex items-center justify-center rounded-md text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer border border-input bg-background hover:bg-muted p-0 size-8 text-primary\">…</button> aka getByRole('row', { name: 'R5 Report 5 mandatory Validate application inputs Development sample — Application input validation Intermediate Pending review 12/5/2026, 8:10:30 AM Review', exact: true }).getByLabel('Review')\n    2) <button type=\"button\" title=\"Review\" aria-label=\"Review\" class=\"inline-flex items-center justify-center rounded-md text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer border border-input bg-background hover:bg-muted p-0 size-8 text-primary\">…</button> aka getByRole('row', { name: 'R5 Report 5 mandatory Validate application inputs Development sample — Application input validation Intermediate Pending review 12/5/2026, 8:13:46 AM Review', exact: true }).getByLabel('Review', { exact: true })\n\nCall log:\n\u001b[2m  - waiting for getByRole('row').filter({ hasText: 'Report 5 mandatory' }).filter({ hasText: 'Validate application inputs' }).getByRole('button', { name: 'Review', exact: true })\u001b[22m\n\n\n   at support\\report5Wf05.ts:346\n\n  344 |   const row = page.getByRole('row').filter({ hasText: submission.learnerName }).filter({ hasText: submission.requirement.skillName })\n  345 |   const loading = page.waitForResponse(r => new URL(r.url()).pathname === detailUrl && r.request().method() === 'GET')\n> 346 |   await row.getByRole('button', { name: 'Review', exact: true }).click()\n      |                                                                  ^\n  347 |   expect((await loading).status()).toBe(200)\n  348 |   const dialog = page.getByRole('dialog', { name: 'Review certificate evidence' })\n  349 |   if (reject) {\n    at certificateDecision (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:346:66)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:326:3\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:415:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T01:13:12.264Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-certificate\\EVIDENCE-WF05-system-tests-1d462-jected-certificate-evidence\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-certificate\\EVIDENCE-WF05-system-tests-1d462-jected-certificate-evidence\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-certificate\\EVIDENCE-WF05-system-tests-1d462-jected-certificate-evidence\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 24,
+                    "line": 345
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-e82ff264ddeafe2c038d",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T01:12:05.961Z",
+    "duration": 106041.46500000001,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

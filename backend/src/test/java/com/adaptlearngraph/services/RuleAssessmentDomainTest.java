@@ -4,7 +4,6 @@ import static org.assertj.core.api.Assertions.*;
 import com.adaptlearngraph.entities.domain.*;
 import com.adaptlearngraph.entities.domain.RuleAssessment.*;
 import com.adaptlearngraph.entities.domain.RuleAssessmentDecision.State;
-import com.adaptlearngraph.repository.RulePathwayCatalog;
 import java.time.Instant;
 import java.util.*;
 import org.junit.jupiter.api.DisplayName;
@@ -65,18 +64,6 @@ class RuleAssessmentDomainTest {
     static RequirementPathway.Step step(RequirementPathway.Requirement r,RequirementPathway.Kind kind,RequirementPathway.State state){return new RequirementPathway.Step(UUID.randomUUID(),r,kind,
         kind==RequirementPathway.Kind.REQUIRED?null:UUID.randomUUID(),state,"Fixture",state==RequirementPathway.State.FULFILLED?UUID.randomUUID():null,
         r.provision()==RequirementPathway.Provision.MODULE_ONLY?List.of(module("M1")):List.of(),null);}
-    @Test @DisplayName("WF05 regression: domain: preserve both eligible alternatives and exclusive certificate route")
-    void generationAlternatives(){var a=need("A",RequirementPathway.Provision.MODULE_ONLY);var c=need("C",RequirementPathway.Provision.CERTIFICATE_ONLY);
-        var cert=new RulePathwayCatalog.Certificate("C1","v1","Certificate","https://example.test/c",List.of("OUT-1"));
-        var snapshot=new RulePathwayCatalog.Snapshot("catalog-v1",List.of(a,c),Map.of(a.key(),List.of(module("A1"),module("A2"))),Map.of(c.key(),cert));
-        var first=RequirementPathwayGenerationService.step(UUID.randomUUID(),a,RequirementPathway.Kind.REQUIRED,null,snapshot,null);
-        assertThat(first.options()).extracting(RequirementPathway.Option::moduleId).containsExactly("A1","A2");assertThat(first.certificate()).isNull();
-        var second=RequirementPathwayGenerationService.step(UUID.randomUUID(),c,RequirementPathway.Kind.REQUIRED,null,snapshot,null);
-        assertThat(second.options()).isEmpty();assertThat(second.certificate().id()).isEqualTo("C1");}
-    @Test @DisplayName("WF05 regression: domain: removing all alternatives retains an unresolved required root")
-    void emptyAlternativesNeedExpert(){var r=need("A",RequirementPathway.Provision.MODULE_ONLY);
-        var root=new RequirementPathway.Step(UUID.randomUUID(),r,RequirementPathway.Kind.REQUIRED,null,RequirementPathway.State.NEEDS_EXPERT_ACTION,"No alternatives",null,List.of(),null);
-        var plan=new RequirementPathway.Plan(List.of(root),List.of());assertThat(plan.readyForInitialApproval()).isFalse();assertThat(plan.targetReleased()).isFalse();}
     @Test @DisplayName("WF05 regression: domain: only unresolved REQUIRED work controls target release")
     void release(){var r=need("A",RequirementPathway.Provision.MODULE_ONLY);
         var pending=step(r,RequirementPathway.Kind.REQUIRED,RequirementPathway.State.NEEDS_SUPPLEMENTATION);

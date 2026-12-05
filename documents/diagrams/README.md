@@ -1,5 +1,9 @@
 # Architecture Diagrams
 
+## Selected learning diagrams — editable monochrome, 2026-12-04
+
+The owned learning-flow diagrams were removed at the user's request. Other members' diagram assets are retained.
+
 ## Baseline / pathway / Skill Assessment — source update 2026-11-18
 
 The current local source at `2c2468b5` is mapped in [the ordered flow/API/DDL contract](../technical/Organization%20Rule%20Assessment%20and%20Pathway.md#current-flow-2026-11-18). The prior through-V62/63 views below are superseded for these active selected fields:
@@ -145,13 +149,13 @@ The deeper-layout revision rendered locally with Playwright/Chrome: backend eigh
 
 The following formatting entry is historical for ST-16: the current authoring revision splits it into ST-16A/B below. Its upstream source/render is [archived](archive/st-16-before-split-20261106/README.md). ST-11 also has the subsequent authoring lifecycle expansion below.
 
-ST-14's subsequent approved rule correction uses explicit Employee submission and L&D-configured PASSED/FAILED outcomes, with no evidence or auto-submit branch. [Current ST-14 PNG](mermaid/st01-standard-20261106/st-14-rule-based-20261106.png) · [Rule revision checks](review2-st14-rule-20261106.json). This replaces only ST-14's earlier adaptive-attempt diagram.
+The current learning-attempt/result-processing state is ST-14 (removed). Earlier PASSED/FAILED-attempt drawings are superseded; pass/fail belongs to frozen group results in ST-18.
 
 Only **ST-13, ST-14, ST-16, ST-17, ST-18 and ST-19** use the updated ST-01-based format. ST-15 is removed from Report 4 and [archived](archive/st-15-20261106/README.md). ST-01 is unchanged; all 14 other ST source/SVG/PNG sets have been restored to their pre-formatting versions. State/transition content is preserved. [Current six images and source links](mermaid/st01-standard-20261106/README.md) · [Verification](review2-state-style-20261106.md).
 
 ## Review 2 Role-Level flow — 2026-11-06
 
-ACT-05 presentation correction: one continuous top-down flow in the original white/orange format, with a straight main spine, side error branches and orthogonal return arrows outside the content. No panels or continuation circles. [Editable source](mermaid/act-05.mmd) · [Current PNG](mermaid/act-05-vertical-20261106.png) · [SVG layout renderer](render-act05-vertical.cjs) · [Current verification](review2-act05-vertical-20261106.json). All 35 business nodes, all 41 edges and original labels are preserved. The rejected panel layout is superseded.
+ACT-05 now uses the current native source (removed) and PNG (removed). Its obsolete vertical renderer and dated duplicate exports were removed.
 
 Report 3/4 display the approved ACT-05 Role-Level baseline/configuration flow and corresponding flow-scoped conceptual/logical ERDs. ST-13/14/16/17/18/19 now follow ST-01's visual format; ST-15 is omitted. This is a documentation target, not an applied database schema or runtime delivery. Dated database inventories below remain historical.
 

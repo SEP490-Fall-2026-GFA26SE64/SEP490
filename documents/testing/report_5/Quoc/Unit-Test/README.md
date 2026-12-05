@@ -2,6 +2,8 @@
 
 - **Member:** Trần An Quốc
 - **Scope:** WF-05 (`FR-WF05-01`..`FR-WF05-06`)
-- **Target:** 18 test cases (6 features x 3)
+- **Target:** 18 test cases
 
-Place test documentation, reports, and evidence for `Unit-Test` in this folder.
+Test documentation, reports and evidence for `Unit-Test`.
+
+- Test cases: [WF-05_Unit_Test_Cases.md](./WF-05_Unit_Test_Cases.md)

@@ -1,0 +1,108 @@
+{
+  "baseURL": "http://127.0.0.1:28088",
+  "date": "2026-12-05T00:24:16.069Z",
+  "pollIntervalMs": 250,
+  "workerQueueIncluded": true,
+  "rows": [
+    {
+      "sample": 0,
+      "warmup": true,
+      "requestId": "2c9b41eb-8ec4-4c0c-8199-d04cdff090ec",
+      "generationMs": 1253.4007999999994,
+      "generatedRevision": 1,
+      "generatedHash": "73365e9e898cff0c4af29e9b90c5f6566f1b92f35e0d9513e0d266a5d2eb4802",
+      "submissionId": "9269a093-7b0f-4422-9dba-919c4510c4d5",
+      "updateMs": 47.41430000000037,
+      "updateUpperBoundMs": 342.77779999999984,
+      "savedRevision": 2,
+      "savedHash": "f7ff55e7bbaa4626898c331670f9a85ee54a53e6455f9b7cd458efad1c929764",
+      "evidenceId": "01e7ac0c-7c95-4f1a-94bf-8db69c66b065"
+    },
+    {
+      "sample": 1,
+      "warmup": false,
+      "requestId": "be998d0f-29dc-4f66-9693-b216bbdfc631",
+      "generationMs": 1247.714700000004,
+      "generatedRevision": 1,
+      "generatedHash": "351d8a4629b32e31d23327d757891f348ba2e58150330b281692aaed5a9338a0",
+      "submissionId": "be3dca7f-a25b-4b89-8af4-34ae3409de73",
+      "updateMs": 54.3718000000008,
+      "updateUpperBoundMs": 326.0011999999988,
+      "savedRevision": 2,
+      "savedHash": "2070c531487f9b4b63a27e50389bccab0a68754a7eecfa7f9125537b7bd21fa8",
+      "evidenceId": "879d6fcb-7dd5-441e-8e7b-399d2cc16f5d"
+    },
+    {
+      "sample": 2,
+      "warmup": false,
+      "requestId": "d6aba4b3-50cf-4f3d-b1e1-487abf286503",
+      "generationMs": 2674.8459000000003,
+      "generatedRevision": 1,
+      "generatedHash": "8d84df4274bd5416d96863d7c5e1d4bdead306191b5a4f669c1b0a81fa506a8d",
+      "submissionId": "4a1db044-6176-4022-8a3b-2d1547b78f5b",
+      "updateMs": 62.377699999997276,
+      "updateUpperBoundMs": 333.39979999999923,
+      "savedRevision": 2,
+      "savedHash": "986fbdac7d74124b842a8aa50e09a753bfbd080fdbeb4f138951bfd4722df90c",
+      "evidenceId": "ea92519e-dc85-43be-af4a-d01ebc961838"
+    },
+    {
+      "sample": 3,
+      "warmup": false,
+      "requestId": "52eab437-7add-442f-928c-9bc7f54fdd9f",
+      "generationMs": 2136.61099999999,
+      "generatedRevision": 1,
+      "generatedHash": "971fa0ee46d90d06198e608c0933210a0c0fd5205e0ebd73adcf165d4766de71",
+      "submissionId": "014d27e4-b6b1-4d40-a071-9e4bfe3618f4",
+      "updateMs": 95.9429000000091,
+      "updateUpperBoundMs": 535.219900000011,
+      "savedRevision": 2,
+      "savedHash": "0036bbf0efde2a3f6936390d3c6b3a94685117ef12a507f2e8cd7d7f4718e9eb",
+      "evidenceId": "702702b5-a08c-4a2c-ab63-331e73d62e21"
+    },
+    {
+      "sample": 4,
+      "warmup": false,
+      "requestId": "de8dac0d-7d1f-4545-91d7-2acfa71c3ec6",
+      "generationMs": 393.6270999999979,
+      "generatedRevision": 1,
+      "generatedHash": "e821941176316ad515292c71d185fb17ff851ac4bbeed512d3739ceceba7fe2b",
+      "submissionId": "f0ebf3dc-b2ef-458f-8043-242d82483042",
+      "updateMs": 113.914300000004,
+      "updateUpperBoundMs": 412.29760000000533,
+      "savedRevision": 2,
+      "savedHash": "7fa82f00c0eaeee15cd393f1670df23e71cd0d445da5028440c5e7335e974d65",
+      "evidenceId": "417f5780-d035-4bd1-b8e2-463041ff143f"
+    },
+    {
+      "sample": 5,
+      "warmup": false,
+      "requestId": "c730ea0a-8ff5-4d6b-9780-8d26ebaff95c",
+      "generationMs": 1198.8196999999927,
+      "generatedRevision": 1,
+      "generatedHash": "44e4199ae0f2bfe2eb81420af725fcb4b8bf781297231bcdfddbec630a25ce37",
+      "submissionId": "5aeb9333-5991-40eb-9f26-0d6faf412692",
+      "updateMs": 33.63330000000133,
+      "updateUpperBoundMs": 187.56410000000324,
+      "savedRevision": 2,
+      "savedHash": "8ccfc25018427a92e5e5a880ab748b5e5ba88a3af14bc940a043ecf69a353d56",
+      "evidenceId": "df63db22-49f7-4a74-b3c3-ba41e297c345"
+    }
+  ],
+  "generation": {
+    "count": 5,
+    "medianMs": 1247.714700000004,
+    "p95Ms": 2674.8459000000003
+  },
+  "evidenceUpdate": {
+    "count": 5,
+    "medianMs": 62.377699999997276,
+    "p95Ms": 113.914300000004
+  },
+  "evidenceUpdateIncludingDecisionRequest": {
+    "count": 5,
+    "medianMs": 333.39979999999923,
+    "p95Ms": 535.219900000011
+  },
+  "failures": 0
+}

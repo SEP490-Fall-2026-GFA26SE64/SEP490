@@ -2,6 +2,8 @@
 
 - **Member:** Trần An Quốc
 - **Scope:** WF-05 (`FR-WF05-01`..`FR-WF05-06`)
-- **Target:** 12 feature API tests (6 features x 2)
+- **Target:** 12 test cases
 
-Place test documentation, reports, and evidence for `API-Integration` in this folder.
+Test documentation, reports and evidence for `API-Integration`.
+
+- Test cases: [WF-05_API_Integration_Test_Cases.md](./WF-05_API_Integration_Test_Cases.md)
