@@ -35,6 +35,9 @@ function IndependentSkillPathwayPage() {
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           {/* Actions Bar */}
           <PageHeader
+            title={t('pathway.title', 'Learning Pathway')}
+            description={t('pathway.subtitle', 'Follow your personalized learning roadmap and track progress toward your target role.')}
+            icon={<GitFork size={20} aria-hidden="true" />}
             actions={
               <div className="w-full flex items-center justify-between gap-2.5 flex-wrap">
                 <TargetRoleSelector />

@@ -14,6 +14,7 @@ import { Card, CardContent, CardHeader } from '../../../shared/components/ui/Car
 import { Dialog, DialogBody, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '../../../shared/components/ui/Dialog'
 import { Input } from '../../../shared/components/ui/Input'
 import { LoadingCard } from '../../../shared/components/ui/LoadingCard'
+import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { WorkspaceLayout } from '../../../shared/layouts/WorkspaceLayout'
 import { ArrowLeft, BookOpen, CheckCircle2, ChevronDown, ChevronUp, GripVertical, MinusCircle, Plus, RefreshCw, Search, Trash2, User } from 'lucide-react'
 import { InitialTeachingDetails } from '../../../shared/components/InitialTeachingDetails'
@@ -97,7 +98,11 @@ function Review({ scope, id }: { scope: string; id: string }) {
     return [pathwayDiagnostic(issue, t), ...labels].join(' · ')
   }))]
   return <div className="min-w-0 space-y-5 pb-8">
-    <h1 className="sr-only">{tr('reviewTitle')}</h1>
+    <PageHeader
+      title={tr('reviewTitle')}
+      description={tr('reviewDescription')}
+      icon={<BookOpen size={20} aria-hidden="true" />}
+    />
     {detail.isPending && <LoadingCard label={tr('loading')} />}
     {detail.isError && <InitialPathwayFeedback error={detail.error} onRetry={() => void detail.refetch()} busy={detail.isFetching} />}
     {error && error.code !== 'PREREQUISITE_ORDER_VIOLATION' && <InitialPathwayFeedback error={error} onRetry={() => { if (pending) void submit(pending); else void detail.refetch() }} busy={busy} />}

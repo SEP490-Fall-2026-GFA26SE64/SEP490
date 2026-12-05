@@ -116,6 +116,9 @@ export function OrganizationSettingsPage() {
       <form onSubmit={handleSaveAll} className="space-y-6 pb-16">
         {/* Actions Bar */}
         <PageHeader
+          title="Organization Settings"
+          description="Configure workspace preferences, domain policies, and organization profile settings."
+          icon={<Building size={20} aria-hidden="true" />}
           actions={
             <Button type="submit" variant="primary" size="sm" className="flex items-center gap-1.5 shadow-xs">
               <Save size={14} />

@@ -91,6 +91,8 @@ export function PlatformActivityMonitoringPage() {
       <div className="space-y-6 pb-16">
         {/* Actions Bar */}
         <PageHeader
+          title="Platform Activity Monitoring"
+          description="Inspect platform audit logs, system health telemetry, and operational events."
           actions={
             <div className="flex items-center gap-2">
               <Button variant="outline" size="sm" onClick={reloadLogs} className="flex items-center gap-1.5 text-xs">

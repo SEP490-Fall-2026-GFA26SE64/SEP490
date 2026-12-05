@@ -959,6 +959,12 @@ export function JobPositionsManagementPage() {
       <div className="space-y-6 pb-16">
         {/* Actions Bar (Styled identical to Target Roles / Discipline page) */}
         <PageHeader
+          title="Job Positions"
+          description={
+            isLdManager && managerDepartment
+              ? `Govern job position classifications and skill footprints for ${managerDepartment.name}.`
+              : 'Govern job position classifications, skill footprints, and competency scopes across departments.'
+          }
           actions={
             <div className="flex items-center gap-2">
               <Button

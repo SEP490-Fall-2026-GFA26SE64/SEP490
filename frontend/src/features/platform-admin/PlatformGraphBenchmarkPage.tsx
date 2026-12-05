@@ -20,6 +20,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { StatCard } from '../../shared/components/ui/StatCard'
+import { PageHeader } from '../../shared/components/ui/PageHeader'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../shared/components/ui/Card'
 import { Button } from '../../shared/components/ui/Button'
 import { Badge } from '../../shared/components/ui/Badge'
@@ -558,6 +559,15 @@ export function PlatformGraphBenchmarkPage() {
   return (
     <WorkspaceLayout>
       <div className="space-y-5">
+        <PageHeader
+          title={isVi ? 'Đánh giá hiệu năng Graph' : 'Graph Traversal Benchmark'}
+          description={
+            isVi
+              ? 'Theo dõi, cấu hình và chạy thử nghiệm hiệu năng duyệt đồ thị tri thức.'
+              : 'Monitor, configure, and run performance benchmarks for knowledge graph traversal.'
+          }
+          icon={<Network size={20} aria-hidden="true" />}
+        />
         {/* Navigation Tabs at the very top of the page */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">

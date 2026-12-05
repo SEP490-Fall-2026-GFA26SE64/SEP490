@@ -6,6 +6,7 @@ import { Button, buttonVariants } from '../../../shared/components/ui/Button'
 import { Card, CardContent, CardHeader } from '../../../shared/components/ui/Card'
 import { Heading } from '../../../shared/components/typography/Heading'
 import { LoadingCard } from '../../../shared/components/ui/LoadingCard'
+import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { Text } from '../../../shared/components/typography/Text'
 import { useTranslation } from '../../../shared/i18n/LanguageContext'
 import { WorkspaceLayout } from '../../../shared/layouts/WorkspaceLayout'
@@ -33,13 +34,24 @@ export function BaselineHandoff() {
   </CardContent></Card>
 }
 function EmployeeBaselinePage({ attemptId }: { attemptId?: string }) {
-  const { t } = useTranslation(), tr = (key: string) => t(`employeeBaseline.${key}`)
+  const { language, t } = useTranslation(), tr = (key: string) => t(`employeeBaseline.${key}`), vi = language === 'vi'
   const state = useBaselineAttempt(attemptId)
   return <WorkspaceLayout><div className="min-w-0 space-y-5 pb-8">
-    <Heading level={1} className="sr-only">{tr('title')}</Heading>
-    <div className="flex flex-wrap justify-end gap-2">
-      <Link className={buttonVariants({ variant: 'primary', size: 'sm', className: 'gap-2 font-semibold' })} to="/employee/overview#competency-profile"><BookOpenCheck size={15} aria-hidden="true" />{t('baselineUi.myMastery')}</Link>
-    </div>
+    <PageHeader
+      title={tr('title')}
+      description={
+        vi
+          ? 'Hoàn thành bài đánh giá năng lực đầu vào để xác định lỗ hổng kỹ năng và nhận lộ trình học tập phù hợp.'
+          : 'Complete your competency assessment to identify skill gaps and unlock your personalized learning pathway.'
+      }
+      icon={<BookOpenCheck size={20} aria-hidden="true" />}
+      actions={
+        <Link className={buttonVariants({ variant: 'primary', size: 'sm', className: 'gap-2 font-semibold' })} to="/employee/overview#competency-profile">
+          <BookOpenCheck size={15} aria-hidden="true" />
+          {t('baselineUi.myMastery')}
+        </Link>
+      }
+    />
     {state.busy && state.attempt?.state !== 'IN_PROGRESS' && <LoadingCard label={tr('loading')} />}
     {state.error && <div role="alert" className="space-y-2 rounded-md border border-border p-4">
       <Text variant="body-sm">{t(`employeeBaseline.errors.${state.error.code}`, tr('requestError'))}</Text>

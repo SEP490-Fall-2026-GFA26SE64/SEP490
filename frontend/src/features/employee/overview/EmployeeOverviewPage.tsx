@@ -6,6 +6,7 @@ import { WorkspaceSessionContext } from '../../../shared/auth/workspaceSession'
 import { Heading } from '../../../shared/components/typography/Heading'
 import { Text } from '../../../shared/components/typography/Text'
 import { Button } from '../../../shared/components/ui/Button'
+import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { Progress } from '../../../shared/components/ui/Progress'
 import { StatCard } from '../../../shared/components/ui/StatCard'
 import { Tabs,TabsList,TabsTrigger } from '../../../shared/components/ui/Tabs'
@@ -59,8 +60,15 @@ function OwnedEmployeeOverview() {
     : timing?.state === 'COMPLETED' ? copy('Completed', 'Đã hoàn tất') : null
   const available = Boolean(selected && total)
   const progress = (count: number, max: number, label: string) => <Progress value={count} max={max} variant="success" role="progressbar" aria-label={label} aria-valuenow={count} aria-valuemin={0} aria-valuemax={max} />
-  return <div className="employee-overview-container overview-progress-page">
-    <Heading level={1} className="sr-only">Overview</Heading>
+  return <div className="employee-overview-container overview-progress-page space-y-5">
+    <PageHeader
+      title={copy('Learning Overview', 'Tổng quan học tập')}
+      description={copy(
+        'Track your target role readiness, verified competencies, and learning pathway progress.',
+        'Theo dõi mức độ sẵn sàng cho vai trò mục tiêu, năng lực đã đạt và tiến độ lộ trình học tập.'
+      )}
+      icon={<LayoutDashboard size={20} aria-hidden="true" />}
+    />
     <Tabs value={tab} onValueChange={value => setTab(value as 'overview' | 'riasec')} className="flex justify-end">
       <TabsList role="tablist" aria-label={copy('Profile sections', 'Profile')} className="w-auto gap-1">
         {(['overview', 'riasec'] as const).map(value => <TabsTrigger key={value} value={value} role="tab" aria-selected={tab === value} tabIndex={tab === value ? 0 : -1}

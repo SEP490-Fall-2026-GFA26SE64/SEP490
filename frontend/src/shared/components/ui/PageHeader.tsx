@@ -8,6 +8,7 @@ export interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   icon?: React.ReactNode
   actions?: React.ReactNode
   forceShowTitle?: boolean
+  hideTitle?: boolean
 }
 
 export function PageHeader({
@@ -16,37 +17,45 @@ export function PageHeader({
   icon,
   actions,
   className,
-  forceShowTitle = false,
+  forceShowTitle = true,
+  hideTitle = false,
   ...props
 }: PageHeaderProps) {
   if (!title && !description && !actions) {
     return null
   }
 
-  // If forceShowTitle is explicitly requested (e.g. design system showcase or explicit reader title), render standard header
-  if (forceShowTitle) {
+  if (forceShowTitle && !hideTitle) {
     return (
       <div
         className={cn(
-          'flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-6',
+          'flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-xl border border-border bg-card px-5 py-4 shadow-2xs',
           className
         )}
         {...props}
       >
-        <div>
-          <Heading level={1} size="page" className="flex items-center gap-3">
-            {icon && <span className="text-primary shrink-0 flex items-center">{icon}</span>}
-            <span>{title}</span>
-          </Heading>
-          {description && (
-            <p className="text-muted-foreground mt-1 text-sm max-w-3xl leading-relaxed">
-              {description}
-            </p>
+        <div className="flex items-start gap-3.5 min-w-0">
+          {icon && (
+            <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-secondary text-primary">
+              {icon}
+            </span>
           )}
+          <div className="min-w-0">
+            {title && (
+              <Heading level={1} size="page" className="leading-tight tracking-tight">
+                {title}
+              </Heading>
+            )}
+            {description && (
+              <p className="mt-1 text-sm text-muted-foreground max-w-3xl leading-relaxed">
+                {description}
+              </p>
+            )}
+          </div>
         </div>
 
         {actions && (
-          <div className="flex items-center gap-2 self-start md:self-center flex-wrap">
+          <div className="flex items-center gap-2 self-start md:self-center flex-wrap shrink-0">
             {actions}
           </div>
         )}
@@ -54,7 +63,6 @@ export function PageHeader({
     )
   }
 
-  // Default portal behavior: remove visible title/description banner, preserve semantic h1 for screen-readers & test queries, and keep action buttons docked top-right
   if (!actions) {
     if (title) {
       return <h1 className="sr-only">{title}</h1>

@@ -335,6 +335,8 @@ export function BaselineBlueprintPage() {
     <WorkspaceLayout>
       <div className="space-y-6">
         <PageHeader
+          title={t('baselineBlueprint.title')}
+          description="Configure baseline assessment blueprints, skill coverage, and publication readiness."
           actions={<Badge variant={assessment?.publicationState === 'PUBLISHED' ? 'success' : 'outline'}>
             {assessment?.publicationState === 'PUBLISHED'
               ? t('baselineBlueprint.status.published')

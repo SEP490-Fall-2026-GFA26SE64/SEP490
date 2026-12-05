@@ -15,6 +15,7 @@ import { Combobox } from '../../../shared/components/ui/Combobox'
 import { EmptyState } from '../../../shared/components/ui/EmptyState'
 import { Input } from '../../../shared/components/ui/Input'
 import { LoadingCard } from '../../../shared/components/ui/LoadingCard'
+import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { StatCard } from '../../../shared/components/ui/StatCard'
 import { WorkspaceLayout } from '../../../shared/layouts/WorkspaceLayout'
 import { rulePathwaysEnabled } from '../../../shared/api/requirementPathway'
@@ -44,7 +45,11 @@ function LegacyExpertPathwayReviewPage() {
   const failedDetails = projections.some(result => result.isError)
   function refresh() { void queue.refetch(); projections.forEach(result => { void result.refetch() }) }
   return <WorkspaceLayout><div className="min-w-0 space-y-6 pb-16">
-    <h1 className="sr-only">{tr('reviewTitle')}</h1>
+    <PageHeader
+      title={tr('reviewTitle')}
+      description={tr('reviewDescription')}
+      icon={<Compass size={20} aria-hidden="true" />}
+    />
     {(session.isPending || authorized && queue.isPending) && <LoadingCard label={tr('loading')} />}
     {error && <InitialPathwayFeedback error={error} onRetry={() => { void session.refetch(); if (authorized) refresh() }} busy={session.isFetching || queue.isFetching} />}
     {!error && queue.data && <>

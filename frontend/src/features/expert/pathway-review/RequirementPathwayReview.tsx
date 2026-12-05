@@ -15,6 +15,7 @@ import { Dialog, DialogBody, DialogDescription, DialogFooter, DialogHeader, Dial
 import { Input } from '../../../shared/components/ui/Input'
 import { EmptyState } from '../../../shared/components/ui/EmptyState'
 import { LoadingCard } from '../../../shared/components/ui/LoadingCard'
+import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { StatCard } from '../../../shared/components/ui/StatCard'
 import { WorkspaceLayout } from '../../../shared/layouts/WorkspaceLayout'
 import { RequirementModuleEditor } from './RequirementModuleEditor'
@@ -26,7 +27,12 @@ export function RequirementPathwayReviewQueue() {
   const query = useQuery({ queryKey: ['initialPathway', session.scope, 'ruleReviewQueue', offset], queryFn: ({ signal }) => readRuleReviewQueue(offset, signal), enabled: Boolean(session.scope && authorized), retry: false, gcTime: 0 })
   const items = authorized ? query.data ?? [] : [], rows = items.filter(row => `${row.learnerName} ${row.roleName} ${row.levelName}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()))
   const error = session.error ?? (session.data && !authorized ? new PathwayError('FORBIDDEN', 403) : query.error)
-  return <WorkspaceLayout><div className="min-w-0 space-y-6 pb-16"><h1 className="sr-only">{t('initialPathway.reviewTitle')}</h1>
+  return <WorkspaceLayout><div className="min-w-0 space-y-6 pb-16">
+    <PageHeader
+      title={t('initialPathway.reviewTitle')}
+      description={t('initialPathway.reviewDescription')}
+      icon={<Compass className="size-5" aria-hidden="true" />}
+    />
     {(session.isPending || authorized && query.isPending) && <LoadingCard label={t('initialPathway.loading')} />}
     {error && <InitialPathwayFeedback error={error} onRetry={() => { void session.refetch(); void query.refetch() }} />}
     {!error && query.data && <><div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">{[
@@ -71,7 +77,18 @@ export function RequirementPathwayReviewDetail({ scope, id }: { scope: string; i
     finally { lock.current = false; setBusy(false) }
   }
   const blocked = busy || Boolean(pending) || conflict
-  return <div className="min-w-0 space-y-5 pb-8"><h1 className="sr-only">{t('initialPathway.reviewTitle')}</h1><div className="flex items-center"><Link className={buttonVariants({ variant: 'outline', size: 'sm', className: 'gap-2 border-border bg-card shadow-xs' })} to="/expert/pathway-review" onClick={event => { if (blocked || editorDirty && !window.confirm(t("moduleReview.discardConfirm"))) event.preventDefault() }}><ArrowLeft className="size-4" />{language === 'vi' ? 'Về danh sách lộ trình' : 'Back to pathway reviews'}</Link></div>
+  return <div className="min-w-0 space-y-5 pb-8">
+    <PageHeader
+      title={t('initialPathway.reviewTitle')}
+      description={t('initialPathway.reviewDescription')}
+      icon={<Compass className="size-5" aria-hidden="true" />}
+      actions={
+        <Link className={buttonVariants({ variant: 'outline', size: 'sm', className: 'gap-2 border-border bg-card shadow-xs' })} to="/expert/pathway-review" onClick={event => { if (blocked || editorDirty && !window.confirm(t("moduleReview.discardConfirm"))) event.preventDefault() }}>
+          <ArrowLeft className="size-4" />
+          {language === 'vi' ? 'Về danh sách lộ trình' : 'Back to pathway reviews'}
+        </Link>
+      }
+    />
     {query.isPending && <LoadingCard label={t('initialPathway.loading')} />}{(error || query.error) && <InitialPathwayFeedback error={error ?? query.error} busy={busy} onRetry={() => { if(conflict)void reloadLatest();else if (pending) void send(pending); else if (!editorDirty || window.confirm(t("moduleReview.discardConfirm"))) void query.refetch() }} />}
     {pending && <Text role="status">{t('initialPathway.uncertain')}</Text>}
     {d && !query.isError && <><Card><CardContent className="grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4"><div className="flex items-center gap-3"><User className="size-5 text-primary" /><div><Text variant="caption">{t('initialPathway.reviewUi.employee')}</Text><Text className="font-semibold">{d.status.learnerName}</Text></div></div><div><Text variant="caption">{t('initialPathway.targetRole')}</Text><Text className="font-semibold">{d.status.roleName}</Text></div><div><Text variant="caption">{t('initialPathway.level')}</Text><Badge variant="outline">{d.status.levelName}</Badge></div><div><Text variant="caption">{t('initialPathway.reviewRevision')}</Text><Text>{d.status.revision ?? '—'}</Text></div></CardContent></Card>

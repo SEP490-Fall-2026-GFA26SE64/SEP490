@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader } from '../../../shared/
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '../../../shared/components/ui/Dialog'
 import { Input } from '../../../shared/components/ui/Input'
 import { Heading } from '../../../shared/components/typography/Heading'
+import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { StatCard } from '../../../shared/components/ui/StatCard'
 import { Text } from '../../../shared/components/typography/Text'
 import { useTranslation } from '../../../shared/i18n/LanguageContext'
@@ -116,17 +117,21 @@ function AdaptiveBaselineWorkspace({ jobPositionId }: { jobPositionId: string })
     else { if (action === 'discard') setDraftExistsNotice(false); state.command(action, reason, snapshot) }
   }
   return <div className="min-w-0 space-y-5 pb-8 [overflow-wrap:anywhere]">
-    <Heading level={1} className="sr-only">{tr('workspaceTitle')}</Heading>
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <Text variant="body-sm" tone="foreground" className="min-w-0 break-words font-semibold">{workspace?.capacity.jobPositionName}</Text>
-      <div className="flex min-w-0 max-w-full flex-wrap gap-2">
-      <Button size="sm" className={compactAction} variant="ghost" disabled={checkingPolicy || state.busy || state.pending && !state.writeCommitted} onClick={() => state.dirty && !state.writeCommitted ? ask('leave') : navigate('/ld-manager/baseline-assessments')}>{tr('back')}</Button>
-      <Button size="sm" className={compactAction} variant="outline" disabled={checkingPolicy || state.busy || state.pending} onClick={() => { if (state.dirty) ask('refresh'); else { setVersionReload(value => value + 1); void state.refresh() } }}>{tr('refresh')}</Button>
-      <Button size="sm" className={compactAction} disabled={!workspace || locked || state.dirty} onClick={() => {
-        if (workspace?.working) { setDraftExistsNotice(true); return }
-        setDraftExistsNotice(false); setParams({}); state.edit({ name: '', jobPosition: boundsDraft() }); setEditing(null)
-      }}>{tr('createNew')}</Button>
-    </div></div>
+    <PageHeader
+      title={tr('workspaceTitle')}
+      description={workspace?.capacity.jobPositionName || tr('title')}
+      icon={<ClipboardList size={20} aria-hidden="true" />}
+      actions={
+        <div className="flex min-w-0 max-w-full flex-wrap gap-2">
+          <Button size="sm" className={compactAction} variant="ghost" disabled={checkingPolicy || state.busy || state.pending && !state.writeCommitted} onClick={() => state.dirty && !state.writeCommitted ? ask('leave') : navigate('/ld-manager/baseline-assessments')}>{tr('back')}</Button>
+          <Button size="sm" className={compactAction} variant="outline" disabled={checkingPolicy || state.busy || state.pending} onClick={() => { if (state.dirty) ask('refresh'); else { setVersionReload(value => value + 1); void state.refresh() } }}>{tr('refresh')}</Button>
+          <Button size="sm" className={compactAction} disabled={!workspace || locked || state.dirty} onClick={() => {
+            if (workspace?.working) { setDraftExistsNotice(true); return }
+            setDraftExistsNotice(false); setParams({}); state.edit({ name: '', jobPosition: boundsDraft() }); setEditing(null)
+          }}>{tr('createNew')}</Button>
+        </div>
+      }
+    />
     {state.busy && <AdaptiveLoading />}
     {state.error && <AdaptiveErrorNotice error={state.error} />}
     {policyError && <AdaptiveErrorNotice error={policyError} />}

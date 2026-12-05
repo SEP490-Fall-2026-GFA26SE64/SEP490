@@ -12,6 +12,7 @@ import { Combobox } from '../../../shared/components/ui/Combobox'
 import { StatCard } from '../../../shared/components/ui/StatCard'
 import { EmptyState } from '../../../shared/components/ui/EmptyState'
 import { Card, CardContent, CardHeader } from '../../../shared/components/ui/Card'
+import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { Text } from '../../../shared/components/typography/Text'
 import { Pagination } from '../../../shared/components/ui/Pagination'
 import { Tabs, TabsList, TabsTrigger } from '../../../shared/components/ui/Tabs'
@@ -38,8 +39,21 @@ function SharedConfigurationContent() {
     .filter(r => r.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()) && (!status || r.state === status)).sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name) : b.date.localeCompare(a.date))
   const listedRows = tab === 'archived' && status && status !== 'ARCHIVED' ? [] : rows
   const label = (state: string) => copy(state === 'ACTIVE' ? 'Active' : state === 'DRAFT' ? 'Draft' : 'Archived', state === 'ACTIVE' ? 'Đang áp dụng' : state === 'DRAFT' ? 'Bản nháp' : 'Lưu trữ')
-  return <WorkspaceLayout><div className="space-y-5 pb-8"><h1 className="sr-only">{copy('Skill Assessment configurations', 'Cấu hình Skill Assessment')}</h1>
-    <div className="flex justify-end"><Button size="sm" disabled={!data} onClick={() => setEditing(true)}><Plus size={14} />{copy(data?.draft ? 'Continue draft' : 'Create configuration', data?.draft ? 'Tiếp tục bản nháp' : 'Tạo cấu hình')}</Button></div>
+  return <WorkspaceLayout><div className="space-y-5 pb-8">
+    <PageHeader
+      title={copy('Skill Assessment configurations', 'Cấu hình Skill Assessment')}
+      description={copy(
+        'Configure shared assessment rules, time limits, and question caps for skill evaluations.',
+        'Thiết lập cấu hình chung về quy tắc, thời gian và giới hạn câu hỏi cho các bài đánh giá kỹ năng.'
+      )}
+      icon={<SlidersHorizontal size={20} aria-hidden="true" />}
+      actions={
+        <Button size="sm" disabled={!data} onClick={() => setEditing(true)}>
+          <Plus size={14} />
+          {copy(data?.draft ? 'Continue draft' : 'Create configuration', data?.draft ? 'Tiếp tục bản nháp' : 'Tạo cấu hình')}
+        </Button>
+      }
+    />
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <StatCard variant="gradient" icon={<Layers className="size-4 text-primary" />} title={copy('Total configurations', 'Tổng cấu hình')} value={overview ? overview.totalVersions + Number(Boolean(overview.active)) + Number(Boolean(overview.draft)) : '\u2014'} valueClassName="text-primary" description={copy('Draft, active and archived versions', 'Bản nháp, đang áp dụng và lưu trữ')} />
       <StatCard variant="gradient" icon={<Clock className="size-4 text-sky-500" />} title={copy('Draft configurations', 'Cấu hình nháp')} value={overview ? Number(Boolean(overview.draft)) : '\u2014'} valueClassName="text-sky-600 dark:text-sky-400" description={copy('Saved settings awaiting activation', 'Đã lưu và chờ kích hoạt')} />

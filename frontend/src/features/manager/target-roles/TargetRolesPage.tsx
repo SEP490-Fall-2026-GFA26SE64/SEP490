@@ -2868,6 +2868,8 @@ export function TargetRolesPage() {
         {/* Actions Bar */}
 
         <PageHeader
+          title="Target Roles"
+          description="Define target job roles, assign subject matter experts, and establish competency benchmarks for your teams."
           actions={
             <div className="flex items-center gap-2">
               <Button
