@@ -875,3 +875,27 @@ export function summarizeRq1V4(run: Rq1V4Run, catalog: Rq1CatalogStore, form: Rq
     agreement: reviewers ? selectionAgreement(run, reviewers[0], reviewers[1]) : null,
   }
 }
+
+/** One module of the panel's "learn these five first" list, with the gaps the panel chose it for and whether each method's Top 5 holds it. */
+export interface Rq1V4PanelTopEntry {
+  moduleId: string
+  /** Gaps of this profile for which the same form selected the module (Part ②), in gap order. */
+  gapCodes: string[]
+  inTop5: Record<'G' | 'CL' | 'C', boolean>
+}
+
+export function panelTopFive(profile: Rq1V4ProfileRun, form: Rq1V4ExpertForm): Rq1V4PanelTopEntry[] {
+  const tops = {
+    G: new Set(profile.methods.G.flatMap(u => u.moduleIds)),
+    CL: new Set(profile.methods.CL.flatMap(u => u.moduleIds)),
+    C: new Set(profile.methods.C.flatMap(u => u.moduleIds)),
+  }
+  const chosenFor = (moduleId: string) => profile.gaps
+    .filter(g => form.selections.some(s => s.profileId === profile.profileId && s.gapKey === g.key && s.moduleIds.includes(moduleId)))
+    .map(g => g.code)
+  return (form.top5[profile.profileId] ?? []).map(moduleId => ({
+    moduleId,
+    gapCodes: chosenFor(moduleId),
+    inTop5: { G: tops.G.has(moduleId), CL: tops.CL.has(moduleId), C: tops.C.has(moduleId) },
+  }))
+}

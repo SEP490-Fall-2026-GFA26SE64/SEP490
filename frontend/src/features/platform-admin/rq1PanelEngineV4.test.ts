@@ -11,6 +11,7 @@ import {
   gapKey,
   levelMatch,
   mergeV4Adjudication,
+  panelTopFive,
   parseModuleCodes,
   parseSelectionForm,
   independenceDeclared,
@@ -190,5 +191,25 @@ describe('RQ1 v0.4 engine (panel chooses from the catalog)', { timeout: 120_000 
     expect(merged.selections.map(x => x.moduleIds)).toEqual(a.selections.map(x => x.moduleIds))
     expect(merged.top5[p1.profileId]).toEqual(a.top5[p1.profileId])
     expect(summarizeRq1V4(run, catalog, merged, [a, b]).agreement?.disagreements).toHaveLength(1)
+  })
+
+  it('lists the panel five-first modules with the gaps they were chosen for and each method\'s Top 5 membership', () => {
+    const p = run.profiles.find(x => x.gaps.length >= 2)!
+    const g = p.methods.G[0].moduleIds[0]
+    const outside = run.catalogCodes.map(c => c.moduleId).find(id => !['G', 'CL', 'C'].some(m => p.methods[m as 'G'].some(u => u.moduleIds.includes(id))))!
+    const form = {
+      reviewerId: 'T', reviewedOn: null,
+      selections: [
+        { profileId: p.profileId, gapKey: p.gaps[0].key, moduleIds: [g], note: null },
+        { profileId: p.profileId, gapKey: p.gaps[1].key, moduleIds: [g, outside], note: null },
+      ],
+      top5: { [p.profileId]: [g, outside, run.catalogCodes.map(c => c.moduleId).find(id => id !== g && id !== outside)!] },
+    }
+    const [first, second, third] = panelTopFive(p, form)
+    expect(first).toMatchObject({ moduleId: g, gapCodes: [p.gaps[0].code, p.gaps[1].code] })
+    expect(first.inTop5.G).toBe(true)
+    expect(second).toEqual({ moduleId: outside, gapCodes: [p.gaps[1].code], inTop5: { G: false, CL: false, C: false } })
+    expect(third.gapCodes).toEqual([])
+    expect(panelTopFive(p, { ...form, top5: {} })).toEqual([])
   })
 })

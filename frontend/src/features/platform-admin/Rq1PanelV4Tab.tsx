@@ -20,6 +20,7 @@ import {
 import { LEVEL_LABEL_VI, type Rq1V3Interval } from './rq1PanelEngine'
 import {
   buildSelectionFormWorkbook,
+  panelTopFive,
   buildV4AdjudicationWorkbook,
   gapKey,
   gapLabel,
@@ -524,12 +525,40 @@ export function Rq1PanelV4Tab({ isVi }: { isVi: boolean }) {
             <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-4 [&>*]:min-w-0" data-testid="rq1-v4-top5">
               <div className="min-w-0 space-y-2 rounded-md border border-border bg-muted/30 p-3" data-testid="rq1-v4-panel-top5">
                 <p className="text-eyebrow font-bold uppercase text-primary">{t('Chuyên gia · 5 module học trước', 'Panel · five to learn first')}</p>
-                {(['a', 'b', 'final'] as const).filter(k => forms[k]).map(k => (
-                  <div key={k} className="space-y-1">
-                    <p className="text-caption text-muted-foreground">{basisLabel[k]}</p>
-                    <Codes ids={forms[k]!.top5[profile.profileId]} />
-                  </div>
-                ))}
+                {(['a', 'b', 'final'] as const).filter(k => forms[k]).map(k => {
+                  const entries = panelTopFive(profile, forms[k]!)
+                  const count = (m: 'G' | 'CL' | 'C') => entries.filter(e => e.inTop5[m]).length
+                  return (
+                    <div key={k} className="space-y-2" data-testid={`rq1-v4-panel-top5-${k}`}>
+                      <p className="text-caption text-muted-foreground">
+                        {basisLabel[k]} · {t('Có trong Top 5', 'In the Top 5')}: {(['G', 'CL', 'C'] as const).map(m => `${RQ1_V4_METHOD_NAME[m]} ${count(m)}/${entries.length}`).join(' · ')}
+                      </p>
+                      {entries.length === 0 && <p className="text-caption text-muted-foreground">{t('Phiếu không ghi 5 module học trước.', 'The form lists no five-first modules.')}</p>}
+                      {entries.map((e, i) => (
+                        <div key={e.moduleId} className="space-y-1 rounded-md border border-border bg-card px-2 py-1.5" data-testid="rq1-v4-panel-top5-entry">
+                          <p className="text-sm font-medium leading-snug text-foreground">
+                            <span className="mr-1 text-caption font-semibold text-muted-foreground">#{i + 1} {codeOf.get(e.moduleId)}</span>{moduleById.get(e.moduleId)?.title ?? e.moduleId}
+                          </p>
+                          <p className="text-caption text-muted-foreground">
+                            {t('Chuyên gia chọn cho', 'Chosen for')}: {e.gapCodes.length
+                              ? e.gapCodes.map(c => { const g = profile.gaps.find(x => x.code === c); return g ? `${c} ${label(g.key)}` : c }).join('; ')
+                              : t('không gắn lỗ hổng nào ở phần ②', 'no gap in part ②')}
+                          </p>
+                          <div className="flex flex-wrap gap-1">
+                            {(['G', 'CL', 'C'] as const).map(m => (
+                              <span key={m}
+                                className={cn('inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px] font-semibold leading-none',
+                                  e.inTop5[m] ? 'border-success/40 bg-success/10 text-success' : 'border-border bg-muted text-muted-foreground')}>
+                                {e.inTop5[m] ? <CheckCircle2 size={11} /> : null}{RQ1_V4_METHOD_NAME[m]} {e.inTop5[m] ? t('có', 'yes') : t('không', 'no')}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )
+                })}
+                {scoringForm && <p className="text-caption text-muted-foreground">{t('Nhãn xanh = module nằm trong Top 5 của phương pháp đó; xám = không có.', 'Green = the method’s Top 5 holds the module; grey = it does not.')}</p>}
                 {!scoringForm && <p className="text-caption text-muted-foreground">{t('Chưa có phiếu.', 'No form yet.')}</p>}
               </div>
               {(['G', 'CL', 'C'] as const).map(m => (
