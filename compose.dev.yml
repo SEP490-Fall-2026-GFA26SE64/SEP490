@@ -199,6 +199,7 @@ services:
       RIASEC_OLLAMA_URL: http://riasec-ollama:11434
       RIASEC_MODEL: qwen3:4b-instruct-2507-q4_K_M
       SPRING_PROFILES_ACTIVE: local,workspace-baseline,workspace-development
+      DEMO_LOTUS_HANH_RESET_TOKEN: ${DEMO_LOTUS_HANH_RESET_TOKEN:-}
       WORKSPACE_MIGRATION_LOCATION: classpath:db/workspace-migration
       WORKSPACE_DEVELOPMENT_FIXTURES_ENABLED: "true"
       ASSESSMENT_BASELINE_LOCALDEMO_ENABLED: "false"

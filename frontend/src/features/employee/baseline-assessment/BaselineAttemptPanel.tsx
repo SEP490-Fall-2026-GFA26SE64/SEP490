@@ -15,7 +15,7 @@ export function BaselineAttemptPanel({ attempt, seconds, locked, busy = false, r
   attempt: BaselineAttempt; seconds: number; locked: boolean; busy?: boolean; run: (command: BaselineCommand) => Promise<void>
 }) {
   const { t } = useTranslation(), tr = (key: string) => t(`employeeBaseline.${key}`)
-  const autoFillAllowed = useAutoFillAccess()
+  const autoFillAllowed = useAutoFillAccess(attempt.id)
   const showMandatory = attempt.purpose !== 'SKILL_ASSESSMENT'
   const pending = attempt.items.find(value => value.selectedOptionId === null)
   const [navigation, setNavigation] = useState({ attemptId: attempt.id, position: pending?.position ?? attempt.items.at(-1)?.position })

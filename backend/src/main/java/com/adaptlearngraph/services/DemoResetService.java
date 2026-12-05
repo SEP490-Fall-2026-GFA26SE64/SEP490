@@ -24,6 +24,10 @@ public class DemoResetService {
         this.retainedOrganizations = Set.copyOf(retainedOrganizations);
     }
 
+    public synchronized DemoResetResultDto resetLotusHanh(LotusHanhDemoReset reset, String token) {
+        return reset.restore(token);
+    }
+
     public synchronized DemoResetResultDto reset() {
         if(checkpoint!=null)return checkpoint.restore(UUID.randomUUID().toString());
         var postgres = store.resetPostgres(retainedOrganizations);

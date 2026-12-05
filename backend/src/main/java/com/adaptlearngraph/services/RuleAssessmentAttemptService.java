@@ -12,6 +12,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.*;
 import java.util.*;
+import java.util.function.Predicate;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -84,17 +85,42 @@ public final class RuleAssessmentAttemptService {
     }
     public void authorize(){actor();}
     public boolean autoFillAllowed(java.util.function.Predicate<RoleBaselineFlow.Actor> allowed){return allowed.test(actor());}
+    public boolean lotusAutoFillAllowed(UUID attempt,Predicate<RoleBaselineFlow.Actor> allowed) {
+        var actor=actor();
+        if(!allowed.test(actor)) return false;
+        return interactive(actor,()->{
+            var row=owned(actor,attempt);
+            return "IN_PROGRESS".equals(row.getState()) && attempts.clock().isBefore(row.getDeadlineAt())
+                    && lotusPaper(actor,view(actor,row,saved(actor,row)));
+        });
+    }
     /** Answers the real frozen paper through ordinary answer commands; never submits or awards results. */
-    public View autoFill(UUID id,long expected,UUID key,java.util.function.Predicate<RoleBaselineFlow.Actor> allowed) {
-        return autoFill(id,expected,key,allowed,false);
+    public View autoFill(UUID id,long expected,UUID key,Predicate<RoleBaselineFlow.Actor> allowed) {
+        return autoFill(id,expected,key,allowed,actor -> false);
     }
-    public View completeAnswers(UUID id,long expected,UUID key,java.util.function.Predicate<RoleBaselineFlow.Actor> allowed) {
-        return autoFill(id,expected,key,allowed,true);
+    public View autoFill(UUID id,long expected,UUID key,Predicate<RoleBaselineFlow.Actor> allowed,
+                         Predicate<RoleBaselineFlow.Actor> lotusAllowed) {
+        var actor = actor();
+        if (allowed.test(actor)) return fillAnswers(id,expected,key,actor,allowed,FillMode.BRIGHTPATH);
+        if (lotusAllowed.test(actor)) return fillAnswers(id,expected,key,actor,lotusAllowed,FillMode.LOTUS);
+        throw new Failure(403,"FORBIDDEN");
     }
-    private View autoFill(UUID id,long expected,UUID key,java.util.function.Predicate<RoleBaselineFlow.Actor> allowed,boolean allCorrect) {
-        var a=actor();if(!allowed.test(a))throw new Failure(403,"FORBIDDEN");
+    public View completeAnswers(UUID id,long expected,UUID key,Predicate<RoleBaselineFlow.Actor> allowed) {
+        var actor = actor();
+        if (!allowed.test(actor)) throw new Failure(403,"FORBIDDEN");
+        return fillAnswers(id,expected,key,actor,allowed,FillMode.ALL_CORRECT);
+    }
+    private enum FillMode { BRIGHTPATH, LOTUS, ALL_CORRECT }
+
+    private View fillAnswers(UUID id,long expected,UUID key,RoleBaselineFlow.Actor a,
+                             Predicate<RoleBaselineFlow.Actor> allowed,FillMode mode) {
         if(key==null || expected<1)throw new Failure(400,"INVALID_REQUEST");
-        String hash=RoleBaselineFlow.hash(write(allCorrect?List.of(id,expected,true):List.of(id,expected)));
+        var command = switch (mode) {
+            case BRIGHTPATH -> List.of(id,expected);
+            case ALL_CORRECT -> List.of(id,expected,true);
+            case LOTUS -> List.of(id,expected,"LOTUS_REACT_SENIOR_V1");
+        };
+        String hash=RoleBaselineFlow.hash(write(command));
         return interactive(a,()->{
             var replay=receipt(a,"RULE_AUTO_FILL",id.toString(),key,hash);if(replay.isPresent())return replay.get();
             var row=owned(a,id);
@@ -104,13 +130,23 @@ public final class RuleAssessmentAttemptService {
             var frozen=saved(a,row);var current=readLocked(a,id);
             var names=new HashMap<String,String>();current.groups().forEach(g->names.put(g.requirement().skillId(),g.skillName()));
             boolean baseline="BASELINE".equals(row.getPurpose());
-            boolean firstTransaction=!baseline && row.getPreviousAttemptId()==null && current.groups().stream().anyMatch(g->g.role()==GroupRole.MAIN && g.skillName().equals("Transaction Management") && g.requirement().knowledgeLevel()==com.adaptlearngraph.entities.domain.KnowledgeLevel.ADVANCED);
+            boolean firstTransaction=mode==FillMode.BRIGHTPATH && !baseline && row.getPreviousAttemptId()==null && current.groups().stream().anyMatch(g->g.role()==GroupRole.MAIN && g.skillName().equals("Transaction Management") && g.requirement().knowledgeLevel()==KnowledgeLevel.ADVANCED);
+            if(mode==FillMode.LOTUS && !lotusPaper(a,current)) throw new Failure(403,"FORBIDDEN");
+            boolean firstReactAdvanced=mode==FillMode.LOTUS && !baseline && row.getPreviousAttemptId()==null
+                    && current.groups().stream().anyMatch(g -> g.role()==GroupRole.MAIN && g.skillName().equals("React")
+                    && g.requirement().knowledgeLevel()==KnowledgeLevel.ADVANCED);
             for(var group:frozen.paper().groups()) {
                 String name=names.get(group.requirement().skillId());var level=group.requirement().knowledgeLevel();
-                boolean fail=baseline ? level==com.adaptlearngraph.entities.domain.KnowledgeLevel.ADVANCED && Set.of("Transaction Management","Java Streams & Lambdas").contains(name)
-                    : firstTransaction && (name.equals("Transaction Management") && level!=com.adaptlearngraph.entities.domain.KnowledgeLevel.FOUNDATION || name.equals("Spring Data JPA & Hibernate"));
+                boolean fail=switch(mode) {
+                    case ALL_CORRECT -> false;
+                    case BRIGHTPATH -> baseline ? level==KnowledgeLevel.ADVANCED && Set.of("Transaction Management","Java Streams & Lambdas").contains(name)
+                            : firstTransaction && (name.equals("Transaction Management") && level!=KnowledgeLevel.FOUNDATION || name.equals("Spring Data JPA & Hibernate"));
+                    case LOTUS -> baseline ? level==KnowledgeLevel.ADVANCED && Set.of("React","Technical Handoff").contains(name)
+                            : firstReactAdvanced && ("React".equals(name) && level!=KnowledgeLevel.FOUNDATION
+                            || "Change Verification".equals(name) && level==KnowledgeLevel.ADVANCED);
+                };
                 // One correct when possible avoids a zero-score prerequisite veto while remaining below threshold.
-                int quota=fail && !allCorrect?Math.max(0,group.rule().requiredCorrectCount()-1):group.items().size();
+                int quota=fail?Math.max(0,group.rule().requiredCorrectCount()-1):group.items().size();
                 var ordered=new ArrayList<>(group.items());ordered.sort(Comparator.comparing(Candidate::mandatory).reversed().thenComparing(c->c.itemVersionId().toString()));
                 for(var item:ordered) {
                     if(!allowed.test(a))throw new Failure(403,"FORBIDDEN");
@@ -121,6 +157,19 @@ public final class RuleAssessmentAttemptService {
                 }
             }
             retain(a,"RULE_AUTO_FILL",id.toString(),key,hash,current,UUID.randomUUID());return current;
+        });
+    }
+    private static boolean lotusPaper(RoleBaselineFlow.Actor actor,View paper) {
+        var target=paper.target();
+        var demoRole=Neo4jWorkspaceCatalogWriter.importedId(actor.organizationId().toString(),"TargetRole","FE-REACT");
+        var senior=Neo4jWorkspaceCatalogWriter.importedId(actor.organizationId().toString(),"Level","FE-REACT:3");
+        if(target==null || !demoRole.equals(target.roleId()) || !senior.equals(target.levelId())) return false;
+        if(paper.purpose()==Purpose.BASELINE) return true;
+        return target.stepId()!=null && paper.groups().stream().anyMatch(group -> {
+            if(group.role()!=GroupRole.MAIN) return false;
+            var level=group.requirement().knowledgeLevel();
+            return "React".equals(group.skillName()) && (level==KnowledgeLevel.INTERMEDIATE || level==KnowledgeLevel.ADVANCED)
+                    || "Change Verification".equals(group.skillName()) && level==KnowledgeLevel.ADVANCED;
         });
     }
     private void reauthorize(RoleBaselineFlow.Actor a){if(!a.equals(actor()))throw new Failure(403,"FORBIDDEN");}
@@ -256,7 +305,7 @@ public final class RuleAssessmentAttemptService {
     private void retain(RoleBaselineFlow.Actor a,String operation,String resource,UUID key,String hash,View result,UUID id) {
         policies.retain(id,a.organizationId(),a.learnerId(),operation,resource,key,hash,write(result));
     }
-    private View interactive(RoleBaselineFlow.Actor a,java.util.function.Supplier<View> work) {
+    private <T> T interactive(RoleBaselineFlow.Actor a,java.util.function.Supplier<T> work) {
         return selections.transaction(a,()->{reauthorize(a);var result=work.get();reauthorize(a);return result;});
     }
     public View resume(UUID id) {

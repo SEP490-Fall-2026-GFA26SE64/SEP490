@@ -55,8 +55,15 @@ public final class RuleAssessmentController {
     @PostMapping(value="/{id}/answers",consumes="application/json") public ResponseEntity<View> answer(@PathVariable UUID id,
             @RequestHeader("Idempotency-Key") UUID key,@RequestBody String body){return ok(attempts.answer(id,decode(body,Answer.class),key));}
     private boolean allowed(com.adaptlearngraph.services.RoleBaselineFlow.Actor actor){return members.autoFillEmployee(actor.organizationId(),actor.learnerId());}
-    @GetMapping("/auto-fill-access") public ResponseEntity<Boolean> autoFillAccess(){return ok(attempts.autoFillAllowed(this::allowed));}
-    @PostMapping(value="/{id}/auto-fill",consumes="application/json") public ResponseEntity<View> autoFill(@PathVariable UUID id,@RequestHeader("Idempotency-Key") UUID key,@RequestBody String body){return ok(attempts.autoFill(id,decode(body,Submit.class).expectedRevision(),key,this::allowed));}
+    private boolean lotusAllowed(com.adaptlearngraph.services.RoleBaselineFlow.Actor actor) {
+        return members.lotusDemoAutoFillEmployee(actor.organizationId(),actor.learnerId());
+    }
+    @GetMapping("/auto-fill-access")
+    public ResponseEntity<Boolean> autoFillAccess(@RequestParam(required=false) UUID attemptId) {
+        return ok(attempts.autoFillAllowed(this::allowed)
+                || attemptId!=null && attempts.lotusAutoFillAllowed(attemptId,this::lotusAllowed));
+    }
+    @PostMapping(value="/{id}/auto-fill",consumes="application/json") public ResponseEntity<View> autoFill(@PathVariable UUID id,@RequestHeader("Idempotency-Key") UUID key,@RequestBody String body){return ok(attempts.autoFill(id,decode(body,Submit.class).expectedRevision(),key,this::allowed,this::lotusAllowed));}
     public record Submit(long expectedRevision) {}
     @PostMapping(value="/{id}/submit",consumes="application/json") public ResponseEntity<View> submit(@PathVariable UUID id,
             @RequestHeader("Idempotency-Key") UUID key,@RequestBody String body){return ok(attempts.submit(id,decode(body,Submit.class).expectedRevision(),key));}
