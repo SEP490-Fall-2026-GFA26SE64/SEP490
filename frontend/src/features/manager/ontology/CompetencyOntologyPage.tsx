@@ -3477,34 +3477,18 @@ function OwnedCompetencyOntologyPage() {
               </div>
             </div>
 
-            {/* Code & Status */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label className="font-semibold text-foreground flex items-center gap-1 mb-1.5">
-                  Competency Code <span className="text-destructive">*</span>
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. COMP-SEC-01"
-                  value={competencyForm.code}
-                  onChange={(e) => setCompetencyForm({ ...competencyForm, code: e.target.value.toUpperCase() })}
-                  className="w-full px-3 py-2 rounded-lg bg-background border border-border text-foreground font-mono text-xs focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all shadow-2xs"
-                />
-              </div>
-
-              <div>
-                <label className="font-semibold text-foreground flex items-center gap-1 mb-1.5">
-                  Status
-                </label>
-                <select
-                  value={competencyForm.status}
-                  onChange={(e) => setCompetencyForm({ ...competencyForm, status: e.target.value as 'ACTIVE' | 'DRAFT' })}
-                  className="w-full px-3 py-2 rounded-lg bg-background border border-border text-foreground text-xs focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all shadow-2xs font-medium cursor-pointer"
-                >
-                  <option value="ACTIVE">ACTIVE</option>
-                  <option value="DRAFT">DRAFT</option>
-                </select>
-              </div>
+            {/* Code */}
+            <div>
+              <label className="font-semibold text-foreground flex items-center gap-1 mb-1.5">
+                Competency Code <span className="text-destructive">*</span>
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. COMP-SEC-01"
+                value={competencyForm.code}
+                onChange={(e) => setCompetencyForm({ ...competencyForm, code: e.target.value.toUpperCase() })}
+                className="w-full px-3 py-2 rounded-lg bg-background border border-border text-foreground font-mono text-xs focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all shadow-2xs"
+              />
             </div>
 
             {/* Name */}

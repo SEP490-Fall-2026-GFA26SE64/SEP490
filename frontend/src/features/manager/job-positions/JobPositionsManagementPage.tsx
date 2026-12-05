@@ -38,7 +38,7 @@ import { WorkspaceLayout } from '../../../shared/layouts/WorkspaceLayout'
 import { getActiveCompany, resolveWorkspaceOrgId } from '../../../shared/stores/companyStore'
 import { WorkspaceSessionContext } from '../../../shared/auth/workspaceSession'
 import { getMembers, getReferences } from '../../subscription/subscriptionApi'
-import { fetchDepartments, updateDepartmentApi, createDepartmentApi, linkJobPositionToDepartment } from '../../../shared/api/departmentApi'
+import { fetchDepartments, createDepartmentApi, linkJobPositionToDepartment } from '../../../shared/api/departmentApi'
 import { loadDepartments, saveDepartments, updateDepartment } from '../../../shared/stores/departmentStore'
 import {
   createJobPosition,
@@ -563,6 +563,116 @@ export function JobPositionsManagementPage() {
     setIsJobPositionModalOpen(true)
   }
 
+  const linkJobPositionCodesToManagerDepartment = React.useCallback(
+    async (codes: string[]) => {
+      if (!managerDepartment || codes.length === 0) return
+
+      const normalizedNewCodes = codes.map((c) => c.trim()).filter(Boolean)
+      if (normalizedNewCodes.length === 0) return
+
+      const nextStateCodes = Array.from(
+        new Set([
+          ...(managerDepartment.jobPositionCodes || []),
+          ...normalizedNewCodes,
+          ...normalizedNewCodes.map((c) => c.toLowerCase()),
+          ...normalizedNewCodes.map((c) => c.replace(/\.00$/, '')),
+          ...normalizedNewCodes.map((c) => c.replace(/\.00$/, '').toLowerCase()),
+        ])
+      )
+      setManagerDepartment((prev) => (prev ? { ...prev, jobPositionCodes: nextStateCodes } : prev))
+
+      try {
+        const serverDepts = await fetchDepartments(orgId).catch(() => [])
+        let serverDept = (serverDepts || []).find(
+          (d) =>
+            d.id === managerDepartment.id ||
+            d.code === managerDepartment.id ||
+            (managerDepartment.code && d.code === managerDepartment.code) ||
+            d.name.trim().toLowerCase() === managerDepartment.name.trim().toLowerCase()
+        )
+
+        if (!serverDept) {
+          const deptCode = managerDepartment.code || managerDepartment.name.toUpperCase().slice(0, 8)
+          serverDept = await createDepartmentApi(orgId, {
+            id: managerDepartment.id,
+            code: deptCode,
+            name: managerDepartment.name,
+            status: 'ACTIVE',
+          })
+        }
+
+        const deptTargets = Array.from(
+          new Set([serverDept.id, serverDept.code, managerDepartment.id, managerDepartment.code].filter(Boolean) as string[])
+        )
+
+        for (const jpCode of normalizedNewCodes) {
+          let linked = false
+          let lastError: unknown = null
+          for (const target of deptTargets) {
+            try {
+              await linkJobPositionToDepartment(orgId, target, jpCode)
+              linked = true
+              break
+            } catch (err) {
+              lastError = err
+            }
+          }
+          if (!linked && lastError) {
+            throw lastError
+          }
+        }
+
+        const localDepts = loadDepartments(orgId)
+        const targetLocalDept = localDepts.find(
+          (d) =>
+            d.id === serverDept?.id ||
+            d.id === managerDepartment.id ||
+            d.code === serverDept?.code ||
+            (managerDepartment.code && d.code === managerDepartment.code) ||
+            d.name.trim().toLowerCase() === managerDepartment.name.trim().toLowerCase()
+        )
+
+        if (targetLocalDept) {
+          const nextLinked = Array.from(
+            new Set([
+              ...(targetLocalDept.linkedJobPositions || []),
+              ...(serverDept.jobPositionCodes || []),
+              ...normalizedNewCodes,
+            ])
+          )
+          updateDepartment(targetLocalDept.id, { linkedJobPositions: nextLinked }, orgId)
+        } else {
+          const createdDeptRecord = {
+            id: serverDept.id || managerDepartment.id,
+            code: serverDept.code || managerDepartment.code || managerDepartment.name.toUpperCase().slice(0, 8),
+            name: serverDept.name || managerDepartment.name,
+            description: '',
+            status: 'active' as const,
+            linkedJobPositions: Array.from(
+              new Set([...(serverDept.jobPositionCodes || []), ...normalizedNewCodes])
+            ),
+            organizationId: orgId,
+            createdAt: new Date().toISOString(),
+          }
+          saveDepartments([createdDeptRecord, ...localDepts], orgId)
+        }
+
+        window.dispatchEvent(new Event('departments_updated'))
+      } catch (err) {
+        console.warn('Failed to link job position(s) to manager department:', err)
+        toast({
+          title: t('riasecUi.error'),
+          description:
+            err instanceof Error
+              ? `Job position saved, but linking to ${managerDepartment.name} failed: ${err.message}`
+              : `Job position saved, but linking to ${managerDepartment.name} failed.`,
+          variant: 'destructive',
+        })
+      }
+    },
+    [managerDepartment, orgId, t, toast]
+  )
+
   const handleSaveJobPosition = async (e: React.FormEvent) => {
     e.preventDefault()
     if (savingJob) return
@@ -591,61 +701,7 @@ export function JobPositionsManagementPage() {
       setEditingJobPosition(null)
       if (!editingJobPosition?.id) {
         // Automatically assign created job position to the manager's department
-        if (managerDepartment) {
-          const nextCodes = Array.from(
-            new Set([
-              ...(managerDepartment.jobPositionCodes || []),
-              newOcc.code,
-              newOcc.code.toLowerCase(),
-              newOcc.code.replace(/\.00$/, ''),
-              newOcc.code.replace(/\.00$/, '').toLowerCase(),
-            ])
-          )
-          setManagerDepartment((prev) => (prev ? { ...prev, jobPositionCodes: nextCodes } : prev))
-
-          try {
-            const depts = loadDepartments(orgId)
-            const targetDept = depts.find(
-              (d) =>
-                d.id === managerDepartment.id ||
-                d.code === managerDepartment.id ||
-                (managerDepartment as any).code === d.code ||
-                d.name.toLowerCase() === managerDepartment.name.toLowerCase()
-            )
-            if (targetDept) {
-              const currentLinked = targetDept.linkedJobPositions || []
-              if (!currentLinked.includes(newOcc.code)) {
-                const nextLinked = [...currentLinked, newOcc.code]
-                updateDepartment(targetDept.id, { linkedJobPositions: nextLinked }, orgId)
-                await linkJobPositionToDepartment(orgId, targetDept.id, newOcc.code).catch(() => {})
-                await linkJobPositionToDepartment(orgId, targetDept.code, newOcc.code).catch(() => {})
-                await updateDepartmentApi(orgId, targetDept.id, {
-                  code: targetDept.code,
-                  name: targetDept.name,
-                  linkedJobPositions: nextLinked,
-                }).catch(() => {})
-                window.dispatchEvent(new Event('departments_updated'))
-              }
-            } else {
-              const createdDeptRecord = {
-                id: managerDepartment.id,
-                code: (managerDepartment as any).code || managerDepartment.name.toUpperCase().slice(0, 8),
-                name: managerDepartment.name,
-                description: '',
-                status: 'active' as const,
-                linkedJobPositions: [newOcc.code],
-                organizationId: orgId,
-                createdAt: new Date().toISOString(),
-              }
-              const currentDepts = loadDepartments(orgId)
-              saveDepartments([createdDeptRecord, ...currentDepts], orgId)
-              await linkJobPositionToDepartment(orgId, managerDepartment.id, newOcc.code).catch(() => {})
-              window.dispatchEvent(new Event('departments_updated'))
-            }
-          } catch (e) {
-            console.warn('Failed to update department linked job positions:', e)
-          }
-        }
+        await linkJobPositionCodesToManagerDepartment([newOcc.code])
       }
       window.dispatchEvent(new Event('adaptlearn_job_positions_updated'))
       toast({ title: t('riasecUi.saved'), description: accepted.name, variant: 'success' })
@@ -845,7 +901,7 @@ export function JobPositionsManagementPage() {
   }
 
   // Import handler
-  const handleImportJobPositions = (importedData: unknown, _source: 'preset' | 'custom') => {
+  const handleImportJobPositions = async (importedData: unknown, _source: 'preset' | 'custom') => {
     const rawList: unknown[] = Array.isArray(importedData)
       ? importedData
       : (typeof importedData === 'object' && importedData !== null && 'jobPositions' in importedData && Array.isArray((importedData as Record<string, unknown>).jobPositions))
@@ -882,30 +938,7 @@ export function JobPositionsManagementPage() {
     setAndSaveJobPositions((prev) => [...validJobPositions, ...prev])
 
     if (managerDepartment && validJobPositions.length > 0) {
-      const importedCodes = validJobPositions.map((p) => p.code)
-      const nextCodes = Array.from(new Set([...(managerDepartment.jobPositionCodes || []), ...importedCodes]))
-      setManagerDepartment((prev) => (prev ? { ...prev, jobPositionCodes: nextCodes } : prev))
-
-      try {
-        const depts = loadDepartments(orgId)
-        const targetDept = depts.find(
-          (d) =>
-            d.id === managerDepartment.id ||
-            d.code === managerDepartment.id ||
-            d.name.toLowerCase() === managerDepartment.name.toLowerCase()
-        )
-        if (targetDept) {
-          const currentLinked = targetDept.linkedJobPositions || []
-          const nextLinked = Array.from(new Set([...currentLinked, ...importedCodes]))
-          updateDepartment(targetDept.id, { linkedJobPositions: nextLinked }, orgId)
-          for (const code of importedCodes) {
-            linkJobPositionToDepartment(orgId, targetDept.id, code).catch(() => {})
-          }
-          window.dispatchEvent(new Event('departments_updated'))
-        }
-      } catch (e) {
-        console.warn('Failed to link imported positions to manager department:', e)
-      }
+      await linkJobPositionCodesToManagerDepartment(validJobPositions.map((p) => p.code))
     }
 
     toast({
