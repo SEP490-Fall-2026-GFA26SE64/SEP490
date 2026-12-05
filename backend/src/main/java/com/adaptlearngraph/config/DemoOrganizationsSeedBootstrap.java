@@ -268,8 +268,9 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner, BeanFa
         UUID plan = UUID.fromString(String.format("10000000-0000-4000-8000-%012d", org.plan()));
         var version = jdbc.queryForMap("""
                 SELECT v.version_id, v.name, v.description, v.price_vnd, v.duration_months, v.employee_seats
-                FROM platform.subscription_plan p JOIN platform.subscription_plan_version v ON v.version_id = p.current_version_id
-                WHERE p.plan_id = ?""", plan);
+                FROM platform.subscription_plan_version v
+                WHERE v.plan_id = ? AND v.effective_from <= now()
+                ORDER BY v.revision DESC LIMIT 1""", plan);
         int months = ((Number) version.get("duration_months")).intValue();
         Instant ends = switch (org.billing()) {
             case EXPIRING -> now.plus(9, ChronoUnit.DAYS);

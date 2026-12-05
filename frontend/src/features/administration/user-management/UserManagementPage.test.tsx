@@ -13,7 +13,7 @@ import { WorkspaceSlugContext } from '../../../shared/auth/workspacePaths'
 
 const identity = { accountId: 'admin', organizationId: 'organization', email: 'actual-admin@example.test',
   fullName: 'Actual Administrator', roles: ['ORGANIZATION_ADMINISTRATOR'], stage: 'COMPLETE', workspaceReady: true, workspaceSlug: 'actual' }
-const terms = { name: 'Starter', description: 'Purchased plan', priceVnd: 4900000, currency: 'VND', durationMonths: 1, employeeSeats: 20 }
+const terms = { name: 'Starter', description: 'Purchased plan', priceVnd: 4900, currency: 'VND', durationMonths: 1, employeeSeats: 20 }
 const summary = { organizationId: 'organization', organizationName: 'Actual Organization', workspaceStatus: 'ACTIVE',
   subscriptionStatus: 'ACTIVE', current: { periodId: 'period', startsAt: '2026-10-01T00:00:00Z', endsAt: '2026-11-01T00:00:00Z', terms },
   scheduled: null, usedSeats: 1, allocatedSeats: 20, admissionLimit: 20, paymentHistory: [] }

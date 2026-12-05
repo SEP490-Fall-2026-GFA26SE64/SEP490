@@ -78,7 +78,10 @@ public final class DevAccountsSeed {
             jdbc.update("INSERT INTO platform.subscription(subscription_id,organization_id,created_at) VALUES (?,?,now())", id("subscription"), organization);
             var orders = new JpaPaymentOrderStore(com.adaptlearngraph.repository.IdentityTestFixtures.subscriptionRepositories(persistence), tx);
             var payments = new JpaPaymentProcessingStore(com.adaptlearngraph.repository.IdentityTestFixtures.subscriptionRepositories(persistence), tx, orders);
-            var plan = jdbc.queryForMap("SELECT plan_id,current_version_id FROM platform.subscription_plan WHERE code='starter'");
+            var plan = jdbc.queryForMap("""
+                    SELECT v.plan_id, v.version_id AS current_version_id FROM platform.subscription_plan p
+                    JOIN platform.subscription_plan_version v ON v.plan_id = p.plan_id
+                    WHERE p.code = 'starter' AND v.effective_from <= now() ORDER BY v.revision DESC LIMIT 1""");
             var now = Instant.now();
             var order = orders.create(new SubscriptionIdentity.Context(new Actor(owner, null, true, false, Set.of(), true), registration),
                     new PaymentOrderStore.Command(null, (UUID) plan.get("plan_id"), (UUID) plan.get("current_version_id"), id("local-purchase"), null), now);
