@@ -155,7 +155,7 @@ public final class DevelopmentWorkspaceAccountBootstrap implements ApplicationRu
         // 5. Subscription Intent & Paid Payment Order
         seeds.insertPurchaseIntentIfAbsent(TECHNOVA_INTENT_ID, TECHNOVA_REGISTRATION_ID, ADMIN_ACCOUNT_ID);
         seeds.insertPaidBootstrapOrderIfAbsent(TECHNOVA_ORDER_ID, TECHNOVA_INTENT_ID, ADMIN_ACCOUNT_ID, PLAN_ENTERPRISE_ID,
-                PLAN_ENTERPRISE_VERSION_ID, TECHNOVA_IDEMPOTENCY_KEY);
+                TECHNOVA_IDEMPOTENCY_KEY);
         seeds.applyIntent(TECHNOVA_INTENT_ID, TECHNOVA_ORDER_ID);
 
         // 6. Subscription & Subscription Period (Active for 365 days)
