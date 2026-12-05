@@ -104,6 +104,7 @@ public final class JpaPaymentProcessingStore implements PaymentProcessingStore {
                 data.orders().bindPaymentLink(order.orderId(), observation.paymentLinkId());
             }
             if (observation.checkoutUrl() != null) data.orders().checkoutUrl(order.orderId(), observation.checkoutUrl());
+            if (observation.instructions() != null) data.orders().instructions(order.orderId(), observation.instructions());
             boolean webhookPaid = "WEBHOOK".equals(observation.source()) && "PAID".equals(observation.status());
             Long paid = webhookPaid ? observation.amount() : observation.paidAmount();
             boolean confirmed = "PAID".equals(observation.status()) && paid != null

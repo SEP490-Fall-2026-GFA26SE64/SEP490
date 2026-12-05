@@ -113,12 +113,25 @@ class PayOsPaymentGatewayTest {
         assertEquals("STA000123", payload.path("description").asText());
         assertEquals("VND", receipt.currency());
         assertNull(receipt.paidAmount());
+        assertEquals(new com.adaptlearngraph.entities.domain.PaymentInstructions("isolated-qr", "970000",
+                "isolated-account", "Isolated account", "ALG000123"), receipt.instructions());
         assertEquals(1, calls.get());
         data.put("amount", 1);
         responseBody = envelope(data);
         assertEquals(SubscriptionFailure.Code.PAYMENT_EXCEPTION, assertThrows(SubscriptionFailure.class, () ->
                 gateway.create(new CreateRequest(123, 4_900_000, "Starter", Instant.now().plusSeconds(1800),
                         "https://example.test/status", "https://example.test/status"))).code());
+    }
+
+    @Test
+    void incompleteTransferInstructionsKeepTheOrderWithoutInAppInstructions() throws Exception {
+        Map<String, Object> data = checkoutData();
+        data.put("qrCode", "");
+        responseBody = envelope(data);
+        var receipt = gateway.create(new CreateRequest(123, 4_900_000, "Starter", Instant.now().plusSeconds(1800),
+                "https://example.test/status", "https://example.test/status"));
+        assertEquals("https://pay.payos.vn/web/link-123", receipt.checkoutUrl());
+        assertNull(receipt.instructions());
     }
 
     @Test

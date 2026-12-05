@@ -1,10 +1,13 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowUpRight, CheckCircle2, Clock3, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Clock3, QrCode, ReceiptText, ShieldCheck } from 'lucide-react'
+import { motion, useReducedMotion } from 'motion/react'
+import { PaymentInstructionsCard } from './PaymentInstructionsCard'
 import { Button } from "../../shared/components/ui/Button";
 import { buttonVariants } from "../../shared/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from '../../shared/components/ui/Card'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../shared/components/ui/Tabs'
 import { enterWorkspace, reconcileOrder, type Status } from './subscriptionApi'
 import { Failure, StateLabel } from "./SubscriptionFeedback";
 import { useCopy } from "./SubscriptionFeedback.helpers";
@@ -17,7 +20,9 @@ export function PaymentStatusPanel({ status, guest, principal, base, refresh }:
   const c = useCopy()
   const navigate = useNavigate()
   const cache = useQueryClient()
+  const reduced = useReducedMotion()
   const [now, setNow] = useState(() => Date.now())
+  const [tab, setTab] = useState('details')
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 1000)
     return () => window.clearInterval(timer)
@@ -39,14 +44,25 @@ export function PaymentStatusPanel({ status, guest, principal, base, refresh }:
   const settled = paid || bypassed
   const expired = Date.parse(order.expiresAt) <= now
   const ready = (!guest || status.workspace?.state === 'READY') && status.applicationState === 'APPLIED'
-  const canPay = order.checkoutUrl && !expired && ['PENDING', 'PARTIAL'].includes(order.paymentStatus)
+  const payable = !expired && ['PENDING', 'PARTIAL'].includes(order.paymentStatus)
+  const inApp = payable && order.instructions
+  const canPay = payable && !order.instructions && order.checkoutUrl
   return <div className="space-y-5">
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-      <PaymentReceipt order={order} />
+      {inApp ? <Tabs value={tab} onValueChange={setTab} className="space-y-3">
+        <TabsList className="h-11" aria-label={c('Payment views', 'Chế độ xem thanh toán')}>
+          <TabsTrigger value="details" className="h-full flex-1 gap-2"><ReceiptText size={16} aria-hidden="true" />{c('Payment details', 'Chi tiết thanh toán')}</TabsTrigger>
+          <TabsTrigger value="pay" className="h-full flex-1 gap-2"><QrCode size={16} aria-hidden="true" />{c('Pay now', 'Thanh toán ngay')}</TabsTrigger>
+        </TabsList>
+        <TabsContent value="details"><PaymentReceipt order={order} /></TabsContent>
+        <TabsContent value="pay"><PaymentInstructionsCard order={order} instructions={order.instructions!} now={now} /></TabsContent>
+      </Tabs> : <PaymentReceipt order={order} />}
       <div className="space-y-4">
         <Card className={paid ? 'border-success/30' : ''}>
           <CardHeader><CardTitle className="flex items-center gap-2">
-            {paid ? <CheckCircle2 size={20} className="text-success" aria-hidden="true" /> : <Clock3 size={20} className="text-primary" aria-hidden="true" />}
+            {paid ? <motion.span className="inline-flex" initial={reduced ? false : { scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 16 }}><CheckCircle2 size={20} className="text-success" aria-hidden="true" /></motion.span>
+              : <Clock3 size={20} className="text-primary" aria-hidden="true" />}
             {bypassed ? c('Development payment bypass', 'Bỏ qua thanh toán ở môi trường phát triển')
               : paid ? c('Thank you for your payment', 'Cảm ơn bạn đã thanh toán') : c('Complete your payment', 'Hoàn tất thanh toán')}
           </CardTitle></CardHeader>
@@ -55,6 +71,8 @@ export function PaymentStatusPanel({ status, guest, principal, base, refresh }:
               ? c('PayOS is disabled for local development. No payment was made or verified. This subscription uses an explicit development bypass.', 'PayOS đang tắt ở môi trường phát triển. Không có khoản thanh toán nào được thực hiện hoặc xác minh. Gói này được cấp bằng cơ chế bỏ qua dành riêng cho phát triển.')
               : paid
               ? c('Your payment has been verified. Keep this order number for your records. Check the setup status below before entering your workspace.', 'Thanh toán đã được xác minh. Lưu mã đơn hàng để tra cứu. Kiểm tra trạng thái thiết lập bên dưới trước khi vào không gian làm việc.')
+              : inApp
+              ? c('Open the Pay now tab to scan the QR code or transfer manually with the exact amount and transfer content. This page updates automatically once the payment is verified.', 'Mở thẻ Thanh toán ngay để quét mã QR hoặc chuyển khoản thủ công với đúng số tiền và nội dung. Trang tự cập nhật khi thanh toán được xác minh.')
               : c('Open payOS to scan the bank QR code or follow its transfer instructions. Keep the exact amount and transfer content shown there. This page updates automatically.', 'Mở payOS để quét mã QR ngân hàng hoặc làm theo hướng dẫn chuyển khoản. Giữ đúng số tiền và nội dung hiển thị tại đó. Trang này tự cập nhật trạng thái.')}</p>
             {canPay && order.checkoutUrl && <a href={order.checkoutUrl} className={buttonVariants({ className: 'w-full gap-2 text-primary-foreground!' })}>
               {c('Open payOS checkout', 'Mở thanh toán payOS')}<ArrowUpRight size={17} aria-hidden="true" />

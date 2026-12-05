@@ -21,11 +21,16 @@ export interface Identity {
   workspaceReady: boolean
   workspaceSlug: string | null
 }
+export interface PaymentInstructions {
+  qrCode: string; bankBin: string; accountNumber: string; accountName: string; transferDescription: string
+}
 export interface Order {
   orderId: string; terms: Terms; paymentStatus: string; checkoutUrl: string | null
   providerOrderCode: number; confirmedAt: string | null
   createdAt: string; expiresAt: string; failureCode: string | null; observedPaidAmount: number | null
   kind: string | null; addonSeats: number; addonAmountVnd: number; seatAddonKind: string | null
+  /** Bank-transfer details for the in-app checkout; null for legacy or development-bypass orders. */
+  instructions: PaymentInstructions | null
 }
 export interface Setup { organizationId: string | null; state: string; failureCode: string | null }
 export interface Status { order: Order | null; applicationState: string; workspace: Setup | null }
@@ -148,7 +153,14 @@ function parseOrder(value: unknown): Order {
     createdAt: text(v.createdAt), expiresAt: text(v.expiresAt), failureCode: nullable(v.failureCode, text),
     observedPaidAmount: nullable(v.observedPaidAmount, number), kind: optional(v.kind, text),
     addonSeats: optional(v.addonSeats, number) ?? 0, addonAmountVnd: optional(v.addonAmountVnd, number) ?? 0,
-    seatAddonKind: optional(v.seatAddonKind, text) }
+    seatAddonKind: optional(v.seatAddonKind, text), instructions: optional(v.instructions, parseInstructions) }
+}
+function parseInstructions(value: unknown): PaymentInstructions {
+  const v = object(value)
+  const result = { qrCode: text(v.qrCode), bankBin: text(v.bankBin), accountNumber: text(v.accountNumber),
+    accountName: text(v.accountName), transferDescription: text(v.transferDescription) }
+  if (!/^\d{6}$/.test(result.bankBin) || Object.values(result).some(item => !item.trim())) throw new Error('Invalid payment instructions.')
+  return result
 }
 function parseSetup(value: unknown): Setup {
   const v = object(value)

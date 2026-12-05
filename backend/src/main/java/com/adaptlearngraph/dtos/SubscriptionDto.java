@@ -33,6 +33,10 @@ public final class SubscriptionDto {
 
     public record CancelScheduledPlanChangeRequest(@NotNull UUID expectedVersionId) {}
 
+    /** Bank-transfer details for the in-app checkout; null for legacy, bypass or incomplete provider responses. */
+    public record PaymentInstructionsResponse(String qrCode, String bankBin, String accountNumber, String accountName,
+                                              String transferDescription) {}
+
     /** Mirrors the payment order exposed before the DTO boundary; provider credentials and webhook signatures never reach it. */
     public record PaymentOrderResponse(UUID orderId, UUID intentId, String kind, UUID registrationId,
                                        UUID organizationId, UUID ownerAccountId, UUID planId, UUID planVersionId,
@@ -40,7 +44,19 @@ public final class SubscriptionDto {
                                        String paymentLinkId, String checkoutUrl, Long observedPaidAmount,
                                        Instant createdAt, Instant expiresAt, Instant confirmedAt,
                                        String failureCode, int attempt, int addonSeats, long addonAmountVnd,
-                                       String seatAddonKind) {
+                                       String seatAddonKind, PaymentInstructionsResponse instructions) {
+        public PaymentOrderResponse(UUID orderId, UUID intentId, String kind, UUID registrationId,
+                                    UUID organizationId, UUID ownerAccountId, UUID planId, UUID planVersionId,
+                                    PlanTermsResponse terms, long providerOrderCode, String paymentStatus,
+                                    String paymentLinkId, String checkoutUrl, Long observedPaidAmount,
+                                    Instant createdAt, Instant expiresAt, Instant confirmedAt,
+                                    String failureCode, int attempt, int addonSeats, long addonAmountVnd,
+                                    String seatAddonKind) {
+            this(orderId, intentId, kind, registrationId, organizationId, ownerAccountId, planId, planVersionId, terms,
+                    providerOrderCode, paymentStatus, paymentLinkId, checkoutUrl, observedPaidAmount, createdAt, expiresAt,
+                    confirmedAt, failureCode, attempt, addonSeats, addonAmountVnd, seatAddonKind, null);
+        }
+
         public PaymentOrderResponse(UUID orderId, UUID intentId, String kind, UUID registrationId,
                                     UUID organizationId, UUID ownerAccountId, UUID planId, UUID planVersionId,
                                     PlanTermsResponse terms, long providerOrderCode, String paymentStatus,
@@ -49,7 +65,7 @@ public final class SubscriptionDto {
                                     String failureCode, int attempt) {
             this(orderId, intentId, kind, registrationId, organizationId, ownerAccountId, planId, planVersionId, terms,
                     providerOrderCode, paymentStatus, paymentLinkId, checkoutUrl, observedPaidAmount, createdAt, expiresAt,
-                    confirmedAt, failureCode, attempt, 0, 0, null);
+                    confirmedAt, failureCode, attempt, 0, 0, null, null);
         }
     }
 

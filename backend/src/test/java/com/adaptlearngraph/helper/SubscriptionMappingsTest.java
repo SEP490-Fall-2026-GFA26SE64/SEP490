@@ -76,6 +76,22 @@ class SubscriptionMappingsTest {
     }
 
     @Test
+    void mapsTransferInstructionsForTheInAppCheckout() {
+        PaymentOrder legacy = order();
+        var instructions = new com.adaptlearngraph.entities.domain.PaymentInstructions("000201qr", "970422",
+                "113366668888", "ADAPT LEARN", "STA000123");
+        PaymentOrder order = new PaymentOrder(legacy.orderId(), legacy.intentId(), legacy.kind(), legacy.registrationId(),
+                legacy.organizationId(), legacy.ownerAccountId(), legacy.planId(), legacy.planVersionId(), legacy.terms(),
+                legacy.providerOrderCode(), "PENDING", legacy.paymentLinkId(), legacy.checkoutUrl(), null,
+                legacy.createdAt(), legacy.expiresAt(), null, null, legacy.attempt(), 0, 0L, null, null, instructions);
+
+        assertThat(mapper.map(order, PaymentOrderResponse.class).instructions()).isEqualTo(
+                new com.adaptlearngraph.dtos.SubscriptionDto.PaymentInstructionsResponse("000201qr", "970422",
+                        "113366668888", "ADAPT LEARN", "STA000123"));
+        assertThat(mapper.map(legacy, PaymentOrderResponse.class).instructions()).isNull();
+    }
+
+    @Test
     void mapsOrderStatusIncludingNullOrderAndWorkspace() {
         PaymentOrder order = order();
         var setup = new Setup(UUID.randomUUID(), "READY", Instant.parse("2026-11-02T00:00:00Z"), null);

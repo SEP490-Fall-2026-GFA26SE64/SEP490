@@ -47,6 +47,16 @@ describe('Subscription API contracts', () => {
     expect(status.order?.providerOrderCode).toBe(123456)
     expect(status.workspace?.organizationId).toBeNull()
     expect(status.applicationState).toBe('NOT_APPLIED')
+    expect(status.order?.instructions).toBeNull()
+  })
+  it('accepts complete transfer instructions and rejects malformed ones', () => {
+    const order = { orderId: 'order', terms, paymentStatus: 'PENDING', checkoutUrl: null, createdAt: '2026-10-23T00:00:00Z',
+      providerOrderCode: 123456, confirmedAt: null, expiresAt: '2026-10-23T00:30:00Z', failureCode: null, observedPaidAmount: null }
+    const instructions = { qrCode: 'qr', bankBin: '970422', accountNumber: '1133', accountName: 'ADAPT', transferDescription: 'STA123456' }
+    const parse = (value: unknown) => parseStatus({ order: { ...order, instructions: value }, applicationState: 'NOT_APPLIED', workspace: null })
+    expect(parse(instructions).order?.instructions).toEqual(instructions)
+    expect(() => parse({ ...instructions, bankBin: '97042' })).toThrow()
+    expect(() => parse({ ...instructions, transferDescription: ' ' })).toThrow()
   })
   it('requires a scoped CSRF request before mutations and surfaces server failure', async () => {
     const fetcher = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ headerName: 'X-CSRF-TOKEN', token: 'fixture' })))
