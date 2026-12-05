@@ -28,7 +28,27 @@ Bộ seed chuẩn bị 8 Role, mỗi Role có 3 Level và 5 Skill. 43 Employee a
 - Stack demo tạo org Lotus mới sẽ tự nạp v1. `/reset` thông thường giữ Lotus và cả tiến trình phát sinh.
 - Với DB có Lotus cũ, deploy mặc định giữ dữ liệu hiện tại. Người vận hành server demo có thể chuyển bộ seed một lần bằng `WORKSPACE_LOTUS_SEED_REPLACE_LEGACY=true` trong cấu hình deploy rồi khởi động lại API trong thời gian bảo trì. Sao lưu PostgreSQL, Neo4j và file demo trước khi chuyển. Quá trình chỉ nhận cấu trúc Lotus và dữ liệu học của bộ seed cũ. Nếu gặp dữ liệu đã chỉnh hoặc phụ thuộc ngoài phạm vi, giữ dữ liệu và xem lỗi để xử lý riêng.
 - Kiểm tra `platform.lotus_seed_release` có `version=1` và `completed=true` trước khi tắt cờ. Tài khoản, mật khẩu và membership hiện có của Lotus được giữ. Lịch sử và bản nháp RIASEC của Employee Lotus được dọn trong lượt chuyển bộ cũ.
-- Certificate `Technical Handoff — Demo Portfolio Review` là mục demo. Hồ sơ mẫu có thể là PDF do người demo soạn với quy trình bàn giao, người phụ trách, cách xác nhận kết quả và cách phục hồi khi lỗi. Đường dẫn trong catalog là tài liệu học [Technical Writing của Google](https://developers.google.com/tech-writing).
+- Certificate `Technical Handoff — Demo Portfolio Review` là mục demo. Mẫu của Hanh ghi rõ nội dung kỹ năng, mức Advanced và đơn vị mô phỏng. Đường dẫn trong catalog là tài liệu học [Technical Writing của Google](https://developers.google.com/tech-writing).
+
+### Luồng dự phòng từ bước 12
+
+Dùng **Do Bao Hanh** (`hanh.do@lotus-digital.example.com`) khi tài khoản chưa có Target Role. Chọn **React Frontend Engineer → Senior**. Auto fill chỉ cấp cho tài khoản này trên Lotus đã nạp xong seed v1, và chỉ điền đáp án cho các bài thuộc kịch bản. Người demo tự nộp bài.
+
+1. **Baseline**. Bấm **Auto fill answer**, nộp bài rồi kiểm tra hai phần thiếu **React — Advanced** và **Technical Handoff — Advanced**. Gửi yêu cầu Pathway.
+2. **Pathway Review**. Expert được seed cho Role này là `loc.dang@lotus-digital.example.com`. Mở yêu cầu của Hanh, kiểm tra module và certificate rồi duyệt.
+3. **Recalculate**. Học hết bài đọc trong module React Advanced. Làm Skill Assessment lần đầu, bấm Auto fill rồi nộp bài. Kỳ vọng Pathway bổ sung **React — Intermediate** và **Change Verification — Advanced**. Certificate Technical Handoff Advanced đã có trên Pathway từ Baseline.
+4. **Certificate**. Nộp [certificate mô phỏng của Hanh](<../Demo/demo certificate/Do_Bao_Hanh_Technical_Handoff_Advanced_DEMO.pdf>). Dùng Expert của Role mở **Certificates → Evidence review** và duyệt.
+5. **Hoàn tất**. Làm các module bổ sung theo thứ tự Pathway và dùng Auto fill cho từng bài Skill Assessment. Khi mở khóa, bắt đầu **lượt mới** của React Advanced, bấm Auto fill và nộp để kết thúc Pathway.
+
+Để diễn lại từ đầu, người vận hành stack demo đặt một mã riêng trong biến môi trường `DEMO_LOTUS_HANH_RESET_TOKEN` cho API. Sau khi API nhận cấu hình, dùng URL của stack demo để gọi nhánh reset riêng.
+
+```bash
+curl --fail-with-body -X POST \
+  -H "X-Lotus-Demo-Reset-Token: ${DEMO_LOTUS_HANH_RESET_TOKEN}" \
+  "${DEMO_BASE_URL}/api/v1/demo/reset?scope=lotus-hanh"
+```
+
+Thực hiện giữa hai lượt demo. Khi phản hồi có `warnings: []`, mở lại phiên Employee của Hanh và chọn Target Role từ đầu. Nhánh này dọn Target Role, bài kiểm tra, Pathway, tiến độ, minh chứng học và certificate đã nộp của Hanh. Tài khoản, phân công công việc, RIASEC, nhật ký audit, catalog và dữ liệu của Employee khác được giữ. Nếu có cảnh báo file certificate, chạy lại cùng lệnh. Trang `/reset` thông thường vẫn giữ tiến trình Lotus.
 
 ### Employee và trạng thái khi nạp v1
 

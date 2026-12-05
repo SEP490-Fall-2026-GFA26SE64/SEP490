@@ -37,6 +37,23 @@ public interface OrganizationMembershipJpaRepository
             """,nativeQuery=true)
     boolean autoFillEmployee(@Param("organization") UUID organization,@Param("account") UUID account);
 
+    /** Interactive Lotus demo only. The Brightpath completion worker retains its own eligibility rule. */
+    @Query(value="""
+            SELECT EXISTS (
+                SELECT 1 FROM platform.account a
+                JOIN platform.organization o ON o.organization_id=a.organization_id
+                JOIN platform.organization_membership m ON m.account_id=a.account_id AND m.organization_id=o.organization_id
+                JOIN platform.organization_membership_role r ON r.membership_id=m.membership_id
+                JOIN platform.lotus_seed_release s ON s.organization_id=o.organization_id AND s.version=1 AND s.completed
+                WHERE a.account_id=:account AND a.organization_id=:organization AND a.active AND m.active
+                  AND a.account_id='7cd19901-96f6-3fe9-8c6c-869b15c55a00'
+                  AND a.organization_id='5eed0000-0000-4000-8000-000000000001'
+                  AND o.code='SEED-LOTUS' AND a.normalized_identifier='hanh.do@lotus-digital.example.com'
+                  AND r.role_code='EMPLOYEE'
+            )
+            """,nativeQuery=true)
+    boolean lotusDemoAutoFillEmployee(@Param("organization") UUID organization,@Param("account") UUID account);
+
     record ActorAccount(Boolean accountActive, UUID organizationId, Boolean membershipActive, UUID membershipId) {}
 
     record Listed(UUID membershipId, UUID accountId, String fullName, String email, Boolean active, UUID departmentId,
