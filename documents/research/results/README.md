@@ -1,6 +1,6 @@
 # Research results
 
-Immutable empirical run outputs recorded for the manuscript ([../RESEARCH_MANUSCRIPT.md](../RESEARCH_MANUSCRIPT.md) / [../RESEARCH_MANUSCRIPT.docx](../RESEARCH_MANUSCRIPT.docx)):
+Immutable empirical run outputs recorded for the manuscript ([../RESEARCH_MANUSCRIPT.md](../RESEARCH_MANUSCRIPT.md)):
 
 - **RQ1 (shortlist agreement, 50 held-out profiles)**:
   - [rq1/20261125-rerun/](rq1/20261125-rerun/report.json), from [RQ1_Input_1_50_Golden_Profiles_Baseline.xlsx](../RQ1_Input_1_50_Golden_Profiles_Baseline.xlsx) and [RQ1_Golden_Set_50_Dong_Thuan.xlsx](../RQ1_Golden_Set_50_Dong_Thuan.xlsx). G0 Hit Rate@5 `96%` (48/50), mean overlap `2.30/5`. C0 `82%` (41/50), `1.28/5`. Paired G0 − C0 `+14 pp` [+6, +24].

@@ -5,7 +5,7 @@ Cập nhật 25/11/2026. Đây là điểm bắt đầu cho cả nhóm. Cả ba 
 ## 1 Đọc theo thứ tự
 
 1. [README](README.md): trạng thái hiện tại và bản đồ tài liệu.
-2. [Bản Word](Knowledge_Graph-Based_Adaptive_Learning_Pathways_for_Workforce_Competency_Development.docx) hoặc [nguồn Markdown của bản thảo](RESEARCH_FRAMEWORK.md): vấn đề, đóng góp, phương pháp, ba RQ và giới hạn.
+2. [Khung nghiên cứu](RESEARCH_FRAMEWORK.md): vấn đề, đóng góp, phương pháp, ba RQ và giới hạn.
 3. [Nghiên cứu liên quan](RELATED_WORK.md): nguồn học thuật, mức độ đã đọc và điểm cần bổ sung trước công bố.
 4. Protocol [RQ1](RQ1_RECOMMENDATION_RELEVANCE_EXPERIMENT_1.md), [RQ2](RQ2_GRAPH_LATENCY_EXPERIMENT_2.md), [RQ3](RQ3_PATHWAY_EFFICIENCY_EXPERIMENT_3.md); kết quả tổng hợp trong [bản thảo bài báo](RESEARCH_MANUSCRIPT.md). Có bản dịch tiếng Việt: [bản thảo](RESEARCH_MANUSCRIPT.vi.md), [RQ1](RQ1_RECOMMENDATION_RELEVANCE_EXPERIMENT_1.vi.md), [RQ2](RQ2_GRAPH_LATENCY_EXPERIMENT_2.vi.md), [RQ3](RQ3_PATHWAY_EFFICIENCY_EXPERIMENT_3.vi.md), [khung nghiên cứu](RESEARCH_FRAMEWORK.vi.md), [nghiên cứu liên quan](RELATED_WORK.vi.md).
 5. [Hướng dẫn chuyên gia](EXPERT_ANNOTATION_GUIDE.md), [kế hoạch pilot](PILOT_PLAN.md) và [quy định dữ liệu](DATA_AND_REPRODUCIBILITY.md).
@@ -55,7 +55,7 @@ Tất cả kết quả hiện là **pilot**: chưa có chuyên gia độc lập 
 | Hồ sơ kiểm chứng (lệnh đã chạy, kết quả test, giới hạn) | `evidence/<rq>/<ngày>/` |
 | Công cụ dựng dữ liệu, runner và harness | [tools/README.md](tools/README.md) |
 | Mẫu manifest và annotation chưa điền | [templates](templates/README.md) |
-| Bản thảo bài báo tổng hợp kết quả RQ1, RQ2, RQ3 | [RESEARCH_MANUSCRIPT.md](RESEARCH_MANUSCRIPT.md) / RESEARCH_MANUSCRIPT.docx |
+| Bản thảo bài báo tổng hợp kết quả RQ1, RQ2, RQ3 | [RESEARCH_MANUSCRIPT.md](RESEARCH_MANUSCRIPT.md) |
 
 Không ghi đè lần chạy cũ. Không lưu mật khẩu, thông tin nhân viên hoặc danh tính chuyên gia chưa được phép công bố. Application code vẫn sửa ở backend/frontend đúng kiến trúc; bản research lưu tham chiếu commit/hash, không nhân bản hệ thống vào thư mục này.
 
