@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cancelScheduledPlanChange, getStatus, getWorkspaces, parsePlan, parseStatus, request, SubscriptionApiError, updatePlan } from './subscriptionApi'
 
-const terms = { name: 'Starter', description: 'Description', priceVnd: 4900000, currency: 'VND', durationMonths: 1, employeeSeats: 20 }
+const terms = { name: 'Starter', description: 'Description', priceVnd: 4900, currency: 'VND', durationMonths: 1, employeeSeats: 20 }
 describe('Subscription API contracts', () => {
   afterEach(() => vi.unstubAllGlobals())
   it('loads an administrator receipt through the existing owner-authorized order endpoint', async () => {
@@ -12,12 +12,12 @@ describe('Subscription API contracts', () => {
   })
   it('retains every commercial field and rejects malformed required values', () => {
     expect(parsePlan({ planId: 'plan', versionId: 'version', code: 'starter', revision: 1, terms }).terms).toEqual(terms)
-    expect(() => parsePlan({ planId: 'plan', versionId: 'version', code: 'starter', revision: 1, terms: { ...terms, priceVnd: '4900000' } })).toThrow()
+    expect(() => parsePlan({ planId: 'plan', versionId: 'version', code: 'starter', revision: 1, terms: { ...terms, priceVnd: '4900' } })).toThrow()
   })
   it('keeps a scheduled next-month change separate from the effective terms', () => {
     const plan = parsePlan({ planId: 'plan', versionId: 'v1', code: 'starter', revision: 1, terms, effectiveFrom: '2026-01-01T00:00:00Z',
       scheduled: { versionId: 'v2', revision: 2, terms: { ...terms, priceVnd: 5900000 }, effectiveFrom: '2026-10-31T17:00:00Z' } })
-    expect(plan.terms.priceVnd).toBe(4900000)
+    expect(plan.terms.priceVnd).toBe(4900)
     expect(plan.scheduled).toEqual({ versionId: 'v2', revision: 2, terms: { ...terms, priceVnd: 5900000 }, effectiveFrom: '2026-10-31T17:00:00Z' })
     expect(parsePlan({ planId: 'plan', versionId: 'v1', code: 'starter', revision: 1, terms, effectiveFrom: null, scheduled: null }).scheduled).toBeNull()
     expect(() => parsePlan({ planId: 'plan', versionId: 'v1', code: 'starter', revision: 1, terms, scheduled: { versionId: 'v2', revision: 2, terms } })).toThrow()

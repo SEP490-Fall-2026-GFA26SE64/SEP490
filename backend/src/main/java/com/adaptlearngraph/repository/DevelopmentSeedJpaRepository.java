@@ -394,7 +394,7 @@ public interface DevelopmentSeedJpaRepository extends Repository<OrganizationEnt
     int insertPurchaseIntentIfAbsent(@Param("intent") UUID intentId, @Param("registration") UUID registrationId,
             @Param("owner") UUID ownerAccountId);
 
-    // Native: idempotent seed (ON CONFLICT (order_id) DO NOTHING) of the paid bootstrap order; interval arithmetic on now().
+    // Native: idempotent seed (ON CONFLICT (order_id) DO NOTHING) of the paid bootstrap order at the plan's effective terms.
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Transactional(TransactionManagers.JPA)
     @Query(value = """
@@ -403,15 +403,18 @@ public interface DevelopmentSeedJpaRepository extends Repository<OrganizationEnt
                 name, description, price_vnd, currency, duration_months, employee_seats,
                 idempotency_key, request_digest, payment_status, observed_paid_amount, paid_at,
                 created_at, expires_at
-            ) VALUES (
-                :order, :intent, :createdBy, 1, :plan, :planVersion,
-                'Enterprise Plan',                 'Enterprise Plan Bootstrap', 24500, 'VND', 12, 200,
-                                :idempotencyKey, '0000000000000000000000000000000000000000000000000000000000000000', 'PAID', 24500, now(),
+            )
+            SELECT :order, :intent, :createdBy, 1, v.plan_id, v.version_id,
+                v.name, v.description, v.price_vnd, v.currency, v.duration_months, v.employee_seats,
+                :idempotencyKey, '0000000000000000000000000000000000000000000000000000000000000000', 'PAID', v.price_vnd, now(),
                 now(), now() + interval '30 minutes'
-            ) ON CONFLICT (order_id) DO NOTHING
+            FROM platform.subscription_plan_version v
+            WHERE v.plan_id = :plan AND v.effective_from <= now()
+            ORDER BY v.revision DESC LIMIT 1
+            ON CONFLICT (order_id) DO NOTHING
             """, nativeQuery = true)
     int insertPaidBootstrapOrderIfAbsent(@Param("order") UUID orderId, @Param("intent") UUID intentId, @Param("createdBy") UUID createdBy,
-            @Param("plan") UUID planId, @Param("planVersion") UUID planVersionId, @Param("idempotencyKey") UUID idempotencyKey);
+            @Param("plan") UUID planId, @Param("idempotencyKey") UUID idempotencyKey);
 
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Transactional(TransactionManagers.JPA)

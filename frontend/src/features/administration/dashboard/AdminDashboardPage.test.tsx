@@ -11,7 +11,7 @@ import { AdminDashboardPage } from './AdminDashboardPage'
 
 const adminIdentity = { accountId: 'admin', organizationId: '00000000-0000-4000-8000-000000000001', email: 'admin@example.test',
   fullName: 'Actual Administrator', roles: ['ORGANIZATION_ADMINISTRATOR'], stage: 'COMPLETE', workspaceReady: true, workspaceSlug: 'actual' }
-const terms = { name: 'Starter', description: 'Plan', priceVnd: 4900000, currency: 'VND', durationMonths: 1, employeeSeats: 10 }
+const terms = { name: 'Starter', description: 'Plan', priceVnd: 4900, currency: 'VND', durationMonths: 1, employeeSeats: 10 }
 const member = (id: string, extra: Record<string, unknown> = {}) => ({ membershipId: id, accountId: id, fullName: id, email: `${id}@example.test`,
   active: true, accountActive: true, roles: ['EMPLOYEE'], revision: 1, departmentId: 'd', departmentName: 'Engineering',
   jobPositionReferenceId: 'j', jobPositionName: 'Developer', targetRoleId: 'r', ...extra })
