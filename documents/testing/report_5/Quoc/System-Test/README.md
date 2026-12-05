@@ -2,6 +2,9 @@
 
 - **Member:** Trần An Quốc
 - **Scope:** WF-05 (`FR-WF05-01`..`FR-WF05-06`)
-- **Target:** 12 use-case tests (6 features x 2)
+- **Target:** 12 test cases
 
-Place test documentation, reports, and evidence for `System-Test` in this folder.
+Test documentation, reports and evidence for `System-Test`.
+
+- Test cases: [WF-05_System_Test_Cases.md](./WF-05_System_Test_Cases.md)
+- Historical demo: [TC-WF05-system-tests-historical.webm](../../evidence/TC-WF05/videos/TC-WF05-system-tests-historical.webm)

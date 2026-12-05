@@ -51,6 +51,13 @@
 
 | Date | A*M, D | In charge | Change Description |
 | --- | --- | --- | --- |
+| 2026-12-05 | D | Documentation maintenance | Removed all six owned learning-flow sequence diagrams and their draw.io/SVG/PNG files (18 files), then cleared related report/index links. Retained activity, class, state and other members' diagram assets. |
+| 2026-12-05 | M | Documentation maintenance | Revised the five compact learning task sequences to include UI, Controller, Service, Repository and PostgreSQL, with activation bars and explicit replies. Synchronized editable draw.io, SVG and PNG; preserved the overview and other members' figures. |
+| 2026-12-04 | M | Documentation maintenance | Removed sequence notes in favor of explicit calls/returns, reconciled state lifecycles against current code, and removed obsolete owned diagrams/aliases/tooling. Other member diagram assets retained. |
+| 2026-12-04 | M | Documentation maintenance | Completed the five learning state diagrams as 11 bounded views with reachable starts/finals; retained stored states and repeat transitions, and synchronized native files/previews. |
+| 2026-12-04 | M | Documentation maintenance | Separated all CLS-PW-01 dependency routes and revision-service ports while preserving members/relationships; completed state initial entries and source-defined requirement entry choices. |
+| 2026-12-04 | M | Documentation maintenance | Simplified ACT-05 to Adaptive learning pathway without configuration/L&D, added explicit arrows, promoted one detailed full-flow class diagram, removed configuration sequences from owned scope, and redrew note-free orthogonal state views. |
+| 2026-12-04 | M | Documentation maintenance | Standardized the selected Baseline/assessment/pathway diagrams in black and white with native editable draw.io sources. Replaced combined sequences with nine bounded scenarios; retained class/state/activity content for this style/editability pass. See the learning-diagram index and dedicated document-validation evidence. |
 | 2026-11-27 | M | Documentation preparation with AI assistance | Updated GRAPH-01 / Figure 8 Neo4j catalog ERD (`neo4j.svg`/`neo4j.png`, `neo4j_schema_erd.svg`/`neo4j_schema_erd.png`) and Section 2.4 to synchronize with current Neo4j schema: removed `headOfDepartment` and `headEmail` from Department, removed `jobZone` from JobPosition, removed `title` and `track` from TargetRole (canonical `name` only), verified `Level.duration` and standardized on crow's foot entity-relationship diagram styling. |
 | 2026-11-19 | M | Documentation preparation with AI assistance | Updated GRAPH-01 (`neo4j.svg`/`neo4j.png`, `neo4j.puml`, `graph-01.mmd`) and Section 2.4 / Section 3.3.2 to cover all 8 Neo4j node labels (`Department`, `JobPosition`, `TargetRole`, `Level`, `Competency`, `MicroSkill`, `LearningModule`, `Certificate`), 9 directed relationship patterns, and latest entity properties (`isStaffingEnabled`, `baseCode`, `duration`, `departmentId`/`jobPositionCode` on Competency, integer 0–40 RIASEC profiles, and V74 storage boundary). |
 | 2026-11-06 | M | Documentation preparation with AI assistance | Added Certificate / CERTIFIES and Level duration target extensions to GRAPH-01; regenerated SVG/PNG and synchronized node/edge descriptions. No dataset/import/runtime change. |
@@ -80,7 +87,7 @@
 
 **Evidence contract.** “Current” means supported by inspected source, manifests or a read-only schema query. “Target” means required by [Version 2](../documents/FA26SE267_KNOWLEDGE_GRAPH_BASED_ADAPTIVE_LEARNING__haht43_Version_2.md). “Proposed” means a report-level design recommendation authorized for clear inclusion by the requester, not an approved implementation or completed deployment. No human approval signature, live provider acceptance or benchmark result is fabricated.
 
-All diagrams are displayed as **PNG images**, with links to their editable **Mermaid source**. Existing SQL migrations/import scripts remain the executable database sources; this report does not create a competing schema or mutate a database. The companion [SRS](Report3_Software%20Requirement%20Specification.md) defines all 48 FRs, actor permissions, activity diagrams, screen flows and acceptance proposals.
+Diagrams are displayed as **PNG images**, with links to their editable sources. The current learning-flow diagrams in sections 3.4–3.5 use native **draw.io** files; other diagram families retain their indicated source format. Existing SQL migrations/import scripts remain the executable database sources; this report does not create a competing schema or mutate a database. The companion [SRS](Report3_Software%20Requirement%20Specification.md) defines all 48 FRs, actor permissions, activity diagrams, screen flows and acceptance proposals.
 
 **Standalone diagrams:** Each diagram has a separate `.mmd` file in [documents/diagrams/mermaid](../documents/diagrams/mermaid), named by its stable diagram ID. The link above each diagram opens that file. PNG images are used for report reading so the Markdown preview theme cannot darken the diagram canvas. After editing a linked Mermaid file, regenerate its SVG and PNG exports. Use a Mermaid viewer supporting frontmatter and ELK for source editing; export with `-b white` to retain the white canvas.
 
@@ -5926,62 +5933,39 @@ SEQ-13 complements module approval: the Expert submits certificate definitions, 
 
 ### 3.4 Baseline, Rule Assessment and Evidence
 
-#### 3.4.1 Class Diagram and Class Specifications
+#### 3.4.1 Assessment classes
 
-[Mermaid source: CLS-04](../documents/diagrams/mermaid/cls-04.mmd)
+Assessment belongs to the full **Adaptive learning pathway** class diagram, **CLS-PW-01**, in section 3.5.1. That single diagram includes selected fields and operations from Role selection through Baseline, generation, review, learning, Skill Assessment and recalculation. The former name-only CLS-04/CLS-05 views are archived references.
 
-![CLS-04 - Current adaptive assessment ports and services](../documents/diagrams/mermaid/cls-04.png)
-
-**CLS-04 source scope:** the updated diagram shows active scoped-policy and rule-assessment owners listed below. It is a bounded class dependency view, not a complete call graph.
-
-| Class / contract | Current responsibility |
+| Class | Responsibility in this flow |
 | --- | --- |
-| ScopedAssessmentPolicyService / Neo4jAssessmentPolicyCatalog | L&D configures Baseline per Role; selected Level determines Employee requirements. Assigned-Role discovery limits scoped Skill configuration. Drafts, active versions and history remain separate. |
-| BaselinePolicyEditor | Three-step question/timing/review editor. Save & Activate saves the draft and activates the saved revision with retry of the failed stage. Missing required questions block activation/start. |
-| CurrentRoleKnowledgeCatalog / RuleAssessmentContextJpaRepository | Current selection, target groups or exact accepted completed option, compatible official exemptions, full prerequisite closure for Skill paper and context fingerprint revalidation. |
-| RuleAssessmentAttemptService / RuleAssessment | Sample/freeze once, safe read/resume, expected-revision answers, submit/deadline finalization and group scoring. Every retake is full; no prior group carry-over or IRT pins. |
-| RuleAssessmentOutcomeService / RuleAssessmentDecision | Consume finalized groups idempotently; separate main fail/veto/waiting supplement/ready, preserve NEED_REVIEW without revocation, and award exact qualifying official evidence. |
-| WorkspaceBaselineConfiguration | Local-only trusted workspace wiring and deadline/outcome scheduler. Retained legacy factories without @Bean are not active rule fallbacks. |
+| RuleAssessmentAttemptService | Starts/resumes an assessment with saved questions/settings, accepts answers and finalizes results. |
+| RuleAssessmentOutcomeService | Processes finalized results, records qualifying evidence and calls pathway effects. |
+| PathwayEffects | Existing callback boundary used to update the learner's pathway. |
 
-SharedSkillAssessmentService keeps each Expert's common draft and configuration history separately. Activation binds those question, timing and retake settings to each currently assigned Role. New papers resolve settings through the trusted learning Role. Two Roles containing the same Skill use separate policy pointers. Existing configurations and frozen papers are preserved; a Role needs an explicit activation before using the new configuration scope.
+#### 3.4.2 Assessment context
 
-Baseline checks each target Skill through its required level, including certificate-mode Skills. Skill Assessment includes lower main-Skill levels and cross-Skill prerequisites, read at Advanced. Attempts, allowance, waits and history are shared by Employee, Skill, knowledge level and Skill version across modules; module provenance and its learning-completion check remain separate.
+Configuration is outside this owned flow. Assessment uses settings that are already active. Role/Level and compatible completed skills determine whether Baseline is needed. A Skill Assessment follows authorized completed learning and checks MAIN, lower levels and prerequisites. The shared history, retake allowance and waiting rules still apply.
 
-#### 3.4.2 Draft, preview and activation sequence
+#### 3.4.3 Baseline and Skill Assessment execution
 
-[Mermaid source: SEQ-07](../documents/diagrams/mermaid/seq-07.mmd)
+Employee chooses a role/level and completes Baseline when required to view saved diagnostics. An eligible Skill Assessment returns finalized results; result processing then updates the learning pathway.
 
-![SEQ-07 - Scoped policy draft and publication](../documents/diagrams/mermaid/seq-07.png)
-
-**Diagram notes (SEQ-07):**
-
-- Baseline is configured per Role. Skill Assessment uses shared settings and retains a concrete policy for each new paper. The unchanged common editor activates configuration only for currently assigned Roles. Each Role has separate settings even when Skills overlap. Existing sequence participants and connectors are retained; labels now describe Role-specific activation.
-
-#### 3.4.3 Start, answer and finalize sequence
-
-[Mermaid source: SEQ-08](../documents/diagrams/mermaid/seq-08.mmd)
-
-![SEQ-08 - Frozen Baseline and Role-configured Skill paper](../documents/diagrams/mermaid/seq-08.png)
-
-SEQ-08 now shows the full frozen group paper, revision-checked answers, submit/server deadline finalization and separate durable effects. Protected answer keys are absent from Employee projections; pending supplementation is not another scoring failure.
+Baseline may be unnecessary and does not award official achievement. Submit or server deadline finalizes a full assessment once. Learning completion, dependencies and retake rules remain enforced. The owned sequence diagrams have been removed; see the [remaining activity, class and state diagrams](../documents/diagrams/learning-workflows/README.md).
 
 #### 3.4.4 Assessment lifecycle state machines
 
-[Mermaid source: ST-13](../documents/diagrams/mermaid/st-13.mmd)
+Editable draw.io: ST-13 (removed) · SVG (removed)
 
-![ST-13 - Scoped Baseline and Skill policy lifecycle](../documents/diagrams/mermaid/st01-standard-20261106/st-13.png)
 
-**Diagram notes (ST-13):**
 
-- The updated figure separates mutable scope drafts, abandoned baseline snapshots and immutable active versions. A draft may coexist with an active version; pinned attempts retain their original policy.
+ST-13 follows one saved draft. Activation creates an immutable policy version and consumes the draft; Baseline abandonment stores its snapshot and consumes it. These source-backed consumption outcomes end this draft identity. Configuration sequences remain outside the owned scope.
 
-[Mermaid source: ST-14](../documents/diagrams/mermaid/st-14.mmd)
+Editable draw.io: ST-14 (removed) · SVG (removed)
 
-![ST-14 - Attempt state and downstream processing](../documents/diagrams/mermaid/st01-standard-20261106/st-14-rule-based-20261106.png)
 
-**Diagram notes (ST-14):**
 
-- The updated figure separates IN_PROGRESS/FINALIZED attempt state, SUBMITTED/DEADLINE finish reason, per-group results and PENDING/PROCESSED effects. No universal pass threshold is introduced.
+ST-14 separates IN_PROGRESS → FINALIZED from downstream PENDING → PROCESSED. Processing retries do not keep a finalized paper open or rescore it. Frozen group results and processed effects are distinct terminal facts.
 
 **ST-16 is a two-panel family:** ST-16A follows a QuestionVersion; ST-16B follows Question availability. These are different state variables, not successive phases in one state machine. Retired questions can retain PUBLISHED versions. Retirement requests require an existing published version; submission and approval require `retired=false`.
 
@@ -6008,40 +5992,45 @@ Legacy `assessment_assignment` has ACTIVE/REVOKED/CLOSED and legacy blueprint wo
 
 #### 3.5.1 Class Diagram
 
-![Figure 13.1 Adaptive Learning Pathway Class Diagram](../documents/diagrams/report4-section-3-5/class-diagram.png)
 
-**Figure 13.1 Adaptive Learning Pathway Class Diagram**
 
-[Vector image](../documents/diagrams/report4-section-3-5/class-diagram.svg) · [Editable source](../documents/diagrams/report4-section-3-5/class-diagram.dot)
+**Figure 13.1 Adaptive Learning Pathway Class Diagram — CLS-PW-01**
 
-The diagram covers Demo steps 12-15 through selected current services and immutable pathway records. Only the members needed to explain this workflow are shown.
+Editable draw.io (removed) · SVG (removed)
 
-- **Target and Baseline.** RoleBaselineFlow records the selected Role/Level. RuleAssessmentAttemptService starts and submits Baseline or Skill papers; RuleAssessmentOutcomeService processes finalized results. Baseline supplies diagnostics, while qualifying Skill outcomes can establish official achievement.
+CLS-PW-01 is the single current class view for this flow. Its compartments show selected real fields and operations, including generation, review, learning, result processing, planning, recalculation and immutable pathway data. The [diagram index](../documents/diagrams/learning-workflows/README.md) provides its editable source and the remaining activity and state diagrams.
+
+The diagram covers the Adaptive learning pathway from Role/Level selection to pathway completion. Only members relevant to that flow are shown; it is a class structure view, not an execution-order chart.
+
+- **Target and Baseline.** RoleBaselineFlow records the selected Role/Level. RuleAssessmentAttemptService starts and submits Baseline or Skill assessments; RuleAssessmentOutcomeService processes finalized results. Baseline supplies diagnostics, while qualifying Skill outcomes can establish official achievement.
 - **Request and Expert review.** RequirementPathwayAdmissionService previews and confirms the request. RequirementPathwayGenerationService creates the initial plan asynchronously. RequirementPathwayReviewService checks and saves module selections, then approves or rejects the reviewed revision. Missing provision remains visible for Expert action.
 - **Learning and adaptation.** LearningContentService owns lesson access/progress. Skill results reach RequirementPathwayRecalculationService through the configured PathwayEffects callback. Recalculation adds or reuses supplementary requirements and dependencies while retaining previous evidence. RequirementPathwayRevisions publishes immutable plan revisions and records completion.
 - **Certificate evidence.** CertificateSubmissionService validates and records pinned submissions and their history. CertificateReviewService lets the assigned Expert approve or reject them. Approval records exact official evidence and refreshes the pathway; a pending or rejected submission grants no achievement.
 - **Pathway structure.** Plan contains Steps and Dependencies. Each Step references a versioned Requirement, module options or a certificate definition, its state and accepted evidence. Dependency links prerequisite/dependent steps to the originating assessment attempt/group. Plan.targetReleased() checks required steps; parallel supplements do not gate target release.
-- **Career exploration.** RiasecService saves responses and exposes scores/recommendation status. Background AI processing supplies Job Position suggestions. RIASEC remains independent of pathway completion and does not automatically change the Employee's selected Role.
 
-Solid arrows show selected stored dependencies or value references; filled diamonds show plan containment. Dashed arrows represent result processing, the configured callback or revision publication using Plan. These are overview relationships, not additional direct injected fields. Persistence adapters, helper classes and secondary links are omitted.
+Solid arrows show selected stored references; filled diamonds show plan containment. Dashed arrows show selected dependencies, including configured store/content implementations and the result callback. Principal supporting data-access components are shown. The domain group shows Plan/Step/Requirement/Dependency structure; service operation types reference Plan without drawing every secondary dependency. Connector routes do not share line segments or pass through unrelated class boxes.
 
-#### 3.5.2 Sequence Diagram
+#### 3.5.2 Adaptive learning pathway flow
 
-![Figure 13.2 Adaptive Learning Pathway Sequence Diagram](../documents/diagrams/report4-section-3-5/sequence-diagram.png)
+Employee selects a role/level and completes Baseline when required, then requests a pathway. The system prepares a proposal for Expert approval. Employee follows approved learning and takes Skill Assessment; the system updates results and recalculates the pathway until required learning is resolved. Baseline may be unnecessary; it does not award official achievement.
 
-**Figure 13.2 Adaptive Learning Pathway Sequence Diagram**
+The overview and task sequence diagrams for this flow have been removed at the user's request. See ACT-05 (removed), CLS-PW-01 (removed) and the lifecycle views below for the remaining design diagrams.
 
-[Vector image](../documents/diagrams/report4-section-3-5/sequence-diagram.svg) · [PlantUML source](../documents/diagrams/report4-section-3-5/sequence-diagram.puml)
+#### 3.5.3 Related lifecycle views
 
-The lifelines group the concrete classes above into application areas; UI, persistence and background processing details are summarized. Solid arrows are calls; dashed arrows return results to their caller. Asynchronous result/AI processing is condensed into overview interactions rather than presented as synchronous HTTP guarantees.
+The state views describe actual object identities and generation invocations with code-backed initial and final conditions. ST-17 ends the old selection when replacement sets ended_at; the successor is a new selection. ST-18 covers finalized Baseline group results and NEED_REVIEW → RESOLVED. ST-19 separates committed generation-attempt outcomes, the request review pointer and requirements across revisions. Approval remains live until archival and can return to awaiting review. A bypass may resume on an active pathway when real provision becomes available. Artificial “session closed”, “activation complete”, “review complete” and “target cycle complete” exits have been removed. [Source comparison and current checks](../documents/diagrams/learning-workflows/SOURCE_REVIEW.md).
 
-1. **Select and diagnose (Demo 12).** Employee selects a published Role/Level and completes the required Baseline checks. Compatible evidence is reused; Baseline records diagnostics, not official achievement. Request confirmation rechecks the target and input snapshot, binds the target and returns Accepted. Initial generation runs asynchronously and retains missing provision for Expert action.
-2. **Review and approve (Demo 13).** The assigned Expert checks and saves eligible module alternatives, then approves the exact revision/hash or rejects with a reason. Invalid provision blocks approval. First approval starts the pathway clock and derives its duration from the Employee's current assigned Role/Level; later valid refreshes preserve that timing basis.
-3. **Learn and adapt (Demo 14.1-14.2).** Employee completes an accepted pinned module and takes a fresh Skill Assessment. Results remain frozen. Failed prerequisite groups can add supplementary work even when MAIN fails. Official recognition requires qualifying completion, MAIN/mandatory rules and applicable prerequisite conditions; an existing achievement is retained with need-review where appropriate.
-4. **Resolve certificate and supplements (Demo 14.3-14.4).** A certificate-only requirement accepts one valid HTTPS link or owned private PDF/PNG/JPEG. Pending evidence grants no achievement. The assigned Expert approves with an optional note or rejects with a required reason; resubmission retains history. Accepted proof refreshes the pathway. Employee completes remaining module supplements and takes an eligible fresh retake; later evidence never turns an old failed paper into a pass.
-5. **Complete and explore (Demo 14.4-15).** Approved pathways complete when required work is resolved; parallel supplements do not block release and bypass grants no achievement. Completion time, deadline outcome, exact evidence and history are retained. Employee reviews Overview, then may complete 60 RIASEC responses and inspect scores plus zero to three validated Job Position suggestions. AI failure preserves scores and supports the permitted retry. RIASEC can also be used before pathway completion; selecting a next Role remains an explicit Employee decision.
+Editable draw.io: ST-17 (removed) · SVG (removed)
 
-Source scope: [Demo steps 12-15](../Demo/Demo.md#12-employee-chọn-role-làm-baseline-và-gửi-duyệt-pathway), [Assessment outcome](../backend/src/main/java/com/adaptlearngraph/services/RuleAssessmentOutcomeService.java), [Recalculation](../backend/src/main/java/com/adaptlearngraph/services/RequirementPathwayRecalculationService.java), [Certificate review](../backend/src/main/java/com/adaptlearngraph/services/CertificateReviewService.java), [RIASEC](../backend/src/main/java/com/adaptlearngraph/services/RiasecService.java). Demo-only answer filling is not part of this product design.
+
+
+Editable draw.io: ST-18 (removed) · SVG (removed)
+
+
+
+Editable draw.io: ST-19 (removed) · SVG (removed)
+
+
 
 ### 3.6 Development Summaries and ROI
 
@@ -6184,6 +6173,7 @@ This is a route-family inventory, not a replacement for controller DTO contracts
 
 | Check | Actual result | Scope / qualification |
 | --- | --- | --- |
+| Learning-flow diagram source reconciliation and cleanup, 2026-12-04 | Current documentation checks | Seven sequences have explicit processing/replies and no notes. Five state diagrams follow current draft, attempt, selection, review and pathway code; synthetic scope-ending exits removed. Obsolete owned assets/tools/JSON removed. [Source review and actual verification](../documents/diagrams/learning-workflows/SOURCE_REVIEW.md). No application runtime acceptance claimed. |
 | ACT-04 / ACT-10 diagram completion, 2026-11-06 | Passed | Ten Mermaid sources rendered and visually reviewed; SVG/PNG integrity, state-node parity, 9 physical tables / 44 columns / 6 FK edges and scoped links checked. The separate validation evidence file is absent from this checkout; this row retains the preceding session result. Source-level documentation verification only. |
 | ACT-05 Role-Level diagram revision, 2026-11-06 | Passed | 16 selected Mermaid sources parsed/rendered; 15 updated SVGs XML-validated; ST-16 original artifacts retained. Nine source/preservation/link checks passed, including all scoped target attributes, guarded role change and retained physical dictionary. Visual review completed. [Dedicated evidence](../documents/diagrams/review2-role-level-20261106.md). Documentation only; no runtime/schema acceptance claimed. |
 | Learning / Question Bank report synchronization, 2026-11-02 | Passed | Report3 references ACT-04/07/10; Report4 references ST-11/16/23 with matching captions, notes and lifecycle coverage. All12 scoped Mermaid-source/PNG links resolve; six PNG headers/dimensions and SVG XML are valid. Existing report anchors retained. Diagram rendering was checked during their preceding edits; this synchronization ran document/link checks only, not application/database tests or full report requalification. |

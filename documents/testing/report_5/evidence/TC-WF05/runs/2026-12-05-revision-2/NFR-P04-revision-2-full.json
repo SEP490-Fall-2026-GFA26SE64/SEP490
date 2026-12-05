@@ -1,0 +1,108 @@
+{
+  "baseURL": "http://127.0.0.1:28088",
+  "date": "2026-12-05T01:21:47.244Z",
+  "pollIntervalMs": 250,
+  "workerQueueIncluded": true,
+  "rows": [
+    {
+      "sample": 0,
+      "warmup": true,
+      "requestId": "8177c967-8e51-4038-9d00-872eb9f7f2d1",
+      "generationMs": 2211.4223,
+      "generatedRevision": 1,
+      "generatedHash": "3f5feec65a3be1b4f16d1ea2667765e64c4b5fc857d35578339db4e6e59d5de5",
+      "submissionId": "608f595c-554a-42fc-97db-26ed18f1944f",
+      "updateMs": 44.08309999999983,
+      "updateUpperBoundMs": 235.3832999999995,
+      "savedRevision": 2,
+      "savedHash": "c5edf0a93a3ba7ebc03f95e4b8aaff6ba3bf25300b38b292d37bc393a06d10ff",
+      "evidenceId": "77b8839d-60a9-42fd-b568-494ffb9defc4"
+    },
+    {
+      "sample": 1,
+      "warmup": false,
+      "requestId": "4473fecd-18ec-4f42-9018-6f03b673ae1d",
+      "generationMs": 1270.123599999999,
+      "generatedRevision": 1,
+      "generatedHash": "3e5423f8a23c358fbe3751ee93b84810679543e99b633daffa793ac1499a9eb6",
+      "submissionId": "a65b7ac7-ff58-42b1-8687-c95538f6e4db",
+      "updateMs": 43.53189999999813,
+      "updateUpperBoundMs": 216.73029999999926,
+      "savedRevision": 2,
+      "savedHash": "2840ec3eb81ec0ff6e4e1bbb657c711ef58e0633df31f6f7efb20270c10d02e2",
+      "evidenceId": "bea35dea-eace-47c0-b3ab-4061ef58eb2c"
+    },
+    {
+      "sample": 2,
+      "warmup": false,
+      "requestId": "e6614ccc-6d23-4565-a92d-ea55fbd18f04",
+      "generationMs": 897.1563999999998,
+      "generatedRevision": 1,
+      "generatedHash": "6ee16b7edf9bffd8102569c86a7d552a667d818caeaeb69facc1efa65695dd9b",
+      "submissionId": "c80f1b23-2c43-4d2a-84ea-7526f9329128",
+      "updateMs": 33.10330000000249,
+      "updateUpperBoundMs": 196.1429000000062,
+      "savedRevision": 2,
+      "savedHash": "237b290d7ab84964ad5e56897ec03374803583bb43908d5954ed2795786c9d8d",
+      "evidenceId": "b8a8c39c-e3fe-4edb-94c8-f6d86a30db7b"
+    },
+    {
+      "sample": 3,
+      "warmup": false,
+      "requestId": "a5399781-190f-46f2-a095-dc0729a35733",
+      "generationMs": 641.6182000000044,
+      "generatedRevision": 1,
+      "generatedHash": "99e047eb11db6c429776ee610aa471d806a560f9eed9fe3ffa27373cc7111023",
+      "submissionId": "bfb529ae-b1ca-4c5e-ab61-47c613083f81",
+      "updateMs": 49.80460000000312,
+      "updateUpperBoundMs": 293.5113000000056,
+      "savedRevision": 2,
+      "savedHash": "37517fe4a1452f05b8abe6b15e71410fc29f152163c9304ee6c2ad0a40c3ecd7",
+      "evidenceId": "d5f811b3-05dd-4aeb-b2ee-91c5cab16663"
+    },
+    {
+      "sample": 4,
+      "warmup": false,
+      "requestId": "64af3065-6434-4389-a130-7852add90f8a",
+      "generationMs": 1212.1200000000026,
+      "generatedRevision": 1,
+      "generatedHash": "f7a0b9cad27edca66c2f93c1a44e0c6205edea4e9fb5bfd4fa6024265fac568f",
+      "submissionId": "c5005ccd-6e5c-4f50-9353-154ade667b98",
+      "updateMs": 44.755799999999,
+      "updateUpperBoundMs": 193.3853999999992,
+      "savedRevision": 2,
+      "savedHash": "1d321f5703cf3d5561c763f6903b4dc0381fd5de07264d7eb33c93497704b047",
+      "evidenceId": "abe1e84f-e817-4e8c-97fa-8cd4a139c0ca"
+    },
+    {
+      "sample": 5,
+      "warmup": false,
+      "requestId": "532ed239-41ce-4cb1-82d6-5255798ef933",
+      "generationMs": 917.2127000000037,
+      "generatedRevision": 1,
+      "generatedHash": "b33a66fcfa5576ca02110dede8f48aeccd9d22de57cfc278577c737172ec1a5b",
+      "submissionId": "da574aa5-2880-470e-a7fc-5b9c72739bf2",
+      "updateMs": 38.066700000010314,
+      "updateUpperBoundMs": 175.58250000000407,
+      "savedRevision": 2,
+      "savedHash": "a67505a88056253fc2ff26cd71268909012ad834a4db4675211dc8f81f0d3c12",
+      "evidenceId": "3321e8ea-1207-4dda-be14-f24c73eae13e"
+    }
+  ],
+  "generation": {
+    "count": 5,
+    "medianMs": 917.2127000000037,
+    "p95Ms": 1270.123599999999
+  },
+  "evidenceUpdate": {
+    "count": 5,
+    "medianMs": 43.53189999999813,
+    "p95Ms": 49.80460000000312
+  },
+  "evidenceUpdateIncludingDecisionRequest": {
+    "count": 5,
+    "medianMs": 196.1429000000062,
+    "p95Ms": 293.5113000000056
+  },
+  "failures": 0
+}

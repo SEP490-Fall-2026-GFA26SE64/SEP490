@@ -10,25 +10,32 @@ Step-by-step guide (test design → automation → evidence → Excel workbooks)
 | [evidence/](./evidence) | Recorded videos, per-UTCID screenshots and Playwright `results.json`. |
 | [An/](./An) | WF-03 Learning Module & WF-04 Question Bank: 47 Report 5 test cases, workbooks and generated Markdown (Nguyễn Trần Việt An). |
 
-## TC-WF05 — Seven feature evidence videos
+## WF-05 Report 5 — Trần An Quốc
 
-Recorded on 2026-12-03 against the real local Docker UI, authenticated APIs and persistence. The Test Report defines the functional cases; BM04 supplies state-code cross-references. E2E is deferred at the user's request.
+[WF-05 workbooks and test cases](./Quoc/README.md) · [Revision 2 run results](./evidence/TC-WF05/runs/2026-12-05-revision-2/README.md) · [Revision 1 run results](./evidence/TC-WF05/runs/2026-12-05-revision-1/README.md).
 
-| Feature | Functional cases | Video |
+## TC-WF05 — Seven feature videos and E2E
+
+The seven feature videos were recorded on 2026-12-03; E2E was completed on 2026-12-04 against the real local Docker UI, authenticated APIs and persistence. The Test Report defines the functional cases; BM04 supplies state-code cross-references.
+
+| Feature | Cases | Video |
 | --- | --- | --- |
 | Baseline assessment | F01–F03 | [Baseline](./evidence/TC-WF05/videos/TC-WF05-baseline-assessment.webm) |
 | Role selection | F04–F06 | [Role selection](./evidence/TC-WF05/videos/TC-WF05-role-selection.webm) |
-| Pathway generation and review | F07–F09 | [Pathway](./evidence/TC-WF05/videos/TC-WF05-pathway-generation-and-review.webm) |
+| Pathway generation and review | F07–F09; S04 | [Pathway](./evidence/TC-WF05/videos/TC-WF05-pathway-generation-and-review.webm) |
 | Adaptive learning | F10–F12 | [Adaptive learning](./evidence/TC-WF05/videos/TC-WF05-adaptive-learning.webm) |
 | Skill provision and assessment | F13–F15 | [Skill assessment](./evidence/TC-WF05/videos/TC-WF05-skill-provision-and-assessment.webm) |
 | RIASEC | F16–F18 | [RIASEC and Local AI](./evidence/TC-WF05/videos/TC-WF05-riasec.webm) |
 | Certificate submission and review | F19–F20 | [Certificates](./evidence/TC-WF05/videos/TC-WF05-certificate-submission-and-review.webm) |
+| Complete pathway through learning, assessments and certificate approval | TC-WF05-E01 | [E2E — Passed, 8 min](./evidence/TC-WF05/videos/TC-WF05-e2e.webm) |
 
-[Screenshots](./evidence/TC-WF05/screenshots) and [results.json](./evidence/TC-WF05/results.json) accompany the videos. Outcome-verification segments reopen saved results after loading finishes. Some videos join separately recorded segments of the actual executions; they are not a single uninterrupted E2E run. Task-created recording scripts, downloads and intermediate runs are removed after artifact validation.
+[Screenshots](./evidence/TC-WF05/screenshots) and [results.json](./evidence/TC-WF05/results.json) accompany the eight videos (67 screenshots in total, including 14 E2E screenshots and four S04 retry screenshots). Outcome-verification segments reopen saved results after loading finishes. Some videos join actual recording segments. E01 follows the same learner and pathway throughout four segments, including read-only final verification; it is not a single uninterrupted take. Task-created recording scripts, downloads and intermediate runs are removed after artifact validation.
+
+E01 uses the explicit development learner `WF05 E2E Learner 20261204`; only its identity and valid Employee membership were prepared as fixtures. Baseline diagnoses CORE02 Foundation, FS03 Foundation and the FS12 Intermediate certificate gap. After the first Skill passes, the second paper passes MAIN but fails CORE01 Advanced with some correct answers, creating a required supplementary step. Certificate approval, actual supplementary learning/assessment and a fresh full MAIN assessment resolve all four requirements. The pathway reaches Completed without bypass; Overview shows 4/4 steps and history retains completion. Final checks preserve the Baseline and earlier failing result and verify one official evidence record per qualifying source. No learner outcomes are seeded. Historical records and earlier setup attempts remain preserved, and hashes confirm the seven earlier video files are unchanged.
 
 Controlled development inputs include mandatory assessment questions, real staff-approved assessment settings, one released content successor and a synthetic certificate attachment. Outcomes are produced through the real application; no request mocks or database outcome seeding are used. Historical attempts, reviews and achievements are retained. The Role and Adaptive scenarios additionally verify preservation of non-empty achievement history, which the initial Baseline pilot did not exercise.
 
-State evidence covers S01–S03 and S05–S07. S04 includes generation success and Expert approval/rejection; its failed-generation/retry branch was not exercised. This is functional-scenario evidence, not a claim that every unit decision-table combination or the deferred E2E has been rerun.
+State evidence now covers S01–S07. The S04 supplement recorded on 2026-12-04 starts at 02:57 in the Pathway video (updated total: 04:05). A scoped transient PostgreSQL statement cancellation makes the real application record `FAILED_RETRYABLE`; Employee then clicks Retry on the UI and the same request returns to `PENDING` and reaches `SUCCEEDED`. Persistence retains both generation runs, one explicit retry event and one published revision. Temporary actor/request locks affect only the dedicated test learner and are released; no application code, schema or stored generation state is manually changed. Existing approval/rejection footage remains intact. This is functional-scenario evidence, not a claim that every unit decision-table combination has been rerun.
 
 ## TC-WF03 / TC-WF04 — Learning Module & Question Bank
 

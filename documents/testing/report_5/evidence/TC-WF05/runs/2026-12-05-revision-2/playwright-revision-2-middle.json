@@ -1,0 +1,1037 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "playwright.report5-wf05.config.ts"
+    ],
+    "configFile": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\playwright.report5-wf05.config.ts",
+    "rootDir": "D:/Study/capstone_project/project/SEP490/frontend/system-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Study/capstone_project/project/SEP490/frontend/test-results/report5-wf05/revision-2-middle",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/Study/capstone_project/project/SEP490/frontend/system-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/EVIDENCE-WF05-(system-tests|e2e|nfr-pathway-processing)\\.spec\\.ts/"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "EVIDENCE-WF05-e2e.spec.ts",
+      "file": "EVIDENCE-WF05-e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-WF05-E2E01 Complete a real adaptive pathway from Baseline through learning and certificate approval",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 420000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8289,
+                  "error": {
+                    "message": "Error: {\"details\":[],\"code\":\"DEPENDENCY_UNAVAILABLE\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m",
+                    "stack": "Error: {\"details\":[],\"code\":\"DEPENDENCY_UNAVAILABLE\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m\n    at prepareBaseline (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:120:46)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-e2e.spec.ts:25:5\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:340:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-e2e.spec.ts:20:3",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 46,
+                      "line": 120
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:120\n\n  118 |       timeLimitSeconds: null, retakeWaitSeconds: 0, maxAttempts: 10, timePerQuestionSeconds: seconds },\n  119 |   })\n> 120 |   expect(saved.status(), await saved.text()).toBe(200)\n      |                                              ^\n  121 |   const draft = (await saved.json() as PolicyWorkspace).draft!\n  122 |   const response = await command(page, 'POST', url + '/activation', {\n  123 |     commandKey: crypto.randomUUID(), draftId: draft.id, expectedRevision: draft.revision,"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 46,
+                        "line": 120
+                      },
+                      "message": "Error: {\"details\":[],\"code\":\"DEPENDENCY_UNAVAILABLE\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m\n\n   at support\\report5Wf05.ts:120\n\n  118 |       timeLimitSeconds: null, retakeWaitSeconds: 0, maxAttempts: 10, timePerQuestionSeconds: seconds },\n  119 |   })\n> 120 |   expect(saved.status(), await saved.text()).toBe(200)\n      |                                              ^\n  121 |   const draft = (await saved.json() as PolicyWorkspace).draft!\n  122 |   const response = await command(page, 'POST', url + '/activation', {\n  123 |     commandKey: crypto.randomUUID(), draftId: draft.id, expectedRevision: draft.revision,\n    at prepareBaseline (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:120:46)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-e2e.spec.ts:25:5\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:340:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-e2e.spec.ts:20:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:17:56.341Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-e2e-TC-WF05--d71bb-ng-and-certificate-approval\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-e2e-TC-WF05--d71bb-ng-and-certificate-approval\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-e2e-TC-WF05--d71bb-ng-and-certificate-approval\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 46,
+                    "line": 120
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d1d6c43aa155bda15907-4b0cb945e7b4881e8a5f",
+          "file": "EVIDENCE-WF05-e2e.spec.ts",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "EVIDENCE-WF05-nfr-pathway-processing.spec.ts",
+      "file": "EVIDENCE-WF05-nfr-pathway-processing.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-WF05-NFR01 Measure acceptance to persisted generation and evidence update",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 720000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 34713,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 56\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"eb3b5337-30cc-4e96-9358-6e16f550f996\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 0,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"ba34a74b-1199-4b24-9649-3a635ecb8548\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 1,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"850ac708-c5fe-4445-8bc4-48ac9c91529b\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 2,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"2fb0cc10-4fd2-4019-92f5-15c67861d7a7\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 3,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"82a38d38-c425-477b-ae3f-8a3a1f58a034\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 4,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"de092452-deca-420e-a793-ee9475920bd8\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 5,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 56\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"eb3b5337-30cc-4e96-9358-6e16f550f996\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 0,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"ba34a74b-1199-4b24-9649-3a635ecb8548\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 1,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"850ac708-c5fe-4445-8bc4-48ac9c91529b\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 2,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"2fb0cc10-4fd2-4019-92f5-15c67861d7a7\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 3,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"82a38d38-c425-477b-ae3f-8a3a1f58a034\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 4,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"de092452-deca-420e-a793-ee9475920bd8\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 5,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-nfr-pathway-processing.spec.ts:101:98",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-nfr-pathway-processing.spec.ts",
+                      "column": 98,
+                      "line": 101
+                    },
+                    "snippet": "   99 |       }\n  100 |     }\n> 101 |     expect(rows.filter(row => row.error).map(row => ({ sample: row.sample, error: row.error }))).toEqual([])\n      |                                                                                                  ^\n  102 |     expect(rows.filter(row => !row.warmup && row.updateMs !== undefined)).toHaveLength(5)\n  103 |   } finally {\n  104 |     const measured = rows.filter(row => !row.warmup)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-nfr-pathway-processing.spec.ts",
+                        "column": 98,
+                        "line": 101
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 56\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"eb3b5337-30cc-4e96-9358-6e16f550f996\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 0,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"ba34a74b-1199-4b24-9649-3a635ecb8548\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 1,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"850ac708-c5fe-4445-8bc4-48ac9c91529b\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 2,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"2fb0cc10-4fd2-4019-92f5-15c67861d7a7\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 3,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"82a38d38-c425-477b-ae3f-8a3a1f58a034\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 4,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"error\": \"{\\\"retryable\\\":false,\\\"code\\\":\\\"REQUIRED_SUPPLEMENT_NOT_READY\\\",\\\"correlationId\\\":\\\"de092452-deca-420e-a793-ee9475920bd8\\\"}\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[31m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[31m\u001b[2m) // Object.is equality\u001b[22m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ Expected: \u001b[32m201\u001b[39m\u001b[31m\u001b[39m\n\u001b[31m+ Received: \u001b[31m423\u001b[39m\u001b[31m\",\u001b[39m\n\u001b[31m+     \"sample\": 5,\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   99 |       }\n  100 |     }\n> 101 |     expect(rows.filter(row => row.error).map(row => ({ sample: row.sample, error: row.error }))).toEqual([])\n      |                                                                                                  ^\n  102 |     expect(rows.filter(row => !row.warmup && row.updateMs !== undefined)).toHaveLength(5)\n  103 |   } finally {\n  104 |     const measured = rows.filter(row => !row.warmup)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-nfr-pathway-processing.spec.ts:101:98"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:18:06.160Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "pathway-processing-measurements",
+                      "contentType": "application/json",
+                      "body": "ewogICJiYXNlVVJMIjogImh0dHA6Ly8xMjcuMC4wLjE6MjgwODgiLAogICJkYXRlIjogIjIwMjYtMTItMDVUMDA6MTg6NDAuNzc2WiIsCiAgInBvbGxJbnRlcnZhbE1zIjogMjUwLAogICJ3b3JrZXJRdWV1ZUluY2x1ZGVkIjogdHJ1ZSwKICAicm93cyI6IFsKICAgIHsKICAgICAgInNhbXBsZSI6IDAsCiAgICAgICJ3YXJtdXAiOiB0cnVlLAogICAgICAicmVxdWVzdElkIjogImJkM2UzMWZjLTViNjAtNGZiOC1iZGVkLWM0M2RkYjNhMzg5NCIsCiAgICAgICJnZW5lcmF0aW9uTXMiOiAxMjc4LjA5ODU5OTk5OTk5OTQsCiAgICAgICJnZW5lcmF0ZWRSZXZpc2lvbiI6IDEsCiAgICAgICJnZW5lcmF0ZWRIYXNoIjogImRkMzkwMDMwYjY0ODJiOGIyMjUzZjRlMzRiZTZkYmE4MDBkMDk0ODg4YTIyMzlkYTY2YmI3Yjk2YThlMGU2ZTYiLAogICAgICAiZXJyb3IiOiAie1wicmV0cnlhYmxlXCI6ZmFsc2UsXCJjb2RlXCI6XCJSRVFVSVJFRF9TVVBQTEVNRU5UX05PVF9SRUFEWVwiLFwiY29ycmVsYXRpb25JZFwiOlwiZWIzYjUzMzctMzBjYy00ZTk2LTkzNTgtNmUxNmY1NTBmOTk2XCJ9XG5cblx1MDAxYlsybWV4cGVjdChcdTAwMWJbMjJtXHUwMDFiWzMxbXJlY2VpdmVkXHUwMDFiWzM5bVx1MDAxYlsybSkuXHUwMDFiWzIybXRvQmVcdTAwMWJbMm0oXHUwMDFiWzIybVx1MDAxYlszMm1leHBlY3RlZFx1MDAxYlszOW1cdTAwMWJbMm0pIC8vIE9iamVjdC5pcyBlcXVhbGl0eVx1MDAxYlsyMm1cblxuRXhwZWN0ZWQ6IFx1MDAxYlszMm0yMDFcdTAwMWJbMzltXG5SZWNlaXZlZDogXHUwMDFiWzMxbTQyM1x1MDAxYlszOW0iCiAgICB9LAogICAgewogICAgICAic2FtcGxlIjogMSwKICAgICAgIndhcm11cCI6IGZhbHNlLAogICAgICAicmVxdWVzdElkIjogImJiMDRkNWFkLTQ4N2ItNGMwNi1iYWNmLWY4ODU0Y2ZkZTViYSIsCiAgICAgICJnZW5lcmF0aW9uTXMiOiA2MjkuMDUzNSwKICAgICAgImdlbmVyYXRlZFJldmlzaW9uIjogMSwKICAgICAgImdlbmVyYXRlZEhhc2giOiAiNjIwZTFiNTI0NWYxZDk5OWRkNzk5NDZkZDE3MjhkZWZhYzZhNzY3YjM1M2E5MDVlM2IwZTYyOWUzYjRmNzFkZCIsCiAgICAgICJlcnJvciI6ICJ7XCJyZXRyeWFibGVcIjpmYWxzZSxcImNvZGVcIjpcIlJFUVVJUkVEX1NVUFBMRU1FTlRfTk9UX1JFQURZXCIsXCJjb3JyZWxhdGlvbklkXCI6XCJiYTM0YTc0Yi0xMTk5LTRiMjQtOTY0OS0zYTYzNWVjYjg1NDhcIn1cblxuXHUwMDFiWzJtZXhwZWN0KFx1MDAxYlsyMm1cdTAwMWJbMzFtcmVjZWl2ZWRcdTAwMWJbMzltXHUwMDFiWzJtKS5cdTAwMWJbMjJtdG9CZVx1MDAxYlsybShcdTAwMWJbMjJtXHUwMDFiWzMybWV4cGVjdGVkXHUwMDFiWzM5bVx1MDAxYlsybSkgLy8gT2JqZWN0LmlzIGVxdWFsaXR5XHUwMDFiWzIybVxuXG5FeHBlY3RlZDogXHUwMDFiWzMybTIwMVx1MDAxYlszOW1cblJlY2VpdmVkOiBcdTAwMWJbMzFtNDIzXHUwMDFiWzM5bSIKICAgIH0sCiAgICB7CiAgICAgICJzYW1wbGUiOiAyLAogICAgICAid2FybXVwIjogZmFsc2UsCiAgICAgICJyZXF1ZXN0SWQiOiAiYmY4ZmZjZmEtYzhkMy00ZmE3LTkyNTgtMDRhY2Q3YzhiYjdlIiwKICAgICAgImdlbmVyYXRpb25NcyI6IDkyOC44MzcwOTk5OTk5OTg4LAogICAgICAiZ2VuZXJhdGVkUmV2aXNpb24iOiAxLAogICAgICAiZ2VuZXJhdGVkSGFzaCI6ICI4ODE3NjE4ZWRlYmZkNGE3YWYxOTUxMmZkZGUzMWJhYWRmODhjMGFjNzUyYmZmMWEzNzBjMmU1ZTQyMjBjZjk3IiwKICAgICAgImVycm9yIjogIntcInJldHJ5YWJsZVwiOmZhbHNlLFwiY29kZVwiOlwiUkVRVUlSRURfU1VQUExFTUVOVF9OT1RfUkVBRFlcIixcImNvcnJlbGF0aW9uSWRcIjpcIjg1MGFjNzA4LWM1ZmUtNDQ0NS04YmM0LTQ4YWM5YzkxNTI5YlwifVxuXG5cdTAwMWJbMm1leHBlY3QoXHUwMDFiWzIybVx1MDAxYlszMW1yZWNlaXZlZFx1MDAxYlszOW1cdTAwMWJbMm0pLlx1MDAxYlsyMm10b0JlXHUwMDFiWzJtKFx1MDAxYlsyMm1cdTAwMWJbMzJtZXhwZWN0ZWRcdTAwMWJbMzltXHUwMDFiWzJtKSAvLyBPYmplY3QuaXMgZXF1YWxpdHlcdTAwMWJbMjJtXG5cbkV4cGVjdGVkOiBcdTAwMWJbMzJtMjAxXHUwMDFiWzM5bVxuUmVjZWl2ZWQ6IFx1MDAxYlszMW00MjNcdTAwMWJbMzltIgogICAgfSwKICAgIHsKICAgICAgInNhbXBsZSI6IDMsCiAgICAgICJ3YXJtdXAiOiBmYWxzZSwKICAgICAgInJlcXVlc3RJZCI6ICJjNDc4Y2UyNS0wNjhhLTQwYTUtODA4ZC0yYjcxM2IxY2E3YjUiLAogICAgICAiZ2VuZXJhdGlvbk1zIjogMTYyMS45Mzc1OTk5OTk5OTc1LAogICAgICAiZ2VuZXJhdGVkUmV2aXNpb24iOiAxLAogICAgICAiZ2VuZXJhdGVkSGFzaCI6ICJkOGEwN2VkYTBhYjZhNTRjM2RmOGRiNWNjMjM5NzI2OTRjMDdjYmFmNmNkMDE5ZTRhZjQxMzA5YjdhOTk0OTU1IiwKICAgICAgImVycm9yIjogIntcInJldHJ5YWJsZVwiOmZhbHNlLFwiY29kZVwiOlwiUkVRVUlSRURfU1VQUExFTUVOVF9OT1RfUkVBRFlcIixcImNvcnJlbGF0aW9uSWRcIjpcIjJmYjBjYzEwLTRmZDItNDAxOS05MmY1LTE1YzY3ODYxZDdhN1wifVxuXG5cdTAwMWJbMm1leHBlY3QoXHUwMDFiWzIybVx1MDAxYlszMW1yZWNlaXZlZFx1MDAxYlszOW1cdTAwMWJbMm0pLlx1MDAxYlsyMm10b0JlXHUwMDFiWzJtKFx1MDAxYlsyMm1cdTAwMWJbMzJtZXhwZWN0ZWRcdTAwMWJbMzltXHUwMDFiWzJtKSAvLyBPYmplY3QuaXMgZXF1YWxpdHlcdTAwMWJbMjJtXG5cbkV4cGVjdGVkOiBcdTAwMWJbMzJtMjAxXHUwMDFiWzM5bVxuUmVjZWl2ZWQ6IFx1MDAxYlszMW00MjNcdTAwMWJbMzltIgogICAgfSwKICAgIHsKICAgICAgInNhbXBsZSI6IDQsCiAgICAgICJ3YXJtdXAiOiBmYWxzZSwKICAgICAgInJlcXVlc3RJZCI6ICJkZDlmN2U4YS0xYTQ3LTRkMzQtYWE2NS1lMzE3YmRlMmY4N2QiLAogICAgICAiZ2VuZXJhdGlvbk1zIjogMTYzMS45ODM2MDAwMDAwMDMyLAogICAgICAiZ2VuZXJhdGVkUmV2aXNpb24iOiAxLAogICAgICAiZ2VuZXJhdGVkSGFzaCI6ICI3N2EzYjU4NDNlNTM1M2ExNjMxNWRiZjgyN2U1MGMwZmRhZjYyMGFkMDllZWU5N2Q1M2ViZjZlY2ZkZTVhM2ZjIiwKICAgICAgImVycm9yIjogIntcInJldHJ5YWJsZVwiOmZhbHNlLFwiY29kZVwiOlwiUkVRVUlSRURfU1VQUExFTUVOVF9OT1RfUkVBRFlcIixcImNvcnJlbGF0aW9uSWRcIjpcIjgyYTM4ZDM4LWM0MjUtNDc3Yi1hZTNmLThhM2ExZjU4YTAzNFwifVxuXG5cdTAwMWJbMm1leHBlY3QoXHUwMDFiWzIybVx1MDAxYlszMW1yZWNlaXZlZFx1MDAxYlszOW1cdTAwMWJbMm0pLlx1MDAxYlsyMm10b0JlXHUwMDFiWzJtKFx1MDAxYlsyMm1cdTAwMWJbMzJtZXhwZWN0ZWRcdTAwMWJbMzltXHUwMDFiWzJtKSAvLyBPYmplY3QuaXMgZXF1YWxpdHlcdTAwMWJbMjJtXG5cbkV4cGVjdGVkOiBcdTAwMWJbMzJtMjAxXHUwMDFiWzM5bVxuUmVjZWl2ZWQ6IFx1MDAxYlszMW00MjNcdTAwMWJbMzltIgogICAgfSwKICAgIHsKICAgICAgInNhbXBsZSI6IDUsCiAgICAgICJ3YXJtdXAiOiBmYWxzZSwKICAgICAgInJlcXVlc3RJZCI6ICJjMGU4NjU5MC1kMWEwLTQ4MzUtYjI4Yy03ZTk4MzRkZTI5OWUiLAogICAgICAiZ2VuZXJhdGlvbk1zIjogOTg5LjQxNDc5OTk5OTk5ODYsCiAgICAgICJnZW5lcmF0ZWRSZXZpc2lvbiI6IDEsCiAgICAgICJnZW5lcmF0ZWRIYXNoIjogImRkNmVlZWI1YmI3MWYzZWExMmU5YTAxNGYzMWZlMmNlYmEyMmQxYzU2M2VjMGQ4NjliZmM4OGZjOTM0N2ZkMGMiLAogICAgICAiZXJyb3IiOiAie1wicmV0cnlhYmxlXCI6ZmFsc2UsXCJjb2RlXCI6XCJSRVFVSVJFRF9TVVBQTEVNRU5UX05PVF9SRUFEWVwiLFwiY29ycmVsYXRpb25JZFwiOlwiZGUwOTI0NTItZGVjYS00MjBlLWE3OTMtZWU5NDc1OTIwYmQ4XCJ9XG5cblx1MDAxYlsybWV4cGVjdChcdTAwMWJbMjJtXHUwMDFiWzMxbXJlY2VpdmVkXHUwMDFiWzM5bVx1MDAxYlsybSkuXHUwMDFiWzIybXRvQmVcdTAwMWJbMm0oXHUwMDFiWzIybVx1MDAxYlszMm1leHBlY3RlZFx1MDAxYlszOW1cdTAwMWJbMm0pIC8vIE9iamVjdC5pcyBlcXVhbGl0eVx1MDAxYlsyMm1cblxuRXhwZWN0ZWQ6IFx1MDAxYlszMm0yMDFcdTAwMWJbMzltXG5SZWNlaXZlZDogXHUwMDFiWzMxbTQyM1x1MDAxYlszOW0iCiAgICB9CiAgXSwKICAiZ2VuZXJhdGlvbiI6IHsKICAgICJjb3VudCI6IDUsCiAgICAibWVkaWFuTXMiOiA5ODkuNDE0Nzk5OTk5OTk4NiwKICAgICJwOTVNcyI6IDE2MzEuOTgzNjAwMDAwMDAzMgogIH0sCiAgImV2aWRlbmNlVXBkYXRlIjogewogICAgImNvdW50IjogMCwKICAgICJtZWRpYW5NcyI6IG51bGwsCiAgICAicDk1TXMiOiBudWxsCiAgfSwKICAiZXZpZGVuY2VVcGRhdGVJbmNsdWRpbmdEZWNpc2lvblJlcXVlc3QiOiB7CiAgICAiY291bnQiOiAwLAogICAgIm1lZGlhbk1zIjogbnVsbCwKICAgICJwOTVNcyI6IG51bGwKICB9LAogICJmYWlsdXJlcyI6IDUKfQ=="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-nfr-pathway--34a0a-eration-and-evidence-update\\test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-nfr-pathway--34a0a-eration-and-evidence-update\\test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-nfr-pathway--34a0a-eration-and-evidence-update\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-nfr-pathway--34a0a-eration-and-evidence-update\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-nfr-pathway-processing.spec.ts",
+                    "column": 98,
+                    "line": 101
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "446d68a72fde357c6212-51da588d458dfdf91f32",
+          "file": "EVIDENCE-WF05-nfr-pathway-processing.spec.ts",
+          "line": 43,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "EVIDENCE-WF05-system-tests.spec.ts",
+      "file": "EVIDENCE-WF05-system-tests.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-WF05-ST01 Activate Baseline and resume its frozen paper",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 24921,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_ABORTED at http://127.0.0.1:28088/employee/upskilling?tab=roles\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:28088/employee/upskilling?tab=roles\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_ABORTED at http://127.0.0.1:28088/employee/upskilling?tab=roles\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:28088/employee/upskilling?tab=roles\", waiting until \"load\"\u001b[22m\n\n    at startBaseline (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:138:14)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:90:30\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:340:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 14,
+                      "line": 138
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:138\n\n  136 |\n  137 | export async function startBaseline(page: Page) {\n> 138 |   await page.goto(rolesPage)\n      |              ^\n  139 |   const start = page.getByRole('button', { name: /^(Start|Retake).*Baseline|^Start assessment$|^Take required baseline$/i }).first()\n  140 |   const resume = page.getByRole('link', { name: 'Resume baseline', exact: true })\n  141 |   await expect(start.or(resume)).toBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 14,
+                        "line": 138
+                      },
+                      "message": "Error: page.goto: net::ERR_ABORTED at http://127.0.0.1:28088/employee/upskilling?tab=roles\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:28088/employee/upskilling?tab=roles\", waiting until \"load\"\u001b[22m\n\n\n   at support\\report5Wf05.ts:138\n\n  136 |\n  137 | export async function startBaseline(page: Page) {\n> 138 |   await page.goto(rolesPage)\n      |              ^\n  139 |   const start = page.getByRole('button', { name: /^(Start|Retake).*Baseline|^Start assessment$|^Take required baseline$/i }).first()\n  140 |   const resume = page.getByRole('link', { name: 'Resume baseline', exact: true })\n  141 |   await expect(start.or(resume)).toBeVisible()\n    at startBaseline (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:138:14)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:90:30\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:340:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:18:42.270Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-2d1da-and-resume-its-frozen-paper\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-2d1da-and-resume-its-frozen-paper\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-2d1da-and-resume-its-frozen-paper\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 14,
+                    "line": 138
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-0d577f2c960b92dbbacb",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST02 Reject invalid Baseline and finalize at deadline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 74653,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:19:09.954Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-2cc58f3a6d6b2419aeb7",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST03 Choose a published target and keep previous evidence",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2873,
+                  "error": {
+                    "message": "Error: /api/v1/employee/target-role-selection\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m",
+                    "stack": "Error: /api/v1/employee/target-role-selection\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m\n    at read (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:74:39)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:141:20\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:340:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 39,
+                      "line": 74
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:74\n\n  72 |   expect(response.status(), 'sign in to the isolated test workspace').toBe(200)\n  73 | }\n> 74 |\n     | ^\n  75 | export async function read<T>(page: Page, pathname: string): Promise<T> {\n  76 |   const response = await page.request.get(pathname)\n  77 |   expect(response.status(), pathname).toBe(200)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 39,
+                        "line": 74
+                      },
+                      "message": "Error: /api/v1/employee/target-role-selection\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m503\u001b[39m\n\n   at support\\report5Wf05.ts:74\n\n  72 |   expect(response.status(), 'sign in to the isolated test workspace').toBe(200)\n  73 | }\n> 74 |\n     | ^\n  75 | export async function read<T>(page: Page, pathname: string): Promise<T> {\n  76 |   const response = await page.request.get(pathname)\n  77 |   expect(response.status(), pathname).toBe(200)\n    at read (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:74:39)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:141:20\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:340:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:20:24.860Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-6af09--and-keep-previous-evidence\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-6af09--and-keep-previous-evidence\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-6af09--and-keep-previous-evidence\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 39,
+                    "line": 74
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-50165aed710258cedf3f",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST04 Keep the bound target while work is unfinished",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 32179,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('row').filter({ has: getByText('Application Developer', { exact: true }) }).getByRole('button', { name: 'Choose Role', exact: true })\u001b[22m\n\u001b[2m    - waiting for \"http://127.0.0.1:28088/workspace/workspace-development/employee/upskilling?tab=roles&search=Application%20Developer\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:28088/workspace/workspace-development/employee/upskilling?tab=roles&search=Application%20Developer\"\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('row').filter({ has: getByText('Application Developer', { exact: true }) }).getByRole('button', { name: 'Choose Role', exact: true })\u001b[22m\n\u001b[2m    - waiting for \"http://127.0.0.1:28088/workspace/workspace-development/employee/upskilling?tab=roles&search=Application%20Developer\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:28088/workspace/workspace-development/employee/upskilling?tab=roles&search=Application%20Developer\"\u001b[22m\n\n    at chooseRole (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:91:128)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:152:18\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:340:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 128,
+                      "line": 91
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:91\n\n  89 |   if (current?.role.name === learner.role && current.role.levels.find(level => level.id === current.levelId)?.name === learner.level) {\n  90 |     return current\n> 91 |   }\n     |    ^\n  92 |   await page.goto(rolesPage + '&search=' + encodeURIComponent(learner.role))\n  93 |   const row = page.getByRole('row').filter({ has: page.getByText(learner.role, { exact: true }) })\n  94 |   await row.getByRole('button', { name: current?.role.name === learner.role ? 'Choose a level' : 'Choose Role', exact: true }).click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 128,
+                        "line": 91
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('row').filter({ has: getByText('Application Developer', { exact: true }) }).getByRole('button', { name: 'Choose Role', exact: true })\u001b[22m\n\u001b[2m    - waiting for \"http://127.0.0.1:28088/workspace/workspace-development/employee/upskilling?tab=roles&search=Application%20Developer\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:28088/workspace/workspace-development/employee/upskilling?tab=roles&search=Application%20Developer\"\u001b[22m\n\n\n   at support\\report5Wf05.ts:91\n\n  89 |   if (current?.role.name === learner.role && current.role.levels.find(level => level.id === current.levelId)?.name === learner.level) {\n  90 |     return current\n> 91 |   }\n     |    ^\n  92 |   await page.goto(rolesPage + '&search=' + encodeURIComponent(learner.role))\n  93 |   const row = page.getByRole('row').filter({ has: page.getByText(learner.role, { exact: true }) })\n  94 |   await row.getByRole('button', { name: current?.role.name === learner.role ? 'Choose a level' : 'Choose Role', exact: true }).click()\n    at chooseRole (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:91:128)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:152:18\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:340:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:20:28.449Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-96ec5-et-while-work-is-unfinished\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-96ec5-et-while-work-is-unfinished\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-96ec5-et-while-work-is-unfinished\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 128,
+                    "line": 91
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-8bdb9ffce3035a674578",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST05 Generate a pathway and approve the saved revision",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 42434,
+                  "error": {
+                    "message": "Error: page.waitForResponse: Target page, context or browser has been closed",
+                    "stack": "Error: page.waitForResponse: Target page, context or browser has been closed\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:186:23\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:340:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts",
+                      "column": 23,
+                      "line": 186
+                    },
+                    "snippet": "  184 |   const excluded = step!.options[1]\n  185 |   await page.goto('/expert/pathway-review/' + pending.requestId)\n> 186 |   const saving = page.waitForResponse(response => new URL(response.url()).pathname === reviewUrl + '/module-selection')\n      |                       ^\n  187 |   await page.getByRole('button', { name: 'Exclude: ' + excluded.title, exact: true }).click()\n  188 |   expect((await saving).status()).toBe(200)\n  189 |   const saved = await read<typeof proposal>(page, reviewUrl)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts",
+                        "column": 23,
+                        "line": 186
+                      },
+                      "message": "Error: page.waitForResponse: Target page, context or browser has been closed\n\n  184 |   const excluded = step!.options[1]\n  185 |   await page.goto('/expert/pathway-review/' + pending.requestId)\n> 186 |   const saving = page.waitForResponse(response => new URL(response.url()).pathname === reviewUrl + '/module-selection')\n      |                       ^\n  187 |   await page.getByRole('button', { name: 'Exclude: ' + excluded.title, exact: true }).click()\n  188 |   expect((await saving).status()).toBe(200)\n  189 |   const saved = await read<typeof proposal>(page, reviewUrl)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:186:23\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:340:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts",
+                        "column": 87,
+                        "line": 187
+                      },
+                      "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Exclude: design application interfaces — Guided practice', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\" title=\"Exclude\" aria-label=\"Exclude: design application interfaces — Guided practice\" class=\"inline-flex items-center justify-center rounded-md text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer border border-input bg-background hover:bg-muted text-foreground p-0 module-review-exclude size-7\">…</button> aka getByRole('button', { name: 'Exclude: design application' }).first()\n    2) <button type=\"button\" title=\"Exclude\" aria-label=\"Exclude: design application interfaces — Guided practice\" class=\"inline-flex items-center justify-center rounded-md text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer border border-input bg-background hover:bg-muted text-foreground p-0 module-review-exclude size-7\">…</button> aka getByRole('button', { name: 'Exclude: design application' }).nth(1)\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Exclude: design application interfaces — Guided practice', exact: true })\u001b[22m\n\u001b[2m    - waiting for \"http://127.0.0.1:28088/workspace/workspace-development/expert/pathway-review/1f4ead61-4410-4ad5-8d87-132f3be3b4c4\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:28088/workspace/workspace-development/expert/pathway-review/1f4ead61-4410-4ad5-8d87-132f3be3b4c4\"\u001b[22m\n\n\n  185 |   await page.goto('/expert/pathway-review/' + pending.requestId)\n  186 |   const saving = page.waitForResponse(response => new URL(response.url()).pathname === reviewUrl + '/module-selection')\n> 187 |   await page.getByRole('button', { name: 'Exclude: ' + excluded.title, exact: true }).click()\n      |                                                                                       ^\n  188 |   expect((await saving).status()).toBe(200)\n  189 |   const saved = await read<typeof proposal>(page, reviewUrl)\n  190 |   expect(saved.status.revision).toBeGreaterThan(proposal.status.revision)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:187:87\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:340:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:21:03.608Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-d76e5--approve-the-saved-revision\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-d76e5--approve-the-saved-revision\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-d76e5--approve-the-saved-revision\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts",
+                    "column": 23,
+                    "line": 186
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-ab3d4b300f647669e649",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST06 Recover failed generation and retain rejection history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Needs an isolated request with an observed retryable generation failure",
+                  "location": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts",
+                    "line": 32,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 4,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:21:49.640Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Needs an isolated request with an observed retryable generation failure",
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts",
+                        "line": 32,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "39e981de92ad440a408c-21056ebe7f2b7d351c8a",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST07 Fulfill required supplementation and pass a new assessment",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 68702,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Implement programs and scripts — Guided practice', { exact: true }).first().locator('xpath=ancestor::*[.//button[contains(., \"Start learning\") or contains(., \"Continue learning\")]][1]').getByRole('button', { name: /Start learning|Continue learning/ }).first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Implement programs and scripts — Guided practice', { exact: true }).first().locator('xpath=ancestor::*[.//button[contains(., \"Start learning\") or contains(., \"Continue learning\")]][1]').getByRole('button', { name: /Start learning|Continue learning/ }).first()\u001b[22m\n\n    at learn (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:216:90)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:241:43\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:344:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 90,
+                      "line": 216
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:216\n\n  214 |   }\n  215 |   throw new Error('Official evidence did not finish paginating')\n> 216 | }\n      |  ^\n  217 |\n  218 | export async function learn(page: Page, step: Pathway['steps'][number], option = step.options[0]) {\n  219 |   await page.goto(pathwayPage)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 90,
+                        "line": 216
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Implement programs and scripts — Guided practice', { exact: true }).first().locator('xpath=ancestor::*[.//button[contains(., \"Start learning\") or contains(., \"Continue learning\")]][1]').getByRole('button', { name: /Start learning|Continue learning/ }).first()\u001b[22m\n\n\n   at support\\report5Wf05.ts:216\n\n  214 |   }\n  215 |   throw new Error('Official evidence did not finish paginating')\n> 216 | }\n      |  ^\n  217 |\n  218 | export async function learn(page: Page, step: Pathway['steps'][number], option = step.options[0]) {\n  219 |   await page.goto(pathwayPage)\n    at learn (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:216:90)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:241:43\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:344:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:21:50.003Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-093ad-n-and-pass-a-new-assessment\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-093ad-n-and-pass-a-new-assessment\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-093ad-n-and-pass-a-new-assessment\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 90,
+                    "line": 216
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-cba9e5501cd967539e66",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST08 Keep alternative progress separate and retain prior proof after veto",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 32292,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:259:25\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:440:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts",
+                      "column": 25,
+                      "line": 259
+                    },
+                    "snippet": "  257 |   const current = await approved(page, learner)\n  258 |   const main = current.steps.find(step => step.options.length >= 2)!\n> 259 |   const before = await official(page)\n      |                         ^\n  260 |   expect(before.length).toBeGreaterThan(0)\n  261 |   const paper = await learn(page, main)\n  262 |   const result = await answerPaper(page, paper, 'veto')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts",
+                        "column": 25,
+                        "line": 259
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  257 |   const current = await approved(page, learner)\n  258 |   const main = current.steps.find(step => step.options.length >= 2)!\n> 259 |   const before = await official(page)\n      |                         ^\n  260 |   expect(before.length).toBeGreaterThan(0)\n  261 |   const paper = await learn(page, main)\n  262 |   const result = await answerPaper(page, paper, 'veto')\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:259:25\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:440:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:23:01.817Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-992d0-tain-prior-proof-after-veto\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-992d0-tain-prior-proof-after-veto\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-992d0-tain-prior-proof-after-veto\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts",
+                    "column": 25,
+                    "line": 259
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-afcf7b2907457732bd8b",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST09 Activate Skill settings and qualify through assessment and certificate",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 67562,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Implement programs and scripts — Guided practice', { exact: true }).first().locator('xpath=ancestor::*[.//button[contains(., \"Start learning\") or contains(., \"Continue learning\")]][1]').getByRole('button', { name: /Start learning|Continue learning/ }).first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Implement programs and scripts — Guided practice', { exact: true }).first().locator('xpath=ancestor::*[.//button[contains(., \"Start learning\") or contains(., \"Continue learning\")]][1]').getByRole('button', { name: /Start learning|Continue learning/ }).first()\u001b[22m\n\n    at learn (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:223:90)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:290:42\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:351:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 90,
+                      "line": 223
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:223\n\n  221 |   await expect(optionText).toBeVisible()\n  222 |   const module = optionText.locator('xpath=ancestor::*[.//button[contains(., \"Start learning\") or contains(., \"Continue learning\")]][1]')\n> 223 |   await module.getByRole('button', { name: /Start learning|Continue learning/ }).first().click()\n      |                                                                                          ^\n  224 |   await page.waitForURL(/\\/employee\\/modules\\//)\n  225 |   const complete = page.getByRole('button', { name: 'Mark as completed', exact: true })\n  226 |   await expect(complete.first()).toBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 90,
+                        "line": 223
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Implement programs and scripts — Guided practice', { exact: true }).first().locator('xpath=ancestor::*[.//button[contains(., \"Start learning\") or contains(., \"Continue learning\")]][1]').getByRole('button', { name: /Start learning|Continue learning/ }).first()\u001b[22m\n\n\n   at support\\report5Wf05.ts:223\n\n  221 |   await expect(optionText).toBeVisible()\n  222 |   const module = optionText.locator('xpath=ancestor::*[.//button[contains(., \"Start learning\") or contains(., \"Continue learning\")]][1]')\n> 223 |   await module.getByRole('button', { name: /Start learning|Continue learning/ }).first().click()\n      |                                                                                          ^\n  224 |   await page.waitForURL(/\\/employee\\/modules\\//)\n  225 |   const complete = page.getByRole('button', { name: 'Mark as completed', exact: true })\n  226 |   await expect(complete.first()).toBeVisible()\n    at learn (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:223:90)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:290:42\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:351:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:23:36.963Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-4d29c--assessment-and-certificate\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-4d29c--assessment-and-certificate\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-4d29c--assessment-and-certificate\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 90,
+                    "line": 223
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-c285e661ecbe4e29b641",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST10 Reject a wrong mandatory answer and replace rejected certificate evidence",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 54599,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Implement programs and scripts — Guided practice', { exact: true }).first().locator('xpath=ancestor::*[.//button[contains(., \"Start learning\") or contains(., \"Continue learning\")]][1]').getByRole('button', { name: /Start learning|Continue learning/ }).first()\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Implement programs and scripts — Guided practice', { exact: true }).first().locator('xpath=ancestor::*[.//button[contains(., \"Start learning\") or contains(., \"Continue learning\")]][1]').getByRole('button', { name: /Start learning|Continue learning/ }).first()\u001b[22m\n\n    at learn (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:223:90)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:308:42\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:351:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 90,
+                      "line": 223
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:223\n\n  221 |   await expect(optionText).toBeVisible()\n  222 |   const module = optionText.locator('xpath=ancestor::*[.//button[contains(., \"Start learning\") or contains(., \"Continue learning\")]][1]')\n> 223 |   await module.getByRole('button', { name: /Start learning|Continue learning/ }).first().click()\n      |                                                                                          ^\n  224 |   await page.waitForURL(/\\/employee\\/modules\\//)\n  225 |   const complete = page.getByRole('button', { name: 'Mark as completed', exact: true })\n  226 |   await expect(complete.first()).toBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 90,
+                        "line": 223
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Implement programs and scripts — Guided practice', { exact: true }).first().locator('xpath=ancestor::*[.//button[contains(., \"Start learning\") or contains(., \"Continue learning\")]][1]').getByRole('button', { name: /Start learning|Continue learning/ }).first()\u001b[22m\n\n\n   at support\\report5Wf05.ts:223\n\n  221 |   await expect(optionText).toBeVisible()\n  222 |   const module = optionText.locator('xpath=ancestor::*[.//button[contains(., \"Start learning\") or contains(., \"Continue learning\")]][1]')\n> 223 |   await module.getByRole('button', { name: /Start learning|Continue learning/ }).first().click()\n      |                                                                                          ^\n  224 |   await page.waitForURL(/\\/employee\\/modules\\//)\n  225 |   const complete = page.getByRole('button', { name: 'Mark as completed', exact: true })\n  226 |   await expect(complete.first()).toBeVisible()\n    at learn (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:223:90)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:308:42\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:351:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:24:47.861Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-1d462-jected-certificate-evidence\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-1d462-jected-certificate-evidence\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-middle\\EVIDENCE-WF05-system-tests-1d462-jected-certificate-evidence\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 90,
+                    "line": 223
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-e82ff264ddeafe2c038d",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST11 Save RIASEC scores and show grounded Job Position suggestions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 140608,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:25:44.539Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-2e8ec77f5728fac9f4bc",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST12 Fence stale RIASEC draft edits and recover from AI failure",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Needs a real isolated RIASEC worker failure fixture",
+                  "location": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts",
+                    "line": 32,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 2,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:28:05.384Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Needs a real isolated RIASEC worker failure fixture",
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts",
+                        "line": 32,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "39e981de92ad440a408c-96eda319ab610545ba60",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T00:17:55.233Z",
+    "duration": 610537.619,
+    "expected": 2,
+    "skipped": 2,
+    "unexpected": 10,
+    "flaky": 0
+  }
+}

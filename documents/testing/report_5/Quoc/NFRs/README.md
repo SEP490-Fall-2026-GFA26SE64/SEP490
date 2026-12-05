@@ -2,6 +2,9 @@
 
 - **Member:** Trần An Quốc
 - **Scope:** WF-05 (`FR-WF05-01`..`FR-WF05-06`)
-- **Target:** 1 NFR test (`NFR-P04`)
+- **Target:** 1 test case
 
-Place test documentation, reports, and evidence for `NFRs` in this folder.
+Test documentation, reports and evidence for `NFRs`.
+
+- Test cases: [WF-05_NFR_Test_Cases.md](./WF-05_NFR_Test_Cases.md)
+- Measurements: [TC-WF05-NFR01-pathway-processing.md](./TC-WF05-NFR01-pathway-processing.md)

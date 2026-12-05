@@ -8,9 +8,9 @@ Only **ST-13, ST-14, ST-16, ST-17, ST-18 and ST-19** are restyled. ST-15 is remo
 
 | Diagram | Current PNG | Mermaid source | SVG |
 | --- | --- | --- | --- |
-| ST-13 - Role-Level Baseline Configuration | [PNG](st-13.png) | [Source](../st-13.mmd) | [SVG](../st-13.svg) |
-| ST-14 - Rule-Based Baseline Result | [PNG](st-14-rule-based-20261106.png) | [Source](../st-14.mmd) | [SVG](st-14-rule-based-20261106.svg) |
+| ST-13 - Role-Level Baseline Configuration | PNG (removed) | Source (removed) | SVG (removed) |
+| ST-14 - Rule-Based Baseline Result | PNG (removed) | Source (removed) | SVG (removed) |
 | ST-16 - Question Bank | [PNG](st-16.png) | [Archived source](../../archive/st-16-before-split-20261106/st-16.mmd) | [Archived SVG](../../archive/st-16-before-split-20261106/st-16.svg) |
-| ST-17 - Role-Level Selection and Change Eligibility | [PNG](st-17.png) | [Source](../st-17.mmd) | [SVG](../st-17.svg) |
-| ST-18 - Role-Level Profile and Requirement Status | [PNG](st-18.png) | [Source](../st-18.mmd) | [SVG](../st-18.svg) |
-| ST-19 - Pathway Generation, Review and Target Release | [PNG](st-19.png) | [Source](../st-19.mmd) | [SVG](../st-19.svg) |
+| ST-17 - Role-Level Selection and Change Eligibility | PNG (removed) | Source (removed) | SVG (removed) |
+| ST-18 - Role-Level Profile and Requirement Status | PNG (removed) | Source (removed) | SVG (removed) |
+| ST-19 - Pathway Generation, Review and Target Release | PNG (removed) | Source (removed) | SVG (removed) |

@@ -1,0 +1,385 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "playwright.report5-wf05.config.ts",
+      "-g",
+      "TC-WF05-ST(05|07|09|10) "
+    ],
+    "configFile": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\playwright.report5-wf05.config.ts",
+    "rootDir": "D:/Study/capstone_project/project/SEP490/frontend/system-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Study/capstone_project/project/SEP490/frontend/test-results/report5-wf05/revision-2-learning",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/Study/capstone_project/project/SEP490/frontend/system-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/EVIDENCE-WF05-(system-tests|e2e|nfr-pathway-processing)\\.spec\\.ts/"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-learning\\results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "EVIDENCE-WF05-system-tests.spec.ts",
+      "file": "EVIDENCE-WF05-system-tests.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-WF05-ST05 Generate a pathway and approve the saved revision",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 47481,
+                  "error": {
+                    "message": "TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"",
+                    "stack": "TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"\n    at answerPaper (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:279:82)\n    at openPendingPathway (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:344:51)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:179:23\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:365:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 82,
+                      "line": 279
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:279\n\n  277 |     const next = page.getByRole('button', { name: 'Next question', exact: true })\n  278 |     if (index < paper.questions.length - 1) {\n> 279 |       const answer = question.selectedOptionId === choice!.id ? undefined : page.waitForResponse(r =>\n      |                                                                                  ^\n  280 |         new URL(r.url()).pathname.endsWith('/answers') && r.request().method() === 'POST')\n  281 |       await next.click()\n  282 |       if (answer) expect((await answer).status()).toBe(200)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 82,
+                        "line": 279
+                      },
+                      "message": "TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"\n\n   at support\\report5Wf05.ts:279\n\n  277 |     const next = page.getByRole('button', { name: 'Next question', exact: true })\n  278 |     if (index < paper.questions.length - 1) {\n> 279 |       const answer = question.selectedOptionId === choice!.id ? undefined : page.waitForResponse(r =>\n      |                                                                                  ^\n  280 |         new URL(r.url()).pathname.endsWith('/answers') && r.request().method() === 'POST')\n  281 |       await next.click()\n  282 |       if (answer) expect((await answer).status()).toBe(200)\n    at answerPaper (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:279:82)\n    at openPendingPathway (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:344:51)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:179:23\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:365:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:29:38.852Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-learning\\EVIDENCE-WF05-system-tests-d76e5--approve-the-saved-revision\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-learning\\EVIDENCE-WF05-system-tests-d76e5--approve-the-saved-revision\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-learning\\EVIDENCE-WF05-system-tests-d76e5--approve-the-saved-revision\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 82,
+                    "line": 279
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-ab3d4b300f647669e649",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST07 Fulfill required supplementation and pass a new assessment",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 35652,
+                  "error": {
+                    "message": "TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"",
+                    "stack": "TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"\n    at answerPaper (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:279:82)\n    at openPendingPathway (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:344:51)\n    at approved (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:230:23)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:240:19\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:365:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 82,
+                      "line": 279
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:279\n\n  277 |     const next = page.getByRole('button', { name: 'Next question', exact: true })\n  278 |     if (index < paper.questions.length - 1) {\n> 279 |       const answer = question.selectedOptionId === choice!.id ? undefined : page.waitForResponse(r =>\n      |                                                                                  ^\n  280 |         new URL(r.url()).pathname.endsWith('/answers') && r.request().method() === 'POST')\n  281 |       await next.click()\n  282 |       if (answer) expect((await answer).status()).toBe(200)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 82,
+                        "line": 279
+                      },
+                      "message": "TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"\n\n   at support\\report5Wf05.ts:279\n\n  277 |     const next = page.getByRole('button', { name: 'Next question', exact: true })\n  278 |     if (index < paper.questions.length - 1) {\n> 279 |       const answer = question.selectedOptionId === choice!.id ? undefined : page.waitForResponse(r =>\n      |                                                                                  ^\n  280 |         new URL(r.url()).pathname.endsWith('/answers') && r.request().method() === 'POST')\n  281 |       await next.click()\n  282 |       if (answer) expect((await answer).status()).toBe(200)\n    at answerPaper (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:279:82)\n    at openPendingPathway (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:344:51)\n    at approved (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:230:23)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:240:19\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:365:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:30:29.082Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-learning\\EVIDENCE-WF05-system-tests-093ad-n-and-pass-a-new-assessment\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-learning\\EVIDENCE-WF05-system-tests-093ad-n-and-pass-a-new-assessment\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-learning\\EVIDENCE-WF05-system-tests-093ad-n-and-pass-a-new-assessment\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 82,
+                    "line": 279
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-cba9e5501cd967539e66",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST09 Activate Skill settings and qualify through assessment and certificate",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 36144,
+                  "error": {
+                    "message": "TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"",
+                    "stack": "TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"\n    at answerPaper (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:279:82)\n    at openPendingPathway (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:344:51)\n    at approved (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:230:23)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:287:19\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:365:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 82,
+                      "line": 279
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:279\n\n  277 |     const gap = mode === 'gaps' && goals?.some(goal => goal.skillId === group?.requirement.skillId && goal.knowledgeLevel === group.requirement.knowledgeLevel)\n  278 |     const fail = gap || mandatory || (question.groupId === failedGroup?.id &&\n> 279 |       (mode === 'veto' || (mode === 'prerequisite' && ++inGroup >= failedGroup.requiredCorrectCount)))\n      |                                                                                  ^\n  280 |     const choice = question.options.find(option => fail ? option.id !== key : option.id === key)\n  281 |     expect(choice).toBeDefined()\n  282 |     const selected = page.getByRole('radio', { name: choice!.text, exact: true })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 82,
+                        "line": 279
+                      },
+                      "message": "TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"\n\n   at support\\report5Wf05.ts:279\n\n  277 |     const gap = mode === 'gaps' && goals?.some(goal => goal.skillId === group?.requirement.skillId && goal.knowledgeLevel === group.requirement.knowledgeLevel)\n  278 |     const fail = gap || mandatory || (question.groupId === failedGroup?.id &&\n> 279 |       (mode === 'veto' || (mode === 'prerequisite' && ++inGroup >= failedGroup.requiredCorrectCount)))\n      |                                                                                  ^\n  280 |     const choice = question.options.find(option => fail ? option.id !== key : option.id === key)\n  281 |     expect(choice).toBeDefined()\n  282 |     const selected = page.getByRole('radio', { name: choice!.text, exact: true })\n    at answerPaper (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:279:82)\n    at openPendingPathway (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:344:51)\n    at approved (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:230:23)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:287:19\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:365:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:31:06.437Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-learning\\EVIDENCE-WF05-system-tests-4d29c--assessment-and-certificate\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-learning\\EVIDENCE-WF05-system-tests-4d29c--assessment-and-certificate\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-learning\\EVIDENCE-WF05-system-tests-4d29c--assessment-and-certificate\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 82,
+                    "line": 279
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-c285e661ecbe4e29b641",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST10 Reject a wrong mandatory answer and replace rejected certificate evidence",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 37963,
+                  "error": {
+                    "message": "TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"",
+                    "stack": "TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"\n    at answerPaper (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:279:82)\n    at openPendingPathway (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:344:51)\n    at approved (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:230:23)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:304:19\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:365:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 82,
+                      "line": 279
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:279\n\n  277 |     const gap = mode === 'gaps' && goals?.some(goal => goal.skillId === group?.requirement.skillId && goal.knowledgeLevel === group.requirement.knowledgeLevel)\n  278 |     const fail = gap || mandatory || (question.groupId === failedGroup?.id &&\n> 279 |       (mode === 'veto' || (mode === 'prerequisite' && ++inGroup >= failedGroup.requiredCorrectCount)))\n      |                                                                                  ^\n  280 |     const choice = question.options.find(option => fail ? option.id !== key : option.id === key)\n  281 |     expect(choice).toBeDefined()\n  282 |     const selected = page.getByRole('radio', { name: choice!.text, exact: true })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 82,
+                        "line": 279
+                      },
+                      "message": "TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event \"response\"\n\n   at support\\report5Wf05.ts:279\n\n  277 |     const gap = mode === 'gaps' && goals?.some(goal => goal.skillId === group?.requirement.skillId && goal.knowledgeLevel === group.requirement.knowledgeLevel)\n  278 |     const fail = gap || mandatory || (question.groupId === failedGroup?.id &&\n> 279 |       (mode === 'veto' || (mode === 'prerequisite' && ++inGroup >= failedGroup.requiredCorrectCount)))\n      |                                                                                  ^\n  280 |     const choice = question.options.find(option => fail ? option.id !== key : option.id === key)\n  281 |     expect(choice).toBeDefined()\n  282 |     const selected = page.getByRole('radio', { name: choice!.text, exact: true })\n    at answerPaper (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:279:82)\n    at openPendingPathway (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:344:51)\n    at approved (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:230:23)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:304:19\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:365:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:31:44.412Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-learning\\EVIDENCE-WF05-system-tests-1d462-jected-certificate-evidence\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-learning\\EVIDENCE-WF05-system-tests-1d462-jected-certificate-evidence\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-learning\\EVIDENCE-WF05-system-tests-1d462-jected-certificate-evidence\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 82,
+                    "line": 279
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-e82ff264ddeafe2c038d",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T00:29:37.898Z",
+    "duration": 166344.598,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

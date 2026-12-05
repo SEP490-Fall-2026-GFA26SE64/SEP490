@@ -1,0 +1,163 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "playwright.report5-wf05.config.ts",
+      "-g",
+      "TC-WF05-ST08 "
+    ],
+    "configFile": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\playwright.report5-wf05.config.ts",
+    "rootDir": "D:/Study/capstone_project/project/SEP490/frontend/system-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Study/capstone_project/project/SEP490/frontend/test-results/report5-wf05/revision-2-veto",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/Study/capstone_project/project/SEP490/frontend/system-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/EVIDENCE-WF05-(system-tests|e2e|nfr-pathway-processing)\\.spec\\.ts/"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-veto\\results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "EVIDENCE-WF05-system-tests.spec.ts",
+      "file": "EVIDENCE-WF05-system-tests.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-WF05-ST08 Keep alternative progress separate and retain prior proof after veto",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 223319,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: 'Mark as completed', exact: true }).first()\nExpected: enabled\nReceived: disabled\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: 'Mark as completed', exact: true }).first() with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Mark as completed', exact: true }).first()\u001b[22m\n\u001b[2m    237 × locator resolved to <button disabled type=\"button\" class=\"inline-flex items-center justify-center rounded-md text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer bg-primary hover:bg-primary-hover shadow-xs h-10 px-4 py-2 gap-1.5 text-body-sm font-semibold\">…</button>\u001b[22m\n\u001b[2m        - unexpected value \"disabled\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: 'Mark as completed', exact: true }).first()\nExpected: enabled\nReceived: disabled\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: 'Mark as completed', exact: true }).first() with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Mark as completed', exact: true }).first()\u001b[22m\n\u001b[2m    237 × locator resolved to <button disabled type=\"button\" class=\"inline-flex items-center justify-center rounded-md text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer bg-primary hover:bg-primary-hover shadow-xs h-10 px-4 py-2 gap-1.5 text-body-sm font-semibold\">…</button>\u001b[22m\n\u001b[2m        - unexpected value \"disabled\"\u001b[22m\n\n    at learn (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:247:38)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:265:27\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:407:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 38,
+                      "line": 247
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:247\n\n  245 |       const video = page.locator('video').first()\n  246 |       if (await video.isVisible()) await video.evaluate(async (player: HTMLVideoElement) => { await player.play() })\n> 247 |       await expect(complete.first()).toBeEnabled({ timeout: 120_000 })\n      |                                      ^\n  248 |       await complete.first().click()\n  249 |       await expect(page.getByRole('button', { name: 'Lesson completed', exact: true })).toBeVisible()\n  250 |       const next = page.getByRole('button', { name: 'Next lesson', exact: true })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 38,
+                        "line": 247
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: 'Mark as completed', exact: true }).first()\nExpected: enabled\nReceived: disabled\nTimeout:  120000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: 'Mark as completed', exact: true }).first() with timeout 120000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Mark as completed', exact: true }).first()\u001b[22m\n\u001b[2m    237 × locator resolved to <button disabled type=\"button\" class=\"inline-flex items-center justify-center rounded-md text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer bg-primary hover:bg-primary-hover shadow-xs h-10 px-4 py-2 gap-1.5 text-body-sm font-semibold\">…</button>\u001b[22m\n\u001b[2m        - unexpected value \"disabled\"\u001b[22m\n\n\n   at support\\report5Wf05.ts:247\n\n  245 |       const video = page.locator('video').first()\n  246 |       if (await video.isVisible()) await video.evaluate(async (player: HTMLVideoElement) => { await player.play() })\n> 247 |       await expect(complete.first()).toBeEnabled({ timeout: 120_000 })\n      |                                      ^\n  248 |       await complete.first().click()\n  249 |       await expect(page.getByRole('button', { name: 'Lesson completed', exact: true })).toBeVisible()\n  250 |       const next = page.getByRole('button', { name: 'Next lesson', exact: true })\n    at learn (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:247:38)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:265:27\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:35:7\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:407:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-system-tests.spec.ts:33:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T01:06:30.844Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-veto\\EVIDENCE-WF05-system-tests-992d0-tain-prior-proof-after-veto\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-veto\\EVIDENCE-WF05-system-tests-992d0-tain-prior-proof-after-veto\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-veto\\EVIDENCE-WF05-system-tests-992d0-tain-prior-proof-after-veto\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 38,
+                    "line": 247
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-afcf7b2907457732bd8b",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T01:06:29.060Z",
+    "duration": 229143.471,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

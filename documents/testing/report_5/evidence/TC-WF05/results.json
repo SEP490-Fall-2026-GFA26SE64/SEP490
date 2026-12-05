@@ -78,7 +78,7 @@
                        "line":  0,
                        "specs":  [
                                      {
-                                         "title":  "Baseline feature evidence Ã¢â‚¬â€ F01Ã¢â‚¬â€œF03 and S01Ã¢â‚¬â€œS02, real local persistence",
+                                         "title":  "Baseline feature evidence ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â F01ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œF03 and S01ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œS02, real local persistence",
                                          "ok":  true,
                                          "tags":  [
 
@@ -184,7 +184,10 @@
                                     "status":  "Passed",
                                     "recordingSegments":  2,
                                     "realApi":  true,
-                                    "note":  "Repeated and concurrent creates return HTTP 202 with the same request ID; no duplicate is created."
+                                    "note":  "Repeated and concurrent creates return HTTP 202 with the same request ID; no duplicate is created.",
+                                    "stateChecks":  {
+                                                        "S04":  "Passed: real failed generation, explicit UI retry and retained failed/successful runs"
+                                                    }
                                 },
                                 {
                                     "slug":  "certificate-submission-and-review",
@@ -249,7 +252,7 @@
                          "timezone":  "Asia/Bangkok",
                          "featureCount":  7,
                          "newFeatures":  6,
-                         "e2e":  "Deferred by user; not executed",
+                         "e2e":  "Passed: TC-WF05-E01 recorded 2026-12-04; see wf05E2E",
                          "sources":  {
                                          "functionalCases":  "Report5_Test Report.xlsx",
                                          "stateCrossReferenceOnly":  "SWP490_R2_BM04_Review2_Commitment_1.docx"
@@ -327,18 +330,25 @@
                                                         ],
                                               "status":  "Passed",
                                               "video":  "videos/TC-WF05-pathway-generation-and-review.webm",
-                                              "durationSeconds":  177.48,
-                                              "bytes":  11798305,
-                                              "sha256":  "9189c36c15dd8ee60f12937d1d8a54abcda06630e8d06a1042ff5b496743733c",
+                                              "durationSeconds":  245.04,
+                                              "bytes":  16540607,
+                                              "sha256":  "e1036d2405b78c6c7b5192f9cf81dc70cd761404587206153aa54316fbd06d2e",
                                               "screenshots":  [
                                                                   "screenshots/TC-WF05-F07-pending.png",
                                                                   "screenshots/TC-WF05-F08-approved.png",
                                                                   "screenshots/TC-WF05-F08-rejected.png",
                                                                   "screenshots/TC-WF05-F08-review.png",
                                                                   "screenshots/TC-WF05-F09-concurrent-one-request.png",
-                                                                  "screenshots/TC-WF05-F09-current-idempotent.png"
+                                                                  "screenshots/TC-WF05-F09-current-idempotent.png",
+                                                                  "screenshots/TC-WF05-S04-01-failed-retryable.png",
+                                                                  "screenshots/TC-WF05-S04-02-retry-submitted.png",
+                                                                  "screenshots/TC-WF05-S04-03-retry-succeeded.png",
+                                                                  "screenshots/TC-WF05-S04-04-history-preserved.png"
                                                               ],
-                                              "mediaValidation":  "Decoded successfully; 1280x800"
+                                              "mediaValidation":  "Full updated video decoded successfully; 1280x800",
+                                              "stateCases":  [
+                                                                 "TC-WF05-S04"
+                                                             ]
                                           },
                                           {
                                               "slug":  "adaptive-learning",
@@ -978,22 +988,22 @@
                                                "S01":  "Passed: draft and activation/replacement",
                                                "S02":  "Passed: in-progress and submit/deadline finalization",
                                                "S03":  "Passed: target selection replacement and preserved evidence",
-                                               "S04":  "Partial: generation success and approval/rejection observed; failed-generation/retry not exercised",
+                                               "S04":  "Passed: generation success, assigned approval/rejection, and real FAILED_RETRYABLE -\u003e explicit Retry/PENDING -\u003e SUCCEEDED with retained run history (2026-12-04 supplement).",
                                                "S05":  "Passed: supplementation and fresh main retake",
                                                "S06":  "Passed: pending certificate rejected and replaced",
                                                "S07":  "Passed: certificate approval and requirement fulfillment"
                                            },
                          "limitations":  [
                                              "Functional-scenario evidence is not an exhaustive execution of every unit decision-table combination.",
-                                             "Some videos combine separately recorded actual executions and read-only saved-outcome verification segments.",
-                                             "S04 failed-generation/retry branch remains unverified."
+                                             "Some videos combine separately recorded actual executions and read-only saved-outcome verification segments."
                                          ],
                          "persistedPathwayRejection":  {
                                                            "requestId":  "4990ada0-e663-4a09-adf8-4f99b4cc86dd",
                                                            "createdAt":  "2026-12-03T09:33:13.855352+00:00",
                                                            "reason":  "WF05 evidence: return this separate plan for another target decision."
                                                        },
-                         "screenshotCount":  49
+                         "screenshotCount":  67,
+                         "totalVideoCount":  8
                      },
     "taskCleanup":  {
                         "temporaryScriptsAndIntermediateRunsRemoved":  true,
@@ -1002,5 +1012,1709 @@
                         "removedBytes":  3445298194,
                         "applicationTestHistoryPreserved":  true,
                         "checkedAt":  "2026-12-03T10:21:17.0694220Z"
-                    }
+                    },
+    "wf05E2E":  {
+                    "caseId":  "TC-WF05-E01",
+                    "startedAt":  "2026-12-04T10:07:00.463Z",
+                    "checkpoints":  [
+                                        {
+                                            "stage":  "target-selected",
+                                            "checkedAt":  "2026-12-04T10:07:39.240Z",
+                                            "selectionId":  "d82e486a-d07b-4f45-aeda-b55ba0df72d9"
+                                        },
+                                        {
+                                            "stage":  "baseline-finalized",
+                                            "checkedAt":  "2026-12-04T10:08:35.662Z",
+                                            "baselineId":  "ef4fdda4-dff4-48e0-bb7e-6406fef6c882",
+                                            "results":  [
+                                                            {
+                                                                "groupId":  "166a8d19-9949-4b88-84e5-153732070c0f",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-CORE01",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "4251fb17-4563-4fd1-925b-7993f6e4fbb0",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-CORE01",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "4ed0858c-0888-4f1e-8a7d-03bbdfa18bab",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-CORE02",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  0,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  false,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+                                                                                "CORRECT_COUNT_BELOW_RULE"
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "f7994888-0929-43d1-a29e-81c380015910",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-CORE02",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "200b7fd1-96b8-40c2-8154-f5131d5e5b73",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-CORE03",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "164bc610-0e0f-4e2c-9cf6-aa74a9d2f789",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-CORE03",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "40e28306-6e30-43a4-8300-82226222758f",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS03",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  0,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  false,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+                                                                                "CORRECT_COUNT_BELOW_RULE"
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "f70ec170-4cd7-4765-8800-d814bced5639",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS03",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "5e25d14a-985b-46c4-8ae6-2804da5a5f54",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS04",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "cbc952c6-0e86-4d41-ad12-1f3e1068667f",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS04",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "c544906a-ea62-4e5f-834c-458d5ed8fb5a",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS05",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "eefa7a5f-9e7d-4d69-af5a-837fb268232a",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS05",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "d23e7a0c-f033-461e-b40f-cc5a38c5c85b",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS06",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "39c67fe0-e8d9-488a-b80f-8837788cb9fa",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS06",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "5b69d187-c6e5-4266-9f99-673c90c3f939",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS07",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "2744df10-f370-4a4f-8bbb-bf44cdec24b6",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS07",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "c605e156-2588-428b-95d7-c8b3076b9cf7",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS08",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "4c70fa1b-f625-4011-81db-c26f1a6f4509",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS08",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "ea60859f-32a7-4e84-9588-192d5f37d973",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS12",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "8a46974f-b34e-4cbd-9587-77bc199c4bbf",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS12",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  0,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  false,
+                                                                "passed":  false,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+                                                                                "CORRECT_COUNT_BELOW_RULE"
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "0c4139f6-1917-4447-b006-b2e0dc02bbb8",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS13",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "fe4a9082-3005-4144-bd8c-084017403222",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS13",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "d500738a-e6ae-4dc6-930b-2e78e80a3946",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS14",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "3e5ff4ba-28fb-4b7a-9c20-7267938bd4d5",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS14",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "68b692b3-2b27-4527-a1d7-64d7a40aa401",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS15",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "54597007-2fbc-4971-bf94-57631f5a964d",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS15",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "161cc608-f77c-4053-9a6f-85c0a9c5e7b7",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS16",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "1764da13-8593-4548-91ea-ba9b43810166",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS16",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "TARGET",
+                                                                "correctCount":  1,
+                                                                "totalCount":  1,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            }
+                                                        ],
+                                            "gaps":  [
+                                                         {
+                                                             "skillId":  "MS-CORE02",
+                                                             "skillName":  "Manage source changes with version control",
+                                                             "knowledgeLevel":  "FOUNDATION",
+                                                             "skillVersion":  "0.12.1",
+                                                             "outcomeCodes":  [
+
+                                                                              ],
+                                                             "provision":  "MODULE_ONLY"
+                                                         },
+                                                         {
+                                                             "skillId":  "MS-FS12",
+                                                             "skillName":  "Validate application inputs",
+                                                             "knowledgeLevel":  "INTERMEDIATE",
+                                                             "skillVersion":  "0.12.1",
+                                                             "outcomeCodes":  [
+
+                                                                              ],
+                                                             "provision":  "CERTIFICATE_ONLY"
+                                                         },
+                                                         {
+                                                             "skillId":  "MS-FS03",
+                                                             "skillName":  "design application interfaces",
+                                                             "knowledgeLevel":  "FOUNDATION",
+                                                             "skillVersion":  "0.12.1",
+                                                             "outcomeCodes":  [
+
+                                                                              ],
+                                                             "provision":  "MODULE_ONLY"
+                                                         }
+                                                     ]
+                                        },
+                                        {
+                                            "stage":  "pathway-approved",
+                                            "checkedAt":  "2026-12-04T10:09:33.798Z",
+                                            "requestId":  "049b7249-6349-45eb-b97e-20672ed48245",
+                                            "steps":  [
+                                                          {
+                                                              "id":  "4c6ed43e-ffc4-3570-ab74-2853f7319059",
+                                                              "requirement":  {
+                                                                                  "skillId":  "MS-CORE02",
+                                                                                  "skillName":  "Manage source changes with version control",
+                                                                                  "knowledgeLevel":  "FOUNDATION",
+                                                                                  "skillVersion":  "0.12.1",
+                                                                                  "outcomeCodes":  [
+
+                                                                                                   ],
+                                                                                  "provision":  "MODULE_ONLY"
+                                                                              },
+                                                              "kind":  "REQUIRED",
+                                                              "state":  "NEEDS_SUPPLEMENTATION",
+                                                              "reason":  "LEARNING_OR_CERTIFICATE_REQUIRED",
+                                                              "fulfilledEvidenceId":  null,
+                                                              "options":  [
+                                                                              {
+                                                                                  "moduleId":  "MOD-CORE02-FOUNDATION-01",
+                                                                                  "moduleRevision":  1,
+                                                                                  "contentVersion":  "2.0",
+                                                                                  "title":  "Manage source changes with version control Ã¢â‚¬â€ Guided practice",
+                                                                                  "startedAt":  null,
+                                                                                  "completedAt":  null
+                                                                              }
+                                                                          ],
+                                                              "certificate":  null,
+                                                              "learningLocked":  false,
+                                                              "assessmentLocked":  false,
+                                                              "sourceBypassId":  null,
+                                                              "bypassOrigin":  null
+                                                          },
+                                                          {
+                                                              "id":  "bccb37ce-ee58-3630-a286-6c3b8de7609e",
+                                                              "requirement":  {
+                                                                                  "skillId":  "MS-FS12",
+                                                                                  "skillName":  "Validate application inputs",
+                                                                                  "knowledgeLevel":  "INTERMEDIATE",
+                                                                                  "skillVersion":  "0.12.1",
+                                                                                  "outcomeCodes":  [
+
+                                                                                                   ],
+                                                                                  "provision":  "CERTIFICATE_ONLY"
+                                                                              },
+                                                              "kind":  "REQUIRED",
+                                                              "state":  "NEEDS_SUPPLEMENTATION",
+                                                              "reason":  "LEARNING_OR_CERTIFICATE_REQUIRED",
+                                                              "fulfilledEvidenceId":  null,
+                                                              "options":  [
+
+                                                                          ],
+                                                              "certificate":  {
+                                                                                  "id":  "cert-dev-application-developer-input-validation-intermediate",
+                                                                                  "version":  "1",
+                                                                                  "name":  "Development sample Ã¢â‚¬â€ Application input validation",
+                                                                                  "referenceUrl":  "https://owasp.org/www-project-web-security-testing-guide/",
+                                                                                  "description":  "Development reference only; no employee achievement or human approval is claimed."
+                                                                              },
+                                                              "learningLocked":  false,
+                                                              "assessmentLocked":  false,
+                                                              "sourceBypassId":  null,
+                                                              "bypassOrigin":  null
+                                                          },
+                                                          {
+                                                              "id":  "3e423c36-732b-3d18-8ad1-db03e430b7f4",
+                                                              "requirement":  {
+                                                                                  "skillId":  "MS-FS03",
+                                                                                  "skillName":  "design application interfaces",
+                                                                                  "knowledgeLevel":  "FOUNDATION",
+                                                                                  "skillVersion":  "0.12.1",
+                                                                                  "outcomeCodes":  [
+
+                                                                                                   ],
+                                                                                  "provision":  "MODULE_ONLY"
+                                                                              },
+                                                              "kind":  "REQUIRED",
+                                                              "state":  "NEEDS_SUPPLEMENTATION",
+                                                              "reason":  "LEARNING_OR_CERTIFICATE_REQUIRED",
+                                                              "fulfilledEvidenceId":  null,
+                                                              "options":  [
+                                                                              {
+                                                                                  "moduleId":  "MOD-FS03-FOUNDATION-01",
+                                                                                  "moduleRevision":  1,
+                                                                                  "contentVersion":  "2.0",
+                                                                                  "title":  "design application interfaces Ã¢â‚¬â€ Guided practice",
+                                                                                  "startedAt":  null,
+                                                                                  "completedAt":  null
+                                                                              },
+                                                                              {
+                                                                                  "moduleId":  "MOD-FS03-FOUNDATION-02",
+                                                                                  "moduleRevision":  1,
+                                                                                  "contentVersion":  "2.0",
+                                                                                  "title":  "design application interfaces Ã¢â‚¬â€ Guided practice",
+                                                                                  "startedAt":  null,
+                                                                                  "completedAt":  null
+                                                                              }
+                                                                          ],
+                                                              "certificate":  null,
+                                                              "learningLocked":  false,
+                                                              "assessmentLocked":  false,
+                                                              "sourceBypassId":  null,
+                                                              "bypassOrigin":  null
+                                                          }
+                                                      ]
+                                        },
+                                        {
+                                            "stage":  "first-skill-fulfilled",
+                                            "checkedAt":  "2026-12-04T10:10:16.549Z",
+                                            "attemptId":  "77154c61-2bd2-4186-8544-4d6f9b40fc73",
+                                            "results":  [
+                                                            {
+                                                                "groupId":  "9fb429c8-7564-4cef-bd9f-10707a55b027",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-CORE02",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "MAIN",
+                                                                "correctCount":  3,
+                                                                "totalCount":  3,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            }
+                                                        ],
+                                            "module":  {
+                                                           "moduleId":  "MOD-CORE02-FOUNDATION-01",
+                                                           "moduleRevision":  1,
+                                                           "contentVersion":  "2.0",
+                                                           "title":  "Manage source changes with version control Ã¢â‚¬â€ Guided practice",
+                                                           "startedAt":  null,
+                                                           "completedAt":  null
+                                                       },
+                                            "learning":  [
+                                                             {
+                                                                 "lessonId":  "MOD-CORE02-FOUNDATION-01-text",
+                                                                 "positionSeconds":  0,
+                                                                 "watchedIntervals":  [
+
+                                                                                      ],
+                                                                 "reachedEnd":  true,
+                                                                 "completedAt":  "2026-12-04T10:09:48.687960Z",
+                                                                 "updatedAt":  "2026-12-04T10:09:48.670975Z",
+                                                                 "coverageUpdatedAt":  "2026-12-04T10:09:46.232197Z"
+                                                             }
+                                                         ]
+                                        },
+                                        {
+                                            "stage":  "prerequisite-added",
+                                            "checkedAt":  "2026-12-04T10:16:41.557Z",
+                                            "attemptId":  "1a1218f6-6e77-4305-9962-f36b87f300ad",
+                                            "finishedAt":  "2026-12-04T10:10:51.605843Z",
+                                            "results":  [
+                                                            {
+                                                                "groupId":  "0bffd54f-a6cc-4a8f-b065-b05581c2a35e",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS03",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "MAIN",
+                                                                "correctCount":  3,
+                                                                "totalCount":  3,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "3ae9fd34-0f34-4d43-9208-dde8ec7e96b1",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-CORE01",
+                                                                                    "knowledgeLevel":  "ADVANCED",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "PREREQUISITE",
+                                                                "correctCount":  1,
+                                                                "totalCount":  3,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  false,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+                                                                                "CORRECT_COUNT_BELOW_RULE"
+                                                                            ]
+                                                            }
+                                                        ],
+                                            "supplement":  {
+                                                               "id":  "2eb69494-4bdc-3c2c-9a4b-f5f655254cca",
+                                                               "requirement":  {
+                                                                                   "skillId":  "MS-CORE01",
+                                                                                   "skillName":  "Implement programs and scripts",
+                                                                                   "knowledgeLevel":  "ADVANCED",
+                                                                                   "skillVersion":  "0.12.1",
+                                                                                   "outcomeCodes":  [
+
+                                                                                                    ],
+                                                                                   "provision":  "MODULE_ONLY"
+                                                                               },
+                                                               "kind":  "REQUIRED",
+                                                               "state":  "NEEDS_SUPPLEMENTATION",
+                                                               "reason":  "LEARNING_OR_CERTIFICATE_REQUIRED",
+                                                               "fulfilledEvidenceId":  null,
+                                                               "options":  [
+                                                                               {
+                                                                                   "moduleId":  "MOD-CORE01-ADVANCED-01",
+                                                                                   "moduleRevision":  1,
+                                                                                   "contentVersion":  "2.0",
+                                                                                   "title":  "Implement programs and scripts Ã¢â‚¬â€ Guided practice",
+                                                                                   "startedAt":  null,
+                                                                                   "completedAt":  null
+                                                                               }
+                                                                           ],
+                                                               "certificate":  null,
+                                                               "learningLocked":  false,
+                                                               "assessmentLocked":  false,
+                                                               "sourceBypassId":  null,
+                                                               "bypassOrigin":  null
+                                                           },
+                                            "remainingCertificate":  "bccb37ce-ee58-3630-a286-6c3b8de7609e"
+                                        },
+                                        {
+                                            "stage":  "certificate-fulfilled",
+                                            "checkedAt":  "2026-12-04T10:20:11.721Z",
+                                            "submissionId":  "e78de13d-5371-47ac-b487-7627b6a988ad"
+                                        },
+                                        {
+                                            "stage":  "supplement-fulfilled",
+                                            "checkedAt":  "2026-12-04T10:21:02.942Z",
+                                            "attemptId":  "dd61b297-2210-4536-81e8-c359643dce73",
+                                            "results":  [
+                                                            {
+                                                                "groupId":  "a0a151d1-cd1f-45a0-b241-2bea4d5c0243",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-CORE01",
+                                                                                    "knowledgeLevel":  "ADVANCED",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "MAIN",
+                                                                "correctCount":  3,
+                                                                "totalCount":  3,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "e0f62285-23b0-4278-b490-99076b4937ab",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-CORE01",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "PREREQUISITE",
+                                                                "correctCount":  3,
+                                                                "totalCount":  3,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "5d0bee44-acc8-468c-b77f-0ecd50b93a21",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-CORE01",
+                                                                                    "knowledgeLevel":  "INTERMEDIATE",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "PREREQUISITE",
+                                                                "correctCount":  3,
+                                                                "totalCount":  3,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            }
+                                                        ]
+                                        },
+                                        {
+                                            "stage":  "pathway-completed",
+                                            "checkedAt":  "2026-12-04T10:21:37.764Z",
+                                            "attemptId":  "ae4cfd93-0d1a-4d13-8e64-f24d612f6232",
+                                            "results":  [
+                                                            {
+                                                                "groupId":  "abe6e7a3-2520-4b49-923a-04ec1c6a3a5d",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-FS03",
+                                                                                    "knowledgeLevel":  "FOUNDATION",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "MAIN",
+                                                                "correctCount":  3,
+                                                                "totalCount":  3,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            },
+                                                            {
+                                                                "groupId":  "e20b3dd4-1106-49da-8bd8-7cef835d8b82",
+                                                                "requirement":  {
+                                                                                    "skillId":  "MS-CORE01",
+                                                                                    "knowledgeLevel":  "ADVANCED",
+                                                                                    "outcomeCodes":  [
+
+                                                                                                     ]
+                                                                                },
+                                                                "role":  "PREREQUISITE",
+                                                                "correctCount":  3,
+                                                                "totalCount":  3,
+                                                                "mandatorySatisfied":  true,
+                                                                "passed":  true,
+                                                                "vetoTriggered":  false,
+                                                                "reasons":  [
+
+                                                                            ]
+                                                            }
+                                                        ],
+                                            "pathway":  {
+                                                            "requestId":  "049b7249-6349-45eb-b97e-20672ed48245",
+                                                            "selectionId":  "d82e486a-d07b-4f45-aeda-b55ba0df72d9",
+                                                            "selectionRevision":  1,
+                                                            "roleId":  "ROLE-F72E5464F9B3",
+                                                            "roleName":  "Application Developer",
+                                                            "levelId":  "LV-F72E5464F9B3-M",
+                                                            "levelName":  "Middle",
+                                                            "generationStatus":  "SUCCEEDED",
+                                                            "reviewStatus":  "APPROVED",
+                                                            "reasonCode":  null,
+                                                            "revision":  8,
+                                                            "contentHash":  "27e9c4eeffea47cc0ef72f4a4b8eb1bc8a47429f126aba1676a4ca7f6b64b9a9",
+                                                            "archived":  false,
+                                                            "targetReleased":  true,
+                                                            "steps":  [
+                                                                          {
+                                                                              "id":  "4c6ed43e-ffc4-3570-ab74-2853f7319059",
+                                                                              "requirement":  {
+                                                                                                  "skillId":  "MS-CORE02",
+                                                                                                  "skillName":  "Manage source changes with version control",
+                                                                                                  "knowledgeLevel":  "FOUNDATION",
+                                                                                                  "skillVersion":  "0.12.1",
+                                                                                                  "outcomeCodes":  [
+
+                                                                                                                   ],
+                                                                                                  "provision":  "MODULE_ONLY"
+                                                                                              },
+                                                                              "kind":  "REQUIRED",
+                                                                              "state":  "FULFILLED",
+                                                                              "reason":  "OFFICIAL_EVIDENCE_ACCEPTED",
+                                                                              "fulfilledEvidenceId":  "2ca39c0e-86f3-4dd8-a825-5f6576c0a281",
+                                                                              "options":  [
+                                                                                              {
+                                                                                                  "moduleId":  "MOD-CORE02-FOUNDATION-01",
+                                                                                                  "moduleRevision":  1,
+                                                                                                  "contentVersion":  "2.0",
+                                                                                                  "title":  "Manage source changes with version control Ã¢â‚¬â€ Guided practice",
+                                                                                                  "startedAt":  "2026-12-04T10:09:44.610496Z",
+                                                                                                  "completedAt":  "2026-12-04T10:09:48.687960Z"
+                                                                                              }
+                                                                                          ],
+                                                                              "certificate":  null,
+                                                                              "learningLocked":  false,
+                                                                              "assessmentLocked":  false,
+                                                                              "sourceBypassId":  null,
+                                                                              "bypassOrigin":  null
+                                                                          },
+                                                                          {
+                                                                              "id":  "bccb37ce-ee58-3630-a286-6c3b8de7609e",
+                                                                              "requirement":  {
+                                                                                                  "skillId":  "MS-FS12",
+                                                                                                  "skillName":  "Validate application inputs",
+                                                                                                  "knowledgeLevel":  "INTERMEDIATE",
+                                                                                                  "skillVersion":  "0.12.1",
+                                                                                                  "outcomeCodes":  [
+
+                                                                                                                   ],
+                                                                                                  "provision":  "CERTIFICATE_ONLY"
+                                                                                              },
+                                                                              "kind":  "REQUIRED",
+                                                                              "state":  "FULFILLED",
+                                                                              "reason":  "OFFICIAL_EVIDENCE_ACCEPTED",
+                                                                              "fulfilledEvidenceId":  "529723b7-b380-4998-803a-a5505064e3f3",
+                                                                              "options":  [
+
+                                                                                          ],
+                                                                              "certificate":  {
+                                                                                                  "id":  "cert-dev-application-developer-input-validation-intermediate",
+                                                                                                  "version":  "1",
+                                                                                                  "name":  "Development sample Ã¢â‚¬â€ Application input validation",
+                                                                                                  "referenceUrl":  "https://owasp.org/www-project-web-security-testing-guide/",
+                                                                                                  "description":  "Development reference only; no employee achievement or human approval is claimed."
+                                                                                              },
+                                                                              "learningLocked":  false,
+                                                                              "assessmentLocked":  false,
+                                                                              "sourceBypassId":  null,
+                                                                              "bypassOrigin":  null
+                                                                          },
+                                                                          {
+                                                                              "id":  "3e423c36-732b-3d18-8ad1-db03e430b7f4",
+                                                                              "requirement":  {
+                                                                                                  "skillId":  "MS-FS03",
+                                                                                                  "skillName":  "design application interfaces",
+                                                                                                  "knowledgeLevel":  "FOUNDATION",
+                                                                                                  "skillVersion":  "0.12.1",
+                                                                                                  "outcomeCodes":  [
+
+                                                                                                                   ],
+                                                                                                  "provision":  "MODULE_ONLY"
+                                                                                              },
+                                                                              "kind":  "REQUIRED",
+                                                                              "state":  "FULFILLED",
+                                                                              "reason":  "OFFICIAL_EVIDENCE_ACCEPTED",
+                                                                              "fulfilledEvidenceId":  "605c7a49-82b3-4b87-9927-ee0bfa6d7ea9",
+                                                                              "options":  [
+                                                                                              {
+                                                                                                  "moduleId":  "MOD-FS03-FOUNDATION-01",
+                                                                                                  "moduleRevision":  1,
+                                                                                                  "contentVersion":  "2.0",
+                                                                                                  "title":  "design application interfaces Ã¢â‚¬â€ Guided practice",
+                                                                                                  "startedAt":  "2026-12-04T10:10:24.223691Z",
+                                                                                                  "completedAt":  "2026-12-04T10:10:28.555242Z"
+                                                                                              },
+                                                                                              {
+                                                                                                  "moduleId":  "MOD-FS03-FOUNDATION-02",
+                                                                                                  "moduleRevision":  1,
+                                                                                                  "contentVersion":  "2.0",
+                                                                                                  "title":  "design application interfaces Ã¢â‚¬â€ Guided practice",
+                                                                                                  "startedAt":  null,
+                                                                                                  "completedAt":  null
+                                                                                              }
+                                                                                          ],
+                                                                              "certificate":  null,
+                                                                              "learningLocked":  false,
+                                                                              "assessmentLocked":  false,
+                                                                              "sourceBypassId":  null,
+                                                                              "bypassOrigin":  null
+                                                                          },
+                                                                          {
+                                                                              "id":  "2eb69494-4bdc-3c2c-9a4b-f5f655254cca",
+                                                                              "requirement":  {
+                                                                                                  "skillId":  "MS-CORE01",
+                                                                                                  "skillName":  "Implement programs and scripts",
+                                                                                                  "knowledgeLevel":  "ADVANCED",
+                                                                                                  "skillVersion":  "0.12.1",
+                                                                                                  "outcomeCodes":  [
+
+                                                                                                                   ],
+                                                                                                  "provision":  "MODULE_ONLY"
+                                                                                              },
+                                                                              "kind":  "REQUIRED",
+                                                                              "state":  "FULFILLED",
+                                                                              "reason":  "OFFICIAL_EVIDENCE_ACCEPTED",
+                                                                              "fulfilledEvidenceId":  "035ad2f8-e4af-40ad-a859-e19f99536e50",
+                                                                              "options":  [
+                                                                                              {
+                                                                                                  "moduleId":  "MOD-CORE01-ADVANCED-01",
+                                                                                                  "moduleRevision":  1,
+                                                                                                  "contentVersion":  "2.0",
+                                                                                                  "title":  "Implement programs and scripts Ã¢â‚¬â€ Guided practice",
+                                                                                                  "startedAt":  "2026-12-04T10:20:22.225269Z",
+                                                                                                  "completedAt":  "2026-12-04T10:20:26.662580Z"
+                                                                                              }
+                                                                                          ],
+                                                                              "certificate":  null,
+                                                                              "learningLocked":  false,
+                                                                              "assessmentLocked":  false,
+                                                                              "sourceBypassId":  null,
+                                                                              "bypassOrigin":  null
+                                                                          }
+                                                                      ],
+                                                            "dependencies":  [
+                                                                                 {
+                                                                                     "prerequisiteStepId":  "2eb69494-4bdc-3c2c-9a4b-f5f655254cca",
+                                                                                     "dependentStepId":  "3e423c36-732b-3d18-8ad1-db03e430b7f4",
+                                                                                     "attemptId":  "1a1218f6-6e77-4305-9962-f36b87f300ad",
+                                                                                     "groupId":  "3ae9fd34-0f34-4d43-9208-dde8ec7e96b1"
+                                                                                 }
+                                                                             ],
+                                                            "timing":  {
+                                                                           "state":  "COMPLETED",
+                                                                           "durationMonths":  4,
+                                                                           "startedAt":  "2026-12-04T10:09:21.717405Z",
+                                                                           "deadlineAt":  "2027-04-04T10:09:21.717405Z",
+                                                                           "completedAt":  "2026-12-04T10:21:35.499273Z",
+                                                                           "onTime":  true,
+                                                                           "observedAt":  "2026-12-04T10:21:35.864948Z"
+                                                                       }
+                                                        }
+                                        }
+                                    ],
+                    "realApi":  true,
+                    "requestMocks":  false,
+                    "outcomeSeeding":  false,
+                    "officialEvidenceBefore":  [
+
+                                               ],
+                    "historicalBaselineIds":  [
+
+                                              ],
+                    "status":  "Passed",
+                    "requestId":  "049b7249-6349-45eb-b97e-20672ed48245",
+                    "recordingSegments":  4,
+                    "resumeNote":  "Same learner and same pathway throughout. Recording resumes at the real Pending certificate; earlier successful actions and saved assessment results are retained.",
+                    "certificateSubmittedAt":  "2026-12-04T10:17:06.356966Z",
+                    "finishedAt":  "2026-12-04T10:22:34.127Z",
+                    "officialEvidenceAfter":  [
+                                                  {
+                                                      "kind":  "EVIDENCE",
+                                                      "id":  "605c7a49-82b3-4b87-9927-ee0bfa6d7ea9",
+                                                      "skillId":  "MS-FS03",
+                                                      "skillName":  "design application interfaces",
+                                                      "knowledgeLevel":  "FOUNDATION",
+                                                      "skillVersion":  "0.12.1",
+                                                      "outcomeCodes":  [
+
+                                                                       ],
+                                                      "observedAt":  "2026-12-04T10:21:35.499273Z",
+                                                      "purpose":  null,
+                                                      "attemptId":  "ae4cfd93-0d1a-4d13-8e64-f24d612f6232",
+                                                      "correctCount":  null,
+                                                      "totalCount":  null,
+                                                      "passed":  null,
+                                                      "mandatorySatisfied":  null,
+                                                      "vetoTriggered":  null,
+                                                      "reasons":  [
+
+                                                                  ],
+                                                      "sourceKind":  "MODULE_ASSESSMENT",
+                                                      "sourceId":  "ae4cfd93-0d1a-4d13-8e64-f24d612f6232",
+                                                      "reviewState":  null
+                                                  },
+                                                  {
+                                                      "kind":  "EVIDENCE",
+                                                      "id":  "035ad2f8-e4af-40ad-a859-e19f99536e50",
+                                                      "skillId":  "MS-CORE01",
+                                                      "skillName":  "Implement programs and scripts",
+                                                      "knowledgeLevel":  "ADVANCED",
+                                                      "skillVersion":  "0.12.1",
+                                                      "outcomeCodes":  [
+
+                                                                       ],
+                                                      "observedAt":  "2026-12-04T10:21:00.226309Z",
+                                                      "purpose":  null,
+                                                      "attemptId":  "dd61b297-2210-4536-81e8-c359643dce73",
+                                                      "correctCount":  null,
+                                                      "totalCount":  null,
+                                                      "passed":  null,
+                                                      "mandatorySatisfied":  null,
+                                                      "vetoTriggered":  null,
+                                                      "reasons":  [
+
+                                                                  ],
+                                                      "sourceKind":  "MODULE_ASSESSMENT",
+                                                      "sourceId":  "dd61b297-2210-4536-81e8-c359643dce73",
+                                                      "reviewState":  null
+                                                  },
+                                                  {
+                                                      "kind":  "EVIDENCE",
+                                                      "id":  "529723b7-b380-4998-803a-a5505064e3f3",
+                                                      "skillId":  "MS-FS12",
+                                                      "skillName":  "Validate application inputs",
+                                                      "knowledgeLevel":  "INTERMEDIATE",
+                                                      "skillVersion":  "0.12.1",
+                                                      "outcomeCodes":  [
+
+                                                                       ],
+                                                      "observedAt":  "2026-12-04T10:19:56.559906Z",
+                                                      "purpose":  null,
+                                                      "attemptId":  null,
+                                                      "correctCount":  null,
+                                                      "totalCount":  null,
+                                                      "passed":  null,
+                                                      "mandatorySatisfied":  null,
+                                                      "vetoTriggered":  null,
+                                                      "reasons":  [
+
+                                                                  ],
+                                                      "sourceKind":  "CERTIFICATE",
+                                                      "sourceId":  "e78de13d-5371-47ac-b487-7627b6a988ad",
+                                                      "reviewState":  null
+                                                  },
+                                                  {
+                                                      "kind":  "EVIDENCE",
+                                                      "id":  "2ca39c0e-86f3-4dd8-a825-5f6576c0a281",
+                                                      "skillId":  "MS-CORE02",
+                                                      "skillName":  "Manage source changes with version control",
+                                                      "knowledgeLevel":  "FOUNDATION",
+                                                      "skillVersion":  "0.12.1",
+                                                      "outcomeCodes":  [
+
+                                                                       ],
+                                                      "observedAt":  "2026-12-04T10:10:14.480332Z",
+                                                      "purpose":  null,
+                                                      "attemptId":  "77154c61-2bd2-4186-8544-4d6f9b40fc73",
+                                                      "correctCount":  null,
+                                                      "totalCount":  null,
+                                                      "passed":  null,
+                                                      "mandatorySatisfied":  null,
+                                                      "vetoTriggered":  null,
+                                                      "reasons":  [
+
+                                                                  ],
+                                                      "sourceKind":  "MODULE_ASSESSMENT",
+                                                      "sourceId":  "77154c61-2bd2-4186-8544-4d6f9b40fc73",
+                                                      "reviewState":  null
+                                                  }
+                                              ],
+                    "completedPathway":  {
+                                             "requestId":  "049b7249-6349-45eb-b97e-20672ed48245",
+                                             "selectionId":  "d82e486a-d07b-4f45-aeda-b55ba0df72d9",
+                                             "selectionRevision":  1,
+                                             "roleId":  "ROLE-F72E5464F9B3",
+                                             "roleName":  "Application Developer",
+                                             "levelId":  "LV-F72E5464F9B3-M",
+                                             "levelName":  "Middle",
+                                             "generationStatus":  "SUCCEEDED",
+                                             "reviewStatus":  "APPROVED",
+                                             "reasonCode":  null,
+                                             "revision":  8,
+                                             "contentHash":  "27e9c4eeffea47cc0ef72f4a4b8eb1bc8a47429f126aba1676a4ca7f6b64b9a9",
+                                             "archived":  false,
+                                             "targetReleased":  true,
+                                             "steps":  [
+                                                           {
+                                                               "id":  "4c6ed43e-ffc4-3570-ab74-2853f7319059",
+                                                               "requirement":  {
+                                                                                   "skillId":  "MS-CORE02",
+                                                                                   "skillName":  "Manage source changes with version control",
+                                                                                   "knowledgeLevel":  "FOUNDATION",
+                                                                                   "skillVersion":  "0.12.1",
+                                                                                   "outcomeCodes":  [
+
+                                                                                                    ],
+                                                                                   "provision":  "MODULE_ONLY"
+                                                                               },
+                                                               "kind":  "REQUIRED",
+                                                               "state":  "FULFILLED",
+                                                               "reason":  "OFFICIAL_EVIDENCE_ACCEPTED",
+                                                               "fulfilledEvidenceId":  "2ca39c0e-86f3-4dd8-a825-5f6576c0a281",
+                                                               "options":  [
+                                                                               {
+                                                                                   "moduleId":  "MOD-CORE02-FOUNDATION-01",
+                                                                                   "moduleRevision":  1,
+                                                                                   "contentVersion":  "2.0",
+                                                                                   "title":  "Manage source changes with version control Ã¢â‚¬â€ Guided practice",
+                                                                                   "startedAt":  "2026-12-04T10:09:44.610496Z",
+                                                                                   "completedAt":  "2026-12-04T10:09:48.687960Z"
+                                                                               }
+                                                                           ],
+                                                               "certificate":  null,
+                                                               "learningLocked":  false,
+                                                               "assessmentLocked":  false,
+                                                               "sourceBypassId":  null,
+                                                               "bypassOrigin":  null
+                                                           },
+                                                           {
+                                                               "id":  "bccb37ce-ee58-3630-a286-6c3b8de7609e",
+                                                               "requirement":  {
+                                                                                   "skillId":  "MS-FS12",
+                                                                                   "skillName":  "Validate application inputs",
+                                                                                   "knowledgeLevel":  "INTERMEDIATE",
+                                                                                   "skillVersion":  "0.12.1",
+                                                                                   "outcomeCodes":  [
+
+                                                                                                    ],
+                                                                                   "provision":  "CERTIFICATE_ONLY"
+                                                                               },
+                                                               "kind":  "REQUIRED",
+                                                               "state":  "FULFILLED",
+                                                               "reason":  "OFFICIAL_EVIDENCE_ACCEPTED",
+                                                               "fulfilledEvidenceId":  "529723b7-b380-4998-803a-a5505064e3f3",
+                                                               "options":  [
+
+                                                                           ],
+                                                               "certificate":  {
+                                                                                   "id":  "cert-dev-application-developer-input-validation-intermediate",
+                                                                                   "version":  "1",
+                                                                                   "name":  "Development sample Ã¢â‚¬â€ Application input validation",
+                                                                                   "referenceUrl":  "https://owasp.org/www-project-web-security-testing-guide/",
+                                                                                   "description":  "Development reference only; no employee achievement or human approval is claimed."
+                                                                               },
+                                                               "learningLocked":  false,
+                                                               "assessmentLocked":  false,
+                                                               "sourceBypassId":  null,
+                                                               "bypassOrigin":  null
+                                                           },
+                                                           {
+                                                               "id":  "3e423c36-732b-3d18-8ad1-db03e430b7f4",
+                                                               "requirement":  {
+                                                                                   "skillId":  "MS-FS03",
+                                                                                   "skillName":  "design application interfaces",
+                                                                                   "knowledgeLevel":  "FOUNDATION",
+                                                                                   "skillVersion":  "0.12.1",
+                                                                                   "outcomeCodes":  [
+
+                                                                                                    ],
+                                                                                   "provision":  "MODULE_ONLY"
+                                                                               },
+                                                               "kind":  "REQUIRED",
+                                                               "state":  "FULFILLED",
+                                                               "reason":  "OFFICIAL_EVIDENCE_ACCEPTED",
+                                                               "fulfilledEvidenceId":  "605c7a49-82b3-4b87-9927-ee0bfa6d7ea9",
+                                                               "options":  [
+                                                                               {
+                                                                                   "moduleId":  "MOD-FS03-FOUNDATION-01",
+                                                                                   "moduleRevision":  1,
+                                                                                   "contentVersion":  "2.0",
+                                                                                   "title":  "design application interfaces Ã¢â‚¬â€ Guided practice",
+                                                                                   "startedAt":  "2026-12-04T10:10:24.223691Z",
+                                                                                   "completedAt":  "2026-12-04T10:10:28.555242Z"
+                                                                               },
+                                                                               {
+                                                                                   "moduleId":  "MOD-FS03-FOUNDATION-02",
+                                                                                   "moduleRevision":  1,
+                                                                                   "contentVersion":  "2.0",
+                                                                                   "title":  "design application interfaces Ã¢â‚¬â€ Guided practice",
+                                                                                   "startedAt":  null,
+                                                                                   "completedAt":  null
+                                                                               }
+                                                                           ],
+                                                               "certificate":  null,
+                                                               "learningLocked":  false,
+                                                               "assessmentLocked":  false,
+                                                               "sourceBypassId":  null,
+                                                               "bypassOrigin":  null
+                                                           },
+                                                           {
+                                                               "id":  "2eb69494-4bdc-3c2c-9a4b-f5f655254cca",
+                                                               "requirement":  {
+                                                                                   "skillId":  "MS-CORE01",
+                                                                                   "skillName":  "Implement programs and scripts",
+                                                                                   "knowledgeLevel":  "ADVANCED",
+                                                                                   "skillVersion":  "0.12.1",
+                                                                                   "outcomeCodes":  [
+
+                                                                                                    ],
+                                                                                   "provision":  "MODULE_ONLY"
+                                                                               },
+                                                               "kind":  "REQUIRED",
+                                                               "state":  "FULFILLED",
+                                                               "reason":  "OFFICIAL_EVIDENCE_ACCEPTED",
+                                                               "fulfilledEvidenceId":  "035ad2f8-e4af-40ad-a859-e19f99536e50",
+                                                               "options":  [
+                                                                               {
+                                                                                   "moduleId":  "MOD-CORE01-ADVANCED-01",
+                                                                                   "moduleRevision":  1,
+                                                                                   "contentVersion":  "2.0",
+                                                                                   "title":  "Implement programs and scripts Ã¢â‚¬â€ Guided practice",
+                                                                                   "startedAt":  "2026-12-04T10:20:22.225269Z",
+                                                                                   "completedAt":  "2026-12-04T10:20:26.662580Z"
+                                                                               }
+                                                                           ],
+                                                               "certificate":  null,
+                                                               "learningLocked":  false,
+                                                               "assessmentLocked":  false,
+                                                               "sourceBypassId":  null,
+                                                               "bypassOrigin":  null
+                                                           }
+                                                       ],
+                                             "dependencies":  [
+                                                                  {
+                                                                      "prerequisiteStepId":  "2eb69494-4bdc-3c2c-9a4b-f5f655254cca",
+                                                                      "dependentStepId":  "3e423c36-732b-3d18-8ad1-db03e430b7f4",
+                                                                      "attemptId":  "1a1218f6-6e77-4305-9962-f36b87f300ad",
+                                                                      "groupId":  "3ae9fd34-0f34-4d43-9208-dde8ec7e96b1"
+                                                                  }
+                                                              ],
+                                             "timing":  {
+                                                            "state":  "COMPLETED",
+                                                            "durationMonths":  4,
+                                                            "startedAt":  "2026-12-04T10:09:21.717405Z",
+                                                            "deadlineAt":  "2027-04-04T10:09:21.717405Z",
+                                                            "completedAt":  "2026-12-04T10:21:35.499273Z",
+                                                            "onTime":  true,
+                                                            "observedAt":  "2026-12-04T10:21:35.864948Z"
+                                                        }
+                                         },
+                    "visualVerification":  {
+                                               "checkedAt":  "2026-12-04T10:25:21.728Z",
+                                               "overviewFinishedLoading":  true,
+                                               "completedPathway":  true,
+                                               "historyTable":  true,
+                                               "oldResultUnchanged":  true
+                                           },
+                    "video":  "videos/TC-WF05-e2e.webm",
+                    "screenshots":  [
+                                        "screenshots/TC-WF05-E01-01-baseline-gaps.png",
+                                        "screenshots/TC-WF05-E01-02-awaiting-review.png",
+                                        "screenshots/TC-WF05-E01-03-approved.png",
+                                        "screenshots/TC-WF05-E01-04-first-learning.png",
+                                        "screenshots/TC-WF05-E01-05-first-skill-passed.png",
+                                        "screenshots/TC-WF05-E01-06-prerequisite-gap.png",
+                                        "screenshots/TC-WF05-E01-07-certificate-pending.png",
+                                        "screenshots/TC-WF05-E01-08-certificate-approved.png",
+                                        "screenshots/TC-WF05-E01-09-supplement-fulfilled.png",
+                                        "screenshots/TC-WF05-E01-10-fresh-main-passed.png",
+                                        "screenshots/TC-WF05-E01-11-pathway-completed.png",
+                                        "screenshots/TC-WF05-E01-12-overview.png",
+                                        "screenshots/TC-WF05-E01-13-history.png",
+                                        "screenshots/TC-WF05-E01-14-original-result-retained.png"
+                                    ],
+                    "assembly":  {
+                                     "headThrough":  "Target selection, Baseline, Expert approval, first Skill fulfillment and the second assessment result",
+                                     "continuationFrom":  "Saved prerequisite failure, certificate approval, supplementation, full retake and Completed/history verification",
+                                     "sameLearner":  true,
+                                     "samePathway":  true,
+                                     "trimmedAutomationWait":  true,
+                                     "fullVideoDecodedSuccessfully":  true
+                                 },
+                    "controlledCertificateAttachment":  true,
+                    "persistenceValidation":  {
+                                                  "checkedAt":  "2026-12-04T10:26:01.108Z",
+                                                  "baselineIdRetained":  "ef4fdda4-dff4-48e0-bb7e-6406fef6c882",
+                                                  "originalPartlyFailingResultUnchanged":  true,
+                                                  "uniqueOfficialEvidenceSources":  [
+                                                                                        "77154c61-2bd2-4186-8544-4d6f9b40fc73",
+                                                                                        "dd61b297-2210-4536-81e8-c359643dce73",
+                                                                                        "ae4cfd93-0d1a-4d13-8e64-f24d612f6232",
+                                                                                        "e78de13d-5371-47ac-b487-7627b6a988ad"
+                                                                                    ],
+                                                  "requirementStates":  [
+                                                                            {
+                                                                                "skillId":  "MS-CORE02",
+                                                                                "knowledgeLevel":  "FOUNDATION",
+                                                                                "state":  "FULFILLED"
+                                                                            },
+                                                                            {
+                                                                                "skillId":  "MS-FS12",
+                                                                                "knowledgeLevel":  "INTERMEDIATE",
+                                                                                "state":  "FULFILLED"
+                                                                            },
+                                                                            {
+                                                                                "skillId":  "MS-FS03",
+                                                                                "knowledgeLevel":  "FOUNDATION",
+                                                                                "state":  "FULFILLED"
+                                                                            },
+                                                                            {
+                                                                                "skillId":  "MS-CORE01",
+                                                                                "knowledgeLevel":  "ADVANCED",
+                                                                                "state":  "FULFILLED"
+                                                                            }
+                                                                        ],
+                                                  "completedAt":  "2026-12-04T10:21:35.499273Z",
+                                                  "completedHistoryRetained":  true
+                                              },
+                    "learnerFixture":  {
+                                           "accountId":  "e7098a78-483b-45dd-9b79-566beaccd9f8",
+                                           "displayName":  "WF05 E2E Learner 20261204",
+                                           "preparedIdentityAndMembershipOnly":  true,
+                                           "learnerResultsSeeded":  false,
+                                           "existingAccountsAndHistoricalRecordsPreserved":  true
+                                       },
+                    "mediaValidation":  {
+                                            "checkedAt":  "2026-12-04T10:26:01.395Z",
+                                            "durationSeconds":  480.24,
+                                            "bytes":  37435204,
+                                            "sha256":  "a148e1e2c09c41afa4cc40bb25e9437b2c02e292394ba78e2b064448e22fa7cf",
+                                            "width":  1280,
+                                            "height":  800,
+                                            "fullVideoDecodedSuccessfully":  true,
+                                            "decodedFrames":  [
+                                                                  "start",
+                                                                  "middle",
+                                                                  "end"
+                                                              ],
+                                            "previousSevenVideosUnchanged":  true
+                                        },
+                    "testDataNotes":  [
+                                          "Certificate gap was diagnosed by Baseline; the second Skill Assessment added the CORE01 Advanced learning requirement.",
+                                          "Controlled PNG development evidence was approved by the actual assigned Expert; no real qualification is claimed.",
+                                          "The previous Alex Chen test setup remains preserved; its historical negative assessment correctly blocked a retake, so the completed E2E uses a fresh learner fixture."
+                                      ]
+                },
+    "e2eTaskCleanup":  {
+                           "checkedAt":  "2026-12-04T10:27:15.8352388Z",
+                           "temporaryScriptsRemoved":  true,
+                           "rawAndInterruptedRecordingsRemoved":  true,
+                           "portableMediaToolsAndDownloadsRemoved":  true,
+                           "temporaryBriefRemoved":  true,
+                           "removedBytes":  534546959,
+                           "applicationTestHistoryPreserved":  true,
+                           "previousSevenVideoHashesUnchanged":  true
+                       },
+    "wf05S04Retry":  {
+                         "caseId":  "TC-WF05-S04",
+                         "status":  "Passed",
+                         "startedAt":  "2026-12-04T11:11:44.818Z",
+                         "learnerId":  "c6dd295a-e796-451a-b1e1-3c1b8bba4ccc",
+                         "organizationId":  "e0000000-0000-0000-0000-000000000001",
+                         "fixtureIdentityAndMembershipOnly":  true,
+                         "baselineId":  "1b52f990-b775-4851-8a85-5e59885857af",
+                         "applicationCodeModified":  false,
+                         "stateRowsManuallyEdited":  false,
+                         "faultMethod":  "Cancel only the generation-finalization PostgreSQL statement blocked by the test learner actor advisory lock; temporary locks make the real FAILED_RETRYABLE state observable before explicit UI Retry.",
+                         "observed":  [
+                                          {
+                                              "stage":  "PENDING",
+                                              "checkedAt":  "2026-12-04T11:12:03.480Z",
+                                              "response":  {
+                                                               "status":  202,
+                                                               "body":  {
+                                                                            "requestId":  "ca124d7c-43d4-4278-a844-6747de51f9bb",
+                                                                            "selectionId":  "104c79f2-866b-45c8-b088-d3e9772bd69b",
+                                                                            "selectionRevision":  1,
+                                                                            "planningInputHash":  "6648d42b104b2de646a5f549130ec2b49992bcb5cdd4bd6363fb391064b3fd34",
+                                                                            "displayState":  "PENDING"
+                                                                        }
+                                                           }
+                                          },
+                                          {
+                                              "stage":  "GENERATING",
+                                              "checkedAt":  "2026-12-04T11:12:03.868Z",
+                                              "generationStatus":  "GENERATING"
+                                          },
+                                          {
+                                              "stage":  "FAILED_RETRYABLE",
+                                              "checkedAt":  "2026-12-04T11:12:13.800Z",
+                                              "view":  {
+                                                           "requestId":  "ca124d7c-43d4-4278-a844-6747de51f9bb",
+                                                           "selectionId":  "104c79f2-866b-45c8-b088-d3e9772bd69b",
+                                                           "selectionRevision":  1,
+                                                           "roleId":  "ROLE-F72E5464F9B3",
+                                                           "roleName":  "Application Developer",
+                                                           "levelId":  "LV-F72E5464F9B3-J",
+                                                           "levelName":  "Junior",
+                                                           "generationStatus":  "FAILED_RETRYABLE",
+                                                           "reviewStatus":  "NONE",
+                                                           "reasonCode":  "GENERATION_COMMIT_RETRY_REQUIRED",
+                                                           "revision":  null,
+                                                           "contentHash":  null,
+                                                           "archived":  false,
+                                                           "targetReleased":  false,
+                                                           "steps":  [
+
+                                                                     ],
+                                                           "dependencies":  [
+
+                                                                            ],
+                                                           "timing":  {
+                                                                          "state":  "NOT_STARTED",
+                                                                          "durationMonths":  null,
+                                                                          "startedAt":  null,
+                                                                          "deadlineAt":  null,
+                                                                          "completedAt":  null,
+                                                                          "onTime":  null,
+                                                                          "observedAt":  "2026-12-04T11:12:13.781267Z"
+                                                                      }
+                                                       }
+                                          },
+                                          {
+                                              "stage":  "RETRY_PENDING",
+                                              "checkedAt":  "2026-12-04T11:12:22.281Z",
+                                              "status":  202,
+                                              "body":  {
+                                                           "requestId":  "ca124d7c-43d4-4278-a844-6747de51f9bb",
+                                                           "displayState":  "PENDING"
+                                                       }
+                                          },
+                                          {
+                                              "stage":  "SUCCEEDED",
+                                              "checkedAt":  "2026-12-04T11:12:34.186Z",
+                                              "view":  {
+                                                           "requestId":  "ca124d7c-43d4-4278-a844-6747de51f9bb",
+                                                           "selectionId":  "104c79f2-866b-45c8-b088-d3e9772bd69b",
+                                                           "selectionRevision":  1,
+                                                           "roleId":  "ROLE-F72E5464F9B3",
+                                                           "roleName":  "Application Developer",
+                                                           "levelId":  "LV-F72E5464F9B3-J",
+                                                           "levelName":  "Junior",
+                                                           "generationStatus":  "SUCCEEDED",
+                                                           "reviewStatus":  "AWAITING_EXPERT_REVIEW",
+                                                           "reasonCode":  null,
+                                                           "revision":  1,
+                                                           "contentHash":  "ae04eb9b03054a2c3c00294a10bad528fa2b9a0becc847718602fe137dc664d7",
+                                                           "archived":  false,
+                                                           "targetReleased":  false,
+                                                           "steps":  [
+                                                                         {
+                                                                             "id":  "ac5a1f79-32f2-305b-b451-f61a6200927d",
+                                                                             "requirement":  {
+                                                                                                 "skillId":  "MS-CORE03",
+                                                                                                 "skillName":  "Translate requirements into verifiable changes",
+                                                                                                 "knowledgeLevel":  "FOUNDATION",
+                                                                                                 "skillVersion":  "0.12.1",
+                                                                                                 "outcomeCodes":  [
+
+                                                                                                                  ],
+                                                                                                 "provision":  "MODULE_ONLY"
+                                                                                             },
+                                                                             "kind":  "REQUIRED",
+                                                                             "state":  "NEEDS_SUPPLEMENTATION",
+                                                                             "reason":  "LEARNING_OR_CERTIFICATE_REQUIRED",
+                                                                             "fulfilledEvidenceId":  null,
+                                                                             "options":  [
+
+                                                                                         ],
+                                                                             "certificate":  null,
+                                                                             "learningLocked":  true,
+                                                                             "assessmentLocked":  true,
+                                                                             "sourceBypassId":  null,
+                                                                             "bypassOrigin":  null
+                                                                         }
+                                                                     ],
+                                                           "dependencies":  [
+
+                                                                            ],
+                                                           "timing":  {
+                                                                          "state":  "NOT_STARTED",
+                                                                          "durationMonths":  null,
+                                                                          "startedAt":  null,
+                                                                          "deadlineAt":  null,
+                                                                          "completedAt":  null,
+                                                                          "onTime":  null,
+                                                                          "observedAt":  "2026-12-04T11:12:34.166001Z"
+                                                                      }
+                                                       }
+                                          }
+                                      ],
+                         "requestId":  "ca124d7c-43d4-4278-a844-6747de51f9bb",
+                         "canceledWorkerPid":  3114,
+                         "runs":  [
+                                      {
+                                          "runId":  "5403f7b1-8a51-40e8-8471-ed57afe14ebb",
+                                          "generationStatus":  "FAILED_RETRYABLE",
+                                          "diagnostics":  [
+                                                              "GENERATION_COMMIT_RETRY_REQUIRED"
+                                                          ],
+                                          "finishedAt":  "2026-12-04T11:12:04.174758+00:00"
+                                      },
+                                      {
+                                          "runId":  "5c0bf988-fcb0-4201-80e4-e43d28c416c5",
+                                          "generationStatus":  "SUCCEEDED",
+                                          "diagnostics":  [
+
+                                                          ],
+                                          "finishedAt":  "2026-12-04T11:12:24.266682+00:00"
+                                      }
+                                  ],
+                         "events":  [
+                                        {
+                                            "eventType":  "RULE_PATHWAY_REQUESTED",
+                                            "revision":  0,
+                                            "createdAt":  "2026-12-04T11:12:03.436644+00:00"
+                                        },
+                                        {
+                                            "eventType":  "RULE_PATHWAY_GENERATION_FAILED",
+                                            "revision":  1,
+                                            "createdAt":  "2026-12-04T11:12:04.183901+00:00"
+                                        },
+                                        {
+                                            "eventType":  "RULE_PATHWAY_GENERATION_RETRY_REQUESTED",
+                                            "revision":  1,
+                                            "createdAt":  "2026-12-04T11:12:22.257421+00:00"
+                                        },
+                                        {
+                                            "eventType":  "RULE_PATHWAY_REVISION_PUBLISHED",
+                                            "revision":  1,
+                                            "createdAt":  "2026-12-04T11:12:24.279923+00:00"
+                                        }
+                                    ],
+                         "noDuplicateRequestOrRevision":  true,
+                         "finishedAt":  "2026-12-04T11:12:49.931Z",
+                         "temporaryLockSessionsClosed":  true,
+                         "video":  "videos/TC-WF05-pathway-generation-and-review.webm",
+                         "screenshots":  [
+                                             "screenshots/TC-WF05-S04-01-failed-retryable.png",
+                                             "screenshots/TC-WF05-S04-02-retry-submitted.png",
+                                             "screenshots/TC-WF05-S04-03-retry-succeeded.png",
+                                             "screenshots/TC-WF05-S04-04-history-preserved.png"
+                                         ],
+                         "mediaValidation":  {
+                                                 "checkedAt":  "2026-12-04T11:14:50.271Z",
+                                                 "durationSeconds":  245.04,
+                                                 "supplementStartsAtSeconds":  177.48,
+                                                 "supplementDurationSeconds":  67.56,
+                                                 "sha256":  "e1036d2405b78c6c7b5192f9cf81dc70cd761404587206153aa54316fbd06d2e",
+                                                 "originalSourceSha256":  "9189c36c15dd8ee60f12937d1d8a54abcda06630e8d06a1042ff5b496743733c",
+                                                 "existingVideoPreservedInFull":  true,
+                                                 "otherSevenVideoHashesUnchanged":  true,
+                                                 "fullVideoDecodedSuccessfully":  true,
+                                                 "width":  1280,
+                                                 "height":  800
+                                             }
+                     },
+    "s04TaskCleanup":  {
+                           "checkedAt":  "2026-12-04T11:15:46.7854541Z",
+                           "scriptsRawRecordingsBackupsAndDownloadsRemoved":  true,
+                           "temporaryBriefRemoved":  true,
+                           "temporaryDatabaseLockSessionsClosed":  true,
+                           "removedBytes":  378633183,
+                           "testHistoryPreserved":  true,
+                           "otherSevenVideoHashesUnchanged":  true
+                       }
 }

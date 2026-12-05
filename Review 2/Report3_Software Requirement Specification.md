@@ -61,6 +61,8 @@
 
 | Date | A*M, D | In charge | Change Description |
 | --- | --- | --- | --- |
+| 2026-12-04 | M | Documentation maintenance | Simplified ACT-05 to Adaptive learning pathway, starting with Choose role and level, removed configuration/L&D, added control-flow arrowheads and refreshed the editable draw.io source and previews. |
+| 2026-12-04 | M | Documentation maintenance | Linked ACT-05 to the native editable monochrome draw.io source and refreshed preview; retained activity content and linked the separately revised Report 4 learning sequences. |
 | 2026-11-19 | M | Documentation preparation with AI assistance | Synchronized Neo4j catalog entity descriptions and reading rules in Section 3.1.5 with the latest 8-label Neo4j schema (`Department`, `JobPosition`, `TargetRole`, `Level`, `Competency`, `MicroSkill`, `LearningModule`, `Certificate`), 9 directed relationship patterns, TargetRole staffing/authoring lifecycle, and integer 0–40 RIASEC JobPosition profiles. |
 | 2026-11-06 | M | Documentation preparation with AI assistance | Synchronized ACT-05 detailed requirements and role-change rules with the approved Role-Level target and SDD state views; clarified that Certificate is absent from the catalog ontology and modeled separately in flow ERDs. Documentation only. |
 | 2026-11-06 | M | Documentation preparation with AI assistance | Linked ACT-04/ACT-10 authoring logical/physical supplements and extended state views in Report4; retained the ACT-05 conceptual ERDs after upstream synchronization. |
@@ -241,11 +243,13 @@ Evidence precedence is Version 2 for intended scope, later approved decisions fo
 
 **Diagram scope (ACT-04):** The approval package consists of a Module mapped to one MicroSkill and its ordered Text/Video learning content. The responsible Expert creates/imports the Module, saves drafts and submits complete content; L&D returns it with feedback or approves the exact revision, followed by retryable catalog publication. Expert revises and resubmits returned content. Other Experts are read-only. Assessment configuration and assessment questions are outside this approval package. Approved publication does not grant every Employee learning access; current pathway, availability and content authorization still apply. See ST-11 in the SDD for guarded draft deletion and archive/restore, and LERD-05 / DB-09 for authoring data relationships.
 
-[Mermaid source: ACT-05](../documents/diagrams/mermaid/swimlanes/act-05.mmd)
+Editable draw.io: ACT-05 (removed) · SVG (removed) · [Related sequence index](../documents/diagrams/learning-workflows/README.md)
 
-![ACT-05 - Role-Level Baseline, Profile and Adaptive Learning - Swimlane](../documents/diagrams/mermaid/swimlanes/act-05.png)
 
-**ACT-05 scope:** Baseline configuration is per Role; selected Level determines assessment groups. The unchanged Expert editor applies Skill configuration to assigned Roles, including separate settings for a Skill shared by two Roles. New papers keep their settings. Used attempts, history and waits still share Employee + Skill + knowledge level + version across Roles and modules. Review, learning, certificate evidence and actual failed-prerequisite supplementation retain their existing flow. This source-defined diagram is not runtime acceptance.
+
+**ACT-05 scope:** Adaptive learning pathway starts with Employee choosing a Role and Level. System checks compatible completed skills to decide whether Baseline is needed. Employee completes Baseline when required and requests a pathway. Expert review, module/certificate learning, Skill Assessment, extra learning and pathway updates remain visible. Configuration and the L&D lane are outside this flow.
+
+Short action labels explain the business steps. "Check completed skills" means accepted compatible achievement, not an automatic award from Baseline. "Update pathway" includes recalculation from actual results; a retake still requires the learning, wait and attempt rules. Completion does not turn bypass or Baseline diagnostics into official achievement.
 
 [Mermaid source: ACT-07](../documents/diagrams/mermaid/swimlanes/act-07.mmd)
 
@@ -435,7 +439,7 @@ Evidence precedence is Version 2 for intended scope, later approved decisions fo
 | [FR-05.07](#fr-05-07) | Review initial learning pathways | Expert | The Expert shall review initial learning pathways, include or exclude suggested modules, and confirm the pathways. |
 | [FR-05.08](#fr-05-08) | Submit content for approval | Expert | The Expert shall submit new or revised learning modules, including their learning content, to the L&D Manager for approval. |
 | [FR-06.01](#fr-06-01) | Manage personal profile | Employee | The Employee shall view and update personal and work-related profile information. |
-| [FR-06.02](#fr-06-02) | Complete baseline assessment | Employee | Employee takes/resumes a frozen timed selected Role–Level baseline and sees per-group diagnostics; baseline pass is not official achievement. |
+| [FR-06.02](#fr-06-02) | Complete baseline assessment | Employee | Employee takes/resumes a timed assessment for the selected Role–Level using saved questions and settings and sees per-group diagnostics; baseline pass is not official achievement. |
 | [FR-06.03](#fr-06-03) | Complete RIASEC assessment | Employee | The Employee shall complete the RIASEC interest assessment and submit answers. |
 | [FR-06.04](#fr-06-04) | Review target role guidance | Employee | The Employee shall view AI-generated role suggestions and comments and select or confirm a published target role within the organization. |
 | [FR-06.05](#fr-06-05) | Review competency profile and gaps | Employee | The Employee shall view the current competency profile and skill gaps against the selected target role. |

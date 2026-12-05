@@ -160,7 +160,7 @@ Source owners: [policy](../../backend/src/main/java/com/adaptlearngraph/services
 
 ## 2. Source-defined diagrams
 
-[Assessment storage](../diagrams/postgresql-assessment.svg), [pathway storage](../diagrams/postgresql-pathway.svg), [ontology](../diagrams/neo4j.svg) and [business flow](../diagrams/mermaid/swimlanes/act-05.png) describe the current source structure. These are not live database captures.
+[Assessment storage](../diagrams/postgresql-assessment.svg), [pathway storage](../diagrams/postgresql-pathway.svg), [ontology](../diagrams/neo4j.svg) and business flow (removed) describe the current source structure. These are not live database captures.
 
 ## 3. Neo4j physical mapping
 

@@ -1,0 +1,633 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "playwright.report5-wf05.config.ts"
+    ],
+    "configFile": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\playwright.report5-wf05.config.ts",
+    "rootDir": "D:/Study/capstone_project/project/SEP490/frontend/system-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Study/capstone_project/project/SEP490/frontend/test-results/report5-wf05/revision-2-aligned",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/Study/capstone_project/project/SEP490/frontend/system-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/EVIDENCE-WF05-(system-tests|e2e|nfr-pathway-processing)\\.spec\\.ts/"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-aligned\\results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "EVIDENCE-WF05-e2e.spec.ts",
+      "file": "EVIDENCE-WF05-e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-WF05-E2E01 Complete a real adaptive pathway from Baseline through learning and certificate approval",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 420000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 44592,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_ABORTED at http://127.0.0.1:28088/employee/upskilling?tab=roles\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:28088/employee/upskilling?tab=roles\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_ABORTED at http://127.0.0.1:28088/employee/upskilling?tab=roles\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:28088/employee/upskilling?tab=roles\", waiting until \"load\"\u001b[22m\n\n    at startBaseline (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:141:14)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-e2e.spec.ts:43:32\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:344:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-e2e.spec.ts:20:3",
+                    "location": {
+                      "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                      "column": 14,
+                      "line": 141
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport\\report5Wf05.ts:141\n\n  139 |\n  140 | export async function startBaseline(page: Page) {\n> 141 |   await page.goto(rolesPage)\n      |              ^\n  142 |   const start = page.getByRole('button', { name: /^(Start|Retake).*Baseline|^Start assessment$|^Take required baseline$/i }).first()\n  143 |   const resume = page.getByRole('link', { name: 'Resume baseline', exact: true })\n  144 |   await expect(start.or(resume)).toBeVisible()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                        "column": 14,
+                        "line": 141
+                      },
+                      "message": "Error: page.goto: net::ERR_ABORTED at http://127.0.0.1:28088/employee/upskilling?tab=roles\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:28088/employee/upskilling?tab=roles\", waiting until \"load\"\u001b[22m\n\n\n   at support\\report5Wf05.ts:141\n\n  139 |\n  140 | export async function startBaseline(page: Page) {\n> 141 |   await page.goto(rolesPage)\n      |              ^\n  142 |   const start = page.getByRole('button', { name: /^(Start|Retake).*Baseline|^Start assessment$|^Take required baseline$/i }).first()\n  143 |   const resume = page.getByRole('link', { name: 'Resume baseline', exact: true })\n  144 |   await expect(start.or(resume)).toBeVisible()\n    at startBaseline (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:141:14)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-e2e.spec.ts:43:32\n    at recording (D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts:344:5)\n    at D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\EVIDENCE-WF05-e2e.spec.ts:20:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:21:23.004Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-aligned\\EVIDENCE-WF05-e2e-TC-WF05--d71bb-ng-and-certificate-approval\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-aligned\\EVIDENCE-WF05-e2e-TC-WF05--d71bb-ng-and-certificate-approval\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\test-results\\report5-wf05\\revision-2-aligned\\EVIDENCE-WF05-e2e-TC-WF05--d71bb-ng-and-certificate-approval\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Study\\capstone_project\\project\\SEP490\\frontend\\system-tests\\support\\report5Wf05.ts",
+                    "column": 14,
+                    "line": 141
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d1d6c43aa155bda15907-4b0cb945e7b4881e8a5f",
+          "file": "EVIDENCE-WF05-e2e.spec.ts",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "EVIDENCE-WF05-nfr-pathway-processing.spec.ts",
+      "file": "EVIDENCE-WF05-nfr-pathway-processing.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-WF05-NFR01 Measure acceptance to persisted generation and evidence update",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 720000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 123959,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:22:11.883Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "pathway-processing-measurements",
+                      "contentType": "application/json",
+                      "body": "ewogICJiYXNlVVJMIjogImh0dHA6Ly8xMjcuMC4wLjE6MjgwODgiLAogICJkYXRlIjogIjIwMjYtMTItMDVUMDA6MjQ6MTYuMDY5WiIsCiAgInBvbGxJbnRlcnZhbE1zIjogMjUwLAogICJ3b3JrZXJRdWV1ZUluY2x1ZGVkIjogdHJ1ZSwKICAicm93cyI6IFsKICAgIHsKICAgICAgInNhbXBsZSI6IDAsCiAgICAgICJ3YXJtdXAiOiB0cnVlLAogICAgICAicmVxdWVzdElkIjogIjJjOWI0MWViLThlYzQtNGMwYy04MTk5LWQwNGNkZmYwOTBlYyIsCiAgICAgICJnZW5lcmF0aW9uTXMiOiAxMjUzLjQwMDc5OTk5OTk5OTQsCiAgICAgICJnZW5lcmF0ZWRSZXZpc2lvbiI6IDEsCiAgICAgICJnZW5lcmF0ZWRIYXNoIjogIjczMzY1ZTllODk4Y2ZmMGM0YWYyOWU5YjkwYzVmNjU2NmYxYjkyZjM1ZTBkOTUxM2UwZDI2NmE1ZDJlYjQ4MDIiLAogICAgICAic3VibWlzc2lvbklkIjogIjkyNjlhMDkzLTdiMGYtNDQyMi05ZGJhLTkxOWM0NTEwYzRkNSIsCiAgICAgICJ1cGRhdGVNcyI6IDQ3LjQxNDMwMDAwMDAwMDM3LAogICAgICAidXBkYXRlVXBwZXJCb3VuZE1zIjogMzQyLjc3Nzc5OTk5OTk5OTg0LAogICAgICAic2F2ZWRSZXZpc2lvbiI6IDIsCiAgICAgICJzYXZlZEhhc2giOiAiZjdmZjU1ZTdiYmFhNDYyNjg5OGMzMzE2NzBmOWE4NWVlNTRhNTNlNjQ1NWY5YjdjZDQ1OGVmYWQxYzkyOTc2NCIsCiAgICAgICJldmlkZW5jZUlkIjogIjAxZTdhYzBjLTdjOTUtNGYxYS05NGJmLThkYjY5YzY2YjA2NSIKICAgIH0sCiAgICB7CiAgICAgICJzYW1wbGUiOiAxLAogICAgICAid2FybXVwIjogZmFsc2UsCiAgICAgICJyZXF1ZXN0SWQiOiAiYmU5OThkMGYtMjlkYy00ZjY2LTk2OTMtYjIxNmJiZGZjNjMxIiwKICAgICAgImdlbmVyYXRpb25NcyI6IDEyNDcuNzE0NzAwMDAwMDA0LAogICAgICAiZ2VuZXJhdGVkUmV2aXNpb24iOiAxLAogICAgICAiZ2VuZXJhdGVkSGFzaCI6ICIzNTFkOGE0NjI5YjMyZTMxZDIzMzI3ZDc1Nzg5MWYzNDhiYTJlNTgxNTAzMzBiMjgxNjkyYWFlZDVhOTMzOGEwIiwKICAgICAgInN1Ym1pc3Npb25JZCI6ICJiZTNkY2E3Zi1hMjViLTRiODktOGFmNC0zNGFlMzQwOWRlNzMiLAogICAgICAidXBkYXRlTXMiOiA1NC4zNzE4MDAwMDAwMDA4LAogICAgICAidXBkYXRlVXBwZXJCb3VuZE1zIjogMzI2LjAwMTE5OTk5OTk5ODgsCiAgICAgICJzYXZlZFJldmlzaW9uIjogMiwKICAgICAgInNhdmVkSGFzaCI6ICIyMDcwYzUzMTQ4N2Y5YjRiNjNhMjdlNTAzODliY2NhYjBhNjg3NTRhN2VlY2ZhN2Y5MTI1NTM3YjdiZDIxZmE4IiwKICAgICAgImV2aWRlbmNlSWQiOiAiODc5ZDZmY2ItN2RkNS00NDFlLThlN2ItMzk5ZDJjYzE2ZjVkIgogICAgfSwKICAgIHsKICAgICAgInNhbXBsZSI6IDIsCiAgICAgICJ3YXJtdXAiOiBmYWxzZSwKICAgICAgInJlcXVlc3RJZCI6ICJkNmFiYTRiMy01MGNmLTRmM2QtYjFlMS00ODdhYmYyODY1MDMiLAogICAgICAiZ2VuZXJhdGlvbk1zIjogMjY3NC44NDU5MDAwMDAwMDAzLAogICAgICAiZ2VuZXJhdGVkUmV2aXNpb24iOiAxLAogICAgICAiZ2VuZXJhdGVkSGFzaCI6ICI4ZDg0ZGY0Mjc0YmQ1NDE2ZDk2ODYzZDdjNWUxZDRiZGVhZDMwNjE5MWI1YTRmNjY5YzFiMGE4MWZhNTA2YThkIiwKICAgICAgInN1Ym1pc3Npb25JZCI6ICI0YTFkYjA0NC02MTc2LTQwMjItOGEzYi0yZDE1NDdiNzhmNWIiLAogICAgICAidXBkYXRlTXMiOiA2Mi4zNzc2OTk5OTk5OTcyNzYsCiAgICAgICJ1cGRhdGVVcHBlckJvdW5kTXMiOiAzMzMuMzk5Nzk5OTk5OTk5MjMsCiAgICAgICJzYXZlZFJldmlzaW9uIjogMiwKICAgICAgInNhdmVkSGFzaCI6ICI5ODZmYmRhYzdkNzQxMjRiODQyYThhYTUwZTA5YTc1M2JmYmQwODBmZGJlYjRmMTM4OTUxYmZkNDcyMmRmOTBjIiwKICAgICAgImV2aWRlbmNlSWQiOiAiZWE5MjUxOWUtZGM4NS00M2JlLWFmNGEtZDAxZWJjOTYxODM4IgogICAgfSwKICAgIHsKICAgICAgInNhbXBsZSI6IDMsCiAgICAgICJ3YXJtdXAiOiBmYWxzZSwKICAgICAgInJlcXVlc3RJZCI6ICI1MmVhYjQzNy03YWRkLTQ0MmYtOTI4Yy05YmM3ZjU0ZmRkOWYiLAogICAgICAiZ2VuZXJhdGlvbk1zIjogMjEzNi42MTA5OTk5OTk5OSwKICAgICAgImdlbmVyYXRlZFJldmlzaW9uIjogMSwKICAgICAgImdlbmVyYXRlZEhhc2giOiAiOTcxZmEwZWU0NmQ5MGQwNjE5OGU2MDhjMDkzMzIxMGEwYzBmZDUyMDVlMGViZDczYWRjZjE2NWQ0NzY2ZGU3MSIsCiAgICAgICJzdWJtaXNzaW9uSWQiOiAiMDE0ZDI3ZTQtYjZiMS00ZDQwLWEwNzEtOWU0YmZlMzYxOGY0IiwKICAgICAgInVwZGF0ZU1zIjogOTUuOTQyOTAwMDAwMDA5MSwKICAgICAgInVwZGF0ZVVwcGVyQm91bmRNcyI6IDUzNS4yMTk5MDAwMDAwMTEsCiAgICAgICJzYXZlZFJldmlzaW9uIjogMiwKICAgICAgInNhdmVkSGFzaCI6ICIwMDM2YmJmMGVmZGUyYTNmNjkzNjM5MGQzYzZiM2E5NDY4NTExN2VmMTJhNTA3ZjJlOGNkN2Q3ZjQ3MThlOWViIiwKICAgICAgImV2aWRlbmNlSWQiOiAiNzAyNzAyYjUtYTA4Yy00YTJjLWFiNjMtMzMxZTczZDYyZTIxIgogICAgfSwKICAgIHsKICAgICAgInNhbXBsZSI6IDQsCiAgICAgICJ3YXJtdXAiOiBmYWxzZSwKICAgICAgInJlcXVlc3RJZCI6ICJkZThkYWMwZC03ZDFmLTQ1NDUtOTFkNy0yYWNmYTcxYzNlYzYiLAogICAgICAiZ2VuZXJhdGlvbk1zIjogMzkzLjYyNzA5OTk5OTk5NzksCiAgICAgICJnZW5lcmF0ZWRSZXZpc2lvbiI6IDEsCiAgICAgICJnZW5lcmF0ZWRIYXNoIjogImU4MjE5NDExNzYzMTZhZDUxNTI5MmM3MWQxODVmYjE3ZmY4NTFhYzRiYmVlZDUxMmQzNzM5Y2VjZWJhN2ZlMmIiLAogICAgICAic3VibWlzc2lvbklkIjogImYwZWJmM2RjLWIyZWYtNDU4Zi04MDQzLTI0MmQ4MjQ4MzA0MiIsCiAgICAgICJ1cGRhdGVNcyI6IDExMy45MTQzMDAwMDAwMDQsCiAgICAgICJ1cGRhdGVVcHBlckJvdW5kTXMiOiA0MTIuMjk3NjAwMDAwMDA1MzMsCiAgICAgICJzYXZlZFJldmlzaW9uIjogMiwKICAgICAgInNhdmVkSGFzaCI6ICI3ZmE4MmYwMGMwZWFlZWUxNWNkMzkzZjE2NzBkZjIzZTcxY2QwZDQ0NWRhNTAyODQ0MGM1ZTczMzVlOTc0ZDY1IiwKICAgICAgImV2aWRlbmNlSWQiOiAiNDE3ZjU3ODAtZDAzNS00YmQxLWI4ZTItNDYzMDQxZmYxNDNmIgogICAgfSwKICAgIHsKICAgICAgInNhbXBsZSI6IDUsCiAgICAgICJ3YXJtdXAiOiBmYWxzZSwKICAgICAgInJlcXVlc3RJZCI6ICJjNzMwZWEwYS04ZmY1LTRkNmItOTc4MC04ZDI2ZWJhZmY5NWMiLAogICAgICAiZ2VuZXJhdGlvbk1zIjogMTE5OC44MTk2OTk5OTk5OTI3LAogICAgICAiZ2VuZXJhdGVkUmV2aXNpb24iOiAxLAogICAgICAiZ2VuZXJhdGVkSGFzaCI6ICI0NGU0MTk5YWUwZjJiZmUyZWI4MTQyMGFmNzI1ZmNiNGI4YmY3ODEyOTcyMzFiY2RmZGRiZWM2MzBhMjVjZTM3IiwKICAgICAgInN1Ym1pc3Npb25JZCI6ICI1YWViOTMzMy01OTkxLTQwZWItOWYyNi0wZDZmYWY0MTI2OTIiLAogICAgICAidXBkYXRlTXMiOiAzMy42MzMzMDAwMDAwMDEzMywKICAgICAgInVwZGF0ZVVwcGVyQm91bmRNcyI6IDE4Ny41NjQxMDAwMDAwMDMyNCwKICAgICAgInNhdmVkUmV2aXNpb24iOiAyLAogICAgICAic2F2ZWRIYXNoIjogIjhjY2ZjMjUwMTg0MjdhOTJlNWU1YTg4MGFiNzQ4YjVlNWJhODhhM2FmMTRiYzk0MGEwNDNlY2Y2OWEzNTNkNTYiLAogICAgICAiZXZpZGVuY2VJZCI6ICJkZjYzZGIyMi00OWY3LTRhNzQtYjNjMy1iYTQxZTI5N2MzNDUiCiAgICB9CiAgXSwKICAiZ2VuZXJhdGlvbiI6IHsKICAgICJjb3VudCI6IDUsCiAgICAibWVkaWFuTXMiOiAxMjQ3LjcxNDcwMDAwMDAwNCwKICAgICJwOTVNcyI6IDI2NzQuODQ1OTAwMDAwMDAwMwogIH0sCiAgImV2aWRlbmNlVXBkYXRlIjogewogICAgImNvdW50IjogNSwKICAgICJtZWRpYW5NcyI6IDYyLjM3NzY5OTk5OTk5NzI3NiwKICAgICJwOTVNcyI6IDExMy45MTQzMDAwMDAwMDQKICB9LAogICJldmlkZW5jZVVwZGF0ZUluY2x1ZGluZ0RlY2lzaW9uUmVxdWVzdCI6IHsKICAgICJjb3VudCI6IDUsCiAgICAibWVkaWFuTXMiOiAzMzMuMzk5Nzk5OTk5OTk5MjMsCiAgICAicDk1TXMiOiA1MzUuMjE5OTAwMDAwMDExCiAgfSwKICAiZmFpbHVyZXMiOiAwCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "446d68a72fde357c6212-51da588d458dfdf91f32",
+          "file": "EVIDENCE-WF05-nfr-pathway-processing.spec.ts",
+          "line": 56,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "EVIDENCE-WF05-system-tests.spec.ts",
+      "file": "EVIDENCE-WF05-system-tests.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-WF05-ST01 Activate Baseline and resume its frozen paper",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "failed",
+                  "duration": 0,
+                  "error": {
+                    "message": "SyntaxError: The requested module './support/report5Wf05' does not provide an export named 'openWorkspacePage'",
+                    "stack": "SyntaxError: The requested module './support/report5Wf05' does not provide an export named 'openWorkspacePage'"
+                  },
+                  "errors": [
+                    {
+                      "message": "SyntaxError: The requested module './support/report5Wf05' does not provide an export named 'openWorkspacePage'"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:24:16.248Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "39e981de92ad440a408c-0d577f2c960b92dbbacb",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST02 Reject invalid Baseline and finalize at deadline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:24:16.249Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "39e981de92ad440a408c-2cc58f3a6d6b2419aeb7",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST03 Choose a published target and keep previous evidence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:24:16.250Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "39e981de92ad440a408c-50165aed710258cedf3f",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST04 Keep the bound target while work is unfinished",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:24:16.250Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "39e981de92ad440a408c-8bdb9ffce3035a674578",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST05 Generate a pathway and approve the saved revision",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:24:16.250Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "39e981de92ad440a408c-ab3d4b300f647669e649",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST06 Recover failed generation and retain rejection history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:24:16.250Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "39e981de92ad440a408c-21056ebe7f2b7d351c8a",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST07 Fulfill required supplementation and pass a new assessment",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:24:16.250Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "39e981de92ad440a408c-cba9e5501cd967539e66",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST08 Keep alternative progress separate and retain prior proof after veto",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:24:16.250Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "39e981de92ad440a408c-afcf7b2907457732bd8b",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST09 Activate Skill settings and qualify through assessment and certificate",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:24:16.250Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "39e981de92ad440a408c-c285e661ecbe4e29b641",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST10 Reject a wrong mandatory answer and replace rejected certificate evidence",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:24:16.250Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "39e981de92ad440a408c-e82ff264ddeafe2c038d",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST11 Save RIASEC scores and show grounded Job Position suggestions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:24:16.251Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "39e981de92ad440a408c-2e8ec77f5728fac9f4bc",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        },
+        {
+          "title": "TC-WF05-ST12 Fence stale RIASEC draft edits and recover from AI failure",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T00:24:16.251Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "39e981de92ad440a408c-96eda319ab610545ba60",
+          "file": "EVIDENCE-WF05-system-tests.spec.ts",
+          "line": 29,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T00:21:21.952Z",
+    "duration": 174619.827,
+    "expected": 1,
+    "skipped": 11,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

@@ -113,10 +113,10 @@ export class EvidenceRecorder {
     this.pause = pause
   }
 
-  static async start(browser: Browser, baseURL: string | undefined, rawVideoDir: string, evidenceDir: string, pause: number) {
+  static async start(browser: Browser, baseURL: string | undefined, rawVideoDir: string | undefined, evidenceDir: string, pause: number) {
     const context = await browser.newContext({
       baseURL, viewport: { width: 1280, height: 800 },
-      recordVideo: { dir: rawVideoDir, size: { width: 1280, height: 800 } },
+      recordVideo: rawVideoDir ? { dir: rawVideoDir, size: { width: 1280, height: 800 } } : undefined,
     })
     await context.addInitScript(OVERLAY_INIT)
     const page = await context.newPage()
