@@ -27,8 +27,8 @@ flowchart LR
   System -->|"Payment status"| Guest
   System -->|"Workspace setup status"| Guest
   System -->|"Workspace access information"| Guest
-  PlatformAdmin -->|"Subscription plan updates"| System
-  PlatformAdmin -->|"Organization detail updates"| System
+  PlatformAdmin -->|"Subscription plan details"| System
+  PlatformAdmin -->|"Organization profile details"| System
   PlatformAdmin -->|"Workspace suspension decision"| System
   PlatformAdmin -->|"Workspace reactivation decision"| System
   PlatformAdmin -->|"Platform activity query"| System
@@ -37,7 +37,7 @@ flowchart LR
   System -->|"Workspace status summary"| PlatformAdmin
   System -->|"Subscription status summary"| PlatformAdmin
   System -->|"Platform activity report"| PlatformAdmin
-  SystemAdmin -->|"Member account changes"| System
+  SystemAdmin -->|"Member account details"| System
   SystemAdmin -->|"Organization role assignments"| System
   SystemAdmin -->|"Department details"| System
   SystemAdmin -->|"Employee department assignments"| System
@@ -53,7 +53,7 @@ flowchart LR
   Manager -->|"Expert Job Position assignments"| System
   Manager -->|"Target role details"| System
   Manager -->|"Target role publication decision"| System
-  Manager -->|"Role-Level Baseline policy"| System
+  Manager -->|"Baseline assessment configuration"| System
   Manager -->|"Learning offering approval decision"| System
   Manager -->|"Question responsibility assignments"| System
   Manager -->|"Question review decisions"| System
@@ -69,10 +69,10 @@ flowchart LR
   Expert -->|"Micro-skill definitions"| System
   Expert -->|"Skill prerequisites"| System
   Expert -->|"Role competency requirements"| System
-  Expert -->|"Completed role configuration"| System
+  Expert -->|"Role configuration submission"| System
   Expert -->|"Learning module details"| System
   Expert -->|"Learning content"| System
-  Expert -->|"Skill-knowledge assessment policy"| System
+  Expert -->|"Skill assessment configuration"| System
   Expert -->|"Question drafts"| System
   Expert -->|"Question review submissions"| System
   Expert -->|"Learning offering submission"| System
@@ -86,7 +86,7 @@ flowchart LR
   System -->|"Initial learning pathways"| Expert
   System -->|"Certificate submissions"| Expert
   System -->|"Content issue reports"| Expert
-  Employee -->|"Personal profile changes"| System
+  Employee -->|"Personal profile details"| System
   Employee -->|"Baseline assessment answers"| System
   Employee -->|"Learning assessment answers"| System
   Employee -->|"RIASEC assessment answers"| System
@@ -96,7 +96,7 @@ flowchart LR
   Employee -->|"Learning activity records"| System
   Employee -->|"Certificate evidence"| System
   Employee -->|"Content issue reports"| System
-  System -->|"Group diagnostics and official evidence"| Employee
+  System -->|"Assessment results"| Employee
   System -->|"Competency profile"| Employee
   System -->|"Competency gaps"| Employee
   System -->|"RIASEC interest profile"| Employee
@@ -108,11 +108,11 @@ flowchart LR
   System -->|"Learning content"| Employee
   System -->|"Learning progress"| Employee
   System -->|"Certificate review outcomes"| Employee
-  System -->|"Subscription payment request"| PayOS
-  System -->|"Payment status query"| PayOS
   PayOS -->|"Checkout link"| System
   PayOS -->|"Signed payment notification"| System
   PayOS -->|"Payment status response"| System
+  System -->|"Subscription payment request"| PayOS
+  System -->|"Payment status query"| PayOS
   System -->|"Account verification email"| Email
   System -->|"Member activation email"| Email
   System -->|"Payment confirmation email"| Email
