@@ -25,13 +25,15 @@ public final class CurrentRoleSelectionStore implements Store {
     @Override public boolean targetLocked(Actor actor) { return data.selections().targetBound(actor.organizationId(),actor.learnerId()); }
     private record Snapshot(int snapshotVersion,Role role,String levelId) {}
     @Override public <T> T transaction(Actor a, java.util.function.Supplier<T> work) {
-        return tx.execute(status -> {
+        return DeadlockRetry.run("role-selection", () -> tx.execute(status -> {
+            // Account row first, then advisory locks (see PostgresAdvisoryLocks.lockAccount).
+            data.locks().lockAccount(a.learnerId());
             data.learners().insertForActiveAccount(a.organizationId(),a.learnerId());
             data.locks().lock("AB-ATTEMPT-ACTOR-V1\n"+a.organizationId()+"\n"+a.learnerId());
             var found=data.learners().lockActive(a.organizationId(),a.learnerId());
             if(found.size()!=1) throw new Failure(403,"FORBIDDEN");
             return work.get();
-        });
+        }));
     }
     @Override public Optional<Selection> current(Actor a) {
         return data.selections().current(a.organizationId(),a.learnerId()).stream().map(row->{
