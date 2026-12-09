@@ -1,0 +1,115 @@
+{
+  "TC-WF01-NFR01": {
+    "results": [
+      {
+        "endpoint": "GET /api/v1/registration/subscription/plans",
+        "samples": 30,
+        "errors": 0,
+        "minMs": 264.7,
+        "medianMs": 296.1,
+        "p95Ms": 346.6,
+        "maxMs": 349.4
+      },
+      {
+        "endpoint": "GET /api/v1/registration/current",
+        "samples": 30,
+        "errors": 0,
+        "minMs": 19.2,
+        "medianMs": 292,
+        "p95Ms": 344.6,
+        "maxMs": 346.2
+      },
+      {
+        "endpoint": "POST /api/v1/registration/org-structure/validate",
+        "samples": 30,
+        "errors": 0,
+        "minMs": 13.8,
+        "medianMs": 290.5,
+        "p95Ms": 325.8,
+        "maxMs": 329.9
+      }
+    ],
+    "warmup": 5
+  },
+  "TC-WF03-NFR01": {
+    "results": [
+      {
+        "operation": "P1 progress only · PUT lesson progress",
+        "samples": 60,
+        "ok2xx": 60,
+        "conflict409": 0,
+        "other4xx": 0,
+        "errors5xxOrNetwork": 0,
+        "minMs": 416.7,
+        "medianMs": 3888.1,
+        "p95Ms": 4668.9,
+        "maxMs": 4817.2
+      },
+      {
+        "operation": "P2 answers only · POST answer",
+        "samples": 40,
+        "ok2xx": 24,
+        "conflict409": 16,
+        "other4xx": 0,
+        "errors5xxOrNetwork": 0,
+        "minMs": 258,
+        "medianMs": 1054.9,
+        "p95Ms": 1688.5,
+        "maxMs": 2002
+      },
+      {
+        "operation": "P3 mixed · PUT lesson progress",
+        "samples": 60,
+        "ok2xx": 60,
+        "conflict409": 0,
+        "other4xx": 0,
+        "errors5xxOrNetwork": 0,
+        "minMs": 578.6,
+        "medianMs": 5234,
+        "p95Ms": 5994.8,
+        "maxMs": 6231.2
+      },
+      {
+        "operation": "P3 mixed · POST answer",
+        "samples": 110,
+        "ok2xx": 64,
+        "conflict409": 46,
+        "other4xx": 0,
+        "errors5xxOrNetwork": 0,
+        "minMs": 193.7,
+        "medianMs": 1211.5,
+        "p95Ms": 5707.8,
+        "maxMs": 6513.6
+      },
+      {
+        "operation": "Submit · POST submit",
+        "samples": 3,
+        "ok2xx": 3,
+        "conflict409": 0,
+        "other4xx": 0,
+        "errors5xxOrNetwork": 0,
+        "minMs": 394.5,
+        "medianMs": 733.2,
+        "p95Ms": 993.7,
+        "maxMs": 993.7
+      }
+    ],
+    "reconciliation": {
+      "learnerProgressRowsForModules": 3,
+      "expectedProgressRows": 3,
+      "progressDuplicateKeys": 0,
+      "answeredQuestionsAfter": 30,
+      "expectedAnsweredQuestions": 30,
+      "roundsWithMoreThanOneAcceptedState": 0,
+      "attemptRevisionBefore": 1,
+      "attemptRevisionAfterAnswers": 31,
+      "expectedRevisionAfterAnswers": 31,
+      "answerRows": 30,
+      "answerDuplicatePositions": 0,
+      "finalState": "FINALIZED",
+      "finalizedRows": 1,
+      "groupResults": 10,
+      "expectedGroupResults": 10
+    }
+  }
+}

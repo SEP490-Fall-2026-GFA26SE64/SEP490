@@ -58,6 +58,7 @@ test('TC-WF05-NFR01 Measure acceptance to persisted generation and evidence upda
   const learners = Array.from({ length: 6 }, (_, index) => fixture.learners['nfr-' + index])
   test.skip(learners.some(learner => !learner) || !fixture.answers || !fixture.certificateTarget,
     'Needs six independent learners, synthetic answers and a certificate scope (one practice run, five samples)')
+  expect(new Set(learners.map(learner => learner.email.trim().toLowerCase())).size, 'six independent learners').toBe(6)
   const expertPage = await (await context.browser()!.newContext({ baseURL })).newPage()
   expertPage.setDefaultTimeout(30_000)
   const rows: { sample: number; warmup: boolean; requestId?: string; generationMs?: number; generatedRevision?: number;
@@ -84,7 +85,9 @@ test('TC-WF05-NFR01 Measure acceptance to persisted generation and evidence upda
         })
         expect(confirmation.status(), await confirmation.text()).toBe(200)
         const approved = await savedPathway(page, pending.requestId, view => view.reviewStatus === 'APPROVED')
-        const step = approved.steps.find(item => item.certificate && item.state !== 'FULFILLED')
+        const step = approved.steps.find(item => item.certificate && item.state !== 'FULFILLED' &&
+          item.requirement.skillId === fixture.certificateTarget!.skillId &&
+          item.requirement.knowledgeLevel === fixture.certificateTarget!.knowledgeLevel)
         expect(step, 'valid unresolved certificate requirement').toBeDefined()
         const submitted = await command(page, 'POST', '/api/v1/employee/pathways/' + requestId + '/certificate-submissions', {
           expected: { revision: approved.revision, contentHash: approved.contentHash, stepId: step!.id },

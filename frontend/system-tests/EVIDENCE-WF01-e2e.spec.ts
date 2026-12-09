@@ -2,7 +2,7 @@ import path from 'node:path'
 import { expect, test } from '@playwright/test'
 import { EvidenceRecorder, type EvidenceCase } from './evidenceRecorder'
 import { confirmPayment, record, text } from './subscriptionHelpers'
-import { enrollAuthenticator, fillAccount, fillOrganization, identity, requireWf01Stack, sql, uniqueEmail, verifyEmail } from './wf01Stack'
+import { enrollAuthenticator, expectTransferCheckout, fillAccount, fillOrganization, identity, requireWf01Stack, sql, uniqueEmail, verifyEmail } from './wf01Stack'
 
 /*
  * End-to-end evidence for WF-01 Organization Onboarding (TC-WF01-E2E01 of documents/testing/report_5/Hoang/E2E-WF-Test):
@@ -61,10 +61,9 @@ test('TC-WF01-E2E01 Guest onboards an organization end to end', async ({ browser
     await page.getByRole('button', { name: 'Select Starter', exact: true }).click()
     await page.getByRole('dialog', { name: 'Confirm purchase terms' }).getByRole('button', { name: 'Create payment order', exact: true }).click()
     await expect(page).toHaveURL(/\/guest\/checkout\?order=[0-9a-f-]{36}$/, { timeout: 20_000 })
-    const order = new URL(page.url()).searchParams.get('order') ?? ''
-    const link = page.getByRole('link', { name: 'Open payOS checkout' })
-    await expect(link).toBeVisible({ timeout: 30_000 })
-    await r.expectedMet(`Starter order ${order.slice(0, 8)}… with "Open payOS checkout"`, [page.getByText('Payment details', { exact: true }), link], 'TC-WF01-E2E01-order')
+    const { id: order, qr } = await expectTransferCheckout(page)
+    expect(order).toBe(new URL(page.url()).searchParams.get('order'))
+    await r.expectedMet(`Starter order ${order.slice(0, 8)}… with VietQR and transfer details`, [qr], 'TC-WF01-E2E01-order')
 
     await r.step('5. A forged success redirect does not activate; payOS then confirms the payment')
     await page.goto(`/guest/checkout?order=${order}&status=PAID&success=true`)
