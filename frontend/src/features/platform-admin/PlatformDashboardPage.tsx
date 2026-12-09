@@ -35,7 +35,7 @@ export function PlatformDashboard({ principal }: { principal: string }) {
     enabled: tab === 'finance' })
   const active = tab === 'finance' ? finance : workspaces
   return <section className="min-w-0 space-y-6">
-    <PageHeader forceShowTitle title={c('Dashboard', 'Bảng điều khiển')}
+    <PageHeader forceShowTitle title={c('Dashboard', 'Bảng điều khiển')} icon={<Building size={22} aria-hidden="true" />}
       description={c('Platform-wide overview of organizations and subscription payments.',
         'Tổng quan toàn nền tảng về tổ chức và thanh toán gói đăng ký.')}
       actions={<Button variant="outline" size="sm" onClick={() => { void active.refetch() }} disabled={active.isFetching}
