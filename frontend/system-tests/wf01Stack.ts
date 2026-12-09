@@ -103,6 +103,27 @@ const isWorkspace = (page: Page) => /^\/(workspace\/[^/]+|platform-admin)\//.tes
 export const fixtureCode = (account: Account) => () => base64Totp(account.totpSecret)
 export const uiCode = (owner: UiOwner) => () => base32Totp(owner.secret)
 
+export async function expectTransferCheckout(page: Page, statusPath = '/api/v1/registration/subscription/current') {
+  const pay = page.getByRole('tab', { name: 'Pay now', exact: true })
+  await expect(pay).toBeVisible({ timeout: 30_000 })
+  const response = await page.request.get(statusPath)
+  expect(response.status()).toBe(200)
+  const order = record(record(await response.json()).order)
+  const id = text(order.orderId)
+  await expect(page.getByText(`Order ID: ${id}`, { exact: true })).toBeVisible()
+  await pay.click()
+  const price = record(order.terms).priceVnd
+  if (typeof price !== 'number' || !Number.isSafeInteger(price) || price <= 0) throw new Error('Invalid order price')
+  const reference = text(record(order.instructions).transferDescription)
+  expect(reference.trim()).not.toBe('')
+  const panel = page.getByRole('tabpanel', { name: 'Pay now', exact: true })
+  const qr = panel.getByRole('img', { name: 'VietQR payment code' })
+  await expect(qr).toBeVisible()
+  await expect(panel.getByText(`${price.toLocaleString('vi-VN')} VND`, { exact: true })).toBeVisible()
+  await expect(panel.getByText(reference, { exact: true })).toBeVisible()
+  return { id, qr }
+}
+
 export async function purchaseStarter(page: Page): Promise<string> {
   await page.goto('/guest/plans')
   await page.getByRole('button', { name: 'Select Starter', exact: true }).click()
@@ -110,10 +131,9 @@ export async function purchaseStarter(page: Page): Promise<string> {
   await expect(dialog).toBeVisible()
   await dialog.getByRole('button', { name: 'Create payment order', exact: true }).click()
   await expect(page).toHaveURL(/guest\/checkout\?order=/, { timeout: 30_000 })
-  const orderId = new URL(page.url()).searchParams.get('order')
-  if (!orderId) throw new Error('No order id')
-  await expect(page.getByRole('link', { name: 'Open payOS checkout' })).toBeVisible({ timeout: 30_000 })
-  return orderId
+  const { id } = await expectTransferCheckout(page)
+  expect(id).toBe(new URL(page.url()).searchParams.get('order'))
+  return id
 }
 
 export async function identity(page: Page) {
