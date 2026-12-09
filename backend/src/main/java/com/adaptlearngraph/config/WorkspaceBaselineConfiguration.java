@@ -113,6 +113,13 @@ public class WorkspaceBaselineConfiguration {
         return new com.adaptlearngraph.services.RuleAssessmentAttemptService(identity,selections,contexts,attempts,policies,scopedPolicies,policyCatalog,bank,outbox,jobs,locks,
                 new TransactionTemplate(manager),json,environment.getProperty("assessment.rule.max-paper-items",Integer.class,1000),audit).sharedSkills(sharedSkills);
     }
+
+    @Bean com.adaptlearngraph.services.RuleAssessmentDemoService workspaceRuleDemo(
+            com.adaptlearngraph.services.RuleAssessmentAttemptService attempts,
+            com.adaptlearngraph.repository.OrganizationMembershipJpaRepository members) {
+        return new com.adaptlearngraph.services.RuleAssessmentDemoService(attempts, members);
+    }
+
     @Bean com.adaptlearngraph.services.RuleAssessmentOutcomeService workspaceRuleOutcomes(
             com.adaptlearngraph.repository.RuleAssessmentOutcomeJpaRepository effects,com.adaptlearngraph.repository.RuleAssessmentAttemptJpaRepository attempts,
             CurrentRoleSelectionStore selections,com.adaptlearngraph.repository.OutboxEventJpaRepository outbox,
