@@ -14,24 +14,7 @@
   "minLatencyMs": 2.87,
   "maxLatencyMs": 16.71,
   "stdDevMs": 1.08,
-  "sublinearScalingFactor": 0.0,
-  "stepBreakdown": {
-    "indexLookupMs": 0.0,
-    "queueInitMs": 0.0,
-    "traversalMs": 0.0,
-    "pathReconstructionMs": 0.0,
-    "totalMeanMs": 4.74
-  },
-  "differenceBreakdown": {
-    "branchingFactorPct": 0.0,
-    "branchingFactorMs": 0.0,
-    "pageCacheMissPct": 0.0,
-    "pageCacheMissMs": 0.0,
-    "bTreeDepthPct": 0.0,
-    "bTreeDepthMs": 0.0,
-    "totalDifferenceMs": 0.0
-  },
-  "samplePaths": [
+  "first10Paths": [
     {
       "startId": "RQ2-1K-JP-85",
       "startName": "Benchmark Job Position 85",
@@ -148,7 +131,7 @@
     "Measured multi-layer directed shortest-path queries (3, 4, and 5 hops) across 8 ontology layers and 9 relationship types on identical 1k/10k datasets.",
     "Compared Neo4j (Index-Free Adjacency allShortestPaths) side-by-side against indexed PostgreSQL (WITH RECURSIVE across 8 normalized level tables + indexed edge table)."
   ],
-  "recentRuns": [
+  "first30Runs": [
     5.5295,
     6.1809,
     6.244,
@@ -192,7 +175,7 @@
     "minLatencyMs": 15.5,
     "maxLatencyMs": 36.34,
     "stdDevMs": 2.63,
-    "recentRuns": [
+    "first30Runs": [
       20.9105,
       21.4541,
       22.5113,

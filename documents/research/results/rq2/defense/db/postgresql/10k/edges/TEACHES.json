@@ -1,0 +1,6008 @@
+{
+  "engine": "PostgreSQL",
+  "scale": "10k",
+  "relType": "TEACHES",
+  "count": 1000,
+  "rows": [
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-0",
+      "target_id": "RQ2-10K-MS-A-0",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-1",
+      "target_id": "RQ2-10K-MS-A-1",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-2",
+      "target_id": "RQ2-10K-MS-A-2",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-3",
+      "target_id": "RQ2-10K-MS-A-3",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-4",
+      "target_id": "RQ2-10K-MS-A-4",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-5",
+      "target_id": "RQ2-10K-MS-A-5",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-6",
+      "target_id": "RQ2-10K-MS-A-6",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-7",
+      "target_id": "RQ2-10K-MS-A-7",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-8",
+      "target_id": "RQ2-10K-MS-A-8",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-9",
+      "target_id": "RQ2-10K-MS-A-9",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-10",
+      "target_id": "RQ2-10K-MS-A-10",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-11",
+      "target_id": "RQ2-10K-MS-A-11",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-12",
+      "target_id": "RQ2-10K-MS-A-12",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-13",
+      "target_id": "RQ2-10K-MS-A-13",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-14",
+      "target_id": "RQ2-10K-MS-A-14",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-15",
+      "target_id": "RQ2-10K-MS-A-15",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-16",
+      "target_id": "RQ2-10K-MS-A-16",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-17",
+      "target_id": "RQ2-10K-MS-A-17",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-18",
+      "target_id": "RQ2-10K-MS-A-18",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-19",
+      "target_id": "RQ2-10K-MS-A-19",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-20",
+      "target_id": "RQ2-10K-MS-A-20",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-21",
+      "target_id": "RQ2-10K-MS-A-21",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-22",
+      "target_id": "RQ2-10K-MS-A-22",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-23",
+      "target_id": "RQ2-10K-MS-A-23",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-24",
+      "target_id": "RQ2-10K-MS-A-24",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-25",
+      "target_id": "RQ2-10K-MS-A-25",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-26",
+      "target_id": "RQ2-10K-MS-A-26",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-27",
+      "target_id": "RQ2-10K-MS-A-27",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-28",
+      "target_id": "RQ2-10K-MS-A-28",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-29",
+      "target_id": "RQ2-10K-MS-A-29",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-30",
+      "target_id": "RQ2-10K-MS-A-30",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-31",
+      "target_id": "RQ2-10K-MS-A-31",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-32",
+      "target_id": "RQ2-10K-MS-A-32",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-33",
+      "target_id": "RQ2-10K-MS-A-33",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-34",
+      "target_id": "RQ2-10K-MS-A-34",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-35",
+      "target_id": "RQ2-10K-MS-A-35",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-36",
+      "target_id": "RQ2-10K-MS-A-36",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-37",
+      "target_id": "RQ2-10K-MS-A-37",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-38",
+      "target_id": "RQ2-10K-MS-A-38",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-39",
+      "target_id": "RQ2-10K-MS-A-39",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-40",
+      "target_id": "RQ2-10K-MS-A-40",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-41",
+      "target_id": "RQ2-10K-MS-A-41",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-42",
+      "target_id": "RQ2-10K-MS-A-42",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-43",
+      "target_id": "RQ2-10K-MS-A-43",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-44",
+      "target_id": "RQ2-10K-MS-A-44",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-45",
+      "target_id": "RQ2-10K-MS-A-45",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-46",
+      "target_id": "RQ2-10K-MS-A-46",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-47",
+      "target_id": "RQ2-10K-MS-A-47",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-48",
+      "target_id": "RQ2-10K-MS-A-48",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-49",
+      "target_id": "RQ2-10K-MS-A-49",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-50",
+      "target_id": "RQ2-10K-MS-A-50",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-51",
+      "target_id": "RQ2-10K-MS-A-51",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-52",
+      "target_id": "RQ2-10K-MS-A-52",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-53",
+      "target_id": "RQ2-10K-MS-A-53",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-54",
+      "target_id": "RQ2-10K-MS-A-54",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-55",
+      "target_id": "RQ2-10K-MS-A-55",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-56",
+      "target_id": "RQ2-10K-MS-A-56",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-57",
+      "target_id": "RQ2-10K-MS-A-57",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-58",
+      "target_id": "RQ2-10K-MS-A-58",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-59",
+      "target_id": "RQ2-10K-MS-A-59",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-60",
+      "target_id": "RQ2-10K-MS-A-60",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-61",
+      "target_id": "RQ2-10K-MS-A-61",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-62",
+      "target_id": "RQ2-10K-MS-A-62",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-63",
+      "target_id": "RQ2-10K-MS-A-63",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-64",
+      "target_id": "RQ2-10K-MS-A-64",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-65",
+      "target_id": "RQ2-10K-MS-A-65",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-66",
+      "target_id": "RQ2-10K-MS-A-66",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-67",
+      "target_id": "RQ2-10K-MS-A-67",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-68",
+      "target_id": "RQ2-10K-MS-A-68",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-69",
+      "target_id": "RQ2-10K-MS-A-69",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-70",
+      "target_id": "RQ2-10K-MS-A-70",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-71",
+      "target_id": "RQ2-10K-MS-A-71",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-72",
+      "target_id": "RQ2-10K-MS-A-72",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-73",
+      "target_id": "RQ2-10K-MS-A-73",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-74",
+      "target_id": "RQ2-10K-MS-A-74",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-75",
+      "target_id": "RQ2-10K-MS-A-75",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-76",
+      "target_id": "RQ2-10K-MS-A-76",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-77",
+      "target_id": "RQ2-10K-MS-A-77",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-78",
+      "target_id": "RQ2-10K-MS-A-78",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-79",
+      "target_id": "RQ2-10K-MS-A-79",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-80",
+      "target_id": "RQ2-10K-MS-A-80",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-81",
+      "target_id": "RQ2-10K-MS-A-81",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-82",
+      "target_id": "RQ2-10K-MS-A-82",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-83",
+      "target_id": "RQ2-10K-MS-A-83",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-84",
+      "target_id": "RQ2-10K-MS-A-84",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-85",
+      "target_id": "RQ2-10K-MS-A-85",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-86",
+      "target_id": "RQ2-10K-MS-A-86",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-87",
+      "target_id": "RQ2-10K-MS-A-87",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-88",
+      "target_id": "RQ2-10K-MS-A-88",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-89",
+      "target_id": "RQ2-10K-MS-A-89",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-90",
+      "target_id": "RQ2-10K-MS-A-90",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-91",
+      "target_id": "RQ2-10K-MS-A-91",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-92",
+      "target_id": "RQ2-10K-MS-A-92",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-93",
+      "target_id": "RQ2-10K-MS-A-93",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-94",
+      "target_id": "RQ2-10K-MS-A-94",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-95",
+      "target_id": "RQ2-10K-MS-A-95",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-96",
+      "target_id": "RQ2-10K-MS-A-96",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-97",
+      "target_id": "RQ2-10K-MS-A-97",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-98",
+      "target_id": "RQ2-10K-MS-A-98",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-99",
+      "target_id": "RQ2-10K-MS-A-99",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-100",
+      "target_id": "RQ2-10K-MS-A-100",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-101",
+      "target_id": "RQ2-10K-MS-A-101",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-102",
+      "target_id": "RQ2-10K-MS-A-102",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-103",
+      "target_id": "RQ2-10K-MS-A-103",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-104",
+      "target_id": "RQ2-10K-MS-A-104",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-105",
+      "target_id": "RQ2-10K-MS-A-105",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-106",
+      "target_id": "RQ2-10K-MS-A-106",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-107",
+      "target_id": "RQ2-10K-MS-A-107",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-108",
+      "target_id": "RQ2-10K-MS-A-108",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-109",
+      "target_id": "RQ2-10K-MS-A-109",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-110",
+      "target_id": "RQ2-10K-MS-A-110",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-111",
+      "target_id": "RQ2-10K-MS-A-111",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-112",
+      "target_id": "RQ2-10K-MS-A-112",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-113",
+      "target_id": "RQ2-10K-MS-A-113",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-114",
+      "target_id": "RQ2-10K-MS-A-114",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-115",
+      "target_id": "RQ2-10K-MS-A-115",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-116",
+      "target_id": "RQ2-10K-MS-A-116",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-117",
+      "target_id": "RQ2-10K-MS-A-117",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-118",
+      "target_id": "RQ2-10K-MS-A-118",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-119",
+      "target_id": "RQ2-10K-MS-A-119",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-120",
+      "target_id": "RQ2-10K-MS-A-120",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-121",
+      "target_id": "RQ2-10K-MS-A-121",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-122",
+      "target_id": "RQ2-10K-MS-A-122",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-123",
+      "target_id": "RQ2-10K-MS-A-123",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-124",
+      "target_id": "RQ2-10K-MS-A-124",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-125",
+      "target_id": "RQ2-10K-MS-A-125",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-126",
+      "target_id": "RQ2-10K-MS-A-126",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-127",
+      "target_id": "RQ2-10K-MS-A-127",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-128",
+      "target_id": "RQ2-10K-MS-A-128",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-129",
+      "target_id": "RQ2-10K-MS-A-129",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-130",
+      "target_id": "RQ2-10K-MS-A-130",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-131",
+      "target_id": "RQ2-10K-MS-A-131",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-132",
+      "target_id": "RQ2-10K-MS-A-132",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-133",
+      "target_id": "RQ2-10K-MS-A-133",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-134",
+      "target_id": "RQ2-10K-MS-A-134",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-135",
+      "target_id": "RQ2-10K-MS-A-135",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-136",
+      "target_id": "RQ2-10K-MS-A-136",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-137",
+      "target_id": "RQ2-10K-MS-A-137",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-138",
+      "target_id": "RQ2-10K-MS-A-138",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-139",
+      "target_id": "RQ2-10K-MS-A-139",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-140",
+      "target_id": "RQ2-10K-MS-A-140",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-141",
+      "target_id": "RQ2-10K-MS-A-141",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-142",
+      "target_id": "RQ2-10K-MS-A-142",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-143",
+      "target_id": "RQ2-10K-MS-A-143",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-144",
+      "target_id": "RQ2-10K-MS-A-144",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-145",
+      "target_id": "RQ2-10K-MS-A-145",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-146",
+      "target_id": "RQ2-10K-MS-A-146",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-147",
+      "target_id": "RQ2-10K-MS-A-147",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-148",
+      "target_id": "RQ2-10K-MS-A-148",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-149",
+      "target_id": "RQ2-10K-MS-A-149",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-150",
+      "target_id": "RQ2-10K-MS-A-150",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-151",
+      "target_id": "RQ2-10K-MS-A-151",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-152",
+      "target_id": "RQ2-10K-MS-A-152",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-153",
+      "target_id": "RQ2-10K-MS-A-153",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-154",
+      "target_id": "RQ2-10K-MS-A-154",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-155",
+      "target_id": "RQ2-10K-MS-A-155",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-156",
+      "target_id": "RQ2-10K-MS-A-156",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-157",
+      "target_id": "RQ2-10K-MS-A-157",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-158",
+      "target_id": "RQ2-10K-MS-A-158",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-159",
+      "target_id": "RQ2-10K-MS-A-159",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-160",
+      "target_id": "RQ2-10K-MS-A-160",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-161",
+      "target_id": "RQ2-10K-MS-A-161",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-162",
+      "target_id": "RQ2-10K-MS-A-162",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-163",
+      "target_id": "RQ2-10K-MS-A-163",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-164",
+      "target_id": "RQ2-10K-MS-A-164",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-165",
+      "target_id": "RQ2-10K-MS-A-165",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-166",
+      "target_id": "RQ2-10K-MS-A-166",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-167",
+      "target_id": "RQ2-10K-MS-A-167",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-168",
+      "target_id": "RQ2-10K-MS-A-168",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-169",
+      "target_id": "RQ2-10K-MS-A-169",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-170",
+      "target_id": "RQ2-10K-MS-A-170",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-171",
+      "target_id": "RQ2-10K-MS-A-171",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-172",
+      "target_id": "RQ2-10K-MS-A-172",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-173",
+      "target_id": "RQ2-10K-MS-A-173",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-174",
+      "target_id": "RQ2-10K-MS-A-174",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-175",
+      "target_id": "RQ2-10K-MS-A-175",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-176",
+      "target_id": "RQ2-10K-MS-A-176",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-177",
+      "target_id": "RQ2-10K-MS-A-177",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-178",
+      "target_id": "RQ2-10K-MS-A-178",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-179",
+      "target_id": "RQ2-10K-MS-A-179",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-180",
+      "target_id": "RQ2-10K-MS-A-180",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-181",
+      "target_id": "RQ2-10K-MS-A-181",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-182",
+      "target_id": "RQ2-10K-MS-A-182",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-183",
+      "target_id": "RQ2-10K-MS-A-183",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-184",
+      "target_id": "RQ2-10K-MS-A-184",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-185",
+      "target_id": "RQ2-10K-MS-A-185",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-186",
+      "target_id": "RQ2-10K-MS-A-186",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-187",
+      "target_id": "RQ2-10K-MS-A-187",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-188",
+      "target_id": "RQ2-10K-MS-A-188",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-189",
+      "target_id": "RQ2-10K-MS-A-189",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-190",
+      "target_id": "RQ2-10K-MS-A-190",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-191",
+      "target_id": "RQ2-10K-MS-A-191",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-192",
+      "target_id": "RQ2-10K-MS-A-192",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-193",
+      "target_id": "RQ2-10K-MS-A-193",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-194",
+      "target_id": "RQ2-10K-MS-A-194",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-195",
+      "target_id": "RQ2-10K-MS-A-195",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-196",
+      "target_id": "RQ2-10K-MS-A-196",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-197",
+      "target_id": "RQ2-10K-MS-A-197",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-198",
+      "target_id": "RQ2-10K-MS-A-198",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-199",
+      "target_id": "RQ2-10K-MS-A-199",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-200",
+      "target_id": "RQ2-10K-MS-A-200",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-201",
+      "target_id": "RQ2-10K-MS-A-201",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-202",
+      "target_id": "RQ2-10K-MS-A-202",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-203",
+      "target_id": "RQ2-10K-MS-A-203",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-204",
+      "target_id": "RQ2-10K-MS-A-204",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-205",
+      "target_id": "RQ2-10K-MS-A-205",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-206",
+      "target_id": "RQ2-10K-MS-A-206",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-207",
+      "target_id": "RQ2-10K-MS-A-207",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-208",
+      "target_id": "RQ2-10K-MS-A-208",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-209",
+      "target_id": "RQ2-10K-MS-A-209",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-210",
+      "target_id": "RQ2-10K-MS-A-210",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-211",
+      "target_id": "RQ2-10K-MS-A-211",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-212",
+      "target_id": "RQ2-10K-MS-A-212",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-213",
+      "target_id": "RQ2-10K-MS-A-213",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-214",
+      "target_id": "RQ2-10K-MS-A-214",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-215",
+      "target_id": "RQ2-10K-MS-A-215",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-216",
+      "target_id": "RQ2-10K-MS-A-216",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-217",
+      "target_id": "RQ2-10K-MS-A-217",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-218",
+      "target_id": "RQ2-10K-MS-A-218",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-219",
+      "target_id": "RQ2-10K-MS-A-219",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-220",
+      "target_id": "RQ2-10K-MS-A-220",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-221",
+      "target_id": "RQ2-10K-MS-A-221",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-222",
+      "target_id": "RQ2-10K-MS-A-222",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-223",
+      "target_id": "RQ2-10K-MS-A-223",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-224",
+      "target_id": "RQ2-10K-MS-A-224",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-225",
+      "target_id": "RQ2-10K-MS-A-225",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-226",
+      "target_id": "RQ2-10K-MS-A-226",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-227",
+      "target_id": "RQ2-10K-MS-A-227",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-228",
+      "target_id": "RQ2-10K-MS-A-228",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-229",
+      "target_id": "RQ2-10K-MS-A-229",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-230",
+      "target_id": "RQ2-10K-MS-A-230",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-231",
+      "target_id": "RQ2-10K-MS-A-231",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-232",
+      "target_id": "RQ2-10K-MS-A-232",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-233",
+      "target_id": "RQ2-10K-MS-A-233",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-234",
+      "target_id": "RQ2-10K-MS-A-234",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-235",
+      "target_id": "RQ2-10K-MS-A-235",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-236",
+      "target_id": "RQ2-10K-MS-A-236",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-237",
+      "target_id": "RQ2-10K-MS-A-237",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-238",
+      "target_id": "RQ2-10K-MS-A-238",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-239",
+      "target_id": "RQ2-10K-MS-A-239",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-240",
+      "target_id": "RQ2-10K-MS-A-240",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-241",
+      "target_id": "RQ2-10K-MS-A-241",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-242",
+      "target_id": "RQ2-10K-MS-A-242",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-243",
+      "target_id": "RQ2-10K-MS-A-243",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-244",
+      "target_id": "RQ2-10K-MS-A-244",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-245",
+      "target_id": "RQ2-10K-MS-A-245",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-246",
+      "target_id": "RQ2-10K-MS-A-246",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-247",
+      "target_id": "RQ2-10K-MS-A-247",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-248",
+      "target_id": "RQ2-10K-MS-A-248",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-249",
+      "target_id": "RQ2-10K-MS-A-249",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-250",
+      "target_id": "RQ2-10K-MS-A-250",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-251",
+      "target_id": "RQ2-10K-MS-A-251",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-252",
+      "target_id": "RQ2-10K-MS-A-252",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-253",
+      "target_id": "RQ2-10K-MS-A-253",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-254",
+      "target_id": "RQ2-10K-MS-A-254",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-255",
+      "target_id": "RQ2-10K-MS-A-255",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-256",
+      "target_id": "RQ2-10K-MS-A-256",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-257",
+      "target_id": "RQ2-10K-MS-A-257",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-258",
+      "target_id": "RQ2-10K-MS-A-258",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-259",
+      "target_id": "RQ2-10K-MS-A-259",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-260",
+      "target_id": "RQ2-10K-MS-A-260",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-261",
+      "target_id": "RQ2-10K-MS-A-261",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-262",
+      "target_id": "RQ2-10K-MS-A-262",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-263",
+      "target_id": "RQ2-10K-MS-A-263",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-264",
+      "target_id": "RQ2-10K-MS-A-264",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-265",
+      "target_id": "RQ2-10K-MS-A-265",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-266",
+      "target_id": "RQ2-10K-MS-A-266",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-267",
+      "target_id": "RQ2-10K-MS-A-267",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-268",
+      "target_id": "RQ2-10K-MS-A-268",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-269",
+      "target_id": "RQ2-10K-MS-A-269",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-270",
+      "target_id": "RQ2-10K-MS-A-270",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-271",
+      "target_id": "RQ2-10K-MS-A-271",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-272",
+      "target_id": "RQ2-10K-MS-A-272",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-273",
+      "target_id": "RQ2-10K-MS-A-273",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-274",
+      "target_id": "RQ2-10K-MS-A-274",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-275",
+      "target_id": "RQ2-10K-MS-A-275",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-276",
+      "target_id": "RQ2-10K-MS-A-276",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-277",
+      "target_id": "RQ2-10K-MS-A-277",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-278",
+      "target_id": "RQ2-10K-MS-A-278",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-279",
+      "target_id": "RQ2-10K-MS-A-279",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-280",
+      "target_id": "RQ2-10K-MS-A-280",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-281",
+      "target_id": "RQ2-10K-MS-A-281",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-282",
+      "target_id": "RQ2-10K-MS-A-282",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-283",
+      "target_id": "RQ2-10K-MS-A-283",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-284",
+      "target_id": "RQ2-10K-MS-A-284",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-285",
+      "target_id": "RQ2-10K-MS-A-285",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-286",
+      "target_id": "RQ2-10K-MS-A-286",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-287",
+      "target_id": "RQ2-10K-MS-A-287",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-288",
+      "target_id": "RQ2-10K-MS-A-288",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-289",
+      "target_id": "RQ2-10K-MS-A-289",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-290",
+      "target_id": "RQ2-10K-MS-A-290",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-291",
+      "target_id": "RQ2-10K-MS-A-291",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-292",
+      "target_id": "RQ2-10K-MS-A-292",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-293",
+      "target_id": "RQ2-10K-MS-A-293",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-294",
+      "target_id": "RQ2-10K-MS-A-294",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-295",
+      "target_id": "RQ2-10K-MS-A-295",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-296",
+      "target_id": "RQ2-10K-MS-A-296",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-297",
+      "target_id": "RQ2-10K-MS-A-297",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-298",
+      "target_id": "RQ2-10K-MS-A-298",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-299",
+      "target_id": "RQ2-10K-MS-A-299",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-300",
+      "target_id": "RQ2-10K-MS-A-300",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-301",
+      "target_id": "RQ2-10K-MS-A-301",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-302",
+      "target_id": "RQ2-10K-MS-A-302",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-303",
+      "target_id": "RQ2-10K-MS-A-303",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-304",
+      "target_id": "RQ2-10K-MS-A-304",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-305",
+      "target_id": "RQ2-10K-MS-A-305",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-306",
+      "target_id": "RQ2-10K-MS-A-306",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-307",
+      "target_id": "RQ2-10K-MS-A-307",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-308",
+      "target_id": "RQ2-10K-MS-A-308",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-309",
+      "target_id": "RQ2-10K-MS-A-309",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-310",
+      "target_id": "RQ2-10K-MS-A-310",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-311",
+      "target_id": "RQ2-10K-MS-A-311",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-312",
+      "target_id": "RQ2-10K-MS-A-312",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-313",
+      "target_id": "RQ2-10K-MS-A-313",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-314",
+      "target_id": "RQ2-10K-MS-A-314",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-315",
+      "target_id": "RQ2-10K-MS-A-315",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-316",
+      "target_id": "RQ2-10K-MS-A-316",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-317",
+      "target_id": "RQ2-10K-MS-A-317",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-318",
+      "target_id": "RQ2-10K-MS-A-318",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-319",
+      "target_id": "RQ2-10K-MS-A-319",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-320",
+      "target_id": "RQ2-10K-MS-A-320",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-321",
+      "target_id": "RQ2-10K-MS-A-321",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-322",
+      "target_id": "RQ2-10K-MS-A-322",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-323",
+      "target_id": "RQ2-10K-MS-A-323",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-324",
+      "target_id": "RQ2-10K-MS-A-324",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-325",
+      "target_id": "RQ2-10K-MS-A-325",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-326",
+      "target_id": "RQ2-10K-MS-A-326",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-327",
+      "target_id": "RQ2-10K-MS-A-327",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-328",
+      "target_id": "RQ2-10K-MS-A-328",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-329",
+      "target_id": "RQ2-10K-MS-A-329",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-330",
+      "target_id": "RQ2-10K-MS-A-330",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-331",
+      "target_id": "RQ2-10K-MS-A-331",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-332",
+      "target_id": "RQ2-10K-MS-A-332",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-333",
+      "target_id": "RQ2-10K-MS-A-333",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-334",
+      "target_id": "RQ2-10K-MS-A-334",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-335",
+      "target_id": "RQ2-10K-MS-A-335",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-336",
+      "target_id": "RQ2-10K-MS-A-336",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-337",
+      "target_id": "RQ2-10K-MS-A-337",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-338",
+      "target_id": "RQ2-10K-MS-A-338",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-339",
+      "target_id": "RQ2-10K-MS-A-339",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-340",
+      "target_id": "RQ2-10K-MS-A-340",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-341",
+      "target_id": "RQ2-10K-MS-A-341",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-342",
+      "target_id": "RQ2-10K-MS-A-342",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-343",
+      "target_id": "RQ2-10K-MS-A-343",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-344",
+      "target_id": "RQ2-10K-MS-A-344",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-345",
+      "target_id": "RQ2-10K-MS-A-345",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-346",
+      "target_id": "RQ2-10K-MS-A-346",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-347",
+      "target_id": "RQ2-10K-MS-A-347",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-348",
+      "target_id": "RQ2-10K-MS-A-348",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-349",
+      "target_id": "RQ2-10K-MS-A-349",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-350",
+      "target_id": "RQ2-10K-MS-A-350",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-351",
+      "target_id": "RQ2-10K-MS-A-351",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-352",
+      "target_id": "RQ2-10K-MS-A-352",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-353",
+      "target_id": "RQ2-10K-MS-A-353",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-354",
+      "target_id": "RQ2-10K-MS-A-354",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-355",
+      "target_id": "RQ2-10K-MS-A-355",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-356",
+      "target_id": "RQ2-10K-MS-A-356",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-357",
+      "target_id": "RQ2-10K-MS-A-357",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-358",
+      "target_id": "RQ2-10K-MS-A-358",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-359",
+      "target_id": "RQ2-10K-MS-A-359",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-360",
+      "target_id": "RQ2-10K-MS-A-360",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-361",
+      "target_id": "RQ2-10K-MS-A-361",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-362",
+      "target_id": "RQ2-10K-MS-A-362",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-363",
+      "target_id": "RQ2-10K-MS-A-363",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-364",
+      "target_id": "RQ2-10K-MS-A-364",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-365",
+      "target_id": "RQ2-10K-MS-A-365",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-366",
+      "target_id": "RQ2-10K-MS-A-366",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-367",
+      "target_id": "RQ2-10K-MS-A-367",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-368",
+      "target_id": "RQ2-10K-MS-A-368",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-369",
+      "target_id": "RQ2-10K-MS-A-369",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-370",
+      "target_id": "RQ2-10K-MS-A-370",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-371",
+      "target_id": "RQ2-10K-MS-A-371",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-372",
+      "target_id": "RQ2-10K-MS-A-372",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-373",
+      "target_id": "RQ2-10K-MS-A-373",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-374",
+      "target_id": "RQ2-10K-MS-A-374",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-375",
+      "target_id": "RQ2-10K-MS-A-375",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-376",
+      "target_id": "RQ2-10K-MS-A-376",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-377",
+      "target_id": "RQ2-10K-MS-A-377",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-378",
+      "target_id": "RQ2-10K-MS-A-378",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-379",
+      "target_id": "RQ2-10K-MS-A-379",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-380",
+      "target_id": "RQ2-10K-MS-A-380",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-381",
+      "target_id": "RQ2-10K-MS-A-381",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-382",
+      "target_id": "RQ2-10K-MS-A-382",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-383",
+      "target_id": "RQ2-10K-MS-A-383",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-384",
+      "target_id": "RQ2-10K-MS-A-384",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-385",
+      "target_id": "RQ2-10K-MS-A-385",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-386",
+      "target_id": "RQ2-10K-MS-A-386",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-387",
+      "target_id": "RQ2-10K-MS-A-387",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-388",
+      "target_id": "RQ2-10K-MS-A-388",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-389",
+      "target_id": "RQ2-10K-MS-A-389",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-390",
+      "target_id": "RQ2-10K-MS-A-390",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-391",
+      "target_id": "RQ2-10K-MS-A-391",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-392",
+      "target_id": "RQ2-10K-MS-A-392",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-393",
+      "target_id": "RQ2-10K-MS-A-393",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-394",
+      "target_id": "RQ2-10K-MS-A-394",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-395",
+      "target_id": "RQ2-10K-MS-A-395",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-396",
+      "target_id": "RQ2-10K-MS-A-396",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-397",
+      "target_id": "RQ2-10K-MS-A-397",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-398",
+      "target_id": "RQ2-10K-MS-A-398",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-399",
+      "target_id": "RQ2-10K-MS-A-399",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-400",
+      "target_id": "RQ2-10K-MS-A-400",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-401",
+      "target_id": "RQ2-10K-MS-A-401",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-402",
+      "target_id": "RQ2-10K-MS-A-402",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-403",
+      "target_id": "RQ2-10K-MS-A-403",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-404",
+      "target_id": "RQ2-10K-MS-A-404",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-405",
+      "target_id": "RQ2-10K-MS-A-405",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-406",
+      "target_id": "RQ2-10K-MS-A-406",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-407",
+      "target_id": "RQ2-10K-MS-A-407",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-408",
+      "target_id": "RQ2-10K-MS-A-408",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-409",
+      "target_id": "RQ2-10K-MS-A-409",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-410",
+      "target_id": "RQ2-10K-MS-A-410",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-411",
+      "target_id": "RQ2-10K-MS-A-411",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-412",
+      "target_id": "RQ2-10K-MS-A-412",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-413",
+      "target_id": "RQ2-10K-MS-A-413",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-414",
+      "target_id": "RQ2-10K-MS-A-414",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-415",
+      "target_id": "RQ2-10K-MS-A-415",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-416",
+      "target_id": "RQ2-10K-MS-A-416",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-417",
+      "target_id": "RQ2-10K-MS-A-417",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-418",
+      "target_id": "RQ2-10K-MS-A-418",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-419",
+      "target_id": "RQ2-10K-MS-A-419",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-420",
+      "target_id": "RQ2-10K-MS-A-420",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-421",
+      "target_id": "RQ2-10K-MS-A-421",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-422",
+      "target_id": "RQ2-10K-MS-A-422",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-423",
+      "target_id": "RQ2-10K-MS-A-423",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-424",
+      "target_id": "RQ2-10K-MS-A-424",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-425",
+      "target_id": "RQ2-10K-MS-A-425",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-426",
+      "target_id": "RQ2-10K-MS-A-426",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-427",
+      "target_id": "RQ2-10K-MS-A-427",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-428",
+      "target_id": "RQ2-10K-MS-A-428",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-429",
+      "target_id": "RQ2-10K-MS-A-429",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-430",
+      "target_id": "RQ2-10K-MS-A-430",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-431",
+      "target_id": "RQ2-10K-MS-A-431",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-432",
+      "target_id": "RQ2-10K-MS-A-432",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-433",
+      "target_id": "RQ2-10K-MS-A-433",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-434",
+      "target_id": "RQ2-10K-MS-A-434",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-435",
+      "target_id": "RQ2-10K-MS-A-435",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-436",
+      "target_id": "RQ2-10K-MS-A-436",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-437",
+      "target_id": "RQ2-10K-MS-A-437",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-438",
+      "target_id": "RQ2-10K-MS-A-438",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-439",
+      "target_id": "RQ2-10K-MS-A-439",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-440",
+      "target_id": "RQ2-10K-MS-A-440",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-441",
+      "target_id": "RQ2-10K-MS-A-441",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-442",
+      "target_id": "RQ2-10K-MS-A-442",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-443",
+      "target_id": "RQ2-10K-MS-A-443",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-444",
+      "target_id": "RQ2-10K-MS-A-444",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-445",
+      "target_id": "RQ2-10K-MS-A-445",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-446",
+      "target_id": "RQ2-10K-MS-A-446",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-447",
+      "target_id": "RQ2-10K-MS-A-447",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-448",
+      "target_id": "RQ2-10K-MS-A-448",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-449",
+      "target_id": "RQ2-10K-MS-A-449",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-450",
+      "target_id": "RQ2-10K-MS-A-450",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-451",
+      "target_id": "RQ2-10K-MS-A-451",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-452",
+      "target_id": "RQ2-10K-MS-A-452",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-453",
+      "target_id": "RQ2-10K-MS-A-453",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-454",
+      "target_id": "RQ2-10K-MS-A-454",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-455",
+      "target_id": "RQ2-10K-MS-A-455",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-456",
+      "target_id": "RQ2-10K-MS-A-456",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-457",
+      "target_id": "RQ2-10K-MS-A-457",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-458",
+      "target_id": "RQ2-10K-MS-A-458",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-459",
+      "target_id": "RQ2-10K-MS-A-459",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-460",
+      "target_id": "RQ2-10K-MS-A-460",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-461",
+      "target_id": "RQ2-10K-MS-A-461",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-462",
+      "target_id": "RQ2-10K-MS-A-462",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-463",
+      "target_id": "RQ2-10K-MS-A-463",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-464",
+      "target_id": "RQ2-10K-MS-A-464",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-465",
+      "target_id": "RQ2-10K-MS-A-465",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-466",
+      "target_id": "RQ2-10K-MS-A-466",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-467",
+      "target_id": "RQ2-10K-MS-A-467",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-468",
+      "target_id": "RQ2-10K-MS-A-468",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-469",
+      "target_id": "RQ2-10K-MS-A-469",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-470",
+      "target_id": "RQ2-10K-MS-A-470",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-471",
+      "target_id": "RQ2-10K-MS-A-471",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-472",
+      "target_id": "RQ2-10K-MS-A-472",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-473",
+      "target_id": "RQ2-10K-MS-A-473",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-474",
+      "target_id": "RQ2-10K-MS-A-474",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-475",
+      "target_id": "RQ2-10K-MS-A-475",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-476",
+      "target_id": "RQ2-10K-MS-A-476",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-477",
+      "target_id": "RQ2-10K-MS-A-477",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-478",
+      "target_id": "RQ2-10K-MS-A-478",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-479",
+      "target_id": "RQ2-10K-MS-A-479",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-480",
+      "target_id": "RQ2-10K-MS-A-480",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-481",
+      "target_id": "RQ2-10K-MS-A-481",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-482",
+      "target_id": "RQ2-10K-MS-A-482",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-483",
+      "target_id": "RQ2-10K-MS-A-483",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-484",
+      "target_id": "RQ2-10K-MS-A-484",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-485",
+      "target_id": "RQ2-10K-MS-A-485",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-486",
+      "target_id": "RQ2-10K-MS-A-486",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-487",
+      "target_id": "RQ2-10K-MS-A-487",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-488",
+      "target_id": "RQ2-10K-MS-A-488",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-489",
+      "target_id": "RQ2-10K-MS-A-489",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-490",
+      "target_id": "RQ2-10K-MS-A-490",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-491",
+      "target_id": "RQ2-10K-MS-A-491",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-492",
+      "target_id": "RQ2-10K-MS-A-492",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-493",
+      "target_id": "RQ2-10K-MS-A-493",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-494",
+      "target_id": "RQ2-10K-MS-A-494",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-495",
+      "target_id": "RQ2-10K-MS-A-495",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-496",
+      "target_id": "RQ2-10K-MS-A-496",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-497",
+      "target_id": "RQ2-10K-MS-A-497",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-498",
+      "target_id": "RQ2-10K-MS-A-498",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-499",
+      "target_id": "RQ2-10K-MS-A-499",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-500",
+      "target_id": "RQ2-10K-MS-A-500",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-501",
+      "target_id": "RQ2-10K-MS-A-501",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-502",
+      "target_id": "RQ2-10K-MS-A-502",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-503",
+      "target_id": "RQ2-10K-MS-A-503",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-504",
+      "target_id": "RQ2-10K-MS-A-504",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-505",
+      "target_id": "RQ2-10K-MS-A-505",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-506",
+      "target_id": "RQ2-10K-MS-A-506",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-507",
+      "target_id": "RQ2-10K-MS-A-507",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-508",
+      "target_id": "RQ2-10K-MS-A-508",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-509",
+      "target_id": "RQ2-10K-MS-A-509",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-510",
+      "target_id": "RQ2-10K-MS-A-510",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-511",
+      "target_id": "RQ2-10K-MS-A-511",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-512",
+      "target_id": "RQ2-10K-MS-A-512",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-513",
+      "target_id": "RQ2-10K-MS-A-513",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-514",
+      "target_id": "RQ2-10K-MS-A-514",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-515",
+      "target_id": "RQ2-10K-MS-A-515",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-516",
+      "target_id": "RQ2-10K-MS-A-516",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-517",
+      "target_id": "RQ2-10K-MS-A-517",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-518",
+      "target_id": "RQ2-10K-MS-A-518",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-519",
+      "target_id": "RQ2-10K-MS-A-519",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-520",
+      "target_id": "RQ2-10K-MS-A-520",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-521",
+      "target_id": "RQ2-10K-MS-A-521",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-522",
+      "target_id": "RQ2-10K-MS-A-522",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-523",
+      "target_id": "RQ2-10K-MS-A-523",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-524",
+      "target_id": "RQ2-10K-MS-A-524",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-525",
+      "target_id": "RQ2-10K-MS-A-525",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-526",
+      "target_id": "RQ2-10K-MS-A-526",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-527",
+      "target_id": "RQ2-10K-MS-A-527",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-528",
+      "target_id": "RQ2-10K-MS-A-528",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-529",
+      "target_id": "RQ2-10K-MS-A-529",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-530",
+      "target_id": "RQ2-10K-MS-A-530",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-531",
+      "target_id": "RQ2-10K-MS-A-531",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-532",
+      "target_id": "RQ2-10K-MS-A-532",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-533",
+      "target_id": "RQ2-10K-MS-A-533",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-534",
+      "target_id": "RQ2-10K-MS-A-534",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-535",
+      "target_id": "RQ2-10K-MS-A-535",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-536",
+      "target_id": "RQ2-10K-MS-A-536",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-537",
+      "target_id": "RQ2-10K-MS-A-537",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-538",
+      "target_id": "RQ2-10K-MS-A-538",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-539",
+      "target_id": "RQ2-10K-MS-A-539",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-540",
+      "target_id": "RQ2-10K-MS-A-540",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-541",
+      "target_id": "RQ2-10K-MS-A-541",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-542",
+      "target_id": "RQ2-10K-MS-A-542",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-543",
+      "target_id": "RQ2-10K-MS-A-543",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-544",
+      "target_id": "RQ2-10K-MS-A-544",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-545",
+      "target_id": "RQ2-10K-MS-A-545",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-546",
+      "target_id": "RQ2-10K-MS-A-546",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-547",
+      "target_id": "RQ2-10K-MS-A-547",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-548",
+      "target_id": "RQ2-10K-MS-A-548",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-549",
+      "target_id": "RQ2-10K-MS-A-549",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-550",
+      "target_id": "RQ2-10K-MS-A-550",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-551",
+      "target_id": "RQ2-10K-MS-A-551",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-552",
+      "target_id": "RQ2-10K-MS-A-552",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-553",
+      "target_id": "RQ2-10K-MS-A-553",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-554",
+      "target_id": "RQ2-10K-MS-A-554",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-555",
+      "target_id": "RQ2-10K-MS-A-555",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-556",
+      "target_id": "RQ2-10K-MS-A-556",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-557",
+      "target_id": "RQ2-10K-MS-A-557",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-558",
+      "target_id": "RQ2-10K-MS-A-558",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-559",
+      "target_id": "RQ2-10K-MS-A-559",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-560",
+      "target_id": "RQ2-10K-MS-A-560",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-561",
+      "target_id": "RQ2-10K-MS-A-561",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-562",
+      "target_id": "RQ2-10K-MS-A-562",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-563",
+      "target_id": "RQ2-10K-MS-A-563",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-564",
+      "target_id": "RQ2-10K-MS-A-564",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-565",
+      "target_id": "RQ2-10K-MS-A-565",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-566",
+      "target_id": "RQ2-10K-MS-A-566",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-567",
+      "target_id": "RQ2-10K-MS-A-567",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-568",
+      "target_id": "RQ2-10K-MS-A-568",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-569",
+      "target_id": "RQ2-10K-MS-A-569",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-570",
+      "target_id": "RQ2-10K-MS-A-570",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-571",
+      "target_id": "RQ2-10K-MS-A-571",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-572",
+      "target_id": "RQ2-10K-MS-A-572",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-573",
+      "target_id": "RQ2-10K-MS-A-573",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-574",
+      "target_id": "RQ2-10K-MS-A-574",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-575",
+      "target_id": "RQ2-10K-MS-A-575",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-576",
+      "target_id": "RQ2-10K-MS-A-576",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-577",
+      "target_id": "RQ2-10K-MS-A-577",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-578",
+      "target_id": "RQ2-10K-MS-A-578",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-579",
+      "target_id": "RQ2-10K-MS-A-579",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-580",
+      "target_id": "RQ2-10K-MS-A-580",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-581",
+      "target_id": "RQ2-10K-MS-A-581",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-582",
+      "target_id": "RQ2-10K-MS-A-582",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-583",
+      "target_id": "RQ2-10K-MS-A-583",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-584",
+      "target_id": "RQ2-10K-MS-A-584",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-585",
+      "target_id": "RQ2-10K-MS-A-585",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-586",
+      "target_id": "RQ2-10K-MS-A-586",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-587",
+      "target_id": "RQ2-10K-MS-A-587",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-588",
+      "target_id": "RQ2-10K-MS-A-588",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-589",
+      "target_id": "RQ2-10K-MS-A-589",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-590",
+      "target_id": "RQ2-10K-MS-A-590",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-591",
+      "target_id": "RQ2-10K-MS-A-591",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-592",
+      "target_id": "RQ2-10K-MS-A-592",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-593",
+      "target_id": "RQ2-10K-MS-A-593",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-594",
+      "target_id": "RQ2-10K-MS-A-594",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-595",
+      "target_id": "RQ2-10K-MS-A-595",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-596",
+      "target_id": "RQ2-10K-MS-A-596",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-597",
+      "target_id": "RQ2-10K-MS-A-597",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-598",
+      "target_id": "RQ2-10K-MS-A-598",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-599",
+      "target_id": "RQ2-10K-MS-A-599",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-600",
+      "target_id": "RQ2-10K-MS-A-600",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-601",
+      "target_id": "RQ2-10K-MS-A-601",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-602",
+      "target_id": "RQ2-10K-MS-A-602",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-603",
+      "target_id": "RQ2-10K-MS-A-603",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-604",
+      "target_id": "RQ2-10K-MS-A-604",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-605",
+      "target_id": "RQ2-10K-MS-A-605",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-606",
+      "target_id": "RQ2-10K-MS-A-606",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-607",
+      "target_id": "RQ2-10K-MS-A-607",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-608",
+      "target_id": "RQ2-10K-MS-A-608",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-609",
+      "target_id": "RQ2-10K-MS-A-609",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-610",
+      "target_id": "RQ2-10K-MS-A-610",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-611",
+      "target_id": "RQ2-10K-MS-A-611",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-612",
+      "target_id": "RQ2-10K-MS-A-612",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-613",
+      "target_id": "RQ2-10K-MS-A-613",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-614",
+      "target_id": "RQ2-10K-MS-A-614",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-615",
+      "target_id": "RQ2-10K-MS-A-615",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-616",
+      "target_id": "RQ2-10K-MS-A-616",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-617",
+      "target_id": "RQ2-10K-MS-A-617",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-618",
+      "target_id": "RQ2-10K-MS-A-618",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-619",
+      "target_id": "RQ2-10K-MS-A-619",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-620",
+      "target_id": "RQ2-10K-MS-A-620",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-621",
+      "target_id": "RQ2-10K-MS-A-621",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-622",
+      "target_id": "RQ2-10K-MS-A-622",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-623",
+      "target_id": "RQ2-10K-MS-A-623",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-624",
+      "target_id": "RQ2-10K-MS-A-624",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-625",
+      "target_id": "RQ2-10K-MS-A-625",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-626",
+      "target_id": "RQ2-10K-MS-A-626",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-627",
+      "target_id": "RQ2-10K-MS-A-627",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-628",
+      "target_id": "RQ2-10K-MS-A-628",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-629",
+      "target_id": "RQ2-10K-MS-A-629",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-630",
+      "target_id": "RQ2-10K-MS-A-630",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-631",
+      "target_id": "RQ2-10K-MS-A-631",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-632",
+      "target_id": "RQ2-10K-MS-A-632",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-633",
+      "target_id": "RQ2-10K-MS-A-633",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-634",
+      "target_id": "RQ2-10K-MS-A-634",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-635",
+      "target_id": "RQ2-10K-MS-A-635",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-636",
+      "target_id": "RQ2-10K-MS-A-636",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-637",
+      "target_id": "RQ2-10K-MS-A-637",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-638",
+      "target_id": "RQ2-10K-MS-A-638",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-639",
+      "target_id": "RQ2-10K-MS-A-639",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-640",
+      "target_id": "RQ2-10K-MS-A-640",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-641",
+      "target_id": "RQ2-10K-MS-A-641",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-642",
+      "target_id": "RQ2-10K-MS-A-642",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-643",
+      "target_id": "RQ2-10K-MS-A-643",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-644",
+      "target_id": "RQ2-10K-MS-A-644",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-645",
+      "target_id": "RQ2-10K-MS-A-645",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-646",
+      "target_id": "RQ2-10K-MS-A-646",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-647",
+      "target_id": "RQ2-10K-MS-A-647",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-648",
+      "target_id": "RQ2-10K-MS-A-648",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-649",
+      "target_id": "RQ2-10K-MS-A-649",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-650",
+      "target_id": "RQ2-10K-MS-A-650",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-651",
+      "target_id": "RQ2-10K-MS-A-651",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-652",
+      "target_id": "RQ2-10K-MS-A-652",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-653",
+      "target_id": "RQ2-10K-MS-A-653",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-654",
+      "target_id": "RQ2-10K-MS-A-654",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-655",
+      "target_id": "RQ2-10K-MS-A-655",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-656",
+      "target_id": "RQ2-10K-MS-A-656",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-657",
+      "target_id": "RQ2-10K-MS-A-657",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-658",
+      "target_id": "RQ2-10K-MS-A-658",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-659",
+      "target_id": "RQ2-10K-MS-A-659",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-660",
+      "target_id": "RQ2-10K-MS-A-660",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-661",
+      "target_id": "RQ2-10K-MS-A-661",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-662",
+      "target_id": "RQ2-10K-MS-A-662",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-663",
+      "target_id": "RQ2-10K-MS-A-663",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-664",
+      "target_id": "RQ2-10K-MS-A-664",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-665",
+      "target_id": "RQ2-10K-MS-A-665",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-666",
+      "target_id": "RQ2-10K-MS-A-666",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-667",
+      "target_id": "RQ2-10K-MS-A-667",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-668",
+      "target_id": "RQ2-10K-MS-A-668",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-669",
+      "target_id": "RQ2-10K-MS-A-669",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-670",
+      "target_id": "RQ2-10K-MS-A-670",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-671",
+      "target_id": "RQ2-10K-MS-A-671",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-672",
+      "target_id": "RQ2-10K-MS-A-672",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-673",
+      "target_id": "RQ2-10K-MS-A-673",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-674",
+      "target_id": "RQ2-10K-MS-A-674",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-675",
+      "target_id": "RQ2-10K-MS-A-675",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-676",
+      "target_id": "RQ2-10K-MS-A-676",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-677",
+      "target_id": "RQ2-10K-MS-A-677",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-678",
+      "target_id": "RQ2-10K-MS-A-678",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-679",
+      "target_id": "RQ2-10K-MS-A-679",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-680",
+      "target_id": "RQ2-10K-MS-A-680",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-681",
+      "target_id": "RQ2-10K-MS-A-681",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-682",
+      "target_id": "RQ2-10K-MS-A-682",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-683",
+      "target_id": "RQ2-10K-MS-A-683",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-684",
+      "target_id": "RQ2-10K-MS-A-684",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-685",
+      "target_id": "RQ2-10K-MS-A-685",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-686",
+      "target_id": "RQ2-10K-MS-A-686",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-687",
+      "target_id": "RQ2-10K-MS-A-687",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-688",
+      "target_id": "RQ2-10K-MS-A-688",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-689",
+      "target_id": "RQ2-10K-MS-A-689",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-690",
+      "target_id": "RQ2-10K-MS-A-690",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-691",
+      "target_id": "RQ2-10K-MS-A-691",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-692",
+      "target_id": "RQ2-10K-MS-A-692",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-693",
+      "target_id": "RQ2-10K-MS-A-693",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-694",
+      "target_id": "RQ2-10K-MS-A-694",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-695",
+      "target_id": "RQ2-10K-MS-A-695",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-696",
+      "target_id": "RQ2-10K-MS-A-696",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-697",
+      "target_id": "RQ2-10K-MS-A-697",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-698",
+      "target_id": "RQ2-10K-MS-A-698",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-699",
+      "target_id": "RQ2-10K-MS-A-699",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-700",
+      "target_id": "RQ2-10K-MS-A-700",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-701",
+      "target_id": "RQ2-10K-MS-A-701",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-702",
+      "target_id": "RQ2-10K-MS-A-702",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-703",
+      "target_id": "RQ2-10K-MS-A-703",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-704",
+      "target_id": "RQ2-10K-MS-A-704",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-705",
+      "target_id": "RQ2-10K-MS-A-705",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-706",
+      "target_id": "RQ2-10K-MS-A-706",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-707",
+      "target_id": "RQ2-10K-MS-A-707",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-708",
+      "target_id": "RQ2-10K-MS-A-708",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-709",
+      "target_id": "RQ2-10K-MS-A-709",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-710",
+      "target_id": "RQ2-10K-MS-A-710",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-711",
+      "target_id": "RQ2-10K-MS-A-711",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-712",
+      "target_id": "RQ2-10K-MS-A-712",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-713",
+      "target_id": "RQ2-10K-MS-A-713",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-714",
+      "target_id": "RQ2-10K-MS-A-714",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-715",
+      "target_id": "RQ2-10K-MS-A-715",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-716",
+      "target_id": "RQ2-10K-MS-A-716",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-717",
+      "target_id": "RQ2-10K-MS-A-717",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-718",
+      "target_id": "RQ2-10K-MS-A-718",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-719",
+      "target_id": "RQ2-10K-MS-A-719",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-720",
+      "target_id": "RQ2-10K-MS-A-720",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-721",
+      "target_id": "RQ2-10K-MS-A-721",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-722",
+      "target_id": "RQ2-10K-MS-A-722",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-723",
+      "target_id": "RQ2-10K-MS-A-723",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-724",
+      "target_id": "RQ2-10K-MS-A-724",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-725",
+      "target_id": "RQ2-10K-MS-A-725",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-726",
+      "target_id": "RQ2-10K-MS-A-726",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-727",
+      "target_id": "RQ2-10K-MS-A-727",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-728",
+      "target_id": "RQ2-10K-MS-A-728",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-729",
+      "target_id": "RQ2-10K-MS-A-729",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-730",
+      "target_id": "RQ2-10K-MS-A-730",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-731",
+      "target_id": "RQ2-10K-MS-A-731",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-732",
+      "target_id": "RQ2-10K-MS-A-732",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-733",
+      "target_id": "RQ2-10K-MS-A-733",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-734",
+      "target_id": "RQ2-10K-MS-A-734",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-735",
+      "target_id": "RQ2-10K-MS-A-735",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-736",
+      "target_id": "RQ2-10K-MS-A-736",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-737",
+      "target_id": "RQ2-10K-MS-A-737",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-738",
+      "target_id": "RQ2-10K-MS-A-738",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-739",
+      "target_id": "RQ2-10K-MS-A-739",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-740",
+      "target_id": "RQ2-10K-MS-A-740",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-741",
+      "target_id": "RQ2-10K-MS-A-741",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-742",
+      "target_id": "RQ2-10K-MS-A-742",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-743",
+      "target_id": "RQ2-10K-MS-A-743",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-744",
+      "target_id": "RQ2-10K-MS-A-744",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-745",
+      "target_id": "RQ2-10K-MS-A-745",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-746",
+      "target_id": "RQ2-10K-MS-A-746",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-747",
+      "target_id": "RQ2-10K-MS-A-747",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-748",
+      "target_id": "RQ2-10K-MS-A-748",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-749",
+      "target_id": "RQ2-10K-MS-A-749",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-750",
+      "target_id": "RQ2-10K-MS-A-750",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-751",
+      "target_id": "RQ2-10K-MS-A-751",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-752",
+      "target_id": "RQ2-10K-MS-A-752",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-753",
+      "target_id": "RQ2-10K-MS-A-753",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-754",
+      "target_id": "RQ2-10K-MS-A-754",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-755",
+      "target_id": "RQ2-10K-MS-A-755",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-756",
+      "target_id": "RQ2-10K-MS-A-756",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-757",
+      "target_id": "RQ2-10K-MS-A-757",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-758",
+      "target_id": "RQ2-10K-MS-A-758",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-759",
+      "target_id": "RQ2-10K-MS-A-759",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-760",
+      "target_id": "RQ2-10K-MS-A-760",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-761",
+      "target_id": "RQ2-10K-MS-A-761",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-762",
+      "target_id": "RQ2-10K-MS-A-762",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-763",
+      "target_id": "RQ2-10K-MS-A-763",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-764",
+      "target_id": "RQ2-10K-MS-A-764",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-765",
+      "target_id": "RQ2-10K-MS-A-765",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-766",
+      "target_id": "RQ2-10K-MS-A-766",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-767",
+      "target_id": "RQ2-10K-MS-A-767",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-768",
+      "target_id": "RQ2-10K-MS-A-768",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-769",
+      "target_id": "RQ2-10K-MS-A-769",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-770",
+      "target_id": "RQ2-10K-MS-A-770",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-771",
+      "target_id": "RQ2-10K-MS-A-771",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-772",
+      "target_id": "RQ2-10K-MS-A-772",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-773",
+      "target_id": "RQ2-10K-MS-A-773",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-774",
+      "target_id": "RQ2-10K-MS-A-774",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-775",
+      "target_id": "RQ2-10K-MS-A-775",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-776",
+      "target_id": "RQ2-10K-MS-A-776",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-777",
+      "target_id": "RQ2-10K-MS-A-777",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-778",
+      "target_id": "RQ2-10K-MS-A-778",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-779",
+      "target_id": "RQ2-10K-MS-A-779",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-780",
+      "target_id": "RQ2-10K-MS-A-780",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-781",
+      "target_id": "RQ2-10K-MS-A-781",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-782",
+      "target_id": "RQ2-10K-MS-A-782",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-783",
+      "target_id": "RQ2-10K-MS-A-783",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-784",
+      "target_id": "RQ2-10K-MS-A-784",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-785",
+      "target_id": "RQ2-10K-MS-A-785",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-786",
+      "target_id": "RQ2-10K-MS-A-786",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-787",
+      "target_id": "RQ2-10K-MS-A-787",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-788",
+      "target_id": "RQ2-10K-MS-A-788",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-789",
+      "target_id": "RQ2-10K-MS-A-789",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-790",
+      "target_id": "RQ2-10K-MS-A-790",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-791",
+      "target_id": "RQ2-10K-MS-A-791",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-792",
+      "target_id": "RQ2-10K-MS-A-792",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-793",
+      "target_id": "RQ2-10K-MS-A-793",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-794",
+      "target_id": "RQ2-10K-MS-A-794",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-795",
+      "target_id": "RQ2-10K-MS-A-795",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-796",
+      "target_id": "RQ2-10K-MS-A-796",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-797",
+      "target_id": "RQ2-10K-MS-A-797",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-798",
+      "target_id": "RQ2-10K-MS-A-798",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-799",
+      "target_id": "RQ2-10K-MS-A-799",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-800",
+      "target_id": "RQ2-10K-MS-A-800",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-801",
+      "target_id": "RQ2-10K-MS-A-801",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-802",
+      "target_id": "RQ2-10K-MS-A-802",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-803",
+      "target_id": "RQ2-10K-MS-A-803",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-804",
+      "target_id": "RQ2-10K-MS-A-804",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-805",
+      "target_id": "RQ2-10K-MS-A-805",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-806",
+      "target_id": "RQ2-10K-MS-A-806",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-807",
+      "target_id": "RQ2-10K-MS-A-807",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-808",
+      "target_id": "RQ2-10K-MS-A-808",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-809",
+      "target_id": "RQ2-10K-MS-A-809",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-810",
+      "target_id": "RQ2-10K-MS-A-810",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-811",
+      "target_id": "RQ2-10K-MS-A-811",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-812",
+      "target_id": "RQ2-10K-MS-A-812",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-813",
+      "target_id": "RQ2-10K-MS-A-813",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-814",
+      "target_id": "RQ2-10K-MS-A-814",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-815",
+      "target_id": "RQ2-10K-MS-A-815",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-816",
+      "target_id": "RQ2-10K-MS-A-816",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-817",
+      "target_id": "RQ2-10K-MS-A-817",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-818",
+      "target_id": "RQ2-10K-MS-A-818",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-819",
+      "target_id": "RQ2-10K-MS-A-819",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-820",
+      "target_id": "RQ2-10K-MS-A-820",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-821",
+      "target_id": "RQ2-10K-MS-A-821",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-822",
+      "target_id": "RQ2-10K-MS-A-822",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-823",
+      "target_id": "RQ2-10K-MS-A-823",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-824",
+      "target_id": "RQ2-10K-MS-A-824",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-825",
+      "target_id": "RQ2-10K-MS-A-825",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-826",
+      "target_id": "RQ2-10K-MS-A-826",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-827",
+      "target_id": "RQ2-10K-MS-A-827",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-828",
+      "target_id": "RQ2-10K-MS-A-828",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-829",
+      "target_id": "RQ2-10K-MS-A-829",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-830",
+      "target_id": "RQ2-10K-MS-A-830",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-831",
+      "target_id": "RQ2-10K-MS-A-831",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-832",
+      "target_id": "RQ2-10K-MS-A-832",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-833",
+      "target_id": "RQ2-10K-MS-A-833",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-834",
+      "target_id": "RQ2-10K-MS-A-834",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-835",
+      "target_id": "RQ2-10K-MS-A-835",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-836",
+      "target_id": "RQ2-10K-MS-A-836",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-837",
+      "target_id": "RQ2-10K-MS-A-837",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-838",
+      "target_id": "RQ2-10K-MS-A-838",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-839",
+      "target_id": "RQ2-10K-MS-A-839",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-840",
+      "target_id": "RQ2-10K-MS-A-840",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-841",
+      "target_id": "RQ2-10K-MS-A-841",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-842",
+      "target_id": "RQ2-10K-MS-A-842",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-843",
+      "target_id": "RQ2-10K-MS-A-843",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-844",
+      "target_id": "RQ2-10K-MS-A-844",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-845",
+      "target_id": "RQ2-10K-MS-A-845",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-846",
+      "target_id": "RQ2-10K-MS-A-846",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-847",
+      "target_id": "RQ2-10K-MS-A-847",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-848",
+      "target_id": "RQ2-10K-MS-A-848",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-849",
+      "target_id": "RQ2-10K-MS-A-849",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-850",
+      "target_id": "RQ2-10K-MS-A-850",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-851",
+      "target_id": "RQ2-10K-MS-A-851",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-852",
+      "target_id": "RQ2-10K-MS-A-852",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-853",
+      "target_id": "RQ2-10K-MS-A-853",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-854",
+      "target_id": "RQ2-10K-MS-A-854",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-855",
+      "target_id": "RQ2-10K-MS-A-855",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-856",
+      "target_id": "RQ2-10K-MS-A-856",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-857",
+      "target_id": "RQ2-10K-MS-A-857",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-858",
+      "target_id": "RQ2-10K-MS-A-858",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-859",
+      "target_id": "RQ2-10K-MS-A-859",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-860",
+      "target_id": "RQ2-10K-MS-A-860",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-861",
+      "target_id": "RQ2-10K-MS-A-861",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-862",
+      "target_id": "RQ2-10K-MS-A-862",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-863",
+      "target_id": "RQ2-10K-MS-A-863",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-864",
+      "target_id": "RQ2-10K-MS-A-864",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-865",
+      "target_id": "RQ2-10K-MS-A-865",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-866",
+      "target_id": "RQ2-10K-MS-A-866",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-867",
+      "target_id": "RQ2-10K-MS-A-867",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-868",
+      "target_id": "RQ2-10K-MS-A-868",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-869",
+      "target_id": "RQ2-10K-MS-A-869",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-870",
+      "target_id": "RQ2-10K-MS-A-870",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-871",
+      "target_id": "RQ2-10K-MS-A-871",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-872",
+      "target_id": "RQ2-10K-MS-A-872",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-873",
+      "target_id": "RQ2-10K-MS-A-873",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-874",
+      "target_id": "RQ2-10K-MS-A-874",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-875",
+      "target_id": "RQ2-10K-MS-A-875",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-876",
+      "target_id": "RQ2-10K-MS-A-876",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-877",
+      "target_id": "RQ2-10K-MS-A-877",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-878",
+      "target_id": "RQ2-10K-MS-A-878",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-879",
+      "target_id": "RQ2-10K-MS-A-879",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-880",
+      "target_id": "RQ2-10K-MS-A-880",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-881",
+      "target_id": "RQ2-10K-MS-A-881",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-882",
+      "target_id": "RQ2-10K-MS-A-882",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-883",
+      "target_id": "RQ2-10K-MS-A-883",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-884",
+      "target_id": "RQ2-10K-MS-A-884",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-885",
+      "target_id": "RQ2-10K-MS-A-885",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-886",
+      "target_id": "RQ2-10K-MS-A-886",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-887",
+      "target_id": "RQ2-10K-MS-A-887",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-888",
+      "target_id": "RQ2-10K-MS-A-888",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-889",
+      "target_id": "RQ2-10K-MS-A-889",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-890",
+      "target_id": "RQ2-10K-MS-A-890",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-891",
+      "target_id": "RQ2-10K-MS-A-891",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-892",
+      "target_id": "RQ2-10K-MS-A-892",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-893",
+      "target_id": "RQ2-10K-MS-A-893",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-894",
+      "target_id": "RQ2-10K-MS-A-894",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-895",
+      "target_id": "RQ2-10K-MS-A-895",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-896",
+      "target_id": "RQ2-10K-MS-A-896",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-897",
+      "target_id": "RQ2-10K-MS-A-897",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-898",
+      "target_id": "RQ2-10K-MS-A-898",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-899",
+      "target_id": "RQ2-10K-MS-A-899",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-900",
+      "target_id": "RQ2-10K-MS-A-900",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-901",
+      "target_id": "RQ2-10K-MS-A-901",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-902",
+      "target_id": "RQ2-10K-MS-A-902",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-903",
+      "target_id": "RQ2-10K-MS-A-903",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-904",
+      "target_id": "RQ2-10K-MS-A-904",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-905",
+      "target_id": "RQ2-10K-MS-A-905",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-906",
+      "target_id": "RQ2-10K-MS-A-906",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-907",
+      "target_id": "RQ2-10K-MS-A-907",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-908",
+      "target_id": "RQ2-10K-MS-A-908",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-909",
+      "target_id": "RQ2-10K-MS-A-909",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-910",
+      "target_id": "RQ2-10K-MS-A-910",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-911",
+      "target_id": "RQ2-10K-MS-A-911",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-912",
+      "target_id": "RQ2-10K-MS-A-912",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-913",
+      "target_id": "RQ2-10K-MS-A-913",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-914",
+      "target_id": "RQ2-10K-MS-A-914",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-915",
+      "target_id": "RQ2-10K-MS-A-915",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-916",
+      "target_id": "RQ2-10K-MS-A-916",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-917",
+      "target_id": "RQ2-10K-MS-A-917",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-918",
+      "target_id": "RQ2-10K-MS-A-918",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-919",
+      "target_id": "RQ2-10K-MS-A-919",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-920",
+      "target_id": "RQ2-10K-MS-A-920",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-921",
+      "target_id": "RQ2-10K-MS-A-921",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-922",
+      "target_id": "RQ2-10K-MS-A-922",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-923",
+      "target_id": "RQ2-10K-MS-A-923",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-924",
+      "target_id": "RQ2-10K-MS-A-924",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-925",
+      "target_id": "RQ2-10K-MS-A-925",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-926",
+      "target_id": "RQ2-10K-MS-A-926",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-927",
+      "target_id": "RQ2-10K-MS-A-927",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-928",
+      "target_id": "RQ2-10K-MS-A-928",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-929",
+      "target_id": "RQ2-10K-MS-A-929",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-930",
+      "target_id": "RQ2-10K-MS-A-930",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-931",
+      "target_id": "RQ2-10K-MS-A-931",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-932",
+      "target_id": "RQ2-10K-MS-A-932",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-933",
+      "target_id": "RQ2-10K-MS-A-933",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-934",
+      "target_id": "RQ2-10K-MS-A-934",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-935",
+      "target_id": "RQ2-10K-MS-A-935",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-936",
+      "target_id": "RQ2-10K-MS-A-936",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-937",
+      "target_id": "RQ2-10K-MS-A-937",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-938",
+      "target_id": "RQ2-10K-MS-A-938",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-939",
+      "target_id": "RQ2-10K-MS-A-939",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-940",
+      "target_id": "RQ2-10K-MS-A-940",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-941",
+      "target_id": "RQ2-10K-MS-A-941",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-942",
+      "target_id": "RQ2-10K-MS-A-942",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-943",
+      "target_id": "RQ2-10K-MS-A-943",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-944",
+      "target_id": "RQ2-10K-MS-A-944",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-945",
+      "target_id": "RQ2-10K-MS-A-945",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-946",
+      "target_id": "RQ2-10K-MS-A-946",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-947",
+      "target_id": "RQ2-10K-MS-A-947",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-948",
+      "target_id": "RQ2-10K-MS-A-948",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-949",
+      "target_id": "RQ2-10K-MS-A-949",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-950",
+      "target_id": "RQ2-10K-MS-A-950",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-951",
+      "target_id": "RQ2-10K-MS-A-951",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-952",
+      "target_id": "RQ2-10K-MS-A-952",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-953",
+      "target_id": "RQ2-10K-MS-A-953",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-954",
+      "target_id": "RQ2-10K-MS-A-954",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-955",
+      "target_id": "RQ2-10K-MS-A-955",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-956",
+      "target_id": "RQ2-10K-MS-A-956",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-957",
+      "target_id": "RQ2-10K-MS-A-957",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-958",
+      "target_id": "RQ2-10K-MS-A-958",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-959",
+      "target_id": "RQ2-10K-MS-A-959",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-960",
+      "target_id": "RQ2-10K-MS-A-960",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-961",
+      "target_id": "RQ2-10K-MS-A-961",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-962",
+      "target_id": "RQ2-10K-MS-A-962",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-963",
+      "target_id": "RQ2-10K-MS-A-963",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-964",
+      "target_id": "RQ2-10K-MS-A-964",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-965",
+      "target_id": "RQ2-10K-MS-A-965",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-966",
+      "target_id": "RQ2-10K-MS-A-966",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-967",
+      "target_id": "RQ2-10K-MS-A-967",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-968",
+      "target_id": "RQ2-10K-MS-A-968",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-969",
+      "target_id": "RQ2-10K-MS-A-969",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-970",
+      "target_id": "RQ2-10K-MS-A-970",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-971",
+      "target_id": "RQ2-10K-MS-A-971",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-972",
+      "target_id": "RQ2-10K-MS-A-972",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-973",
+      "target_id": "RQ2-10K-MS-A-973",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-974",
+      "target_id": "RQ2-10K-MS-A-974",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-975",
+      "target_id": "RQ2-10K-MS-A-975",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-976",
+      "target_id": "RQ2-10K-MS-A-976",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-977",
+      "target_id": "RQ2-10K-MS-A-977",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-978",
+      "target_id": "RQ2-10K-MS-A-978",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-979",
+      "target_id": "RQ2-10K-MS-A-979",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-980",
+      "target_id": "RQ2-10K-MS-A-980",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-981",
+      "target_id": "RQ2-10K-MS-A-981",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-982",
+      "target_id": "RQ2-10K-MS-A-982",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-983",
+      "target_id": "RQ2-10K-MS-A-983",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-984",
+      "target_id": "RQ2-10K-MS-A-984",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-985",
+      "target_id": "RQ2-10K-MS-A-985",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-986",
+      "target_id": "RQ2-10K-MS-A-986",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-987",
+      "target_id": "RQ2-10K-MS-A-987",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-988",
+      "target_id": "RQ2-10K-MS-A-988",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-989",
+      "target_id": "RQ2-10K-MS-A-989",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-990",
+      "target_id": "RQ2-10K-MS-A-990",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-991",
+      "target_id": "RQ2-10K-MS-A-991",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-992",
+      "target_id": "RQ2-10K-MS-A-992",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-993",
+      "target_id": "RQ2-10K-MS-A-993",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-994",
+      "target_id": "RQ2-10K-MS-A-994",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-995",
+      "target_id": "RQ2-10K-MS-A-995",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-996",
+      "target_id": "RQ2-10K-MS-A-996",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-997",
+      "target_id": "RQ2-10K-MS-A-997",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-998",
+      "target_id": "RQ2-10K-MS-A-998",
+      "rel_type": "TEACHES"
+    },
+    {
+      "dataset": "10k",
+      "source_id": "RQ2-10K-MOD-999",
+      "target_id": "RQ2-10K-MS-A-999",
+      "rel_type": "TEACHES"
+    }
+  ]
+}
