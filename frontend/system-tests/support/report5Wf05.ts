@@ -194,7 +194,7 @@ export async function savedPathway(page: Page, id: string, predicate: (view: Pat
 }
 
 export async function reviewPathway(page: Page, id: string, decision: 'confirmation' | 'rejection') {
-  await page.goto('/expert/pathway-review/' + id)
+  await openWorkspacePage(page, '/expert/pathway-review/' + id)
   const selected = decision === 'confirmation' ? /^(Approve|Confirm approval)$/i : /^Reject pathway$/i
   await page.getByRole('main').getByRole('button', { name: selected }).first().click()
   const dialog = page.getByRole('dialog')
@@ -234,7 +234,7 @@ export async function learn(page: Page, step: Pathway['steps'][number]) {
   const open = details.getByRole('link', { name: 'Open module', exact: true })
   await expect(open).toHaveAttribute('href', new RegExp('/employee/modules/' + encodeURIComponent(option.moduleId) + '$'))
   const assessment = /Open Skill Assessment|Take Skill Assessment|Start Skill Assessment|Retake Skill Assessment/i
-  if (!await details.getByRole('button', { name: assessment }).count()) {
+  if (!step.options[0].completedAt) {
     await open.click()
     await page.waitForURL(/\/employee\/modules\//)
     const complete = page.getByRole('button', { name: 'Mark as completed', exact: true })
@@ -308,7 +308,7 @@ export async function answerPaper(page: Page, paper: Attempt, mode: 'pass' | 'pr
 
 export async function activateSkillSettings(page: Page) {
   await page.goto('/expert/skill-assessment-config')
-  const configure = page.getByRole('button', { name: /Configure|Edit configuration/i }).first()
+  const configure = page.getByRole('button', { name: /^(Create configuration|Continue draft)$/i }).first()
   await configure.click()
   const dialog = page.getByRole('dialog')
   const next = dialog.getByRole('button', { name: /^(Continue|Next)$/ })

@@ -4,7 +4,7 @@ import { expect, test, type Browser, type BrowserContext, type Page } from '@pla
 import { EvidenceRecorder, type EvidenceCase } from './evidenceRecorder'
 import { confirmPayment, fixture, mutate, record, registrationSession, text, type Account } from './subscriptionHelpers'
 import {
-  DEV_PASSWORD, emailCode, enrollAuthenticator, fillAccount, fillOrganization, fixtureCode, identity, PASSWORD, purchaseStarter, requireWf01Stack,
+  DEV_PASSWORD, emailCode, enrollAuthenticator, expectTransferCheckout, fillAccount, fillOrganization, fixtureCode, identity, PASSWORD, purchaseStarter, requireWf01Stack,
   restartApi, signInWorkspace, sql, subscription, uiCode, uniqueEmail, verifyEmail, WF01_STACK, type UiOwner,
 } from './wf01Stack'
 
@@ -37,7 +37,7 @@ const ST04 = c('TC-WF01-ST04', 'Guest changes the selected plan before paying',
   ['After selecting Starter, closing and selecting Growth, the dialog shows only the Growth terms.', 'The created order uses the Growth plan.'])
 const ST05 = c('TC-WF01-ST05', 'Guest creates a payment order and is sent to checkout',
   ['A completed registration without a payment order (fixture registrant) is signed in.'],
-  ['The browser is redirected to /guest/checkout?order=<orderId> with Payment details for Starter.', 'The "Open payOS checkout" link is shown; the order belongs to this owner.'])
+  ['The browser is redirected to /guest/checkout?order=<orderId> with Payment details for Starter.', 'Pay now shows the VietQR code, amount and transfer reference for this owner’s order.'])
 const ST06 = c('TC-WF01-ST06', 'Forged success redirect does not activate; an unpaid order can be replaced once',
   ['The pending order of ST05 exists.'],
   ['A forged success URL still shows "Not activated" and no "Enter workspace".', 'A forged payOS webhook is rejected (HTTP 400).',
@@ -210,12 +210,11 @@ test.describe('WF-01 system tests (TC-WF01-ST01 – ST16)', () => {
     await r.step('Click "Create payment order"')
     await page.getByRole('dialog', { name: 'Confirm purchase terms' }).getByRole('button', { name: 'Create payment order', exact: true }).click()
     await expect(page).toHaveURL(/\/guest\/checkout\?order=[0-9a-f-]{36}$/, { timeout: 20_000 })
-    orderB = new URL(page.url()).searchParams.get('order') ?? ''
-    const link = page.getByRole('link', { name: 'Open payOS checkout' })
-    await expect(link).toBeVisible({ timeout: 30_000 })
-    const current = record(await (await page.request.get('/api/v1/registration/subscription/current')).json())
-    expect(record(current.order).orderId).toBe(orderB)
-    await r.expectedMet(`Checkout for order ${orderB.slice(0, 8)}… with "Open payOS checkout"`, [page.getByText('Payment details', { exact: true }), link], 'TC-WF01-ST05-checkout')
+    await expect(page.getByRole('tab', { name: 'Payment details' })).toHaveAttribute('aria-selected', 'true')
+    const checkout = await expectTransferCheckout(page)
+    orderB = checkout.id
+    expect(orderB).toBe(new URL(page.url()).searchParams.get('order'))
+    await r.expectedMet(`VietQR and transfer details for order ${orderB.slice(0, 8)}…`, [checkout.qr], 'TC-WF01-ST05-checkout')
     await r.passed(ST05)
   })
 
@@ -531,11 +530,10 @@ test.describe('WF-01 system tests (TC-WF01-ST01 – ST16)', () => {
     await page.getByRole('button', { name: 'Renew subscription', exact: true }).click()
     await page.getByRole('button', { name: 'Select Starter', exact: true }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Create payment order' }).click()
-    await expect(page.getByRole('link', { name: 'Open payOS checkout' })).toBeVisible({ timeout: 30_000 })
+    const checkout = await expectTransferCheckout(page, `/api/v1/organizations/${orgD}/subscription/current-order`)
     await r.recaption()
-    const current = record(await (await page.request.get(`/api/v1/organizations/${orgD}/subscription/current-order`)).json())
     await r.step('payOS confirms the payment; reload the subscription page')
-    await confirmPayment(page, text(record(current.order).orderId))
+    await confirmPayment(page, checkout.id)
     const scheduled = page.getByText('Scheduled subscription period', { exact: true })
     await expect(scheduled).toBeVisible({ timeout: 30_000 })
     await page.reload()

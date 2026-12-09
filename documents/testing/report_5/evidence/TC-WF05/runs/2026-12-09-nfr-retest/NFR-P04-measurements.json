@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-09T15:34:58.196Z",
+  "baseURL": "http://127.0.0.1:28088",
+  "pollIntervalMs": 250,
+  "workerQueueIncluded": true,
+  "failures": 0,
+  "generation": {
+    "count": 5,
+    "medianMs": 1274.0387000000046,
+    "p95Ms": 2427.4382000000005
+  },
+  "evidenceUpdate": {
+    "count": 5,
+    "medianMs": 203.79639999999927,
+    "p95Ms": 260.14910000000236
+  },
+  "evidenceUpdateIncludingDecisionRequest": {
+    "count": 5,
+    "medianMs": 509.6296000000002,
+    "p95Ms": 568.5661000000036
+  },
+  "case": "TC-WF05-NFR01",
+  "result": "Passed",
+  "certificateTarget": {
+    "skillId": "MS-FS12",
+    "knowledgeLevel": "INTERMEDIATE"
+  },
+  "rows": [
+    {
+      "sample": 0,
+      "warmup": true,
+      "generationMs": 560.244200000001,
+      "updateMs": 168.3076000000001,
+      "updateUpperBoundMs": 495.0417000000016
+    },
+    {
+      "sample": 1,
+      "warmup": false,
+      "generationMs": 2427.4382000000005,
+      "updateMs": 206.95730000000185,
+      "updateUpperBoundMs": 488.35719999999856
+    },
+    {
+      "sample": 2,
+      "warmup": false,
+      "generationMs": 979.4602000000014,
+      "updateMs": 203.79639999999927,
+      "updateUpperBoundMs": 509.6296000000002
+    },
+    {
+      "sample": 3,
+      "warmup": false,
+      "generationMs": 984.7019,
+      "updateMs": 185.35839999999735,
+      "updateUpperBoundMs": 470.85979999999836
+    },
+    {
+      "sample": 4,
+      "warmup": false,
+      "generationMs": 1282.7001000000018,
+      "updateMs": 260.14910000000236,
+      "updateUpperBoundMs": 568.5661000000036
+    },
+    {
+      "sample": 5,
+      "warmup": false,
+      "generationMs": 1274.0387000000046,
+      "updateMs": 201.01780000000144,
+      "updateUpperBoundMs": 531.565300000002
+    }
+  ]
+}
