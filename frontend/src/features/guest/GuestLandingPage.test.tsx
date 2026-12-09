@@ -34,11 +34,9 @@ function page(component = <GuestLandingPage />) {
 describe('public landing', () => {
   it('shows the complete public introduction and routes to existing dedicated registration flows', () => {
     const { container } = page()
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Connect the skills.')
-    for (const heading of ['Make learning part of the bigger picture.', 'Start with your organization.', 'A clear start. A secure account.', 'Give your team a place to begin.']) {
-      expect(screen.getByRole('heading', { name: heading })).toBeTruthy()
-    }
-    expect(screen.getByText('Illustrative pathway, not live learner data.')).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1, name: 'Why this lesson?' })).toBeTruthy()
+    expect(screen.getByText('Illustrative graph')).toBeTruthy()
+    expect(screen.getByText('develops')).toBeTruthy()
     for (const link of screen.getAllByRole('link', { name: 'Register your organization' })) {
       expect(link.getAttribute('href')).toBe('/guest/register')
     }
@@ -85,17 +83,17 @@ describe('public landing', () => {
     page()
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: 'VI' }))
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Kết nối kỹ năng.')
-    expect(screen.getAllByRole('link', { name: 'Đăng ký tổ chức' })).toHaveLength(2)
+    expect(screen.getByRole('heading', { level: 1, name: 'Vì sao nên học bài này?' })).toBeTruthy()
+    expect(screen.getAllByRole('link', { name: 'Đăng ký tổ chức' })[0].getAttribute('href')).toBe('/guest/register')
     expect(screen.getByRole('button', { name: 'Tôi cần gì để đăng ký?' })).toBeTruthy()
     await user.click(screen.getByRole('button', { name: 'EN' }))
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Connect the skills.')
+    expect(screen.getByRole('heading', { level: 1, name: 'Why this lesson?' })).toBeTruthy()
   })
 
   it('keeps guest entry on the landing and uses real workspace sign-in without demo controls', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}', { status: 401 })))
     page(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><LoginPage /></QueryClientProvider>)
-    expect(screen.getByRole('heading', { name: 'Enterprise Sign In' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Enterprise Sign In' })).toBeTruthy()
     expect(screen.queryByRole('link', { name: 'Sign Up as Guest' })).toBeNull()
     expect(screen.queryByRole('link', { name: 'Resume organization registration securely' })).toBeNull()
     expect(screen.getByRole('link', { name: 'Adapt-Learn-Graph' }).getAttribute('href')).toBe('/')

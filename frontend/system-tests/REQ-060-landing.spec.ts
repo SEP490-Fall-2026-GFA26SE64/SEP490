@@ -4,25 +4,20 @@ test.use({ trace: 'off', video: 'off', screenshot: 'off' })
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('app_language', 'en'))
+  if (process.env.LANDING_SIGNED_OUT_FIXTURE === '1') {
+    await page.route(/\/api\/v1\/(?:registration|workspace-auth)\/current$/, r => r.fulfill({ status: 401 }))
+  }
 })
 
 async function landing(page: Page, path = '/') {
   await page.goto(path)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Connect the skills.See the path forward.')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Why this lesson?')
   await readableBrand(page)
 }
 
 async function readableBrand(page: Page) {
   const foreground = await page.locator('[data-motion]').evaluate(element => getComputedStyle(element).color)
   await expect(page.locator('header').getByText('Adapt-Learn-Graph', { exact: true })).toHaveCSS('color', foreground)
-}
-
-async function revealSections(page: Page) {
-  for (const element of await page.locator('[data-landing-reveal]').all()) {
-    await element.scrollIntoViewIfNeeded()
-    await expect(element).toHaveCSS('opacity', '1')
-  }
-  await page.evaluate(() => window.scrollTo(0, 0))
 }
 
 async function noOverflow(page: Page) {
@@ -41,7 +36,18 @@ test('desktop landing routes all guest actions correctly without altering enterp
     await landing(page, path)
     await expect(page).toHaveURL(/\/$/)
   }
-  await revealSections(page)
+  const active = page.locator('.kg-branch[data-active="true"] .kg-verb')
+  await page.evaluate(() => document.fonts.ready)
+  const graphTop = () => page.locator('.kg-map').evaluate(el => el.getBoundingClientRect().top + scrollY)
+  const initialTop = await graphTop()
+  await expect(active).toHaveText(['requires', 'develops', 'assesses'])
+  await page.getByRole('button', { name: /What does this role require/ }).click()
+  await expect(active).toHaveText(['requires'])
+  await page.getByRole('button', { name: /What counts as evidence/ }).press('Enter')
+  await expect(active).toHaveText(['confirms'])
+  await expect(page.locator('.kg-intro p [aria-hidden="false"]')).toContainText('follow-up assessment')
+  expect(await graphTop()).toBe(initialTop)
+  await page.getByRole('button', { name: /Why this lesson/ }).click()
   await noOverflow(page)
   await page.screenshot({ path: testInfo.outputPath('landing-desktop.png'), fullPage: true })
   await page.getByRole('link', { name: 'Register your organization', exact: true }).first().click()
@@ -58,9 +64,7 @@ test('desktop landing routes all guest actions correctly without altering enterp
   await expect(page.getByRole('heading', { name: 'Enterprise Sign In' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Sign Up as Guest', exact: true })).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'Resume organization registration securely' })).toHaveCount(0)
-  for (const role of ['Employee', 'Expert', 'L&D Manager', 'Admin']) {
-    await expect(page.getByRole('button', { name: role, exact: true })).toBeVisible()
-  }
+  await expect(page.getByLabel('Email', {exact:true})).toBeVisible()
   await page.screenshot({ path: testInfo.outputPath('enterprise-signin-no-guest-links.png'), fullPage: true, mask: [page.locator('input[type="password"]')] })
   await page.getByRole('link', { name: 'Adapt-Learn-Graph', exact: true }).click()
   await expect(page).toHaveURL(/\/$/)
@@ -74,12 +78,12 @@ test('mobile and landscape navigation, FAQ and Vietnamese content remain usable'
   const menu = page.getByRole('button', { name: 'Toggle navigation' })
   await menu.click()
   await expect(menu).toHaveAttribute('aria-expanded', 'true')
-  await page.getByRole('navigation').getByRole('link', { name: 'Questions', exact: true }).focus()
+  await page.locator('#landing-mobile-navigation').getByRole('link', { name: 'Questions', exact: true }).focus()
   await page.keyboard.press('Escape')
   await expect(menu).toBeFocused()
   await expect(menu).toHaveAttribute('aria-expanded', 'false')
   await menu.click()
-  await page.getByRole('navigation').getByRole('link', { name: 'Questions', exact: true }).click()
+  await page.locator('#landing-mobile-navigation').getByRole('link', { name: 'Questions', exact: true }).click()
   await expect(menu).toHaveAttribute('aria-expanded', 'false')
   const question = page.getByRole('button', { name: 'Does registration activate a workspace?' })
   await question.focus()
@@ -89,12 +93,13 @@ test('mobile and landscape navigation, FAQ and Vietnamese content remain usable'
   const box = await question.boundingBox()
   const header = await page.locator('header').boundingBox()
   expect(box && header && box.y >= header.y + header.height).toBe(true)
-  await revealSections(page)
+  await page.getByRole('button', {name:/What counts as evidence/}).click()
+  await expect(page.getByRole('heading', {level:1})).toHaveAccessibleName('What counts as evidence?')
   await noOverflow(page)
   await page.screenshot({ path: testInfo.outputPath('landing-mobile.png'), fullPage: true })
   await menu.click()
   await page.getByRole('button', { name: 'VI', exact: true }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Kết nối kỹ năng.')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Điều gì chứng minh đã đạt?')
   await page.getByRole('button', { name: 'Mở hoặc đóng điều hướng' }).click()
   await noOverflow(page)
   await page.screenshot({ path: testInfo.outputPath('landing-mobile-vi.png'), fullPage: true })
@@ -111,21 +116,60 @@ test('reduced motion keeps all content visible and keyboard entry accessible', a
   await page.setViewportSize({ width: 1440, height: 1000 })
   await landing(page)
   await expect(page.locator('[data-motion]')).toHaveAttribute('data-motion', 'reduced')
-  for (const element of await page.locator('[data-landing-reveal]').all()) {
-    await expect(element).toHaveCSS('opacity', '1')
-    await expect(element).toHaveCSS('transform', 'none')
+  await expect(page.locator('.kg-verb')).toHaveCount(4)
+  await expect(page.locator('.kg-trace').first()).toHaveCSS('animation-name','none')
+  async function checkPalette() {
+    const trace = page.locator('.kg-trace').first()
+    const cta = page.getByRole('link',{name:'Register your organization',exact:true}).first()
+    const color = (token: string) => page.evaluate(token => {
+      const el = document.createElement('span')
+      el.style.color = `hsl(var(--${token}))`
+      document.body.append(el)
+      const color = getComputedStyle(el).color
+      el.remove()
+      return color
+    },token)
+    await expect(trace).toHaveCSS('stroke', await color('primary'))
+    await expect(cta).toHaveCSS('background-color', await color('primary-hover'))
   }
-  const pathStates = await page.locator('[data-graph-path]').evaluateAll(paths => paths.map(path => ({
-    opacity: getComputedStyle(path).opacity, dash: getComputedStyle(path).strokeDasharray,
-  })))
-  expect(pathStates).toHaveLength(4)
-  expect(pathStates.every(path => path.opacity === '1' && !path.dash.startsWith('0px'))).toBe(true)
+  await checkPalette()
   await page.keyboard.press('Tab')
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.locator('main')).toBeFocused()
   await page.evaluate(() => document.documentElement.classList.add('dark'))
+  await checkPalette()
   await readableBrand(page)
   await noOverflow(page)
   await page.screenshot({ path: testInfo.outputPath('landing-dark-reduced-motion.png'), fullPage: true })
+})
+
+test('footer navigation uses real destinations and stacks on mobile', async ({ page }) => {
+  await landing(page)
+  const footer = page.getByRole('contentinfo')
+  const explore = footer.getByRole('navigation', {name:'Explore'})
+  const workspace = footer.getByRole('navigation', {name:'Workspace'})
+  const hrefs = (nav: typeof explore) => nav.getByRole('link').evaluateAll(links => links.map(a => a.getAttribute('href')))
+  expect(await hrefs(explore)).toEqual(['#platform','#getting-started','#questions'])
+  expect(await hrefs(workspace)).toEqual(['/guest/register','/guest/resume','/login'])
+  await page.setViewportSize({width:320,height:680})
+  const first = await explore.boundingBox()
+  const second = await workspace.boundingBox()
+  expect(first && second && second.y >= first.y + first.height).toBe(true)
+  await noOverflow(page)
+  await explore.getByRole('link', {name:'Knowledge graph'}).click()
+  await expect(page).toHaveURL(/#platform$/)
+})
+
+test('the first registration action fits the initial Vietnamese viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await landing(page)
+  await page.getByRole('button', { name: 'VI', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Vì sao nên học bài này?')
+  await page.evaluate(() => document.fonts.ready)
+  for (const [width, height] of [[390, 844], [1024, 768], [1440, 820]]) {
+    await page.setViewportSize({ width, height })
+    await expect(page.locator('.kg-intro a')).toBeInViewport({ ratio: 1 })
+    await noOverflow(page)
+  }
 })

@@ -2,7 +2,7 @@ import { useContext } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router-dom'
 import { WorkspaceSessionContext } from '../../../shared/auth/workspaceSession'
-import { readDevelopmentReport, readEmployeeDevelopment } from './developmentApi'
+import { readDevelopmentReport, readEmployeeDevelopment, readTeamCompetency } from './developmentApi'
 import { emptyFilters, type DevelopmentFilters } from './developmentMetrics'
 
 const KEYS: (keyof DevelopmentFilters)[] = ['search', 'department', 'jobPosition', 'status']
@@ -31,6 +31,11 @@ function useScope() {
 export function useDevelopmentReport() {
   const { scope, enabled } = useScope()
   return useQuery({ queryKey: ['ld-development-report', ...scope], queryFn: ({ signal }) => readDevelopmentReport(signal), enabled, retry: false, staleTime: 30_000 })
+}
+export function useTeamCompetency(department: string, jobPosition: string, visible: boolean) {
+  const { scope, enabled } = useScope()
+  return useQuery({ queryKey: ['ld-team-competency', ...scope, department, jobPosition],
+    queryFn: ({ signal }) => readTeamCompetency(department, jobPosition, signal), enabled: enabled && visible, retry: false, staleTime: 30_000 })
 }
 export function useEmployeeDevelopment(accountId: string | undefined) {
   const { scope, enabled } = useScope()
