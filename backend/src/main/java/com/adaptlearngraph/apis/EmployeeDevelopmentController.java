@@ -19,6 +19,8 @@ public final class EmployeeDevelopmentController {
     public EmployeeDevelopmentController(EmployeeDevelopmentReportService reports){this.reports=reports;}
 
     @GetMapping("/employees") ResponseEntity<?> employees(){return ok(reports.employees());}
+    @GetMapping("/competency") ResponseEntity<?> competency(@RequestParam(required=false) String department,
+            @RequestParam(required=false) String jobPosition){return ok(reports.competency(department,jobPosition));}
     @GetMapping("/employees/{accountId}") ResponseEntity<?> employee(@PathVariable UUID accountId){return ok(reports.employee(accountId));}
 
     private <T>ResponseEntity<T> ok(T value){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(value);}

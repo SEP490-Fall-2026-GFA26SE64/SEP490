@@ -10,7 +10,7 @@ afterEach(() => { cleanup(); localStorage.clear(); vi.unstubAllGlobals() })
 
 it.each([
   ['ORGANIZATION_ADMINISTRATOR', '/admin/dashboard'],
-  ['DOMAIN_EXPERT', '/system-status?portal=expert'],
+  ['DOMAIN_EXPERT', '/expert/pathway-review'],
 ])('uses the signed-in %s portal on shared pages regardless of saved demo state', (role, portalLink) => {
   vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 404 })))
   vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn() })))

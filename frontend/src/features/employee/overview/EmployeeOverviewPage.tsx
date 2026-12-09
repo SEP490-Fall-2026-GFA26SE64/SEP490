@@ -60,7 +60,7 @@ function OwnedEmployeeOverview() {
     : timing?.state === 'COMPLETED' ? copy('Completed', 'Đã hoàn tất') : null
   const available = Boolean(selected && total)
   const progress = (count: number, max: number, label: string) => <Progress value={count} max={max} variant="success" role="progressbar" aria-label={label} aria-valuenow={count} aria-valuemin={0} aria-valuemax={max} />
-  return <div className="employee-overview-container overview-progress-page space-y-5">
+  return <div className="employee-overview-container overview-progress-page">
     <PageHeader
       title={copy('Learning Overview', 'Tổng quan học tập')}
       description={copy(
@@ -69,7 +69,7 @@ function OwnedEmployeeOverview() {
       )}
       icon={<LayoutDashboard size={20} aria-hidden="true" />}
     />
-    <Tabs value={tab} onValueChange={value => setTab(value as 'overview' | 'riasec')} className="flex justify-end">
+    <Tabs value={tab} onValueChange={value => setTab(value as 'overview' | 'riasec')} className="flex justify-start">
       <TabsList role="tablist" aria-label={copy('Profile sections', 'Profile')} className="w-auto gap-1">
         {(['overview', 'riasec'] as const).map(value => <TabsTrigger key={value} value={value} role="tab" aria-selected={tab === value} tabIndex={tab === value ? 0 : -1}
           className="gap-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
@@ -81,7 +81,7 @@ function OwnedEmployeeOverview() {
             event.currentTarget.parentElement?.querySelector<HTMLButtonElement>(`[data-value="${next}"]`)?.focus()
           }} data-value={value} id={`overview-${value}-tab`} aria-controls={`overview-${value}-panel`}>
           {value === 'overview' ? <LayoutDashboard size={15} aria-hidden="true" /> : <Sparkles size={15} aria-hidden="true" />}
-          {value === 'overview' ? 'Overview' : 'RIASEC'}
+          {value === 'overview' ? copy('Overview', 'Tổng quan') : 'RIASEC'}
         </TabsTrigger>)}
       </TabsList>
     </Tabs>

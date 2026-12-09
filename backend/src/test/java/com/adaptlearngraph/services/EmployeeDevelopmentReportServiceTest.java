@@ -85,8 +85,31 @@ class EmployeeDevelopmentReportServiceTest {
     @Test void nonManagerIsRejectedBeforeAnyOrganizationRead() {
         when(managers.requireOrganization()).thenThrow(new InitialPathwayFailure(403,"FORBIDDEN"));
         assertThatThrownBy(service::employees).hasMessage("FORBIDDEN");
+        assertThatThrownBy(()->service.competency(null,null)).hasMessage("FORBIDDEN");
         assertThatThrownBy(()->service.employee(ANA)).hasMessage("FORBIDDEN");
         verifyNoInteractions(workspaces,reports,pathways,admission,selections);
+    }
+
+    @Test void ranksOfficialSkillsWithoutCountingLevelsTwiceOrTreatingBaselineAsAchievement() {
+        var a=mock(DevelopmentReportJpaRepository.SkillLevelRow.class);
+        var b=mock(DevelopmentReportJpaRepository.SkillLevelRow.class);
+        for(var row:List.of(a,b)){
+            when(row.getLearnerId()).thenReturn(ANA);when(row.getSkillId()).thenReturn("sql");
+            when(row.getSkillName()).thenReturn("SQL");
+        }
+        when(a.getKnowledgeLevel()).thenReturn("FOUNDATION");when(b.getKnowledgeLevel()).thenReturn("ADVANCED");
+        when(reports.skillLevels(ORG,List.of(ANA,BEN))).thenReturn(List.of(a,b));
+        var req=mock(com.adaptlearngraph.entities.domain.RequirementPathway.Requirement.class);
+        when(req.key()).thenReturn("analysis:foundation");when(req.skillId()).thenReturn("analysis");when(req.skillName()).thenReturn("Analysis");
+        when(admission.overviewFor(ORG,ANA)).thenReturn(Optional.of(new RequirementPathwayAdmissionService.Overview(
+                UUID.randomUUID(),1,List.of(req),List.of(),List.of("analysis:foundation"))));
+        var result=service.competency(DEPT.toString(),JOB.toString());
+        assertThat(result.employees()).isEqualTo(2);assertThat(result.withoutTargetData()).isOne();
+        assertThat(result.requirements()).isOne();assertThat(result.fulfilled()).isZero();
+        assertThat(result.skills()).containsExactly(
+                new EmployeeDevelopmentReportService.Skill("analysis","Analysis",0,Map.of(),1),
+                new EmployeeDevelopmentReportService.Skill("sql","SQL",1,Map.of("FOUNDATION",1,"ADVANCED",1),0));
+        assertThat(service.competency(DEPT.toString(),"__none__").employees()).isZero();
     }
 
     static SubscriptionWorkspaceStore.Member member(UUID account,String name,String role) {

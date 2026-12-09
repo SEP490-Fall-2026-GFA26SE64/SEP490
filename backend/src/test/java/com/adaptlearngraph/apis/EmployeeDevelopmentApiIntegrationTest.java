@@ -85,6 +85,20 @@ class EmployeeDevelopmentApiIntegrationTest {
     }
 
     @Test
+    void competencyIsReadOnlyAndAcceptsOnlyScopedDepartmentAndPositionFilters() throws Exception {
+        String path="/api/v1/ld/development/competency";
+        signedInAs(Role.EMPLOYEE);
+        mvc.perform(get(path)).andExpect(status().isForbidden());
+        verifyNoInteractions(reports,admission);
+        signedInAs(Role.LD_MANAGER);
+        mvc.perform(get(path).param("department","bad")).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("INVALID_REQUEST"));
+        mvc.perform(get(path).param("department","__none__").param("jobPosition",UUID.randomUUID().toString()))
+                .andExpect(status().isOk()).andExpect(header().string("Cache-Control","no-store"))
+                .andExpect(jsonPath("$.employees").value(0)).andExpect(jsonPath("$.skills").isEmpty());
+    }
+
+    @Test
     void employeeRoleIsForbiddenFromTheListAndDetailWhileTheLdManagerCanReadTheList() throws Exception {
         signedInAs(Role.EMPLOYEE);
         mvc.perform(get(BASE)).andExpect(status().isForbidden()).andExpect(jsonPath("$.employees").doesNotExist());

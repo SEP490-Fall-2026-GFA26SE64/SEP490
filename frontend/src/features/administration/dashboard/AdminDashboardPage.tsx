@@ -121,7 +121,7 @@ function Dashboard({ identity, organization, principal }: { identity: Identity; 
           description={c(`${targetRoles.data?.length ?? 0} target roles in total`, `Tổng ${targetRoles.data?.length ?? 0} target role`)} />
       </section>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.35fr)_repeat(2,minmax(0,1fr))]">
         <Card data-testid="dashboard-attention">
           <CardHeader className="pb-3">
             <CardTitle className="text-[length:var(--text-card)]">{c('Needs attention', 'Cần xử lý')}</CardTitle>

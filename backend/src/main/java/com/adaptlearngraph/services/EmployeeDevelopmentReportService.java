@@ -29,6 +29,53 @@ public final class EmployeeDevelopmentReportService {
             UUID jobPositionId,String jobPositionName,Target target,PathwaySummary pathway,AssessmentSummary assessments,
             EvidenceSummary evidence,Instant lastActivityAt) {}
     public record Report(Instant generatedAt,List<Employee> employees) {}
+    public record Skill(String id,String name,int holders,Map<String,Integer> levels,int missing) {}
+    public record Competency(int employees,int withoutTargetData,int requirements,int fulfilled,List<Skill> skills) {}
+    private static final class SkillCount {
+        final String name;
+        final Set<UUID> holders=new HashSet<>(), missing=new HashSet<>();
+        final Map<String,Integer> levels=new TreeMap<>();
+        SkillCount(String name){this.name=name;}
+    }
+
+    private static java.util.function.Predicate<UUID> scopeFilter(String filter) {
+        if(filter==null)return id->true;
+        if("__none__".equals(filter))return Objects::isNull;
+        return UUID.fromString(filter)::equals;
+    }
+
+    public Competency competency(String department,String jobPosition) {
+        UUID organization=managers.requireOrganization();
+        var dept=scopeFilter(department);
+        var position=scopeFilter(jobPosition);
+        var learners=employeeMembers(organization).stream()
+                .filter(m->dept.test(m.departmentId()) && position.test(m.jobPositionReferenceId()))
+                .map(SubscriptionWorkspaceStore.Member::accountId).distinct().toList();
+        var skills=new TreeMap<String,SkillCount>();
+        if(!learners.isEmpty())for(var row:reports.skillLevels(organization,learners)) {
+            var skill=skills.computeIfAbsent(row.getSkillId(),id->new SkillCount(row.getSkillName()));
+            skill.holders.add(row.getLearnerId());
+            skill.levels.merge(row.getKnowledgeLevel(),1,Integer::sum);
+        }
+        int unknown=0,total=0,fulfilled=0;
+        for(var learner:learners) {
+            var section=guarded("competency",learner,()->admission.overviewFor(organization,learner)
+                    .map(Section::of).orElseGet(()->Section.unavailable("TARGET_NOT_SELECTED")));
+            var overview=section.data();
+            if(overview==null){unknown++;continue;}
+            var achieved=new HashSet<>(overview.achievedKeys());
+            for(var req:overview.target()) {
+                var skill=skills.computeIfAbsent(req.skillId(),id->new SkillCount(req.skillName()));
+                total++;
+                if(achieved.contains(req.key()))fulfilled++;
+                else skill.missing.add(learner);
+            }
+        }
+        return new Competency(learners.size(),unknown,total,fulfilled,skills.entrySet().stream().map(entry->{
+            var s=entry.getValue();
+            return new Skill(entry.getKey(),s.name,s.holders.size(),Map.copyOf(s.levels),s.missing.size());
+        }).toList());
+    }
     public record GroupOutcome(UUID groupId,String skillId,String skillName,String knowledgeLevel,String role,int correctCount,int totalCount,
             boolean passed,boolean vetoTriggered) {}
     public record AttemptOutcome(UUID attemptId,String purpose,String state,UUID selectionId,long selectionRevision,String roleName,String levelName,

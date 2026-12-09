@@ -66,6 +66,15 @@ public interface DevelopmentReportJpaRepository extends Repository<RuleAssessmen
     interface EvidenceStats { UUID getLearnerId();long getAchieved();Instant getLastAchievedAt();long getNeedReview(); }
 
     @Query(value="""
+            SELECT DISTINCT ON (learner_id,skill_id,knowledge_level) learner_id AS learnerId,skill_id AS skillId,
+                knowledge_level AS knowledgeLevel,coalesce(requirement_snapshot->>'skillName',skill_id) AS skillName
+            FROM platform.skill_knowledge_evidence WHERE organization_id=:org AND learner_id IN (:learners)
+            ORDER BY learner_id,skill_id,knowledge_level,achieved_at DESC,id
+            """,nativeQuery=true)
+    List<SkillLevelRow> skillLevels(@Param("org") UUID org,@Param("learners") List<UUID> learners);
+    interface SkillLevelRow { UUID getLearnerId();String getSkillId();String getSkillName();String getKnowledgeLevel(); }
+
+    @Query(value="""
             SELECT c.learner_id AS learnerId,count(*) AS completedModules,max(c.completed_at) AS lastCompletedAt
             FROM platform.learning_module_completion c WHERE c.organization_id=CAST(:org AS text) GROUP BY c.learner_id
             """,nativeQuery=true)

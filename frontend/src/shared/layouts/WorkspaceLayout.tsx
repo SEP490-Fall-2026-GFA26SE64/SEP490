@@ -45,6 +45,7 @@ import './WorkspaceLayout.css'
 import { WorkspaceSessionContext, type WorkspaceLayoutIdentity } from '../auth/workspaceSession'
 
 interface NavTabItem {
+  section?: string
   label: string
   href: string
   icon: React.ReactNode
@@ -184,6 +185,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
     actorTabs = [
       {
         label: t('nav.overview'),
+        section: isVi ? 'Học tập cá nhân' : 'Personal learning',
         href: '/employee/overview',
         icon: <LayoutDashboard size={15} />,
       },
@@ -203,6 +205,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
     actorTabs = [
       {
         label: t('nav.targetRoles'),
+        section: isVi ? 'Công việc được giao' : 'Assigned work',
         href: '/expert/roles',
         icon: <Briefcase size={15} />,
       },
@@ -213,6 +216,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
       },
       {
         label: t('nav.ontology'),
+        section: isVi ? 'Nội dung & đánh giá' : 'Content & assessment',
         href: '/expert/ontology',
         icon: <Network size={15} />,
       },
@@ -241,6 +245,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
     actorTabs = [
       {
         label: t('nav.learningOutcomes'),
+        section: isVi ? 'Phát triển đội ngũ' : 'Team development',
         href: '/ld-manager/dashboard',
         icon: <BarChart3 size={15} />,
       },
@@ -251,6 +256,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
       },
       {
         label: t('nav.jobPositions', 'Job Positions'),
+        section: isVi ? 'Thiết kế đào tạo' : 'Learning design',
         href: '/ld-manager/job-positions',
         icon: <FolderTree size={15} />,
       },
@@ -280,6 +286,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
     actorTabs = [
       {
         label: t('nav.adminConsole', 'Dashboard'),
+        section: isVi ? 'Tổ chức' : 'Organization',
         href: '/admin/dashboard',
         icon: <LayoutDashboard size={15} />,
       },
@@ -295,6 +302,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
       },
       {
         label: t('nav.subscription', 'Subscription'),
+        section: isVi ? 'Quản trị' : 'Administration',
         href: '/admin/subscription',
         icon: <CreditCard size={15} />,
       },
@@ -308,6 +316,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
     actorTabs = [
       {
         label: t('nav.platformDashboard', 'Dashboard'),
+        section: isVi ? 'Vận hành nền tảng' : 'Platform operations',
         href: '/platform-admin/dashboard',
         icon: <LayoutDashboard size={15} />,
       },
@@ -325,6 +334,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
       // Research benchmarks, in research-question order with one naming pattern: "RQn · short topic".
       {
         label: isVi ? 'RQ1 · Độ phù hợp gợi ý' : 'RQ1 · Relevance',
+        section: isVi ? 'Nghiên cứu' : 'Research',
         href: '/platform-admin/rq1-benchmark',
         icon: <Target size={15} />,
       },
@@ -536,10 +546,31 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
       if (!trusted || !window.matchMedia('(max-width: 768px)').matches) {
         localStorage.setItem(`sidebar_collapsed_${activeActor}`, String(next))
       }
+
       return next
     })
   }
 
+  const isTabLanding = actorTabs.some(item => item.href === path) || path === '/ld-manager/baseline-assessments'
+  const sidebarToggle = React.useRef<HTMLButtonElement>(null)
+  const sidebar = React.useRef<HTMLElement>(null)
+  React.useEffect(() => {
+    if (isLessonLayout || isSidebarCollapsed || !window.matchMedia('(max-width: 768px)').matches) return
+    const panel = sidebar.current
+    const currentLink = panel?.querySelector<HTMLAnchorElement>('a[aria-current="page"]') ?? panel?.querySelector('a')
+    currentLink?.focus({ preventScroll: true })
+    const dismissOutside = (event: Event) => {
+      if (event.target instanceof Node && !panel?.contains(event.target) && !sidebarToggle.current?.contains(event.target)) {
+        setIsSidebarCollapsed(true)
+      }
+    }
+    document.addEventListener('pointerdown', dismissOutside)
+    document.addEventListener('focusin', dismissOutside)
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside)
+      document.removeEventListener('focusin', dismissOutside)
+    }
+  }, [isLessonLayout, isSidebarCollapsed])
   const brandHomeUrl = isPlatformAdmin
     ? '/platform-admin/dashboard'
     : isEmployee
@@ -551,7 +582,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
     : '/admin/dashboard'
 
   return (
-    <div className={`workspace${trusted ? ' workspace--authenticated-admin' : ''}${isEmployee ? ' workspace--employee' : ''}`}>
+    <div className={`workspace${!isLessonLayout ? ' workspace--portal' : ''}${trusted ? ' workspace--authenticated-admin' : ''}${isEmployee ? ' workspace--employee' : ''}`}>
       {/* Top Header */}
       <header className="workspace-header">
         <div className="workspace-topbar">
@@ -559,6 +590,8 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
           <div className="flex items-center justify-start gap-2.5 sm:gap-3 shrink-0">
             {!isLessonLayout && <button
               type="button"
+              ref={sidebarToggle}
+              aria-controls="workspace-navigation"
               onClick={toggleSidebar}
               className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
               title={isSidebarCollapsed ? t('Expand sidebar') : t('Collapse sidebar')}
@@ -567,7 +600,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
             >
               {isSidebarCollapsed ? <PanelLeftOpen size={19} /> : <PanelLeftClose size={19} />}
             </button>}
-            <Link className="brand shrink-0" to={brandHomeUrl}>
+            <Link className="brand shrink-0" to={brandHomeUrl} aria-label="Adapt-Learn-Graph">
               <Network size={22} className="text-primary shrink-0" aria-hidden="true" />
               <span className="font-bold text-sm sm:text-base tracking-tight text-foreground truncate hidden md:inline">
                 Adapt-Learn-Graph
@@ -586,7 +619,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
                   }`}
                   title="Home (Upskilling)"
                 >
-                  Home
+                  {isVi && !isLessonLayout ? 'Trang chủ' : 'Home'}
                 </Link>
                 <Link
                   to="/employee/pathway"
@@ -597,7 +630,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
                   }`}
                   title="My Learning (Adaptive Pathway)"
                 >
-                  My Learning
+                  {isVi && !isLessonLayout ? 'Việc học của tôi' : 'My Learning'}
                 </Link>
               </>
             )}
@@ -766,16 +799,31 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
       <div className={`workspace-body${isLessonLayout ? ' module-reading-mode' : ''}`}>
         {/* Collapsible Left Sidebar */}
         {!isLessonLayout && <aside
+          id="workspace-navigation"
+          ref={sidebar}
           className={`workspace-sidebar ${isSidebarCollapsed ? 'collapsed' : 'expanded'}`}
           aria-label="Sidebar navigation"
+          onKeyDown={event => {
+            if (event.key === 'Escape' && !isSidebarCollapsed) {
+              toggleSidebar()
+              sidebarToggle.current?.focus()
+            }
+          }}
         >
+          <div className="workspace-portal-id" title={userProfile.portal}>
+            <span className="workspace-portal-mark" aria-hidden="true">
+              {isEmployee ? <BookOpen /> : isExpert ? <Network /> : isLdManager ? <BarChart3 /> : isPlatformAdmin ? <Building /> : <Building2 />}
+            </span>
+            {!isSidebarCollapsed && <strong>{userProfile.portal}</strong>}
+          </div>
           {/* Actor-specific feature navigation items */}
           <nav className="workspace-sidebar-nav" aria-label="Portal feature tabs">
             {actorTabs.map((item) => {
               const active = isTabActive(item.href)
               return (
+                <React.Fragment key={item.href}>
+                {item.section && <div className="workspace-nav-section" aria-hidden={isSidebarCollapsed}>{!isSidebarCollapsed && item.section}</div>}
                 <Link
-                  key={item.href}
                   to={item.href}
                   onClick={() => { if (trusted && window.matchMedia('(max-width: 768px)').matches) setIsSidebarCollapsed(true) }}
                   className={`workspace-sidebar-link ${active ? 'active' : ''}`}
@@ -783,18 +831,19 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
                   aria-label={item.label}
                   aria-current={active ? 'page' : undefined}
                 >
-                  <span className="sidebar-link-icon">{item.icon}</span>
+                  <span className="sidebar-link-icon" aria-hidden="true">{item.icon}</span>
                   {!isSidebarCollapsed && (
                     <span className="sidebar-link-label">{item.label}</span>
                   )}
                 </Link>
+                </React.Fragment>
               )
             })}
           </nav>
         </aside>}
 
         {/* Main Content Area */}
-        <main className={`workspace-main${isLessonLayout ? ' module-reading-main' : ''}`}>{children}</main>
+        <main className={`workspace-main${isLessonLayout ? ' module-reading-main' : isTabLanding ? ' workspace-tab-page' : ''}`}>{children}</main>
       </div>
     </div>
   )
