@@ -2,8 +2,7 @@ package com.adaptlearngraph.apis;
 
 import com.adaptlearngraph.endpoints.ApiEndpoints;
 import com.adaptlearngraph.repository.OrganizationMembershipJpaRepository;
-import com.adaptlearngraph.services.AdaptiveAttemptUseCase;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import com.adaptlearngraph.services.ModuleAuthoringService;
 import com.adaptlearngraph.services.RoleBaselineFlow;
 import com.adaptlearngraph.services.RuleAssessmentAttemptService.Answer;
@@ -147,16 +146,16 @@ public final class RuleAssessmentController {
     private <T> T decode(String body, Class<T> type) {
         attempts.authorize();
         if (body == null || body.length() > 4096) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         try {
             T command = json.readValue(body, type);
             if (command == null) {
-                throw new Failure(400, "INVALID_REQUEST");
+                throw new AssessmentFailure(400, "INVALID_REQUEST");
             }
             return command;
         } catch (IOException invalid) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
     }
 
@@ -166,23 +165,23 @@ public final class RuleAssessmentController {
 
     @ExceptionHandler(ModuleAuthoringService.Failure.class)
     ResponseEntity<Map<String, Object>> moduleAccess(ModuleAuthoringService.Failure f) {
-        return failure(new Failure(f.status(), f.status() == 401 ? "UNAUTHENTICATED" : f.status() == 403 ? "FORBIDDEN" : "MODULE_UNAVAILABLE"));
+        return failure(new AssessmentFailure(f.status(), f.status() == 401 ? "UNAUTHENTICATED" : f.status() == 403 ? "FORBIDDEN" : "MODULE_UNAVAILABLE"));
     }
 
-    @ExceptionHandler(Failure.class)
-    ResponseEntity<Map<String, Object>> failure(Failure f) {
+    @ExceptionHandler(AssessmentFailure.class)
+    ResponseEntity<Map<String, Object>> failure(AssessmentFailure f) {
         return ResponseEntity.status(f.status).cacheControl(CacheControl.noStore()).body(Map.of("code", f.code, "details",
             f.details));
     }
 
     @ExceptionHandler(RoleBaselineFlow.Failure.class)
     ResponseEntity<Map<String, Object>> selection(RoleBaselineFlow.Failure f) {
-        return failure(new Failure(f.status, f.code));
+        return failure(new AssessmentFailure(f.status, f.code));
     }
 
-    @ExceptionHandler(AdaptiveAttemptUseCase.Failure.class)
-    ResponseEntity<Map<String, Object>> identity(AdaptiveAttemptUseCase.Failure f) {
-        return failure(new Failure(switch (f.code()) {
+    @ExceptionHandler(com.adaptlearngraph.exception.RoleCatalogFailure.class)
+    ResponseEntity<Map<String, Object>> identity(com.adaptlearngraph.exception.RoleCatalogFailure f) {
+        return failure(new AssessmentFailure(switch (f.code()) {
             case UNAUTHENTICATED -> 401;
             case FORBIDDEN -> 403;
             default -> 503;
@@ -191,12 +190,12 @@ public final class RuleAssessmentController {
 
     @ExceptionHandler({DataAccessException.class, IllegalStateException.class})
     ResponseEntity<Map<String, Object>> unavailable(Exception f) {
-        return failure(new Failure(503, "DEPENDENCY_UNAVAILABLE"));
+        return failure(new AssessmentFailure(503, "DEPENDENCY_UNAVAILABLE"));
     }
 
     @ExceptionHandler({IllegalArgumentException.class, MissingRequestHeaderException.class, MethodArgumentTypeMismatchException.class,
         HttpMessageNotReadableException.class})
     ResponseEntity<Map<String, Object>> invalid(Exception f) {
-        return failure(new Failure(400, "INVALID_REQUEST"));
+        return failure(new AssessmentFailure(400, "INVALID_REQUEST"));
     }
 }

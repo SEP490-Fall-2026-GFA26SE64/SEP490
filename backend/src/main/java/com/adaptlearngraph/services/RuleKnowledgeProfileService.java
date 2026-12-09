@@ -2,7 +2,7 @@ package com.adaptlearngraph.services;
 
 import com.adaptlearngraph.entities.domain.KnowledgeLevel;
 import com.adaptlearngraph.repository.RuleKnowledgeProfileJpaRepository;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Instant;
@@ -57,16 +57,16 @@ public final class RuleKnowledgeProfileService {
     public Page read(String kind, int page, String skillId) {
         var actor = identity.requireEmployee();
         if (!Set.of("ALL", "DIAGNOSTIC", "EVIDENCE", "REVIEW").contains(kind) || page < 0 || page > 250) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         if (skillId != null && (skillId.isBlank() || skillId.length() > 200)) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         var rows = skillId == null ? data.page(actor.organizationId(), actor.learnerId(), kind, 21, page * 20) : data.page(actor.organizationId(),
             actor.learnerId(), kind, skillId, 21, page * 20);
         var items = rows.stream().limit(20).map(this::entry).toList();
         if (!actor.equals(identity.requireEmployee())) {
-            throw new Failure(403, "FORBIDDEN");
+            throw new AssessmentFailure(403, "FORBIDDEN");
         }
         return new Page(items, page, 20, rows.size() > 20);
     }
@@ -75,7 +75,7 @@ public final class RuleKnowledgeProfileService {
         try {
             return List.copyOf(json.readValue(value, new TypeReference<List<String>>() {}));
         } catch (Exception invalid) {
-            throw new Failure(503, "PROFILE_PROVENANCE_INVALID");
+            throw new AssessmentFailure(503, "PROFILE_PROVENANCE_INVALID");
         }
     }
 

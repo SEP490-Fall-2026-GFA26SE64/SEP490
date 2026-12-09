@@ -17,7 +17,7 @@ public final class PathwayCompletionJobs {
     public PathwayCompletionService.Progress start(UUID requestId) {
         var owner=authorized();
         return store.start(owner,requestId,()->{
-            if(!owner.actor().equals(identity.current().actor()))throw new AssessmentPolicyService.Failure(403,"FORBIDDEN");
+            if(!owner.actor().equals(identity.current().actor()))throw new com.adaptlearngraph.exception.AssessmentFailure(403,"FORBIDDEN");
             completion.requirePathway(requestId);
         });
     }
@@ -26,13 +26,13 @@ public final class PathwayCompletionJobs {
     }
     private SubscriptionIdentity.Context authorized() {
         var owner=identity.current();completion.authorize();
-        if(!owner.actor().equals(identity.current().actor()))throw new AssessmentPolicyService.Failure(403,"FORBIDDEN");
+        if(!owner.actor().equals(identity.current().actor()))throw new com.adaptlearngraph.exception.AssessmentFailure(403,"FORBIDDEN");
         return owner;
     }
     public void processNext() {
         store.claim().ifPresent(job->{
             try {store.advance(job,()->identity.execute(job.identity(),()->completion.advance(job.requestId())));}
-            catch(AssessmentPolicyService.Failure failure){fail(job,failure.code,RETRYABLE.contains(failure.code) || failure.status>=500);}
+            catch(com.adaptlearngraph.exception.AssessmentFailure failure){fail(job,failure.code,RETRYABLE.contains(failure.code) || failure.status>=500);}
             catch(com.adaptlearngraph.exception.InitialPathwayFailure failure){fail(job,failure.code(),failure.status()>=500);}
             catch(RoleBaselineFlow.Failure failure){fail(job,failure.code,false);}
             catch(ModuleAuthoringService.Failure failure){fail(job,"MODULE_COMPLETION_UNAVAILABLE",failure.status()>=500);}

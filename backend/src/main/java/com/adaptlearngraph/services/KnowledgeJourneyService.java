@@ -3,7 +3,7 @@ package com.adaptlearngraph.services;
 import com.adaptlearngraph.repository.KnowledgeJourneyPort;
 import com.adaptlearngraph.repository.CurrentRoleSelectionStore;
 import com.adaptlearngraph.services.RoleBaselineFlow.*;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import com.fasterxml.jackson.databind.*;
 import java.time.Instant;
 import java.util.*;
@@ -21,11 +21,11 @@ public final class KnowledgeJourneyService {
         this.identity=identity;this.selections=selections;this.data=data;this.json=json;
     }
     public Page read(int page) {
-        var actor=identity.requireEmployee();if(page<0 || page>50)throw new Failure(400,"INVALID_REQUEST");
+        var actor=identity.requireEmployee();if(page<0 || page>50)throw new AssessmentFailure(400,"INVALID_REQUEST");
         var rows=data.targets(actor.organizationId(),actor.learnerId(),21,page*20);
         var nodes=rows.stream().limit(20).map(this::target).toList();
         Node assigned=page==0?assigned(actor):null;
-        if(!actor.equals(identity.requireEmployee()))throw new Failure(403,"FORBIDDEN");
+        if(!actor.equals(identity.requireEmployee()))throw new AssessmentFailure(403,"FORBIDDEN");
         return new Page(assigned,nodes,page,20,rows.size()>20);
     }
     private Node assigned(Actor actor) {
@@ -62,10 +62,10 @@ public final class KnowledgeJourneyService {
             return new Node(row.id().toString(),role.id(),role.code(),role.name(),role.roleVersion(),levelId,level==null?null:level.name(),
                     level==null?null:level.rank(),row.revision(),row.selectedAt(),row.current(),"TARGET",source,
                     level==null?List.of():skills(level,definitions));
-        } catch(Failure failure){throw failure;}catch(Exception failure){throw invalid();}
+        } catch(AssessmentFailure failure){throw failure;}catch(Exception failure){throw invalid();}
     }
     private List<Skill> skills(Level level,JsonNode definitions) {
-        if(level.skills().size()>1000)throw new Failure(422,"JOURNEY_CATALOG_CAPACITY");
+        if(level.skills().size()>1000)throw new AssessmentFailure(422,"JOURNEY_CATALOG_CAPACITY");
         var result=new ArrayList<Skill>();var seen=new HashSet<String>();
         for(var skill:level.skills()) {
             if(!seen.add(skill.id()))throw invalid();var knowledge=new ArrayList<Knowledge>();
@@ -83,5 +83,5 @@ public final class KnowledgeJourneyService {
         }
         return List.copyOf(result);
     }
-    private static Failure invalid(){return new Failure(503,"JOURNEY_PROVENANCE_INVALID");}
+    private static AssessmentFailure invalid(){return new AssessmentFailure(503,"JOURNEY_PROVENANCE_INVALID");}
 }

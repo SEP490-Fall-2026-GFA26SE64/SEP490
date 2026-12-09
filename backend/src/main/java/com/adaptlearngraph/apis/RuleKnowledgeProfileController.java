@@ -1,8 +1,7 @@
 package com.adaptlearngraph.apis;
 
 import com.adaptlearngraph.endpoints.ApiEndpoints;
-import com.adaptlearngraph.services.AdaptiveAttemptUseCase;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import com.adaptlearngraph.services.RoleBaselineFlow;
 import com.adaptlearngraph.services.RuleKnowledgeProfileService;
 import java.util.Map;
@@ -37,19 +36,19 @@ public final class RuleKnowledgeProfileController {
         return read(kind, page, null);
     }
 
-    @ExceptionHandler(Failure.class)
-    ResponseEntity<Map<String, String>> failure(Failure e) {
+    @ExceptionHandler(AssessmentFailure.class)
+    ResponseEntity<Map<String, String>> failure(AssessmentFailure e) {
         return ResponseEntity.status(e.status).cacheControl(CacheControl.noStore()).body(Map.of("code", e.code));
     }
 
     @ExceptionHandler(RoleBaselineFlow.Failure.class)
     ResponseEntity<Map<String, String>> identity(RoleBaselineFlow.Failure e) {
-        return failure(new Failure(e.status, e.code));
+        return failure(new AssessmentFailure(e.status, e.code));
     }
 
-    @ExceptionHandler(AdaptiveAttemptUseCase.Failure.class)
-    ResponseEntity<Map<String, String>> actor(AdaptiveAttemptUseCase.Failure e) {
-        return failure(new Failure(switch (e.code()) {
+    @ExceptionHandler(com.adaptlearngraph.exception.RoleCatalogFailure.class)
+    ResponseEntity<Map<String, String>> actor(com.adaptlearngraph.exception.RoleCatalogFailure e) {
+        return failure(new AssessmentFailure(switch (e.code()) {
             case UNAUTHENTICATED -> 401;
             case FORBIDDEN -> 403;
             default -> 503;
@@ -58,6 +57,6 @@ public final class RuleKnowledgeProfileController {
 
     @ExceptionHandler(DataAccessException.class)
     ResponseEntity<Map<String, String>> unavailable(Exception e) {
-        return failure(new Failure(503, "DEPENDENCY_UNAVAILABLE"));
+        return failure(new AssessmentFailure(503, "DEPENDENCY_UNAVAILABLE"));
     }
 }

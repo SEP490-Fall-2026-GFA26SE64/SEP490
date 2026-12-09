@@ -12,7 +12,7 @@ import com.adaptlearngraph.entities.domain.RuleAssessment.Paper;
 import com.adaptlearngraph.entities.domain.RuleAssessment.Purpose;
 import com.adaptlearngraph.entities.domain.RuleAssessment.Requirement;
 import com.adaptlearngraph.repository.RuleAssessmentAttemptJpaRepository;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import com.adaptlearngraph.services.RuleAssessmentAttemptService.AttemptSummary;
 import com.adaptlearngraph.services.RuleAssessmentAttemptService.GroupView;
 import com.adaptlearngraph.services.RuleAssessmentAttemptService.Question;
@@ -55,8 +55,8 @@ final class RuleAssessmentPaperService {
         }
     }
 
-    private Failure integrity() {
-        return new Failure(503, "ASSESSMENT_INTEGRITY_FAILURE");
+    private AssessmentFailure integrity() {
+        return new AssessmentFailure(503, "ASSESSMENT_INTEGRITY_FAILURE");
     }
 
     Saved read(RoleBaselineFlow.Actor a, RuleAssessmentAttemptEntity row) {

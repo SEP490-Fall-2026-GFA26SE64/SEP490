@@ -1,7 +1,6 @@
 package com.adaptlearngraph.apis;
 
 import com.adaptlearngraph.endpoints.ApiEndpoints;
-import com.adaptlearngraph.services.AdaptiveAttemptUseCase;
 import com.adaptlearngraph.services.RoleBaselineFlow.Failure;
 import com.adaptlearngraph.services.RoleBaselineFlow.MasteryProfile;
 import com.adaptlearngraph.services.RoleBaselineFlow.Role;
@@ -88,8 +87,8 @@ public final class CurrentRoleFlowController {
         return ResponseEntity.status(e.status).cacheControl(CacheControl.noStore()).body(Map.of("code", e.code));
     }
 
-    @ExceptionHandler(AdaptiveAttemptUseCase.Failure.class)
-    ResponseEntity<Map<String, String>> actorFailure(AdaptiveAttemptUseCase.Failure e) {
+    @ExceptionHandler(com.adaptlearngraph.exception.RoleCatalogFailure.class)
+    ResponseEntity<Map<String, String>> actorFailure(com.adaptlearngraph.exception.RoleCatalogFailure e) {
         return failure(new Failure(switch (e.code()) {
             case UNAUTHENTICATED -> 401;
             case FORBIDDEN -> 403;

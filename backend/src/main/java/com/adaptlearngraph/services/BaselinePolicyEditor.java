@@ -4,7 +4,7 @@ import com.adaptlearngraph.entities.domain.AssessmentPolicyScope.Scope;
 import com.adaptlearngraph.entities.domain.KnowledgeLevel;
 import com.adaptlearngraph.entities.domain.RuleAssessment.*;
 import com.adaptlearngraph.repository.AssessmentItemKnowledgeMappingJpaRepository;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import java.util.*;
 
 /** Common knowledge-level inputs expand into the existing exact skill/knowledge policy. */
@@ -47,35 +47,35 @@ public final class BaselinePolicyEditor {
         return List.copyOf(result);
     }
     public Policy validate(UUID organization,Scope scope,Progress progress) {
-        if(scope.purpose()!=Purpose.BASELINE)throw new Failure(400,"INVALID_REQUEST");
+        if(scope.purpose()!=Purpose.BASELINE)throw new AssessmentFailure(400,"INVALID_REQUEST");
         var capacities=capacities(organization,scope);
         var expected=capacities.stream().map(Capacity::knowledgeLevel).collect(java.util.stream.Collectors.toSet());
         if(expected.isEmpty() || progress.levels().size()!=expected.size() || !expected.equals(progress.levels().stream().map(LevelRule::knowledgeLevel).collect(java.util.stream.Collectors.toSet())))
-            throw new Failure(422,"EXACT_SCOPE_GROUPS_REQUIRED");
+            throw new AssessmentFailure(422,"EXACT_SCOPE_GROUPS_REQUIRED");
         var rules=new EnumMap<KnowledgeLevel,LevelRule>(KnowledgeLevel.class);int total=0;
         for(var row:progress.levels()) {
             rules.put(row.knowledgeLevel(),row);
             var cap=capacities.stream().filter(c->c.knowledgeLevel()==row.knowledgeLevel()).findFirst().orElseThrow();
             if(row.totalCount()!=null) {
-                if(row.totalCount()<1 || row.totalCount()>cap.maxQuestions())throw new Failure(422,"QUESTION_COUNT_OUT_OF_RANGE");
+                if(row.totalCount()<1 || row.totalCount()>cap.maxQuestions())throw new AssessmentFailure(422,"QUESTION_COUNT_OUT_OF_RANGE");
                 total+=row.totalCount()*cap.skillCount();
             }
             if(row.requiredCorrectCount()!=null && (row.requiredCorrectCount()<1 || row.totalCount()!=null && row.requiredCorrectCount()>row.totalCount()))
-                throw new Failure(422,"INVALID_CORRECT_COUNT");
-            if(progress.step()>1 && (row.totalCount()==null || row.requiredCorrectCount()==null))throw new Failure(422,"POLICY_CONFIGURATION_REQUIRED");
+                throw new AssessmentFailure(422,"INVALID_CORRECT_COUNT");
+            if(progress.step()>1 && (row.totalCount()==null || row.requiredCorrectCount()==null))throw new AssessmentFailure(422,"POLICY_CONFIGURATION_REQUIRED");
         }
         if(scope.sharedBaseline()) {
             for(var member:scope.memberLevels()) {
                 long configured=member.groups().stream().mapToLong(group->{var row=rules.get(group.requirement().knowledgeLevel());return row==null || row.totalCount()==null?0:row.totalCount();}).sum();
-                if(configured>maximum)throw new Failure(422,"PAPER_CAPACITY_EXCEEDED");
+                if(configured>maximum)throw new AssessmentFailure(422,"PAPER_CAPACITY_EXCEEDED");
             }
-        } else if(total>maximum)throw new Failure(422,"PAPER_CAPACITY_EXCEEDED");
+        } else if(total>maximum)throw new AssessmentFailure(422,"PAPER_CAPACITY_EXCEEDED");
         if(progress.timeLimitSeconds()!=null && progress.timeLimitSeconds()<1 || progress.retakeWaitSeconds()!=null && progress.retakeWaitSeconds()<0
-                || progress.maxAttempts()!=null && progress.maxAttempts()<1)throw new Failure(422,"POLICY_CONFIGURATION_REQUIRED");
+                || progress.maxAttempts()!=null && progress.maxAttempts()<1)throw new AssessmentFailure(422,"POLICY_CONFIGURATION_REQUIRED");
         if(progress.timePerQuestionSeconds()!=null && progress.timePerQuestionSeconds()<1 || scope.sharedBaseline() && progress.timeLimitSeconds()!=null)
-            throw new Failure(422,"POLICY_CONFIGURATION_REQUIRED");
+            throw new AssessmentFailure(422,"POLICY_CONFIGURATION_REQUIRED");
         if(progress.step()==3 && ((scope.sharedBaseline()?progress.timePerQuestionSeconds()==null:progress.timeLimitSeconds()==null) || progress.retakeWaitSeconds()==null || progress.maxAttempts()==null))
-            throw new Failure(422,"POLICY_CONFIGURATION_REQUIRED");
+            throw new AssessmentFailure(422,"POLICY_CONFIGURATION_REQUIRED");
         if(!progress.completed())return null;
         var expanded=scope.groups().stream().map(group->{
             var rule=rules.get(group.requirement().knowledgeLevel());
@@ -87,12 +87,12 @@ public final class BaselinePolicyEditor {
     public void validatePolicy(UUID organization,Scope scope,Policy policy) {
         var common=new EnumMap<KnowledgeLevel,LevelRule>(KnowledgeLevel.class);
         for(var rule:policy.groups()) {
-            if(rule.mandatoryRequired() || rule.allWrongVeto())throw new Failure(422,"BASELINE_MANDATORY_NOT_APPLICABLE");
+            if(rule.mandatoryRequired() || rule.allWrongVeto())throw new AssessmentFailure(422,"BASELINE_MANDATORY_NOT_APPLICABLE");
             var row=new LevelRule(rule.knowledgeLevel(),rule.totalCount(),rule.requiredCorrectCount());
             var previous=common.putIfAbsent(rule.knowledgeLevel(),row);
-            if(previous!=null && !previous.equals(row))throw new Failure(422,"UNIFORM_KNOWLEDGE_RULES_REQUIRED");
+            if(previous!=null && !previous.equals(row))throw new AssessmentFailure(422,"UNIFORM_KNOWLEDGE_RULES_REQUIRED");
         }
-        if(scope.sharedBaseline()!=(policy.baselineTiming()!=null))throw new Failure(422,"SHARED_ROLE_POLICY_REQUIRED");
+        if(scope.sharedBaseline()!=(policy.baselineTiming()!=null))throw new AssessmentFailure(422,"SHARED_ROLE_POLICY_REQUIRED");
         validate(organization,scope,new Progress(3,true,List.copyOf(common.values()),policy.timeLimitSeconds(),policy.retakeWaitSeconds(),policy.maxAttempts(),policy.baselineTiming()==null?null:policy.baselineTiming().secondsPerQuestion()));
     }
 }

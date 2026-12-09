@@ -5,7 +5,7 @@ import com.adaptlearngraph.entities.domain.RuleAssessment.Group;
 import com.adaptlearngraph.entities.domain.RuleAssessment.GroupRole;
 import com.adaptlearngraph.entities.domain.RuleAssessment.Purpose;
 import com.adaptlearngraph.repository.Neo4jWorkspaceCatalogWriter;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import com.adaptlearngraph.services.RuleAssessmentAttemptService.View;
 import java.util.HashMap;
 import java.util.List;
@@ -41,7 +41,7 @@ final class AssessmentDemoAnswers {
         boolean firstTransaction = mode == FillMode.BRIGHTPATH && !baseline && previousAttemptId == null && current.groups()
             .stream().anyMatch(g -> g.role() == GroupRole.MAIN && g.skillName().equals("Transaction Management") && g.requirement().knowledgeLevel() == KnowledgeLevel.ADVANCED);
         if (mode == FillMode.LOTUS && !AssessmentDemoAnswers.lotusPaper(actor, current)) {
-            throw new Failure(403, "FORBIDDEN");
+            throw new AssessmentFailure(403, "FORBIDDEN");
         }
         boolean firstReactAdvanced = mode == FillMode.LOTUS && !baseline && previousAttemptId == null
             && current.groups().stream().anyMatch(g -> g.role() == GroupRole.MAIN && g.skillName().equals("React")

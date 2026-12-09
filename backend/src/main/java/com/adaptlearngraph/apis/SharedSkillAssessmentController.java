@@ -1,7 +1,7 @@
 package com.adaptlearngraph.apis;
 
 import com.adaptlearngraph.services.SharedSkillAssessmentService;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import java.util.Map;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -24,15 +24,15 @@ public final class SharedSkillAssessmentController {
     @PostMapping("/commands") public ResponseEntity<?> command(HttpServletRequest request){
         configurations.authorize();
         try {
-            byte[] bytes=request.getInputStream().readNBytes(262145);if(bytes.length>262144)throw new Failure(400,"INVALID_REQUEST");
+            byte[] bytes=request.getInputStream().readNBytes(262145);if(bytes.length>262144)throw new AssessmentFailure(400,"INVALID_REQUEST");
             var command=mapper.readerFor(SharedSkillAssessmentService.Command.class).with(DeserializationFeature.FAIL_ON_MISSING_CREATOR_PROPERTIES)
                     .with(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).without(DeserializationFeature.ACCEPT_FLOAT_AS_INT).readValue(bytes);
             return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(configurations.command((SharedSkillAssessmentService.Command)command));
-        }catch(java.io.IOException invalid){throw new Failure(400,"INVALID_REQUEST");}
+        }catch(java.io.IOException invalid){throw new AssessmentFailure(400,"INVALID_REQUEST");}
     }
-    @ExceptionHandler(Failure.class) public ResponseEntity<?> failure(Failure failure){return ResponseEntity.status(failure.status).cacheControl(CacheControl.noStore()).body(Map.of("code",failure.code));}
-    @ExceptionHandler({IllegalArgumentException.class,org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class}) ResponseEntity<?> invalid(Exception failure){return failure(new Failure(400,"INVALID_REQUEST"));}
-    @ExceptionHandler({org.springframework.dao.DataAccessException.class,IllegalStateException.class}) ResponseEntity<?> unavailable(Exception failure){return failure(new Failure(503,"DEPENDENCY_UNAVAILABLE"));}
-    @ExceptionHandler(com.adaptlearngraph.exception.SubscriptionFailure.class) ResponseEntity<?> subscription(com.adaptlearngraph.exception.SubscriptionFailure f){boolean anonymous=f.code()==com.adaptlearngraph.exception.SubscriptionFailure.Code.UNAUTHENTICATED;return failure(new Failure(anonymous?401:403,anonymous?"UNAUTHENTICATED":"FORBIDDEN"));}
-    @ExceptionHandler(com.adaptlearngraph.exception.RegistrationFailure.class) ResponseEntity<?> identity(com.adaptlearngraph.exception.RegistrationFailure f){boolean anonymous=f.code()==com.adaptlearngraph.exception.RegistrationFailure.Code.UNAUTHENTICATED;return failure(new Failure(anonymous?401:403,anonymous?"UNAUTHENTICATED":"FORBIDDEN"));}
+    @ExceptionHandler(AssessmentFailure.class) public ResponseEntity<?> failure(AssessmentFailure failure){return ResponseEntity.status(failure.status).cacheControl(CacheControl.noStore()).body(Map.of("code",failure.code));}
+    @ExceptionHandler({IllegalArgumentException.class,org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class}) ResponseEntity<?> invalid(Exception failure){return failure(new AssessmentFailure(400,"INVALID_REQUEST"));}
+    @ExceptionHandler({org.springframework.dao.DataAccessException.class,IllegalStateException.class}) ResponseEntity<?> unavailable(Exception failure){return failure(new AssessmentFailure(503,"DEPENDENCY_UNAVAILABLE"));}
+    @ExceptionHandler(com.adaptlearngraph.exception.SubscriptionFailure.class) ResponseEntity<?> subscription(com.adaptlearngraph.exception.SubscriptionFailure f){boolean anonymous=f.code()==com.adaptlearngraph.exception.SubscriptionFailure.Code.UNAUTHENTICATED;return failure(new AssessmentFailure(anonymous?401:403,anonymous?"UNAUTHENTICATED":"FORBIDDEN"));}
+    @ExceptionHandler(com.adaptlearngraph.exception.RegistrationFailure.class) ResponseEntity<?> identity(com.adaptlearngraph.exception.RegistrationFailure f){boolean anonymous=f.code()==com.adaptlearngraph.exception.RegistrationFailure.Code.UNAUTHENTICATED;return failure(new AssessmentFailure(anonymous?401:403,anonymous?"UNAUTHENTICATED":"FORBIDDEN"));}
 }

@@ -14,7 +14,12 @@ public record ModuleAuthoringRepositories(ModuleAuthoringJpaRepository documents
         Objects.requireNonNull(directory); Objects.requireNonNull(locks);
     }
 
-    public static ModuleAuthoringRepositories from(AdaptiveAttemptRepositories.Lookup beans, PostgresAdvisoryLocks locks) {
+    /** Bean lookup for this repository group. */
+    public interface Lookup {
+        <T> T bean(Class<T> type);
+    }
+
+    public static ModuleAuthoringRepositories from(Lookup beans, PostgresAdvisoryLocks locks) {
         return new ModuleAuthoringRepositories(beans.bean(ModuleAuthoringJpaRepository.class),
                 beans.bean(ModuleCatalogIntakeJpaRepository.class), beans.bean(ModuleJobPositionGrantJpaRepository.class),
                 beans.bean(ModuleGrantAuditJpaRepository.class), beans.bean(ModuleAuthoringContentJpaRepository.class),

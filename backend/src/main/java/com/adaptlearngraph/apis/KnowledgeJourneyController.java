@@ -1,7 +1,7 @@
 package com.adaptlearngraph.apis;
 
 import com.adaptlearngraph.services.KnowledgeJourneyService;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import org.springframework.context.annotation.Profile;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.*;
@@ -18,9 +18,9 @@ public final class KnowledgeJourneyController {
     @GetMapping public ResponseEntity<KnowledgeJourneyService.Page> read(@RequestParam(defaultValue="0") int page) {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.read(page));
     }
-    @ExceptionHandler(Failure.class) ResponseEntity<Map<String,String>> failure(Failure e){return ResponseEntity.status(e.status).cacheControl(CacheControl.noStore()).body(Map.of("code",e.code));}
+    @ExceptionHandler(AssessmentFailure.class) ResponseEntity<Map<String,String>> failure(AssessmentFailure e){return ResponseEntity.status(e.status).cacheControl(CacheControl.noStore()).body(Map.of("code",e.code));}
     @ExceptionHandler(com.adaptlearngraph.services.RoleBaselineFlow.Failure.class)
-    ResponseEntity<Map<String,String>> actor(com.adaptlearngraph.services.RoleBaselineFlow.Failure e){return failure(new Failure(e.status,e.code));}
+    ResponseEntity<Map<String,String>> actor(com.adaptlearngraph.services.RoleBaselineFlow.Failure e){return failure(new AssessmentFailure(e.status,e.code));}
     @ExceptionHandler({org.springframework.dao.DataAccessException.class,IllegalStateException.class})
-    ResponseEntity<Map<String,String>> unavailable(Exception e){return failure(new Failure(503,"DEPENDENCY_UNAVAILABLE"));}
+    ResponseEntity<Map<String,String>> unavailable(Exception e){return failure(new AssessmentFailure(503,"DEPENDENCY_UNAVAILABLE"));}
 }

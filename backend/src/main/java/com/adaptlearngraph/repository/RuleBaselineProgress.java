@@ -29,7 +29,7 @@ public final class RuleBaselineProgress implements Baseline {
         var selection=selections.current(actor).orElseThrow(()->new Failure(409,"SELECTION_REQUIRED"));
         RuleAssessmentAttemptService.Context context;
         try {context=contexts.resolve(actor,new RuleAssessmentAttemptService.Start(Purpose.BASELINE,selection.selectionId(),selection.revision(),null,null,null,null));}
-        catch(com.adaptlearngraph.services.AssessmentPolicyService.Failure failure) {
+        catch(com.adaptlearngraph.exception.AssessmentFailure failure) {
             if(failure.status==422)return new Progress("BASELINE_UNAVAILABLE",0,0,null,null);
             throw new Failure(failure.status,failure.code);
         }

@@ -31,8 +31,7 @@ import com.adaptlearngraph.repository.RuleAssessmentAttemptJpaRepository;
 import com.adaptlearngraph.repository.RuleAssessmentOutcomeJpaRepository;
 import com.adaptlearngraph.repository.ScopedAssessmentPolicyJpaRepository;
 import com.adaptlearngraph.services.AssessmentDemoAnswers.FillMode;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
-import com.adaptlearngraph.services.RuleAssessmentPaperService.Saved;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -105,7 +104,7 @@ public final class RuleAssessmentAttemptService {
             return null;
         }
         default SkillAssessmentScope scopeForModule(RoleBaselineFlow.Actor actor, String moduleId, int revision) {
-            throw new Failure(503, "SKILL_SCOPE_UNAVAILABLE");
+            throw new AssessmentFailure(503, "SKILL_SCOPE_UNAVAILABLE");
         }
     }
 
@@ -214,7 +213,7 @@ public final class RuleAssessmentAttemptService {
         String role, boolean persist) {
         var shared = purpose == Purpose.SKILL_ASSESSMENT && sharedSkills != null ? sharedSkills.resolve(org, scope,
             role, persist) : Optional.<AssessmentRulePolicyEntity> empty();
-        return shared.or(() -> scopedPolicies.active(org, purpose.name(), scope.key())).orElseThrow(() -> new Failure(422,
+        return shared.or(() -> scopedPolicies.active(org, purpose.name(), scope.key())).orElseThrow(() -> new AssessmentFailure(422,
             "ASSESSMENT_POLICY_REQUIRED"));
     }
 
@@ -311,13 +310,13 @@ public final class RuleAssessmentAttemptService {
         if (lotusAllowed.test(actor)) {
             return fillAnswers(id, expected, key, actor, lotusAllowed, FillMode.LOTUS);
         }
-        throw new Failure(403, "FORBIDDEN");
+        throw new AssessmentFailure(403, "FORBIDDEN");
     }
 
     public View completeAnswers(UUID id, long expected, UUID key, Predicate<RoleBaselineFlow.Actor> allowed) {
         var actor = actor();
         if (!allowed.test(actor)) {
-            throw new Failure(403, "FORBIDDEN");
+            throw new AssessmentFailure(403, "FORBIDDEN");
         }
         return fillAnswers(id, expected, key, actor, allowed, FillMode.ALL_CORRECT);
     }
@@ -331,7 +330,7 @@ public final class RuleAssessmentAttemptService {
         FillMode mode
     ) {
         if (key == null || expected < 1) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         var command = AssessmentDemoAnswers.command(mode, id, expected);
         String hash = RoleBaselineFlow.hash(write(command));
@@ -342,10 +341,10 @@ public final class RuleAssessmentAttemptService {
             }
             var row = owned(a, id);
             if (!"IN_PROGRESS".equals(row.getState()) || !attempts.clock().isBefore(row.getDeadlineAt())) {
-                throw new Failure(409, "ATTEMPT_NOT_IN_PROGRESS");
+                throw new AssessmentFailure(409, "ATTEMPT_NOT_IN_PROGRESS");
             }
             if (row.getRevision() != expected) {
-                throw new Failure(409, "STALE_ATTEMPT_REVISION");
+                throw new AssessmentFailure(409, "STALE_ATTEMPT_REVISION");
             }
             contexts.assertAccessible(a, row.getContextSnapshot());
             var frozen = papers.read(a, row);
@@ -357,7 +356,7 @@ public final class RuleAssessmentAttemptService {
                 ordered.sort(Comparator.comparing(Candidate::mandatory).reversed().thenComparing(c -> c.itemVersionId().toString()));
                 for (var item : ordered) {
                     if (!allowed.test(a)) {
-                        throw new Failure(403, "FORBIDDEN");
+                        throw new AssessmentFailure(403, "FORBIDDEN");
                     }
                     String choice = quota-- > 0 ? item.correctOptionId() : item.options().stream().map(Option::id)
                         .filter(option -> !option.equals(item.correctOptionId())).findFirst().orElseThrow(this::integrity);
@@ -368,7 +367,7 @@ public final class RuleAssessmentAttemptService {
                             choice), UUID.nameUUIDFromBytes((key + ":" + shown.position()).getBytes(StandardCharsets.UTF_8)));
                     }
                     if (!"IN_PROGRESS".equals(current.state())) {
-                        throw new Failure(409, "ATTEMPT_NOT_IN_PROGRESS");
+                        throw new AssessmentFailure(409, "ATTEMPT_NOT_IN_PROGRESS");
                     }
                 }
             }
@@ -379,14 +378,14 @@ public final class RuleAssessmentAttemptService {
 
     private void reauthorize(RoleBaselineFlow.Actor a) {
         if (!a.equals(actor())) {
-            throw new Failure(403, "FORBIDDEN");
+            throw new AssessmentFailure(403, "FORBIDDEN");
         }
     }
 
     public View latest(Start command) {
         var a = actor();
         if (command == null || command.purpose() == null || !command.validContext()) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         var context = contexts.resolve(a, command);
         var id = selections.transaction(a, () -> {
@@ -397,10 +396,10 @@ public final class RuleAssessmentAttemptService {
                 ensureResolved(a, scope);
                 var active = activeSkill(a, scope, true);
                 if (active.size() > 1) {
-                    throw new Failure(409, "MULTIPLE_ACTIVE_SKILL_ASSESSMENTS");
+                    throw new AssessmentFailure(409, "MULTIPLE_ACTIVE_SKILL_ASSESSMENTS");
                 }
                 if (!active.isEmpty() && !sameSkillRole(active.getFirst(), context)) {
-                    throw new Failure(409, "ASSESSMENT_IN_PROGRESS");
+                    throw new AssessmentFailure(409, "ASSESSMENT_IN_PROGRESS");
                 }
                 return active.isEmpty() ? latestSkill(a, scope).filter(row -> sameSkillRole(row, context))
                     .map(RuleAssessmentAttemptEntity::getId) : Optional.of(active.getFirst().getId());
@@ -415,7 +414,7 @@ public final class RuleAssessmentAttemptService {
     public View start(Start command, UUID key) {
         var a = actor();
         if (command == null || command.purpose() == null || key == null || !command.validContext()) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         String resource = "ASSESSMENT_START", hash = RoleBaselineFlow.hash(write(command));
         // Replays hash the client command, never a newly changed catalog/policy/evidence snapshot.
@@ -439,11 +438,11 @@ public final class RuleAssessmentAttemptService {
                 ensureResolved(a, skill);
                 var active = activeSkill(a, skill, true);
                 if (active.size() > 1) {
-                    throw new Failure(409, "MULTIPLE_ACTIVE_SKILL_ASSESSMENTS");
+                    throw new AssessmentFailure(409, "MULTIPLE_ACTIVE_SKILL_ASSESSMENTS");
                 }
                 if (active.size() == 1) {
                     if (!sameSkillRole(active.getFirst(), context)) {
-                        throw new Failure(409, "ASSESSMENT_IN_PROGRESS");
+                        throw new AssessmentFailure(409, "ASSESSMENT_IN_PROGRESS");
                     }
                     var result = readLocked(a, active.getFirst().getId());
                     retain(a, "RULE_START", resource, key, hash, result, UUID.randomUUID());
@@ -456,7 +455,7 @@ public final class RuleAssessmentAttemptService {
                 if (!history.isEmpty() && "IN_PROGRESS".equals(history.getFirst().getState())) {
                     var current = history.getFirst();
                     if (command.previousAttemptId() != null) {
-                        throw new Failure(409, "ASSESSMENT_IN_PROGRESS");
+                        throw new AssessmentFailure(409, "ASSESSMENT_IN_PROGRESS");
                     }
                     var result = readLocked(a, current.getId());
                     retain(a, "RULE_START", resource, key, hash, result, UUID.randomUUID());
@@ -464,10 +463,10 @@ public final class RuleAssessmentAttemptService {
                 }
             }
             if (history.isEmpty() != (command.previousAttemptId() == null) || !history.isEmpty() && !history.getFirst().getId().equals(command.previousAttemptId())) {
-                throw new Failure(409, "RETAKE_CONTEXT_CHANGED");
+                throw new AssessmentFailure(409, "RETAKE_CONTEXT_CHANGED");
             }
             if (context.groups().isEmpty()) {
-                throw new Failure(409, "ASSESSMENT_NOT_REQUIRED");
+                throw new AssessmentFailure(409, "ASSESSMENT_NOT_REQUIRED");
             }
             ObjectNode policyContext;
             try {
@@ -479,10 +478,10 @@ public final class RuleAssessmentAttemptService {
             String levelId = command.purpose() == Purpose.BASELINE ? policyContext.path("levelId").asText() : context.groups().getFirst().requirement().knowledgeLevel().name();
             var scope = policyCatalog.scopes(a.organizationId(), command.purpose()).stream()
                 .filter(s -> s.ownerId().equals(ownerId) && (command.purpose() == Purpose.BASELINE ? s.sharedBaseline() : s.contextLevelId().equals(levelId)))
-                .findFirst().orElseThrow(() -> new Failure(422, "ASSESSMENT_POLICY_REQUIRED"));
+                .findFirst().orElseThrow(() -> new AssessmentFailure(422, "ASSESSMENT_POLICY_REQUIRED"));
             if (skill != null && scope.groups().stream().noneMatch(g -> g.requirement().skillId().equals(skill.skillId())
                     && g.requirement().knowledgeLevel() == skill.knowledgeLevel() && skill.skillVersion().equals(g.skillVersion()))) {
-                throw new Failure(409, "SKILL_VERSION_CHANGED");
+                throw new AssessmentFailure(409, "SKILL_VERSION_CHANGED");
             }
             String policyRole = command.purpose() == Purpose.SKILL_ASSESSMENT && !command.independent() ? policyContext.path("roleId").asText() : null;
             if (policyRole != null && policyRole.isBlank()) {
@@ -492,22 +491,22 @@ public final class RuleAssessmentAttemptService {
                 policyRole) : scope.key());
             var policy = activePolicy(a.organizationId(), scope, command.purpose(), policyRole, true);
             if (!scope.ready() || !scope.matchesCatalog(policy.getCatalogHash())) {
-                throw new Failure(422, "ASSESSMENT_POLICY_CATALOG_CHANGED");
+                throw new AssessmentFailure(422, "ASSESSMENT_POLICY_CATALOG_CHANGED");
             }
             var config = read(policy.getConfiguration(), Policy.class);
             if (command.purpose() == Purpose.BASELINE && config.baselineTiming() == null) {
-                throw new Failure(422, "ASSESSMENT_POLICY_REQUIRED");
+                throw new AssessmentFailure(422, "ASSESSMENT_POLICY_REQUIRED");
             }
             if (!RoleBaselineFlow.hash(policy.getHashDomain() + "\n" + command.purpose() + "\n" + write(config)).equals(policy.getConfigurationHash())) {
                 throw integrity();
             }
             if ((skill == null ? attempts.contextCount(a.organizationId(), a.learnerId(), command.purpose().name(),
                 context.contextKey()) : skillCount(a, skill)) >= config.maxAttempts()) {
-                throw new Failure(409, "RETAKE_LIMIT_REACHED");
+                throw new AssessmentFailure(409, "RETAKE_LIMIT_REACHED");
             }
             Instant now = attempts.clock();
             if (!history.isEmpty() && now.isBefore(history.getFirst().getFinishedAt().plusSeconds(config.retakeWaitSeconds()))) {
-                throw new Failure(409, "RETAKE_NOT_YET_AVAILABLE");
+                throw new AssessmentFailure(409, "RETAKE_NOT_YET_AVAILABLE");
             }
             var selected = selectGroups(a, command, context, scope, config, levelId);
             var groups = selected.groups();
@@ -518,7 +517,7 @@ public final class RuleAssessmentAttemptService {
             try {
                 duration = config.durationSeconds(count);
             } catch (ArithmeticException overflow) {
-                throw new Failure(422, "ASSESSMENT_DURATION_OUT_OF_RANGE");
+                throw new AssessmentFailure(422, "ASSESSMENT_DURATION_OUT_OF_RANGE");
             }
             var paper = new Paper(command.purpose(), groups, now, now.plusSeconds(duration));
             if (config.baselineTiming() != null) {
@@ -543,9 +542,9 @@ public final class RuleAssessmentAttemptService {
 
     private RuleAssessmentAttemptEntity owned(RoleBaselineFlow.Actor a, UUID id) {
         if (id == null) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
-        return attempts.lock(a.organizationId(), a.learnerId(), id).orElseThrow(() -> new Failure(404, "NOT_FOUND"));
+        return attempts.lock(a.organizationId(), a.learnerId(), id).orElseThrow(() -> new AssessmentFailure(404, "NOT_FOUND"));
     }
 
     private String write(Object value) {
@@ -564,14 +563,14 @@ public final class RuleAssessmentAttemptService {
         }
     }
 
-    private Failure integrity() {
-        return new Failure(503, "ASSESSMENT_INTEGRITY_FAILURE");
+    private AssessmentFailure integrity() {
+        return new AssessmentFailure(503, "ASSESSMENT_INTEGRITY_FAILURE");
     }
 
     private Optional<View> receipt(RoleBaselineFlow.Actor a, String operation, String resource, UUID key, String hash) {
         return policies.receipt(a.organizationId(), a.learnerId(), operation, resource, key).map(r -> {
             if (!r.getHash().equals(hash)) {
-                throw new Failure(409, "IDEMPOTENCY_CONFLICT");
+                throw new AssessmentFailure(409, "IDEMPOTENCY_CONFLICT");
             }
             return read(r.getOutcome(), View.class);
         });
@@ -614,17 +613,17 @@ public final class RuleAssessmentAttemptService {
     public List<View> history(int page, int size, String moduleId, Integer moduleRevision, String purpose) {
         var a = actor();
         if (page < 0 || size < 1 || size > 100) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         if (purpose != null && !Set.of("BASELINE", "SKILL_ASSESSMENT").contains(purpose)) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         if (moduleId != null && "BASELINE".equals(purpose)) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         if ((moduleId == null) != (moduleRevision == null) || moduleId != null
                 && (moduleId.isBlank() || moduleId.length() > 200 || moduleRevision < 1)) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         return selections.transaction(a, () -> {
             reauthorize(a);
@@ -646,7 +645,7 @@ public final class RuleAssessmentAttemptService {
         try {
             scope = new SkillAssessmentScope(skillId, KnowledgeLevel.valueOf(level), version);
         } catch (RuntimeException invalid) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         return skillHistory(a, scope, page, size, selections.current(a).map(selection -> selection.role().id())
                 .orElse(null));
@@ -655,18 +654,18 @@ public final class RuleAssessmentAttemptService {
     public SkillHistory moduleSkillHistory(String moduleId, int revision, int page, int size, String learningContext) {
         var a = actor();
         if (moduleId == null || moduleId.isBlank() || moduleId.length() > 200 || revision < 1) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         if (!Set.of("ROLE", "INDEPENDENT").contains(learningContext)) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
-        var role = "ROLE".equals(learningContext) ? selections.current(a).orElseThrow(() -> new Failure(409, "SELECTION_REQUIRED")).role().id() : null;
+        var role = "ROLE".equals(learningContext) ? selections.current(a).orElseThrow(() -> new AssessmentFailure(409, "SELECTION_REQUIRED")).role().id() : null;
         return skillHistory(a, contexts.scopeForModule(a, moduleId, revision), page, size, role);
     }
 
     private SkillHistory skillHistory(RoleBaselineFlow.Actor a, SkillAssessmentScope scope, int page, int size, String policyRole) {
         if (page < 0 || page > 10000 || size < 1 || size > 100) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         return selections.transaction(a, () -> {
             reauthorize(a);
@@ -682,14 +681,14 @@ public final class RuleAssessmentAttemptService {
                 var catalog = policyCatalog.scopes(a.organizationId(), Purpose.SKILL_ASSESSMENT).stream()
                     .filter(c -> c.ownerId().equals(scope.skillId()) && c.contextLevelId().equals(scope.knowledgeLevel().name()))
                     .findFirst()
-                    .orElseThrow(() -> new Failure(422, "ASSESSMENT_POLICY_REQUIRED"));
+                    .orElseThrow(() -> new AssessmentFailure(422, "ASSESSMENT_POLICY_REQUIRED"));
                 if (catalog.groups().stream().noneMatch(g -> g.requirement().skillId().equals(scope.skillId()) && g.requirement().knowledgeLevel() == scope.knowledgeLevel()
                         && scope.skillVersion().equals(g.skillVersion()))) {
-                    throw new Failure(409, "SKILL_VERSION_CHANGED");
+                    throw new AssessmentFailure(409, "SKILL_VERSION_CHANGED");
                 }
                 var policy = activePolicy(a.organizationId(), catalog, Purpose.SKILL_ASSESSMENT, policyRole, false);
                 if (!catalog.ready() || !catalog.matchesCatalog(policy.getCatalogHash())) {
-                    throw new Failure(422, "ASSESSMENT_POLICY_CATALOG_CHANGED");
+                    throw new AssessmentFailure(422, "ASSESSMENT_POLICY_CATALOG_CHANGED");
                 }
                 var config = read(policy.getConfiguration(), Policy.class);
                 if (!RoleBaselineFlow.hash(policy.getHashDomain() + "\n" + Purpose.SKILL_ASSESSMENT + "\n" + write(config)).equals(policy.getConfigurationHash())) {
@@ -699,7 +698,7 @@ public final class RuleAssessmentAttemptService {
                 if (latest.isPresent()) {
                     available = latest.get().getFinishedAt().plusSeconds(config.retakeWaitSeconds());
                 }
-            } catch (Failure missing) {
+            } catch (AssessmentFailure missing) {
                 issue = missing.code;
             } catch (DataAccessException | Neo4jException unavailable) {
                 issue = "DEPENDENCY_UNAVAILABLE";
@@ -741,13 +740,13 @@ public final class RuleAssessmentAttemptService {
             return SkillAssessmentScope.fromDefinitions(json.readTree(context.snapshot()).get("requirements"), main.skillId(),
                 main.knowledgeLevel());
         } catch (Exception invalid) {
-            throw new Failure(409, "SKILL_SCOPE_RECONCILIATION_REQUIRED");
+            throw new AssessmentFailure(409, "SKILL_SCOPE_RECONCILIATION_REQUIRED");
         }
     }
 
     private void ensureResolved(RoleBaselineFlow.Actor a, SkillAssessmentScope s) {
         if (attempts.unresolvedSkillCount(a.organizationId(), a.learnerId(), s.skillId(), s.knowledgeLevel().name()) > 0) {
-            throw new Failure(409, "SKILL_SCOPE_RECONCILIATION_REQUIRED");
+            throw new AssessmentFailure(409, "SKILL_SCOPE_RECONCILIATION_REQUIRED");
         }
     }
 
@@ -764,7 +763,7 @@ public final class RuleAssessmentAttemptService {
         var rows = attempts.skillActive(a.organizationId(), a.learnerId(), s.skillId(), s.knowledgeLevel().name(),
             s.skillVersion());
         if (rows.size() > 1000) {
-            throw new Failure(503, "ACTIVE_SKILL_HISTORY_LIMIT");
+            throw new AssessmentFailure(503, "ACTIVE_SKILL_HISTORY_LIMIT");
         }
         if (finishDue) {
             for (var row : rows) {
@@ -782,7 +781,7 @@ public final class RuleAssessmentAttemptService {
         var a = actor();
         if (id == null || answer == null || key == null || answer.expectedRevision() < 1 || answer.itemVersionId() == null
                 || answer.position() < 1 || answer.selectedOptionId() == null || answer.selectedOptionId().length() > 200) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         String hash = RoleBaselineFlow.hash(write(answer));
         try {
@@ -797,14 +796,14 @@ public final class RuleAssessmentAttemptService {
                 }
                 contexts.assertAccessible(a, row.getContextSnapshot());
                 if (row.getRevision() != answer.expectedRevision()) {
-                    throw new Failure(409, "STALE_ATTEMPT_REVISION");
+                    throw new AssessmentFailure(409, "STALE_ATTEMPT_REVISION");
                 }
                 var item = attempts.paper(a.organizationId(), a.learnerId(), id).stream()
                     .filter(i -> i.getPosition() == answer.position() && i.getItemVersionId().equals(answer.itemVersionId()))
                     .findFirst()
-                    .orElseThrow(() -> new Failure(400, "INVALID_PRESENTED_ITEM"));
+                    .orElseThrow(() -> new AssessmentFailure(400, "INVALID_PRESENTED_ITEM"));
                 if (papers.options(item.getResponseSchema()).stream().noneMatch(o -> o.id().equals(answer.selectedOptionId()))) {
-                    throw new Failure(400, "INVALID_OPTION");
+                    throw new AssessmentFailure(400, "INVALID_OPTION");
                 }
                 UUID command = UUID.randomUUID();
                 if (attempts.advance(a.organizationId(), a.learnerId(), id, answer.expectedRevision()) != 1) {
@@ -838,7 +837,7 @@ public final class RuleAssessmentAttemptService {
     public View submit(UUID id, long revision, UUID key) {
         var a = actor();
         if (id == null || key == null || revision < 1) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         String hash = RoleBaselineFlow.hash("SUBMIT\n" + revision);
         return interactive(a, () -> {
@@ -851,7 +850,7 @@ public final class RuleAssessmentAttemptService {
                 contexts.assertAccessible(a, row.getContextSnapshot());
             }
             if ("IN_PROGRESS".equals(row.getState()) && attempts.clock().isBefore(row.getDeadlineAt()) && row.getRevision() != revision) {
-                throw new Failure(409, "STALE_ATTEMPT_REVISION");
+                throw new AssessmentFailure(409, "STALE_ATTEMPT_REVISION");
             }
             return finalizeAndRetain(a, row, "RULE_SUBMIT", key, hash);
         });
@@ -894,7 +893,7 @@ public final class RuleAssessmentAttemptService {
             }
         }
         if (attempts.finish(a.organizationId(), a.learnerId(), row.getId(), row.getRevision()) != 1) {
-            throw new Failure(409, "STALE_ATTEMPT_REVISION");
+            throw new AssessmentFailure(409, "STALE_ATTEMPT_REVISION");
         }
         var finished = owned(a, row.getId());
         var payload = new LinkedHashMap<String, Object>();
@@ -956,12 +955,12 @@ public final class RuleAssessmentAttemptService {
         boolean bySkill = skillId != null || knowledgeLevel != null || skillVersion != null;
         if (bySkill) {
             if (skillId == null || knowledgeLevel == null || skillVersion == null || moduleId != null || moduleRevision != null) {
-                throw new Failure(400, "INVALID_REQUEST");
+                throw new AssessmentFailure(400, "INVALID_REQUEST");
             }
             return skillHistory(skillId, knowledgeLevel, skillVersion, page, size);
         }
         if (moduleId == null || moduleRevision == null) {
-            throw new Failure(400, "INVALID_REQUEST");
+            throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
         return moduleSkillHistory(moduleId, moduleRevision, page, size, learningContext);
     }
@@ -985,13 +984,13 @@ public final class RuleAssessmentAttemptService {
             try {
                 rule = config.require(need.requirement());
             } catch (IllegalArgumentException missing) {
-                throw new Failure(422, "GROUP_POLICY_REQUIRED");
+                throw new AssessmentFailure(422, "GROUP_POLICY_REQUIRED");
             }
             var pool = bank.eligible(a.organizationId(), need.requirement().skillId(), need.requirement().knowledgeLevel().name(),
                 scope.groups().stream().filter(g -> g.requirement().key().equals(need.requirement().key()))
-                    .findFirst().orElseThrow(() -> new Failure(422, "GROUP_POLICY_REQUIRED")).skillVersion(), maximum + 1);
+                    .findFirst().orElseThrow(() -> new AssessmentFailure(422, "GROUP_POLICY_REQUIRED")).skillVersion(), maximum + 1);
             if (pool.size() > maximum) {
-                throw new Failure(422, "BANK_QUERY_LIMIT_EXCEEDED");
+                throw new AssessmentFailure(422, "BANK_QUERY_LIMIT_EXCEEDED");
             }
             if (command.purpose() == Purpose.BASELINE) {
                 var unique = new LinkedHashMap<UUID, AssessmentItemKnowledgeMappingJpaRepository.Candidate>();
@@ -1002,16 +1001,16 @@ public final class RuleAssessmentAttemptService {
                         .findFirst();
                     var group = scope.groups().stream().filter(value -> value.requirement().key().equals(need.requirement().key()))
                         .findFirst().orElseThrow();
-                    throw new Failure(422, "REQUIRED_GROUP_BANK_EMPTY", List.of(new BaselinePolicyEditor.BankIssue(levelId,
+                    throw new AssessmentFailure(422, "REQUIRED_GROUP_BANK_EMPTY", List.of(new BaselinePolicyEditor.BankIssue(levelId,
                         member.map(AssessmentPolicyScope.MemberLevel::name).orElse(levelId), need.requirement().skillId(),
                         group.skillName(), need.requirement().knowledgeLevel())));
                 }
                 if (pool.size() < rule.totalCount()) {
-                    throw new Failure(422, "INSUFFICIENT_APPROVED_GROUP_BANK");
+                    throw new AssessmentFailure(422, "INSUFFICIENT_APPROVED_GROUP_BANK");
                 }
             }
             if ((count += rule.totalCount()) > maximum) {
-                throw new Failure(422, "PAPER_CAPACITY_EXCEEDED");
+                throw new AssessmentFailure(422, "PAPER_CAPACITY_EXCEEDED");
             }
             try {
                 var candidates = pool.stream().map(c -> new Candidate(c.getItemVersionId(), need.requirement(), c.getOutcomeCode(),
@@ -1020,7 +1019,7 @@ public final class RuleAssessmentAttemptService {
                     c.getContentHash(), c.getMappingHash())).toList();
                 groups.add(RuleAssessment.select(need.requirement(), need.role(), rule, candidates, random));
             } catch (IllegalArgumentException insufficient) {
-                throw new Failure(422, "INSUFFICIENT_APPROVED_GROUP_BANK");
+                throw new AssessmentFailure(422, "INSUFFICIENT_APPROVED_GROUP_BANK");
             }
         }
         return new SelectedGroups(groups, count);

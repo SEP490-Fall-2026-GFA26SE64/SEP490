@@ -1,7 +1,7 @@
 package com.adaptlearngraph.repository;
 
 import java.util.*;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
+import com.adaptlearngraph.exception.AssessmentFailure;
 
 public final class JpaKnowledgeJourneyReader implements KnowledgeJourneyPort {
     private final KnowledgeJourneyJpaRepository data;private final Neo4jCypher graph;
@@ -11,7 +11,7 @@ public final class JpaKnowledgeJourneyReader implements KnowledgeJourneyPort {
                 r.getSnapshot(),r.getRevision(),r.getSelectedAt(),r.getCurrent(),r.getFrozenInput())).toList();
     }
     @Override public Map<String,String> currentVersions(UUID org,Set<String> ids) {
-        if(ids.isEmpty())return Map.of();if(ids.size()>1000)throw new Failure(422,"JOURNEY_CATALOG_CAPACITY");
+        if(ids.isEmpty())return Map.of();if(ids.size()>1000)throw new AssessmentFailure(422,"JOURNEY_CATALOG_CAPACITY");
         return graph.read(5,tx->{
             var rows=tx.list("""
                     MATCH (s:MicroSkill {organizationId:$org})
@@ -20,7 +20,7 @@ public final class JpaKnowledgeJourneyReader implements KnowledgeJourneyPort {
                     """,Map.of("org",org.toString(),"ids",new ArrayList<>(ids)));
             var versions=new HashMap<String,String>();var seen=new HashSet<String>();
             for(var row:rows) {
-                String id=row.get("id").asString();if(!seen.add(id))throw new Failure(503,"JOURNEY_CATALOG_AMBIGUOUS");
+                String id=row.get("id").asString();if(!seen.add(id))throw new AssessmentFailure(503,"JOURNEY_CATALOG_AMBIGUOUS");
                 if(!row.get("version").isNull() && !row.get("version").asString().isBlank())versions.put(id,row.get("version").asString());
             }
             return Map.copyOf(versions);
