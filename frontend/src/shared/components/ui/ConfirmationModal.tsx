@@ -14,6 +14,7 @@ export interface ConfirmationModalProps {
   onOpenChange: (open: boolean) => void
   title: string
   description?: React.ReactNode
+  children?: React.ReactNode
   confirmText?: string
   cancelText?: string
   variant?: 'primary' | 'destructive' | 'warning'
@@ -28,6 +29,7 @@ export function ConfirmationModal({
   onOpenChange,
   title,
   description,
+  children,
   confirmText = 'Confirm',
   cancelText = 'Cancel',
   variant = 'primary',
@@ -50,31 +52,45 @@ export function ConfirmationModal({
     if (icon) return icon
     switch (variant) {
       case 'destructive':
-        return <AlertCircle className="h-6 w-6 text-destructive shrink-0" />
+        return (
+          <div className="h-10 w-10 rounded-full bg-destructive/10 border border-destructive/20 flex items-center justify-center shrink-0">
+            <AlertCircle className="h-5 w-5 text-destructive" />
+          </div>
+        )
       case 'warning':
-        return <AlertTriangle className="h-6 w-6 text-warning shrink-0" />
+        return (
+          <div className="h-10 w-10 rounded-full bg-warning/15 border border-warning/30 flex items-center justify-center shrink-0">
+            <AlertTriangle className="h-5 w-5 text-warning" />
+          </div>
+        )
       default:
-        return <HelpCircle className="h-6 w-6 text-primary shrink-0" />
+        return (
+          <div className="h-10 w-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+            <HelpCircle className="h-5 w-5 text-primary" />
+          </div>
+        )
     }
   }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <div className="flex items-start gap-4">
+      <div className="flex items-start gap-3.5 pr-8">
         {defaultIcon()}
-        <div className="flex-1">
-          <DialogHeader className="mb-2">
-            <DialogTitle>{title}</DialogTitle>
+        <div className="flex-1 min-w-0">
+          <DialogHeader className="mb-1 pr-0">
+            <DialogTitle className="text-base">{title}</DialogTitle>
           </DialogHeader>
           {description && (
-            <DialogDescription className="text-sm text-muted-foreground leading-relaxed">
+            <DialogDescription className="text-xs text-muted-foreground leading-relaxed">
               {description}
             </DialogDescription>
           )}
         </div>
       </div>
 
-      <DialogFooter className="mt-6 flex gap-2 sm:gap-3">
+      {children && <div className="mt-4">{children}</div>}
+
+      <DialogFooter className="mt-5 flex gap-2 sm:gap-2.5">
         <Button
           variant="outline"
           size="default"
