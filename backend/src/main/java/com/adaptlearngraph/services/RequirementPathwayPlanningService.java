@@ -27,10 +27,9 @@ public final class RequirementPathwayPlanningService {
     private final RequirementPathwayAdmissionService admission;
     private final RequirementPathwayRevisions revisions;
     private final ObjectMapper json;
-    private RuleAssessmentContextJpaRepository history;
 
     public RequirementPathwayPlanningService history(RuleAssessmentContextJpaRepository value) {
-        history = Objects.requireNonNull(value);
+        Objects.requireNonNull(value);
         return this;
     }
 

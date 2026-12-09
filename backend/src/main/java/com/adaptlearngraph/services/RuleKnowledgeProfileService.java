@@ -1,8 +1,8 @@
 package com.adaptlearngraph.services;
 
 import com.adaptlearngraph.entities.domain.KnowledgeLevel;
-import com.adaptlearngraph.repository.RuleKnowledgeProfileJpaRepository;
 import com.adaptlearngraph.exception.AssessmentFailure;
+import com.adaptlearngraph.repository.RuleKnowledgeProfileJpaRepository;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Instant;

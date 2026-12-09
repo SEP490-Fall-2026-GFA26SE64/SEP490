@@ -3,7 +3,6 @@ package com.adaptlearngraph.services;
 import com.adaptlearngraph.entities.InitialPathwayCurrentEntity;
 import com.adaptlearngraph.entities.InitialPathwayRequestEntity;
 import com.adaptlearngraph.entities.PathwayRequirementSnapshotEntity;
-import com.adaptlearngraph.entities.domain.KnowledgeLevel;
 import com.adaptlearngraph.entities.domain.RequirementPathway.AssessedSource;
 import com.adaptlearngraph.entities.domain.RequirementPathway.Kind;
 import com.adaptlearngraph.entities.domain.RequirementPathway.Provision;
@@ -487,7 +486,7 @@ public final class RequirementPathwayAdmissionService {
                 || row.getSelectionRevision() != frozen.selectionRevision()
                 || !row.getPlanningInputHash().equals(frozen.planningHash())
                 || !frozen.planningHash().equals(RoleBaselineFlow.hash(revisions.encode(Arrays.asList(
-                    frozen.selectionId(), frozen.selectionRevision(), frozen.input()))))) {
+            frozen.selectionId(), frozen.selectionRevision(), frozen.input()))))) {
             throw new Failure(503, "REQUIREMENT_SNAPSHOT_INTEGRITY_FAILURE");
         }
         return frozen;

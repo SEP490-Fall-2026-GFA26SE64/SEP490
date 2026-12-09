@@ -5,7 +5,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
-/** Trusted server context only. Employee attempt and calibration authorization have separate ports. */
+/** Trusted L&D context for published catalog discovery. */
 public interface AdaptiveBlueprintActorPort {
     Optional<Actor> currentActor();
 

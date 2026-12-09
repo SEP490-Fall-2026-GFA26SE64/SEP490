@@ -10,16 +10,12 @@ import com.adaptlearngraph.services.RoleBaselineFlow;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Profile;
-import org.springframework.dao.DataAccessException;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.MissingRequestHeaderException;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -80,31 +76,6 @@ public final class CurrentRoleFlowController {
     @GetMapping("/target-role-selection/mastery")
     ResponseEntity<List<MasteryProfile>> mastery() {
         return ok(flow.mastery());
-    }
-
-    @ExceptionHandler(Failure.class)
-    ResponseEntity<Map<String, String>> failure(Failure e) {
-        return ResponseEntity.status(e.status).cacheControl(CacheControl.noStore()).body(Map.of("code", e.code));
-    }
-
-    @ExceptionHandler(com.adaptlearngraph.exception.RoleCatalogFailure.class)
-    ResponseEntity<Map<String, String>> actorFailure(com.adaptlearngraph.exception.RoleCatalogFailure e) {
-        return failure(new Failure(switch (e.code()) {
-            case UNAUTHENTICATED -> 401;
-            case FORBIDDEN -> 403;
-            default -> 503;
-        }, e.code().name()));
-    }
-
-    @ExceptionHandler({DataAccessException.class, IllegalStateException.class})
-    ResponseEntity<Map<String, String>> unavailable(Exception e) {
-        e.printStackTrace();
-        return failure(new Failure(503, "DEPENDENCY_UNAVAILABLE"));
-    }
-
-    @ExceptionHandler({IllegalArgumentException.class, MissingRequestHeaderException.class})
-    ResponseEntity<Map<String, String>> invalid(Exception e) {
-        return failure(new Failure(400, "INVALID_REQUEST"));
     }
 
     private <T> ResponseEntity<T> ok(T value) {

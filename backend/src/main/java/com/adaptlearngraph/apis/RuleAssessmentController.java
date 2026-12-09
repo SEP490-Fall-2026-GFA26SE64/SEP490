@@ -1,10 +1,8 @@
 package com.adaptlearngraph.apis;
 
 import com.adaptlearngraph.endpoints.ApiEndpoints;
-import com.adaptlearngraph.repository.OrganizationMembershipJpaRepository;
 import com.adaptlearngraph.exception.AssessmentFailure;
-import com.adaptlearngraph.services.ModuleAuthoringService;
-import com.adaptlearngraph.services.RoleBaselineFlow;
+import com.adaptlearngraph.repository.OrganizationMembershipJpaRepository;
 import com.adaptlearngraph.services.RuleAssessmentAttemptService.Answer;
 import com.adaptlearngraph.services.RuleAssessmentAttemptService.SkillHistory;
 import com.adaptlearngraph.services.RuleAssessmentAttemptService.Start;
@@ -16,18 +14,13 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Profile;
-import org.springframework.dao.DataAccessException;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.web.bind.MissingRequestHeaderException;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -36,9 +29,8 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-/** Workspace replacement of the old IRT controllers; their profiles are explicitly disjoint. */
+/** Current workspace rule-based assessment endpoints. */
 @RestController
 @Profile("local & workspace-baseline & !prod & !local-baseline-demo")
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
@@ -161,41 +153,5 @@ public final class RuleAssessmentController {
 
     private <T> ResponseEntity<T> ok(T value) {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(value);
-    }
-
-    @ExceptionHandler(ModuleAuthoringService.Failure.class)
-    ResponseEntity<Map<String, Object>> moduleAccess(ModuleAuthoringService.Failure f) {
-        return failure(new AssessmentFailure(f.status(), f.status() == 401 ? "UNAUTHENTICATED" : f.status() == 403 ? "FORBIDDEN" : "MODULE_UNAVAILABLE"));
-    }
-
-    @ExceptionHandler(AssessmentFailure.class)
-    ResponseEntity<Map<String, Object>> failure(AssessmentFailure f) {
-        return ResponseEntity.status(f.status).cacheControl(CacheControl.noStore()).body(Map.of("code", f.code, "details",
-            f.details));
-    }
-
-    @ExceptionHandler(RoleBaselineFlow.Failure.class)
-    ResponseEntity<Map<String, Object>> selection(RoleBaselineFlow.Failure f) {
-        return failure(new AssessmentFailure(f.status, f.code));
-    }
-
-    @ExceptionHandler(com.adaptlearngraph.exception.RoleCatalogFailure.class)
-    ResponseEntity<Map<String, Object>> identity(com.adaptlearngraph.exception.RoleCatalogFailure f) {
-        return failure(new AssessmentFailure(switch (f.code()) {
-            case UNAUTHENTICATED -> 401;
-            case FORBIDDEN -> 403;
-            default -> 503;
-        }, f.code().name()));
-    }
-
-    @ExceptionHandler({DataAccessException.class, IllegalStateException.class})
-    ResponseEntity<Map<String, Object>> unavailable(Exception f) {
-        return failure(new AssessmentFailure(503, "DEPENDENCY_UNAVAILABLE"));
-    }
-
-    @ExceptionHandler({IllegalArgumentException.class, MissingRequestHeaderException.class, MethodArgumentTypeMismatchException.class,
-        HttpMessageNotReadableException.class})
-    ResponseEntity<Map<String, Object>> invalid(Exception f) {
-        return failure(new AssessmentFailure(400, "INVALID_REQUEST"));
     }
 }

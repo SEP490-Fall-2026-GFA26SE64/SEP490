@@ -19,6 +19,7 @@ import com.adaptlearngraph.entities.domain.RuleAssessment.Purpose;
 import com.adaptlearngraph.entities.domain.RuleAssessment.Requirement;
 import com.adaptlearngraph.entities.domain.RuleAssessment;
 import com.adaptlearngraph.entities.domain.SkillAssessmentScope;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import com.adaptlearngraph.repository.AssessmentItemKnowledgeMappingJpaRepository;
 import com.adaptlearngraph.repository.AssessmentPolicyCatalog;
 import com.adaptlearngraph.repository.AssessmentRulePolicyJpaRepository;
@@ -31,7 +32,6 @@ import com.adaptlearngraph.repository.RuleAssessmentAttemptJpaRepository;
 import com.adaptlearngraph.repository.RuleAssessmentOutcomeJpaRepository;
 import com.adaptlearngraph.repository.ScopedAssessmentPolicyJpaRepository;
 import com.adaptlearngraph.services.AssessmentDemoAnswers.FillMode;
-import com.adaptlearngraph.exception.AssessmentFailure;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -659,7 +659,8 @@ public final class RuleAssessmentAttemptService {
         if (!Set.of("ROLE", "INDEPENDENT").contains(learningContext)) {
             throw new AssessmentFailure(400, "INVALID_REQUEST");
         }
-        var role = "ROLE".equals(learningContext) ? selections.current(a).orElseThrow(() -> new AssessmentFailure(409, "SELECTION_REQUIRED")).role().id() : null;
+        var role = "ROLE".equals(learningContext) ? selections.current(a).orElseThrow(() -> new AssessmentFailure(409,
+            "SELECTION_REQUIRED")).role().id() : null;
         return skillHistory(a, contexts.scopeForModule(a, moduleId, revision), page, size, role);
     }
 
@@ -988,7 +989,8 @@ public final class RuleAssessmentAttemptService {
             }
             var pool = bank.eligible(a.organizationId(), need.requirement().skillId(), need.requirement().knowledgeLevel().name(),
                 scope.groups().stream().filter(g -> g.requirement().key().equals(need.requirement().key()))
-                    .findFirst().orElseThrow(() -> new AssessmentFailure(422, "GROUP_POLICY_REQUIRED")).skillVersion(), maximum + 1);
+                    .findFirst().orElseThrow(() -> new AssessmentFailure(422, "GROUP_POLICY_REQUIRED")).skillVersion(),
+                maximum + 1);
             if (pool.size() > maximum) {
                 throw new AssessmentFailure(422, "BANK_QUERY_LIMIT_EXCEEDED");
             }
