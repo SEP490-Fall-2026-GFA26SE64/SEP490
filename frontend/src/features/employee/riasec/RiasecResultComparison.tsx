@@ -68,7 +68,7 @@ export function RiasecResultComparison({ result, activeIds, navigation, footer }
           <Text variant="body-sm">{copy('Suggestions reflect occupational interests and do not confirm competence for a position. Lower scores indicate different interests, not a lack of ability.', 'Gợi ý phản ánh sở thích nghề nghiệp, không xác nhận đủ năng lực đảm nhiệm vị trí. Điểm thấp hơn chỉ thể hiện khác biệt sở thích, không phải thiếu năng lực.')}</Text>
         </DialogBody>
         <DialogFooter className="m-0 px-5 py-4">
-          {activeIds.includes(detail.position.id) ? <Link className={buttonVariants({ variant: 'primary', className: 'h-10 px-4' })} to={`/employee/upskilling?tab=roles&jobPositionId=${encodeURIComponent(detail.position.id)}`}>Explore more</Link> : <div className="space-y-1"><Button disabled>Explore more</Button><Text variant="caption">{copy('This position is currently unavailable to explore.', 'Vị trí hiện không khả dụng để khám phá tiếp.')}</Text></div>}
+          {activeIds.includes(detail.position.id) ? <Link className={buttonVariants({ variant: 'primary', className: 'h-10 px-4' })} to={`/employee/upskilling?tab=skills&explore=role&jobPositionId=${encodeURIComponent(detail.position.id)}`}>Explore more</Link> : <div className="space-y-1"><Button disabled>Explore more</Button><Text variant="caption">{copy('This position is currently unavailable to explore.', 'Vị trí hiện không khả dụng để khám phá tiếp.')}</Text></div>}
           <Button variant="outline" onClick={() => setDetail(null)}>{copy('Close', 'Đóng')}</Button>
         </DialogFooter>
       </>}

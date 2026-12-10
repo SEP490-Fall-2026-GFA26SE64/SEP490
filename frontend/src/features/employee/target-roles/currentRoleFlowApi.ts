@@ -958,6 +958,10 @@ export const currentRoles = async (_signal?: AbortSignal, jobPositionId?: string
   return jobPositionId ? roles.filter(role => role.jobPositionId === jobPositionId) : roles
 }
 
+/** Explorer reads the trusted live catalog only; no department/demo fallback on a failed request. */
+export const readExplorerRoles = (signal?: AbortSignal): Promise<CurrentRole[]> =>
+  request('target-roles', { method: 'GET', signal }, value => array(value, role))
+
 export const jobPositionLabel = async (id: string, signal?: AbortSignal): Promise<string> => {
   const roles = await currentRoles(signal, id)
   return roles[0]?.jobPositionName ?? id
