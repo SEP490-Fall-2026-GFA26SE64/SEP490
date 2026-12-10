@@ -1,0 +1,508 @@
+{
+  "engine": "Neo4j",
+  "scale": "1k",
+  "relType": "TEACHES",
+  "count": 100,
+  "relationships": [
+    {
+      "sourceId": "RQ2-1K-MOD-0",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-0"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-1",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-1"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-2",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-2"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-3",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-3"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-4",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-4"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-5",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-5"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-6",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-6"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-7",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-7"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-8",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-8"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-9",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-9"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-10",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-10"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-11",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-11"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-12",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-12"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-13",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-13"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-14",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-14"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-15",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-15"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-16",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-16"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-17",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-17"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-18",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-18"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-19",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-19"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-20",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-20"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-21",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-21"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-22",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-22"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-23",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-23"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-24",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-24"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-25",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-25"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-26",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-26"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-27",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-27"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-28",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-28"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-29",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-29"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-30",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-30"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-31",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-31"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-32",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-32"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-33",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-33"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-34",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-34"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-35",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-35"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-36",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-36"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-37",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-37"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-38",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-38"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-39",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-39"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-40",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-40"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-41",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-41"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-42",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-42"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-43",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-43"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-44",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-44"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-45",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-45"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-46",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-46"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-47",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-47"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-48",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-48"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-49",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-49"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-50",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-50"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-51",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-51"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-52",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-52"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-53",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-53"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-54",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-54"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-55",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-55"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-56",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-56"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-57",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-57"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-58",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-58"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-59",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-59"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-60",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-60"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-61",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-61"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-62",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-62"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-63",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-63"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-64",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-64"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-65",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-65"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-66",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-66"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-67",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-67"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-68",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-68"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-69",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-69"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-70",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-70"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-71",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-71"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-72",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-72"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-73",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-73"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-74",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-74"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-75",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-75"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-76",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-76"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-77",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-77"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-78",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-78"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-79",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-79"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-80",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-80"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-81",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-81"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-82",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-82"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-83",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-83"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-84",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-84"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-85",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-85"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-86",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-86"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-87",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-87"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-88",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-88"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-89",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-89"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-90",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-90"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-91",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-91"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-92",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-92"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-93",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-93"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-94",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-94"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-95",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-95"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-96",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-96"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-97",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-97"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-98",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-98"
+    },
+    {
+      "sourceId": "RQ2-1K-MOD-99",
+      "relType": "TEACHES",
+      "targetId": "RQ2-1K-MS-A-99"
+    }
+  ]
+}

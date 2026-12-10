@@ -63,6 +63,21 @@ public final class GraphBenchmarkDto {
             double speedupVsLinear
     ) {}
 
+    public record EngineMetrics(
+            String engine,
+            String version,
+            int totalRuns,
+            int warmupRuns,
+            double totalRuntimeMs,
+            double meanLatencyMs,
+            double p50LatencyMs,
+            double p95LatencyMs,
+            double minLatencyMs,
+            double maxLatencyMs,
+            double stdDevMs,
+            List<Double> recentRuns
+    ) {}
+
     public record BenchmarkResponse(
             String researchQuestion,
             String scale,
@@ -72,6 +87,7 @@ public final class GraphBenchmarkDto {
             String neo4jVersion,
             int totalRuns,
             int warmupRuns,
+            double totalRuntimeMs,
             double meanLatencyMs,
             double p95LatencyMs,
             double p50LatencyMs,
@@ -85,6 +101,8 @@ public final class GraphBenchmarkDto {
             List<ScaleComparisonItem> scaleComparison,
             List<String> defenseArguments,
             List<Double> recentRuns,
+            EngineMetrics postgres,
+            double speedupVsPostgres,
             String executedAt
     ) {}
 

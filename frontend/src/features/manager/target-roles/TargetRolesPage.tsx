@@ -1123,11 +1123,13 @@ export function TargetRolesPage() {
       }
     })
 
-    return merged
+    return merged.filter((c) => (c.status || '').toUpperCase() !== 'DRAFT' && (c.description || '').trim() !== '--')
   }, [activeComp?.competencies, liveCompetencies])
 
   const companyCompetencies = allAvailableCompetencies
-  const companyMicroSkills = activeComp?.microSkills || []
+  const companyMicroSkills = (activeComp?.microSkills || []).filter(
+    (s) => (s.status || '').toUpperCase() !== 'DRAFT' && (s.description || '').trim() !== '--',
+  )
 
   // Modals state
 

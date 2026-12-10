@@ -144,8 +144,8 @@ export function PlatformGraphBenchmarkPage() {
   const { toast } = useToast()
 
   const [activeTab, setActiveTab] = React.useState<string>('live-monitor')
-  const [selectedScale, setSelectedScale] = React.useState<'1k' | '5k' | '10k'>('1k')
-  const [selectedFixtureSet, setSelectedFixtureSet] = React.useState<1 | 2 | 3>(1)
+  const [selectedScale, setSelectedScale] = React.useState<'1k' | '10k'>('1k')
+  const selectedFixtureSet = 1 as const
   const testRuns = 1000
   const warmupRuns = 50
   const [isRunning, setIsRunning] = React.useState<boolean>(false)
@@ -528,43 +528,25 @@ export function PlatformGraphBenchmarkPage() {
     }
   }
 
-  // Fixture set definitions
-  const fixtureSets = [
-    {
-      id: 1 as const,
-      name: isVi ? 'Tập 1: Chuỗi Kỹ năng Nền tảng' : 'Set 1: Core Prerequisite Chains',
-      filename: `rq2_${selectedScale}_set1 (1,000 pairs)`,
-      description: isVi
-        ? '1.000 cặp truy vấn 3–5 hops phân bổ đều trên đồ thị kỹ năng'
-        : '1,000 balanced 3–5 hop prerequisite pairs across the skill graph',
-    },
-    {
-      id: 2 as const,
-      name: isVi ? 'Tập 2: Chuỗi Kỹ năng Mở rộng' : 'Set 2: Extended Skill Mesh',
-      filename: `rq2_${selectedScale}_set2 (1,000 pairs)`,
-      description: isVi
-        ? 'Tập mẫu kiểm thử độc lập với độ lệch chuỗi khác biệt (Set 2)'
-        : 'Independent validation sample with shifted chain offsets (Set 2)',
-    },
-    {
-      id: 3 as const,
-      name: isVi ? 'Tập 3: Chuỗi Tiền quyết Sâu' : 'Set 3: Deep Prerequisite Mesh',
-      filename: `rq2_${selectedScale}_set3 (1,000 pairs)`,
-      description: isVi
-        ? 'Tập mẫu kiểm thử đối chuẩn thứ ba đảm bảo tính lặp lại (Set 3)'
-        : 'Third independent benchmark sample ensuring reproducibility (Set 3)',
-    },
-  ]
+  // Canonical 1,000-pair 3-5 hop fixture set executed identically on both Neo4j and PostgreSQL
+  const canonicalFixture = {
+    id: 1 as const,
+    name: isVi ? 'Tập mẫu chuẩn RQ2: Chuỗi 3–5 hops' : 'Canonical RQ2 Fixture: 3–5 Hop Chains',
+    filename: `rq2_${selectedScale} (1,000 pairs)`,
+    description: isVi
+      ? '1.000 cặp truy vấn 3–5 hops (334×3-hop, 333×4-hop, 333×5-hop) chạy song song trên Neo4j và PostgreSQL'
+      : '1,000 balanced 3–5 hop pairs (334×3-hop, 333×4-hop, 333×5-hop) executed identically on Neo4j & PostgreSQL',
+  }
 
   return (
     <WorkspaceLayout>
       <div className="space-y-5">
         <PageHeader
-          title={isVi ? 'Đánh giá hiệu năng Graph' : 'Graph Traversal Benchmark'}
+          title={isVi ? 'Đánh giá hiệu năng Graph (Neo4j vs PostgreSQL)' : 'Graph Traversal Benchmark (Neo4j vs PostgreSQL)'}
           description={
             isVi
-              ? 'Theo dõi, cấu hình và chạy thử nghiệm hiệu năng duyệt đồ thị tri thức.'
-              : 'Monitor, configure, and run performance benchmarks for knowledge graph traversal.'
+              ? 'So sánh song song tốc độ duyệt đường đi 3–5 hops giữa Neo4j và PostgreSQL trên quy mô 1k và 10k nodes.'
+              : 'Side-by-side 3–5 hop shortest-path benchmark comparing Neo4j vs indexed PostgreSQL at 1k and 10k node scales.'
           }
           icon={<Network size={20} aria-hidden="true" />}
         />
@@ -638,66 +620,181 @@ export function PlatformGraphBenchmarkPage() {
                 ? previousBenchmarkResult.scale.toUpperCase()
                 : undefined
 
+            const pg = benchmarkResult?.postgres
+            const pgRuntimeSec = pg ? pg.totalRuntimeMs / 1000 : null
+
             return (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <StatCard
-                  title={isVi ? 'Thời gian Thực thi' : 'Runtime'}
-                  value={
-                    currentRuntimeSec != null
-                      ? `${currentRuntimeSec.toFixed(2)}s`
-                      : '—'
-                  }
-                  icon={<Clock className="text-primary" size={20} />}
-                  description={
-                    benchmarkResult
-                      ? isVi
-                        ? `${benchmarkResult.totalRuns} lượt truy vấn hoàn tất`
-                        : `${benchmarkResult.totalRuns} queries executed`
-                      : isVi
-                      ? 'Sẵn sàng khởi chạy'
-                      : 'Ready to execute'
-                  }
-                >
-                  <MetricComparisonRow
-                    delta={runtimeDelta}
-                    isVi={isVi}
-                    prevScaleLabel={prevScaleLabel}
-                  />
-                </StatCard>
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <StatCard
+                    title={isVi ? 'Thời gian Thực thi (Neo4j)' : 'Runtime (Neo4j)'}
+                    value={
+                      currentRuntimeSec != null
+                        ? `${currentRuntimeSec.toFixed(2)}s`
+                        : '—'
+                    }
+                    icon={<Clock className="text-primary" size={20} />}
+                    description={
+                      pgRuntimeSec != null
+                        ? `PostgreSQL: ${pgRuntimeSec.toFixed(2)}s`
+                        : benchmarkResult
+                        ? isVi
+                          ? `${benchmarkResult.totalRuns} lượt truy vấn hoàn tất`
+                          : `${benchmarkResult.totalRuns} queries executed`
+                        : isVi
+                        ? 'Sẵn sàng khởi chạy'
+                        : 'Ready to execute'
+                    }
+                  >
+                    <MetricComparisonRow
+                      delta={runtimeDelta}
+                      isVi={isVi}
+                      prevScaleLabel={prevScaleLabel}
+                    />
+                  </StatCard>
 
-                <StatCard
-                  title={isVi ? 'Độ trễ Trung bình' : 'Mean Latency'}
-                  value={
-                    currentMeanMs != null
-                      ? `${currentMeanMs.toFixed(2)} ms`
-                      : '—'
-                  }
-                  icon={<Zap className="text-primary" size={20} />}
-                  description={isVi ? '< 100ms Chuẩn SLA' : '< 100ms SLA Target'}
-                >
-                  <MetricComparisonRow
-                    delta={meanDelta}
-                    isVi={isVi}
-                    prevScaleLabel={prevScaleLabel}
-                  />
-                </StatCard>
+                  <StatCard
+                    title={isVi ? 'Độ trễ Trung bình (Neo4j)' : 'Mean Latency (Neo4j)'}
+                    value={
+                      currentMeanMs != null
+                        ? `${currentMeanMs.toFixed(2)} ms`
+                        : '—'
+                    }
+                    icon={<Zap className="text-primary" size={20} />}
+                    description={
+                      pg
+                        ? `PostgreSQL: ${pg.meanLatencyMs.toFixed(2)} ms`
+                        : isVi ? '< 100ms Chuẩn SLA' : '< 100ms SLA Target'
+                    }
+                  >
+                    <MetricComparisonRow
+                      delta={meanDelta}
+                      isVi={isVi}
+                      prevScaleLabel={prevScaleLabel}
+                    />
+                  </StatCard>
 
-                <StatCard
-                  title={isVi ? 'Phân vị 95 (P95)' : 'P95 Latency'}
-                  value={
-                    currentP95Ms != null
-                      ? `${currentP95Ms.toFixed(2)} ms`
-                      : '—'
-                  }
-                  icon={<Activity className="text-primary" size={20} />}
-                  description={isVi ? '95% lượt query hoàn tất' : '95% queries completed'}
-                >
-                  <MetricComparisonRow
-                    delta={p95Delta}
-                    isVi={isVi}
-                    prevScaleLabel={prevScaleLabel}
-                  />
-                </StatCard>
+                  <StatCard
+                    title={isVi ? 'Phân vị 95 - P95 (Neo4j)' : 'P95 Latency (Neo4j)'}
+                    value={
+                      currentP95Ms != null
+                        ? `${currentP95Ms.toFixed(2)} ms`
+                        : '—'
+                    }
+                    icon={<Activity className="text-primary" size={20} />}
+                    description={
+                      pg
+                        ? `PostgreSQL: ${pg.p95LatencyMs.toFixed(2)} ms`
+                        : isVi ? '95% lượt query hoàn tất' : '95% queries completed'
+                    }
+                  >
+                    <MetricComparisonRow
+                      delta={p95Delta}
+                      isVi={isVi}
+                      prevScaleLabel={prevScaleLabel}
+                    />
+                  </StatCard>
+                </div>
+
+                {benchmarkResult && pg && (
+                  <Card className="bg-card border-border shadow-xs">
+                    <CardHeader className="pb-3 border-b border-border/50">
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <Database size={18} className="text-primary" />
+                          <div>
+                            <CardTitle className="text-base">
+                              {isVi
+                                ? `So sánh song song: Neo4j vs PostgreSQL (${benchmarkResult.scale.toUpperCase()})`
+                                : `Side-by-Side Comparison: Neo4j vs PostgreSQL (${benchmarkResult.scale.toUpperCase()})`}
+                            </CardTitle>
+                            <CardDescription>
+                              {isVi
+                                ? `Cùng ${benchmarkResult.totalRuns} cặp truy vấn 3–5 hops (50 lượt warm-up) trên ${benchmarkResult.catalogNodes.toLocaleString()} nodes / ${benchmarkResult.catalogRelationships.toLocaleString()} edges`
+                                : `Identical ${benchmarkResult.totalRuns} 3–5 hop queries (50 warm-up runs) across ${benchmarkResult.catalogNodes.toLocaleString()} nodes / ${benchmarkResult.catalogRelationships.toLocaleString()} edges`}
+                            </CardDescription>
+                          </div>
+                        </div>
+                        {benchmarkResult.speedupVsPostgres != null && benchmarkResult.speedupVsPostgres > 0 && (
+                          <Badge variant={benchmarkResult.speedupVsPostgres >= 1 ? 'success' : 'secondary'} className="font-mono text-xs self-start sm:self-center">
+                            {benchmarkResult.speedupVsPostgres >= 1
+                              ? `Neo4j ${benchmarkResult.speedupVsPostgres.toFixed(2)}x faster`
+                              : `PostgreSQL ${(1 / benchmarkResult.speedupVsPostgres).toFixed(2)}x faster`}
+                          </Badge>
+                        )}
+                      </div>
+                    </CardHeader>
+                    <CardContent className="pt-4">
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left text-xs">
+                          <thead>
+                            <tr className="border-b border-border text-muted-foreground uppercase">
+                              <th className="py-2 pr-4 font-semibold">{isVi ? 'Chỉ số (Metric)' : 'Metric'}</th>
+                              <th className="py-2 px-4 font-semibold text-primary">Neo4j ({benchmarkResult.neo4jVersion})</th>
+                              <th className="py-2 px-4 font-semibold text-foreground">{pg.version}</th>
+                              <th className="py-2 pl-4 font-semibold text-right">{isVi ? 'Chênh lệch' : 'Ratio'}</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-border/60 font-mono">
+                            {[
+                              {
+                                label: isVi ? 'Tổng thời gian (Runtime)' : 'Total Runtime',
+                                neo: `${((benchmarkResult.totalRuntimeMs ?? (benchmarkResult.meanLatencyMs * benchmarkResult.totalRuns)) / 1000).toFixed(3)} s`,
+                                pgVal: `${(pg.totalRuntimeMs / 1000).toFixed(3)} s`,
+                                neoNum: benchmarkResult.totalRuntimeMs ?? (benchmarkResult.meanLatencyMs * benchmarkResult.totalRuns),
+                                pgNum: pg.totalRuntimeMs,
+                              },
+                              {
+                                label: isVi ? 'Trung bình (Mean)' : 'Mean Latency',
+                                neo: `${benchmarkResult.meanLatencyMs.toFixed(2)} ms`,
+                                pgVal: `${pg.meanLatencyMs.toFixed(2)} ms`,
+                                neoNum: benchmarkResult.meanLatencyMs,
+                                pgNum: pg.meanLatencyMs,
+                              },
+                              {
+                                label: isVi ? 'Trung vị (Median / P50)' : 'Median (P50)',
+                                neo: `${benchmarkResult.p50LatencyMs.toFixed(2)} ms`,
+                                pgVal: `${pg.p50LatencyMs.toFixed(2)} ms`,
+                                neoNum: benchmarkResult.p50LatencyMs,
+                                pgNum: pg.p50LatencyMs,
+                              },
+                              {
+                                label: isVi ? 'Phân vị 95 (P95)' : 'P95 Latency',
+                                neo: `${benchmarkResult.p95LatencyMs.toFixed(2)} ms`,
+                                pgVal: `${pg.p95LatencyMs.toFixed(2)} ms`,
+                                neoNum: benchmarkResult.p95LatencyMs,
+                                pgNum: pg.p95LatencyMs,
+                              },
+                              {
+                                label: 'Min / Max',
+                                neo: `${benchmarkResult.minLatencyMs.toFixed(2)} / ${benchmarkResult.maxLatencyMs.toFixed(2)} ms`,
+                                pgVal: `${pg.minLatencyMs.toFixed(2)} / ${pg.maxLatencyMs.toFixed(2)} ms`,
+                                neoNum: benchmarkResult.maxLatencyMs,
+                                pgNum: pg.maxLatencyMs,
+                              },
+                            ].map((row) => {
+                              const ratio = row.neoNum > 0 ? row.pgNum / row.neoNum : 0
+                              return (
+                                <tr key={row.label} className="hover:bg-muted/20">
+                                  <td className="py-2.5 pr-4 font-sans font-semibold text-foreground">{row.label}</td>
+                                  <td className="py-2.5 px-4 font-bold text-primary">{row.neo}</td>
+                                  <td className="py-2.5 px-4 font-semibold text-foreground">{row.pgVal}</td>
+                                  <td className="py-2.5 pl-4 text-right">
+                                    {ratio > 0 ? (
+                                      <Badge variant={ratio >= 1 ? 'success' : 'outline'} className="text-[11px]">
+                                        {ratio >= 1 ? `${ratio.toFixed(2)}x` : `${(1 / ratio).toFixed(2)}x (PG)`}
+                                      </Badge>
+                                    ) : '—'}
+                                  </td>
+                                </tr>
+                              )
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
               </div>
             )
           })()}
@@ -1237,8 +1334,8 @@ export function PlatformGraphBenchmarkPage() {
                 <label className="text-xs font-semibold text-foreground block mb-1.5">
                   {isVi ? '1. Quy mô đồ thị (Ontology Scale)' : '1. Ontology Scale Profile'}
                 </label>
-                <div className="grid grid-cols-3 gap-1.5 p-1 bg-muted rounded-md border border-border">
-                  {(['1k', '5k', '10k'] as const).map((sc) => (
+                <div className="grid grid-cols-2 gap-1.5 p-1 bg-muted rounded-md border border-border">
+                  {(['1k', '10k'] as const).map((sc) => (
                     <button
                       key={sc}
                       type="button"
@@ -1250,14 +1347,14 @@ export function PlatformGraphBenchmarkPage() {
                           : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >
-                      {sc === '1k' ? '1k Nodes' : sc === '5k' ? '5k Nodes' : '10k Nodes'}
+                      {sc === '1k' ? '1k Nodes' : '10k Nodes'}
                     </button>
                   ))}
                 </div>
                 <Text variant="caption" tone="muted" className="mt-1 block">
                   {isVi
-                    ? 'Đồ thị chuẩn 1k / 5k / 10k nodes được tự động nạp sẵn.'
-                    : 'Pre-seeded 1k / 5k / 10k node subgraphs ready to run.'}
+                    ? 'Đồ thị chuẩn 1k & 10k nodes nạp sẵn trên cả Neo4j và PostgreSQL.'
+                    : 'Pre-seeded 1k & 10k node datasets ready in both Neo4j and PostgreSQL.'}
                 </Text>
               </div>
 
@@ -1298,48 +1395,20 @@ export function PlatformGraphBenchmarkPage() {
               </div>
             </div>
 
-            {/* Choose 1 of 3 Test Fixture Sets */}
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+            {/* Canonical Test Fixture Set */}
+            <div className="p-3 rounded-lg border border-primary/25 bg-primary/[0.03]">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span className="text-xs font-bold text-primary flex items-center gap-1.5">
                   <Layers size={14} className="text-primary" />
-                  <span>{isVi ? 'Chọn tập mẫu cặp kiểm thử (Test Fixture Set)' : 'Select Test Fixture Set'}</span>
-                </label>
-                <span className="text-[11px] text-muted-foreground font-mono">
-                  {isVi ? '1.000 cặp chuẩn 3–5 hops/tập' : '1,000 verified 3–5 hop pairs each'}
+                  <span>{canonicalFixture.name}</span>
                 </span>
+                <Badge variant="primary" className="font-mono text-[10px] py-0 px-1.5">
+                  {canonicalFixture.filename}
+                </Badge>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                {fixtureSets.map((fs) => {
-                  const isSelected = selectedFixtureSet === fs.id
-                  return (
-                    <div
-                      key={fs.id}
-                      onClick={() => !isRunning && setSelectedFixtureSet(fs.id)}
-                      className={`p-3 rounded-lg border cursor-pointer transition-all ${
-                        isSelected
-                          ? 'border-primary bg-primary/[0.04] ring-1 ring-primary/30 shadow-xs'
-                          : 'border-border bg-card hover:border-border/80 hover:bg-muted/30'
-                      } ${isRunning ? 'pointer-events-none opacity-60' : ''}`}
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <span className={`text-xs font-bold ${isSelected ? 'text-primary' : 'text-foreground'}`}>
-                          {fs.name}
-                        </span>
-                        <Badge
-                          variant={isSelected ? 'primary' : 'outline'}
-                          className="font-mono text-[10px] py-0 px-1.5"
-                        >
-                          {fs.filename}
-                        </Badge>
-                      </div>
-                      <p className="text-[11px] text-muted-foreground leading-snug line-clamp-2">
-                        {fs.description}
-                      </p>
-                    </div>
-                  )
-                })}
-              </div>
+              <p className="text-[11px] text-muted-foreground leading-snug">
+                {canonicalFixture.description}
+              </p>
             </div>
 
             {/* Test Pairs Table Preview Beforehand */}
@@ -1351,7 +1420,7 @@ export function PlatformGraphBenchmarkPage() {
                     {isVi ? 'Xem trước danh sách cặp kiểm thử trong tệp' : 'Pre-Sampled Test Pairs Preview'}
                   </span>
                   <Badge variant="outline" className="text-[10px] font-mono bg-card">
-                    {fixtureSets.find((f) => f.id === selectedFixtureSet)?.filename}
+                    {canonicalFixture.filename}
                   </Badge>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">

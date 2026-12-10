@@ -1,0 +1,189 @@
+﻿Run,Module,Workflow,TC ID,Covers,Level,Current run result,Comment,Executed method or browser test
+Report5-20261209-2032,Cross-module,WF01,TC-WF01-E2E01,WF-01,System,Failed,Playwright: failed. Order page showed Pending; expected Open payOS checkout link not visible within 30 s (fake gateway).,EVIDENCE-WF01-e2e.spec.ts — TC-WF01-E2E01 Guest onboards an organization end to end
+Report5-20261209-2032,Authentication,WF01,TC-WF01-IT01,FR-WF01-01,Integration,Passed,,RegistrationApiIntegrationTest#invalidInputAndDuplicateSignupNeverOverwriteStoredCredentials
+Report5-20261209-2032,Authentication,WF01,TC-WF01-IT02,FR-WF01-01,Integration,Passed,,RegistrationPostgresIntegrationTest#reenablingRequiresRealEmailAndMfaEvenForAnExistingFullBypassSession
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-IT03,FR-WF01-02,Integration,Passed,,PaymentOrderPostgresIntegrationTest#staleTermsWrongOwnerAndReusedCommandWithDifferentPayloadNeverCreateAnotherOrder
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-IT04,FR-WF01-02,Integration,Passed,,SubscriptionCatalogServiceTest#completedRegistrantCanReadWithoutWorkspaceButEmployeeCannot
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-IT05,FR-WF01-03,Integration,Passed,,PaymentOrderPostgresIntegrationTest#mismatchedCurrencyCannotActivateAndLateReplacedPaymentIsAnException
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-IT06,FR-WF01-03,Integration,Passed,,PaymentOrderPostgresIntegrationTest#differentCommandCannotDuplicatePendingOrderAndOnlyTerminalUnpaidAllowsReplacement
+Report5-20261209-2032,Authentication,WF01,TC-WF01-IT07,FR-WF01-04,Integration,Passed,,RegistrationApiIntegrationTest#restrictedSessionExpiresAfterTenIdleMinutesWithoutDeletingRegistration
+Report5-20261209-2032,Authentication,WF01,TC-WF01-IT08,FR-WF01-04,Integration,Passed,,RegistrationApiIntegrationTest#requiresCsrfAndDoesNotExposeOwnerDataToAnotherBrowser
+Report5-20261209-2032,Organization Management,WF01,TC-WF01-IT09,FR-WF01-05,Integration,Passed,,RegistrationApiIntegrationTest#organizationStructureIsValidatedPubliclyWithCsrfAndInvalidFilesCreateNoAccount
+Report5-20261209-2032,Organization Management,WF01,TC-WF01-IT10,FR-WF01-05,Integration,Passed,,PaymentOrderPostgresIntegrationTest#organizationStructureKeepsWorkspaceProvisioningUntilTheImportSucceedsOrFails
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-IT11,FR-WF01-06,Integration,Passed,,SubscriptionPlanApiIntegrationTest#requiresRealPlatformPasswordAndCsrfThenPreservesVersionsAndPrivateMetadata
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-IT12,FR-WF01-06,Integration,Passed,,SubscriptionPlanApiIntegrationTest#organizationAdministratorCannotEditPlatformPlansOrReadOtherOrganizationRoutes
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-IT13,FR-WF01-07,Integration,Passed,,SubscriptionPlanApiIntegrationTest#seatAddonRoutesRequireTheOrganizationAdministratorCsrfAndValidInput
+Report5-20261209-2032,Organization Management,WF01,TC-WF01-IT14,FR-WF01-07,Integration,Passed,,SubscriptionPlanApiIntegrationTest#administratorCanUpdateOwnProfileButCannotChangeEmailOrAnotherOrganization
+Report5-20261209-2032,Employee Development,WF01,TC-WF01-IT15,FR-WF01-08,Integration,Passed,,EmployeeDevelopmentApiIntegrationTest#employeeDetailRejectsANonUuidIdentifierWithASafeNoStore400BeforeAnyOrganizationRead
+Report5-20261209-2032,Employee Development,WF01,TC-WF01-IT16,FR-WF01-08,Integration,Passed,,EmployeeDevelopmentApiIntegrationTest#employeeRoleIsForbiddenFromTheListAndDetailWhileTheLdManagerCanReadTheList
+Report5-20261209-2032,Cross-module,WF01,TC-WF01-NFR01,NFR-P01,System,Passed,Playwright: passed.,EVIDENCE-WF01-nfr-response-time.spec.ts — TC-WF01-NFR01 Response time of ordinary WF-01 requests
+Report5-20261209-2032,Authentication,WF01,TC-WF01-ST01,FR-WF01-01,System,Passed,Playwright: passed.,"EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST01 Guest registers, verifies email and enrolls MFA"
+Report5-20261209-2032,Authentication,WF01,TC-WF01-ST02,FR-WF01-01,System,Passed,Playwright: passed.,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST02 Resume the same registration after an API restart
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-ST03,FR-WF01-02,System,Passed,Playwright: passed.,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST03 Compare the plans and select one
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-ST04,FR-WF01-02,System,Passed,Playwright: passed.,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST04 Change the selected plan before paying
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-ST05,FR-WF01-03,System,Failed,Playwright: failed. Order page showed Pending; expected Open payOS checkout link not visible within 30 s (fake gateway).,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST05 Create a payment order and open checkout
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-ST06,FR-WF01-03,System,Skipped,Playwright: skipped. Not executed after prior failure in serial suite.,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST06 Forged redirect does not activate; one replacement after unpaid
+Report5-20261209-2032,Authentication,WF01,TC-WF01-ST07,FR-WF01-04,System,Skipped,Playwright: skipped. Not executed after prior failure in serial suite.,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST07 Enter the provisioned workspace at its slug
+Report5-20261209-2032,Authentication,WF01,TC-WF01-ST08,FR-WF01-04,System,Skipped,Playwright: skipped. Not executed after prior failure in serial suite.,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST08 Expired email proof and expired session
+Report5-20261209-2032,Organization Management,WF01,TC-WF01-ST09,FR-WF01-05,System,Skipped,Playwright: skipped. Not executed after prior failure in serial suite.,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST09 Import an organization structure and provision one workspace
+Report5-20261209-2032,Organization Management,WF01,TC-WF01-ST10,FR-WF01-05,System,Skipped,Playwright: skipped. Not executed after prior failure in serial suite.,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST10 Provisioning recovers after an API restart
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-ST11,FR-WF01-06,System,Skipped,Playwright: skipped. Not executed after prior failure in serial suite.,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST11 Platform Administrator schedules a plan change
+Report5-20261209-2032,Organization Management,WF01,TC-WF01-ST12,FR-WF01-06,System,Skipped,Playwright: skipped. Not executed after prior failure in serial suite.,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST12 Platform Administrator suspends a workspace
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-ST13,FR-WF01-07,System,Skipped,Playwright: skipped. Not executed after prior failure in serial suite.,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST13 Organization Administrator buys additional Employee seats
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-ST14,FR-WF01-07,System,Skipped,Playwright: skipped. Not executed after prior failure in serial suite.,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST14 Organization Administrator renews the subscription
+Report5-20261209-2032,Employee Development,WF01,TC-WF01-ST15,FR-WF01-08,System,Skipped,Playwright: skipped. Not executed after prior failure in serial suite.,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST15 L&D Manager filters employees and opens a development profile
+Report5-20261209-2032,Employee Development,WF01,TC-WF01-ST16,FR-WF01-08,System,Skipped,Playwright: skipped. Not executed after prior failure in serial suite.,EVIDENCE-WF01-system-tests.spec.ts — TC-WF01-ST16 An Employee cannot open the L&D development report
+Report5-20261209-2032,Authentication,WF01,TC-WF01-STT01,TR-WF01-01,Integration,Passed,,RegistrationApiIntegrationTest#completesEmailAndMfaWithDurableRotatedSessionsAndRecovery; RegistrationPostgresIntegrationTest#requiresEmailThenMfaAndRestoresSavedRegistrationAfterNewSignIn
+Report5-20261209-2032,Authentication,WF01,TC-WF01-UT01,FR-WF01-01,Component,Passed,,RegistrationFieldsTest#preservesOptionalNullsAndNormalizesIdentity
+Report5-20261209-2032,Authentication,WF01,TC-WF01-UT02,FR-WF01-01,Component,Passed,,RegistrationFieldsTest#validatesPasswordAtBothBoundariesWithoutTrimming
+Report5-20261209-2032,Authentication,WF01,TC-WF01-UT03,FR-WF01-01,Component,Passed,,RegistrationFieldsTest#rejectsInvalidEmailAndRequiredFields
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-UT04,FR-WF01-02,Component,Passed,,SubscriptionPlanTest#retainsEveryApprovedCommercialField
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-UT05,FR-WF01-02,Component,Passed,,SubscriptionPlanTest#preservesJanuaryAnniversaryAcrossLeapAndNonLeapFebruary
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-UT06,FR-WF01-02,Component,Passed,,SubscriptionPlanTest#rejectsUnsupportedCurrencyMissingTextAndInvalidNumbers
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-UT07,FR-WF01-03,Component,Passed,,PayOsPaymentGatewayTest#createsOnlyFromMatchingSignedProviderResponse
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-UT08,FR-WF01-03,Component,Passed,,"PayOsPaymentGatewayTest#processorCreatesFromRealSdkMissingResponseOnlyForUnexpiredUnknownLink(long, boolean)[1]; PayOsPaymentGatewayTest#processorCreatesFromRealSdkMissingResponseOnlyForUnexpiredUnknownLink(long, boolean)[2]; PayOsPaymentGatewayTest#processorCreatesFromRealSdkMissingResponseOnlyForUnexpiredUnknownLink(long, boolean)[3]; PayOsPaymentGatewayTest#processorCreatesFromRealSdkMissingResponseOnlyForUnexpiredUnknownLink(long, boolean)[4]"
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-UT09,FR-WF01-03,Component,Passed,,PayOsPaymentGatewayTest#verifiesRealSdkWebhookSignatureAndRejectsTampering
+Report5-20261209-2032,Authentication,WF01,TC-WF01-UT10,FR-WF01-04,Component,Passed,,SubscriptionAccessPolicyTest#employeeNeedsPaidUnsuspendedMembershipButNotMfa
+Report5-20261209-2032,Authentication,WF01,TC-WF01-UT11,FR-WF01-04,Component,Passed,,SubscriptionAccessPolicyTest#missingInactiveAndNotReadyActorsAreDenied
+Report5-20261209-2032,Authentication,WF01,TC-WF01-UT12,FR-WF01-04,Component,Passed,,SubscriptionAccessPolicyTest#administratorRoleCannotInheritPasswordOnlyEmployeeAuthority
+Report5-20261209-2032,Organization Management,WF01,TC-WF01-UT13,FR-WF01-05,Component,Passed,,OrganizationStructureImporterTest#linksSheetsByCaseInsensitiveCodeAndOrdersLevelsByRank
+Report5-20261209-2032,Organization Management,WF01,TC-WF01-UT14,FR-WF01-05,Component,Passed,,OrganizationStructureImporterTest#wholeWorkbookAndPerSheetLimitsAreEnforced
+Report5-20261209-2032,Organization Management,WF01,TC-WF01-UT15,FR-WF01-05,Component,Passed,,OrganizationStructureImporterTest#rejectsDuplicateCodesUnknownReferencesAndDuplicateLevels
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-UT16,FR-WF01-06,Component,Passed,,SubscriptionCatalogServiceTest#passwordAuthenticatedPlatformAdministratorSchedulesEditForFirstDayOfNextMonth
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-UT17,FR-WF01-06,Component,Passed,,SubscriptionCatalogServiceTest#editOnLastLocalDayOfMonthAndYearTakesEffectNextCalendarMonth
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-UT18,FR-WF01-06,Component,Passed,,SubscriptionCatalogServiceTest#organizationRolesCannotEditPlatformPlans
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-UT19,FR-WF01-07,Component,Passed,,SeatAddonPricingTest#dailyRateIsAveragePriceOverAverageSeatsOverAverageDays
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-UT20,FR-WF01-07,Component,Passed,,SeatAddonPricingTest#quantityIsLimitedToOneThroughFiftySeats
+Report5-20261209-2032,Subscription & Billing,WF01,TC-WF01-UT21,FR-WF01-07,Component,Passed,,SeatAddonPricingTest#averagesPlanLengthsAndRoundsTheTotalUpOnceWithAMinimumOfOneVnd
+Report5-20261209-2032,Employee Development,WF01,TC-WF01-UT22,FR-WF01-08,Component,Passed,,EmployeeDevelopmentReportServiceTest#listsOnlyEmployeesOfTheManagersOrganizationWithAggregatedProgress
+Report5-20261209-2032,Employee Development,WF01,TC-WF01-UT23,FR-WF01-08,Component,Passed,,EmployeeDevelopmentReportServiceTest#unreadableSectionsAreReportedExplicitlyInsteadOfFabricated
+Report5-20261209-2032,Employee Development,WF01,TC-WF01-UT24,FR-WF01-08,Component,Passed,,EmployeeDevelopmentReportServiceTest#unknownOrNonEmployeeAccountIsNotFoundWithoutReadingLearnerOwners
+Report5-20261209-2032,Cross-module,WF02,TC-WF02-E2E01,WF-02,System,Blocked,Not run: isolated WF02 knowledge-seed exited 1: Development skill inventory mismatch. Required ontology data was not verified; web was not started.,
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-IT01,FR-WF02-01,Integration,Passed,,Wf02ApiIntegrationTest#tcWf02It01_competencyRejectedInputDoesNotMutateDb
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-IT02,FR-WF02-01,Integration,Passed,,Wf02ApiIntegrationTest#tcWf02It02_competencyMissingPermissionOrInvalidTarget
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-IT03,FR-WF02-02,Integration,Passed,,Wf02ApiIntegrationTest#tcWf02It03_microSkillRejectedInputDoesNotMutateDb
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-IT04,FR-WF02-02,Integration,Passed,,Wf02ApiIntegrationTest#tcWf02It04_microSkillMissingPermissionReturns403
+Report5-20261209-2032,Role Management,WF02,TC-WF02-IT05,FR-WF02-03,Integration,Passed,,Wf02ApiIntegrationTest#tcWf02It05_targetRoleRejectedInputDoesNotMutateDb
+Report5-20261209-2032,Role Management,WF02,TC-WF02-IT06,FR-WF02-03,Integration,Passed,,Wf02ApiIntegrationTest#tcWf02It06_targetRoleMissingPermissionReturns403
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-IT07,FR-WF02-04,Integration,Passed,,Wf02ApiIntegrationTest#tcWf02It07_targetRoleGraphNotFoundReturns404
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-IT08,FR-WF02-04,Integration,Passed,,Wf02ApiIntegrationTest#tcWf02It08_targetRoleGraphCrossTenantReturns404
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-NFR01,NFR-P02,System,Blocked,Not run: isolated WF02 knowledge-seed exited 1: Development skill inventory mismatch. Required ontology data was not verified; web was not started.,
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-ST01,FR-WF02-01,System,Blocked,Not run: isolated WF02 knowledge-seed exited 1: Development skill inventory mismatch. Required ontology data was not verified; web was not started.,
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-ST02,FR-WF02-01,System,Blocked,Not run: isolated WF02 knowledge-seed exited 1: Development skill inventory mismatch. Required ontology data was not verified; web was not started.,
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-ST03,FR-WF02-02,System,Blocked,Not run: isolated WF02 knowledge-seed exited 1: Development skill inventory mismatch. Required ontology data was not verified; web was not started.,
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-ST04,FR-WF02-02,System,Blocked,Not run: isolated WF02 knowledge-seed exited 1: Development skill inventory mismatch. Required ontology data was not verified; web was not started.,
+Report5-20261209-2032,Role Management,WF02,TC-WF02-ST05,FR-WF02-03,System,Blocked,Not run: isolated WF02 knowledge-seed exited 1: Development skill inventory mismatch. Required ontology data was not verified; web was not started.,
+Report5-20261209-2032,Role Management,WF02,TC-WF02-ST06,FR-WF02-03,System,Blocked,Not run: isolated WF02 knowledge-seed exited 1: Development skill inventory mismatch. Required ontology data was not verified; web was not started.,
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-ST07,FR-WF02-04,System,Blocked,Not run: isolated WF02 knowledge-seed exited 1: Development skill inventory mismatch. Required ontology data was not verified; web was not started.,
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-ST08,FR-WF02-04,System,Blocked,Not run: isolated WF02 knowledge-seed exited 1: Development skill inventory mismatch. Required ontology data was not verified; web was not started.,
+Report5-20261209-2032,Role Management,WF02,TC-WF02-STT01,TR-WF02-01,Integration,Passed,,Wf02ApiIntegrationTest#tcWf02Stt01_targetRoleStateTransitionsEndToEnd
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-UT01,FR-WF02-01,Component,Passed,,CompetencyServiceTest#utcid01_createsWithValidFields; CompetencyServiceTest#utcid08_createsWithLinkedMicroSkill
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-UT02,FR-WF02-01,Component,Passed,,CompetencyServiceTest#utcid03_blankCodeAutoGenerates; CompetencyServiceTest#utcid04_minBoundaryName2Chars; CompetencyServiceTest#utcid06_maxBoundaryDescription128Chars
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-UT03,FR-WF02-01,Component,Passed,,CompetencyServiceTest#blocksDeletingCompetencyWhenReferenced; CompetencyServiceTest#utcid02_rejectsDuplicateCode
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-UT04,FR-WF02-02,Component,Passed,,MicroSkillServiceTest#createsMicroSkillSuccessfully
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-UT05,FR-WF02-02,Component,Passed,,MicroSkillServiceTest#utcid01_matchesByCode; MicroSkillServiceTest#utcid04_minBoundaryName2Chars; MicroSkillServiceTest#utcid06_maxBoundaryName128Chars; MicroSkillServiceTest#utcid08_maxBoundaryDescription128Chars
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-UT06,FR-WF02-02,Component,Passed,,MicroSkillServiceTest#rejectsDuplicateMicroSkillCode; MicroSkillServiceTest#utcid03_04_05_referencedSkillThrowsMicroSkillInUse; PrerequisiteServiceTest#preventsCyclicDependencies
+Report5-20261209-2032,Role Management,WF02,TC-WF02-UT07,FR-WF02-03,Component,Passed,,OrganizationTargetRoleApplicationServiceTest#f12_and_f14_utcid01_03_04_07_08_savesAndSubmitsConfiguredRole; TargetRoleServiceTest#utcid01_createsValidTargetRole
+Report5-20261209-2032,Role Management,WF02,TC-WF02-UT08,FR-WF02-03,Component,Passed,,TargetRoleServiceTest#utcid01_03_04_acceptsValidAndBoundaryFeedback; TargetRoleServiceTest#utcid02_and_utcid05_rejectsBelow2AndAbove500Chars
+Report5-20261209-2032,Role Management,WF02,TC-WF02-UT09,FR-WF02-03,Component,Passed,,OrganizationTargetRoleApplicationServiceTest#blocksPublishWhenAnyLevelMissingCompetencyOrMicroSkill
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-UT10,FR-WF02-04,Component,Passed,,PrerequisiteServiceTest#utcid01_returnsGraphWithSkillsAndPrerequisites
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-UT11,FR-WF02-04,Component,Passed,,PrerequisiteServiceTest#utcid02_and_utcid03_returnsGraphWithEmptyPrereqsOrEmptySkills; PrerequisiteServiceTest#utcid04_and_utcid05_returnsEmptyWhenMissingOrCrossTenant
+Report5-20261209-2032,Ontology Management,WF02,TC-WF02-UT12,FR-WF02-04,Component,Passed,,PrerequisiteServiceTest#utcid04_and_utcid05_returnsEmptyWhenMissingOrCrossTenant; PrerequisiteServiceTest#utcid06_and_utcid07_nullOrganizationIdOrRoleIdThrowsNullPointer
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-E2E01,WF-03,System,Passed,Playwright: passed.,EVIDENCE-WF03-e2e.spec.ts — TC-WF03-E2E01 Learning Module end-to-end workflow
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-IT01,FR-WF03-01,Integration,Passed,,ModuleAuthoringWf03ApiIntegrationTest#invalidModuleInputIsRejected
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-IT02,FR-WF03-01,Integration,Passed,,ModuleAuthoringWf03ApiIntegrationTest#employeeCannotCreate
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-IT03,FR-WF03-02,Integration,Passed,,ModuleAuthoringWf03ApiIntegrationTest#staleSubmitIsRejected
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-IT04,FR-WF03-02,Integration,Passed,,ModuleAuthoringWf03ApiIntegrationTest#peerExpertCannotSubmit
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-IT05,FR-WF03-03,Integration,Passed,,ModuleAuthoringWf03ApiIntegrationTest#returnWithoutFeedbackIsRejected
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-IT06,FR-WF03-03,Integration,Passed,,ModuleAuthoringWf03ApiIntegrationTest#expertAndForeignManagerCannotApprove
+Report5-20261209-2032,Cross-module,WF03,TC-WF03-NFR01,NFR-P03,System,Passed,Playwright: passed.,EVIDENCE-WF03-nfr-concurrent-learning.spec.ts — TC-WF03-NFR01 Concurrent module progress and assessment answers (NFR-P03)
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-ST01,FR-WF03-01,System,Passed,Playwright: passed.,EVIDENCE-WF03-system-tests.spec.ts — TC-WF03-ST01 Expert creates a module draft
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-ST02,FR-WF03-01,System,Passed,Playwright: passed.,EVIDENCE-WF03-system-tests.spec.ts — TC-WF03-ST02 Module without skill and level cannot be saved
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-ST03,FR-WF03-02,System,Passed,Playwright: passed.,EVIDENCE-WF03-system-tests.spec.ts — TC-WF03-ST03 Responsible Expert submits the module
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-ST04,FR-WF03-02,System,Passed,Playwright: passed.,EVIDENCE-WF03-system-tests.spec.ts — TC-WF03-ST04 Peer Expert has read-only access
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-ST05,FR-WF03-03,System,Failed,Playwright: failed. Approval dialog did not show the expected Reviewing revision text. Test stopped before clicking Approve and release.,EVIDENCE-WF03-system-tests.spec.ts — TC-WF03-ST05 L&D Manager approves and releases the module
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-ST06,FR-WF03-03,System,Skipped,Playwright: skipped. Not executed after prior failure in serial suite.,EVIDENCE-WF03-system-tests.spec.ts — TC-WF03-ST06 L&D Manager returns a module with feedback
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-STT01,TR-WF03-01,Integration,Passed,,ModuleAuthoringWf03ApiIntegrationTest#moduleLifecycleTransitions
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-UT01,FR-WF03-01,Component,Passed,,ModuleAuthoringWf03UnitTest#createsAnOwnedDraftWithAGeneratedModuleCode
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-UT02,FR-WF03-01,Component,Passed,,ModuleAuthoringWf03UnitTest#enforcesTitleAndDurationLimits
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-UT03,FR-WF03-01,Component,Passed,,ModuleAuthoringWf03UnitTest#rejectsMultipleSkillsAndNonStaff
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-UT04,FR-WF03-02,Component,Passed,,ModuleAuthoringWf03UnitTest#responsibleExpertSubmitsDraft
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-UT05,FR-WF03-02,Component,Passed,,ModuleAuthoringWf03UnitTest#staleLockVersionIsRejected
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-UT06,FR-WF03-02,Component,Passed,,ModuleAuthoringWf03UnitTest#peerExpertCannotSubmit
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-UT07,FR-WF03-03,Component,Passed,,ModuleAuthoringWf03UnitTest#managerApprovesAndReleases
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-UT08,FR-WF03-03,Component,Passed,,ModuleAuthoringWf03UnitTest#returnFeedbackLengthLimits
+Report5-20261209-2032,Learning Modules,WF03,TC-WF03-UT09,FR-WF03-03,Component,Passed,,ModuleAuthoringWf03UnitTest#archiveWithoutCoverageAndExpertApprovalAreRejected
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-E2E01,WF-04,System,Passed,Playwright: passed.,EVIDENCE-WF04-e2e.spec.ts — TC-WF04-E2E01 Question Bank end-to-end workflow
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-IT01,FR-WF04-01,Integration,Passed,,QuestionBankWf04ApiIntegrationTest#suppliedCodeIsRejected
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-IT02,FR-WF04-01,Integration,Passed,,QuestionBankWf04ApiIntegrationTest#managerCannotAuthorAndEmployeeCannotRead
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-IT03,FR-WF04-02,Integration,Passed,,QuestionBankWf04ApiIntegrationTest#staleApprovalIsRejected
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-IT04,FR-WF04-02,Integration,Passed,,QuestionBankWf04ApiIntegrationTest#expertCannotBulkApprove
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-IT05,FR-WF04-03,Integration,Passed,,QuestionBankWf04ApiIntegrationTest#retirementOfDraftIsRejected
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-IT06,FR-WF04-03,Integration,Passed,,QuestionBankWf04ApiIntegrationTest#peerAndForeignExpertAreDenied
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-ST01,FR-WF04-01,System,Passed,Playwright: passed.,EVIDENCE-WF04-system-tests.spec.ts — TC-WF04-ST01 Expert creates a complete question draft
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-ST02,FR-WF04-01,System,Passed,Playwright: passed.,EVIDENCE-WF04-system-tests.spec.ts — TC-WF04-ST02 Incomplete question cannot be submitted
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-ST03,FR-WF04-02,System,Passed,Playwright: passed.,"EVIDENCE-WF04-system-tests.spec.ts — TC-WF04-ST03 Expert submits, L&D reviews and approves"
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-ST04,FR-WF04-02,System,Passed,Playwright: passed.,EVIDENCE-WF04-system-tests.spec.ts — TC-WF04-ST04 L&D returns a question with a reason
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-ST05,FR-WF04-03,System,Passed,Playwright: passed.,"EVIDENCE-WF04-system-tests.spec.ts — TC-WF04-ST05 Expert requests retirement, L&D confirms"
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-ST06,FR-WF04-03,System,Passed,Playwright: passed.,EVIDENCE-WF04-system-tests.spec.ts — TC-WF04-ST06 Employee is blocked from the Question Bank
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-STT01,TR-WF04-01,Integration,Passed,,QuestionBankWf04ApiIntegrationTest#questionLifecycleTransitions
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-UT01,FR-WF04-01,Component,Passed,,QuestionBankWf04UnitTest#savesIncompleteDraftWithGeneratedCode
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-UT02,FR-WF04-01,Component,Passed,,QuestionBankWf04UnitTest#importPreviewRowLimits
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-UT03,FR-WF04-01,Component,Passed,,QuestionBankWf04UnitTest#rejectsDuplicateChoicesAndSuppliedCode
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-UT04,FR-WF04-02,Component,Passed,,QuestionBankWf04UnitTest#managerViewsAndPublishes
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-UT05,FR-WF04-02,Component,Passed,,QuestionBankWf04UnitTest#returnReasonAndRevisionLimits
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-UT06,FR-WF04-02,Component,Passed,,QuestionBankWf04UnitTest#approvalWithoutViewOrByExpertIsRejected
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-UT07,FR-WF04-03,Component,Passed,,QuestionBankWf04UnitTest#retirementIsRequestedAndConfirmed
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-UT08,FR-WF04-03,Component,Passed,,QuestionBankWf04UnitTest#retirementRequiresOnePublishedVersionAndNoPendingRequest
+Report5-20261209-2032,Question Bank,WF04,TC-WF04-UT09,FR-WF04-03,Component,Passed,,QuestionBankWf04UnitTest#employeeAndPeerAreDenied
+Report5-20261209-2032,Cross-module,WF05,TC-WF05-E2E01,WF-05,System,Skipped,"Playwright: skipped. Needs a fresh E2E learner, synthetic answers and the planned Baseline gaps",EVIDENCE-WF05-e2e.spec.ts — TC-WF05-E2E01 Complete a real adaptive pathway from Baseline through learning and certificate approval
+Report5-20261209-2032,Assessment,WF05,TC-WF05-IT01,FR-WF05-01,Integration,Passed,,Report5Wf05ApiIntegrationTest#rejectsOptionOutsideFrozenPaper
+Report5-20261209-2032,Assessment,WF05,TC-WF05-IT02,FR-WF05-01,Integration,Passed,,Report5Wf05ApiIntegrationTest#restrictsFrozenPaperToItsOwner
+Report5-20261209-2032,Role Management,WF05,TC-WF05-IT03,FR-WF05-02,Integration,Passed,,Report5Wf05ApiIntegrationTest#refusesLevelFromAnotherRole
+Report5-20261209-2032,Role Management,WF05,TC-WF05-IT04,FR-WF05-02,Integration,Passed,,Report5Wf05ApiIntegrationTest#requiresEmployeeSessionForTargetMutation
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-IT05,FR-WF05-03,Integration,Passed,,Report5Wf05ApiIntegrationTest#staleApprovalCannotChangeSavedProposal
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-IT06,FR-WF05-03,Integration,Passed,,Report5Wf05ApiIntegrationTest#hidesProposalFromUnassignedAndForeignExperts
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-IT07,FR-WF05-04,Integration,Passed,,Report5Wf05ApiIntegrationTest#anotherCompletedAlternativeCannotAdmitSkillAssessment
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-IT08,FR-WF05-04,Integration,Passed,,Report5Wf05ApiIntegrationTest#hidesPathwayFromOtherEmployees
+Report5-20261209-2032,Assessment,WF05,TC-WF05-IT09,FR-WF05-05,Integration,Passed,,Report5Wf05ApiIntegrationTest#invalidSkillPolicyRetainsActiveVersions
+Report5-20261209-2032,Assessment,WF05,TC-WF05-IT10,FR-WF05-05,Integration,Passed,,Report5Wf05ApiIntegrationTest#onlyExpertWithAssignmentCanChangeSkillPolicy
+Report5-20261209-2032,Career Guidance,WF05,TC-WF05-IT11,FR-WF05-06,Integration,Passed,,Report5Wf05ApiIntegrationTest#rejectsInvalidOrIncompleteRiasecWithoutChangingDraft
+Report5-20261209-2032,Career Guidance,WF05,TC-WF05-IT12,FR-WF05-06,Integration,Passed,,Report5Wf05ApiIntegrationTest#scopesRiasecResultsToAuthenticatedEmployee
+Report5-20261209-2032,Cross-module,WF05,TC-WF05-NFR01,NFR-P04,System,Skipped,"Playwright: skipped. Needs six independent learners, synthetic answers and a certificate scope (one practice run, five samples)",EVIDENCE-WF05-nfr-pathway-processing.spec.ts — TC-WF05-NFR01 Measure acceptance to persisted generation and evidence update
+Report5-20261209-2032,Assessment,WF05,TC-WF05-ST01,FR-WF05-01,System,Passed,Playwright: passed.,EVIDENCE-WF05-system-tests.spec.ts — TC-WF05-ST01 Activate Baseline and resume its frozen paper
+Report5-20261209-2032,Assessment,WF05,TC-WF05-ST02,FR-WF05-01,System,Passed,Playwright: passed.,EVIDENCE-WF05-system-tests.spec.ts — TC-WF05-ST02 Reject invalid Baseline and finalize at deadline
+Report5-20261209-2032,Role Management,WF05,TC-WF05-ST03,FR-WF05-02,System,Skipped,Playwright: skipped. Missing isolated learner fixture: change,EVIDENCE-WF05-system-tests.spec.ts — TC-WF05-ST03 Choose a published target and keep previous evidence
+Report5-20261209-2032,Role Management,WF05,TC-WF05-ST04,FR-WF05-02,System,Skipped,Playwright: skipped. Missing isolated learner fixture: lock,EVIDENCE-WF05-system-tests.spec.ts — TC-WF05-ST04 Keep the bound target while work is unfinished
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-ST05,FR-WF05-03,System,Skipped,Playwright: skipped. Missing isolated learner fixture: approve,EVIDENCE-WF05-system-tests.spec.ts — TC-WF05-ST05 Generate a pathway and approve the saved revision
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-ST06,FR-WF05-03,System,Skipped,Playwright: skipped. Needs an isolated request with an observed retryable generation failure,EVIDENCE-WF05-system-tests.spec.ts — TC-WF05-ST06 Recover failed generation and retain rejection history
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-ST07,FR-WF05-04,System,Skipped,Playwright: skipped. Synthetic question answer fixture is required,EVIDENCE-WF05-system-tests.spec.ts — TC-WF05-ST07 Fulfill required supplementation and pass a new assessment
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-ST08,FR-WF05-04,System,Skipped,Playwright: skipped. Synthetic question answer fixture is required,EVIDENCE-WF05-system-tests.spec.ts — TC-WF05-ST08 Keep alternative progress separate and retain prior proof after veto
+Report5-20261209-2032,Assessment,WF05,TC-WF05-ST09,FR-WF05-05,System,Skipped,Playwright: skipped. Synthetic question answer fixture is required,EVIDENCE-WF05-system-tests.spec.ts — TC-WF05-ST09 Activate Skill settings and qualify through assessment and certificate
+Report5-20261209-2032,Certificates,WF05,TC-WF05-ST10,FR-WF05-05,System,Skipped,Playwright: skipped. Synthetic question answer fixture is required,EVIDENCE-WF05-system-tests.spec.ts — TC-WF05-ST10 Reject a wrong mandatory answer and replace rejected certificate evidence
+Report5-20261209-2032,Career Guidance,WF05,TC-WF05-ST11,FR-WF05-06,System,Skipped,Playwright: skipped. Missing isolated learner fixture: riasec,EVIDENCE-WF05-system-tests.spec.ts — TC-WF05-ST11 Save RIASEC scores and show grounded Job Position suggestions
+Report5-20261209-2032,Career Guidance,WF05,TC-WF05-ST12,FR-WF05-06,System,Skipped,Playwright: skipped. Needs a real isolated RIASEC worker failure fixture,EVIDENCE-WF05-system-tests.spec.ts — TC-WF05-ST12 Fence stale RIASEC draft edits and recover from AI failure
+Report5-20261209-2032,Assessment,WF05,TC-WF05-STT01,TR-WF05-01,Integration,Passed,,Report5Wf05StateTransitionIntegrationTest#onlyReadyBaselineDraftReplacesActivePolicy
+Report5-20261209-2032,Assessment,WF05,TC-WF05-STT02,TR-WF05-02,Integration,Passed,,Report5Wf05StateTransitionIntegrationTest#submitAndDeadlineFinalizeOnce
+Report5-20261209-2032,Role Management,WF05,TC-WF05-STT03,TR-WF05-03,Integration,Passed,,Report5Wf05StateTransitionIntegrationTest#targetChangesOnlyAfterBoundWorkIsDone
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-STT04,TR-WF05-04,Integration,Passed,,Report5Wf05StateTransitionIntegrationTest#failedGenerationRetriesWithoutReplacingRequest
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-STT05,TR-WF05-05,Integration,Passed,,Report5Wf05StateTransitionIntegrationTest#supplementationNeedsNewQualifyingPaper
+Report5-20261209-2032,Certificates,WF05,TC-WF05-STT06,TR-WF05-06,Integration,Passed,,Report5Wf05StateTransitionIntegrationTest#certificateReplacementKeepsRejectedDecision
+Report5-20261209-2032,Certificates,WF05,TC-WF05-STT07,TR-WF05-07,Integration,Passed,,Report5Wf05StateTransitionIntegrationTest#assignedCertificateApprovalFulfillsExactlyOnce
+Report5-20261209-2032,Assessment,WF05,TC-WF05-UT01,FR-WF05-01,Component,Passed,,Report5Wf05UnitTest#baselineBuildsExactGroupRules
+Report5-20261209-2032,Assessment,WF05,TC-WF05-UT02,FR-WF05-01,Component,Passed,,Report5Wf05UnitTest#baselineCountHonorsSmallestBankBoundary
+Report5-20261209-2032,Assessment,WF05,TC-WF05-UT03,FR-WF05-01,Component,Passed,,Report5Wf05UnitTest#baselineRejectsPassingCountAboveTotal
+Report5-20261209-2032,Role Management,WF05,TC-WF05-UT04,FR-WF05-02,Component,Passed,,Report5Wf05UnitTest#selectsPublishedRoleAndItsMemberLevel
+Report5-20261209-2032,Role Management,WF05,TC-WF05-UT05,FR-WF05-02,Component,Passed,,Report5Wf05UnitTest#targetDurationRequiresPositiveIncrease
+Report5-20261209-2032,Role Management,WF05,TC-WF05-UT06,FR-WF05-02,Component,Passed,,Report5Wf05UnitTest#activeAssessmentRejectsChangedTargetBeforeWrite
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-UT07,FR-WF05-03,Component,Passed,,Report5Wf05UnitTest#generationRetainsAllModuleChoicesAndCertificateRoute
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-UT08,FR-WF05-03,Component,Passed,,Report5Wf05UnitTest#lastEligibleOptionControlsApprovalReadiness
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-UT09,FR-WF05-03,Component,Passed,,Report5Wf05UnitTest#rejectsMixedModuleAndCertificateProvision
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-UT10,FR-WF05-04,Component,Passed,,Report5Wf05UnitTest#failedPrerequisiteCreatesTraceableSupplement
+Report5-20261209-2032,Learning Pathways,WF05,TC-WF05-UT11,FR-WF05-04,Component,Passed,,Report5Wf05UnitTest#lastRequiredBlockerControlsTargetRelease
+Report5-20261209-2032,Assessment,WF05,TC-WF05-UT12,FR-WF05-04,Component,Passed,,Report5Wf05UnitTest#allWrongVetoPreservesPriorOfficialEvidence
+Report5-20261209-2032,Assessment,WF05,TC-WF05-UT13,FR-WF05-05,Component,Passed,,Report5Wf05UnitTest#selectsExactMandatoryAndOrdinaryQuestionQuota
+Report5-20261209-2032,Assessment,WF05,TC-WF05-UT14,FR-WF05-05,Component,Passed,,Report5Wf05UnitTest#exactQuestionQuotaAcceptsMinimumAndRejectsOneMissing
+Report5-20261209-2032,Assessment,WF05,TC-WF05-UT15,FR-WF05-05,Component,Passed,,Report5Wf05UnitTest#wrongMandatoryAnswerOverridesPassingScore
+Report5-20261209-2032,Career Guidance,WF05,TC-WF05-UT16,FR-WF05-06,Component,Passed,,Report5Wf05UnitTest#scoresSixtyRiasecAnswersExactly
+Report5-20261209-2032,Career Guidance,WF05,TC-WF05-UT17,FR-WF05-06,Component,Passed,,Report5Wf05UnitTest#riasecAcceptsZeroAndMaximumProfiles
+Report5-20261209-2032,Career Guidance,WF05,TC-WF05-UT18,FR-WF05-06,Component,Passed,,Report5Wf05UnitTest#rejectsAiPositionOutsideTrustedCatalog
