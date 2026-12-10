@@ -1,7 +1,7 @@
 import { Dialog, DialogHeader, DialogTitle, DialogBody, DialogFooter } from '../../../shared/components/ui/Dialog'
 import { SharedSkillAssessmentEntry } from './SharedSkillAssessmentEntry'
 import { BaselineHistory } from './BaselineResults'
-import { useContext, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
 import { WorkspaceSessionContext } from '../../../shared/auth/workspaceSession'
@@ -10,17 +10,18 @@ import { Button } from '../../../shared/components/ui/Button'
 import { BaselineError, attemptPath, executeCommand, readContextAttempt, startCommand, type BaselineCommand } from './baselineApi'
 
 /** Backend revalidates admission and exact completion; no client-side mastery or pass simulation. */
-export function IndependentSkillAssessmentEntry(props: { moduleId: string; revision: number; compact?: boolean }) {
-  return <SharedSkillAssessmentEntry locator={{ moduleId: props.moduleId, moduleRevision: props.revision }} getNewTarget={async () => ({ selectionId: null, selectionRevision: 0, moduleId: props.moduleId, moduleRevision: props.revision })} legacy={<LegacyIndependentSkillAssessmentEntry {...props} />} />
+export function IndependentSkillAssessmentEntry(props: { moduleId: string; revision: number; compact?: boolean; onLockChange?: (locked: boolean) => void }) {
+  return <SharedSkillAssessmentEntry locator={{ moduleId: props.moduleId, moduleRevision: props.revision }} getNewTarget={async () => ({ selectionId: null, selectionRevision: 0, moduleId: props.moduleId, moduleRevision: props.revision })} onLockChange={props.onLockChange} legacy={<LegacyIndependentSkillAssessmentEntry {...props} />} />
 }
 
-function LegacyIndependentSkillAssessmentEntry({ moduleId, revision, compact = false }: { moduleId: string; revision: number; compact?: boolean }) {
+function LegacyIndependentSkillAssessmentEntry({ moduleId, revision, compact = false, onLockChange }: { moduleId: string; revision: number; compact?: boolean; onLockChange?: (locked: boolean) => void }) {
   const identity = useContext(WorkspaceSessionContext)?.identity
   const { language, t } = useTranslation(), vi = language === 'vi'
   const navigate = useNavigate(), lock = useRef(false)
   const [historyOpen, setHistoryOpen] = useState(false)
   const [busy, setBusy] = useState(false), [error, setError] = useState<BaselineError | null>(null)
   const [pending, setPending] = useState<BaselineCommand | null>(null)
+  useEffect(() => { onLockChange?.(busy || Boolean(pending)) }, [busy, pending, onLockChange])
   const target = { selectionId: null, selectionRevision: 0, moduleId, moduleRevision: revision }
   const query = useQuery({ queryKey: ['independentAssessment', identity?.organizationId, identity?.accountId, moduleId, revision],
     queryFn: ({ signal }) => readContextAttempt(target, 'SKILL_ASSESSMENT', signal), enabled: Boolean(identity), retry: false, gcTime: 0 })

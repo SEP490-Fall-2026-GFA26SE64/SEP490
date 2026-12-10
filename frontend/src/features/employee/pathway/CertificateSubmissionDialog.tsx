@@ -1,6 +1,6 @@
 import { Award, ExternalLink, FileText } from 'lucide-react'
 import { useToast } from '../../../shared/hooks/useToast'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { certificateFilePath, prepareCertificateSubmission, readCertificateHistory, sendCertificateSubmission, uploadCertificate, type PendingCertificateUpload } from '../../../shared/api/certificates'
 import { PathwayError, type PendingPathwayCommand } from '../../../shared/api/initialPathway'
@@ -16,6 +16,7 @@ import { FormField } from '../../../shared/components/ui/FormField'
 import { LoadingCard } from '../../../shared/components/ui/LoadingCard'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../shared/components/ui/Tabs'
 
+
 export function CertificateSubmissionDialog({ scope, pathway, step, onClose }: { scope: string; pathway: RulePathway; step: RuleStep; onClose: () => void }) {
   const { toast } = useToast()
   const { t, language } = useTranslation(), tr = (key: string) => t('certificates.' + key), client = useQueryClient()
@@ -25,6 +26,12 @@ export function CertificateSubmissionDialog({ scope, pathway, step, onClose }: {
   const [busy, setBusy] = useState(false), [error, setError] = useState<PathwayError | null>(null), [invalid, setInvalid] = useState<string | null>(null), [submitted, setSubmitted] = useState(false), lock = useRef(false)
   const history = useQuery({ queryKey: ['certificates', scope, 'own', pathway.requestId, step.id, offset], queryFn: ({ signal }) => readCertificateHistory(pathway.requestId, step.id, offset, signal), retry: false, gcTime: 0, refetchInterval: query => offset === 0 && query.state.data?.[0]?.status === 'PENDING' && !query.state.error ? 5000 : false })
   const latest = offset === 0 ? history.data?.[0] : null, blocked = busy || Boolean(pendingUpload || pendingSubmit), canSubmit = offset === 0 && history.isSuccess && !history.isFetching && latest?.status !== 'PENDING' && latest?.status !== 'APPROVED' && !pathway.archived && !step.learningLocked && step.state !== 'FULFILLED' && !submitted
+  const latestSubmissionId = latest?.id, latestSubmissionStatus = latest?.status
+  useEffect(() => {
+    if (offset === 0 && latestSubmissionId && latestSubmissionStatus) {
+      void client.invalidateQueries({ queryKey: ['initialPathway', scope] })
+    }
+  }, [client, scope, offset, latestSubmissionId, latestSubmissionStatus])
   async function submit() {
     if (lock.current || !canSubmit && !pendingUpload && !pendingSubmit) return
     lock.current = true; setBusy(true); setError(null); setInvalid(null)

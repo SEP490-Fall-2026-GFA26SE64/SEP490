@@ -11,11 +11,23 @@ import { AssessmentStatus } from '../baseline-assessment/SkillAssessmentEntry'
 import type { usePathwayAssessmentStates } from '../baseline-assessment/usePathwayAssessmentStates'
 import { cn } from '../../../shared/lib/utils'
 import { RequirementDetails } from './RequirementDetails'
+import { certificateReviewLabel, requirementResolved } from './certificateLearningStatus'
 import './EmployeeRequirementGraph.css'
 
 type Selection = { stepId: string; optionKey?: string; certificateOnly?: boolean }
 const moduleKey = (option: RuleModuleOption) => option.moduleId + ':' + option.moduleRevision
 const nodeKey = (selection: Selection) => JSON.stringify([selection.stepId, selection.optionKey ?? (selection.certificateOnly ? 'certificate' : 'requirement')])
+
+/** Resolve persisted step identity before choosing a source; old module-only links still work. */
+function linkedSelection(steps: RuleStep[], params: URLSearchParams): Selection | null {
+  const stepId = params.get('assessmentStep')
+  const module = steps.flatMap(step => step.options.map(option => ({ step, option }))).find(({ step, option }) =>
+    (!stepId || step.id === stepId) && option.moduleId === params.get('assessmentModule') && String(option.moduleRevision) === params.get('assessmentRevision'))
+  if (module) return { stepId: module.step.id, optionKey: moduleKey(module.option) }
+  const step = steps.find(item => item.id === stepId)
+  if (!step) return null
+  return { stepId: step.id, ...(step.requirement.provision === 'CERTIFICATE_ONLY' && step.certificate ? { certificateOnly: true } : {}) }
+}
 
 export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentState, onCertificate, onInteractionLockChange }: {
   pathway: RulePathway; steps: RuleStep[]; preview: boolean
@@ -23,6 +35,7 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
 }) {
   const { t, language } = useTranslation(), vi = language === 'vi', tr = (key: string) => t('rulePathway.' + key)
   const [params] = useSearchParams(), id = useId()
+  const deepLink = linkedSelection(steps, params)
   const current = steps.flatMap(step => step.options.map(option => ({ step, option })))
     .find(({ step, option }) => assessmentState(step, option) === 'inProgress')
     ?? steps.flatMap(step => step.options.map(option => ({ step, option })))
@@ -30,12 +43,11 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
     ?? steps.flatMap(step => step.options.map(option => ({ step, option })))
       .find(({ step, option }) => step.state === 'IN_PROGRESS' && option.startedAt)
   const [selection, setSelection] = useState<Selection>(() => {
-    const deepLink = steps.flatMap(step => step.options.map(option => ({ step, option }))).find(({ step, option }) =>
-      (!params.get('assessmentStep') || step.id === params.get('assessmentStep')) && option.moduleId === params.get('assessmentModule') && String(option.moduleRevision) === params.get('assessmentRevision'))
-    const initial = deepLink ?? current
+    if (deepLink) return deepLink
+    const initial = current
     return initial ? { stepId: initial.step.id, optionKey: moduleKey(initial.option) } : { stepId: (steps.find(step => !['FULFILLED', 'ASSESSED_SATISFIED', 'BYPASSED'].includes(step.state)) ?? steps[0]).id }
   })
-  const [showAll, setShowAll] = useState(false), [detailsOpen, setDetailsOpen] = useState(() => steps.some(step => (!params.get('assessmentStep') || step.id === params.get('assessmentStep')) && step.options.some(option => option.moduleId === params.get('assessmentModule') && String(option.moduleRevision) === params.get('assessmentRevision')))), [locked, setLocked] = useState(false)
+  const [showAll, setShowAll] = useState(false), [detailsOpen, setDetailsOpen] = useState(Boolean(deepLink)), [locked, setLocked] = useState(false)
   const updateLock = useCallback((value: boolean) => { setLocked(value); onInteractionLockChange?.(value) }, [onInteractionLockChange])
   // A refreshed plan can remove a branch; fall back without inventing learning state.
   const selectedStep = steps.find(step => step.id === selection.stepId) ?? steps[0]
@@ -44,7 +56,7 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
   const nodes = useRef(new Map<string, HTMLElement>()), paths = useRef(new Map<string, SVGPathElement>())
   const clips = useRef(new Map<string, SVGRectElement>())
   const anchor = useRef<{ key: string; top: number } | null>(null)
-  const locate = useRef<string | null>(null)
+  const locate = useRef<string | null>(deepLink ? nodeKey(deepLink) : null)
   const [zoom, setZoom] = useState(0.8)
   const zoomLayout = useRef<HTMLDivElement>(null), zoomSpace = useRef<HTMLDivElement>(null)
   function changeZoom(next: number) {
@@ -171,10 +183,11 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
   const registerPath = (key: string) => (path: SVGPathElement | null) => { if (path) paths.current.set(key, path); else paths.current.delete(key) }
   function choiceNode(step: RuleStep, option?: RuleModuleOption) {
     const choice: Selection = { stepId: step.id, ...(option ? { optionKey: moduleKey(option) } : { certificateOnly: true }) }, active = nodeKey(selected) === nodeKey(choice)
-    const state = option ? assessmentState(step, option) : null
+    const state = assessmentState(step, option)
     return <Button key={nodeKey(choice)} ref={registerNode(nodeKey(choice))} variant="outline" disabled={locked} aria-pressed={active} aria-haspopup="dialog" onClick={() => select(choice, false, true)} className={cn('employee-graph-node employee-graph-choice', !option && 'is-certificate', active && 'is-selected', state === 'failed' && 'is-failed', option && (option.completedAt || option.startedAt) && 'is-started')}>
       <span className="space-y-2"><span className="employee-graph-type">{option ? <BookOpen className="size-4 shrink-0" aria-hidden="true" /> : <Award className="size-4 shrink-0" aria-hidden="true" />}{tr(option ? 'graph.module' : 'graph.certificate')}</span><span className="block font-semibold">{option?.title ?? step.certificate?.name}</span>
-        {option ? <><span className="block"><Badge variant={option.completedAt ? 'success' : option.startedAt ? 'warning' : 'outline'}>{tr(option.completedAt ? 'contentComplete' : option.startedAt ? 'started' : 'notStarted')}</Badge></span><span className="block"><AssessmentStatus state={state} partialLabel={tr('employeeLabels.partiallyPassed')} /></span></> : <span className="block text-caption text-muted-foreground">{tr('graph.certificateHelp')}</span>}
+        <span className="block">{option ? <Badge variant={option.completedAt ? 'success' : option.startedAt ? 'warning' : 'outline'}>{tr(option.completedAt ? 'contentComplete' : option.startedAt ? 'started' : 'notStarted')}</Badge> : <Badge variant={step.certificateProgress?.status === 'APPROVED' ? 'success' : step.certificateProgress?.status === 'REJECTED' ? 'destructive' : step.certificateProgress?.status === 'PENDING' ? 'warning' : 'outline'}>{certificateReviewLabel(step, language) ?? tr('notStarted')}</Badge>}</span>
+        <span className="block"><AssessmentStatus state={state} partialLabel={tr('employeeLabels.partiallyPassed')} /></span>
       </span>
     </Button>
   }
@@ -200,7 +213,7 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
           return <div key={step.id} id={step.kind === 'PARALLEL_SUPPLEMENT' && steps.find(item => item.kind === 'PARALLEL_SUPPLEMENT')?.id === step.id ? 'pathway-supplementary-learning' : undefined} className={cn('employee-graph-branch', active && 'is-active', step.kind === 'PARALLEL_SUPPLEMENT' && steps.find(item => item.kind === 'PARALLEL_SUPPLEMENT')?.id === step.id && 'has-supplement-heading')}>
             {step.kind === 'PARALLEL_SUPPLEMENT' && steps.find(item => item.kind === 'PARALLEL_SUPPLEMENT')?.id === step.id && <div className="col-span-full mb-5 rounded-lg border border-primary/25 bg-card p-3"><Heading level={3} size="card">{vi ? 'Học bổ sung' : 'Supplementary learning'}</Heading><Text variant="caption">{vi ? 'Không khóa mục tiêu hiện tại hoặc thay đổi hoàn thành cũ.' : 'Keeps your current target available and earlier completion unchanged.'}</Text></div>}
             <Button ref={registerNode(nodeKey({ stepId: step.id }))} disabled={locked} aria-expanded={open} aria-controls={id + '-choices-' + step.id} aria-pressed={active && !selected.optionKey && !selected.certificateOnly} variant="outline" className={cn('employee-graph-node employee-graph-requirement', active && 'is-selected', step.state === 'FULFILLED' && 'is-fulfilled')} onClick={() => select({ stepId: step.id })}>
-              <span className="space-y-2"><span className="employee-graph-type"><Crosshair className="size-5 shrink-0" aria-hidden="true" /><span>{tr('graph.requirement')}</span><ChevronDown className={cn('ml-auto size-4 shrink-0', open && 'rotate-180')} aria-hidden="true" /></span><span className="block text-caption text-muted-foreground">{tr(step.kind === 'REQUIRED' ? 'employeeLabels.required' : 'employeeLabels.parallel')}</span><span className="block font-semibold">{step.requirement.skillName}</span><span className="block text-caption">{t('knowledgeLevel.' + step.requirement.knowledgeLevel)}</span><span className="flex flex-wrap items-center gap-2">{step.state === 'FULFILLED' && <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />}<Badge variant={step.state === 'FULFILLED' ? 'success' : 'warning'}>{tr('employeeLabels.state.' + step.state)}</Badge>{step.learningLocked && <Lock className="size-4 shrink-0" aria-label={tr('employeeLabels.locked')} />}</span><span className="block text-caption">{tr('graph.options')}: {choices.length}</span></span>
+              <span className="space-y-2"><span className="employee-graph-type"><Crosshair className="size-5 shrink-0" aria-hidden="true" /><span>{tr('graph.requirement')}</span><ChevronDown className={cn('ml-auto size-4 shrink-0', open && 'rotate-180')} aria-hidden="true" /></span><span className="block text-caption text-muted-foreground">{tr(step.kind === 'REQUIRED' ? 'employeeLabels.required' : 'employeeLabels.parallel')}</span><span className="block font-semibold">{step.requirement.skillName}</span><span className="block text-caption">{t('knowledgeLevel.' + step.requirement.knowledgeLevel)}</span><span className="flex flex-wrap items-center gap-2">{step.state === 'FULFILLED' && <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />}<Badge variant={step.state === 'FULFILLED' ? 'success' : 'warning'}>{tr('employeeLabels.state.' + step.state)}</Badge>{!requirementResolved(step) && step.learningLocked && <Lock className="size-4 shrink-0" aria-label={tr('employeeLabels.locked')} />}</span><span className="block text-caption">{tr('graph.options')}: {choices.length}</span></span>
             </Button>
             <div id={id + '-choices-' + step.id} className="employee-graph-options" data-open={open} inert={!open} aria-hidden={!open}>
               <div className="employee-graph-options-inner">{[0, 1].map(side => <div key={side} className={cn('employee-graph-wing', side === 0 ? 'is-left' : 'is-right')}>{choices.filter((_, index) => index % 2 === side).map(choice => choiceNode(step, choice.option))}</div>)}</div>
