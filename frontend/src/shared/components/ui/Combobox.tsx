@@ -26,6 +26,7 @@ export interface ComboboxProps {
   wrapOptions?: boolean
   /** Keep the dropdown in the content flow inside a scrollable dialog. */
   inlineDropdown?: boolean
+  placement?: 'auto' | 'bottom' | 'top'
   onOpenChange?: (open: boolean) => void
   onBlur?: () => void
   role?: 'combobox'
@@ -51,6 +52,7 @@ export function Combobox({
   clearable = true,
   wrapOptions = false,
   inlineDropdown = false,
+  placement = 'auto',
   onOpenChange,
   onBlur,
   role,
@@ -63,13 +65,21 @@ export function Combobox({
   const [openUpward, setOpenUpward] = React.useState(false)
 
   const checkPlacement = React.useCallback(() => {
+    if (placement === 'bottom') {
+      setOpenUpward(false)
+      return
+    }
+    if (placement === 'top') {
+      setOpenUpward(true)
+      return
+    }
     if (triggerRef.current) {
       const rect = triggerRef.current.getBoundingClientRect()
       const spaceBelow = window.innerHeight - rect.bottom
       const spaceAbove = rect.top
       setOpenUpward(spaceBelow < 280 && spaceAbove > spaceBelow)
     }
-  }, [])
+  }, [placement])
 
   const setIsOpen = React.useCallback(
     (val: boolean | ((prev: boolean) => boolean)) => {
