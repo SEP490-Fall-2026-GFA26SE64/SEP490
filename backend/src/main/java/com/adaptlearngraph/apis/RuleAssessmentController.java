@@ -75,9 +75,10 @@ public final class RuleAssessmentController {
         @RequestParam String purpose,
         @RequestParam(required = false) UUID stepId,
         @RequestParam(required = false) String moduleId,
-        @RequestParam(required = false) Integer moduleRevision
+        @RequestParam(required = false) Integer moduleRevision,
+        @RequestParam(required = false) UUID certificateSubmissionId
     ) {
-        return ok(attempts.latestHttp(purpose, selectionId, selectionRevision, stepId, moduleId, moduleRevision));
+        return ok(attempts.latestHttp(purpose, selectionId, selectionRevision, stepId, moduleId, moduleRevision, certificateSubmissionId));
     }
 
     @GetMapping("/skill-scope/history")

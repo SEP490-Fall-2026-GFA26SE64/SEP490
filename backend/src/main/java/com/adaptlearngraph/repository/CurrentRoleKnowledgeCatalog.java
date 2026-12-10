@@ -205,7 +205,7 @@ public final class CurrentRoleKnowledgeCatalog implements Contexts {
         var exempt = new ArrayList<UUID>();
         var unresolved = new ArrayList<Map<String, String>>();
         if (command.purpose() == Purpose.BASELINE) {
-            if (command.stepId() != null || command.moduleId() != null || command.moduleRevision() != null) {
+            if (command.stepId() != null || command.moduleId() != null || command.moduleRevision() != null || command.certificateSubmissionId() != null) {
                 throw new AssessmentFailure(400, "INVALID_REQUEST");
             }
             if (level.skills().isEmpty() || level.skills().stream().anyMatch(skill -> skill.requiredKnowledgeLevels().isEmpty())) {
@@ -240,17 +240,23 @@ public final class CurrentRoleKnowledgeCatalog implements Contexts {
                 }
             }
         } else {
-            if (command.stepId() == null || command.moduleId() == null || command.moduleRevision() == null || command.moduleRevision() < 1) {
+            boolean certificate = command.certificateSubmissionId() != null;
+            if (command.stepId() == null || (certificate
+                ? command.moduleId() != null || command.moduleRevision() != null
+                : command.moduleId() == null || command.moduleRevision() == null || command.moduleRevision() < 1)) {
                 throw new AssessmentFailure(400, "INVALID_REQUEST");
             }
-            var completed = evidence.completedOption(actor.organizationId(), actor.learnerId(), selection.selectionId(),
+            var completed = (certificate
+                ? evidence.approvedCertificate(actor.organizationId(), actor.learnerId(), selection.selectionId(),
+                    selection.revision(), command.stepId(), command.certificateSubmissionId())
+                : evidence.completedOption(actor.organizationId(), actor.learnerId(), selection.selectionId(),
                 selection.revision(),
-                command.stepId(), command.moduleId(), command.moduleRevision()).orElseThrow(() -> new AssessmentFailure(409,
-                "EXACT_LEARNING_COMPLETION_REQUIRED"));
+                command.stepId(), command.moduleId(), command.moduleRevision())).orElseThrow(() -> new AssessmentFailure(409,
+                certificate ? "APPROVED_CERTIFICATE_REQUIRED" : "EXACT_LEARNING_COMPLETION_REQUIRED"));
             authorizeStep.accept(command.stepId());
             var main = definition(actor, completed.getSkillId(), KnowledgeLevel.valueOf(completed.getKnowledgeLevel()));
             requireFoundations(actor, main);
-            if (!"MODULE_ONLY".equals(main.mode())) {
+            if (!(certificate ? "CERTIFICATE_ONLY" : "MODULE_ONLY").equals(main.mode())) {
                 throw new AssessmentFailure(409, "PATHWAY_PROVISION_CHANGED");
             }
             try {
@@ -266,9 +272,15 @@ public final class CurrentRoleKnowledgeCatalog implements Contexts {
             prerequisiteClosure(actor, main, definitions, needs);
             snapshot.put("requestId", completed.getRequestId());
             snapshot.put("pathwayRevision", completed.getPathwayRevision());
-            snapshot.put("moduleId", command.moduleId());
-            snapshot.put("moduleRevision", command.moduleRevision());
-            snapshot.put("contentVersion", completed.getContentVersion());
+            if (certificate) {
+                snapshot.put("certificateSubmissionId", command.certificateSubmissionId());
+                snapshot.put("certificateDecisionId", completed.getContentVersion());
+                snapshot.put("learningSource", "CERTIFICATE");
+            } else {
+                snapshot.put("moduleId", command.moduleId());
+                snapshot.put("moduleRevision", command.moduleRevision());
+                snapshot.put("contentVersion", completed.getContentVersion());
+            }
             snapshot.put("stepId", command.stepId());
             snapshot.put("stepKind", completed.getKind());
             if (completed.getSourceBypassId() != null) {
@@ -281,7 +293,9 @@ public final class CurrentRoleKnowledgeCatalog implements Contexts {
         String document = write(snapshot);
         // Retakes share their owning context; prior scores and the client retry key do not define a new allowance.
         String contextKey = command.purpose() + ":" + selection.selectionId() + ":" + selection.revision() + ":" +
-        (command.purpose() == Purpose.BASELINE ? role.fingerprint() : command.stepId() + ":" + command.moduleId() + ":" + command.moduleRevision());
+        (command.purpose() == Purpose.BASELINE ? role.fingerprint() : command.stepId() + ":" +
+            (command.certificateSubmissionId() == null ? command.moduleId() + ":" + command.moduleRevision()
+                : "CERTIFICATE:" + command.certificateSubmissionId()));
         return new Context(selection.selectionId(), selection.revision(), contextKey, document, needs);
     }
 

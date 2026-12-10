@@ -69,11 +69,18 @@ public final class RuleAssessmentAttemptService {
         UUID previousAttemptId,
         UUID stepId,
         String moduleId,
-        Integer moduleRevision
+        Integer moduleRevision,
+        @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+        UUID certificateSubmissionId
     ) {
+        public Start(Purpose purpose, UUID expectedSelectionId, long expectedSelectionRevision, UUID previousAttemptId,
+            UUID stepId, String moduleId, Integer moduleRevision) {
+            this(purpose, expectedSelectionId, expectedSelectionRevision, previousAttemptId, stepId, moduleId, moduleRevision, null);
+        }
+
         public boolean independent() {
             return purpose == Purpose.SKILL_ASSESSMENT && expectedSelectionId == null && expectedSelectionRevision == 0
-                && stepId == null && moduleId != null && !moduleId.isBlank() && moduleRevision != null && moduleRevision > 0;
+                && certificateSubmissionId == null && stepId == null && moduleId != null && !moduleId.isBlank() && moduleRevision != null && moduleRevision > 0;
         }
         public boolean validContext() {
             return independent() || expectedSelectionId != null && expectedSelectionRevision > 0;
@@ -139,7 +146,8 @@ public final class RuleAssessmentAttemptService {
         String jobPositionName,
         UUID stepId,
         String moduleId,
-        Integer moduleRevision
+        Integer moduleRevision,
+        UUID certificateSubmissionId
     ) {}
 
     public record View(
@@ -267,8 +275,13 @@ public final class RuleAssessmentAttemptService {
         String moduleId,
         Integer moduleRevision
     ) {
+        return latestHttp(purpose, selectionId, selectionRevision, stepId, moduleId, moduleRevision, null);
+    }
+
+    public View latestHttp(String purpose, UUID selectionId, long selectionRevision, UUID stepId,
+        String moduleId, Integer moduleRevision, UUID certificateSubmissionId) {
         return latest(new Start(Purpose.valueOf(purpose), selectionId, selectionRevision, null, stepId, moduleId,
-            moduleRevision));
+            moduleRevision, certificateSubmissionId));
     }
 
     public void authorize() {

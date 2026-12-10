@@ -226,8 +226,11 @@ public final class RuleAssessmentOutcomeService {
         snapshot.put("groupId", main.groupId());
         boolean independent = "INDEPENDENT_SKILL".equals(context.path("learningContext").asText());
         snapshot.put("learningContext", independent ? "INDEPENDENT_SKILL" : "ROLE_PATHWAY");
-        var fields = independent ? List.of("moduleId", "moduleRevision", "contentVersion") : List.of("selectionId",
-            "selectionRevision", "requestId", "pathwayRevision", "stepId", "moduleId", "moduleRevision", "contentVersion");
+        boolean certificate = "CERTIFICATE".equals(context.path("learningSource").asText());
+        var fields = independent ? List.of("moduleId", "moduleRevision", "contentVersion") : certificate
+            ? List.of("selectionId", "selectionRevision", "requestId", "pathwayRevision", "stepId",
+                "certificateSubmissionId", "certificateDecisionId", "learningSource")
+            : List.of("selectionId", "selectionRevision", "requestId", "pathwayRevision", "stepId", "moduleId", "moduleRevision", "contentVersion");
         for (var field : fields) {
             if (context.path(field).isMissingNode() || context.path(field).isNull()) {
                 throw integrity();
@@ -237,16 +240,20 @@ public final class RuleAssessmentOutcomeService {
         snapshot.put("policyId", attempt.getPolicyId());
         snapshot.put("policyHash", attempt.getPolicyHash());
         snapshot.put("assessmentFinishedAt", attempt.getFinishedAt());
-        int inserted = independent ? effects.independentEvidence(UUID.randomUUID(), attempt.getOrganizationId(), attempt.getLearnerId(),
+        int inserted = certificate ? effects.certificateEvidence(UUID.randomUUID(), attempt.getOrganizationId(), attempt.getLearnerId(),
+            attempt.getId(), requirement.skillId(), requirement.knowledgeLevel().name(), write(snapshot))
+            : independent ? effects.independentEvidence(UUID.randomUUID(), attempt.getOrganizationId(), attempt.getLearnerId(),
             attempt.getId(), work.getSourceRevision(),
             requirement.skillId(), requirement.knowledgeLevel().name(), write(snapshot)) : effects.evidence(UUID.randomUUID(),
             attempt.getOrganizationId(), attempt.getLearnerId(), attempt.getId(), work.getSourceRevision(),
             requirement.skillId(), requirement.knowledgeLevel().name(), write(snapshot), UUID.fromString(context.get("requestId").asText()),
             context.get("pathwayRevision").asLong(), UUID.fromString(context.get("stepId").asText()), context.get("moduleId").asText(),
             context.get("moduleRevision").asInt(), context.get("contentVersion").asText());
-        UUID id = effects.evidenceId(attempt.getOrganizationId(), attempt.getLearnerId(), attempt.getId(), work.getSourceRevision(),
-            requirement.skillId(), requirement.knowledgeLevel().name())
-            .orElseThrow(() -> new IllegalStateException("Retained qualifying module completion is unavailable"));
+        UUID id = (certificate ? effects.certificateEvidenceId(attempt.getOrganizationId(), attempt.getLearnerId(),
+            UUID.fromString(context.get("certificateSubmissionId").asText()), requirement.skillId(), requirement.knowledgeLevel().name())
+            : effects.evidenceId(attempt.getOrganizationId(), attempt.getLearnerId(), attempt.getId(), work.getSourceRevision(),
+                requirement.skillId(), requirement.knowledgeLevel().name()))
+            .orElseThrow(() -> new IllegalStateException("Retained qualifying learning completion is unavailable"));
         effects.resolveReviews(attempt.getOrganizationId(), attempt.getLearnerId(), id);
         UUID event = null;
         if (inserted == 1) {
@@ -254,7 +261,7 @@ public final class RuleAssessmentOutcomeService {
             var now = attempts.clock();
             outbox.insert(new OutboxEventEntity(event, "KNOWLEDGE_EVIDENCE_ACCEPTED", id, 1,
                 Map.of("organizationId", attempt.getOrganizationId(), "learnerId", attempt.getLearnerId(), "evidenceId",
-                id, "sourceKind", "MODULE_ASSESSMENT"), attempt.getId(), now));
+                id, "sourceKind", certificate ? "CERTIFICATE" : "MODULE_ASSESSMENT"), attempt.getId(), now));
             audit.insert(new AuditEventEntity(UUID.randomUUID(), null, "rule-assessment", "KNOWLEDGE_EVIDENCE_ACCEPTED",
                 id, "1", now, "ACCEPTED", attempt.getId()));
         }

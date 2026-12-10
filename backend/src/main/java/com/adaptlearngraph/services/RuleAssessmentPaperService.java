@@ -126,7 +126,7 @@ final class RuleAssessmentPaperService {
                 context.path("roleName").asText(""),
                 context.path("levelId").asText(""), context.path("levelName").asText(""), context.path("jobPositionId").asText(""),
                 context.path("jobPositionName").asText(""),
-                start.stepId(), start.moduleId(), start.moduleRevision());
+                start.stepId(), start.moduleId(), start.moduleRevision(), start.certificateSubmissionId());
             for (var definition : context.get("requirements")) {
                 names.put(definition.get("requirement").get("skillId").asText(), definition.get("skillName").asText());
             }
@@ -178,7 +178,7 @@ final class RuleAssessmentPaperService {
             var target = new Target(row.getSelectionId(), row.getSelectionRevision(), c.path("roleId").asText(""),
                 c.path("roleName").asText(""), c.path("levelId").asText(""), c.path("levelName").asText(""),
                 c.path("jobPositionId").asText(""), c.path("jobPositionName").asText(""), start.stepId(), start.moduleId(),
-                start.moduleRevision());
+                start.moduleRevision(), start.certificateSubmissionId());
             return new AttemptSummary(row.getId(), target, row.getState(), row.getStartedAt(), row.getDeadlineAt(),
                 row.getFinishedAt(), row.getFinishReason(), row.getPreviousAttemptId());
         } catch (Exception invalid) {

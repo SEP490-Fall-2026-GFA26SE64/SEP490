@@ -36,6 +36,8 @@ public final class RequirementPathwayView {
 
     public record BypassOrigin(UUID requestId, String roleName, String levelName) {}
 
+    public record CertificateProgress(UUID submissionId, String status) {}
+
     public record RequirementStep(
         UUID id,
         Requirement requirement,
@@ -48,8 +50,16 @@ public final class RequirementPathwayView {
         boolean learningLocked,
         boolean assessmentLocked,
         UUID sourceBypassId,
-        BypassOrigin bypassOrigin
-    ) {}
+        BypassOrigin bypassOrigin,
+        CertificateProgress certificateProgress
+    ) {
+        public RequirementStep(UUID id, Requirement requirement, Kind kind, State state, String reason,
+            UUID fulfilledEvidenceId, List<ModuleOption> options, CertificateReference certificate,
+            boolean learningLocked, boolean assessmentLocked, UUID sourceBypassId, BypassOrigin bypassOrigin) {
+            this(id, requirement, kind, state, reason, fulfilledEvidenceId, options, certificate, learningLocked,
+                assessmentLocked, sourceBypassId, bypassOrigin, null);
+        }
+    }
 
     public record View(
         UUID requestId,
@@ -168,6 +178,11 @@ public final class RequirementPathwayView {
         if (progress.size() > 100000) {
             throw new Failure(503, "PATHWAY_PROGRESS_QUERY_LIMIT");
         }
+        var certificateProgress = new HashMap<UUID, CertificateProgress>();
+        if (row.getCurrentRevision() != null && plan.steps().stream().anyMatch(step -> step.certificate() != null)) {
+            rules.certificateProgress(organizationId, learnerId, row.getRequestId(), row.getCurrentRevision())
+                .forEach(item -> certificateProgress.put(item.getStepId(), new CertificateProgress(item.getSubmissionId(), item.getStatus())));
+        }
         var byOption = new HashMap<String, RequirementPathwayJpaRepository.Progress>();
         progress.forEach(item -> byOption.put(item.getStepId() + "\n" + item.getModuleId() + "\n" + item.getModuleRevision(),
             item));
@@ -191,7 +206,7 @@ public final class RequirementPathwayView {
                 gap.getLevelName())));
         }
         for (var step : plan.steps()) {
-            visible.add(stepView(row, plan, step, acceptedIds, byOption, origins));
+            visible.add(stepView(row, plan, step, acceptedIds, byOption, origins, certificateProgress));
         }
         return new View(row.getRequestId(), row.getSelectionId(), row.getSelectionRevision(), binding.roleId(), binding.roleName(),
             binding.levelId(), binding.levelName(),
@@ -208,7 +223,8 @@ public final class RequirementPathwayView {
         Step step,
         Set<UUID> acceptedIds,
         Map<String, RequirementPathwayJpaRepository.Progress> byOption,
-        Map<UUID, BypassOrigin> origins
+        Map<UUID, BypassOrigin> origins,
+        Map<UUID, CertificateProgress> certificateProgress
     ) {
         boolean accepted = acceptedIds.contains(step.id());
         var options = new ArrayList<ModuleOption>();
@@ -225,10 +241,14 @@ public final class RequirementPathwayView {
         }
         boolean gated = !plan.unmetPrerequisites(step.id()).isEmpty();
         var state = started && step.state() == State.NEEDS_SUPPLEMENTATION ? State.IN_PROGRESS : step.state();
+        var certificate = accepted ? certificateProgress.get(step.id()) : null;
+        if (state == State.NEEDS_SUPPLEMENTATION && certificate != null && "APPROVED".equals(certificate.status())) {
+            state = State.IN_PROGRESS;
+        }
         boolean readOnly = row.getArchivedAt() != null;
         return new RequirementStep(step.id(), step.requirement(), step.kind(), state, step.reason(), step.fulfilledEvidenceId(),
             List.copyOf(options),
             accepted ? step.certificate() : null, readOnly || !accepted || (gated && !started), readOnly || !accepted
-                || gated, step.sourceBypassId(), origins.get(step.sourceBypassId()));
+                || gated, step.sourceBypassId(), origins.get(step.sourceBypassId()), certificate);
     }
 }

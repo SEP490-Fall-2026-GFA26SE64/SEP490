@@ -485,11 +485,27 @@ public final class RequirementPathwayAdmissionService {
         if (!Objects.equals(row.getFlowVersion(), frozen.flowVersion()) || !row.getSelectionId().equals(frozen.selectionId())
                 || row.getSelectionRevision() != frozen.selectionRevision()
                 || !row.getPlanningInputHash().equals(frozen.planningHash())
-                || !frozen.planningHash().equals(RoleBaselineFlow.hash(revisions.encode(Arrays.asList(
-            frozen.selectionId(), frozen.selectionRevision(), frozen.input()))))) {
+                || !validPlanningHash(frozen, readTree(row.getFrozenInput()))) {
             throw new Failure(503, "REQUIREMENT_SNAPSHOT_INTEGRITY_FAILURE");
         }
         return frozen;
+    }
+
+    private boolean validPlanningHash(Frozen frozen, JsonNode stored) {
+        var values = Arrays.asList(frozen.selectionId(), frozen.selectionRevision(), frozen.input());
+        if (frozen.planningHash().equals(RoleBaselineFlow.hash(revisions.encode(values)))) {
+            return true;
+        }
+        // Older snapshots predate Baseline.groupIds. Verify their original typed shape without
+        // inventing group IDs, rewriting retained hashes, or ignoring a present/changed field.
+        var baseline = frozen.input().baseline();
+        var original = stored.path("input").path("baseline");
+        if (baseline == null || !baseline.groupIds().isEmpty() || !original.isObject() || original.has("groupIds")) {
+            return false;
+        }
+        JsonNode compatible = json.valueToTree(values);
+        ((com.fasterxml.jackson.databind.node.ObjectNode) compatible.get(2).get("baseline")).remove("groupIds");
+        return frozen.planningHash().equals(RoleBaselineFlow.hash(revisions.encode(compatible)));
     }
 
     private <T> T read(String value, Class<T> type) {

@@ -253,7 +253,8 @@ public final class RequirementPathwayAccess {
         }
         var row = rows.getFirst();
         var plan = revisions.read(row);
-        var step = plan.steps().stream().filter(item -> item.id().equals(stepId) && item.requirement().provision() == Provision.MODULE_ONLY)
+        var step = plan.steps().stream().filter(item -> item.id().equals(stepId)
+                && (item.requirement().provision() == Provision.MODULE_ONLY || item.requirement().provision() == Provision.CERTIFICATE_ONLY))
             .findFirst().orElseThrow(() -> new Failure(404, "REQUIREMENT_NOT_FOUND"));
         requireAccepted(row, step);
         requireDependencies(actor, plan, step);

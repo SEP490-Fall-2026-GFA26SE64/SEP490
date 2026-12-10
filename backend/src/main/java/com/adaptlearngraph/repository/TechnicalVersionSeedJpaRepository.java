@@ -1,7 +1,6 @@
 package com.adaptlearngraph.repository;
 
 import com.adaptlearngraph.entities.ItemVersionEntity;
-import com.adaptlearngraph.repository.TechnicalVersionSeedJpaRepository;
 import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
@@ -23,7 +22,7 @@ public interface TechnicalVersionSeedJpaRepository extends Repository<ItemVersio
     boolean bankOwnedBy(@Param("bank") UUID bankId, @Param("org") UUID organizationId);
 
     @Query("""
-            select new TechnicalVersionSeedJpaRepository$ItemPin(v.itemVersionId, v.contentHash)
+            select new com.adaptlearngraph.repository.TechnicalVersionSeedJpaRepository$ItemPin(v.itemVersionId, v.contentHash)
             from ItemVersionEntity v where v.questionBankId = :bank
             """)
     List<ItemPin> itemPins(@Param("bank") UUID bankId);
