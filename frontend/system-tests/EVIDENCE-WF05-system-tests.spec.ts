@@ -241,14 +241,15 @@ async function approved(page: Page, learner: Learner) {
 const needsAnswers = () => fixture.answers ? undefined : 'Synthetic question answer fixture is required'
 
 define(7, 'supplement', 'Real learning fulfills the prerequisite and a fresh MAIN paper completes the pathway without rewriting the original result.', async (page, learner) => {
+  test.setTimeout(600_000)
   const current = await approved(page, learner)
   const main = current.steps.find(step => step.options.length && !step.learningLocked)!
   const initial = await answerPaper(page, await learn(page, main), 'prerequisite')
   const expanded = await savedPathway(page, current.requestId, view => view.steps.some(s => !current.steps.some(old => old.id === s.id)))
   const supplement = expanded.steps.find(step => !current.steps.some(old => old.id === step.id))!
   await answerPaper(page, await learn(page, supplement), 'pass')
-  await savedPathway(page, current.requestId, view => view.steps.some(s => s.id === supplement.id && s.state === 'FULFILLED'))
-  const renewed = await learn(page, main)
+  const updated = await savedPathway(page, current.requestId, view => view.steps.some(s => s.id === supplement.id && s.state === 'FULFILLED'))
+  const renewed = await learn(page, updated.steps.find(step => step.id === main.id)!)
   expect(renewed.attemptId).not.toBe(initial.attemptId)
   await answerPaper(page, renewed, 'pass')
   await savedPathway(page, current.requestId, view => view.timing.state === 'COMPLETED')

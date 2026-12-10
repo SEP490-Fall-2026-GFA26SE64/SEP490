@@ -125,7 +125,7 @@ function resolveLevelDuration(
 const DEFAULT_ROLE_LEVELS = ['Senior', 'Middle', 'Junior']
 
 export function ExpertAssignedRolesPage() {
-  const { t } = useTranslation()
+  const { t, language } = useTranslation()
   const { toast } = useToast()
 
   // Company state
@@ -196,23 +196,27 @@ export function ExpertAssignedRolesPage() {
       if (Array.isArray(deptList)) setDepartments(deptList)
 
       if (skillsList && skillsList.length > 0) {
-        const mapped: MicroSkillModel[] = skillsList.map(
-          (s): MicroSkillModel => ({
-            id: s.id,
-            code: s.code,
-            name: s.name,
-            description: s.description || '',
-            status: (s.status as MicroSkillModel['status']) || 'ACTIVE',
-            createdAt: s.createdAt,
-            updatedAt: s.updatedAt,
-          }),
-        )
+        const mapped: MicroSkillModel[] = skillsList
+          .filter((s) => (s.status || '').toUpperCase() !== 'DRAFT' && (s.description || '').trim() !== '--')
+          .map(
+            (s): MicroSkillModel => ({
+              id: s.id,
+              code: s.code,
+              name: s.name,
+              description: s.description || '',
+              status: (s.status as MicroSkillModel['status']) || 'ACTIVE',
+              createdAt: s.createdAt,
+              updatedAt: s.updatedAt,
+            }),
+          )
 
         setRealMicroSkills(mapped)
       }
 
       if (compsList && compsList.length > 0) {
-        setRealCompetencies(compsList)
+        setRealCompetencies(
+          compsList.filter((c) => (c.status || '').toUpperCase() !== 'DRAFT' && (c.description || '').trim() !== '--'),
+        )
       }
     } catch {
       // API error: realMicroSkills remains empty
@@ -1869,8 +1873,9 @@ export function ExpertAssignedRolesPage() {
     <WorkspaceLayout>
       <div className="space-y-6 pb-16">
         <PageHeader
-          title="Assigned Roles"
-          description="Review assigned job roles, configure level-isolated competencies, and select explicit knowledge requirements."
+          icon={<Briefcase size={22} aria-hidden="true" />}
+          title={language === 'vi' ? 'Vai trò được giao' : 'Assigned Roles'}
+          description={language === 'vi' ? 'Xem các vai trò được giao, cấu hình năng lực theo cấp độ và chọn yêu cầu kiến thức.' : 'Review your assigned roles, configure competencies by level, and select knowledge requirements.'}
         />
 
         {/* Aggregate KPI StatCards */}
@@ -1887,10 +1892,10 @@ export function ExpertAssignedRolesPage() {
 
           <StatCard
             variant="gradient"
-            icon={<Clock className="h-4 w-4 text-sky-500" />}
+            icon={<Clock className="h-4 w-4 text-warning" />}
             title="Submitted Roles"
             value={submittedCount.toString()}
-            valueClassName="text-sky-600 dark:text-sky-400"
+            valueClassName="text-foreground"
             description="Submitted to L&D for confirmation"
           />
 

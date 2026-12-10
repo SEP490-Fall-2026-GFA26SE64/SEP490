@@ -101,5 +101,20 @@ export const parseEmployeeDevelopment = (v: unknown): EmployeeDevelopmentDetail 
 }
 
 export const readDevelopmentReport = (signal?: AbortSignal) => request('ld/development/employees', parseDevelopmentReport, { signal })
+function parseTeamCompetency(value: unknown) {
+  const c = object(value)
+  return { employees: count(c.employees), withoutTargetData: count(c.withoutTargetData), fulfilled: count(c.fulfilled), requirements: count(c.requirements),
+    skills: list(c.skills, raw => {
+      const s = object(raw), levels = object(s.levels)
+      return { id: text(s.id), name: text(s.name), holders: count(s.holders), missing: count(s.missing),
+        levels: LEVELS.map(level => Object.hasOwn(levels, level) ? count(levels[level]) : 0) }
+    }) }
+}
+export const readTeamCompetency = (department: string, jobPosition: string, signal?: AbortSignal) => {
+  const params = new URLSearchParams()
+  if (department) params.set('department', department)
+  if (jobPosition) params.set('jobPosition', jobPosition)
+  return request('ld/development/competency' + (params.size ? '?' + params : ''), parseTeamCompetency, { signal })
+}
 export const readEmployeeDevelopment = (accountId: string, signal?: AbortSignal) =>
   request('ld/development/employees/' + encodeURIComponent(accountId), parseEmployeeDevelopment, { signal })

@@ -1,0 +1,12 @@
+case_id,batch,playwright,duration_ms,report_status,observation
+TC-WF05-ST03,first,passed,56743,Passed,Changed the selected level and verified the new selection and unchanged official evidence after reload.
+TC-WF05-ST04,first,passed,64074,Passed,UI blocked selection and API returned distinct 409 codes for an active assessment and a pending pathway.
+TC-WF05-ST05,first,passed,85197,Passed,Expert saved and validated module choices and the learner saw the approved revision after reload.
+TC-WF05-ST06,recovery,skipped,3,Blocked,No genuine retryable or retry-exhausted request for the test learner. All 141 generation requests in the isolated database were SUCCEEDED at inspection.
+TC-WF05-ST07,learning-final,passed,254771,Passed,Completed the supplement and passed a different MAIN paper; the pathway completed and original results remained intact.
+TC-WF05-ST08,learning-final,passed,200985,Passed,Prerequisite veto preserved earlier official evidence; module alternatives retained separate completion and shared attempt limits.
+TC-WF05-ST09,retest,passed,172261,Passed,Activated Skill settings and earned separate official evidence through assessment and certificate approval.
+TC-WF05-ST10,retest,failed,142044,Blocked,Fixture assertion failed before certificate rejection or replacement: MS-CORE02 Foundation had three ordinary and no mandatory mapped questions.
+TC-WF05-ST11,recovery,failed,220268,Blocked,Submitted 60 saved answers; expected local AI SUCCEEDED but observed FAILED. No project-owned model service available. Recommendations not verified.
+TC-WF05-ST12,retest,passed,62681,Passed,Reused the real ST11 failure; verified stale draft fencing and deactivate/restore authorization and accepted retry with unchanged scores. Not evidence of successful inference.
+TC-WF05-E2E01,end-to-end,passed,505625,Passed,Completed the real pathway through Baseline resume and expert approval and learning and certificate review; verified distinct evidence and unchanged earlier papers.

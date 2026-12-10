@@ -28,6 +28,7 @@ export function PageHeader({
   if (forceShowTitle && !hideTitle) {
     return (
       <div
+        data-page-header=""
         className={cn(
           'flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-xl border border-border bg-card px-5 py-4 shadow-2xs',
           className

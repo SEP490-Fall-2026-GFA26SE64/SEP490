@@ -1,0 +1,708 @@
+{
+  "engine": "PostgreSQL",
+  "scale": "1k",
+  "table": "rq2_competency",
+  "count": 100,
+  "rows": [
+    {
+      "id": "RQ2-1K-COMP-0",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-0",
+      "name": "Benchmark Competency 0",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-1",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-1",
+      "name": "Benchmark Competency 1",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-2",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-2",
+      "name": "Benchmark Competency 2",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-3",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-3",
+      "name": "Benchmark Competency 3",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-4",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-4",
+      "name": "Benchmark Competency 4",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-5",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-5",
+      "name": "Benchmark Competency 5",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-6",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-6",
+      "name": "Benchmark Competency 6",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-7",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-7",
+      "name": "Benchmark Competency 7",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-8",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-8",
+      "name": "Benchmark Competency 8",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-9",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-9",
+      "name": "Benchmark Competency 9",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-10",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-10",
+      "name": "Benchmark Competency 10",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-11",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-11",
+      "name": "Benchmark Competency 11",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-12",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-12",
+      "name": "Benchmark Competency 12",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-13",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-13",
+      "name": "Benchmark Competency 13",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-14",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-14",
+      "name": "Benchmark Competency 14",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-15",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-15",
+      "name": "Benchmark Competency 15",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-16",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-16",
+      "name": "Benchmark Competency 16",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-17",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-17",
+      "name": "Benchmark Competency 17",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-18",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-18",
+      "name": "Benchmark Competency 18",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-19",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-19",
+      "name": "Benchmark Competency 19",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-20",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-20",
+      "name": "Benchmark Competency 20",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-21",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-21",
+      "name": "Benchmark Competency 21",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-22",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-22",
+      "name": "Benchmark Competency 22",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-23",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-23",
+      "name": "Benchmark Competency 23",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-24",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-24",
+      "name": "Benchmark Competency 24",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-25",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-25",
+      "name": "Benchmark Competency 25",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-26",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-26",
+      "name": "Benchmark Competency 26",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-27",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-27",
+      "name": "Benchmark Competency 27",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-28",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-28",
+      "name": "Benchmark Competency 28",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-29",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-29",
+      "name": "Benchmark Competency 29",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-30",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-30",
+      "name": "Benchmark Competency 30",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-31",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-31",
+      "name": "Benchmark Competency 31",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-32",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-32",
+      "name": "Benchmark Competency 32",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-33",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-33",
+      "name": "Benchmark Competency 33",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-34",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-34",
+      "name": "Benchmark Competency 34",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-35",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-35",
+      "name": "Benchmark Competency 35",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-36",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-36",
+      "name": "Benchmark Competency 36",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-37",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-37",
+      "name": "Benchmark Competency 37",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-38",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-38",
+      "name": "Benchmark Competency 38",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-39",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-39",
+      "name": "Benchmark Competency 39",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-40",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-40",
+      "name": "Benchmark Competency 40",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-41",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-41",
+      "name": "Benchmark Competency 41",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-42",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-42",
+      "name": "Benchmark Competency 42",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-43",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-43",
+      "name": "Benchmark Competency 43",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-44",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-44",
+      "name": "Benchmark Competency 44",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-45",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-45",
+      "name": "Benchmark Competency 45",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-46",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-46",
+      "name": "Benchmark Competency 46",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-47",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-47",
+      "name": "Benchmark Competency 47",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-48",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-48",
+      "name": "Benchmark Competency 48",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-49",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-49",
+      "name": "Benchmark Competency 49",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-50",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-50",
+      "name": "Benchmark Competency 50",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-51",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-51",
+      "name": "Benchmark Competency 51",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-52",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-52",
+      "name": "Benchmark Competency 52",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-53",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-53",
+      "name": "Benchmark Competency 53",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-54",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-54",
+      "name": "Benchmark Competency 54",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-55",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-55",
+      "name": "Benchmark Competency 55",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-56",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-56",
+      "name": "Benchmark Competency 56",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-57",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-57",
+      "name": "Benchmark Competency 57",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-58",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-58",
+      "name": "Benchmark Competency 58",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-59",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-59",
+      "name": "Benchmark Competency 59",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-60",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-60",
+      "name": "Benchmark Competency 60",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-61",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-61",
+      "name": "Benchmark Competency 61",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-62",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-62",
+      "name": "Benchmark Competency 62",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-63",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-63",
+      "name": "Benchmark Competency 63",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-64",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-64",
+      "name": "Benchmark Competency 64",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-65",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-65",
+      "name": "Benchmark Competency 65",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-66",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-66",
+      "name": "Benchmark Competency 66",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-67",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-67",
+      "name": "Benchmark Competency 67",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-68",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-68",
+      "name": "Benchmark Competency 68",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-69",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-69",
+      "name": "Benchmark Competency 69",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-70",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-70",
+      "name": "Benchmark Competency 70",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-71",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-71",
+      "name": "Benchmark Competency 71",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-72",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-72",
+      "name": "Benchmark Competency 72",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-73",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-73",
+      "name": "Benchmark Competency 73",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-74",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-74",
+      "name": "Benchmark Competency 74",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-75",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-75",
+      "name": "Benchmark Competency 75",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-76",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-76",
+      "name": "Benchmark Competency 76",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-77",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-77",
+      "name": "Benchmark Competency 77",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-78",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-78",
+      "name": "Benchmark Competency 78",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-79",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-79",
+      "name": "Benchmark Competency 79",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-80",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-80",
+      "name": "Benchmark Competency 80",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-81",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-81",
+      "name": "Benchmark Competency 81",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-82",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-82",
+      "name": "Benchmark Competency 82",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-83",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-83",
+      "name": "Benchmark Competency 83",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-84",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-84",
+      "name": "Benchmark Competency 84",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-85",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-85",
+      "name": "Benchmark Competency 85",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-86",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-86",
+      "name": "Benchmark Competency 86",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-87",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-87",
+      "name": "Benchmark Competency 87",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-88",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-88",
+      "name": "Benchmark Competency 88",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-89",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-89",
+      "name": "Benchmark Competency 89",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-90",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-90",
+      "name": "Benchmark Competency 90",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-91",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-91",
+      "name": "Benchmark Competency 91",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-92",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-92",
+      "name": "Benchmark Competency 92",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-93",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-93",
+      "name": "Benchmark Competency 93",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-94",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-94",
+      "name": "Benchmark Competency 94",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-95",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-95",
+      "name": "Benchmark Competency 95",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-96",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-96",
+      "name": "Benchmark Competency 96",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-97",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-97",
+      "name": "Benchmark Competency 97",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-98",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-98",
+      "name": "Benchmark Competency 98",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-COMP-99",
+      "dataset": "1k",
+      "code": "RQ2-1K-COMP-99",
+      "name": "Benchmark Competency 99",
+      "status": "ACTIVE"
+    }
+  ]
+}
