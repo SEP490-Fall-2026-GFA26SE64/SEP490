@@ -153,11 +153,21 @@ public interface RuleAssessmentAttemptJpaRepository extends Repository<RuleAsses
     @Modifying(flushAutomatically=true,clearAutomatically=true) @Transactional(TransactionManagers.JPA)
     @Query(value="""
             UPDATE platform.rule_assessment_attempt SET revision=revision+1,finalization_failures=finalization_failures+1,
-                next_finalization_at=clock_timestamp()+interval '30 seconds',finalization_error_code='FINALIZATION_RETRY_REQUIRED'
+                next_finalization_at=clock_timestamp()+interval '30 seconds',finalization_error_code=:code
             WHERE organization_id=:org AND learner_id=:learner AND id=:id AND state='IN_PROGRESS'
                 AND deadline_at<=clock_timestamp()
             """,nativeQuery=true)
-    int deferFinalization(@Param("org") UUID org,@Param("learner") UUID learner,@Param("id") UUID id);
+    int deferFinalization(@Param("org") UUID org,@Param("learner") UUID learner,@Param("id") UUID id,@Param("code") String code);
+
+    /** A stored paper that cannot be scored never heals by retrying: park it out of the deadline queue with its failure code. */
+    @Modifying(flushAutomatically=true,clearAutomatically=true) @Transactional(TransactionManagers.JPA)
+    @Query(value="""
+            UPDATE platform.rule_assessment_attempt SET revision=revision+1,finalization_failures=finalization_failures+1,
+                next_finalization_at='infinity',finalization_error_code=:code
+            WHERE organization_id=:org AND learner_id=:learner AND id=:id AND state='IN_PROGRESS'
+                AND deadline_at<=clock_timestamp()
+            """,nativeQuery=true)
+    int parkFinalization(@Param("org") UUID org,@Param("learner") UUID learner,@Param("id") UUID id,@Param("code") String code);
 
     @Query(value="""
             SELECT r.group_id AS groupId,r.correct_count AS correctCount,r.total_count AS totalCount,

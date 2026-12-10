@@ -1,0 +1,9 @@
+# docker logs alg-report5-an-api-1, NFR round 2 run 1 (learner chi.truong, fixed build), ERROR/WARN lines with the following 6 lines; deadlock detected count: 0
+2026-12-06T17:56:34.866Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-15] o.h.engine.jdbc.spi.SqlExceptionHelper   : HikariPool-1 - Connection is not available, request timed out after 5563ms (total=10, active=10, idle=0, waiting=11)
+2026-12-06T17:56:35.902Z ERROR 1 --- [adapt-learn-graph] [io-8080-exec-15] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.transaction.CannotCreateTransactionException: Could not open JPA EntityManager for transaction] with root cause
+
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 5563ms (total=10, active=10, idle=0, waiting=11)
+	at com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:714) ~[HikariCP-6.3.3.jar!/:na]
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:184) ~[HikariCP-6.3.3.jar!/:na]
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:142) ~[HikariCP-6.3.3.jar!/:na]
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:127) ~[HikariCP-6.3.3.jar!/:na]

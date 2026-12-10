@@ -89,6 +89,28 @@ class RuleAssessmentAttemptPersistenceTest {
         assertThat(ScopedAssessmentPolicyPersistenceTest.sql.queryForObject("SELECT count(*) FROM platform.rule_assessment_group_result WHERE attempt_id=?",Integer.class,a.attemptId())).isEqualTo(1);
         assertThat(ScopedAssessmentPolicyPersistenceTest.sql.queryForObject("SELECT count(*) FROM platform.skill_knowledge_evidence WHERE organization_id=? AND learner_id=?",Integer.class,f.org,f.actor)).isZero();
     }
+    @Test void deadlineWorkerParksAnUnscorablePaperInsteadOfRetryingForever() throws InterruptedException {
+        var sql=ScopedAssessmentPolicyPersistenceTest.sql;
+        var active=f.service.read(Purpose.BASELINE,f.baseline.key(),0,20);
+        var draft=f.service.create(Purpose.BASELINE,f.baseline.key(),new ScopedAssessmentPolicyService.Create(UUID.randomUUID(),active.activationRevision()));
+        var saved=f.service.save(Purpose.BASELINE,f.baseline.key(),new ScopedAssessmentPolicyService.Save(UUID.randomUUID(),draft.draft().id(),draft.draft().revision(),f.baseline.catalogHash(),
+            new Policy(null,0,3,f.config(Purpose.BASELINE).groups(),new BaselineTiming(1))));f.publish(f.baseline,saved);
+        var a=service.start(command,UUID.randomUUID());
+        // History is append-only; bypass its guard triggers only to simulate a stored paper damaged outside the application.
+        sql.execute((org.springframework.jdbc.core.ConnectionCallback<Void>)connection->{
+            try(var off=connection.createStatement()){off.execute("SET session_replication_role = replica");}
+            try(var damage=connection.prepareStatement("UPDATE platform.rule_assessment_item SET frozen_item='{}'::jsonb WHERE attempt_id=?")){
+                damage.setObject(1,a.attemptId());assertThat(damage.executeUpdate()).isPositive();}
+            finally{try(var on=connection.createStatement()){on.execute("SET session_replication_role = origin");}}
+            return null;});
+        Thread.sleep(2200);service.expireDue();service.expireDue();
+        var row=sql.queryForMap("SELECT state,finalization_failures,finalization_error_code,next_finalization_at='infinity'::timestamptz AS parked FROM platform.rule_assessment_attempt WHERE id=?",a.attemptId());
+        assertThat(row.get("state")).isEqualTo("IN_PROGRESS");
+        assertThat(row.get("finalization_error_code")).isEqualTo("ASSESSMENT_INTEGRITY_FAILURE");
+        assertThat(row.get("parked")).isEqualTo(true);
+        assertThat(row.get("finalization_failures")).isEqualTo(1);
+        assertThat(sql.queryForObject("SELECT count(*) FROM platform.outbox_event WHERE event_type='RULE_ASSESSMENT_FINALIZED' AND aggregate_id=?",Integer.class,a.attemptId())).isZero();
+    }
     @Test void bankBecomingEmptyAfterActivationBlocksWithoutCreatingAPartialAttempt() {
         var sql=ScopedAssessmentPolicyPersistenceTest.sql;
         sql.update("INSERT INTO platform.question_bank_identity(question_id,question_bank_id,code,retired) SELECT i.item_id,i.question_bank_id,upper(i.item_id::text),true FROM platform.item_version i JOIN platform.question_bank_scope s ON s.question_bank_id=i.question_bank_id WHERE s.organization_id=?",f.org);

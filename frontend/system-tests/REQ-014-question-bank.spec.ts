@@ -3,6 +3,8 @@ import { expect, test, type Browser, type BrowserContext, type Page, type APIReq
 import * as XLSX from 'xlsx'
 import type { BankSession, BankView } from '../src/shared/api/questionBankApi'
 import { waitForWorkspaceEntry } from './subscriptionHelpers'
+import { questionTemplateFile, type TemplateQuestion } from './support/questionTemplate'
+import { QUESTION_HEADERS_EN } from '../src/shared/components/question-bank/questionImportWorkbook'
 const root = '/api/v1/question-bank'
 const contexts: BrowserContext[] = []
 const password = 'question-bank-test-password' // isolated synthetic fixture, never a development account
@@ -161,28 +163,23 @@ test('real question authoring, review, version history, retirement and isolated 
 })
 async function actStatus(page: Page, code: string, action: string) { const q = await question(page, code); return (await command(page.request, '/commands', { id: q.id, expectedRevision: q.revision, action })).status() }
 
-const flat = (_code: string, prompt: string) => ({ prompt, optionA: 'One', optionB: 'Two', optionC: 'Three', optionD: 'Four', correctAnswer: 'A', skillId: 'QB-TEST-SQL', difficulty: 'EASY', explanation: 'One is correct.' })
+const templateQuestion = (prompt: string): TemplateQuestion => ({ prompt, options: ['One', 'Two', 'Three', 'Four'], correct: 'A', skillCode: 'QB-TEST-SQL', explanation: 'One is correct.' })
 async function upload(page: Page, file: { name: string; mimeType: string; buffer: Buffer }) {
   const received = page.waitForResponse(r => r.url().endsWith('/imports/preview') && r.request().method() === 'POST', { timeout: 30000 })
   await page.getByRole('dialog').getByLabel('Select file', { exact: true }).setInputFiles(file)
   expect((await received).status()).toBe(200)
 }
-test('Excel and JSON import generates codes, warns about duplicate content and only creates new drafts', async ({ browser, baseURL }) => {
+test('Excel template import generates codes, warns about duplicate content and only creates new drafts', async ({ browser, baseURL }) => {
   test.setTimeout(240000)
   const expert = await login(browser, baseURL!, 'expert')
   const prompt = 'Generated import ' + randomUUID()
   await expert.page.getByRole('button', { name: 'Import', exact: true }).click()
   const dialog = expert.page.getByRole('dialog')
-  for (const [name, extension] of [['JSON template', 'json'], ['Excel template', 'xlsx']]) {
-    const downloaded = expert.page.waitForEvent('download')
-    await dialog.getByRole('button', { name, exact: true }).click()
-    const download = await downloaded; const file = (await download.path())!
-    const { readFile } = await import('node:fs/promises'); const bytes = await readFile(file)
-    if (extension === 'json') expect(JSON.parse(bytes.toString())[0]).not.toHaveProperty('code')
-    else { const workbook = XLSX.read(bytes); expect(XLSX.utils.sheet_to_json(workbook.Sheets.Questions, { header: 1 })[0]).not.toContain('code') }
-  }
-  const workbook = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet([flat('', prompt)]), 'Questions')
-  await upload(expert.page, { name: 'questions.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', buffer: XLSX.write(workbook, { type: 'buffer', bookType: 'xlsx' }) })
+  const downloaded = expert.page.waitForEvent('download')
+  await dialog.getByRole('button', { name: 'Excel template', exact: true }).click()
+  const { readFile } = await import('node:fs/promises'); const template = XLSX.read(await readFile((await (await downloaded).path())!))
+  expect(XLSX.utils.sheet_to_json(template.Sheets.Questions, { header: 1 })[0]).toEqual(QUESTION_HEADERS_EN)
+  await upload(expert.page, questionTemplateFile([templateQuestion(prompt)]))
   const code = (await dialog.locator('.font-semibold').first().textContent())!
   expect(code).toMatch(/^Q-[A-F0-9-]{36}$/)
   await expert.page.screenshot({ path: '/tmp/qb-auto-import.png', fullPage: true })
@@ -191,7 +188,7 @@ test('Excel and JSON import generates codes, warns about duplicate content and o
   await expect(dialog).toHaveCount(0)
   expect((await question(expert.page, code)).versions).toHaveLength(1)
   await expert.page.getByRole('button', { name: 'Import', exact: true }).click()
-  await upload(expert.page, { name: 'duplicate.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify([flat('', prompt)])) })
+  await upload(expert.page, questionTemplateFile([templateQuestion(prompt)], 'duplicate.xlsx'))
   await expect(dialog.getByText(/matching content exists/)).toBeVisible()
   await expect(dialog.getByRole('button', { name: 'Confirm import' })).toBeDisabled()
   await dialog.getByRole('checkbox', { name: 'I reviewed and accept the warnings.' }).check()

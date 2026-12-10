@@ -47,6 +47,8 @@ class LearningContentServiceTest {
         when(modules.actor()).thenAnswer(c -> actor);
         when(content.assignedRevision("org","learner","module",2)).thenReturn(true);
         when(modules.transaction(any())).thenAnswer(c -> c.<Supplier<?>>getArgument(0).get());
+        when(modules.learnerTransaction(any(),any())).thenAnswer(c2->c2.<Supplier<?>>getArgument(1).get());
+        when(modules.share(any(),any())).thenAnswer(c2->modules.lock(c2.getArgument(0),c2.getArgument(1)));
         var meta = new Metadata("module", "1", "ACTIVE", "APPROVED", "reviewer", "time");
         var payload =
                 new ModuleAuthoring.Package(meta, "Module", "LESSON_AND_PRACTICE", "module-content:c", LearningContent.MANIFEST_TYPE, "1", 3, List.of(new Teaching(meta, "skill", "Skill", "PRIMARY", "LOW")), new Content(

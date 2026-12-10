@@ -8,7 +8,7 @@
 `NFR-P03` — Performance khi học đồng thời: một learner lưu tiến độ bài học, trả lời và nộp bài kiểm tra cùng lúc; đo thời gian phản hồi, không được có lỗi 5xx, bản ghi trùng hoặc mất dữ liệu.
 Được tính trong nhóm system test (6 × 2 + **1** = 13).
 
-**Tổng:** 1 TC — ✅ Passed 0 · ❌ Failed 1 · ⏳ Pending 0
+**Tổng:** 1 TC — ✅ Passed 1 · ❌ Failed 0 · ⏳ Pending 0 (kết quả mới nhất: Round 3; Round 1 và 2 Failed, giữ làm lịch sử)
 
 ## 1. Danh sách test case
 
@@ -58,9 +58,41 @@ Mỗi lần chạy cần một learner chưa có attempt đang chờ cooldown l�
 **Round 1: ❌ Failed — `DEF-WF03-01`.** Tính toàn vẹn dữ liệu đạt (không trùng, không mất, đúng một attempt `FINALIZED`), nhưng khi lưu tiến độ học và trả lời bài kiểm tra **cùng lúc** (P3), API trả về HTTP 500 / 503 `DEPENDENCY_UNAVAILABLE`. Mỗi workload chạy riêng (P1, P2) không có lỗi nào.
 
 - **Hiện tượng:** PostgreSQL báo `deadlock detected` (SQLState `40P01`); Spring chuyển thành `CannotAcquireLockException`.
-- **Nguyên nhân (phân tích từ log và code):** khoá theo thứ tự ngược nhau giữa hai luồng của cùng một learner. `WorkspaceAuthenticationService.require` → `JpaWorkspaceIdentityStore.lock` chạy `SELECT account_id FROM platform.account WHERE account_id = ? FOR UPDATE` bên trong transaction nghiệp vụ. Luồng lưu tiến độ (`LearningContentService.progress` qua `JpaModuleAuthoringAdapter.transaction`) lấy advisory lock `pg_advisory_xact_lock(...)` rồi mới khoá dòng account; luồng trả lời bài kiểm tra khoá dòng account trước rồi chờ advisory lock → vòng chờ.
+- **Nguyên nhân (phân tích lại từ log và code, 2026-12-07):** đảo thứ tự khoá giữa các transaction của cùng một learner.
+  - Advisory lock trong vòng chờ là `AB-ATTEMPT-ACTOR-V1` của learner. Đã xác nhận bằng `hashtextextended(...)` trên DB của stack: khớp đúng khoá `[567595334,112213158]` trong log.
+  - Luồng trả lời (`POST /employee/baseline-attempts/{id}/answers` → `AdaptiveAttemptAnswerService.answer` → `AdaptiveAttemptJpa.scoped`) lấy advisory lock đó **trước**. Sau đó nó mới khoá dòng `platform.account` (`SELECT … FOR UPDATE`), khi xác thực lại `requireEmployee()` bên trong transaction.
+  - Các transaction khác của cùng learner (xác thực workspace, luồng lưu tiến độ qua `JpaModuleAuthoringAdapter.transaction`) khoá dòng account **trước**. Vì vậy chúng tạo vòng chờ với luồng trả lời.
+  - Log không có stack trace, nên chưa xác định được chính xác transaction nào ở phía bên kia vòng chờ.
 - **Bằng chứng:** [nfr01-api-deadlock-log-final-run.txt](../../../../../documents/testing/report_5/evidence/TC-WF03-04/nfr01-api-deadlock-log-final-run.txt) (lần chạy cuối), [nfr01-api-deadlock-log.txt](../../../../../documents/testing/report_5/evidence/TC-WF03-04/nfr01-api-deadlock-log.txt) (các lần chạy trước); [lần chạy 1](./TC-WF03-NFR01-concurrent-learning-run1.md) cũng Failed.
-- **Hướng sửa đề xuất (chưa thực hiện, ngoài phạm vi test):** thống nhất thứ tự khoá (khoá account trước advisory lock ở mọi luồng, hoặc bỏ `FOR UPDATE` account khỏi transaction nghiệp vụ), hoặc retry có giới hạn khi gặp `40P01`. Không sửa business code chỉ để test pass.
+- **Sửa (2026-12-07):**
+  1. Mọi transaction của learner khoá dòng account **trước** mọi advisory lock: `PostgresAdvisoryLocks.lockAccount`, gọi đầu `AdaptiveAttemptJpa.scoped` và `CurrentRoleSelectionStore.transaction`. `JpaModuleAuthoringAdapter.transaction` vốn đã theo thứ tự này.
+  2. Thêm `DeadlockRetry`: transaction ngoài cùng tự chạy lại tối đa 3 lần (chờ ngẫu nhiên) khi bị PostgreSQL chọn làm nạn nhân deadlock (`40P01`).
+
+**Round 2 (2026-12-07, bản build đã sửa): ❌ Failed. `DEF-WF03-01` đã hết, nhưng có phát hiện mới.**
+
+| Lần chạy | Learner | Deadlock trong log API | 5xx ở P3 | Nguyên nhân 5xx | Toàn vẹn dữ liệu |
+| :--- | :--- | ---: | :--- | :--- | :--- |
+| [Run 1](./TC-WF03-NFR01-concurrent-learning-round2-run1.md) | `chi.truong` | 0 | 1/110 POST answer | HikariCP hết kết nối (10/10 bận, chờ > 5 s) | Đạt |
+| [Run 2](./TC-WF03-NFR01-concurrent-learning-round2-run2.md) | `duy.vo` | 0 | 1/60 PUT progress | HikariCP hết kết nối (10/10 bận, chờ > 5 s) | Đạt |
+
+- So với Round 1 (19 + 4 lỗi 5xx đều do deadlock), lỗi deadlock **không còn xuất hiện**.
+- Lỗi còn lại là phát hiện mới, ghi thành `DEF-WF03-02` (đã sửa, xem Round 3): khi một learner bắn khoảng 17 request đồng thời, các request xếp hàng chờ khoá dòng account của learner đó trong lúc **vẫn giữ kết nối DB**. Pool 10 kết nối (`application.yml`: `maximum-pool-size: 10`, `connection-timeout: 5000`) bị dùng hết, và request chờ quá 5 s thì nhận 5xx.
+- Bằng chứng: [nfr01-round2-run1-api-log.txt](../../evidence/TC-WF03-04/nfr01-round2-run1-api-log.txt), [nfr01-round2-run2-api-log.txt](../../evidence/TC-WF03-04/nfr01-round2-run2-api-log.txt).
+
+**Sửa `DEF-WF03-02` (2026-12-07, hướng B: thu hẹp khoá của học viên):**
+- Thêm `ModuleAuthoringPort.learnerTransaction(moduleId, work)`. Thứ tự khoá: account, rồi advisory lock theo học viên + module (`{org}:module-learning:{learner}:{module}`). Học viên **không còn lấy khoá `{org}:module-authoring` của cả tổ chức**.
+- Thêm `ModuleAuthoringPort.share(...)`: học viên đọc document module bằng `FOR SHARE` thay cho `FOR UPDATE`. Nhiều học viên đọc cùng lúc được; Expert ghi vào module đó (`FOR UPDATE`) vẫn phải chờ, nên các kiểm tra như `referenced()` vẫn an toàn.
+- Áp dụng cho `ModuleAuthoringService.learning/learningPreview`, `LearningContentService.view/progress/switchVersion/issue`, `SkillLearningService.start` và hàm kiểm tra quyền học trong `ModuleAuthoringConfiguration`. Các thao tác soạn, duyệt và phân công của Expert/Manager giữ nguyên khoá cả tổ chức.
+
+**Round 3 (2026-12-07, bản build hướng B): ✅ Passed.**
+
+| Lần chạy | Learner | Deadlock / hết kết nối trong log | 5xx | p95 PUT progress P1 / P3 (ms) | p95 POST answer P3 (ms) | Toàn vẹn dữ liệu |
+| :--- | :--- | :--- | ---: | :--- | ---: | :--- |
+| [Run 1](./TC-WF03-NFR01-concurrent-learning-round3-run1.md) | `bao.ho` | 0 / 0 | 0 | 8488 / 2668 (API vừa khởi động) | 2445 | Đạt |
+| [Run 2](./TC-WF03-NFR01-concurrent-learning-round3-run2.md) | `an.pham` | 0 / 0 | 0 | 2867 / 1953 | 2216 | Đạt |
+
+- So với Round 2 (p95 PUT progress P3 khoảng 12 000 ms, có lỗi hết kết nối), thời gian chờ giảm rõ và không còn 5xx.
+- Bằng chứng: [nfr01-round3-run1-api-log.txt](../../evidence/TC-WF03-04/nfr01-round3-run1-api-log.txt), [nfr01-round3-run2-api-log.txt](../../evidence/TC-WF03-04/nfr01-round3-run2-api-log.txt).
 
 ## 3. Chi tiết test case
 
@@ -75,6 +107,8 @@ Mỗi lần chạy cần một learner chưa có attempt đang chờ cooldown l�
 | Auto / Manual | Auto |
 | Test source | [EVIDENCE-WF03-nfr-concurrent-learning.spec.ts](../../../../../frontend/system-tests/EVIDENCE-WF03-nfr-concurrent-learning.spec.ts) |
 | Round 1 | ❌ Failed (2026-12-05, Nguyễn Trần Việt An (local run)) |
+| Round 2 | ❌ Failed (2026-12-07, Nguyễn Trần Việt An (local run)): hết deadlock, còn 1 lỗi 5xx do hết kết nối DB |
+| Round 3 | ✅ Passed (2026-12-07, Nguyễn Trần Việt An (local run)): sau khi sửa `DEF-WF03-02`, 2/2 lần chạy không có 5xx |
 | Defect ID | `DEF-WF03-01` |
 | Evidence | documents/testing/report_5/An/NFRs/TC-WF03-NFR01-concurrent-learning.md; API log documents/testing/report_5/evidence/TC-WF03-04/nfr01-api-deadlock-log-final-run.txt |
 

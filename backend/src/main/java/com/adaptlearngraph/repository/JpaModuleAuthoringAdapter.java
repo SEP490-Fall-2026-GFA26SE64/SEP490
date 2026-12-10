@@ -40,19 +40,31 @@ public final class JpaModuleAuthoringAdapter implements ModuleAuthoringPort {
         return new Actor(auth.getName(), actorOrganization, roles);
     }
     @Override public <T> T transaction(Supplier<T> work) {
-        return transactions.execute(status -> {
-            Actor current=actor();
-            // Workspace identity takes an account lock. Always take it before the organization
-            // lock, including routes already authenticated by the module filter.
-            if(current.roles().contains("EMPLOYEE") && workspaceEmployee!=null) {
-                Actor verified=workspaceEmployee.get();
-                if(!current.id().equals(verified.id()) || !current.organizationId().equals(verified.organizationId()) || !verified.roles().contains("EMPLOYEE"))
-                    throw new Failure(403,"Employee identity changed");
-            }
+        return DeadlockRetry.run("module-authoring", () -> transactions.execute(status -> {
+            Actor current=verifiedActor();
             // Serialize coverage/grant/publication checks for the organization across API instances.
             repositories.locks().lock(current.organizationId() + ":module-authoring");
             return work.get();
-        });
+        }));
+    }
+    @Override public <T> T learnerTransaction(String moduleId, Supplier<T> work) {
+        return DeadlockRetry.run("module-learning", () -> transactions.execute(status -> {
+            Actor current=verifiedActor();
+            // Lock order: account row (verifiedActor), then this learner+module key. Learners never take the
+            // organization authoring lock; module documents are read under FOR SHARE (see share()).
+            repositories.locks().lock(current.organizationId() + ":module-learning:" + current.id() + ":" + moduleId);
+            return work.get();
+        }));
+    }
+    /** Workspace identity takes an account lock; always take it first, including routes already authenticated by the module filter. */
+    private Actor verifiedActor() {
+        Actor current=actor();
+        if(current.roles().contains("EMPLOYEE") && workspaceEmployee!=null) {
+            Actor verified=workspaceEmployee.get();
+            if(!current.id().equals(verified.id()) || !current.organizationId().equals(verified.organizationId()) || !verified.roles().contains("EMPLOYEE"))
+                throw new Failure(403,"Employee identity changed");
+        }
+        return current;
     }
     @Override public List<String> jobPositions(Actor actor) {
         return repositories.grants().activeJobPositions(actor.organizationId(), actor.id());
@@ -113,6 +125,9 @@ public final class JpaModuleAuthoringAdapter implements ModuleAuthoringPort {
     }
     @Override public Optional<Document> lock(String org, String id) {
         return repositories.documents().lockDocument(org, id).stream().map(document -> read(document, Document.class)).findFirst();
+    }
+    @Override public Optional<Document> share(String org, String id) {
+        return repositories.documents().shareDocument(org, id).stream().map(document -> read(document, Document.class)).findFirst();
     }
     @Override public void save(Document doc) {
         repositories.documents().saveDocument(doc.organizationId(), doc.id(), json(doc));

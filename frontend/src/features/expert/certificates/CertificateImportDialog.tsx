@@ -31,7 +31,7 @@ export function CertificateImportDialog({ onClose, onSubmitted }: { onClose: () 
  const localError = (message: string) => { const parts=message.split(' / '); return parts.length===2 ? parts[vi ? 1 : 0] : message }
  function failure(e: unknown) {
   if (e instanceof PathwayError && ['CERTIFICATE_CONFLICT_RELOAD','CERTIFICATE_OPEN_DRAFT_EXISTS','CERTIFICATE_DRAFT_CHANGED'].includes(e.code)) return copy('The certificate changed. Go back and check the file again to compare the current versions.', 'Chứng chỉ đã thay đổi. Quay lại kiểm tra file để so sánh các phiên bản hiện tại.')
-  if (e instanceof PathwayError && ['CERTIFICATE_TEMPLATE_REQUIRED','CERTIFICATE_HEADERS_CHANGED'].includes(e.code)) return copy('Use the current five-column template and keep its headers unchanged.', 'Dùng mẫu năm cột hiện tại và giữ nguyên tên cột.')
+  if (e instanceof PathwayError && ['CERTIFICATE_TEMPLATE_REQUIRED','CERTIFICATE_HEADERS_CHANGED'].includes(e.code)) return copy('Download the current template again and keep its sheet and column headers unchanged.', 'Tải lại file mẫu hiện tại và giữ nguyên tên sheet, tên cột.')
   return copy('Unable to complete this action. Check the file or try again.', 'Chưa thể hoàn tất thao tác. Kiểm tra lại file hoặc thử lại.')
  }
  async function preview() { if (!file || mutation.current) return; mutation.current = true; setBusy(true); setError('')
@@ -47,10 +47,10 @@ export function CertificateImportDialog({ onClose, onSubmitted }: { onClose: () 
   <div className="mb-3 shrink-0"><ManagementSteps current={step} steps={[copy('Upload file','Chọn file'),copy('Check & resolve','Kiểm tra và xử lý'),copy('Review & submit','Xem lại và gửi duyệt')]}/></div>
   <DialogBody className="space-y-4 px-1 py-2">
    {step===0 && <ManagementSection title={copy('Certificate import file','File nhập chứng chỉ')}>
-    <p className="text-sm text-foreground">{copy('Use the five-column template. Only the Certificates sheet is imported.','Dùng mẫu năm cột. Hệ thống chỉ nhập sheet Certificates.')}</p>
-    <a href="/api/v1/expert/certificate-definitions/template" download="Certificate_Import_Template.xlsx" className="inline-flex items-center gap-2 font-semibold text-primary underline"><Download size={16}/>{copy('Download template','Tải file mẫu')}</a>
+    <p className="text-sm text-foreground">{copy('Use the downloaded template: pick Skill Codes from the Skills sheet and the Skill Name fills itself. Only the Certificates sheet is imported.','Dùng file mẫu tải về: chọn Mã Skill từ sheet Skills, Tên Skill sẽ tự hiện. Hệ thống chỉ nhập sheet Certificates.')}</p>
+    <a href={vi ? '/api/v1/expert/certificate-definitions/template' : '/api/v1/expert/certificate-definitions/template?lang=en'} download="Certificate_Import_Template.xlsx" className="inline-flex items-center gap-2 font-semibold text-primary underline"><Download size={16}/>{copy('Download template','Tải file mẫu')}</a>
     <input aria-label={copy('Certificate Excel file','File Excel chứng chỉ')} type="file" accept=".xlsx" disabled={busy} className="block w-full rounded-lg border border-input p-3 text-sm" onChange={e=>{setFile(e.target.files?.[0]??null);setError('')}}/>
-    <p className="text-xs text-foreground">{copy('XLSX · Up to 500 rows / 5 MB. No formulas.','XLSX · Tối đa 500 dòng / 5 MB. Không dùng công thức.')}</p>
+    <p className="text-xs text-foreground">{copy('XLSX · Up to 500 rows / 5 MB. Do not add your own formulas.','XLSX · Tối đa 500 dòng / 5 MB. Không tự thêm công thức.')}</p>
    </ManagementSection>}
    {step===1 && <><div role="status" aria-live="polite" className={`space-y-2 rounded-lg border p-4 ${hasIssues ? 'border-destructive/50 bg-destructive/5' : 'border-success/40 bg-success/5'}`}>
     <h3 className={`flex items-center gap-2 font-semibold ${hasIssues ? 'text-destructive' : 'text-success'}`}>{hasIssues ? <AlertTriangle size={18}/> : <CheckCircle2 size={18}/>} {hasIssues ? copy('Check completed — issues found', 'Đã kiểm tra — có vấn đề cần xử lý') : copy('Check passed — no errors or conflicts', 'Kiểm tra thành công — không có lỗi hoặc xung đột')}</h3>

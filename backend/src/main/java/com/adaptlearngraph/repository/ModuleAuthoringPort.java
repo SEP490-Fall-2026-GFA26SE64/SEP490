@@ -8,6 +8,11 @@ import java.util.function.Supplier;
 public interface ModuleAuthoringPort {
     Actor actor();
     <T> T transaction(Supplier<T> work);
+    /**
+     * Learner-side boundary for one module: serializes only this learner's work on this module instead of the
+     * organization-wide authoring lock. The work may only read module documents, through {@link #share}.
+     */
+    default <T> T learnerTransaction(String moduleId, Supplier<T> work) { return transaction(work); }
     List<String> jobPositions(Actor actor);
     List<Grant> grants(String organizationId);
     void grant(String organizationId, String expertId, String jobPositionId, boolean active);
@@ -26,6 +31,8 @@ public interface ModuleAuthoringPort {
     void saveIntake(Intake intake);
     String importedMarkdown(String uri);
     Optional<Document> lock(String organizationId, String id);
+    /** Read-only document access for learners: a shared row lock that blocks authoring writes to this module only. */
+    default Optional<Document> share(String organizationId, String id) { return lock(organizationId, id); }
     void save(Document document);
     void delete(Document document);
     List<Content> contents(String organizationId);

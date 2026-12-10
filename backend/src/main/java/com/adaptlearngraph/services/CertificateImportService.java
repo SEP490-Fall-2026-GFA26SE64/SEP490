@@ -10,37 +10,87 @@ import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.web.multipart.MultipartFile;
 
-/** Plain five-column XLSX, matching the existing catalog-import convention. */
+/**
+ * Certificate import XLSX. The current template has six columns: Skill Code (limited to the Skills sheet), a read-only
+ * Skill Name lookup, Knowledge Level, Certificate Name, Description and Reference URL. Earlier layouts (such as the
+ * five-column one without Skill Name) are rejected with CERTIFICATE_HEADERS_CHANGED: download the template again.
+ */
 public final class CertificateImportService {
- private static final String[] HEADERS={"Skill Code","Knowledge Level","Certificate Name","Description","Reference URL"};
+ static final List<String> HEADERS_EN=List.of("Skill Code","Skill Name","Knowledge Level","Certificate Name","Description","Reference URL");
+ static final List<String> HEADERS_VI=List.of("Mã Skill","Tên Skill","Mức kiến thức","Tên chứng chỉ","Mô tả","Link tham khảo");
+ private static final int PREPARED_ROWS=300,RULE_ROWS=500;
  public record Row(int row,CreateInput input,String skillName,String error,Definition existing,com.adaptlearngraph.repository.CertificateAuthoringStore.Document openDraft,boolean alreadyExists) {}
  private final CertificateAuthoringService authoring;
  public CertificateImportService(CertificateAuthoringService authoring){this.authoring=authoring;}
- public byte[] template(){var data=authoring.directory();if(data.manager())throw new Failure(403,"EXPERT_REQUIRED");try(var w=new XSSFWorkbook();var out=new ByteArrayOutputStream()){
-  var header=w.createCellStyle();header.setFillForegroundColor(IndexedColors.ORANGE.getIndex());header.setFillPattern(FillPatternType.SOLID_FOREGROUND);var font=w.createFont();font.setBold(true);font.setColor(IndexedColors.WHITE.getIndex());header.setFont(font);header.setWrapText(true);
-  var body=w.createCellStyle();body.setWrapText(true);body.setVerticalAlignment(VerticalAlignment.TOP);
-  var cert=w.createSheet("Certificates");var row=cert.createRow(0);for(int i=0;i<HEADERS.length;i++){row.createCell(i).setCellValue(HEADERS[i]);row.getCell(i).setCellStyle(header);cert.setColumnWidth(i,(i==3?60:i==4?65:32)*256);}row.setHeightInPoints(30);cert.createFreezePane(0,1);
-  var skills=w.createSheet("Skills");String[] cols={"Skill Code","Skill Name","Allowed Knowledge Levels"};skills.createRow(0);for(int i=0;i<3;i++){skills.getRow(0).createCell(i).setCellValue(cols[i]);skills.getRow(0).getCell(i).setCellStyle(header);skills.setColumnWidth(i,48*256);}int n=1;
-  for(var skill:data.skills()){var r=skills.createRow(n++);String[] v={skill.skillCode(),skill.skillName(),String.join(", ",skill.levels())};for(int i=0;i<3;i++){r.createCell(i).setCellValue(v[i]);r.getCell(i).setCellStyle(body);}r.setHeightInPoints(40);}
-  skills.createFreezePane(0,1);
-  body.setBorderTop(BorderStyle.THIN);body.setBorderBottom(BorderStyle.THIN);body.setBorderLeft(BorderStyle.THIN);body.setBorderRight(BorderStyle.THIN);
-  for(int rowNumber=1;rowNumber<=20;rowNumber++){var r=cert.createRow(rowNumber);r.setHeightInPoints(rowNumber==1?60:30);for(int c=0;c<5;c++){r.createCell(c).setCellStyle(body);}}
-  String[] hints={"Enter Skill Code here / Nhập mã Skill tại đây","Foundation / Intermediate / Advanced","Enter certificate name here / Nhập tên chứng chỉ tại đây","Enter certificate description here / Nhập mô tả chứng chỉ tại đây","Enter HTTPS reference URL here / Nhập liên kết HTTPS tại đây"};
-  for(int c=0;c<5;c++)cert.getRow(1).getCell(c).setCellValue(hints[c]);
-  w.write(out);return out.toByteArray();
- }catch(IOException e){throw new Failure(503,"TEMPLATE_UNAVAILABLE");}}
+ public byte[] template(){return template("vi");}
+ public byte[] template(String lang){var data=authoring.directory();if(data.manager())throw new Failure(403,"EXPERT_REQUIRED");boolean en="en".equalsIgnoreCase(lang);
+  try(var w=new XSSFWorkbook();var out=new ByteArrayOutputStream()){
+   var x=new ImportTemplateWorkbook(w,en);var h=en?HEADERS_EN:HEADERS_VI;
+   x.instructions(x.t("Certificate import template","Mẫu import chứng chỉ"),
+    x.t("Fill the Certificates sheet only. Orange columns are yours; the grey Skill Name fills itself from the Skills sheet.","Chỉ điền sheet Certificates. Cột cam do bạn nhập; cột xám Tên Skill tự lấy từ sheet Skills."),
+    List.of(new String[]{"Certificates",x.t("One certificate for a Skill at one knowledge level","Một chứng chỉ cho một Skill ở một mức kiến thức"),String.join("\n",h)},
+     new String[]{"Skills",x.t("One Skill learned by certificate (reference, not imported)","Một Skill học bằng chứng chỉ (tham khảo, không import)"),x.t("Skill Code\nSkill Name\nCertificate levels","Mã Skill\nTên Skill\nMức học bằng chứng chỉ")}),
+    en?List.of(
+      "Keep the header row unchanged. Each row is one certificate for a Skill at one knowledge level; do not repeat the same Skill and level.",
+      "Skill Code accepts only a code listed in the Skills sheet (dropdown). Skill Name is read-only and shows the name of that code; \"Not found\" means the code is wrong.",
+      "Knowledge Level must be one of the Certificate levels of that Skill in the Skills sheet; a level the Skill does not allow is highlighted in red.",
+      "Reference URL must be a full https:// link to the official certificate page.",
+      "Up to 500 rows and 5 MB. Do not type formulas. Only the Certificates sheet is imported; Instructions and Skills are reference sheets.",
+      "After upload you can review conflicts with published certificates before submitting them to L&D.")
+    :List.of(
+      "Giữ nguyên dòng tiêu đề. Mỗi dòng là một chứng chỉ cho một Skill ở một mức kiến thức; không lặp lại cùng Skill và mức.",
+      "Mã Skill chỉ nhận mã có trong sheet Skills (chọn từ danh sách). Tên Skill là cột chỉ đọc, tự hiện tên theo mã; \"Không tìm thấy\" nghĩa là mã sai.",
+      "Mức kiến thức phải thuộc Mức học bằng chứng chỉ của Skill đó ở sheet Skills; mức Skill không cho phép sẽ bị tô đỏ.",
+      "Link tham khảo phải là đường dẫn https:// đầy đủ tới trang chứng chỉ chính thức.",
+      "Tối đa 500 dòng và 5 MB. Không tự nhập công thức. Chỉ sheet Certificates được import; Hướng dẫn và Skills là sheet tham khảo.",
+      "Sau khi tải lên, bạn có thể xem xung đột với chứng chỉ đã phát hành trước khi gửi L&D duyệt."));
+   var cert=x.data("Certificates",List.of(
+     ImportTemplateWorkbook.Column.input(h.get(0),18,x.t("Pick a code from the Skills sheet.","Chọn mã trong sheet Skills.")),
+     ImportTemplateWorkbook.Column.lookup(h.get(1),34,x.t("Read-only. Filled from the Skills sheet.","Chỉ đọc. Tự lấy từ sheet Skills.")),
+     ImportTemplateWorkbook.Column.input(h.get(2),18,x.t("Must be a Certificate level of the Skill.","Phải là mức học bằng chứng chỉ của Skill.")),
+     ImportTemplateWorkbook.Column.input(h.get(3),36,null),
+     ImportTemplateWorkbook.Column.input(h.get(4),56,null),
+     ImportTemplateWorkbook.Column.input(h.get(5),48,x.t("Full https:// link.","Đường dẫn https:// đầy đủ."))),PREPARED_ROWS);
+   int last=Math.max(2,data.skills().size()+1);
+   x.reference("Skills",en?List.of("Skill Code","Skill Name","Certificate levels"):List.of("Mã Skill","Tên Skill","Mức học bằng chứng chỉ"),
+    data.skills().stream().map(s->List.of(s.skillCode(),s.skillName(),String.join(", ",s.levels().stream().map(l->ImportTemplateWorkbook.levelLabel(l,en)).toList()))).toList(),new int[]{20,56,36});
+   String[] levels={ImportTemplateWorkbook.levelLabel("FOUNDATION",en),ImportTemplateWorkbook.levelLabel("INTERMEDIATE",en),ImportTemplateWorkbook.levelLabel("ADVANCED",en)};
+   String invalid=x.t("Invalid value","Giá trị không hợp lệ");
+   x.name("SkillCodes","'Skills'!$A$2:$A$"+last);
+   x.lookup(cert,1,PREPARED_ROWS,0,"Skills",0,1,last);
+   x.list(cert,0,RULE_ROWS,"SkillCodes",invalid,x.t("Pick a Skill Code listed in the Skills sheet.","Chọn Mã Skill có trong sheet Skills."));
+   x.list(cert,2,RULE_ROWS,levels,invalid,x.t("Pick a knowledge level from the list.","Chọn mức kiến thức trong danh sách."));
+   x.custom(cert,5,RULE_ROWS,"LEFT(F2,8)=\"https://\"",invalid,x.t("Enter a full link that starts with https://","Nhập đường dẫn đầy đủ bắt đầu bằng https://"));
+   String allowed="IFERROR(INDEX('Skills'!$C$2:$C$"+last+",MATCH($A2,'Skills'!$A$2:$A$"+last+",0)),\"\")";
+   x.highlight(cert,"C2:C"+(RULE_ROWS+1),"AND($A2<>\"\",C2<>\"\",ISERROR(SEARCH(C2,"+allowed+")))");
+   x.highlight(cert,"A2:A"+(RULE_ROWS+1),"AND(A2<>\"\",COUNTIF(SkillCodes,A2)=0)");
+   x.highlight(cert,"C2:C"+(RULE_ROWS+1),"AND($A2<>\"\",C2<>\"\",COUNTIFS($A$2:$A$"+(RULE_ROWS+1)+",$A2,$C$2:$C$"+(RULE_ROWS+1)+",C2)>1)");
+   ImportTemplateWorkbook.protect(cert);
+   x.finish(1);
+   w.write(out);return out.toByteArray();
+  }catch(IOException e){throw new Failure(503,"TEMPLATE_UNAVAILABLE");}}
+ /** Columns of the imported fields (skill, level, name, description, url); column 1 is the read-only Skill Name lookup. */
+ private static final int[] FIELDS={0,2,3,4,5};
+ private static final int LOOKUP=1,WIDTH=6;
+ /** Only the current six-column template, in English or Vietnamese, is accepted. */
+ private static void requireTemplate(org.apache.poi.ss.usermodel.Row head){
+  for(int c=WIDTH;c<head.getLastCellNum();c++)if(!text(head.getCell(c)).isBlank())throw new Failure(400,"CERTIFICATE_HEADERS_CHANGED");
+  for(var expected:List.of(HEADERS_EN,HEADERS_VI)){boolean match=true;for(int c=0;c<WIDTH;c++)if(!expected.get(c).equals(text(head.getCell(c))))match=false;if(match)return;}
+  throw new Failure(400,"CERTIFICATE_HEADERS_CHANGED");
+ }
  public List<Row> preview(MultipartFile file){
   var data=authoring.directory();if(data.manager())throw new Failure(403,"EXPERT_REQUIRED");
   if(file==null||file.isEmpty()||file.getSize()>5*1024*1024||file.getOriginalFilename()==null||!file.getOriginalFilename().toLowerCase(Locale.ROOT).endsWith(".xlsx"))throw new Failure(400,"XLSX_MAX_5MB_REQUIRED");
   try(var stream=file.getInputStream();var w=new XSSFWorkbook(stream)){
-   var sheet=w.getSheet("Certificates");if(sheet==null||sheet.getLastRowNum()>500||sheet.getRow(0)==null||sheet.getRow(0).getLastCellNum()!=5)throw new Failure(400,"CERTIFICATE_TEMPLATE_REQUIRED");
-   for(int c=0;c<5;c++)if(!HEADERS[c].equals(text(sheet.getRow(0).getCell(c))))throw new Failure(400,"CERTIFICATE_HEADERS_CHANGED");
+   var sheet=w.getSheet("Certificates");if(sheet==null||sheet.getLastRowNum()>500||sheet.getRow(0)==null)throw new Failure(400,"CERTIFICATE_TEMPLATE_REQUIRED");
+   requireTemplate(sheet.getRow(0));
    var result=new ArrayList<Row>();
    for(int n=1;n<=sheet.getLastRowNum();n++){
     var r=sheet.getRow(n);if(r==null)continue;String[] v=new String[5];String error=null;CreateInput input=null;String name="";boolean alreadyExists=false;Definition existing=null;com.adaptlearngraph.repository.CertificateAuthoringStore.Document openDraft=null;
     try{
-     for(int c=0;c<5;c++)v[c]=text(r.getCell(c));if(Arrays.stream(v).allMatch(String::isBlank))continue;
-     if(r.getLastCellNum()>5)throw new IllegalArgumentException("Keep only the five template columns / Chỉ giữ năm cột của mẫu");
+     for(int c=0;c<5;c++)v[c]=text(r.getCell(FIELDS[c]));if(Arrays.stream(v).allMatch(String::isBlank))continue;
+     lookup(r.getCell(LOOKUP));
+     if(r.getLastCellNum()>WIDTH)throw new IllegalArgumentException("Keep only the template columns / Chỉ giữ các cột của mẫu");
      var skill=data.skills().stream().filter(s->s.skillCode().equalsIgnoreCase(v[0])||s.skillId().equals(v[0])).findFirst().orElseThrow(()->new IllegalArgumentException("Unknown Certificate-mode Skill Code / Mã Skill không hợp lệ hoặc chưa có mode Certificate"));name=skill.skillName();
      String level=switch(v[1].toLowerCase(Locale.ROOT)){case "foundation","nền tảng"->"FOUNDATION";case "intermediate","trung cấp"->"INTERMEDIATE";case "advanced","nâng cao"->"ADVANCED";default->throw new IllegalArgumentException("Invalid Knowledge Level / Mức kiến thức không hợp lệ");};
      existing=data.published().stream().filter(d->d.skillId().equals(skill.skillId())&&d.knowledgeLevel().name().equals(level)).findFirst().orElse(null);
@@ -57,5 +107,7 @@ public final class CertificateImportService {
  }
  private static String clean(String value){return value==null?"":value.strip();}
  private static boolean same(CreateInput input,String name,String description,String url){return clean(input.name()).equals(clean(name))&&clean(input.description()).equals(clean(description))&&clean(input.referenceUrl()).equals(clean(url));}
+ /** The Skill Name column may hold only the template's own name lookup; its value is never imported. */
+ private static void lookup(Cell c){if(c!=null&&c.getCellType()==CellType.FORMULA&&!ImportTemplateWorkbook.LOOKUP_FORMULA.matcher(c.getCellFormula()).matches())throw new IllegalArgumentException("Formulas are not supported / Không hỗ trợ công thức");}
  private static String text(Cell c){if(c==null)return "";if(c.getCellType()==CellType.FORMULA)throw new IllegalArgumentException("Formulas are not supported / Không hỗ trợ công thức");return new DataFormatter(Locale.ROOT).formatCellValue(c).strip();}
 }
