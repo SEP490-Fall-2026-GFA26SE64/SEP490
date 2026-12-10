@@ -2158,65 +2158,60 @@ function OntologyGraphPlaygroundInner({
 
       const allowedCompIds = new Set<string>()
       const allowedSkillIds = new Set<string>()
+      const isGenericCode = (code?: string) => {
+        const u = (code || '').trim().toUpperCase()
+        return !u || u === 'PRACTICE' || u === 'MODULE'
+      }
 
       if (levelName) {
-        // --- SPECIFIC LEVEL (e.g. 'Junior') ---
-        // 1. Competencies configured for this level
-        Object.entries(effectiveLevelCompetencies).forEach(([lvl, cids]) => {
-          if (lvl.toLowerCase() === levelName.toLowerCase() && Array.isArray(cids)) {
-            cids.forEach((cid) => {
-              allowedCompIds.add(String(cid).toUpperCase())
-              const fullComp = effectiveCatalogRef.current.competencies.find((c) => c.id === cid || c.code === cid)
-              if (fullComp) {
-                allowedCompIds.add(fullComp.id.toUpperCase())
-                if (fullComp.code) allowedCompIds.add(fullComp.code.toUpperCase())
-              }
-            })
-          }
-        })
-
-        // Also check canvas edges: (Level)-[:HAS_COMPETENCY]->(Competency)
+        // --- SPECIFIC LEVEL (e.g. 'Junior' / 'Professional') ---
         const targetLevelNode = currentNodes.find(
           (n) =>
             n.nodeType === 'level' &&
             (n.targetRoleId === role.id || n.id.startsWith(`level-${role.id}`)) &&
             (n.levelName || n.code).toLowerCase() === levelName.toLowerCase()
         )
+
         if (targetLevelNode) {
-          canvasEdgesRef.current.forEach((e) => {
-            if (e.from === targetLevelNode.id) {
-              const compNode = currentNodes.find((n) => n.id === e.to && n.nodeType === 'competency')
-              if (compNode) {
-                allowedCompIds.add(compNode.id.toUpperCase())
-                if (compNode.code) allowedCompIds.add(compNode.code.toUpperCase())
-              }
+          // Strictly show only Competencies & Micro-skills directly connected to this Level node on the canvas
+          allEdges.forEach((e) => {
+            if (String(e.from) !== targetLevelNode.id) return
+            const compNode = currentNodes.find((n) => n.id === String(e.to) && n.nodeType === 'competency')
+            if (compNode) {
+              allowedCompIds.add(compNode.id.toUpperCase())
+              if (!isGenericCode(compNode.code)) allowedCompIds.add(compNode.code.toUpperCase())
+            }
+            const skillNode = currentNodes.find((n) => n.id === String(e.to) && n.nodeType === 'skill')
+            if (skillNode) {
+              allowedSkillIds.add(skillNode.id.toUpperCase())
+              if (!isGenericCode(skillNode.code)) allowedSkillIds.add(skillNode.code.toUpperCase())
             }
           })
-        }
-
-        // 2. Micro-skills configured for this specific level ONLY
-        effectiveSkillTargets.forEach((st: SkillTargetConfig) => {
-          if (st.level && st.level.toLowerCase() === levelName.toLowerCase()) {
-            if (st.skillId) allowedSkillIds.add(st.skillId.toUpperCase())
-            if (st.skillCode) allowedSkillIds.add(st.skillCode.toUpperCase())
-            const fullSkill = microSkillsRef.current.find(
-              (s) => s.id === st.skillId || s.code === st.skillCode || s.code === st.skillId
-            )
-            if (fullSkill) {
-              allowedSkillIds.add(fullSkill.id.toUpperCase())
-              if (fullSkill.code) allowedSkillIds.add(fullSkill.code.toUpperCase())
+        } else {
+          // Fallback if level node is not yet on canvas: use configured levelCompetencies & skillTargets
+          Object.entries(effectiveLevelCompetencies).forEach(([lvl, cids]) => {
+            if (lvl.toLowerCase() === levelName.toLowerCase() && Array.isArray(cids)) {
+              cids.forEach((cid) => {
+                allowedCompIds.add(String(cid).toUpperCase())
+                const fullComp = effectiveCatalogRef.current.competencies.find((c) => c.id === cid || c.code === cid)
+                if (fullComp) {
+                  allowedCompIds.add(fullComp.id.toUpperCase())
+                  if (fullComp.code) allowedCompIds.add(fullComp.code.toUpperCase())
+                }
+              })
             }
-          }
-        })
+          })
 
-        // Also check direct canvas edges: (Level)-[:REQUIRES_SKILL]->(Skill)
-        if (targetLevelNode) {
-          canvasEdgesRef.current.forEach((e) => {
-            if (e.from === targetLevelNode.id) {
-              const skillNode = currentNodes.find((n) => n.id === e.to && n.nodeType === 'skill')
-              if (skillNode) {
-                allowedSkillIds.add(skillNode.id.toUpperCase())
-                if (skillNode.code) allowedSkillIds.add(skillNode.code.toUpperCase())
+          effectiveSkillTargets.forEach((st: SkillTargetConfig) => {
+            if (st.level && st.level.toLowerCase() === levelName.toLowerCase()) {
+              if (st.skillId) allowedSkillIds.add(st.skillId.toUpperCase())
+              if (st.skillCode) allowedSkillIds.add(st.skillCode.toUpperCase())
+              const fullSkill = microSkillsRef.current.find(
+                (s) => s.id === st.skillId || s.code === st.skillCode || s.code === st.skillId
+              )
+              if (fullSkill) {
+                allowedSkillIds.add(fullSkill.id.toUpperCase())
+                if (fullSkill.code) allowedSkillIds.add(fullSkill.code.toUpperCase())
               }
             }
           })
@@ -2250,7 +2245,7 @@ function OntologyGraphPlaygroundInner({
             const compNode = currentNodes.find((n) => n.id === e.to && n.nodeType === 'competency')
             if (compNode) {
               allowedCompIds.add(compNode.id.toUpperCase())
-              if (compNode.code) allowedCompIds.add(compNode.code.toUpperCase())
+              if (!isGenericCode(compNode.code)) allowedCompIds.add(compNode.code.toUpperCase())
             }
           }
         })
@@ -2301,7 +2296,9 @@ function OntologyGraphPlaygroundInner({
         } else if (n.nodeType === 'competency') {
           const compIdUpper = n.id.toUpperCase()
           const compCodeUpper = (n.code || '').toUpperCase()
-          const hasComp = allowedCompIds.has(compIdUpper) || allowedCompIds.has(compCodeUpper)
+          const hasComp =
+            allowedCompIds.has(compIdUpper) ||
+            (!isGenericCode(compCodeUpper) && allowedCompIds.has(compCodeUpper))
           isHidden = !hasComp
         } else if (n.nodeType === 'skill') {
           const skillIdUpper = n.id.toUpperCase()
