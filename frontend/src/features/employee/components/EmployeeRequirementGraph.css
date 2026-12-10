@@ -3,9 +3,9 @@
 .employee-pathway-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}
 .employee-pathway-graph-pane{min-width:0;container:pathway-canvas / inline-size}
 .employee-pathway-timeline{min-width:0;padding:4px}
-.employee-graph-viewport{height:clamp(28rem,72svh,54rem);position:relative;overflow:auto;overflow-x:hidden;overflow-anchor:none;overscroll-behavior:contain;border:1px solid hsl(var(--border));border-radius:calc(var(--radius)*1.5);background:hsl(var(--background))}
+.employee-graph-viewport{height:clamp(28rem,72svh,54rem);position:relative;overflow:auto;overflow-anchor:none;scroll-padding:24px;scrollbar-gutter:stable;scrollbar-width:thin;overscroll-behavior:contain;border:1px solid hsl(var(--border));border-radius:calc(var(--radius)*1.5);background:hsl(var(--background))}
 .employee-graph-viewport:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
-.employee-graph-zoom-space{position:relative;width:100%;overflow:clip}
+.employee-graph-zoom-space{position:relative;width:100%;overflow:visible}
 .employee-graph-zoom-layout{position:absolute;left:50%;top:0;width:100%;transform-origin:top center;container:pathway-world / inline-size}
 .employee-graph-canvas{--employee-graph-stacked:0;--employee-graph-single:0;position:relative;isolation:isolate;width:100%;min-width:0;padding:1.5rem 2.5rem 3rem}
 .employee-graph-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}
@@ -73,4 +73,39 @@
 .employee-requirement-graph *,.employee-requirement-graph *::before,.employee-requirement-graph *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 .employee-graph-wing{transform:none}
 .employee-requirement-popup-layer *{transition:none!important;animation:none!important}
+}
+
+/* Same pathway nodes and trail; Skill cards contain the original level branches. */
+.employee-graph-canvas{padding-bottom:5rem}
+.employee-graph-skill{position:relative;width:calc(100% - 48px);margin:0 auto 4rem}
+.employee-graph-skill:nth-of-type(2n){left:-24px}
+.employee-graph-skill:nth-of-type(2n + 1){left:24px}
+.employee-graph-skill:last-child{margin-bottom:0}
+.employee-graph-skill-top{display:grid;grid-template-columns:minmax(0,1fr) 280px minmax(0,1fr);gap:0 2rem;align-items:start}
+.employee-graph-skill .employee-graph-branch{width:100%;left:0;margin:0 auto 2.75rem}
+.employee-graph-skill .employee-graph-branch:last-child{margin-bottom:0}
+.employee-graph-skill-node.is-fulfilled{background:hsl(var(--success)/.08)}
+.employee-graph-skill-count{display:flex;align-items:center;gap:.5rem;font-size:var(--text-caption);font-weight:600;color:hsl(var(--foreground))}
+.employee-graph-skill-node.is-fulfilled .employee-graph-skill-count{color:hsl(var(--success))}
+.employee-graph-skill-meter{display:block;width:100%;height:6px;border-radius:1rem;background:hsl(var(--muted));overflow:hidden}
+.employee-graph-skill-meter>span{display:block;height:100%;border-radius:inherit;background:hsl(var(--success));transition:width 200ms ease}
+.employee-graph-levels{display:grid;grid-template-rows:0fr;opacity:0;pointer-events:none;transition:grid-template-rows 240ms ease,opacity 240ms ease}
+.employee-graph-levels[data-open='true']{grid-template-rows:1fr;opacity:1;pointer-events:auto}
+.employee-graph-levels-inner{min-height:0;overflow:hidden}
+.employee-graph-level-content{padding:2.75rem 6px 6px}
+.employee-graph-wires .is-level{opacity:0;transition:opacity 240ms ease}
+.employee-graph-wires .is-level.is-visible{opacity:1}
+.employee-pathway-timeline{scrollbar-width:thin;scroll-padding-block:1rem}
+.employee-pathway-level-timeline{margin:.5rem 0 0 .5rem;padding-left:.75rem;border-left:1px solid hsl(var(--border))}
+.employee-pathway-level-timeline>li{margin-bottom:.5rem}
+.employee-pathway-level-timeline>li::before{width:6px;height:6px;left:-.96rem}
+@container pathway-world (max-width:52rem){
+.employee-graph-skill:nth-of-type(2n){left:-16px}
+.employee-graph-skill:nth-of-type(2n + 1){left:16px}
+.employee-graph-skill-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.25rem}
+}
+@container pathway-world (max-width:26rem){
+.employee-graph-skill{width:calc(100% - 16px)}
+.employee-graph-skill:nth-of-type(2n){left:-8px}
+.employee-graph-skill:nth-of-type(2n + 1){left:8px}
 }
