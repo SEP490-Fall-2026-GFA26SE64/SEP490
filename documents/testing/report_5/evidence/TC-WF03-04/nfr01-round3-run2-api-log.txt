@@ -1,0 +1,1 @@
+# docker logs alg-report5-an-api-1, NFR round 3 run 2 (option B build), ERROR/WARN lines with the following 6 lines; deadlock detected: 0, connection-pool timeouts: 0

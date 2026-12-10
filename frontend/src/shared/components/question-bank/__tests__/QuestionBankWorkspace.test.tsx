@@ -3,11 +3,13 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { ReactNode } from 'react'
 import * as XLSX from 'xlsx'
 import { QuestionBankWorkspace } from '../QuestionBankWorkspace'
+import { QUESTION_HEADERS_EN } from '../questionImportWorkbook'
 import { bankRequest, type BankView, type BankSession } from '../../../api/questionBankApi'
 
+/** A filled copy of the English template: rows are keyed by its column headers. */
 function excelFile(rows: Record<string, unknown>[], name = 'questions.xlsx') {
   const wb = XLSX.utils.book_new()
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Questions')
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows, { header: QUESTION_HEADERS_EN }), 'Questions')
   const buf = XLSX.write(wb, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer
   const file = new File([buf], name, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
   Object.defineProperty(file, 'arrayBuffer', { value: async () => buf })
@@ -16,6 +18,7 @@ function excelFile(rows: Record<string, unknown>[], name = 'questions.xlsx') {
 vi.mock('../../../layouts/WorkspaceLayout', () => ({ WorkspaceLayout: ({ children }: { children: ReactNode }) => <>{children}</> }))
 vi.mock('../../../i18n/LanguageContext', () => ({ useTranslation: () => ({ language: 'en' }) }))
 vi.mock('../../../api/questionBankApi', () => ({ bankRequest: vi.fn() }))
+vi.mock('react-router-dom', async original => ({ ...(await original<typeof import('react-router-dom')>()), useSearchParams: () => [new URLSearchParams(), vi.fn()] }))
 const body = { prompt: 'Persisted question', options: ['A1', 'B1', 'C1', 'D1'], correctAnswer: 0, skillId: 'skill', skillName: 'SQL', difficulty: 'EASY', explanation: 'Reason', knowledgeLevel: 'FOUNDATION', outcomeCode: 'SQL-01', mandatory: false }
 let bank: BankView, session: BankSession
 beforeEach(() => {
@@ -36,7 +39,7 @@ it('shows only questions from the confirmed import in the neutral learner simula
  vi.mocked(bankRequest).mockImplementation(async (path, data, signal) => path === '/imports/preview' ? { id: 'batch', rows, errors: [], warnings: [], expiresAt: '2027-01-01T00:00:00Z', committed: false, expected: {} } : path === '/imports/confirm' ? { ...bank, questions: [...bank.questions, ...saved] } : previous(path, data, signal))
  render(<QuestionBankWorkspace />)
  fireEvent.click(await screen.findByRole('button', { name: 'Import questions' }))
- const file = excelFile([{ prompt: 'First file question', skillId: 'skill' }, { prompt: 'Second file question', skillId: 'skill' }])
+ const file = excelFile([{ 'Question Prompt': 'First file question', 'Skill Code': 'skill' }, { 'Question Prompt': 'Second file question', 'Skill Code': 'skill' }])
  fireEvent.change(screen.getByLabelText('Select file'), { target: { files: [file] } })
  await screen.findByRole('button', { name: 'Continue to confirmation' })
  fireEvent.click(screen.getAllByRole('button', { name: 'View as test taker' })[1])
@@ -220,7 +223,7 @@ it('keeps import confirmation behind server validation and warning acknowledgeme
  render(<QuestionBankWorkspace />)
  fireEvent.click(await screen.findByRole('button', { name: /^Import questions$/ }))
  const dialog = screen.getByRole('dialog')
- const file = excelFile([{ prompt: 'Imported', skillId: 'skill' }])
+ const file = excelFile([{ 'Question Prompt': 'Imported', 'Skill Code': 'skill' }])
  fireEvent.change(within(dialog).getByLabelText('Select file'), { target: { files: [file] } })
  await within(dialog).findByRole('heading', { name: 'Resolve errors before continuing' })
  expect(within(dialog).getByRole('button', { name: 'Continue to confirmation' }).hasAttribute('disabled')).toBe(true)

@@ -24,6 +24,8 @@ class IndependentSkillFlowTest {
         var modules=mock(ModuleAuthoringPort.class);var learning=mock(LearningContentPort.class);
         when(modules.actor()).thenReturn(new Actor("employee","org",Set.of("EMPLOYEE")));
         when(modules.transaction(any())).thenAnswer(c->c.<Supplier<?>>getArgument(0).get());
+        when(modules.learnerTransaction(any(),any())).thenAnswer(c2->c2.<Supplier<?>>getArgument(1).get());
+        when(modules.share(any(),any())).thenAnswer(c2->modules.lock(c2.getArgument(0),c2.getArgument(1)));
         when(modules.catalog("MicroSkill")).thenReturn(List.of(new Choice("skill","Skill")));
         when(modules.catalog("ModuleSkill")).thenReturn(List.of(new Choice("skill","Skill")));
         when(modules.lock("org","m")).thenReturn(Optional.of(module()));
@@ -46,6 +48,8 @@ class IndependentSkillFlowTest {
         var modules=mock(ModuleAuthoringPort.class);var learning=mock(LearningContentPort.class);
         when(modules.actor()).thenReturn(new Actor("employee","org",Set.of("EMPLOYEE")));
         when(modules.transaction(any())).thenAnswer(c->c.<Supplier<?>>getArgument(0).get());
+        when(modules.learnerTransaction(any(),any())).thenAnswer(c2->c2.<Supplier<?>>getArgument(1).get());
+        when(modules.share(any(),any())).thenAnswer(c2->modules.lock(c2.getArgument(0),c2.getArgument(1)));
         when(modules.catalog("MicroSkill")).thenReturn(List.of(new Choice("skill","Skill")));
         when(modules.catalog("ModuleSkill")).thenReturn(List.of(new Choice("skill","Skill")));
         when(modules.documents("org")).thenReturn(List.of(module()));
@@ -60,6 +64,8 @@ class IndependentSkillFlowTest {
         var modules=mock(ModuleAuthoringPort.class);var learning=mock(LearningContentPort.class);
         when(modules.actor()).thenReturn(new Actor("expert","org",Set.of("EXPERT")));
         when(modules.transaction(any())).thenAnswer(c->c.<Supplier<?>>getArgument(0).get());
+        when(modules.learnerTransaction(any(),any())).thenAnswer(c2->c2.<Supplier<?>>getArgument(1).get());
+        when(modules.share(any(),any())).thenAnswer(c2->modules.lock(c2.getArgument(0),c2.getArgument(1)));
         var service=new SkillLearningService(modules,learning,(a,d,r)->null);
         assertEquals(403,assertThrows(ModuleAuthoringService.Failure.class,()->service.modules("skill")).status());
         verify(modules,never()).documents(anyString());
@@ -74,6 +80,8 @@ class IndependentSkillFlowTest {
         when(graph.read(any())).thenAnswer(c->c.<java.util.function.Function<Neo4jCypher.Statements,Object>>getArgument(0).apply(statements));
         when(modules.actor()).thenReturn(new Actor(learner.toString(),organization.toString(),Set.of("EMPLOYEE")));
         when(modules.transaction(any())).thenAnswer(c->c.<Supplier<?>>getArgument(0).get());
+        when(modules.learnerTransaction(any(),any())).thenAnswer(c2->c2.<Supplier<?>>getArgument(1).get());
+        when(modules.share(any(),any())).thenAnswer(c2->modules.lock(c2.getArgument(0),c2.getArgument(1)));
         when(modules.lock(organization.toString(),"m")).thenReturn(Optional.of(module()));
         when(learning.selfStudyRevision(organization.toString(),learner.toString(),"m",1)).thenReturn(true);
         when(learning.assignedRevision(organization.toString(),learner.toString(),"m",1)).thenReturn(true);
@@ -124,10 +132,33 @@ class IndependentSkillFlowTest {
             verifyNoInteractions(locks);
         } finally {org.springframework.security.core.context.SecurityContextHolder.clearContext();}
     }
+    /** DEF-WF03-02: learner work locks account, then only its own learner+module key, never the organization authoring lock. */
+    @Test void learnerTransactionLocksAccountThenOnlyLearnerModuleKey() {
+        var context=org.springframework.security.core.context.SecurityContextHolder.getContext();
+        var auth=new org.springframework.security.authentication.UsernamePasswordAuthenticationToken("learner","unused",List.of(new org.springframework.security.core.authority.SimpleGrantedAuthority("ROLE_EMPLOYEE")));
+        auth.setDetails(Map.of("organizationId","org"));context.setAuthentication(auth);
+        try {
+            var repositories=mock(ModuleAuthoringRepositories.class);var locks=mock(PostgresAdvisoryLocks.class);
+            when(repositories.locks()).thenReturn(locks);
+            var transactions=mock(org.springframework.transaction.support.TransactionTemplate.class);
+            when(transactions.execute(any())).thenAnswer(call->call.<org.springframework.transaction.support.TransactionCallback<Object>>getArgument(0).doInTransaction(mock(org.springframework.transaction.TransactionStatus.class)));
+            @SuppressWarnings("unchecked") Supplier<Actor> trusted=mock(Supplier.class);
+            when(trusted.get()).thenReturn(new Actor("learner","org",Set.of("EMPLOYEE")));
+            var port=new JpaModuleAuthoringAdapter(repositories,transactions,null,null,"unused",trusted);
+            assertEquals("done",port.learnerTransaction("module-a",()->"done"));
+            var order=inOrder(trusted,locks);order.verify(trusted).get();order.verify(locks).lock("org:module-learning:learner:module-a");
+            verify(locks,never()).lock("org:module-authoring");
+            when(trusted.get()).thenReturn(new Actor("other","org",Set.of("EMPLOYEE")));clearInvocations(locks);
+            assertEquals(403,assertThrows(ModuleAuthoringService.Failure.class,()->port.learnerTransaction("module-a",()->"unreachable")).status());
+            verifyNoInteractions(locks);
+        } finally {org.springframework.security.core.context.SecurityContextHolder.clearContext();}
+    }
     @Test void employeeModuleSearchCombinesFiltersAndKeepsReadsSideEffectFree() {
         var modules=mock(ModuleAuthoringPort.class);var learning=mock(LearningContentPort.class);
         when(modules.actor()).thenReturn(new Actor("employee","org",Set.of("EMPLOYEE")));
         when(modules.transaction(any())).thenAnswer(c->c.<Supplier<?>>getArgument(0).get());
+        when(modules.learnerTransaction(any(),any())).thenAnswer(c2->c2.<Supplier<?>>getArgument(1).get());
+        when(modules.share(any(),any())).thenAnswer(c2->modules.lock(c2.getArgument(0),c2.getArgument(1)));
         when(modules.catalog("MicroSkill")).thenReturn(List.of(new Choice("skill","Skill")));
         when(modules.catalog("ModuleSkill")).thenReturn(List.of(new Choice("skill","Skill")));
         when(modules.documents("org")).thenReturn(List.of(module()));
@@ -157,6 +188,8 @@ class IndependentSkillFlowTest {
         var modules=mock(ModuleAuthoringPort.class);var learning=mock(LearningContentPort.class);
         when(modules.actor()).thenReturn(new Actor("employee","org",Set.of("EMPLOYEE")));
         when(modules.transaction(any())).thenAnswer(c->c.<Supplier<?>>getArgument(0).get());
+        when(modules.learnerTransaction(any(),any())).thenAnswer(c2->c2.<Supplier<?>>getArgument(1).get());
+        when(modules.share(any(),any())).thenAnswer(c2->modules.lock(c2.getArgument(0),c2.getArgument(1)));
         when(modules.catalog("MicroSkill")).thenReturn(List.of(new Choice("skill","Skill")));
         when(modules.catalog("ModuleSkill")).thenReturn(List.of(new Choice("skill","Skill")));
         var old=module();var newer=new Revision(2,"RELEASED",old.released().payload(),"expert","2026-11-17T00:00:00Z","expert","2026-11-17T00:00:00Z",null);
@@ -178,6 +211,8 @@ class IndependentSkillFlowTest {
         var organization=UUID.randomUUID();var learner=UUID.randomUUID();var modules=mock(ModuleAuthoringPort.class);var learning=mock(LearningContentPort.class);
         when(modules.actor()).thenReturn(new Actor(learner.toString(),organization.toString(),Set.of("EMPLOYEE")));
         when(modules.transaction(any())).thenAnswer(c->c.<Supplier<?>>getArgument(0).get());
+        when(modules.learnerTransaction(any(),any())).thenAnswer(c2->c2.<Supplier<?>>getArgument(1).get());
+        when(modules.share(any(),any())).thenAnswer(c2->modules.lock(c2.getArgument(0),c2.getArgument(1)));
         when(modules.lock(organization.toString(),"m")).thenReturn(Optional.of(module()));
         var selections=mock(CurrentRoleSelectionStore.class);var graph=mock(Neo4jCypher.class);
         var catalog=new CurrentRoleKnowledgeCatalog(selections,mock(RoleBaselineFlow.Catalog.class),graph,mock(RuleAssessmentContextJpaRepository.class),new com.fasterxml.jackson.databind.ObjectMapper(),100).independent(modules,learning,(a,d,r)->null);

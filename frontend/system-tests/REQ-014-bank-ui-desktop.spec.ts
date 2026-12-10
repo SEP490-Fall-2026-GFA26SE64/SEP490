@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import type { BankSession, BankView } from '../src/shared/api/questionBankApi'
 import { mkdirSync } from 'node:fs'
-import * as XLSX from 'xlsx'
+import { questionTemplateFile } from './support/questionTemplate'
 
 const root = '/api/v1/question-bank'
 const artifacts = 'documents/testing/system/assets/assessment-bank-ui-refinement-final-20261110'
@@ -56,9 +56,7 @@ test('desktop real draft save and staged import persist without publication', as
   expect(saved.versions.at(-1)?.content.knowledgeLevel).toBeNull()
   await page.getByRole('button', { name: 'Import questions', exact: true }).click()
   await capture(page, 'import-upload')
-  const workbook = XLSX.utils.book_new()
-  XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet([{ prompt: marker + ' imported draft', skillId: skill.id, optionA: 'One', optionB: 'Two', optionC: 'Three', optionD: 'Four', correctAnswer: 'A', knowledgeLevel: '', mandatory: 'false', explanation: '' }]), 'Questions')
-  await dialog.getByLabel('Select file', { exact: true }).setInputFiles({ name: 'ui-r2.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', buffer: XLSX.write(workbook, { type: 'buffer', bookType: 'xlsx' }) })
+  await dialog.getByLabel('Select file', { exact: true }).setInputFiles(questionTemplateFile([{ prompt: marker + ' imported draft', options: ['One', 'Two', 'Three', 'Four'], correct: 'A', skillCode: skill.id, mandatory: false }], 'ui-r2.xlsx'))
   await expect(dialog.getByRole('heading', { name: 'Review your questions' })).toBeVisible({ timeout: 45000 })
   await expect(dialog.getByRole('button', { name: 'Confirm import', exact: true })).toHaveCount(0, { timeout: 45000 })
   const ack = dialog.getByRole('checkbox')

@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Search, RefreshCw, SlidersHorizontal, History, Eye, Pencil, Briefcase, CheckCircle2, Edit3 } from 'lucide-react'
 import { WorkspaceSessionContext } from '../../../shared/auth/workspaceSession'
 import { useTranslation } from '../../../shared/i18n/LanguageContext'
@@ -88,7 +88,6 @@ function ScopeDirectory({ purpose }: { purpose: AssessmentPurpose }) {
     Object.entries({ ...patch, page: '0' }).forEach(([name, value]) => value ? next.set(name, value) : next.delete(name))
     setParams(next, { replace: true })
   }
-  const readyLabel = language === 'vi' ? 'Có thể cấu hình' : 'Ready to configure'
   const waitingLabel = language === 'vi' ? 'Chờ thiết lập vị trí' : 'Waiting for Role setup'
   const choices = loaded.value?.choices ?? [], owners = [...new Map(choices.map(c => [c.ownerId, { value: c.ownerId, label: c.ownerName }])).values()]
     .sort((a, b) => a.label.localeCompare(b.label, language) || a.value.localeCompare(b.value))
@@ -132,17 +131,21 @@ function ScopeDirectory({ purpose }: { purpose: AssessmentPurpose }) {
         <Combobox size="sm" value={owner} options={owners} className="bg-background" customTriggerLabel={`${t(purpose === 'BASELINE' ? 'scopedPolicy.role' : 'scopedPolicy.skill')}: ${owners.find(o => o.value === owner)?.label ?? t('scopedPolicy.allOwners')}`} placeholder={t('scopedPolicy.allOwners')} onChange={value => filter({ owner: value, level: '' })} /></label>
       {(purpose === 'SKILL_ASSESSMENT' || archived) && <label className="w-full min-w-0 sm:w-40"><span className="sr-only">{t(purpose === 'BASELINE' ? 'scopedPolicy.memberLevel' : 'scopedPolicy.knowledgeLevel')}</span>
         <Combobox size="sm" value={level} disabled={!owner} options={levels.map(c => ({ value: c.levelId, label: levelLabel(c.levelId, c.levelName) }))} className="bg-background" customTriggerLabel={`${t('baselineUX.levelFilter')}: ${levels.some(c => c.levelId === level) ? levelLabel(level, levels.find(c => c.levelId === level)!.levelName) : t('scopedPolicy.allLevels')}`} placeholder={t('scopedPolicy.allLevels')} onChange={value => filter({ level: value })} /></label>}
-      {!archived && !activeTab && <label className="w-full min-w-0 sm:w-40"><span className="sr-only">{t('scopedPolicy.status')}</span><Combobox size="sm" value={status} className="bg-background"
-        customTriggerLabel={purpose === 'BASELINE' ? status === 'ALL' ? t('scopedPolicy.allStatuses') : status ? t(`scopedPolicy.${status}`) : readyLabel : `${t('scopedPolicy.status')}: ${status ? t(`scopedPolicy.${status}`) : t('scopedPolicy.allStatuses')}`}
-        options={(purpose === 'BASELINE' ? ['', 'ALL', 'UNCONFIGURED', 'DRAFT'] : ['UNCONFIGURED', 'DRAFT', 'ACTIVE']).map(value => ({ value, label: purpose === 'BASELINE' && !value ? readyLabel : value === 'ALL' ? t('scopedPolicy.allStatuses') : t(`scopedPolicy.${value}`) }))} placeholder={purpose === 'BASELINE' ? readyLabel : t('scopedPolicy.allStatuses')} onChange={value => filter({ status: value })} /></label>}
+      {purpose === 'SKILL_ASSESSMENT' && !archived && !activeTab && <label className="w-full min-w-0 sm:w-40"><span className="sr-only">{t('scopedPolicy.status')}</span><Combobox size="sm" value={status} className="bg-background"
+        customTriggerLabel={`${t('scopedPolicy.status')}: ${status ? t(`scopedPolicy.${status}`) : t('scopedPolicy.allStatuses')}`}
+        options={['UNCONFIGURED', 'DRAFT', 'ACTIVE'].map(value => ({ value, label: t(`scopedPolicy.${value}`) }))} placeholder={t('scopedPolicy.allStatuses')} onChange={value => filter({ status: value })} /></label>}
       {(search || owner || level || status && !archived && !activeTab) && <Button variant="outline" size="sm" className="w-fit border-primary/30 text-primary hover:bg-secondary" onClick={() => { setSearchDraft({ query: '', value: '' }); setParams(archived ? { status: 'HISTORY' } : activeTab ? { status: 'ACTIVE' } : {}, { replace: true }) }}>{t('scopedPolicy.clear')}</Button>}
 
       <Button size="icon" variant="outline" className="size-8" disabled={!current} title={t('scopedPolicy.refresh')} aria-label={t('scopedPolicy.refresh')} onClick={() => setReload(v => v + 1)}><RefreshCw size={14} /></Button>
       </div></div>
+      {purpose === 'BASELINE' && !archived && !activeTab && <div role="group" aria-label={t('baselineConfig.filters.label')} className="mt-3 flex flex-wrap gap-2">
+        {(['', 'UNCONFIGURED', 'DRAFT', 'ALL'] as const).map(value => <Button key={value || 'WORKLIST'} size="sm" variant={status === value ? 'secondary' : 'outline'} aria-pressed={status === value}
+          className={status === value ? 'border border-primary font-semibold text-primary-hover' : undefined} onClick={() => filter({ status: value })}>{t(`baselineConfig.filters.${value || 'WORKLIST'}`)}</Button>)}
+      </div>}
     </CardHeader>
     {!current && <Text role="status" variant="caption">{t('scopedPolicy.loading')}</Text>}
     {current?.error != null && <Card><CardContent className="space-y-3 pt-5"><ConfigError error={current.error} /><Button variant="outline" onClick={() => setReload(v => v + 1)}>{t('scopedPolicy.retry')}</Button></CardContent></Card>}
-    {data && data.issues.length > 0 && <Card><CardContent className="space-y-2 p-4"><Text role="status" tone="foreground">{t('scopedPolicy.catalogIssues')}</Text>
+    {data && purpose === 'SKILL_ASSESSMENT' && data.issues.length > 0 && <Card><CardContent className="space-y-2 p-4"><Text role="status" tone="foreground">{t('scopedPolicy.catalogIssues')}</Text>
       {data.issues.map(issue => <Text variant="body-sm" key={`${issue.ownerId}:${issue.levelName}:${issue.code}`}>{issue.ownerName} · {issue.levelName}: {t(`scopedPolicy.errors.${issue.code}`, t('scopedPolicy.notReady'))}</Text>)}
     </CardContent></Card>}
     {data && (data.rows.length === 0 ? <Card><CardContent className="p-6"><Text role="status">{t(archived ? 'baselineUX.emptyArchive' : 'scopedPolicy.empty')}</Text></CardContent></Card> :
@@ -152,9 +155,12 @@ function ScopeDirectory({ purpose }: { purpose: AssessmentPurpose }) {
         <td className="max-w-xs break-words px-3 py-3"><span className="font-semibold">{row.scope.ownerName}</span>{purpose === 'SKILL_ASSESSMENT' && <Text variant="caption" className="mt-0.5">{row.scope.ownerId}</Text>}</td>{showLevel && <td className="px-3 py-3">{levelLabel(row.scope.levelId, row.scope.levelName)}</td>}
         <td className="px-3 py-3"><div className="flex flex-wrap gap-2"><Badge className={row.status === 'WAITING' ? 'border-warning bg-warning/15 text-foreground' : undefined} variant={row.status === 'ACTIVE' ? 'success' : row.status === 'DRAFT' || purpose === 'SKILL_ASSESSMENT' && row.status === 'UNCONFIGURED' ? 'secondary' : 'outline'}>{row.status === 'WAITING' ? waitingLabel : t(archived ? 'baselineUX.archivedStatus' : `scopedPolicy.${row.status}`)}</Badge>
           {!archived && row.hasDraft && row.status === 'ACTIVE' && <Badge variant="secondary">{t('scopedPolicy.DRAFT')}</Badge>}</div>
-          {!archived && !row.scope.ready && <Text variant="caption" className="mt-1">{purpose === 'BASELINE' ? language === 'vi' ? 'Catalog vị trí chưa hoàn chỉnh. Cần cấu hình kỹ năng yêu cầu.' : 'Role catalog setup is incomplete. Required Skills must be configured.' : t('scopedPolicy.notReady')}</Text>}</td>
+          {!archived && !row.scope.ready && (purpose === 'BASELINE' ? <div className="mt-1 space-y-0.5">
+          {(data.issues.filter(issue => issue.ownerId === row.scope.ownerId).length ? data.issues.filter(issue => issue.ownerId === row.scope.ownerId).map(issue => `${issue.levelName}: ${t(`scopedPolicy.errors.${issue.code}`, t('scopedPolicy.notReady'))}`) : [language === 'vi' ? 'Catalog vị trí chưa hoàn chỉnh. Cần cấu hình kỹ năng yêu cầu.' : 'Role catalog setup is incomplete. Required Skills must be configured.']).map(text => <Text key={text} variant="caption">{text}</Text>)}
+          <Link to="/ld-manager/roles" className="inline-block text-caption font-semibold text-primary hover:text-primary-hover">{t('baselineConfig.fixCatalog')} →</Link>
+        </div> : <Text variant="caption" className="mt-1">{t('scopedPolicy.notReady')}</Text>)}</td>
         <td className="px-3 py-3"><Text variant="caption">{archived ? `${row.archivedCount} ${t('baselineUX.archivedItems')}` : row.activeVersion !== null ? `${t('scopedPolicy.ACTIVE')} · v${row.activeVersion}` : t(row.hasDraft ? 'baselineUX.draftVersion' : 'baselineUX.noVersion')}</Text></td>
-        <td className="px-3 py-3"><div className="flex justify-end gap-1.5"><Button size="icon" variant="outline" className="size-8" title={t(archived ? 'baselineUX.viewHistory' : row.status === 'UNCONFIGURED' ? 'scopedPolicy.configure' : 'baselineWizard.edit')} aria-label={t(archived ? 'baselineUX.viewHistory' : row.status === 'UNCONFIGURED' ? 'scopedPolicy.configure' : 'baselineWizard.edit')} disabled={!current || purpose === 'BASELINE' && !archived && !row.scope.ready} onClick={() => {
+        <td className="px-3 py-3"><div className="flex justify-end gap-1.5"><Button size="icon" variant="outline" className="size-8" title={purpose === 'BASELINE' && !archived && !row.scope.ready ? t('baselineConfig.disabledReason') : t(archived ? 'baselineUX.viewHistory' : row.status === 'UNCONFIGURED' ? 'scopedPolicy.configure' : 'baselineWizard.edit')} aria-label={t(archived ? 'baselineUX.viewHistory' : row.status === 'UNCONFIGURED' ? 'scopedPolicy.configure' : 'baselineWizard.edit')} disabled={!current || purpose === 'BASELINE' && !archived && !row.scope.ready} onClick={() => {
           if (archived) { setNotice(false); setInitialAction('view'); setSelectedScope(row.scope.key); return }
           setNotice(false); setInitialAction(row.status === 'UNCONFIGURED' || row.draftIncomplete ? 'configure' : 'edit'); setSelectedScope(row.scope.key)
         }}>{archived ? <History size={14} /> : <Pencil size={14} />}</Button>

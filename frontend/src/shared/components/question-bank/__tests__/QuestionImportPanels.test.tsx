@@ -12,18 +12,18 @@ it('counts accepted drafts, rejected rows and distinct matching candidates witho
  for (const [label, count] of [['Total rows', '3'], ['Accepted drafts', '2'], ['Rejected rows', '1'], ['Matching content', '1']]) expect(within(screen.getByText(label).parentElement!).getByText(count)).toBeTruthy()
 })
 it('maps actual Excel source rows and retains unsupported errors verbatim', () => {
- expect(importIssueLocation('Row 2: invalid skillId', [2, 7], true, copy)).toBe('Excel row 7: invalid skillId')
- expect(importIssueLocation('Row 1: invalid prompt', [1], false, copy)).toBe('JSON item 1: invalid prompt')
- expect(importIssueLocation('Storage unavailable', [], false, copy)).toBe('Storage unavailable')
+ expect(importIssueLocation('Row 2: invalid skillId', [2, 7], copy)).toBe('Excel row 7: invalid skillId')
+ expect(importIssueLocation('Row 3: invalid prompt', [2, 7], copy)).toBe('Row 3: invalid prompt')
+ expect(importIssueLocation('Storage unavailable', [], copy)).toBe('Storage unavailable')
 })
 it('offers keyboard file browsing and accepts dropped files only when enabled', () => {
  const upload = vi.fn(), template = vi.fn()
- const file = new File(['[]'], 'questions.json', { type: 'application/json' })
+ const file = new File(['x'], 'questions.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
  const props = { busy: false, file: { name: file.name, bytes: file.size }, maxBytes: 10485760, maxRows: 500, onUpload: upload, onTemplate: template, copy }
  const view = render(<QuestionImportUpload {...props} />)
  fireEvent.drop(screen.getByText('Drag and drop your file here').parentElement!, { dataTransfer: { files: [file] } })
  expect(upload).toHaveBeenCalledWith(file)
- expect(screen.getByText('questions.json')).toBeTruthy()
+ expect(screen.getByText('questions.xlsx')).toBeTruthy()
  expect(screen.getByRole('button', { name: 'Browse files' })).toBeTruthy()
  fireEvent.click(screen.getByRole('button', { name: 'Excel template' }))
  expect(template).toHaveBeenCalledWith('en')

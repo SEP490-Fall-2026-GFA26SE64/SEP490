@@ -30,12 +30,14 @@ public final class AdaptiveAttemptJpa {
     <T> T transaction(boolean actor, Supplier<T> work) {
         if (TransactionSynchronizationManager.isActualTransactionActive()) throw new IllegalStateException("Use one attempt transaction boundary");
         actorCoordinated.set(actor);
-        try { return read(() -> transactions.execute(status -> work.get())); }
+        try { return DeadlockRetry.run("adaptive-attempt", () -> read(() -> transactions.execute(status -> work.get()))); }
         finally { scope.remove(); actorCoordinated.remove(); }
     }
 
     <T> T scoped(Scope expected, Supplier<T> work) {
         return transaction(true, () -> {
+            // Account row first, then advisory locks (see PostgresAdvisoryLocks.lockAccount).
+            data.locks().lockAccount(expected.learnerId());
             data.locks().lock("AB-ATTEMPT-ACTOR-V1\n" + expected.organizationId() + "\n" + expected.learnerId());
             data.attempts().lockInProgress(expected.organizationId(), expected.learnerId(), expected.jobPositionId());
             return inScope(expected, work);
