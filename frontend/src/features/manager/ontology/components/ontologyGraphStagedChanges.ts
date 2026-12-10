@@ -907,33 +907,68 @@ export function analyzeStagedChanges(
       const skillKeys = new Set([ch.id, ch.snapshot.code].filter(Boolean))
       const refs: StagedChangeConflictRef[] = []
 
-      effective.targetRoles.forEach((r) => {
+      // Evaluate references BEFORE this delete_skill strips them out of effective catalog
+      const catalogWithoutThisDelete = applyStagedChangesToCatalog(
+        baseComps,
+        baseSkills,
+        basePrereqs,
+        baseModules,
+        baseRoles,
+        changes.filter((c) => c.changeId !== ch.changeId)
+      )
+
+      const formatRoleRef = (r: TargetRoleModel) => {
+        const status = String(r.status || 'DRAFT').toUpperCase()
+        const locked = status === 'PUBLISHED' || status === 'APPROVED' || status === 'SUBMITTED'
+        const ver = r.version ? ` v${r.version}` : ''
+        return {
+          locked,
+          label: `${r.code}${ver} — ${r.title} [${status}${locked ? ' · Locked' : ''}]`,
+        }
+      }
+
+      const lockedLabels: string[] = []
+      const removableLabels: string[] = []
+
+      catalogWithoutThisDelete.targetRoles.forEach((r) => {
         const used = (r.skillTargets || []).some(
           (st) => skillKeys.has(st.skillId) || (st.skillCode ? skillKeys.has(st.skillCode) : false)
         )
         if (used) {
-          refs.push({ kind: 'targetRole', label: `${r.code} — ${r.title}` })
+          const info = formatRoleRef(r)
+          refs.push({ kind: 'targetRole', label: info.label })
+          if (info.locked) lockedLabels.push(info.label)
+          else removableLabels.push(info.label)
         }
       })
 
-      effective.competencies.forEach((c) => {
+      catalogWithoutThisDelete.competencies.forEach((c) => {
         if ((c.skillIds || []).some((sid) => skillKeys.has(sid))) {
           const code = c.code && c.code.length <= 24 ? c.code : 'PRACTICE'
-          refs.push({ kind: 'competency', label: `${code} — ${c.name}` })
+          const lbl = `${code} — ${c.name}`
+          refs.push({ kind: 'competency', label: lbl })
+          removableLabels.push(lbl)
         }
       })
 
-      effective.prerequisites.forEach((p) => {
+      catalogWithoutThisDelete.prerequisites.forEach((p) => {
         if (skillKeys.has(p.sourceSkillId) || (p.sourceSkillCode && skillKeys.has(p.sourceSkillCode))) {
-          refs.push({ kind: 'skill', label: `Prerequisite: ${p.targetSkillCode || p.targetSkillName}` })
+          const lbl = `Prerequisite: ${p.targetSkillCode || p.targetSkillName}`
+          refs.push({ kind: 'skill', label: lbl })
+          removableLabels.push(lbl)
         } else if (skillKeys.has(p.targetSkillId) || (p.targetSkillCode && skillKeys.has(p.targetSkillCode))) {
-          refs.push({ kind: 'skill', label: `Prerequisite: ${p.sourceSkillCode || p.sourceSkillName}` })
+          const lbl = `Required by: ${p.sourceSkillCode || p.sourceSkillName}`
+          refs.push({ kind: 'skill', label: lbl })
+          removableLabels.push(lbl)
         }
       })
 
-      effective.modules.forEach((m) => {
+      catalogWithoutThisDelete.modules.forEach((m) => {
         if ((m.teachesSkillIds || []).some((sid) => skillKeys.has(sid))) {
-          refs.push({ kind: 'module', label: `${m.code} — ${m.title}` })
+          const modCode = m.code && m.code.length <= 24 ? m.code : 'MODULE'
+          const lbl = `Module: ${modCode} — ${m.title} [Read-only]`
+          refs.push({ kind: 'module', label: lbl })
+          lockedLabels.push(lbl)
         }
       })
 
@@ -941,14 +976,20 @@ export function analyzeStagedChanges(
         const uniqueRefs = Array.from(
           new Map(refs.map((r) => [`${r.kind}::${r.label}`, r])).values()
         )
+        const reason =
+          lockedLabels.length > 0
+            ? `Blocked by locked/read-only reference(s): ${Array.from(new Set(lockedLabels)).join(', ')}. These cannot be unlinked automatically.`
+            : `Cannot delete micro-skill ${ch.snapshot.code} while referenced (${uniqueRefs.length} link(s)). Click "Remove All Relations" to unlink them.`
         conflicts.push({
-          reason: `Cannot delete micro-skill ${ch.snapshot.code} while it is still referenced. Remove these references first or exclude this change.`,
+          reason,
           references: uniqueRefs,
         })
       }
     } else if (ch.kind === 'delete_competency') {
       const compKeys = new Set([ch.id, ch.snapshot.code].filter(Boolean))
       const refs: StagedChangeConflictRef[] = []
+      const lockedLabels: string[] = []
+      const removableLabels: string[] = []
 
       effective.targetRoles.forEach((r) => {
         const inDirect = (r.competencyIds || []).some((cid) => compKeys.has(cid))
@@ -956,7 +997,13 @@ export function analyzeStagedChanges(
           (ids || []).some((cid) => compKeys.has(cid))
         )
         if (inDirect || inLevels) {
-          refs.push({ kind: 'targetRole', label: `${r.code} — ${r.title}` })
+          const status = String(r.status || 'DRAFT').toUpperCase()
+          const locked = status === 'PUBLISHED' || status === 'APPROVED' || status === 'SUBMITTED'
+          const ver = r.version ? ` v${r.version}` : ''
+          const lbl = `${r.code}${ver} — ${r.title} [${status}${locked ? ' · Locked' : ''}]`
+          refs.push({ kind: 'targetRole', label: lbl })
+          if (locked) lockedLabels.push(lbl)
+          else removableLabels.push(lbl)
         }
       })
 
@@ -974,7 +1021,9 @@ export function analyzeStagedChanges(
       mappedSkillIds.forEach((sid) => {
         const sk = effective.microSkills.find((s) => s.id === sid || s.code === sid)
         if (sk) {
-          refs.push({ kind: 'skill', label: `${sk.code} — ${sk.name}` })
+          const lbl = `${sk.code} — ${sk.name}`
+          refs.push({ kind: 'skill', label: lbl })
+          removableLabels.push(lbl)
         }
       })
 
@@ -982,8 +1031,12 @@ export function analyzeStagedChanges(
         const uniqueRefs = Array.from(
           new Map(refs.map((r) => [`${r.kind}::${r.label}`, r])).values()
         )
+        const reason =
+          lockedLabels.length > 0
+            ? `Blocked by locked role(s): ${Array.from(new Set(lockedLabels)).join(', ')}. Published/approved role versions cannot be edited.`
+            : `Cannot delete competency ${ch.snapshot.code} while referenced (${uniqueRefs.length} link(s)). Click "Remove All Relations" to unlink them.`
         conflicts.push({
-          reason: `Cannot delete competency ${ch.snapshot.code} while it is still referenced by target role(s) or mapped micro-skill(s). Unlink them first or exclude this change.`,
+          reason,
           references: uniqueRefs,
         })
       }
@@ -1183,19 +1236,26 @@ export function analyzeStagedChanges(
       const deletedSkillIds = new Set(
         changes.filter((c): c is Extract<StagedGraphChange, { kind: 'delete_skill' }> => c.kind === 'delete_skill').map((c) => c.id)
       )
-      const roleCompRefs = [
+      const prevRoleCompRefs = new Set([
+        ...(ch.prevRole.competencyIds || []),
+        ...Object.values(ch.prevRole.levelCompetencies || {}).flat(),
+      ])
+      const nextRoleCompRefs = [
         ...(ch.nextRole.competencyIds || []),
         ...Object.values(ch.nextRole.levelCompetencies || {}).flat(),
       ]
-      if (roleCompRefs.some((cid) => deletedCompIds.has(cid))) {
+      // Only conflict if this update_role ADDS a competency that is staged for deletion
+      if (nextRoleCompRefs.some((cid) => deletedCompIds.has(cid) && !prevRoleCompRefs.has(cid))) {
         conflicts.push({
-          reason: `Target role ${ch.roleCode} references a competency that is staged for deletion.`,
+          reason: `Target role ${ch.roleCode} adds a competency that is staged for deletion.`,
           references: [{ kind: 'targetRole', label: `${ch.roleCode} — ${ch.roleTitle}` }],
         })
       }
-      if ((ch.nextRole.skillTargets || []).some((st) => deletedSkillIds.has(st.skillId))) {
+      const prevRoleSkillRefs = new Set((ch.prevRole.skillTargets || []).map((st) => st.skillId))
+      // Only conflict if this update_role ADDS a micro-skill that is staged for deletion
+      if ((ch.nextRole.skillTargets || []).some((st) => deletedSkillIds.has(st.skillId) && !prevRoleSkillRefs.has(st.skillId))) {
         conflicts.push({
-          reason: `Target role ${ch.roleCode} references a micro-skill that is staged for deletion.`,
+          reason: `Target role ${ch.roleCode} adds a micro-skill that is staged for deletion.`,
           references: [{ kind: 'targetRole', label: `${ch.roleCode} — ${ch.roleTitle}` }],
         })
       }
