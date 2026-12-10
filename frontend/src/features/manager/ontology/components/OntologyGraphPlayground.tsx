@@ -3864,6 +3864,7 @@ function OntologyGraphPlaygroundInner({
     setIsCommittingChanges(true)
     const idMap = new Map<string, string>()
     const createdSkillVersions = new Map<string, string | null>()
+    const workingCompSkillIds = new Map<string, string[]>()
     const resolveId = (id: string) => idMap.get(id) ?? id
     const committedChangeIds = new Set<string>()
 
@@ -3903,7 +3904,16 @@ function OntologyGraphPlaygroundInner({
             jobPositionTitle: ch.next.jobPositionTitle || defaultJobPositionTitle || undefined,
           })
         } else if (ch.kind === 'delete_competency') {
-          await deleteCompetency(organizationId, resolveId(ch.id))
+          let realId = resolveId(ch.id)
+          if (realId.startsWith('local-')) {
+            const byCode = competenciesRef.current.find(
+              (c) => (c.code || '').trim().toUpperCase() === (ch.snapshot.code || '').trim().toUpperCase()
+            )
+            if (byCode?.id) realId = byCode.id
+          }
+          if (!realId.startsWith('local-')) {
+            await deleteCompetency(organizationId, realId)
+          }
         } else if (ch.kind === 'create_skill') {
           const existingSkill = microSkillsRef.current.find(
             (s) => (s.code || '').trim().toUpperCase() === ch.data.code.trim().toUpperCase()
@@ -3950,13 +3960,26 @@ function OntologyGraphPlaygroundInner({
           createdSkillVersions.set(realId, updated.version ?? null)
           onSkillDefinitionUpdatedRef.current?.(updated)
         } else if (ch.kind === 'delete_skill') {
-          await deleteMicroSkill(organizationId, resolveId(ch.id))
+          let realId = resolveId(ch.id)
+          if (realId.startsWith('local-')) {
+            const byCode = microSkillsRef.current.find(
+              (s) => (s.code || '').trim().toUpperCase() === (ch.snapshot.code || '').trim().toUpperCase()
+            )
+            if (byCode?.id) realId = byCode.id
+          }
+          if (!realId.startsWith('local-')) {
+            await deleteMicroSkill(organizationId, realId)
+          }
         } else if (ch.kind === 'add_has_skill') {
           const realCompId = resolveId(ch.compId)
           const realSkillId = resolveId(ch.skillId)
-          const comp = effectiveCatalogRef.current.competencies.find((c) => c.id === ch.compId || c.id === realCompId)
+          const comp =
+            competenciesRef.current.find((c) => c.id === realCompId || c.id === ch.compId) ??
+            effectiveCatalogRef.current.competencies.find((c) => c.id === ch.compId || c.id === realCompId)
           if (comp) {
-            const nextSkills = Array.from(new Set([...(comp.skillIds || []).map(resolveId), realSkillId]))
+            const baseSkills = workingCompSkillIds.get(realCompId) ?? (comp.skillIds || []).map(resolveId)
+            const nextSkills = Array.from(new Set([...baseSkills, realSkillId]))
+            workingCompSkillIds.set(realCompId, nextSkills)
             await updateCompetency(organizationId, realCompId, {
               name: comp.name,
               description: comp.description || '--',
@@ -3970,9 +3993,13 @@ function OntologyGraphPlaygroundInner({
         } else if (ch.kind === 'remove_has_skill') {
           const realCompId = resolveId(ch.compId)
           const realSkillId = resolveId(ch.skillId)
-          const comp = effectiveCatalogRef.current.competencies.find((c) => c.id === ch.compId || c.id === realCompId)
+          const comp =
+            competenciesRef.current.find((c) => c.id === realCompId || c.id === ch.compId) ??
+            effectiveCatalogRef.current.competencies.find((c) => c.id === ch.compId || c.id === realCompId)
           if (comp) {
-            const nextSkills = (comp.skillIds || []).map(resolveId).filter((id) => id !== realSkillId)
+            const baseSkills = workingCompSkillIds.get(realCompId) ?? (comp.skillIds || []).map(resolveId)
+            const nextSkills = baseSkills.filter((id) => id !== realSkillId && id !== ch.skillCode)
+            workingCompSkillIds.set(realCompId, nextSkills)
             await updateCompetency(organizationId, realCompId, {
               name: comp.name,
               description: comp.description || '--',
@@ -4149,6 +4176,179 @@ function OntologyGraphPlaygroundInner({
     }
   }
 
+  const handleRemoveAllRelationsForStagedDelete = (ch: StagedGraphChange) => {
+    if (ch.kind !== 'delete_competency' && ch.kind !== 'delete_skill') return
+    const idx = stagedChangesRef.current.findIndex((c) => c.changeId === ch.changeId)
+    if (idx === -1) return
+
+    const catalogBeforeDelete = applyStagedChangesToCatalog(
+      competenciesRef.current,
+      microSkillsRef.current,
+      prerequisitesRef.current,
+      learningModulesRef.current,
+      targetRolesRef.current,
+      stagedChangesRef.current.slice(0, idx)
+    )
+
+    const unlinkChanges: StagedGraphChange[] = []
+    const makeId = () => `chg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
+    const edgeIdsToRemove: string[] = []
+
+    if (ch.kind === 'delete_competency') {
+      const comp = catalogBeforeDelete.competencies.find((c) => c.id === ch.id)
+      const compKeys = new Set([ch.id, ch.snapshot.code].filter(Boolean))
+
+      ;(comp?.skillIds ?? ch.snapshot.skillIds ?? []).forEach((sid) => {
+        const sk = catalogBeforeDelete.microSkills.find((s) => s.id === sid || s.code === sid)
+        if (sk) {
+          unlinkChanges.push({
+            changeId: makeId(),
+            kind: 'remove_has_skill',
+            compId: ch.id,
+            compCode: comp?.code || ch.snapshot.code,
+            compName: comp?.name || ch.snapshot.name,
+            skillId: sk.id,
+            skillCode: sk.code,
+            skillName: sk.name,
+          })
+          edgeIdsToRemove.push(`has-skill-${ch.id}-${sk.id}`)
+        }
+      })
+
+      catalogBeforeDelete.targetRoles.forEach((r) => {
+        const status = String(r.status || '').toLowerCase()
+        if (status === 'published' || status === 'approved' || status === 'submitted') return
+        const inDirect = (r.competencyIds || []).some((cid) => compKeys.has(cid))
+        const inLevels = Object.values(r.levelCompetencies || {}).some((ids) =>
+          (ids || []).some((cid) => compKeys.has(cid))
+        )
+        if (!inDirect && !inLevels) return
+        const nextLevelComps: Record<string, string[]> = {}
+        Object.entries(r.levelCompetencies || {}).forEach(([lvl, ids]) => {
+          nextLevelComps[lvl] = (ids || []).filter((cid) => !compKeys.has(cid))
+        })
+        unlinkChanges.push({
+          changeId: makeId(),
+          kind: 'update_role',
+          roleId: r.id,
+          roleCode: r.code,
+          roleTitle: r.title,
+          summary: `Unlinked ${ch.snapshot.code}`,
+          prevRole: r,
+          nextRole: {
+            ...r,
+            competencyIds: (r.competencyIds || []).filter((cid) => !compKeys.has(cid)),
+            levelCompetencies: nextLevelComps,
+          },
+        })
+      })
+    } else {
+      const sk = catalogBeforeDelete.microSkills.find((s) => s.id === ch.id)
+      const skillKeys = new Set([ch.id, ch.snapshot.code].filter(Boolean))
+
+      catalogBeforeDelete.competencies.forEach((c) => {
+        if ((c.skillIds || []).some((sid) => skillKeys.has(sid))) {
+          unlinkChanges.push({
+            changeId: makeId(),
+            kind: 'remove_has_skill',
+            compId: c.id,
+            compCode: c.code,
+            compName: c.name,
+            skillId: ch.id,
+            skillCode: sk?.code || ch.snapshot.code,
+            skillName: sk?.name || ch.snapshot.name,
+          })
+          edgeIdsToRemove.push(`has-skill-${c.id}-${ch.id}`)
+        }
+      })
+
+      catalogBeforeDelete.prerequisites.forEach((p) => {
+        const matchesSource = skillKeys.has(p.sourceSkillId) || (p.sourceSkillCode ? skillKeys.has(p.sourceSkillCode) : false)
+        const matchesTarget = skillKeys.has(p.targetSkillId) || (p.targetSkillCode ? skillKeys.has(p.targetSkillCode) : false)
+        if (matchesSource || matchesTarget) {
+          unlinkChanges.push({
+            changeId: makeId(),
+            kind: 'remove_prereq',
+            sourceSkillId: p.sourceSkillId,
+            sourceCode: p.sourceSkillCode || p.sourceSkillId,
+            sourceName: p.sourceSkillName || p.sourceSkillId,
+            targetSkillId: p.targetSkillId,
+            targetCode: p.targetSkillCode || p.targetSkillId,
+            targetName: p.targetSkillName || p.targetSkillId,
+          })
+          edgeIdsToRemove.push(`prereq-${p.sourceSkillId}-${p.targetSkillId}`)
+        }
+      })
+
+      catalogBeforeDelete.targetRoles.forEach((r) => {
+        const status = String(r.status || '').toLowerCase()
+        if (status === 'published' || status === 'approved' || status === 'submitted') return
+        const used = (r.skillTargets || []).some(
+          (st) => skillKeys.has(st.skillId) || (st.skillCode ? skillKeys.has(st.skillCode) : false)
+        )
+        if (!used) return
+        unlinkChanges.push({
+          changeId: makeId(),
+          kind: 'update_role',
+          roleId: r.id,
+          roleCode: r.code,
+          roleTitle: r.title,
+          summary: `Unlinked ${ch.snapshot.code}`,
+          prevRole: r,
+          nextRole: {
+            ...r,
+            skillTargets: (r.skillTargets || []).filter(
+              (st) => !(skillKeys.has(st.skillId) || (st.skillCode ? skillKeys.has(st.skillCode) : false))
+            ),
+          },
+        })
+      })
+    }
+
+    if (unlinkChanges.length === 0) {
+      const currentConflicts = stagedConflictsMap.get(ch.changeId) || []
+      const refLabels = currentConflicts.flatMap((c) => c.references.map((r) => r.label))
+      toast({
+        title: copy('No Removable Relationships Found', 'Không có liên kết nào có thể tự gỡ'),
+        description:
+          refLabels.length > 0
+            ? copy(
+                `Blocked by locked/read-only reference(s): ${refLabels.join(', ')}`,
+                `Bị chặn bởi liên kết đã khóa/chỉ đọc: ${refLabels.join(', ')}`
+              )
+            : copy(
+                'Remaining references belong to locked/published roles or learning modules.',
+                'Các liên kết còn lại thuộc về vai trò đã xuất bản hoặc học phần.'
+              ),
+        variant: 'default',
+      })
+      return
+    }
+
+    updateStagedChanges((prev) => {
+      const targetIdx = prev.findIndex((c) => c.changeId === ch.changeId)
+      if (targetIdx === -1) return prev
+      return [...prev.slice(0, targetIdx), ...unlinkChanges, ...prev.slice(targetIdx)]
+    })
+
+    if (edgeIdsToRemove.length > 0 && edgesDataSetRef.current) {
+      const existing = edgeIdsToRemove.filter((eid) => Boolean(edgesDataSetRef.current?.get(eid)))
+      if (existing.length > 0) {
+        edgesDataSetRef.current.remove(existing)
+        setCanvasEdges((prev) => prev.filter((e) => !existing.includes(String(e.id || ''))))
+      }
+    }
+
+    toast({
+      title: copy('Relationships Removed (Staged)', 'Đã gỡ các liên kết (tạm thời)'),
+      description: copy(
+        `Staged ${unlinkChanges.length} unlink change(s) before deleting ${ch.snapshot.code}.`,
+        `Đã thêm ${unlinkChanges.length} thao tác gỡ liên kết trước khi xóa ${ch.snapshot.code}.`
+      ),
+      variant: 'success',
+    })
+  }
+
   const requestDeleteSelectedNode = (node: PlaygroundCustomNode) => {
     if (node.nodeType !== 'competency' && node.nodeType !== 'skill') return
     if (isNodeCrossDept(node)) {
@@ -4176,7 +4376,7 @@ function OntologyGraphPlaygroundInner({
             code: base?.code || node.code,
             name: base?.name || node.name,
             description: base?.description || node.definition || '',
-            status: (base?.status === 'DRAFT' ? 'DRAFT' : 'ACTIVE'),
+            status: base?.status === 'DRAFT' ? 'DRAFT' : 'ACTIVE',
             skillIds: base?.skillIds || [],
           },
         },
@@ -4194,7 +4394,7 @@ function OntologyGraphPlaygroundInner({
             code: base?.code || node.code,
             name: base?.name || node.name,
             description: base?.description || node.definition || '',
-            status: (base?.status === 'DRAFT' ? 'DRAFT' : 'ACTIVE'),
+            status: base?.status === 'DRAFT' ? 'DRAFT' : 'ACTIVE',
             provision: node.provision || provisionForm(skillDefinitionsRef.current[node.id]),
           },
         },
@@ -5498,6 +5698,23 @@ function OntologyGraphPlaygroundInner({
                                 </Button>
                               </div>
                             </div>
+                            {hasConflict && (ch.kind === 'delete_competency' || ch.kind === 'delete_skill') && (
+                              <div className="pt-1 border-t border-amber-300/60 flex flex-col gap-1.5">
+                                <span className="text-[10px] text-amber-900 leading-snug break-words">
+                                  {itemConflicts[0]?.reason}
+                                </span>
+                                <div className="flex justify-end">
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => handleRemoveAllRelationsForStagedDelete(ch)}
+                                    className="h-6 px-2 text-[10px] font-semibold border-amber-400 text-amber-900 bg-white hover:bg-amber-100 shrink-0"
+                                  >
+                                    {copy('Remove All Relations', 'Gỡ tất cả liên kết')}
+                                  </Button>
+                                </div>
+                              </div>
+                            )}
                           </div>
                         )
                       })
@@ -6209,6 +6426,18 @@ function OntologyGraphPlaygroundInner({
                                 <Eye className="h-3.5 w-3.5" />
                               </Button>
                             </div>
+                            {(ch.kind === 'delete_competency' || ch.kind === 'delete_skill') && (
+                              <div className="pt-1 border-t border-amber-300/60 flex items-center justify-end">
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => handleRemoveAllRelationsForStagedDelete(ch)}
+                                  className="h-6 px-2 text-[10px] font-semibold border-amber-400 text-amber-900 bg-white hover:bg-amber-100 shrink-0"
+                                >
+                                  {copy('Remove All Relations', 'Gỡ tất cả liên kết')}
+                                </Button>
+                              </div>
+                            )}
                           </div>
                         )
                       })}
@@ -6740,27 +6969,54 @@ function OntologyGraphPlaygroundInner({
                       <span>{copy('No conflicts detected. This change is ready to save.', 'Không phát hiện xung đột. Thay đổi này đã sẵn sàng lưu.')}</span>
                     </div>
                   ) : (
-                    detailConflicts.map((c, idx) => (
-                      <div key={idx} className="rounded-xl border border-amber-300 bg-amber-50/50 p-3 space-y-2 text-xs">
-                        <div className="flex items-start gap-2">
-                          <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                          <p className="font-semibold text-amber-950 leading-snug">{c.reason}</p>
-                        </div>
-                        {c.references.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 pl-6">
-                            {c.references.map((ref, rIdx) => (
-                              <Badge key={rIdx} variant="outline" className="text-[10px] bg-card border-amber-300 text-amber-900">
-                                {ref.label}
-                              </Badge>
-                            ))}
+                    <>
+                      {detailConflicts.map((c, idx) => (
+                        <div key={idx} className="rounded-xl border border-amber-300 bg-amber-50/50 p-3 space-y-2 text-xs">
+                          <div className="flex items-start gap-2">
+                            <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                            <p className="font-semibold text-amber-950 leading-snug">{c.reason}</p>
                           </div>
-                        )}
-                      </div>
-                    ))
+                          {c.references.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5 pl-6">
+                              {c.references.map((ref, rIdx) => (
+                                <Badge key={rIdx} variant="outline" className="text-[10px] bg-card border-amber-300 text-amber-900">
+                                  {ref.label}
+                                </Badge>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                      {(inspectingChange.kind === 'delete_competency' || inspectingChange.kind === 'delete_skill') && (
+                        <div className="flex justify-end pt-1">
+                          <Button
+                            variant="destructive"
+                            size="sm"
+                            onClick={() => handleRemoveAllRelationsForStagedDelete(inspectingChange)}
+                            className="gap-1.5"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                            <span>{copy('Remove All Relationships', 'Gỡ tất cả liên kết')}</span>
+                          </Button>
+                        </div>
+                      )}
+                    </>
                   )}
                 </TabsContent>
               </Tabs>
               <DialogFooter>
+                {detailConflicts.length > 0 &&
+                  (inspectingChange.kind === 'delete_competency' || inspectingChange.kind === 'delete_skill') && (
+                    <Button
+                      variant="destructive"
+                      size="sm"
+                      onClick={() => handleRemoveAllRelationsForStagedDelete(inspectingChange)}
+                      className="gap-1.5 mr-auto"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      <span>{copy('Remove All Relationships', 'Gỡ tất cả liên kết')}</span>
+                    </Button>
+                  )}
                 <Button
                   variant="outline"
                   size="sm"
