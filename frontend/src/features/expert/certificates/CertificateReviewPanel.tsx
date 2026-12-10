@@ -29,22 +29,22 @@ export function CertificateReviewPanel({ scope }: { scope: string }) {
       <div className="flex items-center gap-2"><div className="w-48"><Combobox size="sm" value={status} clearable={false} aria-label={vi ? 'Trạng thái duyệt' : 'Review status'} options={[{ value: 'PENDING', label: vi ? 'Chờ duyệt' : 'Pending review' }, { value: 'REVIEWED', label: vi ? 'Lịch sử duyệt' : 'Review history' }]} onChange={value => { setStatus(value as 'PENDING' | 'REVIEWED'); setOffset(0) }} /></div><Button variant="outline" size="icon" className="size-8" title={t('initialPathway.refresh')} aria-label={t('initialPathway.refresh')} disabled={queue.isFetching} onClick={() => void queue.refetch()}><RefreshCw size={14} /></Button></div>
     </div>
   </CardHeader><CardContent className="space-y-4 p-0">
-    {queue.isPending && <LoadingCard label={t('initialPathway.loading')} />}{queue.error && <div className="px-4"><InitialPathwayFeedback error={queue.error} onRetry={() => void queue.refetch()} /></div>}
-    {queue.data && <>
-      <ManagementTable className="min-w-180"><thead><tr>{[t('initialPathway.reviewUi.employee'), tr('skill'), tr('level'), vi ? 'Trạng thái' : 'Status', status === 'REVIEWED' ? (vi ? 'Ngày xử lý' : 'Reviewed') : (vi ? 'Ngày nộp' : 'Submitted'), t('initialPathway.reviewUi.actions')].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
-        <tbody>{queue.data.map(item => <tr key={item.id}>
-          <th scope="row"><div className="flex items-center gap-2"><span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs text-primary">{(item.learnerName?.trim() || 'E').split(/\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase()}</span>{item.learnerName || (vi ? 'Nhân viên' : 'Employee')}</div></th>
-          <td><div className="font-medium">{item.requirement.skillName}</div><div className="mt-1 text-xs text-muted-foreground">{item.certificate.name}</div></td>
-          <td>{t('knowledgeLevel.' + item.requirement.knowledgeLevel)}</td><td><Badge variant={item.status === 'APPROVED' ? 'success' : item.status === 'REJECTED' ? 'destructive' : 'warning'}>{tr(item.status.toLowerCase())}</Badge></td>
-          <td className="text-xs text-muted-foreground">{new Date(item.decision?.decidedAt ?? item.submittedAt).toLocaleString(language)}</td>
-          <td><Button size="icon" variant="outline" className="size-8 text-primary" title={t('initialPathway.reviewUi.review')} aria-label={t('initialPathway.reviewUi.review')} onClick={() => setSelected(item.id)}><Eye size={14} /></Button></td>
-        </tr>)}</tbody>
-      </ManagementTable>
-      {queue.data.length === 0 && <EmptyState title={status === 'PENDING' ? tr('noPending') : (vi ? 'Chưa có lịch sử duyệt.' : 'No reviewed submissions yet.')} />}
-      <CursorPagination page={offset / 20} count={queue.data.length} busy={queue.isFetching} locale={language} onPage={page => setOffset(page * 20)} />
-    </>}
-    {selected && <ReviewEvidence key={scope + ':' + selected} id={selected} scope={scope} onClose={() => setSelected(null)} />}
-  </CardContent></Card>
+      {queue.isPending && <LoadingCard label={t('initialPathway.loading')} />}{queue.error && <div className="px-4"><InitialPathwayFeedback error={queue.error} onRetry={() => void queue.refetch()} /></div>}
+      {queue.data && <>
+        <ManagementTable className="min-w-180"><thead><tr>{[t('initialPathway.reviewUi.employee'), tr('skill'), tr('level'), vi ? 'Trạng thái' : 'Status', status === 'REVIEWED' ? (vi ? 'Ngày xử lý' : 'Reviewed') : (vi ? 'Ngày nộp' : 'Submitted'), t('initialPathway.reviewUi.actions')].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+          <tbody>{queue.data.map(item => <tr key={item.id}>
+            <th scope="row"><div className="flex items-center gap-2"><span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs text-primary">{(item.learnerName?.trim() || 'E').split(/\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase()}</span>{item.learnerName || (vi ? 'Nhân viên' : 'Employee')}</div></th>
+            <td><div className="font-medium">{item.requirement.skillName}</div><div className="mt-1 text-xs text-muted-foreground">{item.certificate.name}</div></td>
+            <td>{t('knowledgeLevel.' + item.requirement.knowledgeLevel)}</td><td><Badge variant={item.status === 'APPROVED' ? 'success' : item.status === 'REJECTED' ? 'destructive' : 'warning'}>{tr(item.status.toLowerCase())}</Badge></td>
+            <td className="text-xs text-muted-foreground">{new Date(item.decision?.decidedAt ?? item.submittedAt).toLocaleString(language)}</td>
+            <td><Button size="icon" variant="outline" className="size-8 text-primary" title={t('initialPathway.reviewUi.review')} aria-label={t('initialPathway.reviewUi.review')} onClick={() => setSelected(item.id)}><Eye size={14} /></Button></td>
+          </tr>)}</tbody>
+        </ManagementTable>
+        {queue.data.length === 0 && <EmptyState title={status === 'PENDING' ? tr('noPending') : (vi ? 'Chưa có lịch sử duyệt.' : 'No reviewed submissions yet.')} />}
+        <CursorPagination page={offset / 20} count={queue.data.length} busy={queue.isFetching} locale={language} onPage={page => setOffset(page * 20)} />
+      </>}
+      {selected && <ReviewEvidence key={scope + ':' + selected} id={selected} scope={scope} onClose={() => setSelected(null)} />}
+    </CardContent></Card>
 }
 function ReviewEvidence({ id, scope, onClose }: { id: string; scope: string; onClose: () => void }) {
   const { t, language } = useTranslation(), tr = (key: string) => t('certificates.' + key), client = useQueryClient(), vi = language === 'vi'

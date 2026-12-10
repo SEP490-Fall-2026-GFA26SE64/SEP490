@@ -180,16 +180,16 @@ export function CertificateSubmissionDialog({ scope, pathway, step, onClose }: {
                   <Text variant="body-sm" tone="foreground" className="font-semibold">{vi ? 'Chọn hoặc kéo thả tệp chứng chỉ vào đây' : 'Click to choose or drag & drop certificate file'}</Text>
                   <Text variant="caption">{vi ? 'Hỗ trợ PDF, PNG, JPEG (tối đa 10 MB). Xem trước ngay sau khi chọn.' : 'Supports PDF, PNG, JPEG (up to 10 MB). Previewed immediately.'}</Text>
                 </div>
-                : <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/25 bg-secondary/35 p-3">
-                  <div className="min-w-0">
-                    <Text variant="body-sm" tone="foreground" className="truncate font-semibold">{file.name}</Text>
-                    <Text variant="caption">{formatEvidenceSize(file.size, language)}</Text>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Button type="button" variant="outline" size="sm" disabled={blocked} onClick={() => fileInputRef.current?.click()}>{vi ? 'Đổi tệp' : 'Replace'}</Button>
-                    <Button type="button" variant="ghost" size="icon" className="size-8 text-destructive" disabled={blocked} aria-label={vi ? 'Xóa tệp' : 'Remove file'} onClick={() => pickFile(null)}><Trash2 size={14} /></Button>
-                  </div>
-                </div>}
+                  : <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/25 bg-secondary/35 p-3">
+                    <div className="min-w-0">
+                      <Text variant="body-sm" tone="foreground" className="truncate font-semibold">{file.name}</Text>
+                      <Text variant="caption">{formatEvidenceSize(file.size, language)}</Text>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <Button type="button" variant="outline" size="sm" disabled={blocked} onClick={() => fileInputRef.current?.click()}>{vi ? 'Đổi tệp' : 'Replace'}</Button>
+                      <Button type="button" variant="ghost" size="icon" className="size-8 text-destructive" disabled={blocked} aria-label={vi ? 'Xóa tệp' : 'Remove file'} onClick={() => pickFile(null)}><Trash2 size={14} /></Button>
+                    </div>
+                  </div>}
               </TabsContent>
               <TabsContent value="link" className="space-y-2 pt-1">
                 <FormField label={tr('evidenceLink')}>
@@ -220,11 +220,11 @@ export function CertificateSubmissionDialog({ scope, pathway, step, onClose }: {
                 {item.link
                   ? <a className="block break-all text-body-sm text-primary underline" href={item.link} target="_blank" rel="noopener noreferrer">{item.link}</a>
                   : <div className="flex items-center justify-between gap-2">
-                      <Text variant="caption" className="truncate font-medium text-foreground" title={item.filename ?? undefined}>{item.filename}</Text>
-                      <Button type="button" variant={isViewing ? 'secondary' : 'outline'} size="sm" className="h-7 shrink-0 gap-1 px-2 text-caption" onClick={() => setSelectedPreviewId(current => current === item.id ? null : item.id)}>
-                        <Eye size={13} />{isViewing ? (vi ? 'Đang xem' : 'Viewing') : (vi ? 'Xem' : 'Preview')}
-                      </Button>
-                    </div>}
+                    <Text variant="caption" className="truncate font-medium text-foreground" title={item.filename ?? undefined}>{item.filename}</Text>
+                    <Button type="button" variant={isViewing ? 'secondary' : 'outline'} size="sm" className="h-7 shrink-0 gap-1 px-2 text-caption" onClick={() => setSelectedPreviewId(current => current === item.id ? null : item.id)}>
+                      <Eye size={13} />{isViewing ? (vi ? 'Đang xem' : 'Viewing') : (vi ? 'Xem' : 'Preview')}
+                    </Button>
+                  </div>}
                 {item.decision && <div className="border-t border-border pt-1.5">
                   <Text variant="caption" className="block whitespace-pre-wrap break-words text-foreground">{item.decision.reason}</Text>
                   <Text variant="caption">{new Date(item.decision.decidedAt).toLocaleString(language)}</Text>

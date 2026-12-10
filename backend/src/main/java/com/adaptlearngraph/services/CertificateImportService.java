@@ -12,11 +12,10 @@ import org.springframework.web.multipart.MultipartFile;
 
 /**
  * Certificate import XLSX. The current template has six columns: Skill Code (limited to the Skills sheet), a read-only
- * Skill Name lookup, Knowledge Level, Certificate Name, Description and Reference URL. The earlier five-column English
- * layout without Skill Name is still accepted.
+ * Skill Name lookup, Knowledge Level, Certificate Name, Description and Reference URL. Earlier layouts (such as the
+ * five-column one without Skill Name) are rejected with CERTIFICATE_HEADERS_CHANGED: download the template again.
  */
 public final class CertificateImportService {
- private static final String[] HEADERS={"Skill Code","Knowledge Level","Certificate Name","Description","Reference URL"};
  static final List<String> HEADERS_EN=List.of("Skill Code","Skill Name","Knowledge Level","Certificate Name","Description","Reference URL");
  static final List<String> HEADERS_VI=List.of("Mã Skill","Tên Skill","Mức kiến thức","Tên chứng chỉ","Mô tả","Link tham khảo");
  private static final int PREPARED_ROWS=300,RULE_ROWS=500;
@@ -70,27 +69,28 @@ public final class CertificateImportService {
    x.finish(1);
    w.write(out);return out.toByteArray();
   }catch(IOException e){throw new Failure(503,"TEMPLATE_UNAVAILABLE");}}
- /** Column of each imported field (skill, level, name, description, url) and the lookup column, or -1. */
- private record Layout(int[] fields,int lookup,int width){}
- private static Layout layout(org.apache.poi.ss.usermodel.Row head){
-  int width=head.getLastCellNum();
-  if(width==5){for(int c=0;c<5;c++)if(!HEADERS[c].equals(text(head.getCell(c))))throw new Failure(400,"CERTIFICATE_HEADERS_CHANGED");return new Layout(new int[]{0,1,2,3,4},-1,5);}
-  if(width==6){for(var expected:List.of(HEADERS_EN,HEADERS_VI)){boolean match=true;for(int c=0;c<6;c++)if(!expected.get(c).equals(text(head.getCell(c))))match=false;if(match)return new Layout(new int[]{0,2,3,4,5},1,6);}throw new Failure(400,"CERTIFICATE_HEADERS_CHANGED");}
-  throw new Failure(400,"CERTIFICATE_TEMPLATE_REQUIRED");
+ /** Columns of the imported fields (skill, level, name, description, url); column 1 is the read-only Skill Name lookup. */
+ private static final int[] FIELDS={0,2,3,4,5};
+ private static final int LOOKUP=1,WIDTH=6;
+ /** Only the current six-column template, in English or Vietnamese, is accepted. */
+ private static void requireTemplate(org.apache.poi.ss.usermodel.Row head){
+  for(int c=WIDTH;c<head.getLastCellNum();c++)if(!text(head.getCell(c)).isBlank())throw new Failure(400,"CERTIFICATE_HEADERS_CHANGED");
+  for(var expected:List.of(HEADERS_EN,HEADERS_VI)){boolean match=true;for(int c=0;c<WIDTH;c++)if(!expected.get(c).equals(text(head.getCell(c))))match=false;if(match)return;}
+  throw new Failure(400,"CERTIFICATE_HEADERS_CHANGED");
  }
  public List<Row> preview(MultipartFile file){
   var data=authoring.directory();if(data.manager())throw new Failure(403,"EXPERT_REQUIRED");
   if(file==null||file.isEmpty()||file.getSize()>5*1024*1024||file.getOriginalFilename()==null||!file.getOriginalFilename().toLowerCase(Locale.ROOT).endsWith(".xlsx"))throw new Failure(400,"XLSX_MAX_5MB_REQUIRED");
   try(var stream=file.getInputStream();var w=new XSSFWorkbook(stream)){
    var sheet=w.getSheet("Certificates");if(sheet==null||sheet.getLastRowNum()>500||sheet.getRow(0)==null)throw new Failure(400,"CERTIFICATE_TEMPLATE_REQUIRED");
-   var layout=layout(sheet.getRow(0));
+   requireTemplate(sheet.getRow(0));
    var result=new ArrayList<Row>();
    for(int n=1;n<=sheet.getLastRowNum();n++){
     var r=sheet.getRow(n);if(r==null)continue;String[] v=new String[5];String error=null;CreateInput input=null;String name="";boolean alreadyExists=false;Definition existing=null;com.adaptlearngraph.repository.CertificateAuthoringStore.Document openDraft=null;
     try{
-     for(int c=0;c<5;c++)v[c]=text(r.getCell(layout.fields()[c]));if(Arrays.stream(v).allMatch(String::isBlank))continue;
-     if(layout.lookup()>=0)lookup(r.getCell(layout.lookup()));
-     if(r.getLastCellNum()>layout.width())throw new IllegalArgumentException("Keep only the template columns / Chỉ giữ các cột của mẫu");
+     for(int c=0;c<5;c++)v[c]=text(r.getCell(FIELDS[c]));if(Arrays.stream(v).allMatch(String::isBlank))continue;
+     lookup(r.getCell(LOOKUP));
+     if(r.getLastCellNum()>WIDTH)throw new IllegalArgumentException("Keep only the template columns / Chỉ giữ các cột của mẫu");
      var skill=data.skills().stream().filter(s->s.skillCode().equalsIgnoreCase(v[0])||s.skillId().equals(v[0])).findFirst().orElseThrow(()->new IllegalArgumentException("Unknown Certificate-mode Skill Code / Mã Skill không hợp lệ hoặc chưa có mode Certificate"));name=skill.skillName();
      String level=switch(v[1].toLowerCase(Locale.ROOT)){case "foundation","nền tảng"->"FOUNDATION";case "intermediate","trung cấp"->"INTERMEDIATE";case "advanced","nâng cao"->"ADVANCED";default->throw new IllegalArgumentException("Invalid Knowledge Level / Mức kiến thức không hợp lệ");};
      existing=data.published().stream().filter(d->d.skillId().equals(skill.skillId())&&d.knowledgeLevel().name().equals(level)).findFirst().orElse(null);

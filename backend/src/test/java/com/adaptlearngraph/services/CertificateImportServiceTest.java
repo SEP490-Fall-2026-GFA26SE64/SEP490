@@ -21,7 +21,10 @@ import static org.mockito.Mockito.*;
 
 /** FR-CERT-01: Expert certificate Excel preview (06_Certificates_Java_Backend.xlsx, 06a conflict file). */
 class CertificateImportServiceTest {
-    static final String[] HEADERS = {"Skill Code", "Knowledge Level", "Certificate Name", "Description", "Reference URL"};
+    static final String[] HEADERS = CertificateImportService.HEADERS_EN.toArray(String[]::new);
+    static final String[] OLD_FIVE_COLUMN_HEADERS = {"Skill Code", "Knowledge Level", "Certificate Name", "Description", "Reference URL"};
+    /** Columns of skill, level, name, description and URL in the current template; column 1 is the Skill Name lookup. */
+    static final int[] FIELD_COLUMNS = {0, 2, 3, 4, 5};
     static final List<String> CODES = List.of("MS-JAVA-COLL", "MS-JAVA-OOP", "MS-DB-MIGRATE", "MS-JUNIT", "MS-SPRING-DATA", "MS-SPRING-TX", "MS-SQL-INDEX", "MS-JAVA-CONC");
     CertificateAuthoringService authoring;
     CertificateImportService service;
@@ -42,15 +45,19 @@ class CertificateImportServiceTest {
     }
 
     static byte[] workbook(String[] headers, List<String[]> rows, String formulaCell) throws Exception {
+        return workbook(headers, FIELD_COLUMNS, rows, formulaCell);
+    }
+
+    static byte[] workbook(String[] headers, int[] columns, List<String[]> rows, String formulaCell) throws Exception {
         try (var w = new XSSFWorkbook(); var out = new ByteArrayOutputStream()) {
             var sheet = w.createSheet("Certificates");
             var head = sheet.createRow(0);
             for (int i = 0; i < headers.length; i++) head.createCell(i).setCellValue(headers[i]);
             for (int r = 0; r < rows.size(); r++) {
                 var x = sheet.createRow(r + 1);
-                for (int c = 0; c < 5; c++) x.createCell(c).setCellValue(rows.get(r)[c]);
+                for (int c = 0; c < 5; c++) x.createCell(columns[c]).setCellValue(rows.get(r)[c]);
             }
-            if (formulaCell != null) sheet.getRow(1).getCell(2).setCellFormula(formulaCell);
+            if (formulaCell != null) sheet.getRow(1).getCell(columns[2]).setCellFormula(formulaCell);
             w.write(out);
             return out.toByteArray();
         }
@@ -121,6 +128,22 @@ class CertificateImportServiceTest {
         String[] headers = HEADERS.clone(); headers[0] = "Skill";
         var e = assertThrows(Failure.class, () -> service.preview(xlsx(workbook(headers, eightValidRows(), null))));
         assertEquals(400, e.status()); assertEquals("CERTIFICATE_HEADERS_CHANGED", e.code());
+    }
+
+    @Test void vietnameseHeadersAreAccepted() throws Exception {
+        var headers = CertificateImportService.HEADERS_VI.toArray(String[]::new);
+        assertNull(service.preview(xlsx(workbook(headers, List.<String[]>of(row("MS-JUNIT", "Nâng cao", "JUnit")), null))).getFirst().error());
+    }
+
+    @Test void earlierFiveColumnLayoutIsRejectedWithDownloadAgain() throws Exception {
+        var e = assertThrows(Failure.class, () -> service.preview(xlsx(workbook(OLD_FIVE_COLUMN_HEADERS, new int[]{0, 1, 2, 3, 4}, eightValidRows(), null))));
+        assertEquals(400, e.status()); assertEquals("CERTIFICATE_HEADERS_CHANGED", e.code());
+    }
+
+    @Test void extraHeaderColumnIsRejected() throws Exception {
+        var headers = Arrays.copyOf(HEADERS, 7); headers[6] = "Notes";
+        var e = assertThrows(Failure.class, () -> service.preview(xlsx(workbook(headers, eightValidRows(), null))));
+        assertEquals("CERTIFICATE_HEADERS_CHANGED", e.code());
     }
 
     @Test void moreThanFiveHundredDataRowsAreRejected() throws Exception {

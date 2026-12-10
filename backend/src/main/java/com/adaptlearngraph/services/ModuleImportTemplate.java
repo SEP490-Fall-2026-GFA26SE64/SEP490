@@ -18,9 +18,6 @@ final class ModuleImportTemplate {
     static final List<String> LESSON_HEADERS_EN = List.of("Module Reference", "Module Title", "Order", "Lesson Title", "Lesson Type", "Content File");
     static final List<String> MODULE_KEYS = List.of("moduleRef", "title", "skillCode", "skillName", "knowledgeLevel", "moduleType", "durationMinutes");
     static final List<String> LESSON_KEYS = List.of("moduleRef", "moduleTitle", "order", "title", "type", "contentPath");
-    /** Layouts of templates downloaded before the Skill Name / Module Title lookups existed. */
-    static final List<String> PREVIOUS_MODULE_KEYS = List.of("moduleRef", "title", "skillCode", "knowledgeLevel", "moduleType", "durationMinutes");
-    static final List<String> PREVIOUS_LESSON_KEYS = List.of("moduleRef", "order", "title", "type", "contentPath");
     /** Lookup columns: filled by a template formula, never imported. */
     static final Set<String> LOOKUP_KEYS = Set.of("skillName", "moduleTitle");
     static final String SKILLS_SHEET = "Skills";

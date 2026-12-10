@@ -32,9 +32,6 @@ public final class ExcelLearningImport implements LearningImportUseCase {
     private final ObjectMapper json;
     private static final List<String> MODULE_COLUMNS = ModuleImportTemplate.MODULE_KEYS;
     private static final List<String> LESSON_COLUMNS = ModuleImportTemplate.LESSON_KEYS;
-    private static final List<String> PREVIOUS_MODULE_COLUMNS = ModuleImportTemplate.PREVIOUS_MODULE_KEYS;
-    private static final List<String> PREVIOUS_LESSON_COLUMNS = ModuleImportTemplate.PREVIOUS_LESSON_KEYS;
-    private static final List<String> LEGACY_LESSON_COLUMNS = List.of("moduleRef", "lessonId", "order", "title", "type", "contentPath");
     public ExcelLearningImport(
             ModuleAuthoringPort port,
             LearningContentPort content,
@@ -116,55 +113,32 @@ public final class ExcelLearningImport implements LearningImportUseCase {
         return result;
     }
 
-    private static boolean anyOf(String text, String... accepted) {
-        if (text == null) return false;
-        String clean = text.strip();
-        for (String a : accepted) if (a.equalsIgnoreCase(clean)) return true;
-        return false;
-    }
-
-    /** Header labels accepted for each column key, Vietnamese and English, current and earlier templates. */
-    private static boolean matchesHeader(String key, String text) {
-        return switch (key) {
-            case "moduleRef" -> anyOf(text, "Mã liên kết module", "Module Reference", "Module Ref");
-            case "title" -> anyOf(text, "Tên module", "Module Title", "Title", "Tên bài học", "Lesson Title");
-            case "moduleTitle" -> anyOf(text, "Tên module", "Module Title");
-            case "skillCode" -> anyOf(text, "Mã Skill", "Skill Code", "Skill Code or Name", "Skill", "Tên Skill");
-            case "skillName" -> anyOf(text, "Tên Skill", "Skill Name");
-            case "knowledgeLevel" -> anyOf(text, "Mức kiến thức", "Knowledge Level", "Level");
-            case "moduleType" -> anyOf(text, "Loại module", "Module Type", "Type");
-            case "durationMinutes" -> anyOf(text, "Thời lượng (phút)", "Duration (minutes)", "Duration");
-            case "lessonId" -> anyOf(text, "Mã liên kết bài học", "Lesson Reference", "Lesson Ref", "Lesson ID");
-            case "order" -> anyOf(text, "Thứ tự", "Order", "Lesson Order");
-            case "type" -> anyOf(text, "Loại bài học", "Lesson Type", "Type");
-            case "contentPath" -> anyOf(text, "Tệp nội dung", "Content File", "Content Path", "File");
-            default -> false;
-        };
-    }
-
     /**
-     * Detects which template generation a sheet follows and returns its column keys. The current layout carries
-     * read-only lookup columns (Skill Name, Module Title) which are validated by header but never imported.
+     * Returns the column keys of a sheet that follows the current template exactly, in Vietnamese or English.
+     * Earlier layouts (without the read-only Skill Name / Module Title lookups) are rejected: download the template again.
      */
     private static List<String> columns(Sheet sheet, boolean isModule) {
         if (sheet == null || sheet.getRow(0) == null)
             throw new Failure(400, "Missing Modules or Lessons sheet");
         var head = sheet.getRow(0);
-        List<String> keys;
-        if (isModule) keys = matchesHeader("skillName", text(head, 3)) ? MODULE_COLUMNS : PREVIOUS_MODULE_COLUMNS;
-        else if (matchesHeader("lessonId", text(head, 1))) keys = LEGACY_LESSON_COLUMNS;
-        else if (matchesHeader("moduleTitle", text(head, 1))) keys = LESSON_COLUMNS;
-        else keys = PREVIOUS_LESSON_COLUMNS;
-        for (int i = 0; i < keys.size(); i++) {
-            if (!matchesHeader(keys.get(i), text(head, i)))
-                throw new Failure(400, "Template changed. Download the current ZIP template with module.xlsx / Mẫu đã thay đổi. Tải lại mẫu ZIP chứa module.xlsx");
-        }
+        var keys = isModule ? MODULE_COLUMNS : LESSON_COLUMNS;
+        var layouts = isModule
+                ? List.of(ModuleImportTemplate.MODULE_HEADERS, ModuleImportTemplate.MODULE_HEADERS_EN)
+                : List.of(ModuleImportTemplate.LESSON_HEADERS, ModuleImportTemplate.LESSON_HEADERS_EN);
+        if (layouts.stream().noneMatch(headers -> sameHeaders(head, headers)))
+            throw new Failure(400, "Template changed. Download the current ZIP template with module.xlsx / Mẫu đã thay đổi. Tải lại mẫu ZIP chứa module.xlsx");
         for (int i = keys.size(); i < head.getLastCellNum(); i++) {
             if (!text(head, i).isBlank())
                 throw new Failure(400, "Unexpected column. Download the current ZIP template / Cột không hợp lệ. Tải lại mẫu ZIP mới");
         }
         if (sheet.getLastRowNum() > 5000) throw new Failure(400, "Use at most 5000 rows per sheet");
         return keys;
+    }
+
+    private static boolean sameHeaders(org.apache.poi.ss.usermodel.Row head, List<String> headers) {
+        for (int i = 0; i < headers.size(); i++)
+            if (!headers.get(i).equalsIgnoreCase(text(head, i))) return false;
+        return true;
     }
 
     private static Path resolve(Path root, String relative) {
@@ -258,10 +232,7 @@ public final class ExcelLearningImport implements LearningImportUseCase {
                             throw new Failure(400, "Lesson order must be a positive integer / Thứ tự bài học phải là số nguyên dương");
                         }
                         if (order < 1) throw new Failure(400, "Lesson order must be positive / Thứ tự bài học phải lớn hơn 0");
-                        String rawLessonId = v.get("lessonId");
-                        String lessonId = (rawLessonId == null || rawLessonId.isBlank())
-                                ? v.get("moduleRef") + "_L" + order
-                                : rawLessonId;
+                        String lessonId = v.get("moduleRef") + "_L" + order;
                         if (!lessonId.matches("[A-Za-z0-9_-]{1,100}")) throw new Failure(400, "Use a lesson reference such as L1 / Dùng mã bài học như L1");
                         if (!lessonIds.add(lessonId)) throw new Failure(400, "Duplicate lesson reference / Mã bài học bị trùng: " + lessonId);
                         v.put("lessonId", lessonId);

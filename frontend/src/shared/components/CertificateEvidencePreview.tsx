@@ -219,15 +219,15 @@ function EvidenceViewerFrame({
       {url && (isPdf
         ? <iframe src={`${url}#view=FitH`} title={label} className="size-full border-0 bg-card" />
         : <div className="flex min-h-full min-w-full items-center justify-center p-3">
-            <img
-              src={url}
-              alt={label}
-              onDoubleClick={() => setZoom(v => v === 100 ? 150 : 100)}
-              style={{ transform: `scale(${zoom / 100}) rotate(${rotation}deg)` }}
-              className="max-h-full max-w-full origin-center rounded-md object-contain shadow-sm transition-transform duration-150 cursor-zoom-in"
-              title={vi ? 'Nhấn đúp để phóng to/thu nhỏ' : 'Double-click to zoom'}
-            />
-          </div>)}
+          <img
+            src={url}
+            alt={label}
+            onDoubleClick={() => setZoom(v => v === 100 ? 150 : 100)}
+            style={{ transform: `scale(${zoom / 100}) rotate(${rotation}deg)` }}
+            className="max-h-full max-w-full origin-center rounded-md object-contain shadow-sm transition-transform duration-150 cursor-zoom-in"
+            title={vi ? 'Nhấn đúp để phóng to/thu nhỏ' : 'Double-click to zoom'}
+          />
+        </div>)}
     </div>
   )
 

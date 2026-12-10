@@ -131,35 +131,6 @@ class SingleSkillImportTest {
         assertEquals("YOUTUBE",videoLesson.videoSource());
         assertEquals("https://www.youtube.com/watch?v=dQw4w9WgXcQ",videoLesson.videoUrl());
     }
-    @Test void legacySixColumnLessonsSheetIsAccepted()throws Exception {
-        byte[] bytes=change(book->{
-            book.removeSheetAt(book.getSheetIndex("Lessons"));
-            var l=book.createSheet("Lessons");
-            var heading=book.getSheet("Modules").getRow(0).getCell(0).getCellStyle();
-            var row0=l.createRow(0);
-            List<String> legacyHeaders=List.of("Mã liên kết module","Mã liên kết bài học","Thứ tự","Tên bài học","Loại bài học","Tệp nội dung");
-            for(int i=0;i<legacyHeaders.size();i++){
-                var c=row0.createCell(i);c.setCellValue(legacyHeaders.get(i));c.setCellStyle(heading);
-            }
-            var row1=l.createRow(1);
-            row1.createCell(0).setCellValue("M1");
-            row1.createCell(1).setCellValue("LEGACY_L1");
-            row1.createCell(2).setCellValue(1);
-            row1.createCell(3).setCellValue("Legacy lesson");
-            row1.createCell(4).setCellValue("Bài đọc");
-            row1.createCell(5).setCellValue("lesson/module-1-reading.docx");
-            var row2=l.createRow(2);
-            row2.createCell(0).setCellValue("M2");
-            row2.createCell(1).setCellValue("LEGACY_L2");
-            row2.createCell(2).setCellValue(1);
-            row2.createCell(3).setCellValue("Legacy lesson 2");
-            row2.createCell(4).setCellValue("Bài đọc");
-            row2.createCell(5).setCellValue("lesson/module-2-reading.docx");
-        });
-        var p=preview(bytes);
-        assertTrue(p.errors().isEmpty(),p.errors().toString());
-        assertEquals("LEGACY_L1",p.modules().getFirst().lessons().getFirst().id());
-    }
     @Test void missingWrongTypeAndCorruptContentReportLessonRow()throws Exception {
         for(String path:List.of("lesson/missing.docx","video/module-1-demo.mp4","lesson/broken.docx")) {
             var entries=unzip(change(book->book.getSheet("Lessons").getRow(1).getCell(5).setCellValue(path)));
@@ -234,15 +205,35 @@ class SingleSkillImportTest {
             assertEquals(1,book.getSheet("Skills").getLastRowNum());assertEquals("MS-QA08",book.getSheet("Skills").getRow(1).getCell(0).getStringCellValue());
         }
     }
-    @Test void templateLayoutFromBeforeTheLookupColumnsStillImports()throws Exception {
+    /** Only the current template is accepted: every earlier layout asks the Expert to download the ZIP template again. */
+    @Test void earlierTemplateLayoutsAreRejectedWithDownloadAgain()throws Exception {
+        var oldModulesVi=List.of("Mã liên kết module","Tên module","Mã Skill","Mức kiến thức","Loại module","Thời lượng (phút)");
+        var oldModulesEn=List.of("Module Reference","Module Title","Skill Code or Name","Knowledge Level","Module Type","Duration (minutes)");
+        var oldLessonsVi=List.of("Mã liên kết module","Thứ tự","Tên bài học","Loại bài học","Tệp nội dung");
+        var oldLessonsEn=List.of("Module Reference","Order","Lesson Title","Lesson Type","Content File");
+        var lessonReference=List.of("Mã liên kết module","Mã liên kết bài học","Thứ tự","Tên bài học","Loại bài học","Tệp nội dung");
+        Object[] module={"M1","Old module","MS-QA08","Nền tảng","Bài học và thực hành",20};
+        Object[] lesson={"M1",1,"Old lesson","Bài đọc","lesson/module-1-reading.docx"};
+        Object[] referencedLesson={"M1","L1",1,"Old lesson","Bài đọc","lesson/module-1-reading.docx"};
+        var layouts=List.<Consumer<XSSFWorkbook>>of(
+                book->{rewrite(book,"Modules",oldModulesVi,List.<Object[]>of(module));rewrite(book,"Lessons",oldLessonsVi,List.<Object[]>of(lesson));},
+                book->{rewrite(book,"Modules",oldModulesEn,List.<Object[]>of(module));rewrite(book,"Lessons",oldLessonsEn,List.<Object[]>of(lesson));},
+                book->rewrite(book,"Modules",oldModulesVi,List.<Object[]>of(module)),
+                book->rewrite(book,"Lessons",oldLessonsVi,List.<Object[]>of(lesson)),
+                book->rewrite(book,"Lessons",lessonReference,List.<Object[]>of(referencedLesson)));
+        for(int i=0;i<layouts.size();i++){
+            byte[] bytes=change(layouts.get(i));
+            var failure=assertThrows(ModuleAuthoringService.Failure.class,()->preview(bytes),"layout "+i);
+            assertEquals(400,failure.status());assertTrue(failure.getMessage().contains("Template changed"),failure.getMessage());
+        }
+        verifyNoInteractions(authoring);
+    }
+    @Test void englishTemplateHeadersAreAccepted()throws Exception {
         byte[] bytes=change(book->{
-            rewrite(book,"Modules",List.of("Mã liên kết module","Tên module","Mã Skill","Mức kiến thức","Loại module","Thời lượng (phút)"),
-                    List.<Object[]>of(new Object[]{"M1","Old module","MS-QA08","Nền tảng","Bài học và thực hành",20}));
-            rewrite(book,"Lessons",List.of("Mã liên kết module","Thứ tự","Tên bài học","Loại bài học","Tệp nội dung"),
-                    List.<Object[]>of(new Object[]{"M1",1,"Old lesson","Bài đọc","lesson/module-1-reading.docx"}));
+            var m=book.getSheet("Modules").getRow(0);for(int i=0;i<ModuleImportTemplate.MODULE_HEADERS_EN.size();i++)m.getCell(i).setCellValue(ModuleImportTemplate.MODULE_HEADERS_EN.get(i));
+            var l=book.getSheet("Lessons").getRow(0);for(int i=0;i<ModuleImportTemplate.LESSON_HEADERS_EN.size();i++)l.getCell(i).setCellValue(ModuleImportTemplate.LESSON_HEADERS_EN.get(i));
         });
-        var p=preview(bytes);assertTrue(p.errors().isEmpty(),p.errors().toString());
-        assertEquals("Old module",p.modules().getFirst().module().title());assertEquals(1,p.modules().getFirst().lessons().size());
+        var p=preview(bytes);assertTrue(p.errors().isEmpty(),p.errors().toString());assertFalse(p.modules().isEmpty());
     }
     @Test void anyFormulaOtherThanTheNameLookupIsRejected()throws Exception {
         byte[] bytes=change(book->book.getSheet("Modules").getRow(1).getCell(3).setCellFormula("HYPERLINK(\"https://example.com\",\"x\")"));
