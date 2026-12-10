@@ -15,6 +15,15 @@ import { certificateReviewLabel, requirementResolved } from './certificateLearni
 import './EmployeeRequirementGraph.css'
 
 type Selection = { stepId: string; optionKey?: string; certificateOnly?: boolean }
+// Keep in sync with the scoped expansion transition in EmployeeRequirementGraph.css.
+const EXPANSION_MS = 280
+const LAYOUT_SETTLE_MS = EXPANSION_MS + 32
+const FOCUS_MS = 320
+type ViewportMotion =
+  | { kind: 'hold'; key: string; top: number; until?: number; height: number }
+  | { kind: 'reveal'; key: string; readyAt?: number; height: number; startedAt?: number; from?: number; to?: number }
+  | { kind: 'settle'; startedAt: number; from: number; height: number }
+const easeViewport = (value: number) => value < .5 ? 4 * value ** 3 : 1 - (-2 * value + 2) ** 3 / 2
 const moduleKey = (option: RuleModuleOption) => option.moduleId + ':' + option.moduleRevision
 const nodeKey = (selection: Selection) => JSON.stringify([selection.stepId, selection.optionKey ?? (selection.certificateOnly ? 'certificate' : 'requirement')])
 
@@ -83,12 +92,11 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
   const canvas = useRef<HTMLDivElement>(null), viewport = useRef<HTMLDivElement>(null)
   const nodes = useRef(new Map<string, HTMLElement>()), paths = useRef(new Map<string, SVGPathElement>())
   const clips = useRef(new Map<string, SVGRectElement>()), skillClips = useRef(new Map<string, SVGRectElement>())
-  const anchor = useRef<{ key: string; top: number } | null>(null)
-  const locate = useRef<{ key: string; focused: boolean } | null>(deepLink ? { key: nodeKey(deepLink), focused: false } : null)
+  const motion = useRef<ViewportMotion | null>(deepLink ? { kind: 'reveal', key: nodeKey(deepLink), readyAt: 0, height: 0 } : null)
   const [zoom, setZoom] = useState(0.8)
   const zoomLayout = useRef<HTMLDivElement>(null), zoomSpace = useRef<HTMLDivElement>(null)
   function changeZoom(next: number) {
-    locate.current = null
+    motion.current = null
     const box = viewport.current?.getBoundingClientRect()
     if (box) {
       const keys = [...groups.map(group => skillNodeKey(group.key)), ...steps.map(step => nodeKey({ stepId: step.id }))]
@@ -97,63 +105,83 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
         .filter((entry): entry is { key: string; node: HTMLElement } => Boolean(entry.node && entry.node.getBoundingClientRect().bottom > box.top && entry.node.getBoundingClientRect().top < box.bottom))
         .sort((a, b) => Math.abs(a.node.getBoundingClientRect().top - box.top - box.height / 2) - Math.abs(b.node.getBoundingClientRect().top - box.top - box.height / 2))
       const nearest = visible[0]
-      anchor.current = nearest ? { key: nearest.key, top: nearest.node.getBoundingClientRect().top - box.top } : null
+      if (nearest) holdNode(nearest.key)
     }
     setZoom(Math.max(0.65, Math.min(1.5, Math.round(next * 100) / 100)))
   }
 
   function holdNode(key: string) {
     const node = nodes.current.get(key), box = viewport.current?.getBoundingClientRect()
-    anchor.current = node && box && node.getBoundingClientRect().bottom > box.top && node.getBoundingClientRect().top < box.bottom
-      ? { key, top: node.getBoundingClientRect().top - box.top } : null
+    const bounds = node?.getBoundingClientRect()
+    motion.current = node && bounds && box && !node.closest('[inert]') && bounds.bottom > box.top && bounds.top < box.bottom
+      ? { kind: 'hold', key, top: bounds.top - box.top, height: viewport.current!.scrollHeight } : null
+  }
+  function revealNode(key: string, waitForLayout = true) {
+    motion.current = { kind: 'reveal', key, height: viewport.current?.scrollHeight ?? 0, ...(waitForLayout ? {} : { readyAt: 0 }) }
   }
   function preferredStep(group: SkillBranch) {
     return group.steps.find(step => step.id === current?.step.id)
       ?? group.steps.find(step => !requirementResolved(step)) ?? group.steps[0]
   }
+  function focusSkill(group: SkillBranch) {
+    if (locked) return
+    revealNode(skillNodeKey(group.key), showAll || expandedSkill !== group.key)
+    setSelection(group.steps.some(step => step.id === selectedStep.id) ? { ...selected } : { stepId: preferredStep(group).id })
+    setExpandedSkill(group.key); setShowAll(false); setDetailsOpen(false)
+  }
   function toggleSkill(group: SkillBranch) {
     if (locked) return
-    const open = showAll || expandedSkill === group.key
-    holdNode(skillNodeKey(group.key))
-    setShowAll(false)
-    setExpandedSkill(open ? null : group.key)
-    if (!open) {
-      if (!group.steps.some(step => step.id === selectedStep.id)) setSelection({ stepId: preferredStep(group).id })
-      locate.current = { key: skillNodeKey(group.key), focused: false }
-      anchor.current = null
-    }
+    if (showAll || expandedSkill === group.key) {
+      holdNode(skillNodeKey(group.key))
+      setExpandedSkill(null); setShowAll(false)
+    } else focusSkill(group)
   }
   function select(next: Selection, reveal = false, openDetails = false) {
     if (locked) return
-    holdNode(nodeKey({ stepId: next.stepId }))
+    if (reveal) revealNode(nodeKey(next))
+    else holdNode(nodeKey({ stepId: next.stepId }))
     const group = groups.find(item => item.steps.some(step => step.id === next.stepId))
     if (group) setExpandedSkill(group.key)
-    if (reveal) { locate.current = { key: nodeKey(next), focused: false }; anchor.current = null }
     setSelection(next); setDetailsOpen(openDetails); setShowAll(false)
   }
 
-  // Follow real bounds through group/option transitions; the scaled scroll extent
-  // includes every visible node instead of clipping an absolute world at an old height.
+  // Batch geometry once per frame. Skill selection locates its header after layout
+  // settles; local level changes retain their position instead of chasing a node.
   useLayoutEffect(() => {
     const surface = canvas.current, scroller = viewport.current
     if (!surface || !scroller) return
-    function draw() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let frame = 0
+    function schedule() {
+      if (!frame) frame = window.requestAnimationFrame(tick)
+    }
+    function tick(now: number) {
+      frame = 0
+      draw(now)
+      if (motion.current) schedule()
+    }
+    function draw(now = 0) {
       if (!surface || !scroller) return
       if (zoomLayout.current) {
-        zoomLayout.current.style.width = scroller.clientWidth / zoom + 'px'
-        zoomLayout.current.style.transform = 'translateX(-50%) scale(' + zoom + ')'
+        const width = scroller.clientWidth / zoom + 'px', transform = 'translateX(-50%) scale(' + zoom + ')'
+        if (zoomLayout.current.style.width !== width) zoomLayout.current.style.width = width
+        if (zoomLayout.current.style.transform !== transform) zoomLayout.current.style.transform = transform
       }
       const bounds = surface.getBoundingClientRect()
       const visible = (node: HTMLElement) => !node.closest('.employee-graph-levels[data-open="false"],.employee-graph-options[data-open="false"]')
-      const rect = (key: string) => {
-        const node = nodes.current.get(key)
-        if (!node || !visible(node)) return null
-        const box = node.getBoundingClientRect()
-        return { x: (box.left - bounds.left) / zoom, y: (box.top - bounds.top) / zoom, w: box.width / zoom, h: box.height / zoom }
-      }
+      const measured = new Map<string, { x: number; y: number; w: number; h: number }>()
       let bottom = surface.offsetHeight * zoom
-      nodes.current.forEach(node => { if (visible(node)) bottom = Math.max(bottom, node.getBoundingClientRect().bottom - bounds.top) })
-      if (zoomSpace.current) zoomSpace.current.style.height = Math.ceil(Math.max(scroller.clientHeight, bottom + 24)) + 'px'
+      nodes.current.forEach((node, key) => {
+        if (!visible(node)) return
+        const box = node.getBoundingClientRect()
+        measured.set(key, { x: (box.left - bounds.left) / zoom, y: (box.top - bounds.top) / zoom, w: box.width / zoom, h: box.height / zoom })
+        bottom = Math.max(bottom, box.bottom - bounds.top)
+      })
+      const rect = (key: string) => measured.get(key) ?? null
+      const naturalHeight = Math.ceil(Math.max(scroller.clientHeight, bottom + 24))
+      // Retain the old scroll extent while a branch collapses, so the browser does
+      // not clamp scrollTop before the requested motion has reached its destination.
+      if (zoomSpace.current) zoomSpace.current.style.height = Math.max(naturalHeight, motion.current?.height ?? 0) + 'px'
       const role = rect('role')
       if (!role) return
       type Box = NonNullable<ReturnType<typeof rect>>
@@ -206,32 +234,55 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
         }
         previous = source; previousRow = groupBox
       }
-      if (locate.current) {
-        const node = nodes.current.get(locate.current.key)
-        if (node && visible(node)) {
-          scroller.scrollTop += node.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 24
-          if (!detailsOpen && !locate.current.focused) { node.focus({ preventScroll: true }); locate.current.focused = true }
+      const active = now > 0 ? motion.current : null, maxScroll = Math.max(0, naturalHeight - scroller.clientHeight)
+      if (active?.kind === 'hold') active.until ??= now + LAYOUT_SETTLE_MS
+      if (active?.kind === 'reveal') active.readyAt ??= now + LAYOUT_SETTLE_MS
+      if (active?.kind === 'hold') {
+        const node = nodes.current.get(active.key)
+        if (node && visible(node)) scroller.scrollTop += node.getBoundingClientRect().top - scroller.getBoundingClientRect().top - active.top
+        if (reducedMotion || now >= active.until!) {
+          motion.current = scroller.scrollTop > maxScroll + 1
+            ? { kind: 'settle', startedAt: now, from: scroller.scrollTop, height: active.height } : null
         }
-      } else if (anchor.current) {
-        const node = nodes.current.get(anchor.current.key)
-        if (node && visible(node)) scroller.scrollTop += node.getBoundingClientRect().top - scroller.getBoundingClientRect().top - anchor.current.top
+      } else if (active?.kind === 'reveal' && (reducedMotion || now >= active.readyAt!)) {
+        const node = nodes.current.get(active.key)
+        if (!node || !visible(node)) motion.current = null
+        else {
+          if (active.startedAt === undefined) {
+            active.startedAt = now; active.from = scroller.scrollTop
+            active.to = Math.max(0, Math.min(maxScroll, scroller.scrollTop + node.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 24))
+          }
+          const progress = reducedMotion ? 1 : Math.min(1, (now - active.startedAt) / FOCUS_MS)
+          scroller.scrollTop = active.from! + (Math.min(maxScroll, active.to!) - active.from!) * easeViewport(progress)
+          if (progress === 1) {
+            motion.current = null
+            if (!detailsOpen) node.focus({ preventScroll: true })
+          }
+        }
+      } else if (active?.kind === 'settle') {
+        const progress = reducedMotion ? 1 : Math.min(1, (now - active.startedAt) / 180)
+        scroller.scrollTop = active.from + (Math.min(active.from, maxScroll) - active.from) * easeViewport(progress)
+        if (progress === 1) motion.current = null
       }
+      if (!motion.current && zoomSpace.current) zoomSpace.current.style.height = naturalHeight + 'px'
     }
     draw()
-    const observer = new ResizeObserver(draw)
+    if (motion.current) schedule()
+    const observer = new ResizeObserver(schedule)
     observer.observe(scroller); observer.observe(surface)
     nodes.current.forEach(node => observer.observe(node))
     surface.querySelectorAll('.employee-graph-options,.employee-graph-levels').forEach(node => observer.observe(node))
-    const cancelAnchor = () => { anchor.current = null; locate.current = null }
-    const settle = window.setTimeout(cancelAnchor, 360)
-    scroller.addEventListener('wheel', cancelAnchor, { passive: true })
-    scroller.addEventListener('touchstart', cancelAnchor, { passive: true })
-    scroller.addEventListener('pointerdown', cancelAnchor, { passive: true })
-    scroller.addEventListener('keydown', cancelAnchor)
+    const cancelMotion = () => { if (motion.current) { motion.current = null; schedule() } }
+    scroller.addEventListener('wheel', cancelMotion, { passive: true })
+    scroller.addEventListener('touchstart', cancelMotion, { passive: true })
+    document.addEventListener('pointerdown', cancelMotion, { passive: true })
+    document.addEventListener('keydown', cancelMotion)
+    window.addEventListener('resize', cancelMotion)
     return () => {
-      window.clearTimeout(settle); observer.disconnect()
-      scroller.removeEventListener('wheel', cancelAnchor); scroller.removeEventListener('touchstart', cancelAnchor)
-      scroller.removeEventListener('pointerdown', cancelAnchor); scroller.removeEventListener('keydown', cancelAnchor)
+      window.cancelAnimationFrame(frame); observer.disconnect()
+      scroller.removeEventListener('wheel', cancelMotion); scroller.removeEventListener('touchstart', cancelMotion)
+      document.removeEventListener('pointerdown', cancelMotion); document.removeEventListener('keydown', cancelMotion)
+      window.removeEventListener('resize', cancelMotion)
     }
   })
 
@@ -354,7 +405,7 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
         return <li key={group.key}>
           <Button variant="ghost" disabled={locked} aria-expanded={open} aria-controls={id + '-levels-' + index}
             className={cn('h-auto w-full justify-start whitespace-normal p-2 text-left [&>span]:block [&>span]:w-full [&>span]:whitespace-normal', selectedGroup.key === group.key && 'bg-secondary')}
-            onClick={() => { if (open) { toggleSkill(group) } else select({ stepId: preferredStep(group).id }, true) }}>
+            onClick={() => focusSkill(group)}>
             <span className="block font-semibold">{first.requirement.skillName}</span>
             <span className={cn('my-1 flex items-center gap-2 text-caption', full ? 'text-success' : 'text-muted-foreground')}>{full && <CheckCircle2 className="size-3.5" aria-hidden="true" />}{progressLabel(group)}</span>
             {progressMeter(group)}
