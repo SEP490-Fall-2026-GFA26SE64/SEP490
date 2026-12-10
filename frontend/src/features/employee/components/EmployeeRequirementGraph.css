@@ -1,4 +1,4 @@
-﻿/* Scoped Employee pathway: native scrolling and modal node details. */
+/* Scoped Employee pathway: native scrolling and modal node details. */
 .employee-requirement-graph{min-width:0;container:employee-pathway / inline-size}
 .employee-pathway-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}
 .employee-pathway-graph-pane{min-width:0;container:pathway-canvas / inline-size}
@@ -6,14 +6,14 @@
 .employee-graph-viewport{height:clamp(28rem,72svh,54rem);position:relative;overflow:auto;overflow-anchor:none;scroll-padding:24px;scrollbar-gutter:stable;scrollbar-width:thin;overscroll-behavior:contain;border:1px solid hsl(var(--border));border-radius:calc(var(--radius)*1.5);background:hsl(var(--background))}
 .employee-graph-viewport:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
 .employee-graph-zoom-space{position:relative;width:100%;overflow:visible}
-.employee-graph-zoom-layout{position:absolute;left:50%;top:0;width:100%;transform-origin:top center;container:pathway-world / inline-size}
+.employee-graph-zoom-layout{position:absolute;left:50%;top:0;width:100%;max-width:80rem;transform-origin:top center;container:pathway-world / inline-size}
 .employee-graph-canvas{--employee-graph-stacked:0;--employee-graph-single:0;position:relative;isolation:isolate;width:100%;min-width:0;padding:1.5rem 2.5rem 3rem}
 .employee-graph-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}
 .employee-graph-wires path{fill:none;stroke:hsl(var(--muted-foreground)/0.65);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .employee-graph-wires .is-alternative{stroke:hsl(var(--primary)/0.8);stroke-width:2;stroke-dasharray:5 5;opacity:0;transition:opacity 240ms ease}
 .employee-graph-wires .is-alternative.is-visible{opacity:1}
 .employee-graph-role{position:relative;z-index:1;width:min(100%,340px);margin:0 auto 4rem;padding:1.25rem 1.5rem;text-align:center;border:3px double hsl(var(--primary));border-radius:2rem;background:hsl(var(--card));box-shadow:0 3px 0 hsl(var(--primary)/0.2);overflow-wrap:anywhere}
-.employee-graph-branch{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 280px minmax(0,1fr);gap:0 2rem;align-items:start;width:calc(100% - 48px);margin:0 auto 4rem}
+.employee-graph-branch{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 280px minmax(0,1fr);gap:0 2rem;align-items:center;width:calc(100% - 48px);margin:0 auto 4rem}
 .employee-graph-branch:nth-of-type(2n){left:-24px}
 .employee-graph-branch:nth-of-type(2n + 1){left:24px}
 .employee-graph-branch:last-child{margin-bottom:0}
@@ -26,15 +26,16 @@
 .employee-graph-node:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:4px}
 .employee-graph-requirement{grid-column:2;grid-row:1;z-index:2;margin-top:6px;border:2px solid hsl(var(--primary));border-radius:1.5rem;background:hsl(var(--secondary))}
 .employee-graph-requirement.is-fulfilled{border-color:hsl(var(--success));background:hsl(var(--card))}
-.employee-graph-choice{border-radius:var(--radius);border-left:4px solid hsl(var(--muted-foreground))}
+.employee-graph-choice{max-width:22rem;border-radius:var(--radius);border-left:4px solid hsl(var(--muted-foreground))}
 .employee-graph-choice.is-certificate{border-style:dashed;border-left-width:4px}
 .employee-graph-choice.is-failed{border-color:hsl(var(--destructive))}
 .employee-graph-options{grid-column:1/-1;grid-row:1;display:grid;grid-template-rows:0fr;opacity:0;pointer-events:none;transition:grid-template-rows 240ms ease,opacity 240ms ease}
 .employee-graph-options[data-open='true']{grid-template-rows:1fr;opacity:1;pointer-events:auto}
-.employee-graph-options-inner{min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 280px minmax(0,1fr);gap:0 2rem}
-.employee-graph-wing{display:flex;flex-direction:column;min-width:0;gap:0.75rem;padding:6px;transform:translateY(-6px);transition:transform 240ms ease}
-.employee-graph-wing.is-left{grid-column:1}
-.employee-graph-wing.is-right{grid-column:3}
+.employee-graph-options-inner{min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 280px minmax(0,1fr);gap:0 2rem;align-items:center}
+.employee-graph-wing{display:flex;flex-direction:column;min-width:0;gap:0.75rem;padding:6px}
+.employee-graph-wing:empty{display:none}
+.employee-graph-wing.is-left{grid-column:1;align-items:flex-end}
+.employee-graph-wing.is-right{grid-column:3;align-items:flex-start}
 .employee-graph-options[data-open='true'] .employee-graph-wing{transform:translateY(0)}
 .employee-requirement-popup .rounded-full,.employee-pathway-mini-timeline .rounded-full{max-width:100%;white-space:normal}
 .employee-requirement-popup a,.employee-requirement-popup button{max-width:100%;white-space:normal}
@@ -48,12 +49,12 @@
 }
 @container pathway-world (max-width:52rem){
 .employee-graph-canvas{--employee-graph-stacked:1;padding:1.5rem 2rem 3rem}
-.employee-graph-branch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.25rem}
+.employee-graph-branch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.25rem;align-items:start}
 .employee-graph-branch:nth-of-type(2n){left:-16px}
 .employee-graph-branch:nth-of-type(2n + 1){left:16px}
 .employee-graph-requirement{grid-column:1/-1;width:min(100%,280px);justify-self:center}
 .employee-graph-options{grid-row:2}
-.employee-graph-options-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.25rem}
+.employee-graph-options-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.25rem;align-items:start}
 .employee-graph-wing{padding-top:1.5rem}
 .employee-graph-wing.is-right{grid-column:2}
 
@@ -63,8 +64,9 @@
 .employee-graph-branch{width:calc(100% - 16px)}
 .employee-graph-branch:nth-of-type(2n){left:-8px}
 .employee-graph-branch:nth-of-type(2n + 1){left:8px}
-.employee-graph-options-inner{grid-template-columns:minmax(0,1fr)}
-.employee-graph-wing.is-right{grid-column:1}
+.employee-graph-options-inner{display:flex;flex-direction:column;gap:0;padding:1.5rem 6px 6px}
+.employee-graph-wing{display:contents}
+.employee-graph-choice{align-self:center;margin-bottom:.75rem}
 }
 @container pathway-canvas (max-width:52rem){
 .employee-graph-viewport{height:clamp(26rem,62svh,40rem)}
@@ -84,6 +86,7 @@
 .employee-graph-skill-top{display:grid;grid-template-columns:minmax(0,1fr) 280px minmax(0,1fr);gap:0 2rem;align-items:start}
 .employee-graph-skill .employee-graph-branch{width:100%;left:0;margin:0 auto 2.75rem}
 .employee-graph-skill .employee-graph-branch:last-child{margin-bottom:0}
+.employee-graph-skill .employee-graph-requirement{margin-top:0}
 .employee-graph-skill-node.is-fulfilled{background:hsl(var(--success)/.08)}
 .employee-graph-skill-count{display:flex;align-items:center;gap:.5rem;font-size:var(--text-caption);font-weight:600;color:hsl(var(--foreground))}
 .employee-graph-skill-node.is-fulfilled .employee-graph-skill-count{color:hsl(var(--success))}
@@ -93,7 +96,7 @@
 .employee-graph-levels[data-open='true']{grid-template-rows:1fr;opacity:1;pointer-events:auto}
 .employee-graph-levels-inner{min-height:0;overflow:hidden}
 .employee-graph-level-content{padding:2.75rem 6px 6px}
-.employee-graph-wires .is-level{opacity:0;transition:opacity 240ms ease}
+.employee-graph-wires .is-level{stroke-width:2;stroke-dasharray:5 5;opacity:0;transition:opacity 240ms ease}
 .employee-graph-wires .is-level.is-visible{opacity:1}
 .employee-pathway-timeline{scrollbar-width:thin;scroll-padding-block:1rem}
 .employee-pathway-level-timeline{margin:.5rem 0 0 .5rem;padding-left:.75rem;border-left:1px solid hsl(var(--border))}
@@ -108,4 +111,17 @@
 .employee-graph-skill{width:calc(100% - 16px)}
 .employee-graph-skill:nth-of-type(2n){left:-8px}
 .employee-graph-skill:nth-of-type(2n + 1){left:8px}
+}
+/* A zoomed-out world must still use the phone layout in a narrow viewport. */
+@container pathway-canvas (max-width:36rem){
+.employee-graph-canvas{--employee-graph-stacked:1;--employee-graph-single:1;padding:1.25rem 1rem 5rem}
+.employee-graph-skill{width:calc(100% - 16px)}
+.employee-graph-skill:nth-of-type(2n){left:-8px}
+.employee-graph-skill:nth-of-type(2n + 1){left:8px}
+.employee-graph-skill-top,.employee-graph-skill .employee-graph-branch{grid-template-columns:minmax(0,1fr);gap:0;align-items:start}
+.employee-graph-requirement{grid-column:1;grid-row:1;width:min(100%,280px);justify-self:center}
+.employee-graph-options{grid-column:1;grid-row:2}
+.employee-graph-options-inner{display:flex;flex-direction:column;gap:0;padding:1.5rem 6px 6px}
+.employee-graph-wing{display:contents}
+.employee-graph-choice{align-self:center;margin-bottom:.75rem}
 }

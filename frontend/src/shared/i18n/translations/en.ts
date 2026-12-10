@@ -234,7 +234,7 @@ export const en = {
       timelineHelp: 'Select a requirement to locate it in the graph. Display order does not establish prerequisites.',
       help: 'Select a requirement to focus its module or certificate options.', expandAll: 'Expand all branches', focus: 'Focus selected branch', current: 'Current learning', details: 'Node details',
       module: 'Module', certificate: 'Certificate', options: 'Options', selected: 'Selected',
-      roleEdges: 'Path line: requirements for this Role; display order does not indicate prerequisites.', optionEdges: 'Dashed lines: module or certificate options.',
+      roleEdges: 'Solid lines: Skills in this Role; display order does not indicate prerequisites.', optionEdges: 'Dashed lines: knowledge levels and module or certificate options within a Skill.',
       certificateHelp: 'Open evidence submission or history in node details.',
     },
     request: 'Request pathway', sendRequest: 'Send request', confirmNoLearning: 'Confirm no additional learning', requestHelp: 'Review the required skill levels before sending your pathway request.',

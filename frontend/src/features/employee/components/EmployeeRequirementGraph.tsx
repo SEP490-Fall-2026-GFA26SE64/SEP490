@@ -88,9 +88,12 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
   const [zoom, setZoom] = useState(0.8)
   const zoomLayout = useRef<HTMLDivElement>(null), zoomSpace = useRef<HTMLDivElement>(null)
   function changeZoom(next: number) {
+    locate.current = null
     const box = viewport.current?.getBoundingClientRect()
     if (box) {
-      const visible = groups.map(group => ({ key: skillNodeKey(group.key), node: nodes.current.get(skillNodeKey(group.key)) }))
+      const keys = [...groups.map(group => skillNodeKey(group.key)), ...steps.map(step => nodeKey({ stepId: step.id }))]
+      const visible = keys.map(key => ({ key, node: nodes.current.get(key) }))
+        .filter(entry => !entry.node?.closest('.employee-graph-levels[data-open="false"]'))
         .filter((entry): entry is { key: string; node: HTMLElement } => Boolean(entry.node && entry.node.getBoundingClientRect().bottom > box.top && entry.node.getBoundingClientRect().top < box.bottom))
         .sort((a, b) => Math.abs(a.node.getBoundingClientRect().top - box.top - box.height / 2) - Math.abs(b.node.getBoundingClientRect().top - box.top - box.height / 2))
       const nearest = visible[0]
@@ -259,6 +262,7 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
   function levelBranch(step: RuleStep) {
     const open = showAll || selectedStep.id === step.id, active = selectedStep.id === step.id
     const choices = [...step.options.map(option => ({ key: moduleKey(option), option })), ...(step.certificate ? [{ key: 'certificate', option: undefined }] : [])]
+    const split = Math.ceil(choices.length / 2)
     return <div key={step.id} ref={registerNode('row:' + step.id)} className={cn('employee-graph-branch', active && 'is-active')}>
       <Button ref={registerNode(nodeKey({ stepId: step.id }))} disabled={locked} aria-expanded={open} aria-controls={id + '-choices-' + step.id}
         aria-pressed={active && !selected.optionKey && !selected.certificateOnly} variant="outline"
@@ -275,7 +279,7 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
         </span>
       </Button>
       <div id={id + '-choices-' + step.id} className="employee-graph-options" data-open={open} inert={!open} aria-hidden={!open}>
-        <div className="employee-graph-options-inner">{[0, 1].map(side => <div key={side} className={cn('employee-graph-wing', side === 0 ? 'is-left' : 'is-right')}>{choices.filter((_, index) => index % 2 === side).map(choice => choiceNode(step, choice.option))}</div>)}</div>
+        <div className="employee-graph-options-inner">{[0, 1].map(side => <div key={side} className={cn('employee-graph-wing', side === 0 ? 'is-left' : 'is-right')}>{choices.slice(side === 0 ? 0 : split, side === 0 ? split : choices.length).map(choice => choiceNode(step, choice.option))}</div>)}</div>
       </div>
     </div>
   }
