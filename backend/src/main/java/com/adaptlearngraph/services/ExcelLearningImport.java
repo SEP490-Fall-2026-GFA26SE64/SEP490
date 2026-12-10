@@ -32,6 +32,8 @@ public final class ExcelLearningImport implements LearningImportUseCase {
     private final ObjectMapper json;
     private static final List<String> MODULE_COLUMNS = ModuleImportTemplate.MODULE_KEYS;
     private static final List<String> LESSON_COLUMNS = ModuleImportTemplate.LESSON_KEYS;
+    private static final List<String> PREVIOUS_MODULE_COLUMNS = ModuleImportTemplate.PREVIOUS_MODULE_KEYS;
+    private static final List<String> PREVIOUS_LESSON_COLUMNS = ModuleImportTemplate.PREVIOUS_LESSON_KEYS;
     private static final List<String> LEGACY_LESSON_COLUMNS = List.of("moduleRef", "lessonId", "order", "title", "type", "contentPath");
     public ExcelLearningImport(
             ModuleAuthoringPort port,
@@ -80,6 +82,8 @@ public final class ExcelLearningImport implements LearningImportUseCase {
             org.apache.poi.ss.usermodel.Row row, List<String> columns) {
         Map<String, String> result = new HashMap<>();
         for (int i = 0; i < columns.size(); i++) {
+            // Read-only lookup columns hold the template's display formula; they are never imported.
+            if (ModuleImportTemplate.LOOKUP_KEYS.contains(columns.get(i))) continue;
             String value = text(row, i);
             Cell cell = row.getCell(i);
             if (cell != null
@@ -112,82 +116,55 @@ public final class ExcelLearningImport implements LearningImportUseCase {
         return result;
     }
 
-    private static boolean isLegacyLessonsSheet(Sheet sheet) {
-        if (sheet == null || sheet.getRow(0) == null) return false;
-        String col1 = text(sheet.getRow(0), 1);
-        return col1.equalsIgnoreCase("Mã liên kết bài học")
-                || col1.equalsIgnoreCase("Lesson Reference")
-                || col1.equalsIgnoreCase("Lesson Ref")
-                || col1.equalsIgnoreCase("Lesson ID");
-    }
-
-    private static boolean matchesModuleHeader(int col, String text) {
+    private static boolean anyOf(String text, String... accepted) {
         if (text == null) return false;
         String clean = text.strip();
-        return switch (col) {
-            case 0 -> clean.equalsIgnoreCase("Mã liên kết module") || clean.equalsIgnoreCase("Module Reference") || clean.equalsIgnoreCase("Module Ref");
-            case 1 -> clean.equalsIgnoreCase("Tên module") || clean.equalsIgnoreCase("Module Title") || clean.equalsIgnoreCase("Title");
-            case 2 -> clean.equalsIgnoreCase("Mã Skill") || clean.equalsIgnoreCase("Skill Code") || clean.equalsIgnoreCase("Skill Code or Name") || clean.equalsIgnoreCase("Skill") || clean.equalsIgnoreCase("Tên Skill");
-            case 3 -> clean.equalsIgnoreCase("Mức kiến thức") || clean.equalsIgnoreCase("Knowledge Level") || clean.equalsIgnoreCase("Level");
-            case 4 -> clean.equalsIgnoreCase("Loại module") || clean.equalsIgnoreCase("Module Type") || clean.equalsIgnoreCase("Type");
-            case 5 -> clean.equalsIgnoreCase("Thời lượng (phút)") || clean.equalsIgnoreCase("Duration (minutes)") || clean.equalsIgnoreCase("Duration");
+        for (String a : accepted) if (a.equalsIgnoreCase(clean)) return true;
+        return false;
+    }
+
+    /** Header labels accepted for each column key, Vietnamese and English, current and earlier templates. */
+    private static boolean matchesHeader(String key, String text) {
+        return switch (key) {
+            case "moduleRef" -> anyOf(text, "Mã liên kết module", "Module Reference", "Module Ref");
+            case "title" -> anyOf(text, "Tên module", "Module Title", "Title", "Tên bài học", "Lesson Title");
+            case "moduleTitle" -> anyOf(text, "Tên module", "Module Title");
+            case "skillCode" -> anyOf(text, "Mã Skill", "Skill Code", "Skill Code or Name", "Skill", "Tên Skill");
+            case "skillName" -> anyOf(text, "Tên Skill", "Skill Name");
+            case "knowledgeLevel" -> anyOf(text, "Mức kiến thức", "Knowledge Level", "Level");
+            case "moduleType" -> anyOf(text, "Loại module", "Module Type", "Type");
+            case "durationMinutes" -> anyOf(text, "Thời lượng (phút)", "Duration (minutes)", "Duration");
+            case "lessonId" -> anyOf(text, "Mã liên kết bài học", "Lesson Reference", "Lesson Ref", "Lesson ID");
+            case "order" -> anyOf(text, "Thứ tự", "Order", "Lesson Order");
+            case "type" -> anyOf(text, "Loại bài học", "Lesson Type", "Type");
+            case "contentPath" -> anyOf(text, "Tệp nội dung", "Content File", "Content Path", "File");
             default -> false;
         };
     }
 
-    private static boolean matchesLessonHeader(int col, String text, boolean legacy) {
-        if (text == null) return false;
-        String clean = text.strip();
-        if (legacy) {
-            return switch (col) {
-                case 0 -> clean.equalsIgnoreCase("Mã liên kết module") || clean.equalsIgnoreCase("Module Reference") || clean.equalsIgnoreCase("Module Ref");
-                case 1 -> clean.equalsIgnoreCase("Mã liên kết bài học") || clean.equalsIgnoreCase("Lesson Reference") || clean.equalsIgnoreCase("Lesson Ref") || clean.equalsIgnoreCase("Lesson ID");
-                case 2 -> clean.equalsIgnoreCase("Thứ tự") || clean.equalsIgnoreCase("Order") || clean.equalsIgnoreCase("Lesson Order");
-                case 3 -> clean.equalsIgnoreCase("Tên bài học") || clean.equalsIgnoreCase("Lesson Title") || clean.equalsIgnoreCase("Title");
-                case 4 -> clean.equalsIgnoreCase("Loại bài học") || clean.equalsIgnoreCase("Lesson Type") || clean.equalsIgnoreCase("Type");
-                case 5 -> clean.equalsIgnoreCase("Tệp nội dung") || clean.equalsIgnoreCase("Content File") || clean.equalsIgnoreCase("Content Path") || clean.equalsIgnoreCase("File");
-                default -> false;
-            };
-        } else {
-            return switch (col) {
-                case 0 -> clean.equalsIgnoreCase("Mã liên kết module") || clean.equalsIgnoreCase("Module Reference") || clean.equalsIgnoreCase("Module Ref");
-                case 1 -> clean.equalsIgnoreCase("Thứ tự") || clean.equalsIgnoreCase("Order") || clean.equalsIgnoreCase("Lesson Order");
-                case 2 -> clean.equalsIgnoreCase("Tên bài học") || clean.equalsIgnoreCase("Lesson Title") || clean.equalsIgnoreCase("Title");
-                case 3 -> clean.equalsIgnoreCase("Loại bài học") || clean.equalsIgnoreCase("Lesson Type") || clean.equalsIgnoreCase("Type");
-                case 4 -> clean.equalsIgnoreCase("Tệp nội dung") || clean.equalsIgnoreCase("Content File") || clean.equalsIgnoreCase("Content Path") || clean.equalsIgnoreCase("File");
-                default -> false;
-            };
-        }
-    }
-
-    private static boolean checkHeader(Sheet sheet, boolean isModule) {
+    /**
+     * Detects which template generation a sheet follows and returns its column keys. The current layout carries
+     * read-only lookup columns (Skill Name, Module Title) which are validated by header but never imported.
+     */
+    private static List<String> columns(Sheet sheet, boolean isModule) {
         if (sheet == null || sheet.getRow(0) == null)
             throw new Failure(400, "Missing Modules or Lessons sheet");
-        if (isModule) {
-            for (int i = 0; i < 6; i++) {
-                if (!matchesModuleHeader(i, text(sheet.getRow(0), i)))
-                    throw new Failure(400, "Template changed. Download the current ZIP template with module.xlsx / Mẫu đã thay đổi. Tải lại mẫu ZIP chứa module.xlsx");
-            }
-            for (int i = 6; i < sheet.getRow(0).getLastCellNum(); i++) {
-                if (!text(sheet.getRow(0), i).isBlank())
-                    throw new Failure(400, "Unexpected column. Download the current ZIP template / Cột không hợp lệ. Tải lại mẫu ZIP mới");
-            }
-            if (sheet.getLastRowNum() > 5000) throw new Failure(400, "Use at most 5000 rows per sheet");
-            return false;
-        } else {
-            boolean legacy = isLegacyLessonsSheet(sheet);
-            int cols = legacy ? 6 : 5;
-            for (int i = 0; i < cols; i++) {
-                if (!matchesLessonHeader(i, text(sheet.getRow(0), i), legacy))
-                    throw new Failure(400, "Template changed. Download the current ZIP template with module.xlsx / Mẫu đã thay đổi. Tải lại mẫu ZIP chứa module.xlsx");
-            }
-            for (int i = cols; i < sheet.getRow(0).getLastCellNum(); i++) {
-                if (!text(sheet.getRow(0), i).isBlank())
-                    throw new Failure(400, "Unexpected column. Download the current ZIP template / Cột không hợp lệ. Tải lại mẫu ZIP mới");
-            }
-            if (sheet.getLastRowNum() > 5000) throw new Failure(400, "Use at most 5000 rows per sheet");
-            return legacy;
+        var head = sheet.getRow(0);
+        List<String> keys;
+        if (isModule) keys = matchesHeader("skillName", text(head, 3)) ? MODULE_COLUMNS : PREVIOUS_MODULE_COLUMNS;
+        else if (matchesHeader("lessonId", text(head, 1))) keys = LEGACY_LESSON_COLUMNS;
+        else if (matchesHeader("moduleTitle", text(head, 1))) keys = LESSON_COLUMNS;
+        else keys = PREVIOUS_LESSON_COLUMNS;
+        for (int i = 0; i < keys.size(); i++) {
+            if (!matchesHeader(keys.get(i), text(head, i)))
+                throw new Failure(400, "Template changed. Download the current ZIP template with module.xlsx / Mẫu đã thay đổi. Tải lại mẫu ZIP chứa module.xlsx");
         }
+        for (int i = keys.size(); i < head.getLastCellNum(); i++) {
+            if (!text(head, i).isBlank())
+                throw new Failure(400, "Unexpected column. Download the current ZIP template / Cột không hợp lệ. Tải lại mẫu ZIP mới");
+        }
+        if (sheet.getLastRowNum() > 5000) throw new Failure(400, "Use at most 5000 rows per sheet");
+        return keys;
     }
 
     private static Path resolve(Path root, String relative) {
@@ -265,9 +242,8 @@ public final class ExcelLearningImport implements LearningImportUseCase {
             try (var book = new XSSFWorkbook(workbook.toFile())) {
                 Sheet moduleSheet = book.getSheet("Modules"),
                         lessonSheet = book.getSheet("Lessons");
-                checkHeader(moduleSheet, true);
-                boolean legacyLessons = checkHeader(lessonSheet, false);
-                List<String> lessonCols = legacyLessons ? LEGACY_LESSON_COLUMNS : LESSON_COLUMNS;
+                List<String> moduleCols = columns(moduleSheet, true);
+                List<String> lessonCols = columns(lessonSheet, false);
                 Set<String> lessonIds = new HashSet<>();
                 for (int i = 1; i <= lessonSheet.getLastRowNum(); i++) {
                     var row = lessonSheet.getRow(i);
@@ -301,7 +277,7 @@ public final class ExcelLearningImport implements LearningImportUseCase {
                     if (row == null) continue;
                     String id = "";
                     try {
-                        var v = values(row, MODULE_COLUMNS);
+                        var v = values(row, moduleCols);
                         if (v.values().stream().allMatch(String::isBlank)) continue;
                         id = v.get("moduleRef");
                         if (id == null || !id.matches("[A-Za-z0-9_-]{1,100}")) throw new Failure(400, "moduleRef must contain 1–100 letters, numbers, hyphens or underscores");
@@ -467,7 +443,27 @@ public final class ExcelLearningImport implements LearningImportUseCase {
                                     }
                                     if (local.equals("c") && ++cells > 60000)
                                         throw new Failure(400, "Workbook has too many cells");
-                                    if (local.equals("f"))
+                                    if (local.equals("f")) {
+                                        formula = new StringBuilder();
+                                        shared = "shared".equals(attributes.getValue("t"));
+                                    }
+                                }
+
+                                StringBuilder formula;
+                                boolean shared;
+
+                                @Override
+                                public void characters(char[] ch, int start, int length) {
+                                    if (formula != null && formula.length() < 2000) formula.append(ch, start, length);
+                                }
+
+                                @Override
+                                public void endElement(String uri, String local, String name) {
+                                    if (!local.equals("f") || formula == null) return;
+                                    String text = formula.toString().strip();
+                                    formula = null;
+                                    // Only the template's read-only name lookup is allowed; a filled-down copy is stored as an empty shared formula.
+                                    if (!(text.isEmpty() && shared) && !ImportTemplateWorkbook.LOOKUP_FORMULA.matcher(text).matches())
                                         throw new Failure(400, "Formula cells are not accepted");
                                 }
                             });

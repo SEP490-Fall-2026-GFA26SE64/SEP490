@@ -298,7 +298,8 @@ public final class RuleAssessmentAttemptService {
     private String correct(String value) {try{var key=json.readTree(value).get("correctOptionId");if(key==null || !key.isTextual())throw integrity();return key.textValue();}catch(Exception invalid){throw integrity();}}
     private String write(Object value){try{return json.writeValueAsString(value);}catch(Exception invalid){throw integrity();}}
     private <T>T read(String value,Class<T> type){try{return json.readValue(value,type);}catch(Exception invalid){throw integrity();}}
-    private Failure integrity(){return new Failure(503,"ASSESSMENT_INTEGRITY_FAILURE");}
+    private static final String INTEGRITY="ASSESSMENT_INTEGRITY_FAILURE";
+    private Failure integrity(){return new Failure(503,INTEGRITY);}
     private Optional<View> receipt(RoleBaselineFlow.Actor a,String operation,String resource,UUID key,String hash) {
         return policies.receipt(a.organizationId(),a.learnerId(),operation,resource,key).map(r->{if(!r.getHash().equals(hash))throw new Failure(409,"IDEMPOTENCY_CONFLICT");return read(r.getOutcome(),View.class);});
     }
@@ -534,8 +535,15 @@ public final class RuleAssessmentAttemptService {
                 var row=owned(owner,due.getId());
                 if("IN_PROGRESS".equals(row.getState()) && !attempts.clock().isBefore(row.getDeadlineAt()))finalizeNow(owner,row);
             });}catch(RuntimeException failure) {
-                LOG.warn("Rule attempt {} in organization {} needs finalization retry ({})",due.getId(),due.getOrganizationId(),failure.getClass().getSimpleName());
-                try {tx.executeWithoutResult(status->attempts.deferFinalization(due.getOrganizationId(),due.getLearnerId(),due.getId()));}
+                String code=failure instanceof Failure known?known.code:failure.getClass().getSimpleName();
+                boolean permanent=INTEGRITY.equals(code);
+                if(permanent)LOG.error("Rule attempt {} in organization {} cannot be finalized ({}): its stored paper is incomplete; parked until repaired",
+                        due.getId(),due.getOrganizationId(),code);
+                else LOG.warn("Rule attempt {} in organization {} needs finalization retry ({})",due.getId(),due.getOrganizationId(),code);
+                try {tx.executeWithoutResult(status->{
+                    if(permanent)attempts.parkFinalization(due.getOrganizationId(),due.getLearnerId(),due.getId(),code);
+                    else attempts.deferFinalization(due.getOrganizationId(),due.getLearnerId(),due.getId(),code);
+                });}
                 catch(RuntimeException unavailable){LOG.warn("Could not retain finalization retry for attempt {}",due.getId());}
             }
         }

@@ -74,6 +74,14 @@ class DemoOrganizationsSeedBootstrapIntegrationTest {
         }
     }
 
+    @Test
+    void seedNeverLeavesARunningAssessmentWithoutAPaper() {
+        seed.run(new DefaultApplicationArguments());
+        assertThat(jdbc.queryForObject("""
+                SELECT count(*) FROM platform.rule_assessment_attempt a WHERE a.state = 'IN_PROGRESS'
+                    AND NOT EXISTS (SELECT 1 FROM platform.rule_assessment_group g WHERE g.attempt_id = a.id)""", Integer.class)).isZero();
+    }
+
     private static Frozen read(String value) {
         try { return json.readValue(value, Frozen.class); } catch (Exception e) { throw new AssertionError(e); }
     }

@@ -54,9 +54,15 @@ const columnAliases: Record<string, string> = {
   optiond: 'optionD', 'đáp án d': 'optionD', 'option d': 'optionD',
   correctanswer: 'correctAnswer', 'đáp án đúng (a-d)': 'correctAnswer', 'đáp án đúng': 'correctAnswer', 'correct answer (a-d)': 'correctAnswer', 'correct answer': 'correctAnswer',
   skillid: 'skillCode', skillcode: 'skillCode', 'mã skill': 'skillCode', 'skill code': 'skillCode',
+  // Read-only lookup column of the downloaded template; shown in Excel, never imported.
+  skillname: 'skillName', 'tên skill': 'skillName', 'skill name': 'skillName',
   knowledgelevel: 'knowledgeLevel', 'mức kiến thức': 'knowledgeLevel', 'knowledge level': 'knowledgeLevel',
   mandatory: 'mandatory', 'bắt buộc (true/false)': 'mandatory', 'bắt buộc': 'mandatory', 'mandatory (true/false)': 'mandatory',
   explanation: 'explanation', 'giải thích': 'explanation',
+}
+/** Template rows the author never filled: only the read-only Skill Name lookup (or nothing) has a value. */
+function isUnfilledRow(row: Record<string, unknown>): boolean {
+  return Object.entries(row).every(([key, value]) => columnAliases[key.trim().toLowerCase()] === 'skillName' || value == null || String(value).trim() === '')
 }
 const levelAliases: Record<string, string> = {
   FOUNDATION: 'FOUNDATION', 'NỀN TẢNG': 'FOUNDATION',
@@ -266,11 +272,11 @@ function OwnedQuestionBankWorkspace() {
       fileHash = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('')
     }
     const workbook = XLSX.read(buffer, { type: 'array' })
-    const allowedSheets = new Set(['Questions', 'HuongDan', 'InstructionsEN', 'DanhMuc', 'SkillCatalog', 'Skills', 'Knowledge levels'])
+    const allowedSheets = new Set(['Questions', 'Instructions', 'Hướng dẫn', 'HuongDan', 'InstructionsEN', 'DanhMuc', 'SkillCatalog', 'Skills', 'Knowledge levels'])
     if (workbook.SheetNames.length > 1 && (workbook.SheetNames.some(name => !allowedSheets.has(name)) || !workbook.SheetNames.includes('Questions'))) {
       throw new Error(copy('Use the Questions sheet from the Excel template.', 'Sử dụng sheet Questions theo đúng mẫu Excel tải về.'))
     }
-    const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(workbook.Sheets[workbook.SheetNames.includes('Questions') ? 'Questions' : workbook.SheetNames[0]], { defval: '' })
+    const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(workbook.Sheets[workbook.SheetNames.includes('Questions') ? 'Questions' : workbook.SheetNames[0]], { defval: '' }).filter(row => !isUnfilledRow(row))
     setSourceRows(Array.isArray(rows) ? rows.map((row, index) => typeof row?.__rowNum__ === 'number' ? row.__rowNum__ + 1 : index + 1) : [])
     setPreview(await bankRequest<BankPreview>('/imports/preview', { rows: parseRows(rows, session?.maxImportRows ?? 500, session?.skills ?? []), fileHash })); setImportStep(1)
   })

@@ -7,6 +7,7 @@ import com.adaptlearngraph.entities.domain.ModuleAuthoring.*;
 import com.adaptlearngraph.entities.domain.LearningResources.*;
 import com.adaptlearngraph.repository.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.apache.poi.ss.usermodel.DataValidation;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.junit.jupiter.api.*;
 import java.io.*;
@@ -67,10 +68,11 @@ class SingleSkillImportTest {
         try(var book=new XSSFWorkbook(new ByteArrayInputStream(entries.get("module.xlsx")))) {
             assertEquals(ModuleImportTemplate.MODULE_HEADERS.get(2),book.getSheet("Modules").getRow(0).getCell(2).getStringCellValue());
             assertEquals("MS-QA08",book.getSheet("Modules").getRow(1).getCell(2).getStringCellValue());
-            assertEquals(4,book.getSheet("Lessons").getLastRowNum());
-            assertEquals(4,book.getSheet("Modules").getDataValidations().size());
-            assertEquals(3,book.getSheet("Lessons").getDataValidations().size());
-            for(int i=1;i<=4;i++){String path=book.getSheet("Lessons").getRow(i).getCell(4).getStringCellValue();assertTrue(entries.get(path).length>100,path);}
+            assertEquals(List.of("Hướng dẫn","Modules","Lessons","Skills"),List.of(book.getSheetName(0),book.getSheetName(1),book.getSheetName(2),book.getSheetName(3)));
+            assertEquals("",book.getSheet("Lessons").getRow(5).getCell(0).getStringCellValue());
+            assertEquals(6,book.getSheet("Modules").getDataValidations().size());
+            assertEquals(4,book.getSheet("Lessons").getDataValidations().size());
+            for(int i=1;i<=4;i++){String path=book.getSheet("Lessons").getRow(i).getCell(5).getStringCellValue();assertTrue(entries.get(path).length>100,path);}
         }
         var result=preview(zip(entries));assertTrue(result.errors().isEmpty(),result.errors().toString());
         assertEquals(2,result.modules().size());assertEquals(4,result.modules().stream().mapToInt(r->r.lessons().size()).sum());
@@ -108,10 +110,10 @@ class SingleSkillImportTest {
         for(String mode:List.of("module","order","unknown","blank","fraction")) {
             byte[] bytes=change(book->{var m=book.getSheet("Modules");var l=book.getSheet("Lessons");switch(mode){
                 case "module"->m.getRow(2).getCell(0).setCellValue("M1");
-                case "order"->l.getRow(2).getCell(1).setCellValue(1);
+                case "order"->l.getRow(2).getCell(2).setCellValue(1);
                 case "unknown"->l.getRow(1).getCell(0).setCellValue("MISSING");
                 case "blank"->m.getRow(1).getCell(0).setCellValue("");
-                case "fraction"->l.getRow(1).getCell(1).setCellValue(1.5);
+                case "fraction"->l.getRow(1).getCell(2).setCellValue(1.5);
             }});
             var p=preview(bytes);assertFalse(p.errors().isEmpty(),mode);assertThrows(ModuleAuthoringService.Failure.class,()->service.commit(p.id(),false));
         }
@@ -120,7 +122,7 @@ class SingleSkillImportTest {
     @Test void onlineVideoUrlsAreSupportedForLongVideos()throws Exception {
         byte[] bytes=change(book->{
             var l=book.getSheet("Lessons");
-            l.getRow(2).getCell(4).setCellValue("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+            l.getRow(2).getCell(5).setCellValue("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
         });
         var p=preview(bytes);
         assertTrue(p.errors().isEmpty(),p.errors().toString());
@@ -145,22 +147,22 @@ class SingleSkillImportTest {
             row1.createCell(2).setCellValue(1);
             row1.createCell(3).setCellValue("Legacy lesson");
             row1.createCell(4).setCellValue("Bài đọc");
-            row1.createCell(5).setCellValue("lesson/qa08-khai-niem.docx");
+            row1.createCell(5).setCellValue("lesson/module-1-reading.docx");
             var row2=l.createRow(2);
             row2.createCell(0).setCellValue("M2");
             row2.createCell(1).setCellValue("LEGACY_L2");
             row2.createCell(2).setCellValue(1);
             row2.createCell(3).setCellValue("Legacy lesson 2");
             row2.createCell(4).setCellValue("Bài đọc");
-            row2.createCell(5).setCellValue("lesson/qa08-thuc-hanh.docx");
+            row2.createCell(5).setCellValue("lesson/module-2-reading.docx");
         });
         var p=preview(bytes);
         assertTrue(p.errors().isEmpty(),p.errors().toString());
         assertEquals("LEGACY_L1",p.modules().getFirst().lessons().getFirst().id());
     }
     @Test void missingWrongTypeAndCorruptContentReportLessonRow()throws Exception {
-        for(String path:List.of("lesson/missing.docx","video/qa08-minh-hoa.mp4","lesson/broken.docx")) {
-            var entries=unzip(change(book->book.getSheet("Lessons").getRow(1).getCell(4).setCellValue(path)));
+        for(String path:List.of("lesson/missing.docx","video/module-1-demo.mp4","lesson/broken.docx")) {
+            var entries=unzip(change(book->book.getSheet("Lessons").getRow(1).getCell(5).setCellValue(path)));
             if(path.endsWith("broken.docx"))entries.put(path,"Not Word".getBytes(StandardCharsets.UTF_8));
             var p=preview(zip(entries));assertTrue(p.errors().stream().anyMatch(e->e.row()==2 && e.reason().startsWith("Lessons:")),p.errors().toString());
             assertThrows(ModuleAuthoringService.Failure.class,()->service.commit(p.id(),false));
@@ -172,7 +174,7 @@ class SingleSkillImportTest {
             var e=unzip(service.template());e.put(path,new byte[]{1});
             assertThrows(ModuleAuthoringService.Failure.class,()->preview(zip(e)),path);
         }
-        var entries=unzip(service.template());entries.put("lesson//qa08-khai-niem.docx",new byte[]{1});assertThrows(ModuleAuthoringService.Failure.class,()->preview(zip(entries)));
+        var entries=unzip(service.template());entries.put("lesson//module-1-reading.docx",new byte[]{1});assertThrows(ModuleAuthoringService.Failure.class,()->preview(zip(entries)));
         assertEquals(413,assertThrows(ModuleAuthoringService.Failure.class,()->service.preview("x.zip",1048577,new ByteArrayInputStream(new byte[1]))).status());
     }
     @Test void oldCachedPreviewsRequireReuploadEvenWhenModuleReferencesExist()throws Exception {
@@ -198,5 +200,64 @@ class SingleSkillImportTest {
     @Test void noEligibleSkillProducesAnActionableTemplateError() {
         when(modules.catalog("ModuleSkill")).thenReturn(List.of());
         assertEquals(409,assertThrows(ModuleAuthoringService.Failure.class,()->service.template()).status());
+    }
+    @Test void skillNameAndModuleTitleAreLockedLookupsLinkedToReferenceSheets()throws Exception {
+        try(var book=new XSSFWorkbook(new ByteArrayInputStream(unzip(service.template("en")).get("module.xlsx")))) {
+            var m=book.getSheet("Modules");var l=book.getSheet("Lessons");var skills=book.getSheet("Skills");
+            assertEquals(ModuleImportTemplate.MODULE_HEADERS_EN,java.util.stream.IntStream.range(0,7).mapToObj(i->m.getRow(0).getCell(i).getStringCellValue()).toList());
+            assertEquals(ModuleImportTemplate.LESSON_HEADERS_EN,java.util.stream.IntStream.range(0,6).mapToObj(i->l.getRow(0).getCell(i).getStringCellValue()).toList());
+            var skillName=m.getRow(1).getCell(3);var moduleTitle=l.getRow(1).getCell(1);
+            assertTrue(skillName.getCellFormula().contains("Skills'!"),skillName.getCellFormula());
+            assertTrue(moduleTitle.getCellFormula().contains("Modules'!"),moduleTitle.getCellFormula());
+            assertTrue(ImportTemplateWorkbook.LOOKUP_FORMULA.matcher(skillName.getCellFormula()).matches());
+            assertTrue(skillName.getCellStyle().getLocked());assertFalse(m.getRow(1).getCell(2).getCellStyle().getLocked());
+            assertTrue(m.getProtect());assertTrue(l.getProtect());assertTrue(skills.getProtect());
+            for(int i=0;i<book.getNumberOfSheets();i++)assertEquals(i==1,book.getSheetAt(i).isSelected(),"only Modules is selected (no Excel [Group])");
+            assertEquals("Intermediate",m.getRow(2).getCell(4).getStringCellValue());
+            assertEquals("Foundation, Intermediate, Advanced",skills.getRow(1).getCell(2).getStringCellValue());
+            var refs=book.getName("ModuleRefs").getRefersToFormula();assertTrue(refs.contains("Modules!$A$2"),refs);
+            var lessonRule=l.getDataValidations().stream().filter(v->v.getRegions().getCellRangeAddress(0).getFirstColumn()==0).findFirst().orElseThrow();
+            assertEquals("ModuleRefs",lessonRule.getValidationConstraint().getFormula1());
+            var skillRule=m.getDataValidations().stream().filter(v->v.getRegions().getCellRangeAddress(0).getFirstColumn()==2).findFirst().orElseThrow();
+            assertEquals("SkillCodes",skillRule.getValidationConstraint().getFormula1());
+            assertEquals(DataValidation.ErrorStyle.STOP,skillRule.getErrorStyle());
+            // Every list column shows its in-cell dropdown button: OOXML showDropDown="1" would hide it.
+            String xml=worksheetXml(unzip(service.template("en")).get("module.xlsx"));
+            assertTrue(xml.contains("<formula1>SkillCodes</formula1>")&&xml.contains("<formula1>ModuleRefs</formula1>"));
+            assertFalse(xml.contains("showDropDown=\"true\"")||xml.contains("showDropDown=\"1\""),"dropdown button hidden");
+        }
+    }
+    @Test void skillsWithoutModuleLevelsAreNotOffered()throws Exception {
+        when(modules.catalog("ModuleSkill")).thenReturn(List.of(new Choice("MS-QA08","Exploratory testing"),new Choice("MS-CERT","Certificate only")));
+        when(modules.requireKnowledge(eq("org"),eq("MS-CERT"),anyString(),eq(List.of()))).thenThrow(new ModuleAuthoringService.Failure(409,"not module"));
+        try(var book=new XSSFWorkbook(new ByteArrayInputStream(unzip(service.template()).get("module.xlsx")))) {
+            assertEquals(1,book.getSheet("Skills").getLastRowNum());assertEquals("MS-QA08",book.getSheet("Skills").getRow(1).getCell(0).getStringCellValue());
+        }
+    }
+    @Test void templateLayoutFromBeforeTheLookupColumnsStillImports()throws Exception {
+        byte[] bytes=change(book->{
+            rewrite(book,"Modules",List.of("Mã liên kết module","Tên module","Mã Skill","Mức kiến thức","Loại module","Thời lượng (phút)"),
+                    List.<Object[]>of(new Object[]{"M1","Old module","MS-QA08","Nền tảng","Bài học và thực hành",20}));
+            rewrite(book,"Lessons",List.of("Mã liên kết module","Thứ tự","Tên bài học","Loại bài học","Tệp nội dung"),
+                    List.<Object[]>of(new Object[]{"M1",1,"Old lesson","Bài đọc","lesson/module-1-reading.docx"}));
+        });
+        var p=preview(bytes);assertTrue(p.errors().isEmpty(),p.errors().toString());
+        assertEquals("Old module",p.modules().getFirst().module().title());assertEquals(1,p.modules().getFirst().lessons().size());
+    }
+    @Test void anyFormulaOtherThanTheNameLookupIsRejected()throws Exception {
+        byte[] bytes=change(book->book.getSheet("Modules").getRow(1).getCell(3).setCellFormula("HYPERLINK(\"https://example.com\",\"x\")"));
+        assertTrue(assertThrows(ModuleAuthoringService.Failure.class,()->preview(bytes)).getMessage().contains("Formula"));
+        byte[] titleFormula=change(book->book.getSheet("Modules").getRow(1).getCell(1).setCellFormula(book.getSheet("Modules").getRow(1).getCell(3).getCellFormula()));
+        var p=preview(titleFormula);assertTrue(p.errors().stream().anyMatch(e->e.reason().contains("Formula")),p.errors().toString());
+    }
+    static String worksheetXml(byte[] xlsx)throws Exception {
+        var xml=new StringBuilder();
+        for(var e:unzip(xlsx).entrySet())if(e.getKey().startsWith("xl/worksheets/"))xml.append(new String(e.getValue(),StandardCharsets.UTF_8));
+        return xml.toString();
+    }
+    static void rewrite(XSSFWorkbook book,String name,List<String> headers,List<Object[]> rows){
+        int index=book.getSheetIndex(name);book.removeSheetAt(index);var sheet=book.createSheet(name);book.setSheetOrder(name,index);
+        var head=sheet.createRow(0);for(int i=0;i<headers.size();i++)head.createCell(i).setCellValue(headers.get(i));
+        for(int r=0;r<rows.size();r++){var row=sheet.createRow(r+1);for(int i=0;i<rows.get(r).length;i++){Object v=rows.get(r)[i];if(v instanceof Number n)row.createCell(i).setCellValue(n.doubleValue());else row.createCell(i).setCellValue(v.toString());}}
     }
 }
