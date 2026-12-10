@@ -960,23 +960,60 @@ export function analyzeStagedChanges(
         }
       })
 
+      // Also check if the competency still has mapped Micro-skills (accounting for any staged unlinks/deletes)
+      const catalogWithoutThisDelete = applyStagedChangesToCatalog(
+        baseComps,
+        baseSkills,
+        basePrereqs,
+        baseModules,
+        baseRoles,
+        changes.filter((c) => c.changeId !== ch.changeId)
+      )
+      const compBeforeDelete = catalogWithoutThisDelete.competencies.find((c) => c.id === ch.id)
+      const mappedSkillIds = compBeforeDelete?.skillIds ?? ch.snapshot.skillIds ?? []
+      mappedSkillIds.forEach((sid) => {
+        const sk = effective.microSkills.find((s) => s.id === sid || s.code === sid)
+        if (sk) {
+          refs.push({ kind: 'skill', label: `${sk.code} — ${sk.name}` })
+        }
+      })
+
       if (refs.length > 0) {
         const uniqueRefs = Array.from(
           new Map(refs.map((r) => [`${r.kind}::${r.label}`, r])).values()
         )
         conflicts.push({
-          reason: `Cannot delete competency ${ch.snapshot.code} while it is assigned to target role(s). Unlink it first or exclude this change.`,
+          reason: `Cannot delete competency ${ch.snapshot.code} while it is still referenced by target role(s) or mapped micro-skill(s). Unlink them first or exclude this change.`,
           references: uniqueRefs,
         })
       }
     } else if (ch.kind === 'create_competency') {
       const normCode = ch.data.code.trim().toUpperCase()
-      const dup = baseComps.find((c) => (c.code || '').trim().toUpperCase() === normCode)
-      if (dup) {
+      if (!normCode) {
         conflicts.push({
-          reason: `Competency code "${normCode}" already exists in the catalog.`,
-          references: [{ kind: 'competency', label: `${dup.code} — ${dup.name}` }],
+          reason: 'Competency code is required before saving.',
+          references: [{ kind: 'validation', label: 'Missing Code' }],
         })
+      } else {
+        const dup = baseComps.find((c) => (c.code || '').trim().toUpperCase() === normCode)
+        if (dup) {
+          conflicts.push({
+            reason: `Competency code "${normCode}" already exists in the catalog.`,
+            references: [{ kind: 'competency', label: `${dup.code} — ${dup.name}` }],
+          })
+        }
+        const dupStaged = changes.find(
+          (other) =>
+            other.changeId !== ch.changeId &&
+            other.kind === 'create_competency' &&
+            other.data.code.trim().toUpperCase() === normCode
+        )
+        if (dupStaged && dupStaged.kind === 'create_competency') {
+          conflicts.push({
+            reason: `Duplicate staged competency code "${normCode}".`,
+            references: [{ kind: 'competency', label: `${dupStaged.data.code} — ${dupStaged.data.name}` }],
+          })
+        }
       }
       if (!ch.data.name.trim()) {
         conflicts.push({
@@ -986,12 +1023,31 @@ export function analyzeStagedChanges(
       }
     } else if (ch.kind === 'create_skill') {
       const normCode = ch.data.code.trim().toUpperCase()
-      const dup = baseSkills.find((s) => (s.code || '').trim().toUpperCase() === normCode)
-      if (dup) {
+      if (!normCode) {
         conflicts.push({
-          reason: `Micro-skill code "${normCode}" already exists in the catalog.`,
-          references: [{ kind: 'skill', label: `${dup.code} — ${dup.name}` }],
+          reason: 'Micro-skill code is required before saving.',
+          references: [{ kind: 'validation', label: 'Missing Code' }],
         })
+      } else {
+        const dup = baseSkills.find((s) => (s.code || '').trim().toUpperCase() === normCode)
+        if (dup) {
+          conflicts.push({
+            reason: `Micro-skill code "${normCode}" already exists in the catalog.`,
+            references: [{ kind: 'skill', label: `${dup.code} — ${dup.name}` }],
+          })
+        }
+        const dupStaged = changes.find(
+          (other) =>
+            other.changeId !== ch.changeId &&
+            other.kind === 'create_skill' &&
+            other.data.code.trim().toUpperCase() === normCode
+        )
+        if (dupStaged && dupStaged.kind === 'create_skill') {
+          conflicts.push({
+            reason: `Duplicate staged micro-skill code "${normCode}".`,
+            references: [{ kind: 'skill', label: `${dupStaged.data.code} — ${dupStaged.data.name}` }],
+          })
+        }
       }
       if (!ch.data.name.trim()) {
         conflicts.push({
@@ -999,20 +1055,118 @@ export function analyzeStagedChanges(
           references: [{ kind: 'validation', label: 'Missing Name' }],
         })
       }
-    } else if (ch.kind === 'update_competency' && ch.next.status === 'ACTIVE') {
-      const desc = (ch.next.description || '').trim()
-      if (!desc || desc === '--' || desc.length < 2) {
+    } else if (ch.kind === 'update_competency') {
+      if (!ch.next.name.trim()) {
         conflicts.push({
-          reason: 'Active competency requires a description of at least 2 characters.',
-          references: [{ kind: 'validation', label: 'Description required' }],
+          reason: 'Competency name is required before saving.',
+          references: [{ kind: 'validation', label: 'Missing Name' }],
         })
       }
-    } else if (ch.kind === 'update_skill' && ch.next.status === 'ACTIVE') {
-      const desc = (ch.next.description || '').trim()
-      if (!desc || desc === '--' || desc.length < 2) {
+      if (ch.next.status === 'ACTIVE') {
+        const desc = (ch.next.description || '').trim()
+        if (!desc || desc === '--' || desc.length < 2) {
+          conflicts.push({
+            reason: 'Active competency requires a description of at least 2 characters.',
+            references: [{ kind: 'validation', label: 'Description required' }],
+          })
+        }
+      }
+    } else if (ch.kind === 'update_skill') {
+      if (!ch.next.name.trim()) {
         conflicts.push({
-          reason: 'Active micro-skill requires a description of at least 2 characters.',
-          references: [{ kind: 'validation', label: 'Description required' }],
+          reason: 'Micro-skill name is required before saving.',
+          references: [{ kind: 'validation', label: 'Missing Name' }],
+        })
+      }
+      if (ch.next.status === 'ACTIVE') {
+        const desc = (ch.next.description || '').trim()
+        if (!desc || desc === '--' || desc.length < 2) {
+          conflicts.push({
+            reason: 'Active micro-skill requires a description of at least 2 characters.',
+            references: [{ kind: 'validation', label: 'Description required' }],
+          })
+        }
+      }
+    } else if (ch.kind === 'add_has_skill') {
+      const compExists = effective.competencies.some((c) => c.id === ch.compId || c.code === ch.compCode)
+      const skillExists = effective.microSkills.some((s) => s.id === ch.skillId || s.code === ch.skillCode)
+      if (!compExists) {
+        conflicts.push({
+          reason: `Target competency ${ch.compCode} is missing or staged for deletion.`,
+          references: [{ kind: 'competency', label: `${ch.compCode} — ${ch.compName}` }],
+        })
+      }
+      if (!skillExists) {
+        conflicts.push({
+          reason: `Target micro-skill ${ch.skillCode} is missing or staged for deletion.`,
+          references: [{ kind: 'skill', label: `${ch.skillCode} — ${ch.skillName}` }],
+        })
+      }
+    } else if (ch.kind === 'add_prereq' || ch.kind === 'reverse_prereq') {
+      const newSource = ch.kind === 'add_prereq' ? ch.sourceSkillId : ch.targetSkillId
+      const newTarget = ch.kind === 'add_prereq' ? ch.targetSkillId : ch.sourceSkillId
+      const newSourceCode = ch.kind === 'add_prereq' ? ch.sourceCode : ch.targetCode
+      const newTargetCode = ch.kind === 'add_prereq' ? ch.targetCode : ch.sourceCode
+
+      const sourceExists = effective.microSkills.some((s) => s.id === newSource)
+      const targetExists = effective.microSkills.some((s) => s.id === newTarget)
+      if (!sourceExists) {
+        conflicts.push({
+          reason: `Source micro-skill ${newSourceCode} is missing or staged for deletion.`,
+          references: [{ kind: 'skill', label: newSourceCode }],
+        })
+      }
+      if (!targetExists) {
+        conflicts.push({
+          reason: `Target micro-skill ${newTargetCode} is missing or staged for deletion.`,
+          references: [{ kind: 'skill', label: newTargetCode }],
+        })
+      }
+      if (newSource === newTarget) {
+        conflicts.push({
+          reason: `A micro-skill (${newSourceCode}) cannot require itself as a prerequisite.`,
+          references: [{ kind: 'skill', label: newSourceCode }],
+        })
+      } else if (sourceExists && targetExists) {
+        // Cycle check: if newTarget can already reach newSource in effective.prerequisites, adding newSource -> newTarget creates a cycle
+        const adj = new Map<string, string[]>()
+        effective.prerequisites.forEach((p) => {
+          if (p.sourceSkillId === newSource && p.targetSkillId === newTarget) return
+          const list = adj.get(p.sourceSkillId) || []
+          list.push(p.targetSkillId)
+          adj.set(p.sourceSkillId, list)
+        })
+        const visited = new Set<string>([newTarget])
+        const queue = [newTarget]
+        let createsCycle = false
+        while (queue.length > 0) {
+          const curr = queue.shift()!
+          if (curr === newSource) {
+            createsCycle = true
+            break
+          }
+          for (const next of adj.get(curr) || []) {
+            if (!visited.has(next)) {
+              visited.add(next)
+              queue.push(next)
+            }
+          }
+        }
+        if (createsCycle) {
+          conflicts.push({
+            reason: `Prerequisite ${newSourceCode} → ${newTargetCode} creates a circular dependency cycle.`,
+            references: [
+              { kind: 'skill', label: newSourceCode },
+              { kind: 'skill', label: newTargetCode },
+            ],
+          })
+        }
+      }
+    } else if (ch.kind === 'update_module') {
+      if (!ch.next.teachesSkillIds || ch.next.teachesSkillIds.length !== 1) {
+        conflicts.push({
+          reason: `Learning module ${ch.next.code} must teach exactly 1 micro-skill.`,
+          references: [{ kind: 'module', label: `${ch.next.code} — ${ch.next.title}` }],
         })
       }
     } else if (ch.kind === 'update_role') {
@@ -1020,6 +1174,28 @@ export function analyzeStagedChanges(
       if (status === 'published' || status === 'approved' || status === 'submitted') {
         conflicts.push({
           reason: `Target role ${ch.roleCode} is currently "${status.toUpperCase()}" and cannot be modified directly.`,
+          references: [{ kind: 'targetRole', label: `${ch.roleCode} — ${ch.roleTitle}` }],
+        })
+      }
+      const deletedCompIds = new Set(
+        changes.filter((c): c is Extract<StagedGraphChange, { kind: 'delete_competency' }> => c.kind === 'delete_competency').map((c) => c.id)
+      )
+      const deletedSkillIds = new Set(
+        changes.filter((c): c is Extract<StagedGraphChange, { kind: 'delete_skill' }> => c.kind === 'delete_skill').map((c) => c.id)
+      )
+      const roleCompRefs = [
+        ...(ch.nextRole.competencyIds || []),
+        ...Object.values(ch.nextRole.levelCompetencies || {}).flat(),
+      ]
+      if (roleCompRefs.some((cid) => deletedCompIds.has(cid))) {
+        conflicts.push({
+          reason: `Target role ${ch.roleCode} references a competency that is staged for deletion.`,
+          references: [{ kind: 'targetRole', label: `${ch.roleCode} — ${ch.roleTitle}` }],
+        })
+      }
+      if ((ch.nextRole.skillTargets || []).some((st) => deletedSkillIds.has(st.skillId))) {
+        conflicts.push({
+          reason: `Target role ${ch.roleCode} references a micro-skill that is staged for deletion.`,
           references: [{ kind: 'targetRole', label: `${ch.roleCode} — ${ch.roleTitle}` }],
         })
       }
