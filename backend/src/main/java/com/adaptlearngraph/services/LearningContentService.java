@@ -68,11 +68,12 @@ public final class LearningContentService {
     }
 
     public LearningView view(String id, boolean start) {
-        return modules.transaction(
+        return modules.learnerTransaction(
+                id,
                 () -> {
                     Actor a = modules.actor();
                     Revision revision = start ? authoring.learning(id, true) : authoring.learningPreview(id);
-                    Document d = modules.lock(a.organizationId(), id).orElseThrow();
+                    Document d = modules.share(a.organizationId(), id).orElseThrow();
                     return new LearningView(
                             revision,
                             d.archived() ? null : d.releasedRevision(),
@@ -90,7 +91,8 @@ public final class LearningContentService {
             boolean reachedEnd,
             boolean complete,
             int expectedRevision) {
-        return modules.transaction(
+        return modules.learnerTransaction(
+                id,
                 () -> {
                     Actor a = modules.actor();
                     Revision revision = authoring.learning(id, false);
@@ -169,14 +171,15 @@ public final class LearningContentService {
     }
 
     public LearningView switchVersion(String id, int expectedRevision) {
-        modules.transaction(
+        modules.learnerTransaction(
+                id,
                 () -> {
                     Actor a = modules.actor();
                     Revision old = authoring.learning(id, false);
                     if (old.number() != expectedRevision)
                         throw new Failure(
                                 409, "Learning version changed. Reload before switching.");
-                    Document d = modules.lock(a.organizationId(), id).orElseThrow();
+                    Document d = modules.share(a.organizationId(), id).orElseThrow();
                     Revision next = d.released();
                     if (d.archived() || next == null || next.number() <= old.number())
                         throw new Failure(409, "No newer approved version");
@@ -282,7 +285,8 @@ public final class LearningContentService {
                         ? UUID.randomUUID().toString()
                         : UUID.fromString(commandId).toString();
         ModuleAuthoring.text(detail, "issue", 2000);
-        modules.transaction(
+        modules.learnerTransaction(
+                id,
                 () -> {
                     Actor a = modules.actor();
                     Revision r = authoring.learning(id, false);
@@ -291,7 +295,7 @@ public final class LearningContentService {
                                     .filter(l -> l.id().equals(lessonId))
                                     .findFirst()
                                     .orElseThrow(() -> new Failure(404, "Lesson not found"));
-                    Document d = modules.lock(a.organizationId(), id).orElseThrow();
+                    Document d = modules.share(a.organizationId(), id).orElseThrow();
                     content.notify(
                             a.organizationId(),
                             d.responsibleExpertId(),

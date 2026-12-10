@@ -11,12 +11,14 @@ type Value = string | number
  * One layout for the "Time & retakes" step of both the Skill Assessment and the Baseline Assessment
  * configuration: duration first, then the retake rules (attempts, then the wait before the next attempt).
  */
-export function AssessmentTimingFields({ values, onChange, disabled, maxSeconds, note }: {
+export function AssessmentTimingFields({ values, onChange, disabled, maxSeconds, note, compact = false }: {
   values: Record<TimingField, Value>
   onChange: (field: TimingField, value: string) => void
   disabled?: boolean
   maxSeconds?: number
   note?: ReactNode
+  /** One row of three fields with no group boxes; hints are folded into the note line. */
+  compact?: boolean
 }) {
   const { language } = useTranslation(), copy = (en: string, vi: string) => language === 'vi' ? vi : en
   // `label` is the accessible name; a shorter `shown` label plus an in-field `unit` keeps every label on one line so the inputs align.
@@ -31,6 +33,21 @@ export function AssessmentTimingFields({ values, onChange, disabled, maxSeconds,
       <legend className="flex items-center gap-2 px-1 text-[length:var(--text-eyebrow)] font-bold uppercase tracking-wide text-muted-foreground">{icon}{title}</legend>
       {children}
     </fieldset>
+  if (compact) {
+    const cell = (key: TimingField, label: string, min: number, step: number | 'any', example: string, max?: number, shown = label, unit?: string) =>
+      <label key={key} className="flex min-w-0 flex-col gap-1">
+        <Text as="span" tone="foreground" variant="caption" className="truncate font-semibold" title={shown}>{shown} <span aria-hidden="true" className="text-destructive">*</span></Text>
+        <Input className={unit ? 'h-8 pr-14 text-body-sm' : 'h-8 text-body-sm'} rightIcon={unit && <span className="text-[length:var(--text-caption)] text-muted-foreground">{unit}</span>} type="number" required min={min} max={max} step={step} inputMode={step === 'any' ? 'decimal' : 'numeric'} aria-label={label} placeholder={copy(`e.g. ${example}`, `VD: ${example}`)} value={values[key]} disabled={disabled} onChange={event => onChange(key, event.target.value)} />
+      </label>
+    return <div className="space-y-1.5">
+      <div className="grid gap-2.5 sm:grid-cols-3">
+        {cell('seconds', copy('Seconds per question', 'Giây mỗi câu'), 1, 1, '60', maxSeconds, copy('Seconds / question', 'Thời gian / câu'), copy('sec', 'giây'))}
+        {cell('attempts', copy('Maximum attempts', 'Số lượt tối đa'), 1, 1, '3', undefined, copy('Max attempts', 'Số lượt tối đa'), copy('tries', 'lượt'))}
+        {cell('wait', copy('Wait before retake (minutes)', 'Chờ trước khi làm lại (phút)'), 0, 'any', '10', undefined, copy('Retake wait', 'Chờ làm lại'), copy('min', 'phút'))}
+      </div>
+      {note && <Text variant="caption" className="leading-snug">{note}</Text>}
+    </div>
+  }
   return <div className="space-y-3">
     <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
       {group(<Clock3 aria-hidden="true" className="size-3.5 text-primary" />, copy('Duration', 'Thời gian làm bài'),

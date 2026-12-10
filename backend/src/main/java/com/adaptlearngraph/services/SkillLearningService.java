@@ -102,9 +102,9 @@ public final class SkillLearningService {
         });
     }
     public void start(String skill,String module) {
-        modules.transaction(()->{
+        modules.learnerTransaction(module,()->{
             Actor a=employee();requireCatalogSkill(skill);
-            Document d=modules.lock(a.organizationId(),module).orElseThrow(()->new Failure(404,"Module not found"));
+            Document d=modules.share(a.organizationId(),module).orElseThrow(()->new Failure(404,"Module not found"));
             if(!available(d,skill))throw new Failure(409,"No approved learning package for this skill");
             Revision r=modules.pinned(a.organizationId(),a.id(),module)
                     .flatMap(n->d.revisions().stream().filter(v->v.number()==n).findFirst()).orElse(d.released());

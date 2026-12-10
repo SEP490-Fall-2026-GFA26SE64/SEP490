@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import type { BankContent, BankQuestion, BankView } from '../src/shared/api/questionBankApi'
+import { questionTemplateFile } from './support/questionTemplate'
 
 async function setup(page: Page, fail = false) {
   const forbidden: string[] = [], errors: string[] = []
@@ -26,7 +27,7 @@ async function setup(page: Page, fail = false) {
   })
   await page.goto('/workspace/import-preview/expert/assessment-bank')
   await page.getByRole('button', { name: 'Import questions', exact: true }).click()
-  await page.getByLabel('Select file', { exact: true }).setInputFiles({ name: 'questions.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify([{ prompt: 'File prompt 1', skillId: 'skill' }, { prompt: 'File prompt 2', skillId: 'skill' }])) })
+  await page.getByLabel('Select file', { exact: true }).setInputFiles(questionTemplateFile([{ prompt: 'File prompt 1', skillCode: 'skill' }, { prompt: 'File prompt 2', skillCode: 'skill' }]))
   await page.getByRole('button', { name: 'View as test taker', exact: true }).nth(1).click()
   const review = page.getByRole('dialog', { name: 'Review question preview', exact: true })
   await expect(review.getByRole('heading', { name: 'Review import · 2 questions', exact: true })).toBeVisible()

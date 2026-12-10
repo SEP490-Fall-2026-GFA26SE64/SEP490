@@ -336,8 +336,8 @@ public final class ModuleAuthoringService {
     public Revision learningPreview(String id) {
         Actor actor = port.actor();
         if (!actor.roles().contains("EMPLOYEE")) throw new Failure(403, "Employee access required");
-        return port.transaction(() -> {
-            Document doc = port.lock(actor.organizationId(), id).orElseThrow(() -> new Failure(404, "Module not found"));
+        return port.learnerTransaction(id, () -> {
+            Document doc = port.share(actor.organizationId(), id).orElseThrow(() -> new Failure(404, "Module not found"));
             if (learningContent == null || !learningContent.assigned(actor.organizationId(), actor.id(), id))
                 throw new Failure(403, "This module is not in your confirmed learning pathway");
             Optional<Integer> pin = port.pinned(actor.organizationId(), actor.id(), id);
@@ -349,8 +349,8 @@ public final class ModuleAuthoringService {
 
     public Revision learning(String id, boolean start) {
         Actor actor = port.actor(); if (!actor.roles().contains("EMPLOYEE")) throw new Failure(403, "Employee access required");
-        return port.transaction(() -> {
-            Document doc = port.lock(actor.organizationId(), id).orElseThrow(() -> new Failure(404, "Module not found"));
+        return port.learnerTransaction(id, () -> {
+            Document doc = port.share(actor.organizationId(), id).orElseThrow(() -> new Failure(404, "Module not found"));
             if (learningContent != null && !learningContent.assigned(actor.organizationId(), actor.id(), id)) throw new Failure(403, "This module is not in your confirmed learning pathway");
             Optional<Integer> pin = port.pinned(actor.organizationId(), actor.id(), id);
             if (pin.isPresent()) return doc.revisions().stream().filter(r -> r.number() == pin.get()).findFirst().orElseThrow();

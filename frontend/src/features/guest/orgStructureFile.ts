@@ -61,7 +61,7 @@ export const STRUCTURE_SHEETS: SheetSpec[] = [
     { field: 'targetRoleCode', header: 'Role code', vi: 'Mã vai trò', kind: 'ref', width: 22, hint: 'Pick a code from the Roles sheet.' },
     { field: 'targetRoleName', header: 'Role name', vi: 'Tên vai trò', kind: 'lookup', width: 30, hint: '' },
     { field: 'name', header: 'Level name', vi: 'Tên cấp độ', kind: 'name', width: 24, hint: 'E.g. Junior. Unique within the role.' },
-    { field: 'rank', header: 'Level rank', vi: 'Thứ hạng cấp độ', kind: 'rank', width: 14, hint: 'Whole number 1-99, 1 = most junior. Unique within the role.' },
+    { field: 'rank', header: 'Level rank', vi: 'Thứ hạng cấp độ', kind: 'rank', width: 14, hint: 'Whole number 1-99, 1 = most senior (highest level). Unique within the role.' },
   ], examples: [
     ['BE-DEV', '', 'Junior', 1], ['BE-DEV', '', 'Senior', 2], ['FE-DEV', '', 'Junior', 1],
     ['QA-AUTO', '', 'Junior', 1], ['QA-AUTO', '', 'Senior', 2],
@@ -264,7 +264,7 @@ function buildInstructions(workbook: Workbook) {
     'Codes use letters, digits, ".", "_" and "-" (max 64) and must be unique within their sheet; upper/lower case is ignored.',
     'Reference columns offer a dropdown of codes from the previous sheet. Add parents first, then pick them.',
     'Every department needs at least one job position, every job position at least one role, and every role at least one level.',
-    'Level rank is a whole number from 1 to 99 (1 = most junior). Level names and ranks must be unique within a role.',
+    'Level rank is a whole number from 1 to 99 (1 = most senior, the highest level). Level names and ranks must be unique within a role.',
     'Names: up to 120 characters. Department description and role scope: up to 1000 characters. Up to 500 rows per sheet, file up to 1 MB.',
     'To remove a row, clear its cells. Replace or delete the example rows before uploading.',
   ]

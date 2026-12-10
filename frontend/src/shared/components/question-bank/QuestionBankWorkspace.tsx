@@ -10,12 +10,13 @@ import { latestAssignment } from './questionBankPresentation'
 import { QuestionContentPreview } from './QuestionContentPreview'
 import { QuestionDraftForm } from './QuestionDraftForm'
 import { LinearStepper } from '../ui/LinearStepper'
+import { parseRows, readQuestionTemplate } from './questionImportWorkbook'
 import { importIssueLocation } from './importIssueLocation'
 import { useCallback, useContext, useEffect, useId, useRef, useState } from 'react'
 import { WorkspaceSessionContext } from '../../auth/workspaceSession'
 import { CheckCheck, CheckCircle2, Clock, CornerUpLeft, UserCheck, Eye, Pencil, Power, FileQuestion, History, Layers, Plus, Search, Upload } from 'lucide-react'
 import * as XLSX from 'xlsx'
-import { bankRequest, type BankAudit, type BankChoice, type BankContent, type BankPreview, type BankQuestion, type BankRow, type BankSession, type BankVersion, type BankView } from '../../api/questionBankApi'
+import { bankRequest, type BankAudit, type BankContent, type BankPreview, type BankQuestion, type BankSession, type BankVersion, type BankView } from '../../api/questionBankApi'
 import { questionBankMessage } from '../../api/questionBankMessages'
 import { useTranslation } from '../../i18n/LanguageContext'
 import { useToast } from '../../hooks/useToast'
@@ -46,64 +47,6 @@ const emptyContent = (): BankContent => ({ prompt: '', options: ['', '', '', '']
 const current = (q: BankQuestion) => q.versions[q.versions.length - 1]
 interface Editor { id: string | null; revision: number | null; code: string; content: BankContent; acknowledged: boolean }
 interface Action { q: BankQuestion; name: string; reason: string; owner: string }
-const columnAliases: Record<string, string> = {
-  prompt: 'prompt', 'nội dung câu hỏi': 'prompt', 'question prompt': 'prompt',
-  optiona: 'optionA', 'đáp án a': 'optionA', 'option a': 'optionA',
-  optionb: 'optionB', 'đáp án b': 'optionB', 'option b': 'optionB',
-  optionc: 'optionC', 'đáp án c': 'optionC', 'option c': 'optionC',
-  optiond: 'optionD', 'đáp án d': 'optionD', 'option d': 'optionD',
-  correctanswer: 'correctAnswer', 'đáp án đúng (a-d)': 'correctAnswer', 'đáp án đúng': 'correctAnswer', 'correct answer (a-d)': 'correctAnswer', 'correct answer': 'correctAnswer',
-  skillid: 'skillCode', skillcode: 'skillCode', 'mã skill': 'skillCode', 'skill code': 'skillCode',
-  knowledgelevel: 'knowledgeLevel', 'mức kiến thức': 'knowledgeLevel', 'knowledge level': 'knowledgeLevel',
-  mandatory: 'mandatory', 'bắt buộc (true/false)': 'mandatory', 'bắt buộc': 'mandatory', 'mandatory (true/false)': 'mandatory',
-  explanation: 'explanation', 'giải thích': 'explanation',
-}
-const levelAliases: Record<string, string> = {
-  FOUNDATION: 'FOUNDATION', 'NỀN TẢNG': 'FOUNDATION',
-  INTERMEDIATE: 'INTERMEDIATE', 'TRUNG CẤP': 'INTERMEDIATE',
-  ADVANCED: 'ADVANCED', 'NÂNG CAO': 'ADVANCED',
-}
-function parseRows(value: unknown, maxRows: number, skills: BankChoice[] = []): BankRow[] {
-  if (!Array.isArray(value) || !value.length || value.length > maxRows) throw new Error(`Import 1–${maxRows} questions / Nhập từ 1–${maxRows} câu hỏi`)
-  const skillLookup = new Map<string, string>()
-  for (const s of skills) {
-    skillLookup.set(s.id.toLowerCase(), s.id)
-    skillLookup.set(s.name.toLowerCase(), s.id)
-    if (s.code) skillLookup.set(s.code.toLowerCase(), s.id)
-  }
-  return value.map((entry: unknown, index) => {
-    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) throw new Error(`Row ${index + 1}: invalid object`)
-    const raw = entry as Record<string, unknown>
-    const row: Record<string, unknown> = {}
-    for (const [k, v] of Object.entries(raw)) {
-      if (k.trim().toLowerCase() === 'code') throw new Error('Question codes are generated automatically. Remove code and use the latest template.')
-      const canonical = columnAliases[k.trim().toLowerCase()]
-      if (!canonical) throw new Error(`Row ${index + 1}: use the template columns`)
-      row[canonical] = v
-    }
-    const text = (key: string) => { const v = row[key]; if (v == null) return ''; if (typeof v !== 'string' && typeof v !== 'number' && typeof v !== 'boolean') throw new Error(`Row ${index + 1}: invalid ${key}`); return String(v) }
-    const answer = text('correctAnswer').trim().toUpperCase()
-    if (answer && !/^[A-D]$/.test(answer)) throw new Error(`Row ${index + 1}: correctAnswer must be A–D, or blank for an incomplete draft`)
-    const mandatoryRaw = text('mandatory').trim().toLowerCase()
-    if (!['', 'true', 'false', 'có', 'không', 'yes', 'no'].includes(mandatoryRaw)) throw new Error(`Row ${index + 1}: mandatory must be true or false`)
-    const rawSkill = text('skillCode').trim()
-    const resolvedSkillId = rawSkill ? (skillLookup.get(rawSkill.toLowerCase()) ?? rawSkill) : ''
-    const rawLevel = text('knowledgeLevel').trim()
-    const resolvedLevel = rawLevel ? (levelAliases[rawLevel.toUpperCase()] ?? rawLevel) : null
-    return {
-      content: {
-        prompt: text('prompt'),
-        options: ['A', 'B', 'C', 'D'].map(letter => text('option' + letter)),
-        correctAnswer: /^[A-D]$/.test(answer) ? answer.charCodeAt(0) - 65 : null,
-        skillId: resolvedSkillId,
-        skillName: null,
-        knowledgeLevel: resolvedLevel,
-        mandatory: mandatoryRaw === 'true' || mandatoryRaw === 'có' || mandatoryRaw === 'yes',
-        explanation: text('explanation'),
-      },
-    }
-  })
-}
 export function QuestionBankWorkspace() {
   const identity = useContext(WorkspaceSessionContext)?.identity
   return <OwnedQuestionBankWorkspace key={(identity?.organizationId ?? '') + ':' + (identity?.accountId ?? '') + ':' + (identity?.roles?.join(',') ?? '')} />
@@ -265,14 +208,10 @@ function OwnedQuestionBankWorkspace() {
       const hashBuffer = await crypto.subtle.digest('SHA-256', buffer)
       fileHash = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('')
     }
-    const workbook = XLSX.read(buffer, { type: 'array' })
-    const allowedSheets = new Set(['Questions', 'HuongDan', 'InstructionsEN', 'DanhMuc', 'SkillCatalog', 'Skills', 'Knowledge levels'])
-    if (workbook.SheetNames.length > 1 && (workbook.SheetNames.some(name => !allowedSheets.has(name)) || !workbook.SheetNames.includes('Questions'))) {
-      throw new Error(copy('Use the Questions sheet from the Excel template.', 'Sử dụng sheet Questions theo đúng mẫu Excel tải về.'))
-    }
-    const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(workbook.Sheets[workbook.SheetNames.includes('Questions') ? 'Questions' : workbook.SheetNames[0]], { defval: '' })
-    setSourceRows(Array.isArray(rows) ? rows.map((row, index) => typeof row?.__rowNum__ === 'number' ? row.__rowNum__ + 1 : index + 1) : [])
-    setPreview(await bankRequest<BankPreview>('/imports/preview', { rows: parseRows(rows, session?.maxImportRows ?? 500, session?.skills ?? []), fileHash })); setImportStep(1)
+    const sheet = readQuestionTemplate(XLSX.read(buffer, { type: 'array' }))
+    if (!sheet) throw new Error(copy('Use the current Excel template: download it again and keep its sheets and the Questions column headers unchanged.', 'Dùng file mẫu Excel hiện tại: tải lại mẫu và giữ nguyên các sheet cùng tên cột của sheet Questions.'))
+    setSourceRows(sheet.sourceRows)
+    setPreview(await bankRequest<BankPreview>('/imports/preview', { rows: parseRows(sheet.rows, session?.maxImportRows ?? 500, session?.skills ?? []), fileHash })); setImportStep(1)
   })
   const actionNeedsReason = !!action && !['SUBMIT', 'APPROVE'].includes(action.name)
   const actions = (q: BankQuestion, includeDetails = true, includeAssignment = true, footer = false) => {
@@ -406,8 +345,8 @@ function OwnedQuestionBankWorkspace() {
               <div className="rounded-md bg-card p-2 border border-border"><p className="text-muted-foreground">{copy('In-file duplicates', 'Trùng trong file')}</p><p className="mt-1 text-sm font-semibold text-destructive">{internalDupErrors.length}</p></div>
               <div className="rounded-md bg-card p-2 border border-border"><p className="text-muted-foreground">{copy('Invalid', 'Không hợp lệ')}</p><p className="mt-1 text-sm font-semibold text-destructive">{invalidPreviewErrors.length}</p></div>
             </div>
-            <Text variant="caption" className="text-muted-foreground">{copy('Preview expires', 'Bản kiểm tra hết hạn')}: {date(preview.expiresAt)}</Text>{preview.errors.length > 0 && <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 space-y-2"><Heading level={3}>{copy('Resolve errors before continuing', 'Sửa lỗi trước khi tiếp tục')}</Heading>{preview.errors.map((e, i) => <Text key={i} role="alert" className="text-destructive">{questionBankMessage(importIssueLocation(e, sourceRows, !!importFile?.name.toLowerCase().endsWith('.xlsx'), copy), vi)}</Text>)}</div>}{preview.errors.length === 0 && newPreviewRows.length === 0 && <Text role="alert" className="rounded-xl border border-warning/30 bg-warning/10 p-4 text-warning">{copy('No new questions to import. Every question in this file already exists.', 'Không có câu hỏi mới nào để nhập. Tất cả câu hỏi trong file đã tồn tại.')}</Text>}{nonDuplicateWarnings.length > 0 && <div className="rounded-xl border border-warning/30 bg-warning/10 p-4 space-y-2"><Heading level={3}>{copy('Warnings to review', 'Cảnh báo cần kiểm tra')}</Heading>{nonDuplicateWarnings.map((w, i) => <Text key={i} className="text-warning">{questionBankMessage(w, vi)}</Text>)}</div>}<div className="max-h-64 overflow-auto rounded-lg border border-border p-3 space-y-2">{preview.rows.map((row, index) => { const dupMatches = matchingMap[row.code ?? ''] ?? []; const isDup = dupMatches.length > 0; return <div key={row.code ?? index} className="space-y-2 border-b border-border py-3 last:border-b-0"><div className="flex flex-wrap items-center justify-between gap-2">{row.code ? <QuestionId code={row.code} vi={vi} /> : <Text variant="caption" className="text-muted-foreground">–</Text>}<Badge variant={isDup ? 'warning' : 'success'}>{isDup ? `${copy('Duplicate · Skipped', 'Trùng hệ thống · Bỏ qua')} (${dupMatches.join(', ')})` : copy('New', 'Mới')}</Badge></div><Text variant="caption" className="text-muted-foreground">{session?.skills.find(skill => skill.id === row.content.skillId)?.name || row.content.skillId} · {knowledgeLevel(row.content.knowledgeLevel)}</Text><Text className="whitespace-pre-wrap break-words" variant="body-sm">{row.content.prompt}</Text>{importStep === 1 && <Button size="sm" variant="outline" disabled={busy} onClick={() => setReviewQuestionIndex(index)}>{copy('View as test taker', 'Xem như người làm bài')}</Button>}</div> })}</div>{nonDuplicateWarnings.length > 0 && <label className="flex gap-2 rounded-lg border border-border p-3"><input type="checkbox" checked={ackWarnings} disabled={busy} onChange={e => setAckWarnings(e.target.checked)} />{copy('I reviewed and accept the warnings.', 'Tôi đã xem và xác nhận các cảnh báo.')}</label>}</>}
-            {error && <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{questionBankMessage(importIssueLocation(error, sourceRows, !!importFile?.name.toLowerCase().endsWith('.xlsx'), copy), vi)}</div>}
+            <Text variant="caption" className="text-muted-foreground">{copy('Preview expires', 'Bản kiểm tra hết hạn')}: {date(preview.expiresAt)}</Text>{preview.errors.length > 0 && <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 space-y-2"><Heading level={3}>{copy('Resolve errors before continuing', 'Sửa lỗi trước khi tiếp tục')}</Heading>{preview.errors.map((e, i) => <Text key={i} role="alert" className="text-destructive">{questionBankMessage(importIssueLocation(e, sourceRows, copy), vi)}</Text>)}</div>}{preview.errors.length === 0 && newPreviewRows.length === 0 && <Text role="alert" className="rounded-xl border border-warning/30 bg-warning/10 p-4 text-warning">{copy('No new questions to import. Every question in this file already exists.', 'Không có câu hỏi mới nào để nhập. Tất cả câu hỏi trong file đã tồn tại.')}</Text>}{nonDuplicateWarnings.length > 0 && <div className="rounded-xl border border-warning/30 bg-warning/10 p-4 space-y-2"><Heading level={3}>{copy('Warnings to review', 'Cảnh báo cần kiểm tra')}</Heading>{nonDuplicateWarnings.map((w, i) => <Text key={i} className="text-warning">{questionBankMessage(w, vi)}</Text>)}</div>}<div className="max-h-64 overflow-auto rounded-lg border border-border p-3 space-y-2">{preview.rows.map((row, index) => { const dupMatches = matchingMap[row.code ?? ''] ?? []; const isDup = dupMatches.length > 0; return <div key={row.code ?? index} className="space-y-2 border-b border-border py-3 last:border-b-0"><div className="flex flex-wrap items-center justify-between gap-2">{row.code ? <QuestionId code={row.code} vi={vi} /> : <Text variant="caption" className="text-muted-foreground">–</Text>}<Badge variant={isDup ? 'warning' : 'success'}>{isDup ? `${copy('Duplicate · Skipped', 'Trùng hệ thống · Bỏ qua')} (${dupMatches.join(', ')})` : copy('New', 'Mới')}</Badge></div><Text variant="caption" className="text-muted-foreground">{session?.skills.find(skill => skill.id === row.content.skillId)?.name || row.content.skillId} · {knowledgeLevel(row.content.knowledgeLevel)}</Text><Text className="whitespace-pre-wrap break-words" variant="body-sm">{row.content.prompt}</Text>{importStep === 1 && <Button size="sm" variant="outline" disabled={busy} onClick={() => setReviewQuestionIndex(index)}>{copy('View as test taker', 'Xem như người làm bài')}</Button>}</div> })}</div>{nonDuplicateWarnings.length > 0 && <label className="flex gap-2 rounded-lg border border-border p-3"><input type="checkbox" checked={ackWarnings} disabled={busy} onChange={e => setAckWarnings(e.target.checked)} />{copy('I reviewed and accept the warnings.', 'Tôi đã xem và xác nhận các cảnh báo.')}</label>}</>}
+            {error && <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{questionBankMessage(importIssueLocation(error, sourceRows, copy), vi)}</div>}
           </DialogBody><DialogFooter><Button variant="outline" disabled={busy} onClick={() => setImportOpen(false)}>{copy('Cancel', 'Huỷ')}</Button>{importStep > 0 && <Button variant="outline" disabled={busy} onClick={() => setImportStep(importStep - 1)}>{copy('Back', 'Quay lại')}</Button>}{importStep === 1 && <Button disabled={busy || !canContinue} onClick={() => { setReviewQuestionIndex(null); setImportStep(2) }}>{copy('Continue to confirmation', 'Tiếp tục xác nhận')}</Button>}{importStep === 2 && <><Button variant="outline" disabled={busy || !canContinue} onClick={() => void run(async () => { if (!preview) return; const result = await bankRequest<BankView>('/imports/confirm', { batch: preview.id, acknowledgeWarnings: ackWarnings, submitForReview: false, skipDuplicates: true }); const codes = new Set(newPreviewRows.map(row => row.code)); setBank(result); setImportedQuestions(result.questions.filter(question => codes.has(question.code))); setPreview(null); setImportOpen(false); setMessage(copy('Import completed. Questions are saved as drafts.', 'Đã nhập câu hỏi dưới dạng bản nháp.')) })}>{busy ? copy('Processing…', 'Đang xử lý…') : copy('Confirm import', 'Xác nhận nhập')}</Button><Button disabled={busy || !canContinue} onClick={() => void run(async () => { if (!preview) return; const result = await bankRequest<BankView>('/imports/confirm', { batch: preview.id, acknowledgeWarnings: ackWarnings, submitForReview: true, skipDuplicates: true }); const codes = new Set(newPreviewRows.map(row => row.code)); setBank(result); setImportedQuestions(result.questions.filter(question => codes.has(question.code))); setPreview(null); setImportOpen(false); setMessage(copy('Import completed and submitted for review.', 'Đã nhập và gửi duyệt câu hỏi.')) })}>{busy ? copy('Processing…', 'Đang xử lý…') : copy('Confirm & submit for review', 'Xác nhận & gửi duyệt')}</Button></>}</DialogFooter>
         </>
       })()}

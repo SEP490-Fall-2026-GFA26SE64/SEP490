@@ -58,6 +58,11 @@ public interface ModuleAuthoringJpaRepository extends Repository<ModuleAuthoring
             + " AND module_id = :module FOR UPDATE", nativeQuery = true)
     List<String> lockDocument(@Param("organization") String organizationId, @Param("module") String moduleId);
 
+    // Native: shared row lock (FOR SHARE). Learners hold it concurrently; an authoring FOR UPDATE on the same module waits.
+    @Query(value = "SELECT document::text FROM platform.module_authoring WHERE organization_id = :organization"
+            + " AND module_id = :module FOR SHARE", nativeQuery = true)
+    List<String> shareDocument(@Param("organization") String organizationId, @Param("module") String moduleId);
+
     // Native: INSERT ... ON CONFLICT DO UPDATE upsert.
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Transactional(TransactionManagers.JPA)

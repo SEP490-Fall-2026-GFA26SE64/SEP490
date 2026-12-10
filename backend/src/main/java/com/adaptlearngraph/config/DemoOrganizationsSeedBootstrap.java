@@ -428,15 +428,13 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner, BeanFa
         UUID baseline = id("attempt", learner, "baseline");
         String context = write(context(target.name(), levelName, skills, org, knowledge));
         if (s == Scenario.BASELINE_RUNNING) {
-            // Refreshed on start so the attempt stays running instead of being finalized at its deadline.
+            // These organizations have no question bank, so a running baseline would have no paper to score or resume.
+            // The learner keeps a chosen target and has not started the baseline; earlier paperless seed attempts are removed.
             update("""
-                    INSERT INTO platform.rule_assessment_attempt(id, organization_id, learner_id, purpose, context_key, selection_id, selection_revision,
-                        policy_id, policy_hash, context_snapshot, state, revision, started_at, deadline_at, processing_status)
-                    VALUES (?,?,?,'BASELINE',?,?,1,?,?,?::jsonb,'IN_PROGRESS',1,?,?,'PENDING')
-                    ON CONFLICT (id) DO UPDATE SET started_at = EXCLUDED.started_at, deadline_at = EXCLUDED.deadline_at
-                    WHERE platform.rule_assessment_attempt.state = 'IN_PROGRESS'""",
-                    baseline, orgId, learner, "seed:baseline:" + learner, selection, baselinePolicy, policyHash(baselinePolicy), context,
-                    ts(now.minus(15, ChronoUnit.MINUTES)), ts(now.plus(2, ChronoUnit.DAYS)));
+                    DELETE FROM platform.rule_assessment_attempt a WHERE a.id = ? AND a.state = 'IN_PROGRESS'
+                        AND a.context_key = 'seed:baseline:' || a.learner_id
+                        AND NOT EXISTS (SELECT 1 FROM platform.rule_assessment_group g WHERE g.attempt_id = a.id)
+                        AND NOT EXISTS (SELECT 1 FROM platform.skill_knowledge_review r WHERE r.attempt_id = a.id)""", baseline);
             return;
         }
 
