@@ -39,7 +39,7 @@ export function TargetRoleDetailsDialog({
       onOpenChange={(open) => {
         if (!open) onClose()
       }}
-      className="max-w-4xl w-full max-h-[88vh] flex flex-col p-6 overflow-hidden"
+      className="max-w-5xl w-full max-h-[90vh] flex flex-col p-6 overflow-hidden"
     >
       <DialogHeader className="shrink-0 mb-3 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-3">

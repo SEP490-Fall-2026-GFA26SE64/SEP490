@@ -2762,7 +2762,7 @@ function OwnedCompetencyOntologyPage() {
           setIsPrereqModalOpen(open)
           if (!open) setEditingPrerequisite(null)
         }}
-        className="max-w-2xl w-full p-6 sm:p-8 max-h-[92vh] flex flex-col justify-between overflow-y-auto overflow-x-visible"
+        className="max-w-4xl w-full p-6 sm:p-8 max-h-[92vh] flex flex-col justify-between overflow-y-auto overflow-x-visible"
       >
         {(() => {
           const selectedSourceSkill = microSkills.find((s) => s.id === prereqForm.sourceSkillId)
@@ -2925,7 +2925,7 @@ function OwnedCompetencyOntologyPage() {
       <Dialog
         open={Boolean(viewingSkillDetails)}
         onOpenChange={(open) => !open && setViewingSkillDetails(null)}
-        className="max-w-3xl w-full h-[88vh] max-h-[88vh] flex flex-col p-6 overflow-hidden"
+        className="max-w-5xl w-full h-[90vh] max-h-[90vh] flex flex-col p-6 overflow-hidden"
       >
         {viewingSkillDetails && (() => {
           const parentComps = competencies.filter(
@@ -3308,7 +3308,7 @@ function OwnedCompetencyOntologyPage() {
       <Dialog
         open={Boolean(viewingEdgeDetails)}
         onOpenChange={(open) => !open && setViewingEdgeDetails(null)}
-        className="max-w-3xl w-full h-[88vh] max-h-[88vh] flex flex-col p-6 overflow-hidden"
+        className="max-w-5xl w-full h-[90vh] max-h-[90vh] flex flex-col p-6 overflow-hidden"
       >
         {viewingEdgeDetails && (() => {
           const source = microSkills.find(
@@ -3539,7 +3539,7 @@ function OwnedCompetencyOntologyPage() {
       <Dialog
         open={isCompetencyModalOpen}
         onOpenChange={setIsCompetencyModalOpen}
-        className="max-w-3xl w-full p-6 sm:p-8 min-h-[680px] sm:min-h-[740px] max-h-[92vh] flex flex-col justify-between overflow-y-auto overflow-x-visible"
+        className="max-w-5xl w-full p-6 sm:p-8 min-h-[700px] sm:min-h-[760px] max-h-[92vh] flex flex-col justify-between overflow-y-auto overflow-x-visible"
       >
         <div className="space-y-6 flex-1 flex flex-col justify-between">
           <DialogHeader>
@@ -3859,7 +3859,7 @@ function OwnedCompetencyOntologyPage() {
       <Dialog
         open={Boolean(viewingCompetencyDetails)}
         onOpenChange={(open) => !open && setViewingCompetencyDetails(null)}
-        className="max-w-3xl w-full h-[88vh] max-h-[88vh] flex flex-col p-6 overflow-hidden"
+        className="max-w-5xl w-full h-[90vh] max-h-[90vh] flex flex-col p-6 overflow-hidden"
       >
         {viewingCompetencyDetails && (() => {
           const uniqueMemberSkills = Array.from(new Set((viewingCompetencyDetails.skillIds || []).map((sId) => {

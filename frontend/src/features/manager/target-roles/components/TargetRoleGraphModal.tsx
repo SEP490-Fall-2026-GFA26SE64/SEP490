@@ -14,6 +14,7 @@ ZoomOut,
 import * as React from 'react'
 import { Network,type Edge,type Node,type Options } from 'vis-network'
 import { fetchCompetencies,type CompetencyDto } from '../../../../shared/api/competencyApi'
+import { fetchLearningModules,type LearningModuleDto } from '../../../../shared/api/learningModuleApi'
 import { fetchTargetRoleGraph,type TargetRoleGraphDto,type TargetRoleGraphSkillDto } from '../../../../shared/api/prerequisiteApi'
 import { Badge } from '../../../../shared/components/ui/Badge'
 import { Button } from '../../../../shared/components/ui/Button'
@@ -75,7 +76,17 @@ export interface SkillNodeData {
   level?: string
 }
 
-export type GraphElementNodeData = RoleNodeData | LevelNodeData | CompetencyNodeData | SkillNodeData
+export interface ModuleNodeData {
+  category: 'Module'
+  moduleId: string
+  code: string
+  title: string
+  status: string
+  durationMinutes?: number
+  teachesSkillIds: string[]
+}
+
+export type GraphElementNodeData = RoleNodeData | LevelNodeData | CompetencyNodeData | SkillNodeData | ModuleNodeData
 
 interface GraphCustomNode extends Node {
   data?: GraphElementNodeData
@@ -149,6 +160,7 @@ export function TargetRoleGraphModal({
   const [graphData, setGraphData] = React.useState<TargetRoleGraphDto | null>(null)
   const [selectedNode, setSelectedNode] = React.useState<GraphElementNodeData | null>(null)
   const [allCompetencies, setAllCompetencies] = React.useState<CompetencyDto[]>([])
+  const [allModules, setAllModules] = React.useState<LearningModuleDto[]>([])
   const [layoutMode, setLayoutMode] = React.useState<'hierarchical' | 'organic'>('hierarchical')
   const [isFullscreen, setIsFullscreen] = React.useState(false)
   const [selectedLevelFilter, setSelectedLevelFilter] = React.useState<string>('ALL')
@@ -205,13 +217,15 @@ export function TargetRoleGraphModal({
     setSelectedLevelFilter('ALL')
     setSearchQuery('')
     try {
-      const [backendData, comps] = await Promise.all([
+      const [backendData, comps, modules] = await Promise.all([
         fetchTargetRoleGraph(organizationId, roleId).catch(() => null),
         fetchCompetencies(organizationId).catch(() => []),
+        fetchLearningModules(organizationId).catch(() => []),
       ])
 
       const fetchedComps = comps || []
       setAllCompetencies(fetchedComps)
+      setAllModules(modules || [])
 
       const activeCompany = getActiveCompany()
       const currentRole =
@@ -312,6 +326,8 @@ export function TargetRoleGraphModal({
     const reqSkills = Array.isArray(graphData.requiredSkills) ? graphData.requiredSkills : []
     const prereqs = Array.isArray(graphData.prerequisites) ? graphData.prerequisites : []
 
+    const useManualGrid = layoutMode === 'hierarchical'
+
     // 1. Role root node - only show the role code (no organization or version)
     addNodeSafely({
       id: `role-${graphData.roleId}`,
@@ -321,6 +337,7 @@ export function TargetRoleGraphModal({
       margin: { top: 12, right: 16, bottom: 12, left: 16 },
       widthConstraint: { maximum: 200 },
       level: 0,
+      ...(useManualGrid ? { x: 0, y: 0 } : {}),
       color: {
         background: '#FFF7ED',
         border: '#EA580C',
@@ -364,6 +381,9 @@ export function TargetRoleGraphModal({
 
     const levelNodeIds: string[] = []
     const levelMap: Record<string, string> = {}
+    const levelSpacing = 230
+    const levelStartX = -((displayedLevels.length - 1) * levelSpacing) / 2
+    const levelY = 140
     displayedLevels.forEach((lvlName: string, idx: number) => {
       const origIdx = (effectiveLevels as string[]).indexOf(lvlName)
       const rankIdx = origIdx !== -1 ? origIdx + 1 : idx + 1
@@ -379,6 +399,7 @@ export function TargetRoleGraphModal({
         margin: { top: 8, right: 14, bottom: 8, left: 14 },
         widthConstraint: { maximum: 160 },
         level: 1,
+        ...(useManualGrid ? { x: Math.round(levelStartX + idx * levelSpacing), y: levelY } : {}),
         color: {
           background: '#EEF2FF',
           border: '#4F46E5',
@@ -467,9 +488,19 @@ export function TargetRoleGraphModal({
     }
 
     const compNodeIds: string[] = []
-    relevantComps.forEach((comp) => {
+    const compStartY = levelY + 155
+    const compCols = Math.min(4, Math.max(1, relevantComps.length))
+    const compSpacingX = 270
+    const compRowGapY = 120
+    const compRowsCount = Math.ceil(relevantComps.length / compCols)
+
+    relevantComps.forEach((comp, cIdx) => {
       const compNodeId = `comp-${comp.id}`
       compNodeIds.push(compNodeId)
+      const compRow = Math.floor(cIdx / compCols)
+      const compCol = cIdx % compCols
+      const compsInRow = compRow === compRowsCount - 1 ? relevantComps.length - compRow * compCols : compCols
+      const compRowStartX = -((compsInRow - 1) * compSpacingX) / 2
 
       addNodeSafely({
         id: compNodeId,
@@ -479,6 +510,12 @@ export function TargetRoleGraphModal({
         margin: { top: 8, right: 14, bottom: 8, left: 14 },
         widthConstraint: { maximum: 220 },
         level: 2,
+        ...(useManualGrid
+          ? {
+              x: Math.round(compRowStartX + compCol * compSpacingX),
+              y: compStartY + compRow * compRowGapY,
+            }
+          : {}),
         color: {
           background: '#FAF5FF',
           border: '#9333EA',
@@ -563,10 +600,41 @@ export function TargetRoleGraphModal({
         })
       : reqSkills
 
+    // Deduplicate skills for clean staggered grid positioning while preserving all level edges below
+    const uniqueSkills: TargetRoleGraphSkillDto[] = []
+    const seenUniqueSkillIds = new Set<string>()
+    filteredReqSkills.forEach((sk) => {
+      if (!sk.skillId || seenUniqueSkillIds.has(sk.skillId)) return
+      seenUniqueSkillIds.add(sk.skillId)
+      uniqueSkills.push(sk)
+    })
+
+    const lastCompRowY = compStartY + Math.max(0, compRowsCount - 1) * compRowGapY
+    const skillStartY = lastCompRowY + 165
+    const skillCols = Math.min(4, Math.max(1, uniqueSkills.length))
+    const skillSpacingX = 270
+    const skillRowGapY = 110
+    const skillRowsCount = Math.ceil(uniqueSkills.length / skillCols)
+    const skillPosMap = new Map<string, { x: number; y: number }>()
+
+    uniqueSkills.forEach((skill, sIdx) => {
+      const row = Math.floor(sIdx / skillCols)
+      const col = sIdx % skillCols
+      const itemsInRow = row === skillRowsCount - 1 ? uniqueSkills.length - row * skillCols : skillCols
+      const rowStartX = -((itemsInRow - 1) * skillSpacingX) / 2
+      const rowStaggerX = row % 2 === 1 && itemsInRow === skillCols ? Math.round(skillSpacingX / 2) : 0
+      const pos = {
+        x: Math.round(rowStartX + col * skillSpacingX + rowStaggerX),
+        y: skillStartY + row * skillRowGapY,
+      }
+      skillPosMap.set(skill.skillId, pos)
+    })
+
     filteredReqSkills.forEach((skill) => {
       if (!skill.skillId) return
       const hasIncomingPrereq = prereqs.some((p) => p.targetSkillId === skill.skillId)
       const nodeLevel = hasIncomingPrereq ? 4 : 3
+      const pos = skillPosMap.get(skill.skillId)
 
       addNodeSafely({
         id: skill.skillId,
@@ -576,6 +644,7 @@ export function TargetRoleGraphModal({
         margin: { top: 8, right: 14, bottom: 8, left: 14 },
         widthConstraint: { maximum: 200 },
         level: nodeLevel,
+        ...(useManualGrid && pos ? { x: pos.x, y: pos.y } : {}),
         color: {
           background: '#F0FDF4',
           border: '#16A34A',
@@ -695,6 +764,133 @@ export function TargetRoleGraphModal({
       }
     })
 
+    // 6. LearningModule nodes grouped below Micro-skills in zigzag columns (Advanced -> Intermediate -> Foundation)
+    const visibleSkills = uniqueSkills.filter((sk) => seenNodeIds.has(String(sk.skillId).trim()))
+    const skillLookup = new Map<string, TargetRoleGraphSkillDto>()
+    visibleSkills.forEach((sk) => {
+      if (sk.skillId) skillLookup.set(sk.skillId.toLowerCase().trim(), sk)
+      if (sk.skillCode) skillLookup.set(sk.skillCode.toLowerCase().trim(), sk)
+    })
+
+    const getKnowledgeTierRank = (mod: LearningModuleDto): number => {
+      const text = `${mod.title || ''} ${mod.contentType || ''} ${mod.moduleType || ''}`.toUpperCase()
+      if (text.includes('ADVANCED') || text.includes('ADVANCE')) return 0
+      if (text.includes('INTERMEDIATE')) return 1
+      if (text.includes('FOUNDATION')) return 2
+      return 3
+    }
+
+    const assignedModIds = new Set<string>()
+    const skillModuleGroups: Array<{ skill: TargetRoleGraphSkillDto; modules: LearningModuleDto[] }> = []
+
+    visibleSkills.forEach((sk) => {
+      const idNorm = (sk.skillId || '').toLowerCase().trim()
+      const codeNorm = (sk.skillCode || '').toLowerCase().trim()
+      const stack = allModules
+        .filter((mod) => {
+          if (assignedModIds.has(mod.id)) return false
+          const teaches = Array.isArray(mod.teachesSkillIds) ? mod.teachesSkillIds : []
+          return teaches.some((sid) => {
+            const sNorm = String(sid).toLowerCase().trim()
+            return (idNorm && sNorm === idNorm) || (codeNorm && sNorm === codeNorm)
+          })
+        })
+        .sort((a, b) => {
+          const rankDiff = getKnowledgeTierRank(a) - getKnowledgeTierRank(b)
+          return rankDiff !== 0 ? rankDiff : (a.title || '').localeCompare(b.title || '')
+        })
+      if (stack.length > 0) {
+        stack.forEach((m) => assignedModIds.add(m.id))
+        skillModuleGroups.push({ skill: sk, modules: stack })
+      }
+    })
+
+    // Order module columns left-to-right by their parent Micro-skill's X coordinate
+    skillModuleGroups.sort((a, b) => {
+      const ax = skillPosMap.get(a.skill.skillId)?.x ?? 0
+      const bx = skillPosMap.get(b.skill.skillId)?.x ?? 0
+      return ax - bx
+    })
+
+    const lastSkillRowY = skillStartY + Math.max(0, skillRowsCount - 1) * skillRowGapY
+    const modStartY = lastSkillRowY + 150
+    const modSpacingX = 270
+    const modRowGapY = 115
+    const zigzagStepY = 95
+    const modGroupStartX = -((skillModuleGroups.length - 1) * modSpacingX) / 2
+
+    skillModuleGroups.forEach(({ skill: parentSkill, modules: stack }, groupIdx) => {
+      const groupX =
+        skillRowsCount === 1 && skillPosMap.has(parentSkill.skillId)
+          ? skillPosMap.get(parentSkill.skillId)!.x
+          : Math.round(modGroupStartX + groupIdx * modSpacingX)
+      const zigzagOffsetY = (groupIdx % 2) * zigzagStepY
+
+      stack.forEach((mod, stackIdx) => {
+        const tierRank = getKnowledgeTierRank(mod)
+        const teaches = Array.isArray(mod.teachesSkillIds) ? mod.teachesSkillIds : []
+        const matchedSkills = teaches
+          .map((sid) => skillLookup.get(String(sid).toLowerCase().trim()))
+          .filter((sk): sk is TargetRoleGraphSkillDto => Boolean(sk))
+
+        const moduleNodeId = `module-${mod.id}`
+        const cleanModCode = (mod.code && mod.code.length <= 24) ? mod.code : 'MODULE'
+        addNodeSafely({
+          id: moduleNodeId,
+          label: `<b>${cleanModCode}</b>\n${mod.title}`,
+          shape: 'box',
+          shapeProperties: { borderRadius: 8 },
+          margin: { top: 8, right: 12, bottom: 8, left: 12 },
+          widthConstraint: { maximum: 190 },
+          level: 5 + tierRank,
+          ...(useManualGrid
+            ? {
+                x: groupX,
+                y: modStartY + zigzagOffsetY + stackIdx * modRowGapY,
+              }
+            : {}),
+          color: {
+            background: '#ECFEFF',
+            border: '#0891B2',
+            highlight: { background: '#CFFAFE', border: '#0E7490' },
+            hover: { background: '#CFFAFE', border: '#0891B2' },
+          },
+          font: {
+            multi: 'html',
+            color: '#0F172A',
+            size: 11,
+            face: 'IBM Plex Sans, sans-serif',
+          },
+          borderWidth: 1.5,
+          shadow: { enabled: true, color: 'rgba(0,0,0,0.05)', size: 4, x: 0, y: 2 },
+          data: {
+            category: 'Module',
+            moduleId: mod.id,
+            code: cleanModCode,
+            title: mod.title,
+            status: (mod.status || 'ACTIVE').toUpperCase(),
+            durationMinutes: mod.durationMinutes,
+            teachesSkillIds: teaches,
+          },
+        })
+
+        matchedSkills.forEach((sk) => {
+          addEdgeSafely({
+            id: `teaches-skill-${moduleNodeId}-${sk.skillId}`,
+            from: moduleNodeId,
+            to: sk.skillId,
+            label: 'Teaches',
+            title: `Teaches: ${mod.title} teaches ${sk.skillName || sk.skillCode}`,
+            font: { size: 8, color: '#0891B2', align: 'horizontal' },
+            color: { color: '#22D3EE', highlight: '#0891B2', hover: '#0E7490' },
+            arrows: { to: { enabled: true, scaleFactor: 0.7 } },
+            dashes: false,
+            width: 1.5,
+          })
+        })
+      })
+    })
+
     // Filter edges so they only connect nodes that currently exist
     const validNodeIdSet = new Set(nodes.map((n) => String(n.id)))
     const validEdges = edges.filter((e) => validNodeIdSet.has(String(e.from)) && validNodeIdSet.has(String(e.to)))
@@ -734,18 +930,7 @@ export function TargetRoleGraphModal({
       },
       layout:
         layoutMode === 'hierarchical'
-          ? {
-              hierarchical: {
-                direction: 'UD',
-                sortMethod: 'hubsize',
-                levelSeparation: 150,
-                nodeSpacing: 260,
-                treeSpacing: 300,
-                blockShifting: true,
-                edgeMinimization: false,
-                parentCentralization: true,
-              },
-            }
+          ? { improvedLayout: false }
           : { improvedLayout: true },
       physics: {
         enabled: layoutMode === 'organic',
@@ -838,7 +1023,7 @@ export function TargetRoleGraphModal({
       }
       networkRef.current = null
     }
-  }, [graphData, layoutMode, loading, role, propLevels, roleId, selectedLevelFilter, searchQuery, t, allCompetencies])
+  }, [graphData, layoutMode, loading, role, propLevels, roleId, selectedLevelFilter, searchQuery, t, allCompetencies, allModules])
 
   return (
     <Dialog
@@ -1073,6 +1258,14 @@ export function TargetRoleGraphModal({
             <span className="h-2.5 w-3 rounded-full bg-emerald-500/20 border border-emerald-500 inline-block" />
             <span>Required Skill</span>
           </div>
+          <div className="flex items-center gap-1.5 font-medium text-foreground">
+            <span className="h-2.5 w-2.5 rounded-sm bg-cyan-500/20 border border-cyan-600 inline-block" />
+            <span>Module</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className="h-0.5 w-3 bg-cyan-600 inline-block" />
+            <span className="text-cyan-700 font-medium">Teaches</span>
+          </div>
           <div className="flex items-center gap-1.5">
             <span className="h-0.5 w-3 bg-destructive border-dashed inline-block" />
             <span className="text-destructive font-medium">Prerequisite</span>
@@ -1195,6 +1388,39 @@ export function TargetRoleGraphModal({
                       <div className="col-span-2">
                         <span className="text-[10px] text-muted-foreground block">Configured Skills</span>
                         <strong className="text-foreground">{selectedNode.memberSkillCount || 0} skills linked</strong>
+                      </div>
+                    </div>
+                  </>
+                ) : selectedNode.category === 'Module' ? (
+                  <>
+                    <div>
+                      <span className="font-mono text-cyan-700 dark:text-cyan-400 font-bold text-sm block">
+                        {selectedNode.code}
+                      </span>
+                      <span className="font-semibold text-foreground text-sm block mt-0.5">
+                        {selectedNode.title}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 p-2.5 rounded bg-muted/30 border border-border">
+                      <div>
+                        <span className="text-[10px] text-muted-foreground block">Category</span>
+                        <strong className="text-foreground">Learning Module</strong>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-muted-foreground block">Status</span>
+                        <Badge variant="outline" className="text-[10px] border-cyan-600/30 text-cyan-700 dark:text-cyan-400">
+                          {selectedNode.status || 'ACTIVE'}
+                        </Badge>
+                      </div>
+                      {selectedNode.durationMinutes !== undefined && (
+                        <div>
+                          <span className="text-[10px] text-muted-foreground block">Duration</span>
+                          <strong className="text-foreground">{selectedNode.durationMinutes} min</strong>
+                        </div>
+                      )}
+                      <div>
+                        <span className="text-[10px] text-muted-foreground block">Teaches Skills</span>
+                        <strong className="text-foreground">{selectedNode.teachesSkillIds.length}</strong>
                       </div>
                     </div>
                   </>

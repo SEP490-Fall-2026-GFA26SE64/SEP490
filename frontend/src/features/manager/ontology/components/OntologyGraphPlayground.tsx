@@ -1576,23 +1576,40 @@ function OntologyGraphPlaygroundInner({
         uniqueSkillEntries.sort((a, b) => (a.parentComp?.code || '').localeCompare(b.parentComp?.code || ''))
 
         const skillCols = Math.min(4, Math.max(1, uniqueSkillEntries.length))
-        const skillSpacingX = 250
+        const skillSpacingX = 270
         const skillRowGapY = 110
         const skillRowsCount = Math.ceil(uniqueSkillEntries.length / skillCols)
 
+        const getKnowledgeTierRank = (m: LearningModuleDto): number => {
+          const text = `${m.title || ''} ${m.contentType || ''} ${m.moduleType || ''}`.toUpperCase()
+          if (text.includes('ADVANCED') || text.includes('ADVANCE')) return 0
+          if (text.includes('INTERMEDIATE')) return 1
+          if (text.includes('FOUNDATION')) return 2
+          return 3
+        }
+
+        const skillPosMap = new Map<string, { x: number; y: number }>()
         uniqueSkillEntries.forEach(({ skill: targetSkill }, idx) => {
+          const row = Math.floor(idx / skillCols)
+          const col = idx % skillCols
+          const itemsInRow = row === skillRowsCount - 1 ? uniqueSkillEntries.length - row * skillCols : skillCols
+          const rowStartX = centerPos.x - ((itemsInRow - 1) * skillSpacingX) / 2
+          const rowStaggerX = row % 2 === 1 && itemsInRow === skillCols ? Math.round(skillSpacingX / 2) : 0
           if (!existingNodeIds.has(targetSkill.id)) {
-            const row = Math.floor(idx / skillCols)
-            const col = idx % skillCols
-            const itemsInRow = row === skillRowsCount - 1 ? uniqueSkillEntries.length - row * skillCols : skillCols
-            const rowStartX = centerPos.x - ((itemsInRow - 1) * skillSpacingX) / 2
             const rawSkillPos = {
-              x: Math.round(rowStartX + col * skillSpacingX),
+              x: Math.round(rowStartX + col * skillSpacingX + rowStaggerX),
               y: skillStartY + row * skillRowGapY,
             }
             const skillSlot = findClearSlot(rawSkillPos, 'skill')
             nodesToAdd.push(buildSkillNode(targetSkill, skillSlot))
             existingNodeIds.add(targetSkill.id)
+            skillPosMap.set(targetSkill.id, skillSlot)
+          } else {
+            const existingCanvasSkill = canvasNodesRef.current.find((n) => n.id === targetSkill.id)
+            skillPosMap.set(targetSkill.id, {
+              x: Math.round(existingCanvasSkill?.x ?? rowStartX + col * skillSpacingX),
+              y: Math.round(existingCanvasSkill?.y ?? skillStartY + row * skillRowGapY),
+            })
           }
         })
 
@@ -1626,6 +1643,64 @@ function OntologyGraphPlaygroundInner({
               edgesToAdd.push(reqSkillEdge)
             }
           }
+        })
+
+        // 4. Module layer below the Micro-skill layer, grouped by Micro-skill column (Advanced -> Intermediate -> Foundation)
+        const assignedModuleIds = new Set<string>(existingNodeIds)
+        const skillModuleGroups: Array<{ skill: MicroSkillModel; modules: LearningModuleDto[] }> = []
+
+        uniqueSkillEntries.forEach(({ skill: targetSkill }) => {
+          const stack = effectiveCatalogRef.current.modules
+            .filter(
+              (m) =>
+                !assignedModuleIds.has(m.id) &&
+                (m.teachesSkillIds || []).some(
+                  (sId) => sId === targetSkill.id || (targetSkill.code && sId === targetSkill.code)
+                )
+            )
+            .sort((a, b) => {
+              const rankDiff = getKnowledgeTierRank(a) - getKnowledgeTierRank(b)
+              return rankDiff !== 0 ? rankDiff : (a.title || '').localeCompare(b.title || '')
+            })
+          if (stack.length > 0) {
+            stack.forEach((m) => assignedModuleIds.add(m.id))
+            skillModuleGroups.push({ skill: targetSkill, modules: stack })
+          }
+        })
+
+        const lastSkillRowY = skillStartY + Math.max(0, skillRowsCount - 1) * skillRowGapY
+        const modStartY = lastSkillRowY + 150
+        const modSpacingX = 270
+        const modRowGapY = 115
+        const zigzagStepY = 95
+
+        // Order module columns left-to-right by their parent Micro-skill's X coordinate to minimize crossing edges
+        skillModuleGroups.sort((a, b) => {
+          const ax = skillPosMap.get(a.skill.id)?.x ?? 0
+          const bx = skillPosMap.get(b.skill.id)?.x ?? 0
+          return ax - bx
+        })
+
+        const modGroupStartX = centerPos.x - ((skillModuleGroups.length - 1) * modSpacingX) / 2
+
+        skillModuleGroups.forEach(({ skill: targetSkill, modules: stack }, groupIdx) => {
+          const groupX =
+            skillRowsCount === 1 && skillPosMap.has(targetSkill.id)
+              ? skillPosMap.get(targetSkill.id)!.x
+              : Math.round(modGroupStartX + groupIdx * modSpacingX)
+          const zigzagOffsetY = (groupIdx % 2) * zigzagStepY
+
+          stack.forEach((m, stackIdx) => {
+            if (!existingNodeIds.has(m.id)) {
+              const rawModPos = {
+                x: groupX,
+                y: modStartY + zigzagOffsetY + stackIdx * modRowGapY,
+              }
+              const modSlot = findClearSlot(rawModPos, 'module')
+              nodesToAdd.push(buildModuleNode(m, modSlot))
+              existingNodeIds.add(m.id)
+            }
+          })
         })
       }
     } else if (current.nodeType === 'level') {
@@ -2233,6 +2308,13 @@ function OntologyGraphPlaygroundInner({
           const skillCodeUpper = (n.code || '').toUpperCase()
           const hasSkill = allowedSkillIds.has(skillIdUpper) || allowedSkillIds.has(skillCodeUpper)
           isHidden = !hasSkill
+        } else if (n.nodeType === 'module') {
+          const fullMod = learningModulesRef.current.find((m) => m.id === n.id)
+          const teachesIds = fullMod?.teachesSkillIds || n.teachesSkillIds || []
+          const teachesVisibleSkill = teachesIds.some((sid) =>
+            allowedSkillIds.has(String(sid).toUpperCase())
+          )
+          isHidden = !teachesVisibleSkill
         }
 
         if (!isHidden) {
@@ -2875,6 +2957,17 @@ function OntologyGraphPlaygroundInner({
 
   // Interactive Connection Mode: Click source, then click target
   const handleStartConnect = (sourceNode: PlaygroundCustomNode) => {
+    if (sourceNode.nodeType === 'module') {
+      toast({
+        title: copy('Module Links Are Read-Only', 'Liên kết học phần chỉ đọc'),
+        description: copy(
+          'Module–skill relationships cannot be modified in the Ontology Playground. Manage them in the Modules catalog.',
+          'Không thể thay đổi liên kết giữa học phần và micro-skill tại đây. Vui lòng chỉnh sửa trong danh mục Học phần.'
+        ),
+        variant: 'default',
+      })
+      return
+    }
     if ((sourceNode.status || '').toUpperCase() === 'DRAFT') {
       toast({
         title: copy('Draft Node Locked', 'Nút nháp chưa thể liên kết'),
@@ -3149,48 +3242,19 @@ function OntologyGraphPlaygroundInner({
       return
     }
 
-    // Branch 1b: Module + MicroSkill (Teaches Skill)
+    // Branch 1b: Module + MicroSkill (Read-only in Ontology Playground)
     if (
       (sourceNode.nodeType === 'module' && targetNode.nodeType === 'skill') ||
       (sourceNode.nodeType === 'skill' && targetNode.nodeType === 'module')
     ) {
-      const modNode = sourceNode.nodeType === 'module' ? sourceNode : targetNode
-      const skillNode = sourceNode.nodeType === 'skill' ? sourceNode : targetNode
       handleCancelConnect()
-
-      const mod = effectiveCatalogRef.current.modules.find((m) => m.id === modNode.id)
-      const currentTeaches = mod?.teachesSkillIds || modNode.teachesSkillIds || []
-      if (mod && !currentTeaches.includes(skillNode.id) && !currentTeaches.includes(skillNode.code)) {
-        const prevSnap = {
-          id: mod.id,
-          code: mod.code,
-          title: mod.title,
-          durationMinutes: mod.durationMinutes,
-          status: mod.status,
-          teachesSkillIds: currentTeaches,
-        }
-        updateStagedChanges((prev) => [
-          ...prev,
-          {
-            changeId: `chg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            kind: 'update_module',
-            id: mod.id,
-            prev: prevSnap,
-            next: { ...prevSnap, teachesSkillIds: [...currentTeaches, skillNode.id] },
-          },
-        ])
-      }
-      const newEdge = buildTeachesSkillEdge(modNode.id, skillNode.id)
-      if (newEdge.id && edgesDataSetRef.current?.get(newEdge.id)) {
-        edgesDataSetRef.current.update(newEdge)
-      } else {
-        edgesDataSetRef.current?.add(newEdge)
-      }
-      setCanvasEdges((prev) => prev.some((e) => e.id === newEdge.id) ? prev : [...prev, newEdge])
       toast({
-        title: copy('Module Link Staged', 'Đã ghi nhận liên kết học phần'),
-        description: `${modNode.code} → ${skillNode.code} (Teaches Skill)`,
-        variant: 'success',
+        title: copy('Module Links Are Read-Only', 'Liên kết học phần chỉ đọc'),
+        description: copy(
+          'Module–skill relationships cannot be modified in the Ontology Playground. Manage them in the Modules catalog.',
+          'Không thể thay đổi liên kết giữa học phần và micro-skill tại đây. Vui lòng chỉnh sửa trong danh mục Học phần.'
+        ),
+        variant: 'default',
       })
       return
     }
@@ -3472,36 +3536,16 @@ function OntologyGraphPlaygroundInner({
         })
       }
     } else if (String(edgeId).startsWith('teaches-skill-')) {
-      const mod = effectiveCatalogRef.current.modules.find((m) => m.id === fromStr)
-      if (mod) {
-        const currentTeaches = mod.teachesSkillIds || []
-        const updatedSkills = currentTeaches.filter((s) => s !== toStr)
-        const prevSnap = {
-          id: mod.id,
-          code: mod.code,
-          title: mod.title,
-          durationMinutes: mod.durationMinutes,
-          status: mod.status,
-          teachesSkillIds: currentTeaches,
-        }
-        updateStagedChanges((prev) => [
-          ...prev,
-          {
-            changeId: `chg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            kind: 'update_module',
-            id: mod.id,
-            prev: prevSnap,
-            next: { ...prevSnap, teachesSkillIds: updatedSkills },
-          },
-        ])
-        edgesDataSetRef.current.remove(edgeId)
-        setCanvasEdges((prev) => prev.filter((e) => e.id !== edgeId))
-        toast({
-          title: copy('Module Link Removed (Staged)', 'Đã gỡ liên kết học phần (tạm thời)'),
-          description: 'Unmapped skill from learning module.',
-          variant: 'success',
-        })
-      }
+      toast({
+        title: copy('Module Links Are Read-Only', 'Liên kết học phần chỉ đọc'),
+        description: copy(
+          'Module–skill relationships cannot be removed in the Ontology Playground. Manage them in the Modules catalog.',
+          'Không thể gỡ liên kết giữa học phần và micro-skill tại đây. Vui lòng chỉnh sửa trong danh mục Học phần.'
+        ),
+        variant: 'default',
+      })
+      setSelectedEdge(null)
+      return
     }
     setSelectedEdge(null)
   }
@@ -4905,7 +4949,11 @@ function OntologyGraphPlaygroundInner({
                                 : 'bg-emerald-500/10 text-emerald-600'
                             )}
                           >
-                            {item.code.length > 24 && item.code.includes('-') ? 'PRACTICE' : item.code}
+                            {item.code.length > 24 && item.code.includes('-')
+                              ? item.type === 'module'
+                                ? 'MODULE'
+                                : 'PRACTICE'
+                              : item.code}
                           </span>
                           {item.status && item.type === 'targetRole' && (
                             <span
@@ -6086,7 +6134,7 @@ function OntologyGraphPlaygroundInner({
             setShowCommitConfirm(false)
           }
         }}
-        className="max-w-2xl"
+        className="max-w-4xl w-full max-h-[90vh] flex flex-col"
       >
         {(() => {
           const conflictedChanges = stagedChanges.filter(
@@ -6115,7 +6163,7 @@ function OntologyGraphPlaygroundInner({
                 </DialogDescription>
               </DialogHeader>
 
-              <div className="space-y-4 py-2 max-h-[58vh] overflow-y-auto">
+              <div className="space-y-4 py-2 max-h-[68vh] overflow-y-auto">
                 {conflictedChanges.length > 0 && (
                   <div className="space-y-2">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-amber-800">
@@ -6237,14 +6285,14 @@ function OntologyGraphPlaygroundInner({
         onOpenChange={(open) => {
           if (!open) setInspectingChange(null)
         }}
-        className="max-w-xl"
+        className="max-w-4xl w-full max-h-[90vh] flex flex-col"
       >
         {inspectingChange && (() => {
           const info = describeStagedChange(inspectingChange)
           const rows = getStagedChangeDetails(inspectingChange)
 
-          const formatReadableCode = (raw: string) =>
-            raw.length > 24 && raw.includes('-') ? 'PRACTICE' : raw
+          const formatReadableCode = (raw: string, type?: 'targetRole' | 'level' | 'competency' | 'skill' | 'module') =>
+            raw.length > 24 && raw.includes('-') ? (type === 'module' ? 'MODULE' : 'PRACTICE') : raw
 
           const resolveVisualEntity = (
             idOrCode: string,
@@ -6402,7 +6450,7 @@ function OntologyGraphPlaygroundInner({
             )
             added.forEach((sid) => {
               visualFlows.push({
-                from: { code: inspectingChange.next.code, name: inspectingChange.next.title, type: 'module' },
+                from: { code: formatReadableCode(inspectingChange.next.code, 'module'), name: inspectingChange.next.title, type: 'module' },
                 to: resolveVisualEntity(sid, 'skill'),
                 label: copy('Teaches Skill', 'Giảng dạy kỹ năng'),
                 action: 'add',
@@ -6410,7 +6458,7 @@ function OntologyGraphPlaygroundInner({
             })
             removed.forEach((sid) => {
               visualFlows.push({
-                from: { code: inspectingChange.next.code, name: inspectingChange.next.title, type: 'module' },
+                from: { code: formatReadableCode(inspectingChange.next.code, 'module'), name: inspectingChange.next.title, type: 'module' },
                 to: resolveVisualEntity(sid, 'skill'),
                 label: copy('Removed Skill', 'Gỡ kỹ năng'),
                 action: 'remove',
@@ -6599,7 +6647,7 @@ function OntologyGraphPlaygroundInner({
                   </TabsTrigger>
                 </TabsList>
 
-                <TabsContent value="details" className="space-y-3 py-2 max-h-[52vh] overflow-y-auto mt-2">
+                <TabsContent value="details" className="space-y-3 py-2 max-h-[68vh] overflow-y-auto mt-2">
                   {visualFlows.length > 0 && (
                     <div className="space-y-2">
                       <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
@@ -6610,12 +6658,12 @@ function OntologyGraphPlaygroundInner({
                           key={`flow-${idx}`}
                           className="rounded-xl border border-border bg-muted/20 p-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"
                         >
-                          <div className={cn('flex-1 min-w-0 rounded-lg border px-2.5 py-2 space-y-0.5', pillTone[flow.from.type])}>
-                            <span className={cn('inline-block font-mono text-[10px] font-bold px-1.5 py-0.5 rounded', pillBadgeTone[flow.from.type])}>
+                          <div className={cn('flex-1 min-w-0 rounded-lg border px-3 py-2.5 space-y-1', pillTone[flow.from.type])}>
+                            <span className={cn('inline-block font-mono text-[10px] font-bold px-1.5 py-0.5 rounded break-all', pillBadgeTone[flow.from.type])}>
                               {flow.from.code}
                             </span>
                             {flow.from.name && (
-                              <div className="text-xs font-semibold truncate">{flow.from.name}</div>
+                              <div className="text-xs font-semibold break-words leading-snug">{flow.from.name}</div>
                             )}
                           </div>
 
@@ -6643,12 +6691,12 @@ function OntologyGraphPlaygroundInner({
                             </div>
                           </div>
 
-                          <div className={cn('flex-1 min-w-0 rounded-lg border px-2.5 py-2 space-y-0.5', pillTone[flow.to.type])}>
-                            <span className={cn('inline-block font-mono text-[10px] font-bold px-1.5 py-0.5 rounded', pillBadgeTone[flow.to.type])}>
+                          <div className={cn('flex-1 min-w-0 rounded-lg border px-3 py-2.5 space-y-1', pillTone[flow.to.type])}>
+                            <span className={cn('inline-block font-mono text-[10px] font-bold px-1.5 py-0.5 rounded break-all', pillBadgeTone[flow.to.type])}>
                               {flow.to.code}
                             </span>
                             {flow.to.name && (
-                              <div className="text-xs font-semibold truncate">{flow.to.name}</div>
+                              <div className="text-xs font-semibold break-words leading-snug">{flow.to.name}</div>
                             )}
                           </div>
                         </div>
@@ -6751,13 +6799,13 @@ function OntologyGraphPlaygroundInner({
         onClose={() => setViewingRoleDetails(null)}
       />
 
-      <Dialog open={pendingRoleRequirement !== null} onOpenChange={open => { if (!open && !savingRequirement) setPendingRoleRequirement(null) }} className="max-w-md">
+      <Dialog open={pendingRoleRequirement !== null} onOpenChange={open => { if (!open && !savingRequirement) setPendingRoleRequirement(null) }} className="max-w-xl w-full">
         <DialogHeader><DialogTitle>{copy('Required knowledge levels', 'Mức kiến thức bắt buộc')}</DialogTitle><DialogDescription>{pendingRoleRequirement?.role.title} · {pendingRoleRequirement?.level.levelName} · {pendingRoleRequirement?.skill.name}</DialogDescription></DialogHeader>
         <RequiredKnowledgePicker value={requiredKnowledge} onChange={setRequiredKnowledge} />
         <DialogFooter><Button variant="outline" size="sm" disabled={savingRequirement} onClick={() => setPendingRoleRequirement(null)}>{copy('Cancel', 'Hủy')}</Button><Button size="sm" disabled={!requiredKnowledge.length || savingRequirement} onClick={() => void confirmRoleRequirement()}>{copy('Save requirement', 'Lưu yêu cầu')}</Button></DialogFooter>
       </Dialog>
 
-      <Dialog open={isShortcutsModalOpen} onOpenChange={setIsShortcutsModalOpen} className="max-w-2xl">
+      <Dialog open={isShortcutsModalOpen} onOpenChange={setIsShortcutsModalOpen} className="max-w-4xl w-full max-h-[88vh]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Keyboard className="h-4 w-4 text-primary" />
