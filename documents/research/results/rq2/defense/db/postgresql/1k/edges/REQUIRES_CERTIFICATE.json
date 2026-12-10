@@ -1,0 +1,608 @@
+{
+  "engine": "PostgreSQL",
+  "scale": "1k",
+  "relType": "REQUIRES_CERTIFICATE",
+  "count": 100,
+  "rows": [
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-0",
+      "target_id": "RQ2-1K-CERT-0",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-1",
+      "target_id": "RQ2-1K-CERT-1",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-2",
+      "target_id": "RQ2-1K-CERT-2",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-3",
+      "target_id": "RQ2-1K-CERT-3",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-4",
+      "target_id": "RQ2-1K-CERT-4",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-5",
+      "target_id": "RQ2-1K-CERT-5",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-6",
+      "target_id": "RQ2-1K-CERT-6",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-7",
+      "target_id": "RQ2-1K-CERT-7",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-8",
+      "target_id": "RQ2-1K-CERT-8",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-9",
+      "target_id": "RQ2-1K-CERT-9",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-10",
+      "target_id": "RQ2-1K-CERT-10",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-11",
+      "target_id": "RQ2-1K-CERT-11",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-12",
+      "target_id": "RQ2-1K-CERT-12",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-13",
+      "target_id": "RQ2-1K-CERT-13",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-14",
+      "target_id": "RQ2-1K-CERT-14",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-15",
+      "target_id": "RQ2-1K-CERT-15",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-16",
+      "target_id": "RQ2-1K-CERT-16",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-17",
+      "target_id": "RQ2-1K-CERT-17",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-18",
+      "target_id": "RQ2-1K-CERT-18",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-19",
+      "target_id": "RQ2-1K-CERT-19",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-20",
+      "target_id": "RQ2-1K-CERT-20",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-21",
+      "target_id": "RQ2-1K-CERT-21",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-22",
+      "target_id": "RQ2-1K-CERT-22",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-23",
+      "target_id": "RQ2-1K-CERT-23",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-24",
+      "target_id": "RQ2-1K-CERT-24",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-25",
+      "target_id": "RQ2-1K-CERT-25",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-26",
+      "target_id": "RQ2-1K-CERT-26",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-27",
+      "target_id": "RQ2-1K-CERT-27",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-28",
+      "target_id": "RQ2-1K-CERT-28",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-29",
+      "target_id": "RQ2-1K-CERT-29",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-30",
+      "target_id": "RQ2-1K-CERT-30",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-31",
+      "target_id": "RQ2-1K-CERT-31",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-32",
+      "target_id": "RQ2-1K-CERT-32",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-33",
+      "target_id": "RQ2-1K-CERT-33",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-34",
+      "target_id": "RQ2-1K-CERT-34",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-35",
+      "target_id": "RQ2-1K-CERT-35",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-36",
+      "target_id": "RQ2-1K-CERT-36",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-37",
+      "target_id": "RQ2-1K-CERT-37",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-38",
+      "target_id": "RQ2-1K-CERT-38",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-39",
+      "target_id": "RQ2-1K-CERT-39",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-40",
+      "target_id": "RQ2-1K-CERT-40",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-41",
+      "target_id": "RQ2-1K-CERT-41",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-42",
+      "target_id": "RQ2-1K-CERT-42",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-43",
+      "target_id": "RQ2-1K-CERT-43",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-44",
+      "target_id": "RQ2-1K-CERT-44",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-45",
+      "target_id": "RQ2-1K-CERT-45",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-46",
+      "target_id": "RQ2-1K-CERT-46",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-47",
+      "target_id": "RQ2-1K-CERT-47",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-48",
+      "target_id": "RQ2-1K-CERT-48",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-49",
+      "target_id": "RQ2-1K-CERT-49",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-50",
+      "target_id": "RQ2-1K-CERT-50",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-51",
+      "target_id": "RQ2-1K-CERT-51",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-52",
+      "target_id": "RQ2-1K-CERT-52",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-53",
+      "target_id": "RQ2-1K-CERT-53",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-54",
+      "target_id": "RQ2-1K-CERT-54",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-55",
+      "target_id": "RQ2-1K-CERT-55",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-56",
+      "target_id": "RQ2-1K-CERT-56",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-57",
+      "target_id": "RQ2-1K-CERT-57",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-58",
+      "target_id": "RQ2-1K-CERT-58",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-59",
+      "target_id": "RQ2-1K-CERT-59",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-60",
+      "target_id": "RQ2-1K-CERT-60",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-61",
+      "target_id": "RQ2-1K-CERT-61",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-62",
+      "target_id": "RQ2-1K-CERT-62",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-63",
+      "target_id": "RQ2-1K-CERT-63",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-64",
+      "target_id": "RQ2-1K-CERT-64",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-65",
+      "target_id": "RQ2-1K-CERT-65",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-66",
+      "target_id": "RQ2-1K-CERT-66",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-67",
+      "target_id": "RQ2-1K-CERT-67",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-68",
+      "target_id": "RQ2-1K-CERT-68",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-69",
+      "target_id": "RQ2-1K-CERT-69",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-70",
+      "target_id": "RQ2-1K-CERT-70",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-71",
+      "target_id": "RQ2-1K-CERT-71",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-72",
+      "target_id": "RQ2-1K-CERT-72",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-73",
+      "target_id": "RQ2-1K-CERT-73",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-74",
+      "target_id": "RQ2-1K-CERT-74",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-75",
+      "target_id": "RQ2-1K-CERT-75",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-76",
+      "target_id": "RQ2-1K-CERT-76",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-77",
+      "target_id": "RQ2-1K-CERT-77",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-78",
+      "target_id": "RQ2-1K-CERT-78",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-79",
+      "target_id": "RQ2-1K-CERT-79",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-80",
+      "target_id": "RQ2-1K-CERT-80",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-81",
+      "target_id": "RQ2-1K-CERT-81",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-82",
+      "target_id": "RQ2-1K-CERT-82",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-83",
+      "target_id": "RQ2-1K-CERT-83",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-84",
+      "target_id": "RQ2-1K-CERT-84",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-85",
+      "target_id": "RQ2-1K-CERT-85",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-86",
+      "target_id": "RQ2-1K-CERT-86",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-87",
+      "target_id": "RQ2-1K-CERT-87",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-88",
+      "target_id": "RQ2-1K-CERT-88",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-89",
+      "target_id": "RQ2-1K-CERT-89",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-90",
+      "target_id": "RQ2-1K-CERT-90",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-91",
+      "target_id": "RQ2-1K-CERT-91",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-92",
+      "target_id": "RQ2-1K-CERT-92",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-93",
+      "target_id": "RQ2-1K-CERT-93",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-94",
+      "target_id": "RQ2-1K-CERT-94",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-95",
+      "target_id": "RQ2-1K-CERT-95",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-96",
+      "target_id": "RQ2-1K-CERT-96",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-97",
+      "target_id": "RQ2-1K-CERT-97",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-98",
+      "target_id": "RQ2-1K-CERT-98",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-MS-C-99",
+      "target_id": "RQ2-1K-CERT-99",
+      "rel_type": "REQUIRES_CERTIFICATE"
+    }
+  ]
+}

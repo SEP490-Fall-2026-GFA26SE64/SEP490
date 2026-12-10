@@ -1,0 +1,608 @@
+{
+  "engine": "PostgreSQL",
+  "scale": "1k",
+  "relType": "HAS_JOB_POSITION",
+  "count": 100,
+  "rows": [
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-0",
+      "target_id": "RQ2-1K-JP-0",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-1",
+      "target_id": "RQ2-1K-JP-1",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-2",
+      "target_id": "RQ2-1K-JP-2",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-3",
+      "target_id": "RQ2-1K-JP-3",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-4",
+      "target_id": "RQ2-1K-JP-4",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-5",
+      "target_id": "RQ2-1K-JP-5",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-6",
+      "target_id": "RQ2-1K-JP-6",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-7",
+      "target_id": "RQ2-1K-JP-7",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-8",
+      "target_id": "RQ2-1K-JP-8",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-9",
+      "target_id": "RQ2-1K-JP-9",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-10",
+      "target_id": "RQ2-1K-JP-10",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-11",
+      "target_id": "RQ2-1K-JP-11",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-12",
+      "target_id": "RQ2-1K-JP-12",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-13",
+      "target_id": "RQ2-1K-JP-13",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-14",
+      "target_id": "RQ2-1K-JP-14",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-15",
+      "target_id": "RQ2-1K-JP-15",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-16",
+      "target_id": "RQ2-1K-JP-16",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-17",
+      "target_id": "RQ2-1K-JP-17",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-18",
+      "target_id": "RQ2-1K-JP-18",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-19",
+      "target_id": "RQ2-1K-JP-19",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-20",
+      "target_id": "RQ2-1K-JP-20",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-21",
+      "target_id": "RQ2-1K-JP-21",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-22",
+      "target_id": "RQ2-1K-JP-22",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-23",
+      "target_id": "RQ2-1K-JP-23",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-24",
+      "target_id": "RQ2-1K-JP-24",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-25",
+      "target_id": "RQ2-1K-JP-25",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-26",
+      "target_id": "RQ2-1K-JP-26",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-27",
+      "target_id": "RQ2-1K-JP-27",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-28",
+      "target_id": "RQ2-1K-JP-28",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-29",
+      "target_id": "RQ2-1K-JP-29",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-30",
+      "target_id": "RQ2-1K-JP-30",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-31",
+      "target_id": "RQ2-1K-JP-31",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-32",
+      "target_id": "RQ2-1K-JP-32",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-33",
+      "target_id": "RQ2-1K-JP-33",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-34",
+      "target_id": "RQ2-1K-JP-34",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-35",
+      "target_id": "RQ2-1K-JP-35",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-36",
+      "target_id": "RQ2-1K-JP-36",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-37",
+      "target_id": "RQ2-1K-JP-37",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-38",
+      "target_id": "RQ2-1K-JP-38",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-39",
+      "target_id": "RQ2-1K-JP-39",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-40",
+      "target_id": "RQ2-1K-JP-40",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-41",
+      "target_id": "RQ2-1K-JP-41",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-42",
+      "target_id": "RQ2-1K-JP-42",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-43",
+      "target_id": "RQ2-1K-JP-43",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-44",
+      "target_id": "RQ2-1K-JP-44",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-45",
+      "target_id": "RQ2-1K-JP-45",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-46",
+      "target_id": "RQ2-1K-JP-46",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-47",
+      "target_id": "RQ2-1K-JP-47",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-48",
+      "target_id": "RQ2-1K-JP-48",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-49",
+      "target_id": "RQ2-1K-JP-49",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-50",
+      "target_id": "RQ2-1K-JP-50",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-51",
+      "target_id": "RQ2-1K-JP-51",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-52",
+      "target_id": "RQ2-1K-JP-52",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-53",
+      "target_id": "RQ2-1K-JP-53",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-54",
+      "target_id": "RQ2-1K-JP-54",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-55",
+      "target_id": "RQ2-1K-JP-55",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-56",
+      "target_id": "RQ2-1K-JP-56",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-57",
+      "target_id": "RQ2-1K-JP-57",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-58",
+      "target_id": "RQ2-1K-JP-58",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-59",
+      "target_id": "RQ2-1K-JP-59",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-60",
+      "target_id": "RQ2-1K-JP-60",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-61",
+      "target_id": "RQ2-1K-JP-61",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-62",
+      "target_id": "RQ2-1K-JP-62",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-63",
+      "target_id": "RQ2-1K-JP-63",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-64",
+      "target_id": "RQ2-1K-JP-64",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-65",
+      "target_id": "RQ2-1K-JP-65",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-66",
+      "target_id": "RQ2-1K-JP-66",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-67",
+      "target_id": "RQ2-1K-JP-67",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-68",
+      "target_id": "RQ2-1K-JP-68",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-69",
+      "target_id": "RQ2-1K-JP-69",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-70",
+      "target_id": "RQ2-1K-JP-70",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-71",
+      "target_id": "RQ2-1K-JP-71",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-72",
+      "target_id": "RQ2-1K-JP-72",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-73",
+      "target_id": "RQ2-1K-JP-73",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-74",
+      "target_id": "RQ2-1K-JP-74",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-75",
+      "target_id": "RQ2-1K-JP-75",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-76",
+      "target_id": "RQ2-1K-JP-76",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-77",
+      "target_id": "RQ2-1K-JP-77",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-78",
+      "target_id": "RQ2-1K-JP-78",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-79",
+      "target_id": "RQ2-1K-JP-79",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-80",
+      "target_id": "RQ2-1K-JP-80",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-81",
+      "target_id": "RQ2-1K-JP-81",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-82",
+      "target_id": "RQ2-1K-JP-82",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-83",
+      "target_id": "RQ2-1K-JP-83",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-84",
+      "target_id": "RQ2-1K-JP-84",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-85",
+      "target_id": "RQ2-1K-JP-85",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-86",
+      "target_id": "RQ2-1K-JP-86",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-87",
+      "target_id": "RQ2-1K-JP-87",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-88",
+      "target_id": "RQ2-1K-JP-88",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-89",
+      "target_id": "RQ2-1K-JP-89",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-90",
+      "target_id": "RQ2-1K-JP-90",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-91",
+      "target_id": "RQ2-1K-JP-91",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-92",
+      "target_id": "RQ2-1K-JP-92",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-93",
+      "target_id": "RQ2-1K-JP-93",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-94",
+      "target_id": "RQ2-1K-JP-94",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-95",
+      "target_id": "RQ2-1K-JP-95",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-96",
+      "target_id": "RQ2-1K-JP-96",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-97",
+      "target_id": "RQ2-1K-JP-97",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-98",
+      "target_id": "RQ2-1K-JP-98",
+      "rel_type": "HAS_JOB_POSITION"
+    },
+    {
+      "dataset": "1k",
+      "source_id": "RQ2-1K-DEPT-99",
+      "target_id": "RQ2-1K-JP-99",
+      "rel_type": "HAS_JOB_POSITION"
+    }
+  ]
+}

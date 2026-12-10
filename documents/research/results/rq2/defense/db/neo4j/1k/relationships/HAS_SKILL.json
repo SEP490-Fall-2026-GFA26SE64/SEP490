@@ -1,0 +1,5508 @@
+{
+  "engine": "Neo4j",
+  "scale": "1k",
+  "relType": "HAS_SKILL",
+  "count": 1100,
+  "relationships": [
+    {
+      "sourceId": "RQ2-1K-COMP-0",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-0"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-1",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-1"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-2",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-2"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-3",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-3"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-4",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-4"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-5",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-5"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-6",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-6"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-7",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-7"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-8",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-8"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-9",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-9"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-10",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-10"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-11",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-11"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-12",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-12"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-13",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-13"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-14",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-14"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-15",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-15"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-16",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-16"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-17",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-17"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-18",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-18"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-19",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-19"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-20",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-20"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-21",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-21"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-22",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-22"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-23",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-23"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-24",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-24"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-25",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-25"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-26",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-26"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-27",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-27"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-28",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-28"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-29",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-29"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-30",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-30"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-31",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-31"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-32",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-32"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-33",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-33"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-34",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-34"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-35",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-35"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-36",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-36"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-37",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-37"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-38",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-38"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-39",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-39"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-40",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-40"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-41",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-41"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-42",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-42"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-43",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-43"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-44",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-44"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-45",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-45"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-46",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-46"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-47",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-47"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-48",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-48"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-49",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-49"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-50",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-50"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-51",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-51"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-52",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-52"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-53",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-53"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-54",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-54"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-55",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-55"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-56",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-56"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-57",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-57"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-58",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-58"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-59",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-59"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-60",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-60"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-61",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-61"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-62",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-62"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-63",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-63"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-64",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-64"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-65",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-65"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-66",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-66"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-67",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-67"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-68",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-68"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-69",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-69"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-70",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-70"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-71",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-71"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-72",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-72"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-73",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-73"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-74",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-74"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-75",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-75"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-76",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-76"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-77",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-77"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-78",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-78"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-79",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-79"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-80",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-80"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-81",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-81"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-82",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-82"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-83",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-83"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-84",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-84"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-85",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-85"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-86",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-86"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-87",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-87"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-88",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-88"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-89",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-89"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-90",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-90"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-91",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-91"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-92",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-92"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-93",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-93"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-94",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-94"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-95",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-95"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-96",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-96"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-97",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-97"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-98",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-98"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-99",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-99"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-0",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-1"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-0",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-2"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-0",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-3"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-0",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-4"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-0",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-5"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-0",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-6"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-0",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-7"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-0",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-8"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-0",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-9"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-0",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-10"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-1",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-2"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-1",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-3"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-1",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-4"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-1",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-5"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-1",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-6"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-1",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-7"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-1",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-8"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-1",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-9"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-1",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-10"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-1",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-11"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-2",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-3"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-2",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-4"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-2",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-5"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-2",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-6"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-2",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-7"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-2",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-8"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-2",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-9"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-2",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-10"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-2",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-11"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-2",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-12"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-3",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-4"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-3",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-5"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-3",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-6"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-3",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-7"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-3",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-8"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-3",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-9"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-3",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-10"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-3",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-11"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-3",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-12"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-3",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-13"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-4",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-5"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-4",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-6"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-4",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-7"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-4",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-8"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-4",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-9"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-4",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-10"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-4",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-11"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-4",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-12"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-4",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-13"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-4",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-14"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-5",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-6"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-5",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-7"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-5",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-8"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-5",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-9"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-5",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-10"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-5",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-11"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-5",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-12"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-5",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-13"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-5",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-14"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-5",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-15"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-6",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-7"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-6",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-8"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-6",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-9"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-6",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-10"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-6",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-11"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-6",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-12"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-6",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-13"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-6",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-14"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-6",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-15"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-6",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-16"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-7",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-8"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-7",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-9"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-7",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-10"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-7",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-11"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-7",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-12"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-7",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-13"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-7",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-14"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-7",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-15"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-7",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-16"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-7",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-17"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-8",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-9"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-8",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-10"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-8",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-11"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-8",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-12"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-8",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-13"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-8",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-14"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-8",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-15"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-8",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-16"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-8",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-17"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-8",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-18"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-9",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-10"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-9",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-11"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-9",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-12"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-9",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-13"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-9",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-14"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-9",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-15"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-9",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-16"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-9",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-17"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-9",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-18"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-9",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-19"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-10",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-11"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-10",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-12"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-10",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-13"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-10",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-14"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-10",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-15"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-10",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-16"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-10",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-17"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-10",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-18"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-10",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-19"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-10",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-20"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-11",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-12"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-11",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-13"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-11",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-14"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-11",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-15"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-11",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-16"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-11",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-17"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-11",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-18"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-11",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-19"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-11",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-20"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-11",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-21"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-12",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-13"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-12",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-14"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-12",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-15"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-12",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-16"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-12",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-17"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-12",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-18"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-12",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-19"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-12",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-20"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-12",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-21"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-12",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-22"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-13",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-14"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-13",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-15"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-13",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-16"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-13",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-17"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-13",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-18"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-13",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-19"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-13",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-20"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-13",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-21"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-13",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-22"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-13",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-23"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-14",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-15"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-14",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-16"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-14",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-17"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-14",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-18"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-14",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-19"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-14",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-20"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-14",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-21"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-14",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-22"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-14",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-23"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-14",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-24"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-15",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-16"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-15",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-17"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-15",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-18"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-15",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-19"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-15",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-20"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-15",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-21"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-15",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-22"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-15",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-23"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-15",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-24"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-15",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-25"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-16",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-17"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-16",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-18"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-16",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-19"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-16",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-20"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-16",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-21"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-16",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-22"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-16",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-23"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-16",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-24"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-16",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-25"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-16",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-26"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-17",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-18"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-17",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-19"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-17",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-20"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-17",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-21"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-17",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-22"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-17",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-23"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-17",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-24"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-17",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-25"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-17",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-26"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-17",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-27"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-18",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-19"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-18",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-20"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-18",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-21"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-18",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-22"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-18",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-23"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-18",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-24"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-18",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-25"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-18",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-26"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-18",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-27"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-18",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-28"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-19",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-20"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-19",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-21"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-19",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-22"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-19",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-23"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-19",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-24"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-19",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-25"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-19",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-26"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-19",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-27"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-19",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-28"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-19",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-29"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-20",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-21"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-20",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-22"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-20",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-23"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-20",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-24"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-20",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-25"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-20",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-26"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-20",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-27"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-20",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-28"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-20",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-29"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-20",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-30"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-21",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-22"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-21",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-23"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-21",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-24"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-21",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-25"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-21",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-26"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-21",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-27"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-21",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-28"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-21",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-29"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-21",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-30"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-21",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-31"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-22",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-23"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-22",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-24"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-22",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-25"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-22",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-26"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-22",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-27"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-22",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-28"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-22",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-29"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-22",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-30"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-22",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-31"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-22",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-32"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-23",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-24"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-23",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-25"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-23",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-26"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-23",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-27"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-23",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-28"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-23",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-29"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-23",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-30"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-23",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-31"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-23",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-32"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-23",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-33"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-24",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-25"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-24",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-26"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-24",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-27"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-24",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-28"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-24",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-29"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-24",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-30"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-24",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-31"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-24",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-32"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-24",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-33"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-24",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-34"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-25",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-26"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-25",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-27"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-25",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-28"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-25",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-29"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-25",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-30"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-25",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-31"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-25",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-32"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-25",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-33"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-25",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-34"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-25",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-35"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-26",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-27"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-26",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-28"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-26",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-29"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-26",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-30"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-26",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-31"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-26",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-32"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-26",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-33"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-26",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-34"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-26",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-35"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-26",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-36"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-27",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-28"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-27",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-29"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-27",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-30"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-27",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-31"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-27",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-32"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-27",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-33"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-27",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-34"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-27",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-35"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-27",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-36"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-27",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-37"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-28",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-29"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-28",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-30"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-28",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-31"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-28",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-32"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-28",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-33"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-28",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-34"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-28",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-35"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-28",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-36"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-28",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-37"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-28",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-38"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-29",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-30"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-29",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-31"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-29",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-32"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-29",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-33"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-29",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-34"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-29",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-35"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-29",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-36"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-29",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-37"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-29",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-38"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-29",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-39"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-30",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-31"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-30",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-32"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-30",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-33"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-30",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-34"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-30",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-35"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-30",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-36"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-30",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-37"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-30",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-38"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-30",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-39"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-30",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-40"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-31",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-32"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-31",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-33"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-31",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-34"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-31",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-35"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-31",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-36"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-31",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-37"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-31",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-38"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-31",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-39"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-31",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-40"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-31",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-41"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-32",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-33"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-32",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-34"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-32",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-35"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-32",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-36"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-32",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-37"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-32",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-38"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-32",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-39"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-32",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-40"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-32",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-41"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-32",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-42"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-33",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-34"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-33",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-35"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-33",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-36"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-33",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-37"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-33",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-38"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-33",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-39"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-33",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-40"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-33",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-41"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-33",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-42"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-33",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-43"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-34",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-35"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-34",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-36"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-34",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-37"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-34",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-38"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-34",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-39"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-34",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-40"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-34",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-41"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-34",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-42"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-34",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-43"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-34",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-44"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-35",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-36"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-35",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-37"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-35",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-38"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-35",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-39"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-35",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-40"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-35",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-41"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-35",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-42"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-35",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-43"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-35",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-44"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-35",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-45"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-36",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-37"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-36",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-38"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-36",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-39"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-36",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-40"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-36",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-41"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-36",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-42"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-36",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-43"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-36",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-44"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-36",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-45"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-36",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-46"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-37",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-38"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-37",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-39"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-37",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-40"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-37",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-41"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-37",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-42"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-37",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-43"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-37",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-44"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-37",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-45"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-37",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-46"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-37",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-47"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-38",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-39"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-38",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-40"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-38",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-41"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-38",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-42"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-38",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-43"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-38",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-44"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-38",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-45"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-38",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-46"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-38",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-47"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-38",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-48"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-39",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-40"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-39",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-41"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-39",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-42"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-39",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-43"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-39",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-44"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-39",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-45"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-39",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-46"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-39",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-47"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-39",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-48"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-39",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-49"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-40",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-41"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-40",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-42"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-40",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-43"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-40",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-44"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-40",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-45"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-40",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-46"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-40",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-47"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-40",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-48"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-40",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-49"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-40",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-50"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-41",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-42"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-41",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-43"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-41",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-44"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-41",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-45"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-41",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-46"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-41",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-47"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-41",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-48"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-41",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-49"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-41",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-50"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-41",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-51"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-42",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-43"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-42",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-44"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-42",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-45"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-42",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-46"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-42",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-47"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-42",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-48"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-42",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-49"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-42",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-50"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-42",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-51"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-42",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-52"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-43",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-44"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-43",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-45"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-43",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-46"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-43",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-47"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-43",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-48"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-43",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-49"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-43",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-50"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-43",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-51"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-43",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-52"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-43",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-53"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-44",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-45"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-44",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-46"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-44",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-47"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-44",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-48"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-44",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-49"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-44",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-50"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-44",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-51"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-44",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-52"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-44",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-53"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-44",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-54"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-45",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-46"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-45",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-47"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-45",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-48"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-45",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-49"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-45",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-50"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-45",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-51"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-45",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-52"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-45",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-53"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-45",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-54"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-45",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-55"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-46",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-47"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-46",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-48"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-46",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-49"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-46",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-50"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-46",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-51"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-46",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-52"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-46",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-53"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-46",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-54"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-46",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-55"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-46",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-56"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-47",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-48"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-47",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-49"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-47",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-50"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-47",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-51"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-47",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-52"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-47",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-53"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-47",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-54"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-47",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-55"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-47",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-56"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-47",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-57"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-48",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-49"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-48",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-50"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-48",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-51"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-48",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-52"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-48",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-53"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-48",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-54"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-48",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-55"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-48",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-56"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-48",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-57"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-48",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-58"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-49",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-50"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-49",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-51"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-49",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-52"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-49",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-53"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-49",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-54"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-49",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-55"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-49",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-56"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-49",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-57"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-49",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-58"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-49",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-59"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-50",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-51"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-50",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-52"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-50",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-53"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-50",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-54"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-50",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-55"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-50",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-56"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-50",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-57"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-50",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-58"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-50",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-59"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-50",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-60"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-51",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-52"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-51",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-53"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-51",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-54"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-51",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-55"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-51",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-56"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-51",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-57"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-51",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-58"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-51",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-59"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-51",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-60"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-51",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-61"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-52",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-53"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-52",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-54"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-52",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-55"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-52",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-56"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-52",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-57"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-52",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-58"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-52",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-59"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-52",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-60"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-52",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-61"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-52",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-62"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-53",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-54"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-53",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-55"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-53",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-56"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-53",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-57"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-53",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-58"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-53",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-59"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-53",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-60"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-53",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-61"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-53",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-62"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-53",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-63"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-54",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-55"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-54",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-56"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-54",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-57"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-54",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-58"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-54",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-59"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-54",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-60"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-54",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-61"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-54",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-62"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-54",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-63"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-54",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-64"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-55",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-56"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-55",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-57"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-55",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-58"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-55",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-59"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-55",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-60"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-55",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-61"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-55",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-62"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-55",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-63"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-55",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-64"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-55",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-65"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-56",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-57"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-56",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-58"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-56",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-59"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-56",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-60"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-56",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-61"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-56",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-62"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-56",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-63"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-56",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-64"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-56",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-65"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-56",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-66"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-57",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-58"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-57",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-59"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-57",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-60"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-57",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-61"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-57",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-62"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-57",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-63"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-57",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-64"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-57",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-65"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-57",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-66"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-57",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-67"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-58",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-59"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-58",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-60"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-58",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-61"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-58",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-62"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-58",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-63"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-58",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-64"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-58",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-65"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-58",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-66"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-58",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-67"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-58",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-68"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-59",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-60"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-59",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-61"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-59",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-62"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-59",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-63"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-59",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-64"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-59",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-65"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-59",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-66"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-59",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-67"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-59",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-68"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-59",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-69"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-60",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-61"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-60",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-62"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-60",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-63"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-60",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-64"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-60",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-65"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-60",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-66"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-60",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-67"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-60",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-68"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-60",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-69"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-60",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-70"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-61",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-62"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-61",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-63"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-61",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-64"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-61",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-65"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-61",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-66"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-61",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-67"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-61",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-68"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-61",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-69"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-61",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-70"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-61",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-71"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-62",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-63"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-62",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-64"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-62",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-65"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-62",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-66"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-62",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-67"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-62",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-68"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-62",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-69"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-62",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-70"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-62",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-71"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-62",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-72"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-63",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-64"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-63",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-65"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-63",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-66"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-63",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-67"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-63",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-68"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-63",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-69"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-63",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-70"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-63",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-71"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-63",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-72"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-63",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-73"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-64",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-65"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-64",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-66"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-64",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-67"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-64",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-68"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-64",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-69"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-64",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-70"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-64",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-71"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-64",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-72"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-64",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-73"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-64",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-74"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-65",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-66"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-65",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-67"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-65",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-68"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-65",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-69"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-65",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-70"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-65",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-71"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-65",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-72"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-65",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-73"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-65",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-74"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-65",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-75"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-66",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-67"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-66",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-68"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-66",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-69"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-66",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-70"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-66",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-71"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-66",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-72"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-66",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-73"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-66",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-74"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-66",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-75"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-66",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-76"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-67",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-68"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-67",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-69"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-67",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-70"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-67",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-71"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-67",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-72"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-67",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-73"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-67",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-74"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-67",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-75"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-67",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-76"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-67",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-77"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-68",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-69"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-68",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-70"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-68",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-71"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-68",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-72"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-68",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-73"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-68",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-74"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-68",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-75"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-68",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-76"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-68",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-77"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-68",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-78"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-69",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-70"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-69",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-71"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-69",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-72"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-69",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-73"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-69",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-74"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-69",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-75"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-69",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-76"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-69",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-77"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-69",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-78"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-69",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-79"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-70",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-71"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-70",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-72"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-70",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-73"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-70",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-74"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-70",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-75"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-70",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-76"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-70",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-77"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-70",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-78"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-70",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-79"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-70",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-80"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-71",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-72"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-71",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-73"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-71",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-74"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-71",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-75"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-71",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-76"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-71",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-77"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-71",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-78"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-71",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-79"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-71",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-80"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-71",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-81"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-72",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-73"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-72",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-74"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-72",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-75"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-72",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-76"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-72",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-77"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-72",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-78"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-72",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-79"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-72",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-80"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-72",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-81"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-72",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-82"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-73",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-74"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-73",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-75"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-73",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-76"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-73",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-77"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-73",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-78"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-73",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-79"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-73",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-80"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-73",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-81"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-73",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-82"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-73",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-83"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-74",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-75"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-74",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-76"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-74",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-77"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-74",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-78"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-74",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-79"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-74",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-80"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-74",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-81"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-74",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-82"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-74",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-83"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-74",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-84"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-75",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-76"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-75",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-77"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-75",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-78"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-75",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-79"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-75",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-80"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-75",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-81"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-75",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-82"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-75",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-83"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-75",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-84"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-75",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-85"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-76",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-77"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-76",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-78"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-76",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-79"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-76",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-80"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-76",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-81"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-76",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-82"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-76",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-83"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-76",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-84"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-76",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-85"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-76",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-86"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-77",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-78"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-77",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-79"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-77",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-80"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-77",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-81"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-77",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-82"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-77",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-83"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-77",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-84"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-77",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-85"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-77",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-86"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-77",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-87"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-78",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-79"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-78",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-80"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-78",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-81"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-78",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-82"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-78",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-83"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-78",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-84"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-78",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-85"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-78",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-86"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-78",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-87"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-78",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-88"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-79",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-80"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-79",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-81"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-79",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-82"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-79",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-83"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-79",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-84"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-79",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-85"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-79",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-86"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-79",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-87"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-79",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-88"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-79",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-89"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-80",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-81"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-80",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-82"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-80",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-83"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-80",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-84"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-80",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-85"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-80",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-86"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-80",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-87"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-80",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-88"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-80",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-89"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-80",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-90"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-81",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-82"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-81",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-83"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-81",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-84"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-81",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-85"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-81",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-86"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-81",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-87"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-81",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-88"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-81",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-89"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-81",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-90"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-81",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-91"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-82",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-83"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-82",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-84"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-82",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-85"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-82",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-86"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-82",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-87"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-82",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-88"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-82",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-89"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-82",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-90"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-82",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-91"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-82",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-92"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-83",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-84"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-83",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-85"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-83",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-86"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-83",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-87"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-83",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-88"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-83",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-89"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-83",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-90"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-83",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-91"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-83",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-92"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-83",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-93"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-84",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-85"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-84",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-86"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-84",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-87"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-84",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-88"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-84",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-89"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-84",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-90"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-84",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-91"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-84",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-92"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-84",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-93"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-84",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-94"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-85",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-86"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-85",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-87"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-85",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-88"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-85",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-89"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-85",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-90"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-85",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-91"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-85",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-92"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-85",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-93"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-85",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-94"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-85",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-95"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-86",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-87"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-86",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-88"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-86",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-89"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-86",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-90"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-86",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-91"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-86",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-92"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-86",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-93"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-86",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-94"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-86",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-95"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-86",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-96"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-87",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-88"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-87",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-89"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-87",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-90"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-87",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-91"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-87",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-92"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-87",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-93"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-87",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-94"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-87",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-95"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-87",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-96"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-87",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-97"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-88",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-89"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-88",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-90"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-88",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-91"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-88",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-92"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-88",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-93"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-88",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-94"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-88",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-95"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-88",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-96"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-88",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-97"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-88",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-98"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-89",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-90"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-89",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-91"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-89",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-92"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-89",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-93"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-89",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-94"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-89",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-95"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-89",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-96"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-89",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-97"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-89",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-98"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-89",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-99"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-90",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-91"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-90",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-92"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-90",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-93"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-90",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-94"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-90",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-95"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-90",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-96"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-90",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-97"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-90",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-98"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-90",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-99"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-90",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-0"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-91",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-92"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-91",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-93"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-91",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-94"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-91",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-95"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-91",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-96"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-91",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-97"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-91",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-98"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-91",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-99"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-91",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-0"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-91",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-1"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-92",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-93"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-92",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-94"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-92",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-95"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-92",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-96"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-92",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-97"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-92",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-98"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-92",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-99"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-92",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-0"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-92",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-1"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-92",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-2"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-93",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-94"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-93",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-95"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-93",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-96"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-93",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-97"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-93",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-98"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-93",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-99"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-93",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-0"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-93",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-1"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-93",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-2"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-93",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-3"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-94",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-95"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-94",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-96"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-94",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-97"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-94",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-98"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-94",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-99"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-94",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-0"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-94",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-1"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-94",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-2"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-94",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-3"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-94",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-4"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-95",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-96"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-95",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-97"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-95",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-98"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-95",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-99"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-95",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-0"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-95",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-1"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-95",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-2"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-95",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-3"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-95",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-4"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-95",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-5"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-96",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-97"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-96",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-98"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-96",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-99"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-96",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-0"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-96",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-1"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-96",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-2"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-96",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-3"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-96",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-4"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-96",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-5"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-96",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-6"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-97",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-98"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-97",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-99"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-97",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-0"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-97",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-1"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-97",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-2"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-97",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-3"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-97",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-4"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-97",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-5"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-97",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-6"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-97",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-7"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-98",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-99"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-98",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-0"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-98",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-1"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-98",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-2"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-98",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-3"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-98",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-4"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-98",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-5"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-98",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-6"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-98",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-7"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-98",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-8"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-99",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-0"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-99",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-1"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-99",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-2"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-99",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-3"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-99",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-4"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-99",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-5"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-99",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-6"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-99",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-7"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-99",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-8"
+    },
+    {
+      "sourceId": "RQ2-1K-COMP-99",
+      "relType": "HAS_SKILL",
+      "targetId": "RQ2-1K-MS-A-9"
+    }
+  ]
+}

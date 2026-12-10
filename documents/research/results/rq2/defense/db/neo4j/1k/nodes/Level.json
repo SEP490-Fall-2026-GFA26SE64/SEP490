@@ -1,0 +1,608 @@
+{
+  "engine": "Neo4j",
+  "scale": "1k",
+  "layer": "Level",
+  "count": 100,
+  "nodes": [
+    {
+      "id": "RQ2-1K-LV-0",
+      "name": "Senior Level 0",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-1",
+      "name": "Senior Level 1",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-2",
+      "name": "Senior Level 2",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-3",
+      "name": "Senior Level 3",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-4",
+      "name": "Senior Level 4",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-5",
+      "name": "Senior Level 5",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-6",
+      "name": "Senior Level 6",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-7",
+      "name": "Senior Level 7",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-8",
+      "name": "Senior Level 8",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-9",
+      "name": "Senior Level 9",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-10",
+      "name": "Senior Level 10",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-11",
+      "name": "Senior Level 11",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-12",
+      "name": "Senior Level 12",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-13",
+      "name": "Senior Level 13",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-14",
+      "name": "Senior Level 14",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-15",
+      "name": "Senior Level 15",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-16",
+      "name": "Senior Level 16",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-17",
+      "name": "Senior Level 17",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-18",
+      "name": "Senior Level 18",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-19",
+      "name": "Senior Level 19",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-20",
+      "name": "Senior Level 20",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-21",
+      "name": "Senior Level 21",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-22",
+      "name": "Senior Level 22",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-23",
+      "name": "Senior Level 23",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-24",
+      "name": "Senior Level 24",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-25",
+      "name": "Senior Level 25",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-26",
+      "name": "Senior Level 26",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-27",
+      "name": "Senior Level 27",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-28",
+      "name": "Senior Level 28",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-29",
+      "name": "Senior Level 29",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-30",
+      "name": "Senior Level 30",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-31",
+      "name": "Senior Level 31",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-32",
+      "name": "Senior Level 32",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-33",
+      "name": "Senior Level 33",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-34",
+      "name": "Senior Level 34",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-35",
+      "name": "Senior Level 35",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-36",
+      "name": "Senior Level 36",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-37",
+      "name": "Senior Level 37",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-38",
+      "name": "Senior Level 38",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-39",
+      "name": "Senior Level 39",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-40",
+      "name": "Senior Level 40",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-41",
+      "name": "Senior Level 41",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-42",
+      "name": "Senior Level 42",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-43",
+      "name": "Senior Level 43",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-44",
+      "name": "Senior Level 44",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-45",
+      "name": "Senior Level 45",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-46",
+      "name": "Senior Level 46",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-47",
+      "name": "Senior Level 47",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-48",
+      "name": "Senior Level 48",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-49",
+      "name": "Senior Level 49",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-50",
+      "name": "Senior Level 50",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-51",
+      "name": "Senior Level 51",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-52",
+      "name": "Senior Level 52",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-53",
+      "name": "Senior Level 53",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-54",
+      "name": "Senior Level 54",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-55",
+      "name": "Senior Level 55",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-56",
+      "name": "Senior Level 56",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-57",
+      "name": "Senior Level 57",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-58",
+      "name": "Senior Level 58",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-59",
+      "name": "Senior Level 59",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-60",
+      "name": "Senior Level 60",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-61",
+      "name": "Senior Level 61",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-62",
+      "name": "Senior Level 62",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-63",
+      "name": "Senior Level 63",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-64",
+      "name": "Senior Level 64",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-65",
+      "name": "Senior Level 65",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-66",
+      "name": "Senior Level 66",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-67",
+      "name": "Senior Level 67",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-68",
+      "name": "Senior Level 68",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-69",
+      "name": "Senior Level 69",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-70",
+      "name": "Senior Level 70",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-71",
+      "name": "Senior Level 71",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-72",
+      "name": "Senior Level 72",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-73",
+      "name": "Senior Level 73",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-74",
+      "name": "Senior Level 74",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-75",
+      "name": "Senior Level 75",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-76",
+      "name": "Senior Level 76",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-77",
+      "name": "Senior Level 77",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-78",
+      "name": "Senior Level 78",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-79",
+      "name": "Senior Level 79",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-80",
+      "name": "Senior Level 80",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-81",
+      "name": "Senior Level 81",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-82",
+      "name": "Senior Level 82",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-83",
+      "name": "Senior Level 83",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-84",
+      "name": "Senior Level 84",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-85",
+      "name": "Senior Level 85",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-86",
+      "name": "Senior Level 86",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-87",
+      "name": "Senior Level 87",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-88",
+      "name": "Senior Level 88",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-89",
+      "name": "Senior Level 89",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-90",
+      "name": "Senior Level 90",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-91",
+      "name": "Senior Level 91",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-92",
+      "name": "Senior Level 92",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-93",
+      "name": "Senior Level 93",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-94",
+      "name": "Senior Level 94",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-95",
+      "name": "Senior Level 95",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-96",
+      "name": "Senior Level 96",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-97",
+      "name": "Senior Level 97",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-98",
+      "name": "Senior Level 98",
+      "rank": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-LV-99",
+      "name": "Senior Level 99",
+      "rank": 1,
+      "status": "ACTIVE"
+    }
+  ]
+}

@@ -71,7 +71,7 @@ getActiveCompany,
 resolveWorkspaceOrgId,
 updateActiveCompany,
 } from '../../../shared/stores/companyStore'
-import { getMembers,type Member } from '../../subscription/subscriptionApi'
+import { getMembers, getMyAssignment, type Member } from '../../subscription/subscriptionApi'
 import {
 type CompetencyModel,
 type MicroSkillModel,
@@ -310,11 +310,62 @@ function OwnedCompetencyOntologyPage() {
     return null
   }, [session])
 
+  const matchedExpertJobPosition = React.useMemo(() => {
+    const refId = currentMember?.jobPositionReferenceId || localAssignment?.jobPositionReferenceId || ''
+    const cleanTitle = cleanJobPositionTitle(currentMember?.jobPositionName || localAssignment?.jobPositionName || '')
+    return (
+      jobPositions.find(
+        (jp) =>
+          (refId && (jp.id === refId || jp.code === refId)) ||
+          (cleanTitle && jp.name.toLowerCase() === cleanTitle.toLowerCase())
+      ) || null
+    )
+  }, [currentMember, localAssignment, jobPositions])
+
+  const expertScopedCatalogFallback = React.useMemo(() => {
+    if (!isExpert) return null
+    const assignedRoles = targetRoles.filter(
+      (r) => accountId && r.assignedExpertId && r.assignedExpertId.toLowerCase() === accountId.toLowerCase()
+    )
+    for (const r of assignedRoles) {
+      const compIds = new Set<string>([
+        ...(r.competencyIds || []),
+        ...Object.values(r.levelCompetencies || {}).flat(),
+      ])
+      const match = competencies.find(
+        (c) =>
+          (compIds.has(c.id) || (c.code && compIds.has(c.code))) &&
+          (c.departmentId || c.departmentName || c.jobPositionCode || c.jobPositionTitle)
+      )
+      if (match) return match
+    }
+    return null
+  }, [isExpert, targetRoles, accountId, competencies])
+
   const rawExpertJpTitle = currentMember?.jobPositionName || localAssignment?.jobPositionName || ''
-  const effectiveExpertDeptId = currentMember?.departmentId || localAssignment?.departmentId || ''
-  const effectiveExpertDeptName = currentMember?.departmentName || localAssignment?.departmentName || ''
-  const effectiveExpertJobPosTitle = cleanJobPositionTitle(rawExpertJpTitle)
-  const effectiveExpertJobPosCode = currentMember?.jobPositionReferenceId || localAssignment?.jobPositionReferenceId || extractJobPositionCode(rawExpertJpTitle) || ''
+  const effectiveExpertDeptId =
+    currentMember?.departmentId ||
+    localAssignment?.departmentId ||
+    expertScopedCatalogFallback?.departmentId ||
+    ''
+  const effectiveExpertDeptName =
+    currentMember?.departmentName ||
+    localAssignment?.departmentName ||
+    departments.find((d) => d.id === effectiveExpertDeptId)?.name ||
+    expertScopedCatalogFallback?.departmentName ||
+    ''
+  const effectiveExpertJobPosTitle =
+    matchedExpertJobPosition?.name ||
+    cleanJobPositionTitle(rawExpertJpTitle) ||
+    expertScopedCatalogFallback?.jobPositionTitle ||
+    ''
+  const effectiveExpertJobPosCode =
+    matchedExpertJobPosition?.code ||
+    extractJobPositionCode(rawExpertJpTitle) ||
+    currentMember?.jobPositionReferenceId ||
+    localAssignment?.jobPositionReferenceId ||
+    expertScopedCatalogFallback?.jobPositionCode ||
+    ''
 
   
 
@@ -394,7 +445,7 @@ function OwnedCompetencyOntologyPage() {
   const memberSkillComboboxOptions: ComboboxOption[] = React.useMemo(() => {
     const configuredIds = new Set(competencyForm.skillIds)
     return microSkills
-      .filter((s) => !configuredIds.has(s.id) && !configuredIds.has(s.code))
+      .filter((s) => (s.status || '').toUpperCase() !== 'DRAFT' && !configuredIds.has(s.id) && !configuredIds.has(s.code))
       .map((skill) => ({
         value: skill.id,
         label: `${skill.code} — ${skill.name}`,
@@ -403,11 +454,13 @@ function OwnedCompetencyOntologyPage() {
   }, [microSkills, competencyForm.skillIds])
 
   const prereqSkillComboboxOptions: ComboboxOption[] = React.useMemo(() => {
-    return microSkills.map((skill) => ({
-      value: skill.id,
-      label: `${skill.code} — ${skill.name}`,
-      description: skill.description || undefined,
-    }))
+    return microSkills
+      .filter((s) => (s.status || '').toUpperCase() !== 'DRAFT')
+      .map((skill) => ({
+        value: skill.id,
+        label: `${skill.code} — ${skill.name}`,
+        description: skill.description || undefined,
+      }))
   }, [microSkills])
 
   // Helper to reliably compute the unique canonical member skill count for a competency
@@ -432,7 +485,7 @@ function OwnedCompetencyOntologyPage() {
       setCatalogLoadFailed(false)
 
       try {
-        const [liveSkills, liveComps, livePrereqs, liveRolesRes, liveDepts, liveJobPositions, liveMembers] = await Promise.all([
+        const [liveSkills, liveComps, livePrereqs, liveRolesRes, liveDepts, liveJobPositions, myAssignment, liveMembers] = await Promise.all([
           fetchMicroSkills(orgId),
           fetchCompetencies(orgId),
           fetchPrerequisites(orgId).catch(() => []),
@@ -444,12 +497,15 @@ function OwnedCompetencyOntologyPage() {
           }).catch(() => null),
           fetchDepartments(orgId).catch(() => []),
           fetchJobPositions(orgId).catch(() => []),
+          getMyAssignment(orgId),
           getMembers(orgId).catch(() => []),
         ])
         setLiveSkillDefinitions(Object.fromEntries(liveSkills.map(skill => [skill.id, skill])))
         if (Array.isArray(liveDepts)) setDepartments(liveDepts)
         if (Array.isArray(liveJobPositions)) setJobPositions(liveJobPositions)
-        if (Array.isArray(liveMembers)) {
+        if (myAssignment) {
+          setCurrentMember(myAssignment)
+        } else if (Array.isArray(liveMembers)) {
           const me = liveMembers.find(
             (m) =>
               (accountId && m.accountId === accountId) ||
@@ -472,12 +528,13 @@ function OwnedCompetencyOntologyPage() {
               jobPositionCode?: string
               jobPositionTitle?: string
             }
+            const isUnfilledDraft = (s.description || '').trim() === '--'
             return {
               id: s.id,
               code: s.code,
               name: s.name,
-              description: s.description || '',
-              status: (s.status as MicroSkillModel['status']) || 'ACTIVE',
+              description: isUnfilledDraft ? '' : (s.description || ''),
+              status: isUnfilledDraft ? 'DRAFT' : ((s.status as MicroSkillModel['status']) || 'ACTIVE'),
               departmentId: skillMeta.departmentId || undefined,
               departmentName: skillMeta.departmentName || undefined,
               jobPositionCode: skillMeta.jobPositionCode || undefined,
@@ -500,12 +557,13 @@ function OwnedCompetencyOntologyPage() {
               )
             )
 
+            const isUnfilledDraft = (c.description || '').trim() === '--'
             return {
               id: c.id,
               code: c.code || c.id,
               name: c.name,
-              description: c.description || '',
-              status: (c.status as CompetencyModel['status']) || 'ACTIVE',
+              description: isUnfilledDraft ? '' : (c.description || ''),
+              status: isUnfilledDraft ? 'DRAFT' : ((c.status as CompetencyModel['status']) || 'ACTIVE'),
               skillIds: canonicalSkillIds,
               levelCodes: c.levelCodes || [],
               departmentId: c.departmentId || undefined,
@@ -752,7 +810,7 @@ function OwnedCompetencyOntologyPage() {
 
   const parentCompetencyComboboxOptions: ComboboxOption[] = React.useMemo(() => {
     return competencies
-      .filter((c) => !skillForm.competencyIds.includes(c.id) && !skillForm.competencyIds.includes(c.code))
+      .filter((c) => (c.status || '').toUpperCase() !== 'DRAFT' && !skillForm.competencyIds.includes(c.id) && !skillForm.competencyIds.includes(c.code))
       .map((c) => ({
         value: c.id,
         label: `${c.code} — ${c.name}`,
@@ -828,13 +886,16 @@ function OwnedCompetencyOntologyPage() {
     setIsSkillModalOpen(true)
   }
 
-  const handleSaveSkill = async () => {
+  const handleSaveSkill = async (targetStatus: 'ACTIVE' | 'DRAFT' = 'ACTIVE') => {
+    const isDraftSave = targetStatus === 'DRAFT'
     const trimmedSkillName = skillForm.name.trim()
     const trimmedSkillDesc = skillForm.description.trim()
-    if (!trimmedSkillName || !trimmedSkillDesc) {
+    if (!trimmedSkillName || (!isDraftSave && !trimmedSkillDesc)) {
       toast({
         title: 'Validation Error',
-        description: 'Name and Definition are strictly required.',
+        description: isDraftSave
+          ? 'Micro-skill name is required.'
+          : 'Name and Definition are strictly required.',
         variant: 'destructive',
       })
       return
@@ -847,7 +908,15 @@ function OwnedCompetencyOntologyPage() {
       })
       return
     }
-    if (trimmedSkillDesc.length < 2 || trimmedSkillDesc.length > 128) {
+    if (trimmedSkillDesc && (trimmedSkillDesc.length < 2 || trimmedSkillDesc.length > 128)) {
+      toast({
+        title: 'Validation Error',
+        description: 'Micro-skill description must be between 2 and 128 characters.',
+        variant: 'destructive',
+      })
+      return
+    }
+    if (!isDraftSave && trimmedSkillDesc.length < 2) {
       toast({
         title: 'Validation Error',
         description: 'Micro-skill description must be between 2 and 128 characters.',
@@ -857,6 +926,7 @@ function OwnedCompetencyOntologyPage() {
     }
 
     const orgId = effectiveOrgId
+    const effectiveDesc = trimmedSkillDesc || '--'
 
     const normalizedCode = skillForm.code.trim().toUpperCase()
     if (!normalizedCode) {
@@ -872,14 +942,16 @@ function OwnedCompetencyOntologyPage() {
       return
     }
 
-    const provisionCheck = validateSkillProvision(knowledgeForm)
-    if (!provisionCheck.valid) {
-      toast({
-        title: 'Knowledge Verification Required',
-        description: `Select Module and assessment or Certificate for: ${provisionCheck.missingLevels.join(', ')}.`,
-        variant: 'destructive',
-      })
-      return
+    if (!isDraftSave) {
+      const provisionCheck = validateSkillProvision(knowledgeForm)
+      if (!provisionCheck.valid) {
+        toast({
+          title: 'Knowledge Verification Required',
+          description: `Select Module and assessment or Certificate for: ${provisionCheck.missingLevels.join(', ')}.`,
+          variant: 'destructive',
+        })
+        return
+      }
     }
 
     if (selectedSkill) {
@@ -891,8 +963,9 @@ function OwnedCompetencyOntologyPage() {
       try {
         const updated = await updateMicroSkill(orgId, selectedSkill.id, {
           code: normalizedCode,
-          name: skillForm.name.trim(),
-          description: skillForm.description.trim(),
+          name: trimmedSkillName,
+          description: effectiveDesc,
+          status: targetStatus,
           expectedVersion: liveSkillDefinitions[selectedSkill.id]?.version ?? null,
           departmentId: effectiveExpertDeptId || undefined,
           departmentName: effectiveExpertDeptName || undefined,
@@ -963,16 +1036,26 @@ function OwnedCompetencyOntologyPage() {
       }
 
       try {
-        const created = await createMicroSkill(orgId, {
+        let created = await createMicroSkill(orgId, {
           code: normalizedCode,
-          name: skillForm.name.trim(),
-          description: skillForm.description.trim(),
+          name: trimmedSkillName,
+          description: effectiveDesc,
           departmentId: effectiveExpertDeptId || undefined,
           departmentName: effectiveExpertDeptName || undefined,
           jobPositionCode: effectiveExpertJobPosCode || undefined,
           jobPositionTitle: effectiveExpertJobPosTitle || undefined,
           ...provisionPayload(knowledgeForm),
         })
+        if (isDraftSave) {
+          created = await updateMicroSkill(orgId, created.id, {
+            code: created.code || normalizedCode,
+            name: trimmedSkillName,
+            description: effectiveDesc,
+            status: 'DRAFT',
+            expectedVersion: created.version ?? null,
+            ...provisionPayload(knowledgeForm),
+          })
+        }
 
         // Map all selected parent competencies to the newly created skill
         const updatedCompetencies = [...competencies]
@@ -1365,7 +1448,8 @@ function OwnedCompetencyOntologyPage() {
     setIsCompetencyModalOpen(true)
   }
 
-  const handleSaveCompetency = async () => {
+  const handleSaveCompetency = async (targetStatus: 'ACTIVE' | 'DRAFT' = 'ACTIVE') => {
+    const isDraftSave = targetStatus === 'DRAFT'
     const normalizedCode = competencyForm.code.trim().toUpperCase()
     if (!normalizedCode) {
       toast({
@@ -1395,7 +1479,7 @@ function OwnedCompetencyOntologyPage() {
       })
       return
     }
-    if (trimmedCompDesc.length < 2 || trimmedCompDesc.length > 128) {
+    if (trimmedCompDesc && (trimmedCompDesc.length < 2 || trimmedCompDesc.length > 128)) {
       toast({
         title: 'Validation Error',
         description: 'Competency description must be between 2 and 128 characters.',
@@ -1403,6 +1487,15 @@ function OwnedCompetencyOntologyPage() {
       })
       return
     }
+    if (!isDraftSave && trimmedCompDesc.length < 2) {
+      toast({
+        title: 'Validation Error',
+        description: 'Competency description must be between 2 and 128 characters.',
+        variant: 'destructive',
+      })
+      return
+    }
+    const effectiveDesc = trimmedCompDesc || '--'
 
     const isDuplicate = competencies.some(
       (c) =>
@@ -1432,9 +1525,9 @@ function OwnedCompetencyOntologyPage() {
         )
         const updated = await updateCompetency(orgId, selectedCompetency.id, {
           code: competencyForm.code.trim().toUpperCase() || selectedCompetency.code,
-          name: competencyForm.name.trim(),
-          description: competencyForm.description.trim(),
-          status: competencyForm.status,
+          name: trimmedCompName,
+          description: effectiveDesc,
+          status: targetStatus,
           skillIds: canonicalSkillIds,
           departmentId: selectedCompetency.departmentId || effectiveExpertDeptId || undefined,
           departmentName: selectedCompetency.departmentName || effectiveExpertDeptName || undefined,
@@ -1481,9 +1574,9 @@ function OwnedCompetencyOntologyPage() {
         )
         const created = await createCompetency(orgId, {
           code: competencyForm.code.trim().toUpperCase(),
-          name: competencyForm.name.trim(),
-          description: competencyForm.description.trim(),
-          status: competencyForm.status,
+          name: trimmedCompName,
+          description: effectiveDesc,
+          status: targetStatus,
           skillIds: canonicalSkillIds,
           departmentId: effectiveExpertDeptId || undefined,
           departmentName: effectiveExpertDeptName || undefined,
@@ -1697,6 +1790,7 @@ function OwnedCompetencyOntologyPage() {
         </div>
 
         {/* Tabbed Console - Natural flex-wrap width prevents overlap */}
+        <div className="rounded-2xl border border-border/90 bg-card p-4 shadow-xs">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
           <TabsList className="inline-flex flex-wrap h-auto p-1 bg-muted/80 rounded-lg gap-1 border border-border">
             <TabsTrigger value="graph" className="px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap">
@@ -2156,11 +2250,21 @@ function OwnedCompetencyOntologyPage() {
               competencies={competencies}
               prerequisites={prerequisites.filter(edge => edge.status === 'ACTIVE')}
               targetRoles={targetRoles}
+              skillDefinitions={liveSkillDefinitions}
+              onSkillDefinitionUpdated={(skill) => setLiveSkillDefinitions((prev) => ({ ...prev, [skill.id]: skill }))}
               onUpdateTargetRole={handleUpdateTargetRole}
               organizationId={effectiveOrgId}
+              defaultDepartmentId={effectiveExpertDeptId}
+              defaultDepartmentName={effectiveExpertDeptName}
+              defaultJobPositionCode={effectiveExpertJobPosCode}
+              defaultJobPositionTitle={effectiveExpertJobPosTitle}
+              isCompetencyCrossDept={isCompetencyCrossDept}
+              isSkillCrossDept={isSkillCrossDept}
               activeTab={activeTab}
               onRefreshData={handleSync}
               isLoading={isLoading}
+              onViewCompetencyDetails={(comp) => setViewingCompetencyDetails(comp)}
+              onViewSkillDetails={(skill) => setViewingSkillDetails(skill)}
             />
           </TabsContent>
 
@@ -2395,6 +2499,7 @@ function OwnedCompetencyOntologyPage() {
             </Card>
           </TabsContent>
         </Tabs>
+        </div>
       </div>
 
 
@@ -2619,6 +2724,19 @@ function OwnedCompetencyOntologyPage() {
               Cancel
             </Button>
             <Button
+              variant="outline"
+              size="sm"
+              disabled={
+                !skillForm.code.trim() ||
+                skillForm.name.trim().length < 2 ||
+                skillForm.name.trim().length > 128
+              }
+              onClick={() => void handleSaveSkill('DRAFT')}
+              className="font-semibold"
+            >
+              Save as Draft
+            </Button>
+            <Button
               variant="primary"
               size="sm"
               disabled={
@@ -2628,7 +2746,7 @@ function OwnedCompetencyOntologyPage() {
                 skillForm.description.trim().length < 2 ||
                 skillForm.description.trim().length > 128
               }
-              onClick={handleSaveSkill}
+              onClick={() => void handleSaveSkill('ACTIVE')}
               className="gap-1.5 font-semibold shadow-2xs"
             >
               <Check size={14} />
@@ -2644,7 +2762,7 @@ function OwnedCompetencyOntologyPage() {
           setIsPrereqModalOpen(open)
           if (!open) setEditingPrerequisite(null)
         }}
-        className="max-w-2xl w-full p-6 sm:p-8 max-h-[92vh] flex flex-col justify-between overflow-y-auto overflow-x-visible"
+        className="max-w-4xl w-full p-6 sm:p-8 max-h-[92vh] flex flex-col justify-between overflow-y-auto overflow-x-visible"
       >
         {(() => {
           const selectedSourceSkill = microSkills.find((s) => s.id === prereqForm.sourceSkillId)
@@ -2807,7 +2925,7 @@ function OwnedCompetencyOntologyPage() {
       <Dialog
         open={Boolean(viewingSkillDetails)}
         onOpenChange={(open) => !open && setViewingSkillDetails(null)}
-        className="max-w-3xl w-full h-[88vh] max-h-[88vh] flex flex-col p-6 overflow-hidden"
+        className="max-w-5xl w-full h-[90vh] max-h-[90vh] flex flex-col p-6 overflow-hidden"
       >
         {viewingSkillDetails && (() => {
           const parentComps = competencies.filter(
@@ -3190,7 +3308,7 @@ function OwnedCompetencyOntologyPage() {
       <Dialog
         open={Boolean(viewingEdgeDetails)}
         onOpenChange={(open) => !open && setViewingEdgeDetails(null)}
-        className="max-w-3xl w-full h-[88vh] max-h-[88vh] flex flex-col p-6 overflow-hidden"
+        className="max-w-5xl w-full h-[90vh] max-h-[90vh] flex flex-col p-6 overflow-hidden"
       >
         {viewingEdgeDetails && (() => {
           const source = microSkills.find(
@@ -3421,7 +3539,7 @@ function OwnedCompetencyOntologyPage() {
       <Dialog
         open={isCompetencyModalOpen}
         onOpenChange={setIsCompetencyModalOpen}
-        className="max-w-3xl w-full p-6 sm:p-8 min-h-[680px] sm:min-h-[740px] max-h-[92vh] flex flex-col justify-between overflow-y-auto overflow-x-visible"
+        className="max-w-5xl w-full p-6 sm:p-8 min-h-[700px] sm:min-h-[760px] max-h-[92vh] flex flex-col justify-between overflow-y-auto overflow-x-visible"
       >
         <div className="space-y-6 flex-1 flex flex-col justify-between">
           <DialogHeader>
@@ -3705,6 +3823,19 @@ function OwnedCompetencyOntologyPage() {
               Cancel
             </Button>
             <Button
+              variant="outline"
+              size="sm"
+              disabled={
+                !competencyForm.code.trim() ||
+                competencyForm.name.trim().length < 2 ||
+                competencyForm.name.trim().length > 128
+              }
+              onClick={() => void handleSaveCompetency('DRAFT')}
+              className="font-semibold"
+            >
+              Save as Draft
+            </Button>
+            <Button
               variant="primary"
               size="sm"
               disabled={
@@ -3714,7 +3845,7 @@ function OwnedCompetencyOntologyPage() {
                 competencyForm.description.trim().length < 2 ||
                 competencyForm.description.trim().length > 128
               }
-              onClick={handleSaveCompetency}
+              onClick={() => void handleSaveCompetency('ACTIVE')}
               className="gap-1.5 font-semibold shadow-2xs"
             >
               <Check size={14} />
@@ -3728,7 +3859,7 @@ function OwnedCompetencyOntologyPage() {
       <Dialog
         open={Boolean(viewingCompetencyDetails)}
         onOpenChange={(open) => !open && setViewingCompetencyDetails(null)}
-        className="max-w-3xl w-full h-[88vh] max-h-[88vh] flex flex-col p-6 overflow-hidden"
+        className="max-w-5xl w-full h-[90vh] max-h-[90vh] flex flex-col p-6 overflow-hidden"
       >
         {viewingCompetencyDetails && (() => {
           const uniqueMemberSkills = Array.from(new Set((viewingCompetencyDetails.skillIds || []).map((sId) => {

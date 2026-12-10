@@ -1,0 +1,3013 @@
+{
+  "scale": "1k",
+  "hops": 3,
+  "count": 334,
+  "pairs": [
+    {
+      "startId": "RQ2-1K-JP-85",
+      "startName": "Benchmark Job Position 85",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-85",
+      "targetName": "Benchmark Competency 85",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-93",
+      "startName": "Benchmark Learning Module 93",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-93",
+      "targetName": "Foundation Micro-Skill 93",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-67",
+      "startName": "Benchmark Competency 67",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-67",
+      "targetName": "Foundation Micro-Skill 67",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-62",
+      "startName": "Benchmark Job Position 62",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-62",
+      "targetName": "Benchmark Competency 62",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-45",
+      "startName": "Advanced Micro-Skill 45",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-45",
+      "targetName": "Benchmark Certificate 45",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-89",
+      "startName": "Benchmark Learning Module 89",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-89",
+      "targetName": "Foundation Micro-Skill 89",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-65",
+      "startName": "Benchmark Competency 65",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-65",
+      "targetName": "Foundation Micro-Skill 65",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-33",
+      "startName": "Benchmark Job Position 33",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-33",
+      "targetName": "Benchmark Competency 33",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-65",
+      "startName": "Benchmark Learning Module 65",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-65",
+      "targetName": "Foundation Micro-Skill 65",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-55",
+      "startName": "Benchmark Department 55",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-55",
+      "targetName": "Senior Level 55",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-31",
+      "startName": "Senior Level 31",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-31",
+      "targetName": "Foundation Micro-Skill 31",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-70",
+      "startName": "Benchmark Target Role 70",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-70",
+      "targetName": "Foundation Micro-Skill 70",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-75",
+      "startName": "Senior Level 75",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-75",
+      "targetName": "Foundation Micro-Skill 75",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-98",
+      "startName": "Benchmark Target Role 98",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-98",
+      "targetName": "Foundation Micro-Skill 98",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-47",
+      "startName": "Benchmark Target Role 47",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-47",
+      "targetName": "Foundation Micro-Skill 47",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-30",
+      "startName": "Benchmark Target Role 30",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-30",
+      "targetName": "Foundation Micro-Skill 30",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-62",
+      "startName": "Benchmark Learning Module 62",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-62",
+      "targetName": "Foundation Micro-Skill 62",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-65",
+      "startName": "Benchmark Department 65",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-65",
+      "targetName": "Senior Level 65",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-45",
+      "startName": "Benchmark Job Position 45",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-45",
+      "targetName": "Benchmark Competency 45",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-77",
+      "startName": "Benchmark Target Role 77",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-77",
+      "targetName": "Foundation Micro-Skill 77",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-64",
+      "startName": "Benchmark Department 64",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-64",
+      "targetName": "Senior Level 64",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-38",
+      "startName": "Benchmark Department 38",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-38",
+      "targetName": "Senior Level 38",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-99",
+      "startName": "Benchmark Learning Module 99",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-99",
+      "targetName": "Foundation Micro-Skill 99",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-84",
+      "startName": "Benchmark Competency 84",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-84",
+      "targetName": "Foundation Micro-Skill 84",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-21",
+      "startName": "Advanced Micro-Skill 21",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-21",
+      "targetName": "Benchmark Certificate 21",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-10",
+      "startName": "Senior Level 10",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-10",
+      "targetName": "Foundation Micro-Skill 10",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-43",
+      "startName": "Benchmark Competency 43",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-43",
+      "targetName": "Foundation Micro-Skill 43",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-36",
+      "startName": "Senior Level 36",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-36",
+      "targetName": "Foundation Micro-Skill 36",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-16",
+      "startName": "Senior Level 16",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-16",
+      "targetName": "Foundation Micro-Skill 16",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-88",
+      "startName": "Benchmark Department 88",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-88",
+      "targetName": "Senior Level 88",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-26",
+      "startName": "Senior Level 26",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-26",
+      "targetName": "Foundation Micro-Skill 26",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-90",
+      "startName": "Advanced Micro-Skill 90",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-90",
+      "targetName": "Benchmark Certificate 90",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-6",
+      "startName": "Benchmark Competency 6",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-6",
+      "targetName": "Foundation Micro-Skill 6",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-63",
+      "startName": "Benchmark Job Position 63",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-63",
+      "targetName": "Benchmark Competency 63",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-80",
+      "startName": "Benchmark Learning Module 80",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-80",
+      "targetName": "Foundation Micro-Skill 80",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-39",
+      "startName": "Benchmark Learning Module 39",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-39",
+      "targetName": "Foundation Micro-Skill 39",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-17",
+      "startName": "Senior Level 17",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-17",
+      "targetName": "Foundation Micro-Skill 17",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-0",
+      "startName": "Benchmark Department 0",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-0",
+      "targetName": "Senior Level 0",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-94",
+      "startName": "Benchmark Target Role 94",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-94",
+      "targetName": "Foundation Micro-Skill 94",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-11",
+      "startName": "Benchmark Competency 11",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-11",
+      "targetName": "Foundation Micro-Skill 11",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-25",
+      "startName": "Advanced Micro-Skill 25",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-25",
+      "targetName": "Benchmark Certificate 25",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-68",
+      "startName": "Benchmark Target Role 68",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-68",
+      "targetName": "Foundation Micro-Skill 68",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-87",
+      "startName": "Benchmark Job Position 87",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-87",
+      "targetName": "Benchmark Competency 87",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-54",
+      "startName": "Benchmark Target Role 54",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-54",
+      "targetName": "Foundation Micro-Skill 54",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-44",
+      "startName": "Benchmark Target Role 44",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-44",
+      "targetName": "Foundation Micro-Skill 44",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-64",
+      "startName": "Benchmark Learning Module 64",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-64",
+      "targetName": "Foundation Micro-Skill 64",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-63",
+      "startName": "Benchmark Learning Module 63",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-63",
+      "targetName": "Foundation Micro-Skill 63",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-1",
+      "startName": "Advanced Micro-Skill 1",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-1",
+      "targetName": "Benchmark Certificate 1",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-68",
+      "startName": "Benchmark Learning Module 68",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-68",
+      "targetName": "Foundation Micro-Skill 68",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-79",
+      "startName": "Benchmark Job Position 79",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-79",
+      "targetName": "Benchmark Competency 79",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-97",
+      "startName": "Benchmark Learning Module 97",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-97",
+      "targetName": "Foundation Micro-Skill 97",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-11",
+      "startName": "Benchmark Learning Module 11",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-11",
+      "targetName": "Foundation Micro-Skill 11",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-22",
+      "startName": "Senior Level 22",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-22",
+      "targetName": "Foundation Micro-Skill 22",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-92",
+      "startName": "Advanced Micro-Skill 92",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-92",
+      "targetName": "Benchmark Certificate 92",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-17",
+      "startName": "Benchmark Target Role 17",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-17",
+      "targetName": "Foundation Micro-Skill 17",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-56",
+      "startName": "Advanced Micro-Skill 56",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-56",
+      "targetName": "Benchmark Certificate 56",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-38",
+      "startName": "Benchmark Competency 38",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-38",
+      "targetName": "Foundation Micro-Skill 38",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-17",
+      "startName": "Benchmark Department 17",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-17",
+      "targetName": "Senior Level 17",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-44",
+      "startName": "Benchmark Learning Module 44",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-44",
+      "targetName": "Foundation Micro-Skill 44",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-46",
+      "startName": "Benchmark Department 46",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-46",
+      "targetName": "Senior Level 46",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-87",
+      "startName": "Benchmark Learning Module 87",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-87",
+      "targetName": "Foundation Micro-Skill 87",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-91",
+      "startName": "Advanced Micro-Skill 91",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-91",
+      "targetName": "Benchmark Certificate 91",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-94",
+      "startName": "Benchmark Job Position 94",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-94",
+      "targetName": "Benchmark Competency 94",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-83",
+      "startName": "Benchmark Job Position 83",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-83",
+      "targetName": "Benchmark Competency 83",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-71",
+      "startName": "Benchmark Learning Module 71",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-71",
+      "targetName": "Foundation Micro-Skill 71",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-49",
+      "startName": "Benchmark Competency 49",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-49",
+      "targetName": "Foundation Micro-Skill 49",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-72",
+      "startName": "Benchmark Target Role 72",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-72",
+      "targetName": "Foundation Micro-Skill 72",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-32",
+      "startName": "Senior Level 32",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-32",
+      "targetName": "Foundation Micro-Skill 32",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-12",
+      "startName": "Senior Level 12",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-12",
+      "targetName": "Foundation Micro-Skill 12",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-86",
+      "startName": "Benchmark Target Role 86",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-86",
+      "targetName": "Foundation Micro-Skill 86",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-42",
+      "startName": "Benchmark Competency 42",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-42",
+      "targetName": "Foundation Micro-Skill 42",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-5",
+      "startName": "Benchmark Competency 5",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-5",
+      "targetName": "Foundation Micro-Skill 5",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-44",
+      "startName": "Benchmark Competency 44",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-44",
+      "targetName": "Foundation Micro-Skill 44",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-46",
+      "startName": "Benchmark Target Role 46",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-46",
+      "targetName": "Foundation Micro-Skill 46",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-64",
+      "startName": "Advanced Micro-Skill 64",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-64",
+      "targetName": "Benchmark Certificate 64",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-61",
+      "startName": "Benchmark Competency 61",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-61",
+      "targetName": "Foundation Micro-Skill 61",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-98",
+      "startName": "Advanced Micro-Skill 98",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-98",
+      "targetName": "Benchmark Certificate 98",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-42",
+      "startName": "Benchmark Learning Module 42",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-42",
+      "targetName": "Foundation Micro-Skill 42",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-65",
+      "startName": "Benchmark Target Role 65",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-65",
+      "targetName": "Foundation Micro-Skill 65",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-29",
+      "startName": "Benchmark Target Role 29",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-29",
+      "targetName": "Foundation Micro-Skill 29",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-9",
+      "startName": "Advanced Micro-Skill 9",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-9",
+      "targetName": "Benchmark Certificate 9",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-79",
+      "startName": "Benchmark Learning Module 79",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-79",
+      "targetName": "Foundation Micro-Skill 79",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-12",
+      "startName": "Benchmark Job Position 12",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-12",
+      "targetName": "Benchmark Competency 12",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-11",
+      "startName": "Benchmark Job Position 11",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-11",
+      "targetName": "Benchmark Competency 11",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-88",
+      "startName": "Benchmark Competency 88",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-88",
+      "targetName": "Foundation Micro-Skill 88",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-9",
+      "startName": "Benchmark Department 9",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-9",
+      "targetName": "Senior Level 9",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-50",
+      "startName": "Benchmark Department 50",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-50",
+      "targetName": "Senior Level 50",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-98",
+      "startName": "Benchmark Learning Module 98",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-98",
+      "targetName": "Foundation Micro-Skill 98",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-45",
+      "startName": "Senior Level 45",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-45",
+      "targetName": "Foundation Micro-Skill 45",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-69",
+      "startName": "Benchmark Target Role 69",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-69",
+      "targetName": "Foundation Micro-Skill 69",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-31",
+      "startName": "Advanced Micro-Skill 31",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-31",
+      "targetName": "Benchmark Certificate 31",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-27",
+      "startName": "Benchmark Learning Module 27",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-27",
+      "targetName": "Foundation Micro-Skill 27",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-47",
+      "startName": "Senior Level 47",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-47",
+      "targetName": "Foundation Micro-Skill 47",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-66",
+      "startName": "Senior Level 66",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-66",
+      "targetName": "Foundation Micro-Skill 66",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-87",
+      "startName": "Benchmark Department 87",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-87",
+      "targetName": "Senior Level 87",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-10",
+      "startName": "Benchmark Department 10",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-10",
+      "targetName": "Senior Level 10",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-56",
+      "startName": "Benchmark Learning Module 56",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-56",
+      "targetName": "Foundation Micro-Skill 56",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-74",
+      "startName": "Benchmark Target Role 74",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-74",
+      "targetName": "Foundation Micro-Skill 74",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-34",
+      "startName": "Benchmark Competency 34",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-34",
+      "targetName": "Foundation Micro-Skill 34",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-52",
+      "startName": "Advanced Micro-Skill 52",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-52",
+      "targetName": "Benchmark Certificate 52",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-2",
+      "startName": "Benchmark Competency 2",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-2",
+      "targetName": "Foundation Micro-Skill 2",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-48",
+      "startName": "Advanced Micro-Skill 48",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-48",
+      "targetName": "Benchmark Certificate 48",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-95",
+      "startName": "Benchmark Competency 95",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-95",
+      "targetName": "Foundation Micro-Skill 95",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-58",
+      "startName": "Benchmark Competency 58",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-58",
+      "targetName": "Foundation Micro-Skill 58",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-73",
+      "startName": "Benchmark Department 73",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-73",
+      "targetName": "Senior Level 73",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-95",
+      "startName": "Advanced Micro-Skill 95",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-95",
+      "targetName": "Benchmark Certificate 95",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-18",
+      "startName": "Senior Level 18",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-18",
+      "targetName": "Foundation Micro-Skill 18",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-51",
+      "startName": "Benchmark Learning Module 51",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-51",
+      "targetName": "Foundation Micro-Skill 51",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-95",
+      "startName": "Senior Level 95",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-95",
+      "targetName": "Foundation Micro-Skill 95",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-78",
+      "startName": "Benchmark Target Role 78",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-78",
+      "targetName": "Foundation Micro-Skill 78",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-50",
+      "startName": "Senior Level 50",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-50",
+      "targetName": "Foundation Micro-Skill 50",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-15",
+      "startName": "Benchmark Competency 15",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-15",
+      "targetName": "Foundation Micro-Skill 15",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-13",
+      "startName": "Benchmark Job Position 13",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-13",
+      "targetName": "Benchmark Competency 13",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-50",
+      "startName": "Benchmark Job Position 50",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-50",
+      "targetName": "Benchmark Competency 50",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-78",
+      "startName": "Benchmark Learning Module 78",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-78",
+      "targetName": "Foundation Micro-Skill 78",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-48",
+      "startName": "Senior Level 48",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-48",
+      "targetName": "Foundation Micro-Skill 48",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-41",
+      "startName": "Benchmark Job Position 41",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-41",
+      "targetName": "Benchmark Competency 41",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-20",
+      "startName": "Benchmark Learning Module 20",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-20",
+      "targetName": "Foundation Micro-Skill 20",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-18",
+      "startName": "Benchmark Learning Module 18",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-18",
+      "targetName": "Foundation Micro-Skill 18",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-35",
+      "startName": "Benchmark Job Position 35",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-35",
+      "targetName": "Benchmark Competency 35",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-9",
+      "startName": "Senior Level 9",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-9",
+      "targetName": "Foundation Micro-Skill 9",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-46",
+      "startName": "Senior Level 46",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-46",
+      "targetName": "Foundation Micro-Skill 46",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-85",
+      "startName": "Benchmark Competency 85",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-85",
+      "targetName": "Foundation Micro-Skill 85",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-0",
+      "startName": "Benchmark Job Position 0",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-0",
+      "targetName": "Benchmark Competency 0",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-75",
+      "startName": "Advanced Micro-Skill 75",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-75",
+      "targetName": "Benchmark Certificate 75",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-14",
+      "startName": "Advanced Micro-Skill 14",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-14",
+      "targetName": "Benchmark Certificate 14",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-3",
+      "startName": "Benchmark Target Role 3",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-3",
+      "targetName": "Foundation Micro-Skill 3",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-79",
+      "startName": "Benchmark Competency 79",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-79",
+      "targetName": "Foundation Micro-Skill 79",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-87",
+      "startName": "Advanced Micro-Skill 87",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-87",
+      "targetName": "Benchmark Certificate 87",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-33",
+      "startName": "Benchmark Department 33",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-33",
+      "targetName": "Senior Level 33",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-13",
+      "startName": "Benchmark Department 13",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-13",
+      "targetName": "Senior Level 13",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-19",
+      "startName": "Benchmark Competency 19",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-19",
+      "targetName": "Foundation Micro-Skill 19",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-71",
+      "startName": "Benchmark Competency 71",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-71",
+      "targetName": "Foundation Micro-Skill 71",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-74",
+      "startName": "Benchmark Job Position 74",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-74",
+      "targetName": "Benchmark Competency 74",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-36",
+      "startName": "Benchmark Job Position 36",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-36",
+      "targetName": "Benchmark Competency 36",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-24",
+      "startName": "Advanced Micro-Skill 24",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-24",
+      "targetName": "Benchmark Certificate 24",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-96",
+      "startName": "Senior Level 96",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-96",
+      "targetName": "Foundation Micro-Skill 96",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-29",
+      "startName": "Benchmark Competency 29",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-29",
+      "targetName": "Foundation Micro-Skill 29",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-25",
+      "startName": "Benchmark Learning Module 25",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-25",
+      "targetName": "Foundation Micro-Skill 25",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-92",
+      "startName": "Benchmark Target Role 92",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-92",
+      "targetName": "Foundation Micro-Skill 92",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-96",
+      "startName": "Advanced Micro-Skill 96",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-96",
+      "targetName": "Benchmark Certificate 96",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-60",
+      "startName": "Advanced Micro-Skill 60",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-60",
+      "targetName": "Benchmark Certificate 60",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-36",
+      "startName": "Advanced Micro-Skill 36",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-36",
+      "targetName": "Benchmark Certificate 36",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-10",
+      "startName": "Benchmark Competency 10",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-10",
+      "targetName": "Foundation Micro-Skill 10",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-83",
+      "startName": "Senior Level 83",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-83",
+      "targetName": "Foundation Micro-Skill 83",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-77",
+      "startName": "Benchmark Job Position 77",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-77",
+      "targetName": "Benchmark Competency 77",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-58",
+      "startName": "Benchmark Target Role 58",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-58",
+      "targetName": "Foundation Micro-Skill 58",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-0",
+      "startName": "Senior Level 0",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-0",
+      "targetName": "Foundation Micro-Skill 0",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-46",
+      "startName": "Advanced Micro-Skill 46",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-46",
+      "targetName": "Benchmark Certificate 46",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-31",
+      "startName": "Benchmark Target Role 31",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-31",
+      "targetName": "Foundation Micro-Skill 31",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-71",
+      "startName": "Benchmark Target Role 71",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-71",
+      "targetName": "Foundation Micro-Skill 71",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-8",
+      "startName": "Senior Level 8",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-8",
+      "targetName": "Foundation Micro-Skill 8",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-92",
+      "startName": "Benchmark Learning Module 92",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-92",
+      "targetName": "Foundation Micro-Skill 92",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-20",
+      "startName": "Benchmark Competency 20",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-20",
+      "targetName": "Foundation Micro-Skill 20",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-24",
+      "startName": "Benchmark Competency 24",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-24",
+      "targetName": "Foundation Micro-Skill 24",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-57",
+      "startName": "Benchmark Competency 57",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-57",
+      "targetName": "Foundation Micro-Skill 57",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-72",
+      "startName": "Benchmark Job Position 72",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-72",
+      "targetName": "Benchmark Competency 72",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-21",
+      "startName": "Benchmark Job Position 21",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-21",
+      "targetName": "Benchmark Competency 21",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-5",
+      "startName": "Benchmark Department 5",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-5",
+      "targetName": "Senior Level 5",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-17",
+      "startName": "Benchmark Learning Module 17",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-17",
+      "targetName": "Foundation Micro-Skill 17",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-44",
+      "startName": "Advanced Micro-Skill 44",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-44",
+      "targetName": "Benchmark Certificate 44",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-13",
+      "startName": "Senior Level 13",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-13",
+      "targetName": "Foundation Micro-Skill 13",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-76",
+      "startName": "Benchmark Competency 76",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-76",
+      "targetName": "Foundation Micro-Skill 76",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-22",
+      "startName": "Benchmark Job Position 22",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-22",
+      "targetName": "Benchmark Competency 22",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-24",
+      "startName": "Benchmark Target Role 24",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-24",
+      "targetName": "Foundation Micro-Skill 24",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-23",
+      "startName": "Benchmark Competency 23",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-23",
+      "targetName": "Foundation Micro-Skill 23",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-7",
+      "startName": "Benchmark Target Role 7",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-7",
+      "targetName": "Foundation Micro-Skill 7",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-39",
+      "startName": "Senior Level 39",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-39",
+      "targetName": "Foundation Micro-Skill 39",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-7",
+      "startName": "Benchmark Job Position 7",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-7",
+      "targetName": "Benchmark Competency 7",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-33",
+      "startName": "Advanced Micro-Skill 33",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-33",
+      "targetName": "Benchmark Certificate 33",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-84",
+      "startName": "Benchmark Job Position 84",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-84",
+      "targetName": "Benchmark Competency 84",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-93",
+      "startName": "Senior Level 93",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-93",
+      "targetName": "Foundation Micro-Skill 93",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-61",
+      "startName": "Benchmark Department 61",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-61",
+      "targetName": "Senior Level 61",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-60",
+      "startName": "Benchmark Learning Module 60",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-60",
+      "targetName": "Foundation Micro-Skill 60",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-28",
+      "startName": "Benchmark Target Role 28",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-28",
+      "targetName": "Foundation Micro-Skill 28",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-64",
+      "startName": "Benchmark Job Position 64",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-64",
+      "targetName": "Benchmark Competency 64",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-31",
+      "startName": "Benchmark Department 31",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-31",
+      "targetName": "Senior Level 31",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-3",
+      "startName": "Advanced Micro-Skill 3",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-3",
+      "targetName": "Benchmark Certificate 3",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-10",
+      "startName": "Advanced Micro-Skill 10",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-10",
+      "targetName": "Benchmark Certificate 10",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-33",
+      "startName": "Benchmark Target Role 33",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-33",
+      "targetName": "Foundation Micro-Skill 33",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-34",
+      "startName": "Benchmark Learning Module 34",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-34",
+      "targetName": "Foundation Micro-Skill 34",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-58",
+      "startName": "Senior Level 58",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-58",
+      "targetName": "Foundation Micro-Skill 58",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-99",
+      "startName": "Benchmark Job Position 99",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-99",
+      "targetName": "Benchmark Competency 99",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-25",
+      "startName": "Benchmark Department 25",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-25",
+      "targetName": "Senior Level 25",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-39",
+      "startName": "Benchmark Target Role 39",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-39",
+      "targetName": "Foundation Micro-Skill 39",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-93",
+      "startName": "Advanced Micro-Skill 93",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-93",
+      "targetName": "Benchmark Certificate 93",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-68",
+      "startName": "Benchmark Department 68",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-68",
+      "targetName": "Senior Level 68",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-62",
+      "startName": "Benchmark Competency 62",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-62",
+      "targetName": "Foundation Micro-Skill 62",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-23",
+      "startName": "Benchmark Target Role 23",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-23",
+      "targetName": "Foundation Micro-Skill 23",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-47",
+      "startName": "Benchmark Department 47",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-47",
+      "targetName": "Senior Level 47",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-11",
+      "startName": "Senior Level 11",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-11",
+      "targetName": "Foundation Micro-Skill 11",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-39",
+      "startName": "Benchmark Department 39",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-39",
+      "targetName": "Senior Level 39",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-12",
+      "startName": "Benchmark Department 12",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-12",
+      "targetName": "Senior Level 12",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-41",
+      "startName": "Benchmark Department 41",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-41",
+      "targetName": "Senior Level 41",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-91",
+      "startName": "Benchmark Learning Module 91",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-91",
+      "targetName": "Foundation Micro-Skill 91",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-82",
+      "startName": "Benchmark Learning Module 82",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-82",
+      "targetName": "Foundation Micro-Skill 82",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-75",
+      "startName": "Benchmark Learning Module 75",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-75",
+      "targetName": "Foundation Micro-Skill 75",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-81",
+      "startName": "Benchmark Job Position 81",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-81",
+      "targetName": "Benchmark Competency 81",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-33",
+      "startName": "Senior Level 33",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-33",
+      "targetName": "Foundation Micro-Skill 33",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-58",
+      "startName": "Benchmark Job Position 58",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-58",
+      "targetName": "Benchmark Competency 58",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-74",
+      "startName": "Benchmark Learning Module 74",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-74",
+      "targetName": "Foundation Micro-Skill 74",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-76",
+      "startName": "Senior Level 76",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-76",
+      "targetName": "Foundation Micro-Skill 76",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-46",
+      "startName": "Benchmark Learning Module 46",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-46",
+      "targetName": "Foundation Micro-Skill 46",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-70",
+      "startName": "Benchmark Competency 70",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-70",
+      "targetName": "Foundation Micro-Skill 70",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-24",
+      "startName": "Benchmark Job Position 24",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-24",
+      "targetName": "Benchmark Competency 24",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-40",
+      "startName": "Benchmark Learning Module 40",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-40",
+      "targetName": "Foundation Micro-Skill 40",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-40",
+      "startName": "Benchmark Competency 40",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-40",
+      "targetName": "Foundation Micro-Skill 40",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-22",
+      "startName": "Benchmark Department 22",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-22",
+      "targetName": "Senior Level 22",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-5",
+      "startName": "Benchmark Learning Module 5",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-5",
+      "targetName": "Foundation Micro-Skill 5",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-3",
+      "startName": "Senior Level 3",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-3",
+      "targetName": "Foundation Micro-Skill 3",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-69",
+      "startName": "Benchmark Competency 69",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-69",
+      "targetName": "Foundation Micro-Skill 69",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-31",
+      "startName": "Benchmark Competency 31",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-31",
+      "targetName": "Foundation Micro-Skill 31",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-96",
+      "startName": "Benchmark Department 96",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-96",
+      "targetName": "Senior Level 96",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-68",
+      "startName": "Benchmark Competency 68",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-68",
+      "targetName": "Foundation Micro-Skill 68",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-4",
+      "startName": "Benchmark Competency 4",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-4",
+      "targetName": "Foundation Micro-Skill 4",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-1",
+      "startName": "Benchmark Learning Module 1",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-1",
+      "targetName": "Foundation Micro-Skill 1",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-34",
+      "startName": "Benchmark Department 34",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-34",
+      "targetName": "Senior Level 34",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-67",
+      "startName": "Benchmark Target Role 67",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-67",
+      "targetName": "Foundation Micro-Skill 67",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-16",
+      "startName": "Benchmark Department 16",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-16",
+      "targetName": "Senior Level 16",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-66",
+      "startName": "Advanced Micro-Skill 66",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-66",
+      "targetName": "Benchmark Certificate 66",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-66",
+      "startName": "Benchmark Target Role 66",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-66",
+      "targetName": "Foundation Micro-Skill 66",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-55",
+      "startName": "Advanced Micro-Skill 55",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-55",
+      "targetName": "Benchmark Certificate 55",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-40",
+      "startName": "Benchmark Department 40",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-40",
+      "targetName": "Senior Level 40",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-37",
+      "startName": "Advanced Micro-Skill 37",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-37",
+      "targetName": "Benchmark Certificate 37",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-2",
+      "startName": "Benchmark Learning Module 2",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-2",
+      "targetName": "Foundation Micro-Skill 2",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-23",
+      "startName": "Benchmark Job Position 23",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-23",
+      "targetName": "Benchmark Competency 23",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-38",
+      "startName": "Senior Level 38",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-38",
+      "targetName": "Foundation Micro-Skill 38",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-57",
+      "startName": "Benchmark Department 57",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-57",
+      "targetName": "Senior Level 57",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-73",
+      "startName": "Advanced Micro-Skill 73",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-73",
+      "targetName": "Benchmark Certificate 73",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-29",
+      "startName": "Benchmark Learning Module 29",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-29",
+      "targetName": "Foundation Micro-Skill 29",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-14",
+      "startName": "Benchmark Competency 14",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-14",
+      "targetName": "Foundation Micro-Skill 14",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-1",
+      "startName": "Benchmark Job Position 1",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-1",
+      "targetName": "Benchmark Competency 1",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-37",
+      "startName": "Benchmark Learning Module 37",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-37",
+      "targetName": "Foundation Micro-Skill 37",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-82",
+      "startName": "Benchmark Department 82",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-82",
+      "targetName": "Senior Level 82",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-33",
+      "startName": "Benchmark Competency 33",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-33",
+      "targetName": "Foundation Micro-Skill 33",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-80",
+      "startName": "Benchmark Competency 80",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-80",
+      "targetName": "Foundation Micro-Skill 80",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-60",
+      "startName": "Benchmark Job Position 60",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-60",
+      "targetName": "Benchmark Competency 60",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-27",
+      "startName": "Benchmark Department 27",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-27",
+      "targetName": "Senior Level 27",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-89",
+      "startName": "Benchmark Job Position 89",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-89",
+      "targetName": "Benchmark Competency 89",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-56",
+      "startName": "Benchmark Competency 56",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-56",
+      "targetName": "Foundation Micro-Skill 56",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-3",
+      "startName": "Benchmark Department 3",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-3",
+      "targetName": "Senior Level 3",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-32",
+      "startName": "Benchmark Target Role 32",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-32",
+      "targetName": "Foundation Micro-Skill 32",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-2",
+      "startName": "Senior Level 2",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-2",
+      "targetName": "Foundation Micro-Skill 2",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-59",
+      "startName": "Advanced Micro-Skill 59",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-59",
+      "targetName": "Benchmark Certificate 59",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-0",
+      "startName": "Benchmark Competency 0",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-0",
+      "targetName": "Foundation Micro-Skill 0",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-51",
+      "startName": "Advanced Micro-Skill 51",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-51",
+      "targetName": "Benchmark Certificate 51",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-6",
+      "startName": "Benchmark Job Position 6",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-6",
+      "targetName": "Benchmark Competency 6",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-39",
+      "startName": "Benchmark Competency 39",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-39",
+      "targetName": "Foundation Micro-Skill 39",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-34",
+      "startName": "Senior Level 34",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-34",
+      "targetName": "Foundation Micro-Skill 34",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-12",
+      "startName": "Benchmark Learning Module 12",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-12",
+      "targetName": "Foundation Micro-Skill 12",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-69",
+      "startName": "Benchmark Department 69",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-69",
+      "targetName": "Senior Level 69",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-93",
+      "startName": "Benchmark Competency 93",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-93",
+      "targetName": "Foundation Micro-Skill 93",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-46",
+      "startName": "Benchmark Job Position 46",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-46",
+      "targetName": "Benchmark Competency 46",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-87",
+      "startName": "Senior Level 87",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-87",
+      "targetName": "Foundation Micro-Skill 87",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-95",
+      "startName": "Benchmark Job Position 95",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-95",
+      "targetName": "Benchmark Competency 95",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-43",
+      "startName": "Senior Level 43",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-43",
+      "targetName": "Foundation Micro-Skill 43",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-68",
+      "startName": "Senior Level 68",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-68",
+      "targetName": "Foundation Micro-Skill 68",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-37",
+      "startName": "Senior Level 37",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-37",
+      "targetName": "Foundation Micro-Skill 37",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-53",
+      "startName": "Benchmark Department 53",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-53",
+      "targetName": "Senior Level 53",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-11",
+      "startName": "Advanced Micro-Skill 11",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-11",
+      "targetName": "Benchmark Certificate 11",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-60",
+      "startName": "Benchmark Target Role 60",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-60",
+      "targetName": "Foundation Micro-Skill 60",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-83",
+      "startName": "Benchmark Department 83",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-83",
+      "targetName": "Senior Level 83",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-26",
+      "startName": "Benchmark Competency 26",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-26",
+      "targetName": "Foundation Micro-Skill 26",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-2",
+      "startName": "Benchmark Target Role 2",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-2",
+      "targetName": "Foundation Micro-Skill 2",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-34",
+      "startName": "Benchmark Target Role 34",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-34",
+      "targetName": "Foundation Micro-Skill 34",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-58",
+      "startName": "Benchmark Learning Module 58",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-58",
+      "targetName": "Foundation Micro-Skill 58",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-71",
+      "startName": "Benchmark Job Position 71",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-71",
+      "targetName": "Benchmark Competency 71",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-28",
+      "startName": "Benchmark Job Position 28",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-28",
+      "targetName": "Benchmark Competency 28",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-10",
+      "startName": "Benchmark Job Position 10",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-10",
+      "targetName": "Benchmark Competency 10",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-26",
+      "startName": "Benchmark Department 26",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-26",
+      "targetName": "Senior Level 26",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-88",
+      "startName": "Advanced Micro-Skill 88",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-88",
+      "targetName": "Benchmark Certificate 88",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-92",
+      "startName": "Benchmark Department 92",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-92",
+      "targetName": "Senior Level 92",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-92",
+      "startName": "Senior Level 92",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-92",
+      "targetName": "Foundation Micro-Skill 92",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-26",
+      "startName": "Benchmark Target Role 26",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-26",
+      "targetName": "Foundation Micro-Skill 26",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-13",
+      "startName": "Benchmark Learning Module 13",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-13",
+      "targetName": "Foundation Micro-Skill 13",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-63",
+      "startName": "Benchmark Target Role 63",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-63",
+      "targetName": "Foundation Micro-Skill 63",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-76",
+      "startName": "Benchmark Job Position 76",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-76",
+      "targetName": "Benchmark Competency 76",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-70",
+      "startName": "Benchmark Learning Module 70",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-70",
+      "targetName": "Foundation Micro-Skill 70",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-55",
+      "startName": "Benchmark Competency 55",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-55",
+      "targetName": "Foundation Micro-Skill 55",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-18",
+      "startName": "Advanced Micro-Skill 18",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-18",
+      "targetName": "Benchmark Certificate 18",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-56",
+      "startName": "Senior Level 56",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-56",
+      "targetName": "Foundation Micro-Skill 56",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-73",
+      "startName": "Benchmark Learning Module 73",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-73",
+      "targetName": "Foundation Micro-Skill 73",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-37",
+      "startName": "Benchmark Target Role 37",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-37",
+      "targetName": "Foundation Micro-Skill 37",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-71",
+      "startName": "Benchmark Department 71",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-71",
+      "targetName": "Senior Level 71",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-67",
+      "startName": "Advanced Micro-Skill 67",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-67",
+      "targetName": "Benchmark Certificate 67",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-86",
+      "startName": "Benchmark Competency 86",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-86",
+      "targetName": "Foundation Micro-Skill 86",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-1",
+      "startName": "Senior Level 1",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-1",
+      "targetName": "Foundation Micro-Skill 1",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-20",
+      "startName": "Benchmark Job Position 20",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-20",
+      "targetName": "Benchmark Competency 20",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-45",
+      "startName": "Benchmark Learning Module 45",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-45",
+      "targetName": "Foundation Micro-Skill 45",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-12",
+      "startName": "Advanced Micro-Skill 12",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-12",
+      "targetName": "Benchmark Certificate 12",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-9",
+      "startName": "Benchmark Target Role 9",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-9",
+      "targetName": "Foundation Micro-Skill 9",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-32",
+      "startName": "Benchmark Department 32",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-32",
+      "targetName": "Senior Level 32",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-76",
+      "startName": "Advanced Micro-Skill 76",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-76",
+      "targetName": "Benchmark Certificate 76",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-4",
+      "startName": "Benchmark Job Position 4",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-4",
+      "targetName": "Benchmark Competency 4",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-56",
+      "startName": "Benchmark Job Position 56",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-56",
+      "targetName": "Benchmark Competency 56",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-95",
+      "startName": "Benchmark Learning Module 95",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-95",
+      "targetName": "Foundation Micro-Skill 95",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MOD-85",
+      "startName": "Benchmark Learning Module 85",
+      "startType": "LearningModule",
+      "targetId": "RQ2-1K-MS-C-85",
+      "targetName": "Foundation Micro-Skill 85",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-76",
+      "startName": "Benchmark Target Role 76",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-76",
+      "targetName": "Foundation Micro-Skill 76",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-59",
+      "startName": "Benchmark Target Role 59",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-59",
+      "targetName": "Foundation Micro-Skill 59",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-37",
+      "startName": "Benchmark Department 37",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-37",
+      "targetName": "Senior Level 37",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-51",
+      "startName": "Senior Level 51",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-51",
+      "targetName": "Foundation Micro-Skill 51",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-99",
+      "startName": "Senior Level 99",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-99",
+      "targetName": "Foundation Micro-Skill 99",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-61",
+      "startName": "Advanced Micro-Skill 61",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-61",
+      "targetName": "Benchmark Certificate 61",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-46",
+      "startName": "Benchmark Competency 46",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-46",
+      "targetName": "Foundation Micro-Skill 46",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-81",
+      "startName": "Benchmark Competency 81",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-81",
+      "targetName": "Foundation Micro-Skill 81",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-2",
+      "startName": "Advanced Micro-Skill 2",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-2",
+      "targetName": "Benchmark Certificate 2",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-56",
+      "startName": "Benchmark Department 56",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-56",
+      "targetName": "Senior Level 56",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-20",
+      "startName": "Advanced Micro-Skill 20",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-20",
+      "targetName": "Benchmark Certificate 20",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-59",
+      "startName": "Senior Level 59",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-59",
+      "targetName": "Foundation Micro-Skill 59",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-11",
+      "startName": "Benchmark Department 11",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-11",
+      "targetName": "Senior Level 11",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-50",
+      "startName": "Benchmark Target Role 50",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-50",
+      "targetName": "Foundation Micro-Skill 50",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-13",
+      "startName": "Benchmark Target Role 13",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-13",
+      "targetName": "Foundation Micro-Skill 13",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-29",
+      "startName": "Benchmark Job Position 29",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-29",
+      "targetName": "Benchmark Competency 29",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-51",
+      "startName": "Benchmark Target Role 51",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-51",
+      "targetName": "Foundation Micro-Skill 51",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-85",
+      "startName": "Benchmark Target Role 85",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-85",
+      "targetName": "Foundation Micro-Skill 85",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-49",
+      "startName": "Benchmark Job Position 49",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-49",
+      "targetName": "Benchmark Competency 49",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-35",
+      "startName": "Benchmark Target Role 35",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-35",
+      "targetName": "Foundation Micro-Skill 35",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-19",
+      "startName": "Benchmark Target Role 19",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-19",
+      "targetName": "Foundation Micro-Skill 19",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-72",
+      "startName": "Advanced Micro-Skill 72",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-72",
+      "targetName": "Benchmark Certificate 72",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-86",
+      "startName": "Senior Level 86",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-86",
+      "targetName": "Foundation Micro-Skill 86",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-68",
+      "startName": "Benchmark Job Position 68",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-68",
+      "targetName": "Benchmark Competency 68",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-69",
+      "startName": "Benchmark Job Position 69",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-69",
+      "targetName": "Benchmark Competency 69",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-21",
+      "startName": "Benchmark Competency 21",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-21",
+      "targetName": "Foundation Micro-Skill 21",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-COMP-52",
+      "startName": "Benchmark Competency 52",
+      "startType": "Competency",
+      "targetId": "RQ2-1K-MS-C-52",
+      "targetName": "Foundation Micro-Skill 52",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-6",
+      "startName": "Advanced Micro-Skill 6",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-6",
+      "targetName": "Benchmark Certificate 6",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-70",
+      "startName": "Advanced Micro-Skill 70",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-70",
+      "targetName": "Benchmark Certificate 70",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-JP-82",
+      "startName": "Benchmark Job Position 82",
+      "startType": "JobPosition",
+      "targetId": "RQ2-1K-COMP-82",
+      "targetName": "Benchmark Competency 82",
+      "targetType": "Competency",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-TR-82",
+      "startName": "Benchmark Target Role 82",
+      "startType": "TargetRole",
+      "targetId": "RQ2-1K-MS-C-82",
+      "targetName": "Foundation Micro-Skill 82",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-36",
+      "startName": "Benchmark Department 36",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-36",
+      "targetName": "Senior Level 36",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-47",
+      "startName": "Advanced Micro-Skill 47",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-47",
+      "targetName": "Benchmark Certificate 47",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-LV-44",
+      "startName": "Senior Level 44",
+      "startType": "Level",
+      "targetId": "RQ2-1K-MS-C-44",
+      "targetName": "Foundation Micro-Skill 44",
+      "targetType": "MicroSkill",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-DEPT-59",
+      "startName": "Benchmark Department 59",
+      "startType": "Department",
+      "targetId": "RQ2-1K-LV-59",
+      "targetName": "Senior Level 59",
+      "targetType": "Level",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-71",
+      "startName": "Advanced Micro-Skill 71",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-71",
+      "targetName": "Benchmark Certificate 71",
+      "targetType": "Certificate",
+      "hops": 3
+    },
+    {
+      "startId": "RQ2-1K-MS-A-89",
+      "startName": "Advanced Micro-Skill 89",
+      "startType": "MicroSkill",
+      "targetId": "RQ2-1K-CERT-89",
+      "targetName": "Benchmark Certificate 89",
+      "targetType": "Certificate",
+      "hops": 3
+    }
+  ]
+}

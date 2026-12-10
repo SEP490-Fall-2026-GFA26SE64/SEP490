@@ -204,6 +204,8 @@ services:
       WORKSPACE_DEVELOPMENT_FIXTURES_ENABLED: "true"
       ASSESSMENT_BASELINE_LOCALDEMO_ENABLED: "false"
       PATHWAY_LOCAL_AUTH_BYPASS_ENABLED: "false"
+      # Set RQ2_BENCHMARK_SEED_ENABLED=true in .env to seed 1k/10k RQ2 benchmark data in Neo4j & PostgreSQL locally.
+      RQ2_BENCHMARK_SEED_ENABLED: ${RQ2_BENCHMARK_SEED_ENABLED:-false}
       SPRING_CONFIG_IMPORT: optional:file:/workspace-config/security.properties
       SUBSCRIPTION_WORKER_ENABLED: "false"
       PAYOS_ENABLED: ${PAYOS_ENABLED:-true}
