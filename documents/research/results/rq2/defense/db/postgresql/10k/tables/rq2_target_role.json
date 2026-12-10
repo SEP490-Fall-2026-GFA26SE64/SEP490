@@ -1,0 +1,7008 @@
+{
+  "engine": "PostgreSQL",
+  "scale": "10k",
+  "table": "rq2_target_role",
+  "count": 1000,
+  "rows": [
+    {
+      "id": "RQ2-10K-TR-0",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-0",
+      "name": "Benchmark Target Role 0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-1",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-1",
+      "name": "Benchmark Target Role 1",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-2",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-2",
+      "name": "Benchmark Target Role 2",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-3",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-3",
+      "name": "Benchmark Target Role 3",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-4",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-4",
+      "name": "Benchmark Target Role 4",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-5",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-5",
+      "name": "Benchmark Target Role 5",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-6",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-6",
+      "name": "Benchmark Target Role 6",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-7",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-7",
+      "name": "Benchmark Target Role 7",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-8",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-8",
+      "name": "Benchmark Target Role 8",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-9",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-9",
+      "name": "Benchmark Target Role 9",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-10",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-10",
+      "name": "Benchmark Target Role 10",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-11",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-11",
+      "name": "Benchmark Target Role 11",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-12",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-12",
+      "name": "Benchmark Target Role 12",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-13",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-13",
+      "name": "Benchmark Target Role 13",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-14",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-14",
+      "name": "Benchmark Target Role 14",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-15",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-15",
+      "name": "Benchmark Target Role 15",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-16",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-16",
+      "name": "Benchmark Target Role 16",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-17",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-17",
+      "name": "Benchmark Target Role 17",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-18",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-18",
+      "name": "Benchmark Target Role 18",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-19",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-19",
+      "name": "Benchmark Target Role 19",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-20",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-20",
+      "name": "Benchmark Target Role 20",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-21",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-21",
+      "name": "Benchmark Target Role 21",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-22",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-22",
+      "name": "Benchmark Target Role 22",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-23",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-23",
+      "name": "Benchmark Target Role 23",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-24",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-24",
+      "name": "Benchmark Target Role 24",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-25",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-25",
+      "name": "Benchmark Target Role 25",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-26",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-26",
+      "name": "Benchmark Target Role 26",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-27",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-27",
+      "name": "Benchmark Target Role 27",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-28",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-28",
+      "name": "Benchmark Target Role 28",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-29",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-29",
+      "name": "Benchmark Target Role 29",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-30",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-30",
+      "name": "Benchmark Target Role 30",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-31",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-31",
+      "name": "Benchmark Target Role 31",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-32",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-32",
+      "name": "Benchmark Target Role 32",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-33",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-33",
+      "name": "Benchmark Target Role 33",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-34",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-34",
+      "name": "Benchmark Target Role 34",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-35",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-35",
+      "name": "Benchmark Target Role 35",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-36",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-36",
+      "name": "Benchmark Target Role 36",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-37",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-37",
+      "name": "Benchmark Target Role 37",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-38",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-38",
+      "name": "Benchmark Target Role 38",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-39",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-39",
+      "name": "Benchmark Target Role 39",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-40",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-40",
+      "name": "Benchmark Target Role 40",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-41",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-41",
+      "name": "Benchmark Target Role 41",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-42",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-42",
+      "name": "Benchmark Target Role 42",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-43",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-43",
+      "name": "Benchmark Target Role 43",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-44",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-44",
+      "name": "Benchmark Target Role 44",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-45",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-45",
+      "name": "Benchmark Target Role 45",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-46",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-46",
+      "name": "Benchmark Target Role 46",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-47",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-47",
+      "name": "Benchmark Target Role 47",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-48",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-48",
+      "name": "Benchmark Target Role 48",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-49",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-49",
+      "name": "Benchmark Target Role 49",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-50",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-50",
+      "name": "Benchmark Target Role 50",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-51",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-51",
+      "name": "Benchmark Target Role 51",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-52",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-52",
+      "name": "Benchmark Target Role 52",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-53",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-53",
+      "name": "Benchmark Target Role 53",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-54",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-54",
+      "name": "Benchmark Target Role 54",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-55",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-55",
+      "name": "Benchmark Target Role 55",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-56",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-56",
+      "name": "Benchmark Target Role 56",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-57",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-57",
+      "name": "Benchmark Target Role 57",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-58",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-58",
+      "name": "Benchmark Target Role 58",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-59",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-59",
+      "name": "Benchmark Target Role 59",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-60",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-60",
+      "name": "Benchmark Target Role 60",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-61",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-61",
+      "name": "Benchmark Target Role 61",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-62",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-62",
+      "name": "Benchmark Target Role 62",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-63",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-63",
+      "name": "Benchmark Target Role 63",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-64",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-64",
+      "name": "Benchmark Target Role 64",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-65",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-65",
+      "name": "Benchmark Target Role 65",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-66",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-66",
+      "name": "Benchmark Target Role 66",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-67",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-67",
+      "name": "Benchmark Target Role 67",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-68",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-68",
+      "name": "Benchmark Target Role 68",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-69",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-69",
+      "name": "Benchmark Target Role 69",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-70",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-70",
+      "name": "Benchmark Target Role 70",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-71",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-71",
+      "name": "Benchmark Target Role 71",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-72",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-72",
+      "name": "Benchmark Target Role 72",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-73",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-73",
+      "name": "Benchmark Target Role 73",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-74",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-74",
+      "name": "Benchmark Target Role 74",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-75",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-75",
+      "name": "Benchmark Target Role 75",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-76",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-76",
+      "name": "Benchmark Target Role 76",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-77",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-77",
+      "name": "Benchmark Target Role 77",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-78",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-78",
+      "name": "Benchmark Target Role 78",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-79",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-79",
+      "name": "Benchmark Target Role 79",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-80",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-80",
+      "name": "Benchmark Target Role 80",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-81",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-81",
+      "name": "Benchmark Target Role 81",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-82",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-82",
+      "name": "Benchmark Target Role 82",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-83",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-83",
+      "name": "Benchmark Target Role 83",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-84",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-84",
+      "name": "Benchmark Target Role 84",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-85",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-85",
+      "name": "Benchmark Target Role 85",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-86",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-86",
+      "name": "Benchmark Target Role 86",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-87",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-87",
+      "name": "Benchmark Target Role 87",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-88",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-88",
+      "name": "Benchmark Target Role 88",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-89",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-89",
+      "name": "Benchmark Target Role 89",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-90",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-90",
+      "name": "Benchmark Target Role 90",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-91",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-91",
+      "name": "Benchmark Target Role 91",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-92",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-92",
+      "name": "Benchmark Target Role 92",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-93",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-93",
+      "name": "Benchmark Target Role 93",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-94",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-94",
+      "name": "Benchmark Target Role 94",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-95",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-95",
+      "name": "Benchmark Target Role 95",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-96",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-96",
+      "name": "Benchmark Target Role 96",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-97",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-97",
+      "name": "Benchmark Target Role 97",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-98",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-98",
+      "name": "Benchmark Target Role 98",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-99",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-99",
+      "name": "Benchmark Target Role 99",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-100",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-100",
+      "name": "Benchmark Target Role 100",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-101",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-101",
+      "name": "Benchmark Target Role 101",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-102",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-102",
+      "name": "Benchmark Target Role 102",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-103",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-103",
+      "name": "Benchmark Target Role 103",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-104",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-104",
+      "name": "Benchmark Target Role 104",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-105",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-105",
+      "name": "Benchmark Target Role 105",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-106",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-106",
+      "name": "Benchmark Target Role 106",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-107",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-107",
+      "name": "Benchmark Target Role 107",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-108",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-108",
+      "name": "Benchmark Target Role 108",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-109",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-109",
+      "name": "Benchmark Target Role 109",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-110",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-110",
+      "name": "Benchmark Target Role 110",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-111",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-111",
+      "name": "Benchmark Target Role 111",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-112",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-112",
+      "name": "Benchmark Target Role 112",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-113",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-113",
+      "name": "Benchmark Target Role 113",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-114",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-114",
+      "name": "Benchmark Target Role 114",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-115",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-115",
+      "name": "Benchmark Target Role 115",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-116",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-116",
+      "name": "Benchmark Target Role 116",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-117",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-117",
+      "name": "Benchmark Target Role 117",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-118",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-118",
+      "name": "Benchmark Target Role 118",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-119",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-119",
+      "name": "Benchmark Target Role 119",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-120",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-120",
+      "name": "Benchmark Target Role 120",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-121",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-121",
+      "name": "Benchmark Target Role 121",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-122",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-122",
+      "name": "Benchmark Target Role 122",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-123",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-123",
+      "name": "Benchmark Target Role 123",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-124",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-124",
+      "name": "Benchmark Target Role 124",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-125",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-125",
+      "name": "Benchmark Target Role 125",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-126",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-126",
+      "name": "Benchmark Target Role 126",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-127",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-127",
+      "name": "Benchmark Target Role 127",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-128",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-128",
+      "name": "Benchmark Target Role 128",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-129",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-129",
+      "name": "Benchmark Target Role 129",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-130",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-130",
+      "name": "Benchmark Target Role 130",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-131",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-131",
+      "name": "Benchmark Target Role 131",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-132",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-132",
+      "name": "Benchmark Target Role 132",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-133",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-133",
+      "name": "Benchmark Target Role 133",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-134",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-134",
+      "name": "Benchmark Target Role 134",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-135",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-135",
+      "name": "Benchmark Target Role 135",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-136",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-136",
+      "name": "Benchmark Target Role 136",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-137",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-137",
+      "name": "Benchmark Target Role 137",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-138",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-138",
+      "name": "Benchmark Target Role 138",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-139",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-139",
+      "name": "Benchmark Target Role 139",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-140",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-140",
+      "name": "Benchmark Target Role 140",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-141",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-141",
+      "name": "Benchmark Target Role 141",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-142",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-142",
+      "name": "Benchmark Target Role 142",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-143",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-143",
+      "name": "Benchmark Target Role 143",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-144",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-144",
+      "name": "Benchmark Target Role 144",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-145",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-145",
+      "name": "Benchmark Target Role 145",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-146",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-146",
+      "name": "Benchmark Target Role 146",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-147",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-147",
+      "name": "Benchmark Target Role 147",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-148",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-148",
+      "name": "Benchmark Target Role 148",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-149",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-149",
+      "name": "Benchmark Target Role 149",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-150",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-150",
+      "name": "Benchmark Target Role 150",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-151",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-151",
+      "name": "Benchmark Target Role 151",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-152",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-152",
+      "name": "Benchmark Target Role 152",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-153",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-153",
+      "name": "Benchmark Target Role 153",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-154",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-154",
+      "name": "Benchmark Target Role 154",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-155",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-155",
+      "name": "Benchmark Target Role 155",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-156",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-156",
+      "name": "Benchmark Target Role 156",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-157",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-157",
+      "name": "Benchmark Target Role 157",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-158",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-158",
+      "name": "Benchmark Target Role 158",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-159",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-159",
+      "name": "Benchmark Target Role 159",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-160",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-160",
+      "name": "Benchmark Target Role 160",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-161",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-161",
+      "name": "Benchmark Target Role 161",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-162",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-162",
+      "name": "Benchmark Target Role 162",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-163",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-163",
+      "name": "Benchmark Target Role 163",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-164",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-164",
+      "name": "Benchmark Target Role 164",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-165",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-165",
+      "name": "Benchmark Target Role 165",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-166",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-166",
+      "name": "Benchmark Target Role 166",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-167",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-167",
+      "name": "Benchmark Target Role 167",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-168",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-168",
+      "name": "Benchmark Target Role 168",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-169",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-169",
+      "name": "Benchmark Target Role 169",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-170",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-170",
+      "name": "Benchmark Target Role 170",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-171",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-171",
+      "name": "Benchmark Target Role 171",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-172",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-172",
+      "name": "Benchmark Target Role 172",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-173",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-173",
+      "name": "Benchmark Target Role 173",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-174",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-174",
+      "name": "Benchmark Target Role 174",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-175",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-175",
+      "name": "Benchmark Target Role 175",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-176",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-176",
+      "name": "Benchmark Target Role 176",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-177",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-177",
+      "name": "Benchmark Target Role 177",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-178",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-178",
+      "name": "Benchmark Target Role 178",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-179",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-179",
+      "name": "Benchmark Target Role 179",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-180",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-180",
+      "name": "Benchmark Target Role 180",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-181",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-181",
+      "name": "Benchmark Target Role 181",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-182",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-182",
+      "name": "Benchmark Target Role 182",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-183",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-183",
+      "name": "Benchmark Target Role 183",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-184",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-184",
+      "name": "Benchmark Target Role 184",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-185",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-185",
+      "name": "Benchmark Target Role 185",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-186",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-186",
+      "name": "Benchmark Target Role 186",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-187",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-187",
+      "name": "Benchmark Target Role 187",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-188",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-188",
+      "name": "Benchmark Target Role 188",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-189",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-189",
+      "name": "Benchmark Target Role 189",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-190",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-190",
+      "name": "Benchmark Target Role 190",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-191",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-191",
+      "name": "Benchmark Target Role 191",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-192",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-192",
+      "name": "Benchmark Target Role 192",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-193",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-193",
+      "name": "Benchmark Target Role 193",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-194",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-194",
+      "name": "Benchmark Target Role 194",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-195",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-195",
+      "name": "Benchmark Target Role 195",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-196",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-196",
+      "name": "Benchmark Target Role 196",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-197",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-197",
+      "name": "Benchmark Target Role 197",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-198",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-198",
+      "name": "Benchmark Target Role 198",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-199",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-199",
+      "name": "Benchmark Target Role 199",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-200",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-200",
+      "name": "Benchmark Target Role 200",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-201",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-201",
+      "name": "Benchmark Target Role 201",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-202",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-202",
+      "name": "Benchmark Target Role 202",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-203",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-203",
+      "name": "Benchmark Target Role 203",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-204",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-204",
+      "name": "Benchmark Target Role 204",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-205",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-205",
+      "name": "Benchmark Target Role 205",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-206",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-206",
+      "name": "Benchmark Target Role 206",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-207",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-207",
+      "name": "Benchmark Target Role 207",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-208",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-208",
+      "name": "Benchmark Target Role 208",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-209",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-209",
+      "name": "Benchmark Target Role 209",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-210",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-210",
+      "name": "Benchmark Target Role 210",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-211",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-211",
+      "name": "Benchmark Target Role 211",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-212",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-212",
+      "name": "Benchmark Target Role 212",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-213",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-213",
+      "name": "Benchmark Target Role 213",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-214",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-214",
+      "name": "Benchmark Target Role 214",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-215",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-215",
+      "name": "Benchmark Target Role 215",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-216",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-216",
+      "name": "Benchmark Target Role 216",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-217",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-217",
+      "name": "Benchmark Target Role 217",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-218",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-218",
+      "name": "Benchmark Target Role 218",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-219",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-219",
+      "name": "Benchmark Target Role 219",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-220",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-220",
+      "name": "Benchmark Target Role 220",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-221",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-221",
+      "name": "Benchmark Target Role 221",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-222",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-222",
+      "name": "Benchmark Target Role 222",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-223",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-223",
+      "name": "Benchmark Target Role 223",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-224",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-224",
+      "name": "Benchmark Target Role 224",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-225",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-225",
+      "name": "Benchmark Target Role 225",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-226",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-226",
+      "name": "Benchmark Target Role 226",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-227",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-227",
+      "name": "Benchmark Target Role 227",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-228",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-228",
+      "name": "Benchmark Target Role 228",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-229",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-229",
+      "name": "Benchmark Target Role 229",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-230",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-230",
+      "name": "Benchmark Target Role 230",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-231",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-231",
+      "name": "Benchmark Target Role 231",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-232",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-232",
+      "name": "Benchmark Target Role 232",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-233",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-233",
+      "name": "Benchmark Target Role 233",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-234",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-234",
+      "name": "Benchmark Target Role 234",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-235",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-235",
+      "name": "Benchmark Target Role 235",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-236",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-236",
+      "name": "Benchmark Target Role 236",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-237",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-237",
+      "name": "Benchmark Target Role 237",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-238",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-238",
+      "name": "Benchmark Target Role 238",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-239",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-239",
+      "name": "Benchmark Target Role 239",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-240",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-240",
+      "name": "Benchmark Target Role 240",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-241",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-241",
+      "name": "Benchmark Target Role 241",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-242",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-242",
+      "name": "Benchmark Target Role 242",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-243",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-243",
+      "name": "Benchmark Target Role 243",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-244",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-244",
+      "name": "Benchmark Target Role 244",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-245",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-245",
+      "name": "Benchmark Target Role 245",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-246",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-246",
+      "name": "Benchmark Target Role 246",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-247",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-247",
+      "name": "Benchmark Target Role 247",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-248",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-248",
+      "name": "Benchmark Target Role 248",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-249",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-249",
+      "name": "Benchmark Target Role 249",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-250",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-250",
+      "name": "Benchmark Target Role 250",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-251",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-251",
+      "name": "Benchmark Target Role 251",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-252",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-252",
+      "name": "Benchmark Target Role 252",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-253",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-253",
+      "name": "Benchmark Target Role 253",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-254",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-254",
+      "name": "Benchmark Target Role 254",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-255",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-255",
+      "name": "Benchmark Target Role 255",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-256",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-256",
+      "name": "Benchmark Target Role 256",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-257",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-257",
+      "name": "Benchmark Target Role 257",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-258",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-258",
+      "name": "Benchmark Target Role 258",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-259",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-259",
+      "name": "Benchmark Target Role 259",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-260",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-260",
+      "name": "Benchmark Target Role 260",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-261",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-261",
+      "name": "Benchmark Target Role 261",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-262",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-262",
+      "name": "Benchmark Target Role 262",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-263",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-263",
+      "name": "Benchmark Target Role 263",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-264",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-264",
+      "name": "Benchmark Target Role 264",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-265",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-265",
+      "name": "Benchmark Target Role 265",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-266",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-266",
+      "name": "Benchmark Target Role 266",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-267",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-267",
+      "name": "Benchmark Target Role 267",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-268",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-268",
+      "name": "Benchmark Target Role 268",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-269",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-269",
+      "name": "Benchmark Target Role 269",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-270",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-270",
+      "name": "Benchmark Target Role 270",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-271",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-271",
+      "name": "Benchmark Target Role 271",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-272",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-272",
+      "name": "Benchmark Target Role 272",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-273",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-273",
+      "name": "Benchmark Target Role 273",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-274",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-274",
+      "name": "Benchmark Target Role 274",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-275",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-275",
+      "name": "Benchmark Target Role 275",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-276",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-276",
+      "name": "Benchmark Target Role 276",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-277",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-277",
+      "name": "Benchmark Target Role 277",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-278",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-278",
+      "name": "Benchmark Target Role 278",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-279",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-279",
+      "name": "Benchmark Target Role 279",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-280",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-280",
+      "name": "Benchmark Target Role 280",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-281",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-281",
+      "name": "Benchmark Target Role 281",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-282",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-282",
+      "name": "Benchmark Target Role 282",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-283",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-283",
+      "name": "Benchmark Target Role 283",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-284",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-284",
+      "name": "Benchmark Target Role 284",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-285",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-285",
+      "name": "Benchmark Target Role 285",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-286",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-286",
+      "name": "Benchmark Target Role 286",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-287",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-287",
+      "name": "Benchmark Target Role 287",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-288",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-288",
+      "name": "Benchmark Target Role 288",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-289",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-289",
+      "name": "Benchmark Target Role 289",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-290",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-290",
+      "name": "Benchmark Target Role 290",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-291",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-291",
+      "name": "Benchmark Target Role 291",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-292",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-292",
+      "name": "Benchmark Target Role 292",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-293",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-293",
+      "name": "Benchmark Target Role 293",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-294",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-294",
+      "name": "Benchmark Target Role 294",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-295",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-295",
+      "name": "Benchmark Target Role 295",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-296",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-296",
+      "name": "Benchmark Target Role 296",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-297",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-297",
+      "name": "Benchmark Target Role 297",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-298",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-298",
+      "name": "Benchmark Target Role 298",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-299",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-299",
+      "name": "Benchmark Target Role 299",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-300",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-300",
+      "name": "Benchmark Target Role 300",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-301",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-301",
+      "name": "Benchmark Target Role 301",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-302",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-302",
+      "name": "Benchmark Target Role 302",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-303",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-303",
+      "name": "Benchmark Target Role 303",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-304",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-304",
+      "name": "Benchmark Target Role 304",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-305",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-305",
+      "name": "Benchmark Target Role 305",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-306",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-306",
+      "name": "Benchmark Target Role 306",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-307",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-307",
+      "name": "Benchmark Target Role 307",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-308",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-308",
+      "name": "Benchmark Target Role 308",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-309",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-309",
+      "name": "Benchmark Target Role 309",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-310",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-310",
+      "name": "Benchmark Target Role 310",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-311",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-311",
+      "name": "Benchmark Target Role 311",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-312",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-312",
+      "name": "Benchmark Target Role 312",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-313",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-313",
+      "name": "Benchmark Target Role 313",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-314",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-314",
+      "name": "Benchmark Target Role 314",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-315",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-315",
+      "name": "Benchmark Target Role 315",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-316",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-316",
+      "name": "Benchmark Target Role 316",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-317",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-317",
+      "name": "Benchmark Target Role 317",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-318",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-318",
+      "name": "Benchmark Target Role 318",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-319",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-319",
+      "name": "Benchmark Target Role 319",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-320",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-320",
+      "name": "Benchmark Target Role 320",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-321",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-321",
+      "name": "Benchmark Target Role 321",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-322",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-322",
+      "name": "Benchmark Target Role 322",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-323",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-323",
+      "name": "Benchmark Target Role 323",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-324",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-324",
+      "name": "Benchmark Target Role 324",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-325",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-325",
+      "name": "Benchmark Target Role 325",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-326",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-326",
+      "name": "Benchmark Target Role 326",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-327",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-327",
+      "name": "Benchmark Target Role 327",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-328",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-328",
+      "name": "Benchmark Target Role 328",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-329",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-329",
+      "name": "Benchmark Target Role 329",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-330",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-330",
+      "name": "Benchmark Target Role 330",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-331",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-331",
+      "name": "Benchmark Target Role 331",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-332",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-332",
+      "name": "Benchmark Target Role 332",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-333",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-333",
+      "name": "Benchmark Target Role 333",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-334",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-334",
+      "name": "Benchmark Target Role 334",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-335",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-335",
+      "name": "Benchmark Target Role 335",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-336",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-336",
+      "name": "Benchmark Target Role 336",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-337",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-337",
+      "name": "Benchmark Target Role 337",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-338",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-338",
+      "name": "Benchmark Target Role 338",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-339",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-339",
+      "name": "Benchmark Target Role 339",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-340",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-340",
+      "name": "Benchmark Target Role 340",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-341",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-341",
+      "name": "Benchmark Target Role 341",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-342",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-342",
+      "name": "Benchmark Target Role 342",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-343",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-343",
+      "name": "Benchmark Target Role 343",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-344",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-344",
+      "name": "Benchmark Target Role 344",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-345",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-345",
+      "name": "Benchmark Target Role 345",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-346",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-346",
+      "name": "Benchmark Target Role 346",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-347",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-347",
+      "name": "Benchmark Target Role 347",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-348",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-348",
+      "name": "Benchmark Target Role 348",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-349",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-349",
+      "name": "Benchmark Target Role 349",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-350",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-350",
+      "name": "Benchmark Target Role 350",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-351",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-351",
+      "name": "Benchmark Target Role 351",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-352",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-352",
+      "name": "Benchmark Target Role 352",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-353",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-353",
+      "name": "Benchmark Target Role 353",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-354",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-354",
+      "name": "Benchmark Target Role 354",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-355",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-355",
+      "name": "Benchmark Target Role 355",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-356",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-356",
+      "name": "Benchmark Target Role 356",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-357",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-357",
+      "name": "Benchmark Target Role 357",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-358",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-358",
+      "name": "Benchmark Target Role 358",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-359",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-359",
+      "name": "Benchmark Target Role 359",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-360",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-360",
+      "name": "Benchmark Target Role 360",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-361",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-361",
+      "name": "Benchmark Target Role 361",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-362",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-362",
+      "name": "Benchmark Target Role 362",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-363",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-363",
+      "name": "Benchmark Target Role 363",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-364",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-364",
+      "name": "Benchmark Target Role 364",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-365",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-365",
+      "name": "Benchmark Target Role 365",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-366",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-366",
+      "name": "Benchmark Target Role 366",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-367",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-367",
+      "name": "Benchmark Target Role 367",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-368",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-368",
+      "name": "Benchmark Target Role 368",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-369",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-369",
+      "name": "Benchmark Target Role 369",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-370",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-370",
+      "name": "Benchmark Target Role 370",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-371",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-371",
+      "name": "Benchmark Target Role 371",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-372",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-372",
+      "name": "Benchmark Target Role 372",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-373",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-373",
+      "name": "Benchmark Target Role 373",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-374",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-374",
+      "name": "Benchmark Target Role 374",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-375",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-375",
+      "name": "Benchmark Target Role 375",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-376",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-376",
+      "name": "Benchmark Target Role 376",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-377",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-377",
+      "name": "Benchmark Target Role 377",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-378",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-378",
+      "name": "Benchmark Target Role 378",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-379",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-379",
+      "name": "Benchmark Target Role 379",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-380",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-380",
+      "name": "Benchmark Target Role 380",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-381",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-381",
+      "name": "Benchmark Target Role 381",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-382",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-382",
+      "name": "Benchmark Target Role 382",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-383",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-383",
+      "name": "Benchmark Target Role 383",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-384",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-384",
+      "name": "Benchmark Target Role 384",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-385",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-385",
+      "name": "Benchmark Target Role 385",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-386",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-386",
+      "name": "Benchmark Target Role 386",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-387",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-387",
+      "name": "Benchmark Target Role 387",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-388",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-388",
+      "name": "Benchmark Target Role 388",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-389",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-389",
+      "name": "Benchmark Target Role 389",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-390",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-390",
+      "name": "Benchmark Target Role 390",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-391",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-391",
+      "name": "Benchmark Target Role 391",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-392",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-392",
+      "name": "Benchmark Target Role 392",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-393",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-393",
+      "name": "Benchmark Target Role 393",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-394",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-394",
+      "name": "Benchmark Target Role 394",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-395",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-395",
+      "name": "Benchmark Target Role 395",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-396",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-396",
+      "name": "Benchmark Target Role 396",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-397",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-397",
+      "name": "Benchmark Target Role 397",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-398",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-398",
+      "name": "Benchmark Target Role 398",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-399",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-399",
+      "name": "Benchmark Target Role 399",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-400",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-400",
+      "name": "Benchmark Target Role 400",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-401",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-401",
+      "name": "Benchmark Target Role 401",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-402",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-402",
+      "name": "Benchmark Target Role 402",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-403",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-403",
+      "name": "Benchmark Target Role 403",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-404",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-404",
+      "name": "Benchmark Target Role 404",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-405",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-405",
+      "name": "Benchmark Target Role 405",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-406",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-406",
+      "name": "Benchmark Target Role 406",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-407",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-407",
+      "name": "Benchmark Target Role 407",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-408",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-408",
+      "name": "Benchmark Target Role 408",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-409",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-409",
+      "name": "Benchmark Target Role 409",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-410",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-410",
+      "name": "Benchmark Target Role 410",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-411",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-411",
+      "name": "Benchmark Target Role 411",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-412",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-412",
+      "name": "Benchmark Target Role 412",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-413",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-413",
+      "name": "Benchmark Target Role 413",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-414",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-414",
+      "name": "Benchmark Target Role 414",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-415",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-415",
+      "name": "Benchmark Target Role 415",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-416",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-416",
+      "name": "Benchmark Target Role 416",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-417",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-417",
+      "name": "Benchmark Target Role 417",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-418",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-418",
+      "name": "Benchmark Target Role 418",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-419",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-419",
+      "name": "Benchmark Target Role 419",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-420",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-420",
+      "name": "Benchmark Target Role 420",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-421",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-421",
+      "name": "Benchmark Target Role 421",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-422",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-422",
+      "name": "Benchmark Target Role 422",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-423",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-423",
+      "name": "Benchmark Target Role 423",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-424",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-424",
+      "name": "Benchmark Target Role 424",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-425",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-425",
+      "name": "Benchmark Target Role 425",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-426",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-426",
+      "name": "Benchmark Target Role 426",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-427",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-427",
+      "name": "Benchmark Target Role 427",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-428",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-428",
+      "name": "Benchmark Target Role 428",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-429",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-429",
+      "name": "Benchmark Target Role 429",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-430",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-430",
+      "name": "Benchmark Target Role 430",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-431",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-431",
+      "name": "Benchmark Target Role 431",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-432",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-432",
+      "name": "Benchmark Target Role 432",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-433",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-433",
+      "name": "Benchmark Target Role 433",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-434",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-434",
+      "name": "Benchmark Target Role 434",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-435",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-435",
+      "name": "Benchmark Target Role 435",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-436",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-436",
+      "name": "Benchmark Target Role 436",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-437",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-437",
+      "name": "Benchmark Target Role 437",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-438",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-438",
+      "name": "Benchmark Target Role 438",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-439",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-439",
+      "name": "Benchmark Target Role 439",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-440",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-440",
+      "name": "Benchmark Target Role 440",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-441",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-441",
+      "name": "Benchmark Target Role 441",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-442",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-442",
+      "name": "Benchmark Target Role 442",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-443",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-443",
+      "name": "Benchmark Target Role 443",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-444",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-444",
+      "name": "Benchmark Target Role 444",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-445",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-445",
+      "name": "Benchmark Target Role 445",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-446",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-446",
+      "name": "Benchmark Target Role 446",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-447",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-447",
+      "name": "Benchmark Target Role 447",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-448",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-448",
+      "name": "Benchmark Target Role 448",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-449",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-449",
+      "name": "Benchmark Target Role 449",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-450",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-450",
+      "name": "Benchmark Target Role 450",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-451",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-451",
+      "name": "Benchmark Target Role 451",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-452",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-452",
+      "name": "Benchmark Target Role 452",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-453",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-453",
+      "name": "Benchmark Target Role 453",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-454",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-454",
+      "name": "Benchmark Target Role 454",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-455",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-455",
+      "name": "Benchmark Target Role 455",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-456",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-456",
+      "name": "Benchmark Target Role 456",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-457",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-457",
+      "name": "Benchmark Target Role 457",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-458",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-458",
+      "name": "Benchmark Target Role 458",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-459",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-459",
+      "name": "Benchmark Target Role 459",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-460",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-460",
+      "name": "Benchmark Target Role 460",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-461",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-461",
+      "name": "Benchmark Target Role 461",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-462",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-462",
+      "name": "Benchmark Target Role 462",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-463",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-463",
+      "name": "Benchmark Target Role 463",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-464",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-464",
+      "name": "Benchmark Target Role 464",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-465",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-465",
+      "name": "Benchmark Target Role 465",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-466",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-466",
+      "name": "Benchmark Target Role 466",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-467",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-467",
+      "name": "Benchmark Target Role 467",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-468",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-468",
+      "name": "Benchmark Target Role 468",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-469",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-469",
+      "name": "Benchmark Target Role 469",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-470",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-470",
+      "name": "Benchmark Target Role 470",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-471",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-471",
+      "name": "Benchmark Target Role 471",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-472",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-472",
+      "name": "Benchmark Target Role 472",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-473",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-473",
+      "name": "Benchmark Target Role 473",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-474",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-474",
+      "name": "Benchmark Target Role 474",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-475",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-475",
+      "name": "Benchmark Target Role 475",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-476",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-476",
+      "name": "Benchmark Target Role 476",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-477",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-477",
+      "name": "Benchmark Target Role 477",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-478",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-478",
+      "name": "Benchmark Target Role 478",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-479",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-479",
+      "name": "Benchmark Target Role 479",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-480",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-480",
+      "name": "Benchmark Target Role 480",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-481",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-481",
+      "name": "Benchmark Target Role 481",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-482",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-482",
+      "name": "Benchmark Target Role 482",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-483",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-483",
+      "name": "Benchmark Target Role 483",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-484",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-484",
+      "name": "Benchmark Target Role 484",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-485",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-485",
+      "name": "Benchmark Target Role 485",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-486",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-486",
+      "name": "Benchmark Target Role 486",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-487",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-487",
+      "name": "Benchmark Target Role 487",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-488",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-488",
+      "name": "Benchmark Target Role 488",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-489",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-489",
+      "name": "Benchmark Target Role 489",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-490",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-490",
+      "name": "Benchmark Target Role 490",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-491",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-491",
+      "name": "Benchmark Target Role 491",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-492",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-492",
+      "name": "Benchmark Target Role 492",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-493",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-493",
+      "name": "Benchmark Target Role 493",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-494",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-494",
+      "name": "Benchmark Target Role 494",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-495",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-495",
+      "name": "Benchmark Target Role 495",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-496",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-496",
+      "name": "Benchmark Target Role 496",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-497",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-497",
+      "name": "Benchmark Target Role 497",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-498",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-498",
+      "name": "Benchmark Target Role 498",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-499",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-499",
+      "name": "Benchmark Target Role 499",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-500",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-500",
+      "name": "Benchmark Target Role 500",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-501",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-501",
+      "name": "Benchmark Target Role 501",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-502",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-502",
+      "name": "Benchmark Target Role 502",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-503",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-503",
+      "name": "Benchmark Target Role 503",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-504",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-504",
+      "name": "Benchmark Target Role 504",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-505",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-505",
+      "name": "Benchmark Target Role 505",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-506",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-506",
+      "name": "Benchmark Target Role 506",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-507",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-507",
+      "name": "Benchmark Target Role 507",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-508",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-508",
+      "name": "Benchmark Target Role 508",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-509",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-509",
+      "name": "Benchmark Target Role 509",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-510",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-510",
+      "name": "Benchmark Target Role 510",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-511",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-511",
+      "name": "Benchmark Target Role 511",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-512",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-512",
+      "name": "Benchmark Target Role 512",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-513",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-513",
+      "name": "Benchmark Target Role 513",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-514",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-514",
+      "name": "Benchmark Target Role 514",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-515",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-515",
+      "name": "Benchmark Target Role 515",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-516",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-516",
+      "name": "Benchmark Target Role 516",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-517",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-517",
+      "name": "Benchmark Target Role 517",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-518",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-518",
+      "name": "Benchmark Target Role 518",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-519",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-519",
+      "name": "Benchmark Target Role 519",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-520",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-520",
+      "name": "Benchmark Target Role 520",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-521",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-521",
+      "name": "Benchmark Target Role 521",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-522",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-522",
+      "name": "Benchmark Target Role 522",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-523",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-523",
+      "name": "Benchmark Target Role 523",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-524",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-524",
+      "name": "Benchmark Target Role 524",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-525",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-525",
+      "name": "Benchmark Target Role 525",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-526",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-526",
+      "name": "Benchmark Target Role 526",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-527",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-527",
+      "name": "Benchmark Target Role 527",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-528",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-528",
+      "name": "Benchmark Target Role 528",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-529",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-529",
+      "name": "Benchmark Target Role 529",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-530",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-530",
+      "name": "Benchmark Target Role 530",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-531",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-531",
+      "name": "Benchmark Target Role 531",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-532",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-532",
+      "name": "Benchmark Target Role 532",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-533",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-533",
+      "name": "Benchmark Target Role 533",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-534",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-534",
+      "name": "Benchmark Target Role 534",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-535",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-535",
+      "name": "Benchmark Target Role 535",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-536",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-536",
+      "name": "Benchmark Target Role 536",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-537",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-537",
+      "name": "Benchmark Target Role 537",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-538",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-538",
+      "name": "Benchmark Target Role 538",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-539",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-539",
+      "name": "Benchmark Target Role 539",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-540",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-540",
+      "name": "Benchmark Target Role 540",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-541",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-541",
+      "name": "Benchmark Target Role 541",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-542",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-542",
+      "name": "Benchmark Target Role 542",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-543",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-543",
+      "name": "Benchmark Target Role 543",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-544",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-544",
+      "name": "Benchmark Target Role 544",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-545",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-545",
+      "name": "Benchmark Target Role 545",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-546",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-546",
+      "name": "Benchmark Target Role 546",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-547",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-547",
+      "name": "Benchmark Target Role 547",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-548",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-548",
+      "name": "Benchmark Target Role 548",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-549",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-549",
+      "name": "Benchmark Target Role 549",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-550",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-550",
+      "name": "Benchmark Target Role 550",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-551",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-551",
+      "name": "Benchmark Target Role 551",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-552",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-552",
+      "name": "Benchmark Target Role 552",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-553",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-553",
+      "name": "Benchmark Target Role 553",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-554",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-554",
+      "name": "Benchmark Target Role 554",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-555",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-555",
+      "name": "Benchmark Target Role 555",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-556",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-556",
+      "name": "Benchmark Target Role 556",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-557",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-557",
+      "name": "Benchmark Target Role 557",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-558",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-558",
+      "name": "Benchmark Target Role 558",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-559",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-559",
+      "name": "Benchmark Target Role 559",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-560",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-560",
+      "name": "Benchmark Target Role 560",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-561",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-561",
+      "name": "Benchmark Target Role 561",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-562",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-562",
+      "name": "Benchmark Target Role 562",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-563",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-563",
+      "name": "Benchmark Target Role 563",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-564",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-564",
+      "name": "Benchmark Target Role 564",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-565",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-565",
+      "name": "Benchmark Target Role 565",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-566",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-566",
+      "name": "Benchmark Target Role 566",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-567",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-567",
+      "name": "Benchmark Target Role 567",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-568",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-568",
+      "name": "Benchmark Target Role 568",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-569",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-569",
+      "name": "Benchmark Target Role 569",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-570",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-570",
+      "name": "Benchmark Target Role 570",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-571",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-571",
+      "name": "Benchmark Target Role 571",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-572",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-572",
+      "name": "Benchmark Target Role 572",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-573",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-573",
+      "name": "Benchmark Target Role 573",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-574",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-574",
+      "name": "Benchmark Target Role 574",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-575",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-575",
+      "name": "Benchmark Target Role 575",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-576",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-576",
+      "name": "Benchmark Target Role 576",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-577",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-577",
+      "name": "Benchmark Target Role 577",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-578",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-578",
+      "name": "Benchmark Target Role 578",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-579",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-579",
+      "name": "Benchmark Target Role 579",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-580",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-580",
+      "name": "Benchmark Target Role 580",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-581",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-581",
+      "name": "Benchmark Target Role 581",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-582",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-582",
+      "name": "Benchmark Target Role 582",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-583",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-583",
+      "name": "Benchmark Target Role 583",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-584",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-584",
+      "name": "Benchmark Target Role 584",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-585",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-585",
+      "name": "Benchmark Target Role 585",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-586",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-586",
+      "name": "Benchmark Target Role 586",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-587",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-587",
+      "name": "Benchmark Target Role 587",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-588",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-588",
+      "name": "Benchmark Target Role 588",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-589",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-589",
+      "name": "Benchmark Target Role 589",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-590",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-590",
+      "name": "Benchmark Target Role 590",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-591",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-591",
+      "name": "Benchmark Target Role 591",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-592",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-592",
+      "name": "Benchmark Target Role 592",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-593",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-593",
+      "name": "Benchmark Target Role 593",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-594",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-594",
+      "name": "Benchmark Target Role 594",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-595",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-595",
+      "name": "Benchmark Target Role 595",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-596",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-596",
+      "name": "Benchmark Target Role 596",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-597",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-597",
+      "name": "Benchmark Target Role 597",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-598",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-598",
+      "name": "Benchmark Target Role 598",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-599",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-599",
+      "name": "Benchmark Target Role 599",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-600",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-600",
+      "name": "Benchmark Target Role 600",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-601",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-601",
+      "name": "Benchmark Target Role 601",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-602",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-602",
+      "name": "Benchmark Target Role 602",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-603",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-603",
+      "name": "Benchmark Target Role 603",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-604",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-604",
+      "name": "Benchmark Target Role 604",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-605",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-605",
+      "name": "Benchmark Target Role 605",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-606",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-606",
+      "name": "Benchmark Target Role 606",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-607",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-607",
+      "name": "Benchmark Target Role 607",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-608",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-608",
+      "name": "Benchmark Target Role 608",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-609",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-609",
+      "name": "Benchmark Target Role 609",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-610",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-610",
+      "name": "Benchmark Target Role 610",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-611",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-611",
+      "name": "Benchmark Target Role 611",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-612",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-612",
+      "name": "Benchmark Target Role 612",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-613",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-613",
+      "name": "Benchmark Target Role 613",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-614",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-614",
+      "name": "Benchmark Target Role 614",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-615",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-615",
+      "name": "Benchmark Target Role 615",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-616",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-616",
+      "name": "Benchmark Target Role 616",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-617",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-617",
+      "name": "Benchmark Target Role 617",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-618",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-618",
+      "name": "Benchmark Target Role 618",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-619",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-619",
+      "name": "Benchmark Target Role 619",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-620",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-620",
+      "name": "Benchmark Target Role 620",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-621",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-621",
+      "name": "Benchmark Target Role 621",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-622",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-622",
+      "name": "Benchmark Target Role 622",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-623",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-623",
+      "name": "Benchmark Target Role 623",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-624",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-624",
+      "name": "Benchmark Target Role 624",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-625",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-625",
+      "name": "Benchmark Target Role 625",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-626",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-626",
+      "name": "Benchmark Target Role 626",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-627",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-627",
+      "name": "Benchmark Target Role 627",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-628",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-628",
+      "name": "Benchmark Target Role 628",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-629",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-629",
+      "name": "Benchmark Target Role 629",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-630",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-630",
+      "name": "Benchmark Target Role 630",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-631",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-631",
+      "name": "Benchmark Target Role 631",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-632",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-632",
+      "name": "Benchmark Target Role 632",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-633",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-633",
+      "name": "Benchmark Target Role 633",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-634",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-634",
+      "name": "Benchmark Target Role 634",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-635",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-635",
+      "name": "Benchmark Target Role 635",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-636",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-636",
+      "name": "Benchmark Target Role 636",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-637",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-637",
+      "name": "Benchmark Target Role 637",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-638",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-638",
+      "name": "Benchmark Target Role 638",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-639",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-639",
+      "name": "Benchmark Target Role 639",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-640",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-640",
+      "name": "Benchmark Target Role 640",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-641",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-641",
+      "name": "Benchmark Target Role 641",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-642",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-642",
+      "name": "Benchmark Target Role 642",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-643",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-643",
+      "name": "Benchmark Target Role 643",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-644",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-644",
+      "name": "Benchmark Target Role 644",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-645",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-645",
+      "name": "Benchmark Target Role 645",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-646",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-646",
+      "name": "Benchmark Target Role 646",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-647",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-647",
+      "name": "Benchmark Target Role 647",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-648",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-648",
+      "name": "Benchmark Target Role 648",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-649",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-649",
+      "name": "Benchmark Target Role 649",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-650",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-650",
+      "name": "Benchmark Target Role 650",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-651",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-651",
+      "name": "Benchmark Target Role 651",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-652",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-652",
+      "name": "Benchmark Target Role 652",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-653",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-653",
+      "name": "Benchmark Target Role 653",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-654",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-654",
+      "name": "Benchmark Target Role 654",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-655",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-655",
+      "name": "Benchmark Target Role 655",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-656",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-656",
+      "name": "Benchmark Target Role 656",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-657",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-657",
+      "name": "Benchmark Target Role 657",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-658",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-658",
+      "name": "Benchmark Target Role 658",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-659",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-659",
+      "name": "Benchmark Target Role 659",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-660",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-660",
+      "name": "Benchmark Target Role 660",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-661",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-661",
+      "name": "Benchmark Target Role 661",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-662",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-662",
+      "name": "Benchmark Target Role 662",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-663",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-663",
+      "name": "Benchmark Target Role 663",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-664",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-664",
+      "name": "Benchmark Target Role 664",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-665",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-665",
+      "name": "Benchmark Target Role 665",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-666",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-666",
+      "name": "Benchmark Target Role 666",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-667",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-667",
+      "name": "Benchmark Target Role 667",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-668",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-668",
+      "name": "Benchmark Target Role 668",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-669",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-669",
+      "name": "Benchmark Target Role 669",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-670",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-670",
+      "name": "Benchmark Target Role 670",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-671",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-671",
+      "name": "Benchmark Target Role 671",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-672",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-672",
+      "name": "Benchmark Target Role 672",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-673",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-673",
+      "name": "Benchmark Target Role 673",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-674",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-674",
+      "name": "Benchmark Target Role 674",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-675",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-675",
+      "name": "Benchmark Target Role 675",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-676",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-676",
+      "name": "Benchmark Target Role 676",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-677",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-677",
+      "name": "Benchmark Target Role 677",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-678",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-678",
+      "name": "Benchmark Target Role 678",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-679",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-679",
+      "name": "Benchmark Target Role 679",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-680",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-680",
+      "name": "Benchmark Target Role 680",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-681",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-681",
+      "name": "Benchmark Target Role 681",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-682",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-682",
+      "name": "Benchmark Target Role 682",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-683",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-683",
+      "name": "Benchmark Target Role 683",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-684",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-684",
+      "name": "Benchmark Target Role 684",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-685",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-685",
+      "name": "Benchmark Target Role 685",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-686",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-686",
+      "name": "Benchmark Target Role 686",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-687",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-687",
+      "name": "Benchmark Target Role 687",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-688",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-688",
+      "name": "Benchmark Target Role 688",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-689",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-689",
+      "name": "Benchmark Target Role 689",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-690",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-690",
+      "name": "Benchmark Target Role 690",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-691",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-691",
+      "name": "Benchmark Target Role 691",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-692",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-692",
+      "name": "Benchmark Target Role 692",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-693",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-693",
+      "name": "Benchmark Target Role 693",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-694",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-694",
+      "name": "Benchmark Target Role 694",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-695",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-695",
+      "name": "Benchmark Target Role 695",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-696",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-696",
+      "name": "Benchmark Target Role 696",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-697",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-697",
+      "name": "Benchmark Target Role 697",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-698",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-698",
+      "name": "Benchmark Target Role 698",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-699",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-699",
+      "name": "Benchmark Target Role 699",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-700",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-700",
+      "name": "Benchmark Target Role 700",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-701",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-701",
+      "name": "Benchmark Target Role 701",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-702",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-702",
+      "name": "Benchmark Target Role 702",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-703",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-703",
+      "name": "Benchmark Target Role 703",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-704",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-704",
+      "name": "Benchmark Target Role 704",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-705",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-705",
+      "name": "Benchmark Target Role 705",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-706",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-706",
+      "name": "Benchmark Target Role 706",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-707",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-707",
+      "name": "Benchmark Target Role 707",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-708",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-708",
+      "name": "Benchmark Target Role 708",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-709",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-709",
+      "name": "Benchmark Target Role 709",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-710",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-710",
+      "name": "Benchmark Target Role 710",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-711",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-711",
+      "name": "Benchmark Target Role 711",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-712",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-712",
+      "name": "Benchmark Target Role 712",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-713",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-713",
+      "name": "Benchmark Target Role 713",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-714",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-714",
+      "name": "Benchmark Target Role 714",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-715",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-715",
+      "name": "Benchmark Target Role 715",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-716",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-716",
+      "name": "Benchmark Target Role 716",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-717",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-717",
+      "name": "Benchmark Target Role 717",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-718",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-718",
+      "name": "Benchmark Target Role 718",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-719",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-719",
+      "name": "Benchmark Target Role 719",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-720",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-720",
+      "name": "Benchmark Target Role 720",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-721",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-721",
+      "name": "Benchmark Target Role 721",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-722",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-722",
+      "name": "Benchmark Target Role 722",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-723",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-723",
+      "name": "Benchmark Target Role 723",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-724",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-724",
+      "name": "Benchmark Target Role 724",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-725",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-725",
+      "name": "Benchmark Target Role 725",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-726",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-726",
+      "name": "Benchmark Target Role 726",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-727",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-727",
+      "name": "Benchmark Target Role 727",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-728",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-728",
+      "name": "Benchmark Target Role 728",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-729",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-729",
+      "name": "Benchmark Target Role 729",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-730",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-730",
+      "name": "Benchmark Target Role 730",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-731",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-731",
+      "name": "Benchmark Target Role 731",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-732",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-732",
+      "name": "Benchmark Target Role 732",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-733",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-733",
+      "name": "Benchmark Target Role 733",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-734",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-734",
+      "name": "Benchmark Target Role 734",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-735",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-735",
+      "name": "Benchmark Target Role 735",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-736",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-736",
+      "name": "Benchmark Target Role 736",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-737",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-737",
+      "name": "Benchmark Target Role 737",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-738",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-738",
+      "name": "Benchmark Target Role 738",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-739",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-739",
+      "name": "Benchmark Target Role 739",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-740",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-740",
+      "name": "Benchmark Target Role 740",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-741",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-741",
+      "name": "Benchmark Target Role 741",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-742",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-742",
+      "name": "Benchmark Target Role 742",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-743",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-743",
+      "name": "Benchmark Target Role 743",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-744",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-744",
+      "name": "Benchmark Target Role 744",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-745",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-745",
+      "name": "Benchmark Target Role 745",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-746",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-746",
+      "name": "Benchmark Target Role 746",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-747",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-747",
+      "name": "Benchmark Target Role 747",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-748",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-748",
+      "name": "Benchmark Target Role 748",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-749",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-749",
+      "name": "Benchmark Target Role 749",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-750",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-750",
+      "name": "Benchmark Target Role 750",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-751",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-751",
+      "name": "Benchmark Target Role 751",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-752",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-752",
+      "name": "Benchmark Target Role 752",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-753",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-753",
+      "name": "Benchmark Target Role 753",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-754",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-754",
+      "name": "Benchmark Target Role 754",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-755",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-755",
+      "name": "Benchmark Target Role 755",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-756",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-756",
+      "name": "Benchmark Target Role 756",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-757",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-757",
+      "name": "Benchmark Target Role 757",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-758",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-758",
+      "name": "Benchmark Target Role 758",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-759",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-759",
+      "name": "Benchmark Target Role 759",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-760",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-760",
+      "name": "Benchmark Target Role 760",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-761",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-761",
+      "name": "Benchmark Target Role 761",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-762",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-762",
+      "name": "Benchmark Target Role 762",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-763",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-763",
+      "name": "Benchmark Target Role 763",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-764",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-764",
+      "name": "Benchmark Target Role 764",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-765",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-765",
+      "name": "Benchmark Target Role 765",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-766",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-766",
+      "name": "Benchmark Target Role 766",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-767",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-767",
+      "name": "Benchmark Target Role 767",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-768",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-768",
+      "name": "Benchmark Target Role 768",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-769",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-769",
+      "name": "Benchmark Target Role 769",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-770",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-770",
+      "name": "Benchmark Target Role 770",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-771",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-771",
+      "name": "Benchmark Target Role 771",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-772",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-772",
+      "name": "Benchmark Target Role 772",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-773",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-773",
+      "name": "Benchmark Target Role 773",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-774",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-774",
+      "name": "Benchmark Target Role 774",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-775",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-775",
+      "name": "Benchmark Target Role 775",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-776",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-776",
+      "name": "Benchmark Target Role 776",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-777",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-777",
+      "name": "Benchmark Target Role 777",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-778",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-778",
+      "name": "Benchmark Target Role 778",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-779",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-779",
+      "name": "Benchmark Target Role 779",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-780",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-780",
+      "name": "Benchmark Target Role 780",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-781",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-781",
+      "name": "Benchmark Target Role 781",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-782",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-782",
+      "name": "Benchmark Target Role 782",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-783",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-783",
+      "name": "Benchmark Target Role 783",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-784",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-784",
+      "name": "Benchmark Target Role 784",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-785",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-785",
+      "name": "Benchmark Target Role 785",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-786",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-786",
+      "name": "Benchmark Target Role 786",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-787",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-787",
+      "name": "Benchmark Target Role 787",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-788",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-788",
+      "name": "Benchmark Target Role 788",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-789",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-789",
+      "name": "Benchmark Target Role 789",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-790",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-790",
+      "name": "Benchmark Target Role 790",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-791",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-791",
+      "name": "Benchmark Target Role 791",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-792",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-792",
+      "name": "Benchmark Target Role 792",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-793",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-793",
+      "name": "Benchmark Target Role 793",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-794",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-794",
+      "name": "Benchmark Target Role 794",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-795",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-795",
+      "name": "Benchmark Target Role 795",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-796",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-796",
+      "name": "Benchmark Target Role 796",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-797",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-797",
+      "name": "Benchmark Target Role 797",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-798",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-798",
+      "name": "Benchmark Target Role 798",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-799",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-799",
+      "name": "Benchmark Target Role 799",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-800",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-800",
+      "name": "Benchmark Target Role 800",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-801",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-801",
+      "name": "Benchmark Target Role 801",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-802",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-802",
+      "name": "Benchmark Target Role 802",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-803",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-803",
+      "name": "Benchmark Target Role 803",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-804",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-804",
+      "name": "Benchmark Target Role 804",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-805",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-805",
+      "name": "Benchmark Target Role 805",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-806",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-806",
+      "name": "Benchmark Target Role 806",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-807",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-807",
+      "name": "Benchmark Target Role 807",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-808",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-808",
+      "name": "Benchmark Target Role 808",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-809",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-809",
+      "name": "Benchmark Target Role 809",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-810",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-810",
+      "name": "Benchmark Target Role 810",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-811",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-811",
+      "name": "Benchmark Target Role 811",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-812",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-812",
+      "name": "Benchmark Target Role 812",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-813",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-813",
+      "name": "Benchmark Target Role 813",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-814",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-814",
+      "name": "Benchmark Target Role 814",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-815",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-815",
+      "name": "Benchmark Target Role 815",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-816",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-816",
+      "name": "Benchmark Target Role 816",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-817",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-817",
+      "name": "Benchmark Target Role 817",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-818",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-818",
+      "name": "Benchmark Target Role 818",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-819",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-819",
+      "name": "Benchmark Target Role 819",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-820",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-820",
+      "name": "Benchmark Target Role 820",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-821",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-821",
+      "name": "Benchmark Target Role 821",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-822",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-822",
+      "name": "Benchmark Target Role 822",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-823",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-823",
+      "name": "Benchmark Target Role 823",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-824",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-824",
+      "name": "Benchmark Target Role 824",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-825",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-825",
+      "name": "Benchmark Target Role 825",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-826",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-826",
+      "name": "Benchmark Target Role 826",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-827",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-827",
+      "name": "Benchmark Target Role 827",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-828",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-828",
+      "name": "Benchmark Target Role 828",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-829",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-829",
+      "name": "Benchmark Target Role 829",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-830",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-830",
+      "name": "Benchmark Target Role 830",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-831",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-831",
+      "name": "Benchmark Target Role 831",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-832",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-832",
+      "name": "Benchmark Target Role 832",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-833",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-833",
+      "name": "Benchmark Target Role 833",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-834",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-834",
+      "name": "Benchmark Target Role 834",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-835",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-835",
+      "name": "Benchmark Target Role 835",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-836",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-836",
+      "name": "Benchmark Target Role 836",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-837",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-837",
+      "name": "Benchmark Target Role 837",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-838",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-838",
+      "name": "Benchmark Target Role 838",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-839",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-839",
+      "name": "Benchmark Target Role 839",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-840",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-840",
+      "name": "Benchmark Target Role 840",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-841",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-841",
+      "name": "Benchmark Target Role 841",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-842",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-842",
+      "name": "Benchmark Target Role 842",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-843",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-843",
+      "name": "Benchmark Target Role 843",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-844",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-844",
+      "name": "Benchmark Target Role 844",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-845",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-845",
+      "name": "Benchmark Target Role 845",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-846",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-846",
+      "name": "Benchmark Target Role 846",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-847",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-847",
+      "name": "Benchmark Target Role 847",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-848",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-848",
+      "name": "Benchmark Target Role 848",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-849",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-849",
+      "name": "Benchmark Target Role 849",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-850",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-850",
+      "name": "Benchmark Target Role 850",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-851",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-851",
+      "name": "Benchmark Target Role 851",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-852",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-852",
+      "name": "Benchmark Target Role 852",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-853",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-853",
+      "name": "Benchmark Target Role 853",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-854",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-854",
+      "name": "Benchmark Target Role 854",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-855",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-855",
+      "name": "Benchmark Target Role 855",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-856",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-856",
+      "name": "Benchmark Target Role 856",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-857",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-857",
+      "name": "Benchmark Target Role 857",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-858",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-858",
+      "name": "Benchmark Target Role 858",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-859",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-859",
+      "name": "Benchmark Target Role 859",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-860",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-860",
+      "name": "Benchmark Target Role 860",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-861",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-861",
+      "name": "Benchmark Target Role 861",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-862",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-862",
+      "name": "Benchmark Target Role 862",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-863",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-863",
+      "name": "Benchmark Target Role 863",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-864",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-864",
+      "name": "Benchmark Target Role 864",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-865",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-865",
+      "name": "Benchmark Target Role 865",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-866",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-866",
+      "name": "Benchmark Target Role 866",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-867",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-867",
+      "name": "Benchmark Target Role 867",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-868",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-868",
+      "name": "Benchmark Target Role 868",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-869",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-869",
+      "name": "Benchmark Target Role 869",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-870",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-870",
+      "name": "Benchmark Target Role 870",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-871",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-871",
+      "name": "Benchmark Target Role 871",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-872",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-872",
+      "name": "Benchmark Target Role 872",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-873",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-873",
+      "name": "Benchmark Target Role 873",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-874",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-874",
+      "name": "Benchmark Target Role 874",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-875",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-875",
+      "name": "Benchmark Target Role 875",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-876",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-876",
+      "name": "Benchmark Target Role 876",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-877",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-877",
+      "name": "Benchmark Target Role 877",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-878",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-878",
+      "name": "Benchmark Target Role 878",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-879",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-879",
+      "name": "Benchmark Target Role 879",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-880",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-880",
+      "name": "Benchmark Target Role 880",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-881",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-881",
+      "name": "Benchmark Target Role 881",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-882",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-882",
+      "name": "Benchmark Target Role 882",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-883",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-883",
+      "name": "Benchmark Target Role 883",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-884",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-884",
+      "name": "Benchmark Target Role 884",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-885",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-885",
+      "name": "Benchmark Target Role 885",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-886",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-886",
+      "name": "Benchmark Target Role 886",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-887",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-887",
+      "name": "Benchmark Target Role 887",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-888",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-888",
+      "name": "Benchmark Target Role 888",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-889",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-889",
+      "name": "Benchmark Target Role 889",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-890",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-890",
+      "name": "Benchmark Target Role 890",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-891",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-891",
+      "name": "Benchmark Target Role 891",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-892",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-892",
+      "name": "Benchmark Target Role 892",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-893",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-893",
+      "name": "Benchmark Target Role 893",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-894",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-894",
+      "name": "Benchmark Target Role 894",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-895",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-895",
+      "name": "Benchmark Target Role 895",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-896",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-896",
+      "name": "Benchmark Target Role 896",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-897",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-897",
+      "name": "Benchmark Target Role 897",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-898",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-898",
+      "name": "Benchmark Target Role 898",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-899",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-899",
+      "name": "Benchmark Target Role 899",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-900",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-900",
+      "name": "Benchmark Target Role 900",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-901",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-901",
+      "name": "Benchmark Target Role 901",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-902",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-902",
+      "name": "Benchmark Target Role 902",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-903",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-903",
+      "name": "Benchmark Target Role 903",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-904",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-904",
+      "name": "Benchmark Target Role 904",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-905",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-905",
+      "name": "Benchmark Target Role 905",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-906",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-906",
+      "name": "Benchmark Target Role 906",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-907",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-907",
+      "name": "Benchmark Target Role 907",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-908",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-908",
+      "name": "Benchmark Target Role 908",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-909",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-909",
+      "name": "Benchmark Target Role 909",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-910",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-910",
+      "name": "Benchmark Target Role 910",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-911",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-911",
+      "name": "Benchmark Target Role 911",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-912",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-912",
+      "name": "Benchmark Target Role 912",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-913",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-913",
+      "name": "Benchmark Target Role 913",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-914",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-914",
+      "name": "Benchmark Target Role 914",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-915",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-915",
+      "name": "Benchmark Target Role 915",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-916",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-916",
+      "name": "Benchmark Target Role 916",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-917",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-917",
+      "name": "Benchmark Target Role 917",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-918",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-918",
+      "name": "Benchmark Target Role 918",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-919",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-919",
+      "name": "Benchmark Target Role 919",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-920",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-920",
+      "name": "Benchmark Target Role 920",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-921",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-921",
+      "name": "Benchmark Target Role 921",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-922",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-922",
+      "name": "Benchmark Target Role 922",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-923",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-923",
+      "name": "Benchmark Target Role 923",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-924",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-924",
+      "name": "Benchmark Target Role 924",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-925",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-925",
+      "name": "Benchmark Target Role 925",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-926",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-926",
+      "name": "Benchmark Target Role 926",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-927",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-927",
+      "name": "Benchmark Target Role 927",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-928",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-928",
+      "name": "Benchmark Target Role 928",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-929",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-929",
+      "name": "Benchmark Target Role 929",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-930",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-930",
+      "name": "Benchmark Target Role 930",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-931",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-931",
+      "name": "Benchmark Target Role 931",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-932",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-932",
+      "name": "Benchmark Target Role 932",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-933",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-933",
+      "name": "Benchmark Target Role 933",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-934",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-934",
+      "name": "Benchmark Target Role 934",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-935",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-935",
+      "name": "Benchmark Target Role 935",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-936",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-936",
+      "name": "Benchmark Target Role 936",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-937",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-937",
+      "name": "Benchmark Target Role 937",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-938",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-938",
+      "name": "Benchmark Target Role 938",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-939",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-939",
+      "name": "Benchmark Target Role 939",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-940",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-940",
+      "name": "Benchmark Target Role 940",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-941",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-941",
+      "name": "Benchmark Target Role 941",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-942",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-942",
+      "name": "Benchmark Target Role 942",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-943",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-943",
+      "name": "Benchmark Target Role 943",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-944",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-944",
+      "name": "Benchmark Target Role 944",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-945",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-945",
+      "name": "Benchmark Target Role 945",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-946",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-946",
+      "name": "Benchmark Target Role 946",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-947",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-947",
+      "name": "Benchmark Target Role 947",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-948",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-948",
+      "name": "Benchmark Target Role 948",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-949",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-949",
+      "name": "Benchmark Target Role 949",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-950",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-950",
+      "name": "Benchmark Target Role 950",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-951",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-951",
+      "name": "Benchmark Target Role 951",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-952",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-952",
+      "name": "Benchmark Target Role 952",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-953",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-953",
+      "name": "Benchmark Target Role 953",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-954",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-954",
+      "name": "Benchmark Target Role 954",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-955",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-955",
+      "name": "Benchmark Target Role 955",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-956",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-956",
+      "name": "Benchmark Target Role 956",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-957",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-957",
+      "name": "Benchmark Target Role 957",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-958",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-958",
+      "name": "Benchmark Target Role 958",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-959",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-959",
+      "name": "Benchmark Target Role 959",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-960",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-960",
+      "name": "Benchmark Target Role 960",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-961",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-961",
+      "name": "Benchmark Target Role 961",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-962",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-962",
+      "name": "Benchmark Target Role 962",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-963",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-963",
+      "name": "Benchmark Target Role 963",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-964",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-964",
+      "name": "Benchmark Target Role 964",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-965",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-965",
+      "name": "Benchmark Target Role 965",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-966",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-966",
+      "name": "Benchmark Target Role 966",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-967",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-967",
+      "name": "Benchmark Target Role 967",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-968",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-968",
+      "name": "Benchmark Target Role 968",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-969",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-969",
+      "name": "Benchmark Target Role 969",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-970",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-970",
+      "name": "Benchmark Target Role 970",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-971",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-971",
+      "name": "Benchmark Target Role 971",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-972",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-972",
+      "name": "Benchmark Target Role 972",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-973",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-973",
+      "name": "Benchmark Target Role 973",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-974",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-974",
+      "name": "Benchmark Target Role 974",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-975",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-975",
+      "name": "Benchmark Target Role 975",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-976",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-976",
+      "name": "Benchmark Target Role 976",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-977",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-977",
+      "name": "Benchmark Target Role 977",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-978",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-978",
+      "name": "Benchmark Target Role 978",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-979",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-979",
+      "name": "Benchmark Target Role 979",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-980",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-980",
+      "name": "Benchmark Target Role 980",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-981",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-981",
+      "name": "Benchmark Target Role 981",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-982",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-982",
+      "name": "Benchmark Target Role 982",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-983",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-983",
+      "name": "Benchmark Target Role 983",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-984",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-984",
+      "name": "Benchmark Target Role 984",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-985",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-985",
+      "name": "Benchmark Target Role 985",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-986",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-986",
+      "name": "Benchmark Target Role 986",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-987",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-987",
+      "name": "Benchmark Target Role 987",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-988",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-988",
+      "name": "Benchmark Target Role 988",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-989",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-989",
+      "name": "Benchmark Target Role 989",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-990",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-990",
+      "name": "Benchmark Target Role 990",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-991",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-991",
+      "name": "Benchmark Target Role 991",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-992",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-992",
+      "name": "Benchmark Target Role 992",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-993",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-993",
+      "name": "Benchmark Target Role 993",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-994",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-994",
+      "name": "Benchmark Target Role 994",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-995",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-995",
+      "name": "Benchmark Target Role 995",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-996",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-996",
+      "name": "Benchmark Target Role 996",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-997",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-997",
+      "name": "Benchmark Target Role 997",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-998",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-998",
+      "name": "Benchmark Target Role 998",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "RQ2-10K-TR-999",
+      "dataset": "10k",
+      "code": "RQ2-10K-TR-999",
+      "name": "Benchmark Target Role 999",
+      "status": "PUBLISHED"
+    }
+  ]
+}

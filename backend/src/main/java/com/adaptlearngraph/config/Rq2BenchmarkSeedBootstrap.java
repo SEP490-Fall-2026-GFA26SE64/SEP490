@@ -13,15 +13,17 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 /**
  * Idempotent automatic seed bootstrap for Research Question 2 (Graph Latency Benchmark).
- * Runs at application startup only when {@code rq2-benchmark.seed-enabled=true} (local dev; never
- * production/deployment, where the ~650k benchmark relationships pollute the main graph), provisioning 1k, 5k, and 10k
- * isolated multi-layer benchmark subgraphs in Neo4j covering all 8 catalog node labels
+ * Runs at application startup only when {@code rq2-benchmark.seed-enabled=true}, provisioning 1k and 10k
+ * isolated multi-layer benchmark subgraphs in both Neo4j and PostgreSQL covering all 8 catalog layers
  * (Department, JobPosition, TargetRole, Level, Competency, MicroSkill, LearningModule, Certificate)
  * and all 9 relationship types without affecting real business entities.
  */
@@ -38,10 +40,14 @@ public class Rq2BenchmarkSeedBootstrap implements ApplicationRunner {
     public static final int EXPECTED_LAYER_COUNT = 8;
 
     private final ObjectProvider<Driver> driverProvider;
+    private final ObjectProvider<JdbcTemplate> jdbcProvider;
     private final ConfigurableApplicationContext context;
 
-    public Rq2BenchmarkSeedBootstrap(ObjectProvider<Driver> driverProvider, ConfigurableApplicationContext context) {
+    public Rq2BenchmarkSeedBootstrap(ObjectProvider<Driver> driverProvider,
+                                     ObjectProvider<JdbcTemplate> jdbcProvider,
+                                     ConfigurableApplicationContext context) {
         this.driverProvider = driverProvider;
+        this.jdbcProvider = jdbcProvider;
         this.context = context;
     }
 
@@ -52,25 +58,208 @@ public class Rq2BenchmarkSeedBootstrap implements ApplicationRunner {
         }
         try {
             Driver driver = driverProvider.getIfAvailable();
-            if (driver == null) {
-                log.info("Neo4j driver not available, skipping RQ2 benchmark seed bootstrap.");
-                return;
+            if (driver != null) {
+                ensureAllBenchmarkScalesSeeded(driver);
+            } else {
+                log.info("Neo4j driver not available, skipping Neo4j RQ2 benchmark seed bootstrap.");
             }
-            ensureAllBenchmarkScalesSeeded(driver);
         } catch (Exception e) {
-            log.warn("Non-fatal RQ2 benchmark seed bootstrap notice: {}", e.getMessage());
+            log.warn("Non-fatal Neo4j RQ2 benchmark seed bootstrap notice: {}", e.getMessage());
+        }
+        try {
+            JdbcTemplate jdbc = jdbcProvider.getIfAvailable();
+            if (jdbc != null) {
+                ensureAllPostgresScalesSeeded(jdbc);
+            } else {
+                log.info("JdbcTemplate not available, skipping PostgreSQL RQ2 benchmark seed bootstrap.");
+            }
+        } catch (Exception e) {
+            log.warn("Non-fatal PostgreSQL RQ2 benchmark seed bootstrap notice: {}", e.getMessage());
         }
     }
 
     public static void ensureAllBenchmarkScalesSeeded(Driver driver) {
+        pruneUnusedNeo4jScales(driver);
         ensureScaleSeeded(driver, "1k", 1000);
-        ensureScaleSeeded(driver, "5k", 5000);
         ensureScaleSeeded(driver, "10k", 10000);
         preWarmAllScales(driver);
     }
 
+    public static void ensureAllPostgresScalesSeeded(JdbcTemplate jdbc) {
+        pruneUnusedPostgresScales(jdbc);
+        ensurePostgresScaleSeeded(jdbc, "1k", 1000);
+        ensurePostgresScaleSeeded(jdbc, "10k", 10000);
+    }
+
     /**
-     * Pre-warms Neo4j page cache, Cypher query plan cache, and JVM JIT paths across all 3 scales
+     * Removes legacy 5k and any non-1k/10k RQ2 partitions from Neo4j to conserve local storage.
+     */
+    public static void pruneUnusedNeo4jScales(Driver driver) {
+        try (Session session = driver.session()) {
+            long deletedRels;
+            do {
+                deletedRels = session.run(
+                        """
+                        MATCH (n:RQ2Benchmark)-[r]-()
+                        WHERE (n.dataset IS NULL OR NOT n.dataset IN ['1k', '10k'])
+                           OR n.id STARTS WITH 'RQ2-5K-'
+                        WITH r LIMIT 10000 DELETE r RETURN count(r) AS cnt
+                        """
+                ).single().get("cnt").asLong();
+            } while (deletedRels > 0);
+
+            long deletedNodes;
+            do {
+                deletedNodes = session.run(
+                        """
+                        MATCH (n:RQ2Benchmark)
+                        WHERE (n.dataset IS NULL OR NOT n.dataset IN ['1k', '10k'])
+                           OR n.id STARTS WITH 'RQ2-5K-'
+                        WITH n LIMIT 2000 DELETE n RETURN count(n) AS cnt
+                        """
+                ).single().get("cnt").asLong();
+            } while (deletedNodes > 0);
+        } catch (Exception e) {
+            log.warn("Non-fatal RQ2 Neo4j prune notice: {}", e.getMessage());
+        }
+    }
+
+    public static void pruneUnusedPostgresScales(JdbcTemplate jdbc) {
+        for (String table : List.of(
+                "rq2_benchmark_edge", "rq2_department", "rq2_job_position", "rq2_target_role",
+                "rq2_level", "rq2_competency", "rq2_micro_skill", "rq2_learning_module", "rq2_certificate")) {
+            jdbc.update("DELETE FROM " + table + " WHERE dataset NOT IN ('1k', '10k')");
+        }
+    }
+
+    public static synchronized void ensurePostgresScaleSeeded(JdbcTemplate jdbc, String scale, int expectedNodes) {
+        String scaleLower = scale.toLowerCase();
+        String scaleUpper = scale.toUpperCase();
+        String prefix = "RQ2-" + scaleUpper + "-";
+        int chains = expectedNodes / 10;
+        int crossBranching = Math.max(2, expectedNodes / 100);
+        int upperBranching = Math.max(2, crossBranching / 2);
+        long expectedRels = expectedRelationshipCount(expectedNodes);
+
+        Long currentDepts = jdbc.queryForObject(
+                "SELECT count(*) FROM rq2_department WHERE dataset = ?", Long.class, scaleLower);
+        Long currentEdges = jdbc.queryForObject(
+                "SELECT count(*) FROM rq2_benchmark_edge WHERE dataset = ?", Long.class, scaleLower);
+        if (currentDepts != null && currentDepts == chains && currentEdges != null && currentEdges == expectedRels) {
+            return;
+        }
+
+        log.info("Seeding PostgreSQL RQ2 benchmark partition for scale {} ({} nodes across 8 tables, {} edges)...",
+                scaleLower, expectedNodes, expectedRels);
+
+        for (String table : List.of(
+                "rq2_benchmark_edge", "rq2_department", "rq2_job_position", "rq2_target_role",
+                "rq2_level", "rq2_competency", "rq2_micro_skill", "rq2_learning_module", "rq2_certificate")) {
+            jdbc.update("DELETE FROM " + table + " WHERE dataset = ?", scaleLower);
+        }
+
+        List<Object[]> depts = new ArrayList<>(chains);
+        List<Object[]> jps = new ArrayList<>(chains);
+        List<Object[]> roles = new ArrayList<>(chains);
+        List<Object[]> levels = new ArrayList<>(chains);
+        List<Object[]> comps = new ArrayList<>(chains);
+        List<Object[]> skills = new ArrayList<>(chains * 3);
+        List<Object[]> mods = new ArrayList<>(chains);
+        List<Object[]> certs = new ArrayList<>(chains);
+        List<Object[]> edges = new ArrayList<>((int) Math.min(Integer.MAX_VALUE, expectedRels));
+
+        for (int c = 0; c < chains; c++) {
+            String deptId = prefix + "DEPT-" + c;
+            String jpId = prefix + "JP-" + c;
+            String trId = prefix + "TR-" + c;
+            String lvId = prefix + "LV-" + c;
+            String compId = prefix + "COMP-" + c;
+            String msAId = prefix + "MS-A-" + c;
+            String msBId = prefix + "MS-B-" + c;
+            String msCId = prefix + "MS-C-" + c;
+            String modId = prefix + "MOD-" + c;
+            String certId = prefix + "CERT-" + c;
+
+            depts.add(new Object[]{deptId, scaleLower, deptId, "Benchmark Department " + c, "ACTIVE"});
+            jps.add(new Object[]{jpId, scaleLower, jpId, "Benchmark Job Position " + c, "ACTIVE"});
+            roles.add(new Object[]{trId, scaleLower, trId, "Benchmark Target Role " + c, "PUBLISHED"});
+            levels.add(new Object[]{lvId, scaleLower, lvId, "Senior Level " + c, 1, "ACTIVE"});
+            comps.add(new Object[]{compId, scaleLower, compId, "Benchmark Competency " + c, "ACTIVE"});
+            skills.add(new Object[]{msAId, scaleLower, msAId, "Advanced Micro-Skill " + c, "ADVANCED", "ACTIVE"});
+            skills.add(new Object[]{msBId, scaleLower, msBId, "Intermediate Micro-Skill " + c, "INTERMEDIATE", "ACTIVE"});
+            skills.add(new Object[]{msCId, scaleLower, msCId, "Foundation Micro-Skill " + c, "FOUNDATION", "ACTIVE"});
+            mods.add(new Object[]{modId, scaleLower, modId, "Benchmark Learning Module " + c, 45, "ACTIVE"});
+            certs.add(new Object[]{certId, scaleLower, certId, "Benchmark Certificate " + c, "ACTIVE"});
+
+            edges.add(new Object[]{scaleLower, deptId, jpId, "HAS_JOB_POSITION"});
+            edges.add(new Object[]{scaleLower, jpId, trId, "HAS_ROLE"});
+            edges.add(new Object[]{scaleLower, trId, lvId, "HAS_LEVEL"});
+            edges.add(new Object[]{scaleLower, lvId, compId, "HAS_COMPETENCY"});
+            edges.add(new Object[]{scaleLower, compId, msAId, "HAS_SKILL"});
+            edges.add(new Object[]{scaleLower, lvId, msAId, "REQUIRES_SKILL"});
+            edges.add(new Object[]{scaleLower, trId, msAId, "REQUIRES_SKILL"});
+            edges.add(new Object[]{scaleLower, modId, msAId, "TEACHES"});
+            edges.add(new Object[]{scaleLower, msAId, msBId, "HAS_SKILL_PREREQUISITE"});
+            edges.add(new Object[]{scaleLower, msBId, msCId, "HAS_SKILL_PREREQUISITE"});
+            edges.add(new Object[]{scaleLower, msCId, certId, "REQUIRES_CERTIFICATE"});
+        }
+
+        for (int c = 0; c < chains; c++) {
+            String lvId = prefix + "LV-" + c;
+            String compId = prefix + "COMP-" + c;
+            String msAId = prefix + "MS-A-" + c;
+            String msBId = prefix + "MS-B-" + c;
+            for (int k = 1; k <= crossBranching; k++) {
+                int nextC = (c + k) % chains;
+                edges.add(new Object[]{scaleLower, lvId, prefix + "COMP-" + nextC, "HAS_COMPETENCY"});
+                edges.add(new Object[]{scaleLower, compId, prefix + "MS-A-" + nextC, "HAS_SKILL"});
+                edges.add(new Object[]{scaleLower, msAId, prefix + "MS-B-" + nextC, "HAS_SKILL_PREREQUISITE"});
+                edges.add(new Object[]{scaleLower, msBId, prefix + "MS-C-" + nextC, "HAS_SKILL_PREREQUISITE"});
+            }
+            String jpId = prefix + "JP-" + c;
+            String trId = prefix + "TR-" + c;
+            for (int k = 1; k <= upperBranching; k++) {
+                int nextC = (c + k) % chains;
+                edges.add(new Object[]{scaleLower, jpId, prefix + "TR-" + nextC, "HAS_ROLE"});
+                edges.add(new Object[]{scaleLower, trId, prefix + "LV-" + nextC, "HAS_LEVEL"});
+            }
+        }
+
+        final int batchSize = 1000;
+        jdbc.batchUpdate("INSERT INTO rq2_department (id, dataset, code, name, status) VALUES (?, ?, ?, ?, ?)", depts, batchSize, (ps, r) -> {
+            ps.setString(1, (String) r[0]); ps.setString(2, (String) r[1]); ps.setString(3, (String) r[2]); ps.setString(4, (String) r[3]); ps.setString(5, (String) r[4]);
+        });
+        jdbc.batchUpdate("INSERT INTO rq2_job_position (id, dataset, code, name, status) VALUES (?, ?, ?, ?, ?)", jps, batchSize, (ps, r) -> {
+            ps.setString(1, (String) r[0]); ps.setString(2, (String) r[1]); ps.setString(3, (String) r[2]); ps.setString(4, (String) r[3]); ps.setString(5, (String) r[4]);
+        });
+        jdbc.batchUpdate("INSERT INTO rq2_target_role (id, dataset, code, name, status) VALUES (?, ?, ?, ?, ?)", roles, batchSize, (ps, r) -> {
+            ps.setString(1, (String) r[0]); ps.setString(2, (String) r[1]); ps.setString(3, (String) r[2]); ps.setString(4, (String) r[3]); ps.setString(5, (String) r[4]);
+        });
+        jdbc.batchUpdate("INSERT INTO rq2_level (id, dataset, code, name, rank, status) VALUES (?, ?, ?, ?, ?, ?)", levels, batchSize, (ps, r) -> {
+            ps.setString(1, (String) r[0]); ps.setString(2, (String) r[1]); ps.setString(3, (String) r[2]); ps.setString(4, (String) r[3]); ps.setInt(5, (Integer) r[4]); ps.setString(6, (String) r[5]);
+        });
+        jdbc.batchUpdate("INSERT INTO rq2_competency (id, dataset, code, name, status) VALUES (?, ?, ?, ?, ?)", comps, batchSize, (ps, r) -> {
+            ps.setString(1, (String) r[0]); ps.setString(2, (String) r[1]); ps.setString(3, (String) r[2]); ps.setString(4, (String) r[3]); ps.setString(5, (String) r[4]);
+        });
+        jdbc.batchUpdate("INSERT INTO rq2_micro_skill (id, dataset, code, name, tier, status) VALUES (?, ?, ?, ?, ?, ?)", skills, batchSize, (ps, r) -> {
+            ps.setString(1, (String) r[0]); ps.setString(2, (String) r[1]); ps.setString(3, (String) r[2]); ps.setString(4, (String) r[3]); ps.setString(5, (String) r[4]); ps.setString(6, (String) r[5]);
+        });
+        jdbc.batchUpdate("INSERT INTO rq2_learning_module (id, dataset, code, name, duration_minutes, status) VALUES (?, ?, ?, ?, ?, ?)", mods, batchSize, (ps, r) -> {
+            ps.setString(1, (String) r[0]); ps.setString(2, (String) r[1]); ps.setString(3, (String) r[2]); ps.setString(4, (String) r[3]); ps.setInt(5, (Integer) r[4]); ps.setString(6, (String) r[5]);
+        });
+        jdbc.batchUpdate("INSERT INTO rq2_certificate (id, dataset, code, name, status) VALUES (?, ?, ?, ?, ?)", certs, batchSize, (ps, r) -> {
+            ps.setString(1, (String) r[0]); ps.setString(2, (String) r[1]); ps.setString(3, (String) r[2]); ps.setString(4, (String) r[3]); ps.setString(5, (String) r[4]);
+        });
+        jdbc.batchUpdate("INSERT INTO rq2_benchmark_edge (dataset, source_id, target_id, rel_type) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING", edges, batchSize, (ps, r) -> {
+            ps.setString(1, (String) r[0]); ps.setString(2, (String) r[1]); ps.setString(3, (String) r[2]); ps.setString(4, (String) r[3]);
+        });
+        try {
+            jdbc.execute("ANALYZE rq2_benchmark_edge");
+        } catch (Exception ignored) {}
+    }
+
+    /**
+     * Pre-warms Neo4j page cache, Cypher query plan cache, and JVM JIT paths across 1k and 10k scales
      * so the very first benchmark run from the UI is consistent and free of cold-start skew.
      */
     public static void preWarmAllScales(Driver driver) {
@@ -80,7 +269,7 @@ public class Rq2BenchmarkSeedBootstrap implements ApplicationRunner {
                 RETURN p, length(p) AS hops
                 """;
         try (Session session = driver.session()) {
-            for (String scale : new String[]{"1K", "5K", "10K"}) {
+            for (String scale : new String[]{"1K", "10K"}) {
                 String p = "RQ2-" + scale + "-";
                 for (int c = 0; c < 30; c++) {
                     session.run(warmupCypher, Map.of("startId", p + "DEPT-" + c, "targetId", p + "LV-" + c)).consume();
@@ -88,7 +277,7 @@ public class Rq2BenchmarkSeedBootstrap implements ApplicationRunner {
                     session.run(warmupCypher, Map.of("startId", p + "JP-" + c, "targetId", p + "CERT-" + c)).consume();
                 }
             }
-            log.info("RQ2 benchmark pre-warm completed across 1k, 5k, and 10k partitions.");
+            log.info("RQ2 benchmark pre-warm completed across 1k and 10k partitions.");
         } catch (Exception e) {
             log.warn("Non-fatal RQ2 benchmark pre-warm notice: {}", e.getMessage());
         }

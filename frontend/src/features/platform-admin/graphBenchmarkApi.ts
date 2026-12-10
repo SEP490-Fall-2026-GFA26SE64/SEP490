@@ -1,6 +1,6 @@
 export interface BenchmarkRequest {
-  scale?: '1k' | '5k' | '10k'
-  fixtureSet?: 1 | 2 | 3
+  scale?: '1k' | '10k'
+  fixtureSet?: 1
   testRuns?: number
   warmupRuns?: number
   minHops?: number
@@ -57,6 +57,21 @@ export interface ScaleComparisonItem {
   speedupVsLinear: number
 }
 
+export interface EngineMetrics {
+  engine: string
+  version: string
+  totalRuns: number
+  warmupRuns: number
+  totalRuntimeMs: number
+  meanLatencyMs: number
+  p50LatencyMs: number
+  p95LatencyMs: number
+  minLatencyMs: number
+  maxLatencyMs: number
+  stdDevMs: number
+  recentRuns: number[]
+}
+
 export interface BenchmarkResponse {
   researchQuestion: string
   scale: string
@@ -66,6 +81,7 @@ export interface BenchmarkResponse {
   neo4jVersion: string
   totalRuns: number
   warmupRuns: number
+  totalRuntimeMs?: number
   meanLatencyMs: number
   p95LatencyMs: number
   p50LatencyMs: number
@@ -79,6 +95,8 @@ export interface BenchmarkResponse {
   scaleComparison: ScaleComparisonItem[]
   defenseArguments: string[]
   recentRuns: number[]
+  postgres?: EngineMetrics | null
+  speedupVsPostgres?: number
   executedAt: string
 }
 

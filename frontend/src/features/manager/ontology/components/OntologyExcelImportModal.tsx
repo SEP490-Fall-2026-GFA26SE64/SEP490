@@ -748,7 +748,7 @@ export function OntologyExcelImportModal({
     prereqReady
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} className="w-full max-w-5xl max-h-[90vh] flex flex-col p-6 sm:p-7 overflow-hidden">
+    <Dialog open={open} onOpenChange={onOpenChange} className="w-full max-w-6xl max-h-[92vh] flex flex-col p-6 sm:p-7 overflow-hidden">
       <DialogHeader className="shrink-0 mb-3">
         <div className="flex items-center justify-between">
           <DialogTitle className="text-base font-bold flex items-center gap-2">

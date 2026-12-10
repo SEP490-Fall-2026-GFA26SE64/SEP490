@@ -15,9 +15,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
-import java.io.InputStream;
 import java.time.Instant;
 import java.util.*;
 
@@ -30,16 +30,20 @@ public class PlatformGraphBenchmarkService {
     private static final int FIXED_WARMUP_RUNS = 50;
 
     private static final String RESEARCH_QUESTION =
-            "What is the query latency of deep pathfinding operations in Neo4j (e.g., 3-hop to 5-hop depth) as the number of nodes/edges in the competency ontology scales from 1,000 to 10,000?";
+            "How does multi-hop pathfinding latency (3-hop to 5-hop depth) in Neo4j compare against indexed PostgreSQL (WITH RECURSIVE) as the competency ontology scales from 1,000 to 10,000 nodes?";
 
     private final ObjectProvider<Driver> driverProvider;
+    private final ObjectProvider<JdbcTemplate> jdbcProvider;
     private final ObjectMapper objectMapper;
     private final boolean seedEnabled;
     private volatile Driver benchmarkDriver;
 
-    public PlatformGraphBenchmarkService(ObjectProvider<Driver> driverProvider, ObjectMapper objectMapper,
+    public PlatformGraphBenchmarkService(ObjectProvider<Driver> driverProvider,
+                                         ObjectProvider<JdbcTemplate> jdbcProvider,
+                                         ObjectMapper objectMapper,
                                          @Value("${rq2-benchmark.seed-enabled:false}") boolean seedEnabled) {
         this.driverProvider = driverProvider;
+        this.jdbcProvider = jdbcProvider;
         this.objectMapper = objectMapper;
         this.seedEnabled = seedEnabled;
     }
@@ -126,7 +130,7 @@ public class PlatformGraphBenchmarkService {
                 version,
                 nodes,
                 rels,
-                List.of("1k", "5k", "10k"),
+                List.of("1k", "10k"),
                 FIXED_TEST_RUNS,
                 FIXED_WARMUP_RUNS,
                 true
@@ -230,14 +234,13 @@ public class PlatformGraphBenchmarkService {
     public List<FixturePreviewItem> getFixturePairs(String scale, int setIndex, int limit) {
         String normalizedScale = scale != null ? scale.toLowerCase(Locale.ROOT) : "1k";
         int expectedNodes = switch (normalizedScale) {
-            case "5k" -> 5000;
             case "10k" -> 10000;
             default -> {
                 normalizedScale = "1k";
                 yield 1000;
             }
         };
-        int set = (setIndex == 2 || setIndex == 3) ? setIndex : 1;
+        int set = 1;
         String idPrefix = "RQ2-" + normalizedScale.toUpperCase(Locale.ROOT) + "-";
         List<Map<String, Object>> list = generateBalancedPairs(normalizedScale, set, idPrefix, expectedNodes);
         int cap = limit > 0 ? Math.min(list.size(), limit) : Math.min(list.size(), 100);
@@ -260,19 +263,15 @@ public class PlatformGraphBenchmarkService {
 
     public BenchmarkResponse runBenchmark(BenchmarkRequest request) {
         String scale = request != null && request.scale() != null ? request.scale().toLowerCase(Locale.ROOT) : "1k";
-        int fixtureSet = request != null && request.fixtureSet() != null ? request.fixtureSet() : 1;
-        if (fixtureSet < 1 || fixtureSet > 3) {
-            fixtureSet = 1;
-        }
+        final int fixtureSet = 1;
         // Strictly enforce the research protocol: 50 warm-up runs and 1,000 measured samples
         final int testRuns = FIXED_TEST_RUNS;
         final int warmupRuns = FIXED_WARMUP_RUNS;
 
         int expectedNodes = switch (scale) {
             case "1k" -> 1000;
-            case "5k" -> 5000;
             case "10k" -> 10000;
-            default -> throw new IllegalArgumentException("Unsupported RQ2 scale: " + scale);
+            default -> throw new IllegalArgumentException("Unsupported RQ2 scale: " + scale + " (supported: 1k, 10k)");
         };
         String scaleLabel = expectedNodes + " nodes";
         long catalogNodes;
@@ -282,7 +281,7 @@ public class PlatformGraphBenchmarkService {
         String isolatedUri = System.getenv(environmentKey);
         boolean isIsolatedMode = isolatedUri != null && !isolatedUri.isBlank();
 
-        if (isIsolatedMode && Set.of("1K", "5K", "10K").stream()
+        if (isIsolatedMode && Set.of("1K", "10K").stream()
                 .filter(other -> isolatedUri.equals(System.getenv("RQ2_NEO4J_URI_" + other))).count() != 1) {
             throw new IllegalStateException("RQ2 graph endpoints must be distinct");
         }
@@ -294,6 +293,7 @@ public class PlatformGraphBenchmarkService {
         String version = "5.26.31 Community";
         List<Double> timings = new ArrayList<>(testRuns);
         List<PathSample> samples = new ArrayList<>();
+        List<Map<String, Object>> fixture;
 
         Driver isolatedDriver = null;
         try {
@@ -342,7 +342,7 @@ public class PlatformGraphBenchmarkService {
                         RETURN p, length(p) AS hops
                         """;
 
-                List<Map<String, Object>> fixture = generateBalancedPairs(scale, fixtureSet, idPrefix, expectedNodes);
+                fixture = generateBalancedPairs(scale, fixtureSet, idPrefix, expectedNodes);
                 if (fixture.size() < testRuns) {
                     throw new IllegalStateException("RQ2 requires " + testRuns + " pairs, but generated " + fixture.size());
                 }
@@ -406,7 +406,128 @@ public class PlatformGraphBenchmarkService {
             }
         }
 
-        // Statistical calculations
+        EngineMetrics neoStats = computeStats("Neo4j", version, warmupRuns, timings);
+        EngineMetrics pgStats = runPostgresBenchmark(scale, expectedNodes, fixture, testRuns, warmupRuns);
+
+        double speedupVsPostgres = (pgStats != null && neoStats.meanLatencyMs() > 0)
+                ? Math.round((pgStats.meanLatencyMs() / neoStats.meanLatencyMs()) * 100.0) / 100.0
+                : 0;
+
+        StepBreakdown stepBreakdown = new StepBreakdown(0, 0, 0, 0, neoStats.meanLatencyMs());
+        DifferenceBreakdown differenceBreakdown = new DifferenceBreakdown(0, 0, 0, 0, 0, 0, 0);
+        List<ScaleComparisonItem> comparisonRows = List.of(new ScaleComparisonItem(
+                scale, scaleLabel, Math.toIntExact(catalogNodes), Math.toIntExact(catalogRelationships),
+                neoStats.meanLatencyMs(), neoStats.p95LatencyMs(), speedupVsPostgres));
+        List<String> defenseArguments = List.of(
+                "Measured multi-layer directed shortest-path queries (3, 4, and 5 hops) across 8 ontology layers and 9 relationship types on identical 1k/10k datasets.",
+                "Compared Neo4j (Index-Free Adjacency allShortestPaths) side-by-side against indexed PostgreSQL (WITH RECURSIVE across 8 normalized level tables + indexed edge table).");
+
+        return new BenchmarkResponse(
+                RESEARCH_QUESTION,
+                scale,
+                scaleLabel,
+                catalogNodes,
+                catalogRelationships,
+                version,
+                neoStats.totalRuns(),
+                warmupRuns,
+                neoStats.totalRuntimeMs(),
+                neoStats.meanLatencyMs(),
+                neoStats.p95LatencyMs(),
+                neoStats.p50LatencyMs(),
+                neoStats.minLatencyMs(),
+                neoStats.maxLatencyMs(),
+                neoStats.stdDevMs(),
+                0,
+                stepBreakdown,
+                differenceBreakdown,
+                samples,
+                comparisonRows,
+                defenseArguments,
+                neoStats.recentRuns(),
+                pgStats,
+                speedupVsPostgres,
+                Instant.now().toString()
+        );
+    }
+
+    private EngineMetrics runPostgresBenchmark(
+            String scale,
+            int expectedNodes,
+            List<Map<String, Object>> fixture,
+            int testRuns,
+            int warmupRuns
+    ) {
+        JdbcTemplate jdbc = jdbcProvider.getIfAvailable();
+        if (jdbc == null) {
+            throw new IllegalStateException("PostgreSQL JdbcTemplate is unavailable for side-by-side RQ2 benchmark.");
+        }
+
+        Rq2BenchmarkSeedBootstrap.ensurePostgresScaleSeeded(jdbc, scale, expectedNodes);
+
+        String pgVersion = "PostgreSQL";
+        try {
+            String rawVer = jdbc.queryForObject("SELECT version()", String.class);
+            if (rawVer != null) {
+                String[] parts = rawVer.split("\\s+");
+                pgVersion = parts.length >= 2 ? parts[0] + " " + parts[1] : rawVer;
+            }
+        } catch (Exception ignored) {}
+
+        final String recursiveSql = """
+                WITH RECURSIVE paths(node_id, hops) AS (
+                    SELECT e.target_id, 1
+                    FROM rq2_benchmark_edge e
+                    WHERE e.dataset = ? AND e.source_id = ?
+                    UNION
+                    SELECT e.target_id, p.hops + 1
+                    FROM paths p
+                    JOIN rq2_benchmark_edge e
+                      ON e.dataset = ? AND e.source_id = p.node_id
+                    WHERE p.hops < 5
+                )
+                SELECT hops
+                FROM paths
+                WHERE node_id = ?
+                LIMIT 1
+                """;
+
+        for (int w = 0; w < warmupRuns; w++) {
+            Map<String, Object> pair = fixture.get(w % fixture.size());
+            String sId = String.valueOf(pair.get("startId"));
+            String tId = String.valueOf(pair.get("targetId"));
+            jdbc.query(recursiveSql, (rs, rowNum) -> rs.getInt("hops"), scale, sId, scale, tId);
+        }
+
+        List<Double> pgTimings = new ArrayList<>(testRuns);
+        for (int i = 0; i < testRuns; i++) {
+            Map<String, Object> pair = fixture.get(i);
+            String sId = String.valueOf(pair.get("startId"));
+            String tId = String.valueOf(pair.get("targetId"));
+            int expectedHops = ((Number) pair.get("hops")).intValue();
+
+            long startNanos = System.nanoTime();
+            List<Integer> hopsList = jdbc.query(
+                    recursiveSql,
+                    (rs, rowNum) -> rs.getInt("hops"),
+                    scale, sId, scale, tId
+            );
+            long elapsedNanos = System.nanoTime() - startNanos;
+
+            if (hopsList.isEmpty() || hopsList.getFirst() != expectedHops) {
+                throw new IllegalStateException("PostgreSQL RQ2 topology mismatch for pair " + sId + " -> " + tId
+                        + " (expected " + expectedHops + " hops, found "
+                        + (hopsList.isEmpty() ? "none" : hopsList.getFirst()) + ")");
+            }
+            pgTimings.add(elapsedNanos / 1_000_000.0);
+        }
+
+        log.info("Live PostgreSQL benchmark completed successfully: scale={}, runs={}, warmups={}, meanLatency={}ms",
+                scale, testRuns, warmupRuns, pgTimings.stream().mapToDouble(Double::doubleValue).average().orElse(0.0));
+        return computeStats("PostgreSQL", pgVersion, warmupRuns, pgTimings);
+    }
+
+    public static EngineMetrics computeStats(String engine, String version, int warmupRuns, List<Double> timings) {
         List<Double> sorted = new ArrayList<>(timings);
         Collections.sort(sorted);
 
@@ -425,44 +546,19 @@ public class PlatformGraphBenchmarkService {
         }
         double stdDev = Math.sqrt(varianceSum / timings.size());
 
-        // Only total wall-clock latency is measured by this runner.
-        StepBreakdown stepBreakdown = new StepBreakdown(0, 0, 0, 0, mean);
-
-        // Legacy response fields retained for the existing JSON schema.
-        DifferenceBreakdown differenceBreakdown = new DifferenceBreakdown(0, 0, 0, 0, 0, 0, 0);
-        List<ScaleComparisonItem> comparisonRows = List.of(new ScaleComparisonItem(
-                scale, scaleLabel, Math.toIntExact(catalogNodes), Math.toIntExact(catalogRelationships), mean, p95, 0));
-        List<String> defenseArguments = List.of(
-                "Measured multi-layer directed pathfinding queries at 3, 4 and 5 hops across all 8 Neo4j ontology layers (Department, JobPosition, TargetRole, Level, Competency, MicroSkill, LearningModule, Certificate) and 9 relationship types.",
-                "Latency includes query execution and result consumption through the Neo4j driver.");
-
-        List<Double> recentRuns = timings.stream()
-                .limit(30)
-                .toList();
-
-        return new BenchmarkResponse(
-                RESEARCH_QUESTION,
-                scale,
-                scaleLabel,
-                catalogNodes,
-                catalogRelationships,
+        return new EngineMetrics(
+                engine,
                 version,
                 timings.size(),
                 warmupRuns,
+                Math.round(sum * 100.0) / 100.0,
                 Math.round(mean * 100.0) / 100.0,
-                Math.round(p95 * 100.0) / 100.0,
                 Math.round(p50 * 100.0) / 100.0,
+                Math.round(p95 * 100.0) / 100.0,
                 Math.round(min * 100.0) / 100.0,
                 Math.round(max * 100.0) / 100.0,
                 Math.round(stdDev * 100.0) / 100.0,
-                0,
-                stepBreakdown,
-                differenceBreakdown,
-                samples,
-                comparisonRows,
-                defenseArguments,
-                recentRuns,
-                Instant.now().toString()
+                timings.stream().limit(30).toList()
         );
     }
 }

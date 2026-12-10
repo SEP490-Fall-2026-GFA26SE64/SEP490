@@ -1,0 +1,2408 @@
+{
+  "engine": "PostgreSQL",
+  "scale": "1k",
+  "table": "rq2_micro_skill",
+  "count": 300,
+  "rows": [
+    {
+      "id": "RQ2-1K-MS-A-0",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-0",
+      "name": "Advanced Micro-Skill 0",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-0",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-0",
+      "name": "Intermediate Micro-Skill 0",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-0",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-0",
+      "name": "Foundation Micro-Skill 0",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-1",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-1",
+      "name": "Advanced Micro-Skill 1",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-1",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-1",
+      "name": "Intermediate Micro-Skill 1",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-1",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-1",
+      "name": "Foundation Micro-Skill 1",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-2",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-2",
+      "name": "Advanced Micro-Skill 2",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-2",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-2",
+      "name": "Intermediate Micro-Skill 2",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-2",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-2",
+      "name": "Foundation Micro-Skill 2",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-3",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-3",
+      "name": "Advanced Micro-Skill 3",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-3",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-3",
+      "name": "Intermediate Micro-Skill 3",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-3",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-3",
+      "name": "Foundation Micro-Skill 3",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-4",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-4",
+      "name": "Advanced Micro-Skill 4",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-4",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-4",
+      "name": "Intermediate Micro-Skill 4",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-4",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-4",
+      "name": "Foundation Micro-Skill 4",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-5",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-5",
+      "name": "Advanced Micro-Skill 5",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-5",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-5",
+      "name": "Intermediate Micro-Skill 5",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-5",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-5",
+      "name": "Foundation Micro-Skill 5",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-6",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-6",
+      "name": "Advanced Micro-Skill 6",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-6",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-6",
+      "name": "Intermediate Micro-Skill 6",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-6",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-6",
+      "name": "Foundation Micro-Skill 6",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-7",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-7",
+      "name": "Advanced Micro-Skill 7",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-7",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-7",
+      "name": "Intermediate Micro-Skill 7",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-7",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-7",
+      "name": "Foundation Micro-Skill 7",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-8",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-8",
+      "name": "Advanced Micro-Skill 8",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-8",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-8",
+      "name": "Intermediate Micro-Skill 8",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-8",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-8",
+      "name": "Foundation Micro-Skill 8",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-9",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-9",
+      "name": "Advanced Micro-Skill 9",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-9",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-9",
+      "name": "Intermediate Micro-Skill 9",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-9",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-9",
+      "name": "Foundation Micro-Skill 9",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-10",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-10",
+      "name": "Advanced Micro-Skill 10",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-10",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-10",
+      "name": "Intermediate Micro-Skill 10",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-10",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-10",
+      "name": "Foundation Micro-Skill 10",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-11",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-11",
+      "name": "Advanced Micro-Skill 11",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-11",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-11",
+      "name": "Intermediate Micro-Skill 11",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-11",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-11",
+      "name": "Foundation Micro-Skill 11",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-12",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-12",
+      "name": "Advanced Micro-Skill 12",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-12",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-12",
+      "name": "Intermediate Micro-Skill 12",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-12",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-12",
+      "name": "Foundation Micro-Skill 12",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-13",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-13",
+      "name": "Advanced Micro-Skill 13",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-13",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-13",
+      "name": "Intermediate Micro-Skill 13",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-13",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-13",
+      "name": "Foundation Micro-Skill 13",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-14",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-14",
+      "name": "Advanced Micro-Skill 14",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-14",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-14",
+      "name": "Intermediate Micro-Skill 14",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-14",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-14",
+      "name": "Foundation Micro-Skill 14",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-15",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-15",
+      "name": "Advanced Micro-Skill 15",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-15",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-15",
+      "name": "Intermediate Micro-Skill 15",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-15",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-15",
+      "name": "Foundation Micro-Skill 15",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-16",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-16",
+      "name": "Advanced Micro-Skill 16",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-16",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-16",
+      "name": "Intermediate Micro-Skill 16",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-16",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-16",
+      "name": "Foundation Micro-Skill 16",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-17",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-17",
+      "name": "Advanced Micro-Skill 17",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-17",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-17",
+      "name": "Intermediate Micro-Skill 17",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-17",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-17",
+      "name": "Foundation Micro-Skill 17",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-18",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-18",
+      "name": "Advanced Micro-Skill 18",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-18",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-18",
+      "name": "Intermediate Micro-Skill 18",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-18",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-18",
+      "name": "Foundation Micro-Skill 18",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-19",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-19",
+      "name": "Advanced Micro-Skill 19",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-19",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-19",
+      "name": "Intermediate Micro-Skill 19",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-19",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-19",
+      "name": "Foundation Micro-Skill 19",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-20",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-20",
+      "name": "Advanced Micro-Skill 20",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-20",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-20",
+      "name": "Intermediate Micro-Skill 20",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-20",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-20",
+      "name": "Foundation Micro-Skill 20",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-21",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-21",
+      "name": "Advanced Micro-Skill 21",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-21",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-21",
+      "name": "Intermediate Micro-Skill 21",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-21",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-21",
+      "name": "Foundation Micro-Skill 21",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-22",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-22",
+      "name": "Advanced Micro-Skill 22",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-22",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-22",
+      "name": "Intermediate Micro-Skill 22",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-22",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-22",
+      "name": "Foundation Micro-Skill 22",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-23",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-23",
+      "name": "Advanced Micro-Skill 23",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-23",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-23",
+      "name": "Intermediate Micro-Skill 23",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-23",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-23",
+      "name": "Foundation Micro-Skill 23",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-24",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-24",
+      "name": "Advanced Micro-Skill 24",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-24",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-24",
+      "name": "Intermediate Micro-Skill 24",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-24",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-24",
+      "name": "Foundation Micro-Skill 24",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-25",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-25",
+      "name": "Advanced Micro-Skill 25",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-25",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-25",
+      "name": "Intermediate Micro-Skill 25",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-25",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-25",
+      "name": "Foundation Micro-Skill 25",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-26",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-26",
+      "name": "Advanced Micro-Skill 26",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-26",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-26",
+      "name": "Intermediate Micro-Skill 26",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-26",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-26",
+      "name": "Foundation Micro-Skill 26",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-27",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-27",
+      "name": "Advanced Micro-Skill 27",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-27",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-27",
+      "name": "Intermediate Micro-Skill 27",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-27",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-27",
+      "name": "Foundation Micro-Skill 27",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-28",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-28",
+      "name": "Advanced Micro-Skill 28",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-28",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-28",
+      "name": "Intermediate Micro-Skill 28",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-28",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-28",
+      "name": "Foundation Micro-Skill 28",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-29",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-29",
+      "name": "Advanced Micro-Skill 29",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-29",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-29",
+      "name": "Intermediate Micro-Skill 29",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-29",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-29",
+      "name": "Foundation Micro-Skill 29",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-30",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-30",
+      "name": "Advanced Micro-Skill 30",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-30",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-30",
+      "name": "Intermediate Micro-Skill 30",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-30",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-30",
+      "name": "Foundation Micro-Skill 30",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-31",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-31",
+      "name": "Advanced Micro-Skill 31",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-31",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-31",
+      "name": "Intermediate Micro-Skill 31",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-31",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-31",
+      "name": "Foundation Micro-Skill 31",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-32",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-32",
+      "name": "Advanced Micro-Skill 32",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-32",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-32",
+      "name": "Intermediate Micro-Skill 32",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-32",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-32",
+      "name": "Foundation Micro-Skill 32",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-33",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-33",
+      "name": "Advanced Micro-Skill 33",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-33",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-33",
+      "name": "Intermediate Micro-Skill 33",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-33",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-33",
+      "name": "Foundation Micro-Skill 33",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-34",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-34",
+      "name": "Advanced Micro-Skill 34",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-34",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-34",
+      "name": "Intermediate Micro-Skill 34",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-34",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-34",
+      "name": "Foundation Micro-Skill 34",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-35",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-35",
+      "name": "Advanced Micro-Skill 35",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-35",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-35",
+      "name": "Intermediate Micro-Skill 35",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-35",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-35",
+      "name": "Foundation Micro-Skill 35",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-36",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-36",
+      "name": "Advanced Micro-Skill 36",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-36",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-36",
+      "name": "Intermediate Micro-Skill 36",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-36",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-36",
+      "name": "Foundation Micro-Skill 36",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-37",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-37",
+      "name": "Advanced Micro-Skill 37",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-37",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-37",
+      "name": "Intermediate Micro-Skill 37",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-37",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-37",
+      "name": "Foundation Micro-Skill 37",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-38",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-38",
+      "name": "Advanced Micro-Skill 38",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-38",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-38",
+      "name": "Intermediate Micro-Skill 38",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-38",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-38",
+      "name": "Foundation Micro-Skill 38",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-39",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-39",
+      "name": "Advanced Micro-Skill 39",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-39",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-39",
+      "name": "Intermediate Micro-Skill 39",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-39",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-39",
+      "name": "Foundation Micro-Skill 39",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-40",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-40",
+      "name": "Advanced Micro-Skill 40",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-40",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-40",
+      "name": "Intermediate Micro-Skill 40",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-40",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-40",
+      "name": "Foundation Micro-Skill 40",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-41",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-41",
+      "name": "Advanced Micro-Skill 41",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-41",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-41",
+      "name": "Intermediate Micro-Skill 41",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-41",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-41",
+      "name": "Foundation Micro-Skill 41",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-42",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-42",
+      "name": "Advanced Micro-Skill 42",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-42",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-42",
+      "name": "Intermediate Micro-Skill 42",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-42",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-42",
+      "name": "Foundation Micro-Skill 42",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-43",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-43",
+      "name": "Advanced Micro-Skill 43",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-43",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-43",
+      "name": "Intermediate Micro-Skill 43",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-43",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-43",
+      "name": "Foundation Micro-Skill 43",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-44",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-44",
+      "name": "Advanced Micro-Skill 44",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-44",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-44",
+      "name": "Intermediate Micro-Skill 44",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-44",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-44",
+      "name": "Foundation Micro-Skill 44",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-45",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-45",
+      "name": "Advanced Micro-Skill 45",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-45",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-45",
+      "name": "Intermediate Micro-Skill 45",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-45",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-45",
+      "name": "Foundation Micro-Skill 45",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-46",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-46",
+      "name": "Advanced Micro-Skill 46",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-46",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-46",
+      "name": "Intermediate Micro-Skill 46",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-46",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-46",
+      "name": "Foundation Micro-Skill 46",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-47",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-47",
+      "name": "Advanced Micro-Skill 47",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-47",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-47",
+      "name": "Intermediate Micro-Skill 47",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-47",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-47",
+      "name": "Foundation Micro-Skill 47",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-48",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-48",
+      "name": "Advanced Micro-Skill 48",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-48",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-48",
+      "name": "Intermediate Micro-Skill 48",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-48",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-48",
+      "name": "Foundation Micro-Skill 48",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-49",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-49",
+      "name": "Advanced Micro-Skill 49",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-49",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-49",
+      "name": "Intermediate Micro-Skill 49",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-49",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-49",
+      "name": "Foundation Micro-Skill 49",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-50",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-50",
+      "name": "Advanced Micro-Skill 50",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-50",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-50",
+      "name": "Intermediate Micro-Skill 50",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-50",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-50",
+      "name": "Foundation Micro-Skill 50",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-51",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-51",
+      "name": "Advanced Micro-Skill 51",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-51",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-51",
+      "name": "Intermediate Micro-Skill 51",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-51",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-51",
+      "name": "Foundation Micro-Skill 51",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-52",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-52",
+      "name": "Advanced Micro-Skill 52",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-52",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-52",
+      "name": "Intermediate Micro-Skill 52",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-52",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-52",
+      "name": "Foundation Micro-Skill 52",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-53",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-53",
+      "name": "Advanced Micro-Skill 53",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-53",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-53",
+      "name": "Intermediate Micro-Skill 53",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-53",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-53",
+      "name": "Foundation Micro-Skill 53",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-54",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-54",
+      "name": "Advanced Micro-Skill 54",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-54",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-54",
+      "name": "Intermediate Micro-Skill 54",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-54",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-54",
+      "name": "Foundation Micro-Skill 54",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-55",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-55",
+      "name": "Advanced Micro-Skill 55",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-55",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-55",
+      "name": "Intermediate Micro-Skill 55",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-55",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-55",
+      "name": "Foundation Micro-Skill 55",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-56",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-56",
+      "name": "Advanced Micro-Skill 56",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-56",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-56",
+      "name": "Intermediate Micro-Skill 56",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-56",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-56",
+      "name": "Foundation Micro-Skill 56",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-57",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-57",
+      "name": "Advanced Micro-Skill 57",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-57",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-57",
+      "name": "Intermediate Micro-Skill 57",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-57",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-57",
+      "name": "Foundation Micro-Skill 57",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-58",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-58",
+      "name": "Advanced Micro-Skill 58",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-58",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-58",
+      "name": "Intermediate Micro-Skill 58",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-58",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-58",
+      "name": "Foundation Micro-Skill 58",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-59",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-59",
+      "name": "Advanced Micro-Skill 59",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-59",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-59",
+      "name": "Intermediate Micro-Skill 59",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-59",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-59",
+      "name": "Foundation Micro-Skill 59",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-60",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-60",
+      "name": "Advanced Micro-Skill 60",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-60",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-60",
+      "name": "Intermediate Micro-Skill 60",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-60",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-60",
+      "name": "Foundation Micro-Skill 60",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-61",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-61",
+      "name": "Advanced Micro-Skill 61",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-61",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-61",
+      "name": "Intermediate Micro-Skill 61",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-61",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-61",
+      "name": "Foundation Micro-Skill 61",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-62",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-62",
+      "name": "Advanced Micro-Skill 62",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-62",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-62",
+      "name": "Intermediate Micro-Skill 62",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-62",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-62",
+      "name": "Foundation Micro-Skill 62",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-63",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-63",
+      "name": "Advanced Micro-Skill 63",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-63",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-63",
+      "name": "Intermediate Micro-Skill 63",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-63",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-63",
+      "name": "Foundation Micro-Skill 63",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-64",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-64",
+      "name": "Advanced Micro-Skill 64",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-64",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-64",
+      "name": "Intermediate Micro-Skill 64",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-64",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-64",
+      "name": "Foundation Micro-Skill 64",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-65",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-65",
+      "name": "Advanced Micro-Skill 65",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-65",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-65",
+      "name": "Intermediate Micro-Skill 65",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-65",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-65",
+      "name": "Foundation Micro-Skill 65",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-66",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-66",
+      "name": "Advanced Micro-Skill 66",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-66",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-66",
+      "name": "Intermediate Micro-Skill 66",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-66",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-66",
+      "name": "Foundation Micro-Skill 66",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-67",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-67",
+      "name": "Advanced Micro-Skill 67",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-67",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-67",
+      "name": "Intermediate Micro-Skill 67",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-67",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-67",
+      "name": "Foundation Micro-Skill 67",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-68",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-68",
+      "name": "Advanced Micro-Skill 68",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-68",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-68",
+      "name": "Intermediate Micro-Skill 68",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-68",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-68",
+      "name": "Foundation Micro-Skill 68",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-69",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-69",
+      "name": "Advanced Micro-Skill 69",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-69",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-69",
+      "name": "Intermediate Micro-Skill 69",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-69",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-69",
+      "name": "Foundation Micro-Skill 69",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-70",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-70",
+      "name": "Advanced Micro-Skill 70",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-70",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-70",
+      "name": "Intermediate Micro-Skill 70",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-70",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-70",
+      "name": "Foundation Micro-Skill 70",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-71",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-71",
+      "name": "Advanced Micro-Skill 71",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-71",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-71",
+      "name": "Intermediate Micro-Skill 71",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-71",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-71",
+      "name": "Foundation Micro-Skill 71",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-72",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-72",
+      "name": "Advanced Micro-Skill 72",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-72",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-72",
+      "name": "Intermediate Micro-Skill 72",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-72",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-72",
+      "name": "Foundation Micro-Skill 72",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-73",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-73",
+      "name": "Advanced Micro-Skill 73",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-73",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-73",
+      "name": "Intermediate Micro-Skill 73",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-73",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-73",
+      "name": "Foundation Micro-Skill 73",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-74",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-74",
+      "name": "Advanced Micro-Skill 74",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-74",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-74",
+      "name": "Intermediate Micro-Skill 74",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-74",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-74",
+      "name": "Foundation Micro-Skill 74",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-75",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-75",
+      "name": "Advanced Micro-Skill 75",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-75",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-75",
+      "name": "Intermediate Micro-Skill 75",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-75",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-75",
+      "name": "Foundation Micro-Skill 75",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-76",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-76",
+      "name": "Advanced Micro-Skill 76",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-76",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-76",
+      "name": "Intermediate Micro-Skill 76",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-76",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-76",
+      "name": "Foundation Micro-Skill 76",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-77",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-77",
+      "name": "Advanced Micro-Skill 77",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-77",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-77",
+      "name": "Intermediate Micro-Skill 77",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-77",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-77",
+      "name": "Foundation Micro-Skill 77",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-78",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-78",
+      "name": "Advanced Micro-Skill 78",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-78",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-78",
+      "name": "Intermediate Micro-Skill 78",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-78",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-78",
+      "name": "Foundation Micro-Skill 78",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-79",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-79",
+      "name": "Advanced Micro-Skill 79",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-79",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-79",
+      "name": "Intermediate Micro-Skill 79",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-79",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-79",
+      "name": "Foundation Micro-Skill 79",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-80",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-80",
+      "name": "Advanced Micro-Skill 80",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-80",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-80",
+      "name": "Intermediate Micro-Skill 80",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-80",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-80",
+      "name": "Foundation Micro-Skill 80",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-81",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-81",
+      "name": "Advanced Micro-Skill 81",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-81",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-81",
+      "name": "Intermediate Micro-Skill 81",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-81",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-81",
+      "name": "Foundation Micro-Skill 81",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-82",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-82",
+      "name": "Advanced Micro-Skill 82",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-82",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-82",
+      "name": "Intermediate Micro-Skill 82",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-82",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-82",
+      "name": "Foundation Micro-Skill 82",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-83",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-83",
+      "name": "Advanced Micro-Skill 83",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-83",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-83",
+      "name": "Intermediate Micro-Skill 83",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-83",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-83",
+      "name": "Foundation Micro-Skill 83",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-84",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-84",
+      "name": "Advanced Micro-Skill 84",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-84",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-84",
+      "name": "Intermediate Micro-Skill 84",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-84",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-84",
+      "name": "Foundation Micro-Skill 84",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-85",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-85",
+      "name": "Advanced Micro-Skill 85",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-85",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-85",
+      "name": "Intermediate Micro-Skill 85",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-85",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-85",
+      "name": "Foundation Micro-Skill 85",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-86",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-86",
+      "name": "Advanced Micro-Skill 86",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-86",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-86",
+      "name": "Intermediate Micro-Skill 86",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-86",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-86",
+      "name": "Foundation Micro-Skill 86",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-87",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-87",
+      "name": "Advanced Micro-Skill 87",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-87",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-87",
+      "name": "Intermediate Micro-Skill 87",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-87",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-87",
+      "name": "Foundation Micro-Skill 87",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-88",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-88",
+      "name": "Advanced Micro-Skill 88",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-88",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-88",
+      "name": "Intermediate Micro-Skill 88",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-88",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-88",
+      "name": "Foundation Micro-Skill 88",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-89",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-89",
+      "name": "Advanced Micro-Skill 89",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-89",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-89",
+      "name": "Intermediate Micro-Skill 89",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-89",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-89",
+      "name": "Foundation Micro-Skill 89",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-90",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-90",
+      "name": "Advanced Micro-Skill 90",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-90",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-90",
+      "name": "Intermediate Micro-Skill 90",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-90",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-90",
+      "name": "Foundation Micro-Skill 90",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-91",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-91",
+      "name": "Advanced Micro-Skill 91",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-91",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-91",
+      "name": "Intermediate Micro-Skill 91",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-91",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-91",
+      "name": "Foundation Micro-Skill 91",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-92",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-92",
+      "name": "Advanced Micro-Skill 92",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-92",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-92",
+      "name": "Intermediate Micro-Skill 92",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-92",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-92",
+      "name": "Foundation Micro-Skill 92",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-93",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-93",
+      "name": "Advanced Micro-Skill 93",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-93",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-93",
+      "name": "Intermediate Micro-Skill 93",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-93",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-93",
+      "name": "Foundation Micro-Skill 93",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-94",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-94",
+      "name": "Advanced Micro-Skill 94",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-94",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-94",
+      "name": "Intermediate Micro-Skill 94",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-94",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-94",
+      "name": "Foundation Micro-Skill 94",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-95",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-95",
+      "name": "Advanced Micro-Skill 95",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-95",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-95",
+      "name": "Intermediate Micro-Skill 95",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-95",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-95",
+      "name": "Foundation Micro-Skill 95",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-96",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-96",
+      "name": "Advanced Micro-Skill 96",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-96",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-96",
+      "name": "Intermediate Micro-Skill 96",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-96",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-96",
+      "name": "Foundation Micro-Skill 96",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-97",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-97",
+      "name": "Advanced Micro-Skill 97",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-97",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-97",
+      "name": "Intermediate Micro-Skill 97",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-97",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-97",
+      "name": "Foundation Micro-Skill 97",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-98",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-98",
+      "name": "Advanced Micro-Skill 98",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-98",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-98",
+      "name": "Intermediate Micro-Skill 98",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-98",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-98",
+      "name": "Foundation Micro-Skill 98",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-A-99",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-A-99",
+      "name": "Advanced Micro-Skill 99",
+      "tier": "ADVANCED",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-B-99",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-B-99",
+      "name": "Intermediate Micro-Skill 99",
+      "tier": "INTERMEDIATE",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "RQ2-1K-MS-C-99",
+      "dataset": "1k",
+      "code": "RQ2-1K-MS-C-99",
+      "name": "Foundation Micro-Skill 99",
+      "tier": "FOUNDATION",
+      "status": "ACTIVE"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ export function SkillProvisionFields({ value, onChange }: { value: ProvisionForm
     <p className="text-xs text-muted-foreground">{copy('Select a verification method (Module and assessment or Certificate) for every knowledge level.', 'Chọn phương thức kiểm tra (Module và đánh giá hoặc Chứng chỉ) cho tất cả các mức kiến thức.')}</p>
     {levels.map((level, index) => <div key={level} className="space-y-3 rounded-lg border border-border p-3">
       <FormField label={names[index]}><Combobox clearable size="sm" value={value[level].mode} onChange={mode => onChange({ ...value, [level]: { ...value[level], mode } })} placeholder={copy('Not configured', 'Chưa cấu hình')} options={[
-        { value: 'MODULE_ONLY', label: copy('Module and assessment', 'Module và đánh giá') },
+        { value: 'MODULE_ONLY', label: copy('Learning Module', 'Học phần đào tạo') },
         { value: 'CERTIFICATE_ONLY', label: copy('Certificate', 'Chứng chỉ') },
       ]} /></FormField>
     </div>)}

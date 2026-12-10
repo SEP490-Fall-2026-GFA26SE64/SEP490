@@ -196,23 +196,27 @@ export function ExpertAssignedRolesPage() {
       if (Array.isArray(deptList)) setDepartments(deptList)
 
       if (skillsList && skillsList.length > 0) {
-        const mapped: MicroSkillModel[] = skillsList.map(
-          (s): MicroSkillModel => ({
-            id: s.id,
-            code: s.code,
-            name: s.name,
-            description: s.description || '',
-            status: (s.status as MicroSkillModel['status']) || 'ACTIVE',
-            createdAt: s.createdAt,
-            updatedAt: s.updatedAt,
-          }),
-        )
+        const mapped: MicroSkillModel[] = skillsList
+          .filter((s) => (s.status || '').toUpperCase() !== 'DRAFT' && (s.description || '').trim() !== '--')
+          .map(
+            (s): MicroSkillModel => ({
+              id: s.id,
+              code: s.code,
+              name: s.name,
+              description: s.description || '',
+              status: (s.status as MicroSkillModel['status']) || 'ACTIVE',
+              createdAt: s.createdAt,
+              updatedAt: s.updatedAt,
+            }),
+          )
 
         setRealMicroSkills(mapped)
       }
 
       if (compsList && compsList.length > 0) {
-        setRealCompetencies(compsList)
+        setRealCompetencies(
+          compsList.filter((c) => (c.status || '').toUpperCase() !== 'DRAFT' && (c.description || '').trim() !== '--'),
+        )
       }
     } catch {
       // API error: realMicroSkills remains empty
