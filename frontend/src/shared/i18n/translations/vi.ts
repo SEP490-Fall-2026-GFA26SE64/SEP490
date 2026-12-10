@@ -784,7 +784,7 @@ export const vi: TranslationKeys = {
     footer: 'Kết nối kỹ năng. Học tập có định hướng.',
   },
   nav: {
-    mySkills: 'Kỹ năng của tôi',
+    mySkills: 'Thành tựu',
     subscription: 'Gói đăng ký',
     departments: 'Phòng ban',
     orgSettings: 'Cài đặt tổ chức',

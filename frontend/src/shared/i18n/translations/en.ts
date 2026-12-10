@@ -782,7 +782,7 @@ export const en = {
     footer: 'Connected skills. Purposeful learning.',
   },
   nav: {
-    mySkills: 'My Skills',
+    mySkills: 'Achievements',
     subscription: 'Subscription',
     departments: 'Departments',
     orgSettings: 'Org Settings',
