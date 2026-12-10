@@ -1,0 +1,35 @@
+﻿Attempt,Run started (UTC),TC ID,Title,Playwright result,Duration (ms),Spec
+1,2026-12-09T14:59:07.218Z,TC-WF01-E2E01,TC-WF01-E2E01 Guest onboards an organization end to end,passed,72472,EVIDENCE-WF01-e2e.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST01,"TC-WF01-ST01 Guest registers, verifies email and enrolls MFA",passed,13789,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST02,TC-WF01-ST02 Resume the same registration after an API restart,passed,105182,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST03,TC-WF01-ST03 Compare the plans and select one,passed,4749,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST04,TC-WF01-ST04 Change the selected plan before paying,passed,6075,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST05,TC-WF01-ST05 Create a payment order and open checkout,passed,13719,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST06,TC-WF01-ST06 Forged redirect does not activate; one replacement after unpaid,passed,26771,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST07,TC-WF01-ST07 Enter the provisioned workspace at its slug,passed,8991,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST08,TC-WF01-ST08 Expired email proof and expired session,passed,14480,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST09,TC-WF01-ST09 Import an organization structure and provision one workspace,passed,47800,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST10,TC-WF01-ST10 Provisioning recovers after an API restart,passed,121521,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST11,TC-WF01-ST11 Platform Administrator schedules a plan change,passed,32107,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST12,TC-WF01-ST12 Platform Administrator suspends a workspace,passed,26654,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST13,TC-WF01-ST13 Organization Administrator buys additional Employee seats,passed,24189,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST14,TC-WF01-ST14 Organization Administrator renews the subscription,failed,26224,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST15,TC-WF01-ST15 L&D Manager filters employees and opens a development profile,skipped,0,EVIDENCE-WF01-system-tests.spec.ts
+1,2026-12-09T14:59:07.218Z,TC-WF01-ST16,TC-WF01-ST16 An Employee cannot open the L&D development report,skipped,0,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-E2E01,TC-WF01-E2E01 Guest onboards an organization end to end,passed,71855,EVIDENCE-WF01-e2e.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST01,"TC-WF01-ST01 Guest registers, verifies email and enrolls MFA",passed,18013,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST02,TC-WF01-ST02 Resume the same registration after an API restart,passed,112349,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST03,TC-WF01-ST03 Compare the plans and select one,passed,5207,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST04,TC-WF01-ST04 Change the selected plan before paying,passed,6574,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST05,TC-WF01-ST05 Create a payment order and open checkout,passed,14635,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST06,TC-WF01-ST06 Forged redirect does not activate; one replacement after unpaid,passed,25593,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST07,TC-WF01-ST07 Enter the provisioned workspace at its slug,passed,9153,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST08,TC-WF01-ST08 Expired email proof and expired session,passed,15723,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST09,TC-WF01-ST09 Import an organization structure and provision one workspace,passed,43444,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST10,TC-WF01-ST10 Provisioning recovers after an API restart,passed,131205,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST11,TC-WF01-ST11 Platform Administrator schedules a plan change,passed,35241,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST12,TC-WF01-ST12 Platform Administrator suspends a workspace,passed,32094,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST13,TC-WF01-ST13 Organization Administrator buys additional Employee seats,passed,27489,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST14,TC-WF01-ST14 Organization Administrator renews the subscription,passed,34598,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST15,TC-WF01-ST15 L&D Manager filters employees and opens a development profile,passed,47241,EVIDENCE-WF01-system-tests.spec.ts
+2,2026-12-09T15:11:28.978Z,TC-WF01-ST16,TC-WF01-ST16 An Employee cannot open the L&D development report,passed,20428,EVIDENCE-WF01-system-tests.spec.ts

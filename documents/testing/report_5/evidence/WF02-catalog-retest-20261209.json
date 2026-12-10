@@ -1,0 +1,57 @@
+{
+  "case": "TC-WF02-NFR01",
+  "originalProject": "alg-report5-wf02",
+  "retestProject": "alg-report5-wf02-clean-r1",
+  "TechNovaExpectedManifestIds": 79,
+  "before": {
+    "inTechNova": 0,
+    "unassignedDistinct": 79,
+    "unassignedRows": 79
+  },
+  "retest": {
+    "inTechNovaDistinct": 79,
+    "inTechNovaRows": 79,
+    "knowledgeSeedExit": 0,
+    "moduleKnowledgeSeedExit": 0
+  },
+  "measuredAt": "2026-12-09T16:02:08.850Z",
+  "warmupPerEndpoint": 5,
+  "results": [
+    {
+      "endpoint": "GET /api/v1/organizations/{orgId}/competencies",
+      "samples": 30,
+      "errors": 0,
+      "minMs": 25.1,
+      "medianMs": 76.7,
+      "p95Ms": 186.7,
+      "maxMs": 212.1
+    },
+    {
+      "endpoint": "GET /api/v1/organizations/{orgId}/micro-skills",
+      "samples": 30,
+      "errors": 0,
+      "minMs": 17.5,
+      "medianMs": 21.3,
+      "p95Ms": 176.5,
+      "maxMs": 178.7
+    },
+    {
+      "endpoint": "GET /api/v1/organizations/{orgId}/target-roles",
+      "samples": 30,
+      "errors": 0,
+      "minMs": 39.7,
+      "medianMs": 171.7,
+      "p95Ms": 241.7,
+      "maxMs": 436.2
+    },
+    {
+      "endpoint": "GET /api/v1/organizations/{orgId}/target-roles/{roleId}/graph",
+      "samples": 30,
+      "errors": 0,
+      "minMs": 20,
+      "medianMs": 37.8,
+      "p95Ms": 173.5,
+      "maxMs": 177
+    }
+  ]
+}

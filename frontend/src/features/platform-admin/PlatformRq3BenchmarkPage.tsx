@@ -186,7 +186,7 @@ export function PlatformRq3BenchmarkPage() {
             </div>
 
             <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-              <TabsList>
+              <TabsList className="flex h-auto max-w-full flex-wrap justify-start gap-1">
                 <TabsTrigger value="overview" data-testid="rq3-tab-overview">
                   {copy('1. Quỹ đạo & Kết quả Tổng quan', '1. Trajectory & Primary Comparison')}
                 </TabsTrigger>

@@ -575,7 +575,7 @@ export function PlatformRq1BenchmarkPage() {
                 ? '2. So sánh G0 và CBF'
                 : '2. Compare G0 and CBF'}
             </TabsTrigger>
-            <TabsTrigger value="catalog-store" className="text-xs sm:text-sm">
+            <TabsTrigger value="catalog-store" className="max-w-full whitespace-normal text-xs sm:text-sm">
               <BookOpen size={14} className="mr-1.5" />
               {isVi
                 ? '3. Kho Học Liệu & Kỹ Năng Lưu Trữ (20 Skills & 72 Modules)'
