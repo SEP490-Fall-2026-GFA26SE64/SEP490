@@ -1,10 +1,9 @@
-import { Sparkles, Target } from 'lucide-react'
+import { GraduationCap, Target } from 'lucide-react'
 import { Navigate, useLocation, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../shared/components/ui/Tabs'
 import { useTranslation } from '../../../shared/i18n/LanguageContext'
 import { WorkspaceLayout } from '../../../shared/layouts/WorkspaceLayout'
-import { ActiveSkillSummary } from './ActiveSkillSummary'
 import { CurrentRolePanel } from './CurrentRolePanel'
 import { UpskillSkillsPanel } from './UpskillSkillsPanel'
 
@@ -28,6 +27,7 @@ export function EmployeeUpskillingPage() {
     setParams(query)
   }
   return <WorkspaceLayout>
+    <div className={`employee-upskilling-page${tab === 'skills' ? ' explorer-mode' : ''}`}>
     <PageHeader
       title={t('nav.upskilling')}
       description={
@@ -38,8 +38,8 @@ export function EmployeeUpskillingPage() {
       icon={<Target size={20} aria-hidden="true" />}
       className="mb-5"
     />
-    <Tabs value={tab} onValueChange={changeTab} className="min-w-0 space-y-5 pb-8">
-      <div className="flex justify-end">
+    <Tabs value={tab} onValueChange={changeTab} className={tab === 'skills' ? "employee-upskilling-tabs min-w-0" : "min-w-0 space-y-5 pb-8"}>
+      <div className="employee-upskilling-switch flex justify-end">
         <TabsList role="tablist" aria-label={t('nav.upskilling')} className="w-auto gap-1">
           {(['roles', 'skills'] as const).map(value => <TabsTrigger key={value} value={value}
             id={`upskilling-${value}-tab`} role="tab" aria-selected={tab === value}
@@ -52,7 +52,7 @@ export function EmployeeUpskillingPage() {
               changeTab(next)
               document.getElementById(`upskilling-${next}-tab`)?.focus()
             }}>
-            {value === 'roles' ? <Target size={15} aria-hidden="true" /> : <Sparkles size={15} aria-hidden="true" />}
+            {value === 'roles' ? <Target size={15} aria-hidden="true" /> : <GraduationCap size={15} aria-hidden="true" />}
             {t(`upskillingUi.${value}`)}
           </TabsTrigger>)}
         </TabsList>
@@ -61,11 +61,11 @@ export function EmployeeUpskillingPage() {
       <div hidden={tab !== 'roles'} id="upskilling-roles-panel" role="tabpanel" aria-labelledby="upskilling-roles-tab" className="min-w-0">
         <CurrentRolePanel />
       </div>
-      <TabsContent value="skills" id="upskilling-skills-panel" role="tabpanel" aria-labelledby="upskilling-skills-tab" className="min-w-0 space-y-5">
-        <ActiveSkillSummary compactEmpty />
+      <TabsContent value="skills" id="upskilling-skills-panel" role="tabpanel" aria-labelledby="upskilling-skills-tab" className="upskilling-skills-panel min-w-0">
         <UpskillSkillsPanel />
       </TabsContent>
     </Tabs>
+    </div>
   </WorkspaceLayout>
 }
 

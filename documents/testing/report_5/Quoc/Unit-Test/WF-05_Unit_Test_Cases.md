@@ -22,7 +22,7 @@
 
 ```powershell
 cd backend
-.\mvnw.cmd -Dtest=Report5Wf05UnitTest test
+.\mvnw.cmd -Pwf05-ci -Dtest=Report5Wf05UnitTest test
 ```
 
 ---
@@ -34,7 +34,7 @@ cd backend
 | **Function Code** | FR-WF05-01 | **Function Name** | `validate()` |
 | **Created By** | Trần An Quốc | **Executed By** | Trần An Quốc |
 | **Covers** | FR-WF05-01; Baseline assessment | **Test file** | [Report5Wf05UnitTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05UnitTest.java) |
-| **Test requirement** | Validate question counts, time and passing rules for each Baseline skill. | **Result** | [JUnit report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05UnitTest.xml) |
+| **Test requirement** | Validate question counts, time and passing rules for each Baseline skill. | **Result** | [JUnit report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05UnitTest.xml) |
 
 | Passed | Failed | Untested | N / A / B | Total Test Cases |
 | :---: | :---: | :---: | :---: | :---: |
@@ -74,7 +74,7 @@ cd backend
 |  |  | "INVALID_CORRECT_COUNT" |  |  | O |
 | Result | Type (N: Normal, A: Abnormal, B: Boundary) |  | N | B | A |
 |  | Passed/Failed |  | P | P | P |
-|  | Executed Date |  | 2026-12-05 | 2026-12-05 | 2026-12-05 |
+|  | Executed Date |  | 2026-12-11 | 2026-12-11 | 2026-12-11 |
 |  | Defect ID |  |  |  |  |
 |  | TC ID (if counted) |  | TC-WF05-UT01 | TC-WF05-UT02 | TC-WF05-UT03 |
 
@@ -87,7 +87,7 @@ cd backend
 | **Function Code** | FR-WF05-02 | **Function Name** | `choose() / pathwayDuration()` |
 | **Created By** | Trần An Quốc | **Executed By** | Trần An Quốc |
 | **Covers** | FR-WF05-02; Choose or change Role | **Test file** | [Report5Wf05UnitTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05UnitTest.java) |
-| **Test requirement** | Use the published role and level, set the time allowed and block changes during an assessment. | **Result** | [JUnit report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05UnitTest.xml) |
+| **Test requirement** | Use the published role and level, set the time allowed and block changes during an assessment. | **Result** | [JUnit report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05UnitTest.xml) |
 
 | Passed | Failed | Untested | N / A / B | Total Test Cases |
 | :---: | :---: | :---: | :---: | :---: |
@@ -130,7 +130,7 @@ cd backend
 |  |  | No select; original current selection retained |  |  | O |
 | Result | Type (N: Normal, A: Abnormal, B: Boundary) |  | N | B | A |
 |  | Passed/Failed |  | P | P | P |
-|  | Executed Date |  | 2026-12-05 | 2026-12-05 | 2026-12-05 |
+|  | Executed Date |  | 2026-12-11 | 2026-12-11 | 2026-12-11 |
 |  | Defect ID |  |  |  |  |
 |  | TC ID (if counted) |  | TC-WF05-UT04 | TC-WF05-UT05 | TC-WF05-UT06 |
 
@@ -143,7 +143,7 @@ cd backend
 | **Function Code** | FR-WF05-03 | **Function Name** | `step() / readyForInitialApproval()` |
 | **Created By** | Trần An Quốc | **Executed By** | Trần An Quốc |
 | **Covers** | FR-WF05-03; Generate and approve pathway | **Test file** | [Report5Wf05UnitTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05UnitTest.java) |
-| **Test requirement** | Keep eligible module or certificate choices. Ask the Expert to review missing choices. | **Result** | [JUnit report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05UnitTest.xml) |
+| **Test requirement** | Keep eligible module or certificate choices. Ask the Expert to review missing choices. | **Result** | [JUnit report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05UnitTest.xml) |
 
 | Passed | Failed | Untested | N / A / B | Total Test Cases |
 | :---: | :---: | :---: | :---: | :---: |
@@ -176,7 +176,7 @@ cd backend
 |  |  | "Module and certificate alternatives are exclusive" |  |  | O |
 | Result | Type (N: Normal, A: Abnormal, B: Boundary) |  | N | B | A |
 |  | Passed/Failed |  | P | P | P |
-|  | Executed Date |  | 2026-12-05 | 2026-12-05 | 2026-12-05 |
+|  | Executed Date |  | 2026-12-11 | 2026-12-11 | 2026-12-11 |
 |  | Defect ID |  |  |  |  |
 |  | TC ID (if counted) |  | TC-WF05-UT07 | TC-WF05-UT08 | TC-WF05-UT09 |
 
@@ -189,7 +189,7 @@ cd backend
 | **Function Code** | FR-WF05-04 | **Function Name** | `decide() / targetReleased()` |
 | **Created By** | Trần An Quốc | **Executed By** | Trần An Quốc |
 | **Covers** | FR-WF05-04; Learn, recalculate and complete | **Test file** | [Report5Wf05UnitTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05UnitTest.java) |
-| **Test requirement** | Add extra learning, preserve earlier proof and allow a target change after required work. | **Result** | [JUnit report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05UnitTest.xml) |
+| **Test requirement** | Add extra learning, preserve earlier proof and allow a target change after required work. | **Result** | [JUnit report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05UnitTest.xml) |
 
 | Passed | Failed | Untested | N / A / B | Total Test Cases |
 | :---: | :---: | :---: | :---: | :---: |
@@ -225,7 +225,7 @@ cd backend
 |  |  | Original official set and failed frozen result retained |  |  | O |
 | Result | Type (N: Normal, A: Abnormal, B: Boundary) |  | N | B | A |
 |  | Passed/Failed |  | P | P | P |
-|  | Executed Date |  | 2026-12-05 | 2026-12-05 | 2026-12-05 |
+|  | Executed Date |  | 2026-12-11 | 2026-12-11 | 2026-12-11 |
 |  | Defect ID |  |  |  |  |
 |  | TC ID (if counted) |  | TC-WF05-UT10 | TC-WF05-UT11 | TC-WF05-UT12 |
 
@@ -238,7 +238,7 @@ cd backend
 | **Function Code** | FR-WF05-05 | **Function Name** | `select() / score()` |
 | **Created By** | Trần An Quốc | **Executed By** | Trần An Quốc |
 | **Covers** | FR-WF05-05; Configure Skill provision and assessment | **Test file** | [Report5Wf05UnitTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05UnitTest.java) |
-| **Test requirement** | Choose questions and check that required answers are correct before awarding a pass. | **Result** | [JUnit report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05UnitTest.xml) |
+| **Test requirement** | Choose questions and check that required answers are correct before awarding a pass. | **Result** | [JUnit report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05UnitTest.xml) |
 
 | Passed | Failed | Untested | N / A / B | Total Test Cases |
 | :---: | :---: | :---: | :---: | :---: |
@@ -278,7 +278,7 @@ cd backend
 |  |  | MANDATORY_NOT_SATISFIED |  |  | O |
 | Result | Type (N: Normal, A: Abnormal, B: Boundary) |  | N | B | A |
 |  | Passed/Failed |  | P | P | P |
-|  | Executed Date |  | 2026-12-05 | 2026-12-05 | 2026-12-05 |
+|  | Executed Date |  | 2026-12-11 | 2026-12-11 | 2026-12-11 |
 |  | Defect ID |  |  |  |  |
 |  | TC ID (if counted) |  | TC-WF05-UT13 | TC-WF05-UT14 | TC-WF05-UT15 |
 
@@ -291,7 +291,7 @@ cd backend
 | **Function Code** | FR-WF05-06 | **Function Name** | `score() / validateGrounded()` |
 | **Created By** | Trần An Quốc | **Executed By** | Trần An Quốc |
 | **Covers** | FR-WF05-06; RIASEC and Local AI | **Test file** | [Report5Wf05UnitTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05UnitTest.java) |
-| **Test requirement** | Score all six interests and accept AI suggestions only for jobs in the list. | **Result** | [JUnit report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05UnitTest.xml) |
+| **Test requirement** | Score all six interests and accept AI suggestions only for jobs in the list. | **Result** | [JUnit report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05UnitTest.xml) |
 
 | Passed | Failed | Untested | N / A / B | Total Test Cases |
 | :---: | :---: | :---: | :---: | :---: |
@@ -322,6 +322,6 @@ cd backend
 |  |  | No replacement recommendation produced |  |  | O |
 | Result | Type (N: Normal, A: Abnormal, B: Boundary) |  | N | B | A |
 |  | Passed/Failed |  | P | P | P |
-|  | Executed Date |  | 2026-12-05 | 2026-12-05 | 2026-12-05 |
+|  | Executed Date |  | 2026-12-11 | 2026-12-11 | 2026-12-11 |
 |  | Defect ID |  |  |  |  |
 |  | TC ID (if counted) |  | TC-WF05-UT16 | TC-WF05-UT17 | TC-WF05-UT18 |

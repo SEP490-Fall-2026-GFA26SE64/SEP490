@@ -1,3 +1,5 @@
+UI media from this historical run have been superseded and removed; raw result metadata remains for traceability.
+
 # WF-05 — Report 5 revision 2
 
 Trần An Quốc · 2026-12-05 (UTC+7) · `review-2-198-gc34efc87` with local test changes.
@@ -80,8 +82,8 @@ Open a case in the [System list](../../../../Quoc/System-Test/WF-05_System_Test_
 
 ## 4. Previous recordings and workbook dates
 
-- [System recording](../../videos/TC-WF05-system-tests-historical.webm) and [segment times](../2026-12-05-revision-1/README.md#historical-media).
-- [E2E recording, 2026-12-04](../../videos/TC-WF05-e2e.webm) and [Completed screenshot](../../screenshots/TC-WF05-E01-11-pathway-completed.png).
+- [Current WF05 verification](../2026-12-11-ui-alignment/README.md) and [segment times](../2026-12-05-revision-1/README.md#historical-media).
+- [Current WF05 verification](../2026-12-11-ui-alignment/README.md) and [Current WF05 verification](../2026-12-11-ui-alignment/README.md).
 - [Historical case results](../../results.json), dated 2026-12-03 and 2026-12-04. They use the original functional and transition case IDs. Workbook Round 2 uses saved revision 1 results, and Round 3 uses saved revision 2 results. Round 1 has no verified October or November run for the current IDs.
 
 ## 5. Re-run the suite

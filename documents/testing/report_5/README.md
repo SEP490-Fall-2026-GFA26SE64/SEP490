@@ -10,32 +10,22 @@ Step-by-step guide (test design → automation → evidence → Excel workbooks)
 | [evidence/](./evidence) | Recorded videos, per-UTCID screenshots and Playwright `results.json`. |
 | [An/](./An) | WF-03 Learning Module & WF-04 Question Bank: 47 Report 5 test cases, workbooks and generated Markdown (Nguyễn Trần Việt An). |
 
-## WF-05 Report 5 — Trần An Quốc
+## WF-05 Report 5
 
-[WF-05 workbooks and test cases](./Quoc/README.md) · [Revision 2 run results](./evidence/TC-WF05/runs/2026-12-05-revision-2/README.md) · [Revision 1 run results](./evidence/TC-WF05/runs/2026-12-05-revision-1/README.md).
+[Quoc test cases](./Quoc/README.md) - [Current verified results](./evidence/TC-WF05/runs/2026-12-11-ui-alignment/README.md). Frontend unit/component:47 Passed; UI browser:12 Passed; actual API system:12 Passed; E2E:1 Passed. Certificate approval is followed by its exact assessment before qualification.
 
-## TC-WF05 — Seven feature videos and E2E
+| Feature | Current proof |
+| --- | --- |
+| Baseline and resume | [Verified screenshot](./evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST01-verified.png) |
+| Role selection and locks | [Verified screenshot](./evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST04-verified.png) |
+| Generation and assigned review | [Verified screenshot](./evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST05-verified.png) |
+| Supplementary learning | [Verified screenshot](./evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST07-verified.png) |
+| Module and certificate assessment | [Verified screenshot](./evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST09-verified.png) |
+| Certificate correction history | [Verified screenshot](./evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST10-verified.png) |
+| RIASEC with real AI | [Verified screenshot](./evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST11-verified.png) |
+| Completed pathway/history | [Verified screenshot](./evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-E2E01-history.png) |
 
-The seven feature videos were recorded on 2026-12-03; E2E was completed on 2026-12-04 against the real local Docker UI, authenticated APIs and persistence. The Test Report defines the functional cases; BM04 supplies state-code cross-references.
-
-| Feature | Cases | Video |
-| --- | --- | --- |
-| Baseline assessment | F01–F03 | [Baseline](./evidence/TC-WF05/videos/TC-WF05-baseline-assessment.webm) |
-| Role selection | F04–F06 | [Role selection](./evidence/TC-WF05/videos/TC-WF05-role-selection.webm) |
-| Pathway generation and review | F07–F09; S04 | [Pathway](./evidence/TC-WF05/videos/TC-WF05-pathway-generation-and-review.webm) |
-| Adaptive learning | F10–F12 | [Adaptive learning](./evidence/TC-WF05/videos/TC-WF05-adaptive-learning.webm) |
-| Skill provision and assessment | F13–F15 | [Skill assessment](./evidence/TC-WF05/videos/TC-WF05-skill-provision-and-assessment.webm) |
-| RIASEC | F16–F18 | [RIASEC and Local AI](./evidence/TC-WF05/videos/TC-WF05-riasec.webm) |
-| Certificate submission and review | F19–F20 | [Certificates](./evidence/TC-WF05/videos/TC-WF05-certificate-submission-and-review.webm) |
-| Complete pathway through learning, assessments and certificate approval | TC-WF05-E01 | [E2E — Passed, 8 min](./evidence/TC-WF05/videos/TC-WF05-e2e.webm) |
-
-[Screenshots](./evidence/TC-WF05/screenshots) and [results.json](./evidence/TC-WF05/results.json) accompany the eight videos (67 screenshots in total, including 14 E2E screenshots and four S04 retry screenshots). Outcome-verification segments reopen saved results after loading finishes. Some videos join actual recording segments. E01 follows the same learner and pathway throughout four segments, including read-only final verification; it is not a single uninterrupted take. Task-created recording scripts, downloads and intermediate runs are removed after artifact validation.
-
-E01 uses the explicit development learner `WF05 E2E Learner 20261204`; only its identity and valid Employee membership were prepared as fixtures. Baseline diagnoses CORE02 Foundation, FS03 Foundation and the FS12 Intermediate certificate gap. After the first Skill passes, the second paper passes MAIN but fails CORE01 Advanced with some correct answers, creating a required supplementary step. Certificate approval, actual supplementary learning/assessment and a fresh full MAIN assessment resolve all four requirements. The pathway reaches Completed without bypass; Overview shows 4/4 steps and history retains completion. Final checks preserve the Baseline and earlier failing result and verify one official evidence record per qualifying source. No learner outcomes are seeded. Historical records and earlier setup attempts remain preserved, and hashes confirm the seven earlier video files are unchanged.
-
-Controlled development inputs include mandatory assessment questions, real staff-approved assessment settings, one released content successor and a synthetic certificate attachment. Outcomes are produced through the real application; no request mocks or database outcome seeding are used. Historical attempts, reviews and achievements are retained. The Role and Adaptive scenarios additionally verify preservation of non-empty achievement history, which the initial Baseline pilot did not exercise.
-
-State evidence now covers S01–S07. The S04 supplement recorded on 2026-12-04 starts at 02:57 in the Pathway video (updated total: 04:05). A scoped transient PostgreSQL statement cancellation makes the real application record `FAILED_RETRYABLE`; Employee then clicks Retry on the UI and the same request returns to `PENDING` and reaches `SUCCEEDED`. Persistence retains both generation runs, one explicit retry event and one published revision. Temporary actor/request locks affect only the dedicated test learner and are released; no application code, schema or stored generation state is manually changed. Existing approval/rejection footage remains intact. This is functional-scenario evidence, not a claim that every unit decision-table combination has been rerun.
+Older UI recordings are superseded by the current evidence. Successful checks are scoped; remote CI status is recorded separately.
 
 ## TC-WF03 / TC-WF04 — Learning Module & Question Bank
 

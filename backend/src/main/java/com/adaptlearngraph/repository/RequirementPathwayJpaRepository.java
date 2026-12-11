@@ -285,6 +285,27 @@ public interface RequirementPathwayJpaRepository extends Repository<InitialPathw
             LIMIT 100001
             """,nativeQuery=true)
     List<Progress> progress(@Param("org") UUID org,@Param("learner") UUID learner,@Param("plan") String plan);
+
+    interface CertificateProgress {
+        UUID getStepId();
+        UUID getSubmissionId();
+        String getStatus();
+    }
+
+    /** Latest owned submission for the exact requirement and retained certificate definition. */
+    @Query(value="""
+            SELECT DISTINCT ON (s.step_id) s.step_id AS stepId,c.id AS submissionId,c.status AS status
+            FROM platform.pathway_requirement_step s
+            JOIN platform.certificate_submission c ON c.organization_id=s.organization_id AND c.learner_id=s.learner_id
+                AND c.definition_snapshot->>'requestId'=s.request_id::text AND c.definition_snapshot->>'stepId'=s.step_id::text
+                AND c.definition_snapshot->'requirement'=s.requirement_snapshot
+                AND c.definition_id=s.certificate_id AND c.definition_version=s.certificate_version
+            WHERE s.organization_id=:org AND s.learner_id=:learner AND s.request_id=:request AND s.revision=:revision
+                AND s.provision='CERTIFICATE_ONLY'
+            ORDER BY s.step_id,c.submitted_at DESC,c.id DESC
+            """,nativeQuery=true)
+    List<CertificateProgress> certificateProgress(@Param("org") UUID org,@Param("learner") UUID learner,
+            @Param("request") UUID request,@Param("revision") long revision);
     interface Progress {UUID getStepId();String getModuleId();int getModuleRevision();Instant getStartedAt();Instant getCompletedAt();}
     @Query(value="""
             SELECT count(*) FROM jsonb_array_elements(CAST(:plan AS jsonb)->'steps') step

@@ -7,7 +7,9 @@
 
 This test follows one Employee from role selection through an approved and completed pathway.
 
-**Total:** 1 cases — Passed 1 · Failed 0 · Pending 0
+Current verification: [2026-12-11 results and limits](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/README.md). All documented cases below passed on the current application with isolated data; previous media have been superseded.
+
+**Current total (2026-12-11):** 1 case ? Passed 1 ? Failed 0 ? Skipped 0
 
 ## 1. Test case list
 
@@ -20,10 +22,11 @@ This test follows one Employee from role selection through an approved and compl
 ```powershell
 cd frontend
 $env:SYSTEM_TEST_BASE_URL = 'http://127.0.0.1:28088'
+$env:WF05_FIXTURE_FILE = '<absolute path to fresh isolated fixture JSON>'
 npx playwright test --config=playwright.report5-wf05.config.ts system-tests/EVIDENCE-WF05-e2e.spec.ts
 ```
 
-[Run notes and evidence](../../evidence/TC-WF05/runs/2026-12-05-revision-2/README.md)
+[Run notes and evidence](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/README.md)
 
 ## 3. Test case details
 
@@ -37,10 +40,9 @@ npx playwright test --config=playwright.report5-wf05.config.ts system-tests/EVID
 | Technique | Use case testing |
 | Auto / Manual | Auto |
 | Test source | [EVIDENCE-WF05-e2e.spec.ts](../../../../../frontend/system-tests/EVIDENCE-WF05-e2e.spec.ts) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/playwright-revision-2-z-final-complete.json) |
-| Current evidence | [Open test recording](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-e2e-complete/TC-WF05-E2E01.webm) · [Open test screenshot](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-z-final-complete/TC-WF05-E2E01-history.png) |
-| Historical demo | [Open recording](../../evidence/TC-WF05/videos/TC-WF05-e2e.webm) · [Open screenshot](../../evidence/TC-WF05/screenshots/TC-WF05-E01-11-pathway-completed.png) |
+| Final result | Passed (2026-12-11) |
+| Results | [Current test report](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/verification-summary.json) |
+| Current evidence | [Verified screenshot](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-E2E01-history.png) |
 
 **Pre-conditions**
 
@@ -55,8 +57,9 @@ A published role has learning modules, a prerequisite and a certificate requirem
 5. Complete the first module and pass its Skill Assessment.
 6. Complete the second module and miss a prerequisite in its assessment.
 7. Submit certificate evidence and approve it as the Expert.
-8. Complete the required extra learning and pass a fresh main assessment.
-9. Reload the pathway and check completion and history.
+8. Confirm approval alone adds no proof; take and pass the assessment bound to the approved submission.
+9. Complete the required extra learning and pass a fresh main assessment.
+10. Reload the pathway and check completion and history.
 
 **Test data**
 
@@ -64,6 +67,6 @@ One Employee, one L&D Manager and an assigned Expert
 
 **Expected result**
 
-The pathway is Completed. Each approved requirement has its own proof. The Baseline and first failed result remain in history.
+The pathway is Completed. Each fulfilled requirement has its own proof, including the assessment of the approved certificate. The Baseline and first failed result remain in history.
 
 ---

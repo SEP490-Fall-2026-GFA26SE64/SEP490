@@ -28,7 +28,7 @@ export function RequirementEmployeePathway({ scope }: { scope: string }) {
   const tab = params.has('archive') || params.get('tab') === 'history' ? 'history' : 'current'
   const content = <OwnedRequirementEmployeePathway key={scope + ':' + (params.get('archive') ?? 'current')} scope={scope} />
   return <Tabs value={tab} className="min-w-0 space-y-5" onValueChange={value => {
-    const next = new URLSearchParams(params); next.delete('archive'); next.delete('assessmentModule')
+    const next = new URLSearchParams(params); next.delete('archive'); next.delete('assessmentStep'); next.delete('assessmentModule'); next.delete('assessmentRevision')
     if (value === 'history') next.set('tab', value); else next.delete('tab')
     setParams(next)
   }}>
@@ -68,7 +68,7 @@ function OwnedRequirementEmployeePathway({ scope }: { scope: string }) {
     if (previous?.id === data.requestId && previous.state !== 'APPROVED' && data.reviewStatus === 'APPROVED') toast({ variant: 'success', duration: 1000, description: language === 'vi' ? 'Lộ trình của bạn đã được duyệt.' : 'Your pathway has been approved.' })
     previousReview.current = { id: data.requestId, state: data.reviewStatus }
   }, [data, language, toast])
-  const scrollReady=Boolean(data&&!readOnly&&!completed&&state==='APPROVED'&&data.steps.length>0&&!query.error&&!params.has('assessmentModule'))
+  const scrollReady=Boolean(data&&!readOnly&&!completed&&state==='APPROVED'&&data.steps.length>0&&!query.error&&!params.has('assessmentStep')&&!params.has('assessmentModule'))
   useEffect(()=>{
     if(!scrollReady||autoScrolled.current)return
     let second=0

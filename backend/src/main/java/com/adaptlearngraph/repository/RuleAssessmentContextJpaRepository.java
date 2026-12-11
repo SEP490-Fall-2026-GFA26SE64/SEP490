@@ -85,6 +85,32 @@ public interface RuleAssessmentContextJpaRepository extends Repository<RuleAsses
             """,nativeQuery=true)
     Optional<CompletedOption> completedOption(@Param("org") UUID org,@Param("learner") UUID learner,@Param("selection") UUID selection,
             @Param("selectionRevision") long selectionRevision,@Param("step") UUID step,@Param("module") String module,@Param("moduleRevision") int moduleRevision);
+    /** Approved certificate is learning completion only; assessment still owns knowledge evidence. */
+    @Query(value="""
+            SELECT s.request_id AS requestId,s.revision AS pathwayRevision,s.skill_id AS skillId,s.knowledge_level AS knowledgeLevel,
+                s.requirement_snapshot::text AS requirementSnapshot,d.id::text AS contentVersion,
+                s.kind AS kind,s.source_bypass_id AS sourceBypassId
+            FROM platform.initial_pathway_current current
+            JOIN platform.initial_pathway_request r ON r.request_id=current.request_id AND r.organization_id=current.organization_id
+                AND r.learner_id=current.learner_id AND r.requirement_snapshot_id IS NOT NULL
+            JOIN platform.pathway_requirement_step s ON s.request_id=r.request_id AND s.revision=current.current_revision
+                AND s.organization_id=r.organization_id AND s.learner_id=r.learner_id
+            JOIN platform.certificate_submission c ON c.organization_id=s.organization_id AND c.learner_id=s.learner_id
+                AND c.definition_snapshot->>'requestId'=s.request_id::text AND c.definition_snapshot->>'stepId'=s.step_id::text
+                AND c.skill_id=s.skill_id AND c.knowledge_level=s.knowledge_level
+                AND c.definition_snapshot->'requirement'=s.requirement_snapshot
+                AND c.definition_id=s.certificate_id AND c.definition_version=s.certificate_version
+            JOIN platform.certificate_submission_decision d ON d.organization_id=c.organization_id AND d.submission_id=c.id
+                AND d.submission_revision=c.revision AND d.decision='APPROVED'
+            WHERE current.organization_id=:org AND current.learner_id=:learner AND current.archived_at IS NULL
+                AND (current.review_status='APPROVED' OR (current.review_status='NONE' AND r.generation_status='NO_LEARNING_REQUIRED' AND s.kind='PARALLEL_SUPPLEMENT'))
+                AND r.selection_id=:selection AND r.selection_revision=:selectionRevision
+                AND s.step_id=:step AND s.provision='CERTIFICATE_ONLY' AND c.id=:submission AND c.status='APPROVED'
+            """,nativeQuery=true)
+    Optional<CompletedOption> approvedCertificate(@Param("org") UUID org,@Param("learner") UUID learner,
+            @Param("selection") UUID selection,@Param("selectionRevision") long selectionRevision,
+            @Param("step") UUID step,@Param("submission") UUID submission);
+
     interface CompletedOption {
         UUID getRequestId();long getPathwayRevision();String getSkillId();String getKnowledgeLevel();String getRequirementSnapshot();
         String getContentVersion();String getKind();UUID getSourceBypassId();

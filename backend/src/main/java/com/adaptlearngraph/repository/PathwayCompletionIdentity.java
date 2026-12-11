@@ -1,7 +1,7 @@
 package com.adaptlearngraph.repository;
 
 import com.adaptlearngraph.entities.domain.SubscriptionAccessPolicy;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import java.time.Instant;
 import java.util.function.Supplier;
 
@@ -20,16 +20,16 @@ public final class PathwayCompletionIdentity implements SubscriptionIdentity {
         var task=background.get();
         if(task==null)return web.current();
         var owner=task.actor();
-        var member=members.actor(owner.accountId()).orElseThrow(()->new Failure(403,"FORBIDDEN"));
+        var member=members.actor(owner.accountId()).orElseThrow(()->new AssessmentFailure(403,"FORBIDDEN"));
         if(!owner.organizationId().equals(member.organizationId()) || !Boolean.TRUE.equals(member.accountActive())
                 || !Boolean.TRUE.equals(member.membershipActive()) || member.membershipId()==null
-                || !members.autoFillEmployee(owner.organizationId(),owner.accountId()))throw new Failure(403,"FORBIDDEN");
+                || !members.autoFillEmployee(owner.organizationId(),owner.accountId()))throw new AssessmentFailure(403,"FORBIDDEN");
         var liveRoles=roles.roleCodesOf(member.membershipId()).stream().map(SubscriptionAccessPolicy.Role::valueOf)
                 .collect(java.util.stream.Collectors.toUnmodifiableSet());
-        if(!liveRoles.contains(SubscriptionAccessPolicy.Role.EMPLOYEE))throw new Failure(403,"FORBIDDEN");
+        if(!liveRoles.contains(SubscriptionAccessPolicy.Role.EMPLOYEE))throw new AssessmentFailure(403,"FORBIDDEN");
         var live=new SubscriptionAccessPolicy.Actor(owner.accountId(),member.organizationId(),true,true,liveRoles,owner.mfaVerified(),owner.mfaRequired());
         try {workspaces.require(live,live.organizationId(),SubscriptionAccessPolicy.Action.WORKSPACE,Instant.now());}
-        catch(com.adaptlearngraph.exception.SubscriptionFailure denied){throw new Failure(403,"FORBIDDEN");}
+        catch(com.adaptlearngraph.exception.SubscriptionFailure denied){throw new AssessmentFailure(403,"FORBIDDEN");}
         return new Context(live,null);
     }
     public <T>T execute(Context trustedJob,Supplier<T> work) {

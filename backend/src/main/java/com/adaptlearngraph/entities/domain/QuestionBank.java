@@ -85,9 +85,7 @@ public final class QuestionBank {
         public Choice(String id, String name) { this(id, name, null); }
     }
     public record KnowledgeChoice(String skillId,String knowledgeLevel,List<Choice> outcomes) {}
-    public static final class Failure extends RuntimeException {
-        private final int status;
-        public Failure(int status, String message) { super(message); this.status=status; }
-        public int status() { return status; }
+    public static final class Failure extends com.adaptlearngraph.exception.QuestionBankFailure {
+        public Failure(int status, String message) { super(status, message); }
     }
 }

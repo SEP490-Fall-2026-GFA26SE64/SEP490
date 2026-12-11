@@ -25,8 +25,8 @@ class ScopedAssessmentPolicyPersistenceTest {
     final ObjectMapper json=new ObjectMapper().findAndRegisterModules();
     @BeforeAll static void start(){
         String url=System.getenv("WF05_JDBC_URL");
-        if(Boolean.getBoolean("bm04.wf05") && url!=null && !url.isBlank())
-            throw new IllegalStateException("BM04 requires disposable Testcontainers; remove WF05_JDBC_URL before running this profile");
+        if((Boolean.getBoolean("bm04.wf05") || Boolean.getBoolean("wf05.ci")) && url!=null && !url.isBlank())
+            throw new IllegalStateException("WF05 CI/BM04 requires disposable Testcontainers; remove WF05_JDBC_URL before running this profile");
         if(url==null || url.isBlank()) {
             isolated=new org.testcontainers.containers.PostgreSQLContainer<>("postgres:17.6-alpine")
                     .withDatabaseName("wf05_p1").withUsername("wf05").withPassword("wf05-isolated");
@@ -72,7 +72,7 @@ class ScopedAssessmentPolicyPersistenceTest {
         assertThat(reopened.activationRevision()).isEqualTo(1);assertThat(service.read(Purpose.BASELINE,other.key(),0,20).active()).isNull();
         assertThat(sql.queryForObject("SELECT configuration_hash FROM platform.assessment_rule_policy_version WHERE id=?",String.class,published.active().id())).matches("[a-f0-9]{64}");}
     @Test void activePoliciesHaveTheirOwnDirectoryAndAtomicSaveRejectsStaleDrafts() {
-        var state=new BaselinePolicyEditor.Progress(3,true,List.of(new BaselinePolicyEditor.LevelRule(KnowledgeLevel.FOUNDATION,10,7)),null,0,3,30);
+        var state=new BaselinePolicyEditor.Progress(3,true,List.of(new BaselinePolicyEditor.LevelRule(KnowledgeLevel.FOUNDATION,2,2)),null,0,3,30);
         var command=new ScopedAssessmentPolicyService.SaveEditor(UUID.randomUUID(),null,0,baseline.catalogHash(),state,0);
         var saved=service.saveEditor(Purpose.BASELINE,baseline.key(),command);
         assertThatThrownBy(()->service.complete(Purpose.BASELINE,baseline.key(),new ScopedAssessmentPolicyService.Complete(UUID.randomUUID(),saved.draft().id(),saved.draft().revision(),0,baseline.catalogHash(),state))).hasMessageContaining("SAVE_BEFORE_ACTIVATE_REQUIRED");

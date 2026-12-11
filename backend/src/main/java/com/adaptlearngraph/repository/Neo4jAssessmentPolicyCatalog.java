@@ -5,7 +5,7 @@ import com.adaptlearngraph.entities.domain.AssessmentPolicyScope.*;
 import com.adaptlearngraph.entities.domain.RuleAssessment.Purpose;
 import com.adaptlearngraph.entities.domain.KnowledgeLevel;
 import com.adaptlearngraph.entities.domain.SkillProvisionMode;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import com.adaptlearngraph.services.RoleBaselineFlow;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.*;
@@ -138,7 +138,7 @@ public final class Neo4jAssessmentPolicyCatalog implements AssessmentPolicyCatal
             var skill=new Skill(text(s,"id"),text(s,"name"),s.get("version").asString(""),mode,invalidMode,
                     list(s,"moduleOnlyKnowledgeLevels"),list(s,"certificateOnlyKnowledgeLevels"),outcomes,
                     "APPROVED".equals(s.get("reviewStatus").asString("")));
-            if(skills.putIfAbsent(skill.id(),skill)!=null)throw new Failure(503,"AMBIGUOUS_CATALOG_IDENTITY");
+            if(skills.putIfAbsent(skill.id(),skill)!=null)throw new AssessmentFailure(503,"AMBIGUOUS_CATALOG_IDENTITY");
         }
         var result=new ArrayList<Scope>();var issues=new ArrayList<Issue>();
         if(purpose==Purpose.BASELINE) {
@@ -219,7 +219,7 @@ public final class Neo4jAssessmentPolicyCatalog implements AssessmentPolicyCatal
                 issues.stream().filter(issue->issue.ownerId().equals(entry.getKey())).forEach(issue->problems.add(issue.code()));
                 String fingerprint;
                 try{fingerprint=RoleBaselineFlow.hash(json.writeValueAsString(List.of("SHARED_ROLE_BASELINE",first.ownerId(),members.stream().map(Scope::catalogHash).toList(),problems)));}
-                catch(Exception invalid){throw new Failure(503,"CATALOG_SNAPSHOT_INVALID");}
+                catch(Exception invalid){throw new AssessmentFailure(503,"CATALOG_SNAPSHOT_INVALID");}
                 result.add(new Scope(AssessmentPolicyScope.roleKey(first.ownerId()),purpose,first.ownerId(),first.ownerName(),"ALL_ROLE_LEVELS","All Role levels","ALL_ROLE_LEVELS",0,
                         fingerprint,List.copyOf(union.values()),problems.isEmpty(),List.copyOf(problems),null,memberLevels));
             }
@@ -232,7 +232,7 @@ public final class Neo4jAssessmentPolicyCatalog implements AssessmentPolicyCatal
         String key=id+"\n"+level;
         if(!visiting.add(key)){problems.add("PREREQUISITE_CYCLE");return;}
         if(visited.contains(key)){visiting.remove(key);return;}
-        if(visiting.size()>100 || groups.size()>1000)throw new Failure(422,"GROUP_CAPACITY_EXCEEDED");
+        if(visiting.size()>100 || groups.size()>1000)throw new AssessmentFailure(422,"GROUP_CAPACITY_EXCEEDED");
         var skill=skills.get(id);
         if(invalidPrerequisites.contains(id))problems.add("PREREQUISITE_LEVELS_NOT_CONFIGURED");
         if(skill==null)problems.add("OWNED_SKILL_CONFIGURATION_REQUIRED");else add(skill,level,groups);
@@ -269,7 +269,7 @@ public final class Neo4jAssessmentPolicyCatalog implements AssessmentPolicyCatal
         ordered.forEach(group->allProblems.addAll(group.readinessIssues()));
         String hash;
         try{hash=RoleBaselineFlow.hash(json.writeValueAsString(List.of(purpose,id,name,level,levelName,version,ordered,allProblems)));}
-        catch(java.io.IOException invalid){throw new Failure(503,"CATALOG_INTEGRITY_FAILURE");}
+        catch(java.io.IOException invalid){throw new AssessmentFailure(503,"CATALOG_INTEGRITY_FAILURE");}
         return new Scope(AssessmentPolicyScope.key(purpose,id,level),purpose,id,name,level,levelName,level,rank,hash,ordered,allProblems.isEmpty(),List.copyOf(allProblems),legacyHash(purpose,id,name,level,levelName,version,ordered,allProblems));
     }
     private static Map<String,com.fasterxml.jackson.databind.JsonNode> legacySkills(ObjectMapper json) {
@@ -295,8 +295,8 @@ public final class Neo4jAssessmentPolicyCatalog implements AssessmentPolicyCatal
             return RoleBaselineFlow.hash(json.writeValueAsString(List.of(purpose,id,name,level,levelName,version,legacy,problems)));
         }catch(Exception unavailable){return null;}
     }
-    private static Failure capacity(){return new Failure(422,"CATALOG_CAPACITY_EXCEEDED");}
-    private static KnowledgeLevel level(String value){try{return KnowledgeLevel.valueOf(value);}catch(RuntimeException invalid){throw new Failure(422,"INVALID_KNOWLEDGE_CONFIGURATION");}}
-    private static String text(Value value,String field){String result=value.get(field).asString("");if(result.isBlank())throw new Failure(503,"CATALOG_INTEGRITY_FAILURE");return result;}
+    private static AssessmentFailure capacity(){return new AssessmentFailure(422,"CATALOG_CAPACITY_EXCEEDED");}
+    private static KnowledgeLevel level(String value){try{return KnowledgeLevel.valueOf(value);}catch(RuntimeException invalid){throw new AssessmentFailure(422,"INVALID_KNOWLEDGE_CONFIGURATION");}}
+    private static String text(Value value,String field){String result=value.get(field).asString("");if(result.isBlank())throw new AssessmentFailure(503,"CATALOG_INTEGRITY_FAILURE");return result;}
     private static List<String> list(Value value,String field){return value.isNull() || value.get(field).isNull()?List.of():value.get(field).asList(Value::asString).stream().sorted().toList();}
 }

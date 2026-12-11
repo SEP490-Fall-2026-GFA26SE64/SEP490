@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-11",
+  "unit": {
+    "passed": 47,
+    "failed": 0
+  },
+  "browser_http_fixtures": {
+    "passed": 12,
+    "failed": 0
+  },
+  "actual_api_system": {
+    "passed": 12,
+    "blocked_skipped": 0,
+    "failed": 0
+  },
+  "actual_api_e2e": {
+    "passed": 1,
+    "failed": 0
+  },
+  "typecheck": "Passed",
+  "scoped_lint": "Passed",
+  "remote_ci": "Not run",
+  "cases": {
+    "TC-WF05-E2E01": {
+      "status": "passed",
+      "source": "playwright-api-alternatives4.json",
+      "title": "TC-WF05-E2E01 Complete a real adaptive pathway through learning and approved-certificate assessment",
+      "notes": []
+    },
+    "TC-WF05-ST01": {
+      "status": "passed",
+      "source": "playwright-api-final3.json",
+      "title": "TC-WF05-ST01 Activate Baseline and resume its frozen paper",
+      "notes": []
+    },
+    "TC-WF05-ST02": {
+      "status": "passed",
+      "source": "playwright-api-final3.json",
+      "title": "TC-WF05-ST02 Reject invalid Baseline and finalize at deadline",
+      "notes": []
+    },
+    "TC-WF05-ST03": {
+      "status": "passed",
+      "source": "playwright-api-final3.json",
+      "title": "TC-WF05-ST03 Choose a published target and keep previous evidence",
+      "notes": []
+    },
+    "TC-WF05-ST04": {
+      "status": "passed",
+      "source": "playwright-api-final3.json",
+      "title": "TC-WF05-ST04 Keep the bound target while work is unfinished",
+      "notes": []
+    },
+    "TC-WF05-ST05": {
+      "status": "passed",
+      "source": "playwright-api-alternatives4.json",
+      "title": "TC-WF05-ST05 Generate a pathway and approve the saved revision",
+      "notes": []
+    },
+    "TC-WF05-ST06": {
+      "status": "passed",
+      "source": "playwright-api-retry6.json",
+      "title": "TC-WF05-ST06 Recover failed generation and retain rejection history",
+      "notes": []
+    },
+    "TC-WF05-ST07": {
+      "status": "passed",
+      "source": "playwright-api-final3.json",
+      "title": "TC-WF05-ST07 Fulfill required supplementation and pass a new assessment",
+      "notes": []
+    },
+    "TC-WF05-ST08": {
+      "status": "passed",
+      "source": "playwright-api-final3.json",
+      "title": "TC-WF05-ST08 Keep alternative progress separate and retain prior proof after veto",
+      "notes": []
+    },
+    "TC-WF05-ST09": {
+      "status": "passed",
+      "source": "playwright-api-final3.json",
+      "title": "TC-WF05-ST09 Activate Skill settings and qualify through assessment and certificate",
+      "notes": []
+    },
+    "TC-WF05-ST10": {
+      "status": "passed",
+      "source": "playwright-api-final3.json",
+      "title": "TC-WF05-ST10 Reject a wrong mandatory answer and replace rejected certificate evidence",
+      "notes": []
+    },
+    "TC-WF05-ST11": {
+      "status": "passed",
+      "source": "playwright-ai-success.json",
+      "title": "TC-WF05-ST11 Save RIASEC scores and show grounded Job Position suggestions",
+      "notes": [
+        "Real cached qwen3:4b-instruct-2507-q4_K_M in independent test model volume; 3 eligible grounded suggestions; six scores and learner state verified."
+      ]
+    },
+    "TC-WF05-ST12": {
+      "status": "passed",
+      "source": "playwright-api-final3.json",
+      "title": "TC-WF05-ST12 Fence stale RIASEC draft edits and recover from AI failure",
+      "notes": []
+    }
+  },
+  "limits": [
+    "ST06 uses an observed worker failure caused by a temporary DB update trigger scoped to one synthetic learner. Retry exhaustion was observed; the trigger/function were removed before the recovery test. No request state was fabricated.",
+    "Existing RoleBaselineGate disabled initialPathway observer emits TanStack No queryFn warnings in unit/actual-app runs; left unchanged outside the two approved Role read repairs.",
+    "Raw earlier failures are retained; alternatives rerun supersedes only ST05/E2E01; retry6 supersedes only the missing ST06 precondition.",
+    "No production readiness, full-frontend-suite, NFR rerun or remote-CI claim."
+  ]
+}

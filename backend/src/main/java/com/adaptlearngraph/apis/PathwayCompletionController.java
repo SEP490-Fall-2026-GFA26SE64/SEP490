@@ -18,8 +18,8 @@ public final class PathwayCompletionController {
     public ResponseEntity<?> start(@PathVariable UUID id){return ResponseEntity.accepted().cacheControl(CacheControl.noStore()).body(completion.start(id));}
     @GetMapping("/{id}/complete-remaining")
     public ResponseEntity<?> status(@PathVariable UUID id){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(completion.status(id));}
-    @ExceptionHandler(AssessmentPolicyService.Failure.class)
-    ResponseEntity<?> failure(AssessmentPolicyService.Failure f){return ResponseEntity.status(f.status).body(Map.of("code",f.code));}
+    @ExceptionHandler(com.adaptlearngraph.exception.AssessmentFailure.class)
+    ResponseEntity<?> failure(com.adaptlearngraph.exception.AssessmentFailure f){return ResponseEntity.status(f.status).body(Map.of("code",f.code));}
     @ExceptionHandler(com.adaptlearngraph.exception.InitialPathwayFailure.class)
     ResponseEntity<?> pathwayFailure(com.adaptlearngraph.exception.InitialPathwayFailure f){return ResponseEntity.status(f.status()).body(Map.of("code",f.code()));}
     @ExceptionHandler(RoleBaselineFlow.Failure.class)

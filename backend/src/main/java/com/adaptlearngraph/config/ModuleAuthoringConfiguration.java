@@ -80,7 +80,6 @@ public class ModuleAuthoringConfiguration {
         return new ExcelLearningImport(modules, content, files, service, imports, mapper);
     }
     @Bean LearningContentPort learningContentPort(ListableBeanFactory beans, ObjectMapper mapper, ModuleAuthoringPort modules,
-            org.springframework.beans.factory.ObjectProvider<com.adaptlearngraph.services.InitialPathwayAccess> pathways,
             org.springframework.beans.factory.ObjectProvider<com.adaptlearngraph.services.RequirementPathwayAccess> requirements,
             org.springframework.core.env.Environment environment, org.springframework.beans.factory.ObjectProvider<com.adaptlearngraph.repository.IndependentSkillAdmission> independent) {
         boolean exact=environment.acceptsProfiles(org.springframework.core.env.Profiles.of("workspace-baseline & !local-baseline-demo & !prod"));
@@ -98,7 +97,7 @@ public class ModuleAuthoringConfiguration {
                     boolean admitted=beans.getBean(com.adaptlearngraph.repository.LearningSelfStudyJpaRepository.class).admittedRevision(organization,learner,module,number);
                     return admitted && packageRevision!=null && independent.getObject().reason(actor,doc,packageRevision)==null;
                 }
-                var access=pathways.getIfAvailable();if(access==null)return false;access.requireCurrentEntry(module);return true;
+                return false;
             } catch(com.adaptlearngraph.repository.InitialPathwayPorts.Failure denied){
                 if(denied.status()>=500)throw new ModuleAuthoringService.Failure(503,"Pathway authorization is temporarily unavailable");return false;
             }
