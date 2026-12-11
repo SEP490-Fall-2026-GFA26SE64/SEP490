@@ -12,7 +12,7 @@ import { readRoleFlow, type RoleFlowView } from './currentRoleFlowApi'
 import { InitialRoleGapDialog } from './InitialRoleGapDialog'
 
 /** Entry to the existing server preview/confirmation; never submits a request on mount. */
-export function RolePathwayRequest({ view, selectionId, disabled = false }: { view?: RoleFlowView; selectionId?: string; disabled?: boolean }) {
+export function RolePathwayRequest({ view, selectionId, disabled = false, compactApproved = false }: { view?: RoleFlowView; selectionId?: string; disabled?: boolean; compactApproved?: boolean }) {
   const identity = useContext(WorkspaceSessionContext)?.identity
   const { t, language } = useTranslation(), navigate = useNavigate(), client = useQueryClient(), [open, setOpen] = useState(false)
   const scope = `${identity?.organizationId ?? ''}:${identity?.accountId ?? ''}:${identity?.roles?.join(',') ?? ''}`
@@ -29,6 +29,7 @@ export function RolePathwayRequest({ view, selectionId, disabled = false }: { vi
   if (pathway.isPending) return <Text variant="caption" role="status">{t('initialPathway.loading')}</Text>
   if (pathway.isError || saved && (saved.archived || saved.selectionId !== selection.selectionId || saved.selectionRevision !== selection.revision || saved.roleId !== selection.role.id || saved.levelId !== selection.levelId)) return <div className="flex flex-wrap items-center gap-2"><Text variant="caption" role="alert">{t('roleFlow.statusError')}</Text><Button size="sm" variant="outline" onClick={() => { void pathway.refetch(); void client.invalidateQueries({ queryKey: ['currentRoleFlow', scope] }) }}>{t('roleFlow.retry')}</Button></div>
   if (saved) {
+    if (compactApproved && saved.reviewStatus === 'APPROVED') return <Link className={buttonVariants({ variant: 'outline', size: 'sm', className: disabled ? 'pointer-events-none opacity-50' : '' })} aria-disabled={disabled || undefined} tabIndex={disabled ? -1 : undefined} to="/employee/pathway?view=role">{t('roleFlow.viewPathway')}</Link>
     const status = ['APPROVED', 'AWAITING_EXPERT_REVIEW', 'REJECTED'].includes(saved.reviewStatus) ? saved.reviewStatus : saved.generationStatus
     return <div className="flex flex-wrap items-center gap-2"><Button variant="primary" size="sm" disabled leftIcon={<Send size={14} aria-hidden="true" />}>{t('rulePathway.request')}</Button><Text variant="caption">{language==='vi'?'Đã có yêu cầu hoặc lộ trình cho mục tiêu này.':'A request or pathway already exists for this target.'}</Text><Badge variant={status === 'APPROVED' ? 'success' : 'warning'}>{t('initialPathway.state.' + status, status)}</Badge><Link className={buttonVariants({ variant: 'outline', size: 'sm', className: disabled ? 'pointer-events-none opacity-50' : '' })} aria-disabled={disabled || undefined} tabIndex={disabled ? -1 : undefined} to="/employee/pathway?view=role">{t('roleFlow.viewPathway')}</Link></div>
   }

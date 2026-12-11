@@ -52,24 +52,29 @@ class PolicyCatalogSnapshotTest {
         for(int i=0;i<144;i++) {
             var s=discovery.scopes().get(i);assertTrue(s.ready());assertEquals(1,s.groups().size());
             assertEquals(AssessmentPolicyScope.key(Purpose.BASELINE,"role-"+i/3,"level-"+i),s.key());
-            var expected=RoleBaselineFlow.hash(new ObjectMapper().writeValueAsString(List.of(Purpose.BASELINE,"role-"+i/3,"Role "+i/3,"level-"+i,"Level "+i,"v1:ACTIVE",s.groups(),new TreeSet<>())));
+            var expected=RoleBaselineFlow.hash(new ObjectMapper().writeValueAsString(List.of(Purpose.BASELINE,"role-"+i/3,"Role "+i/3,"level-"+i,"Level "+i,"ROLE_REQUIREMENTS_V2",s.groups(),new TreeSet<>())));
             assertEquals(expected,s.catalogHash());
         }
         verify(graph).read(eq(5),any());verify(statements,times(3)).records(anyString(),anyMap());
     }
     @Test void skillPrerequisitesAndExpertOwnershipArePreserved() {
+        UUID expert=UUID.randomUUID();
         when(statements.records(anyString(),anyMap())).thenAnswer(c->{String q=c.getArgument(0);
             if(q.contains("AS skill ORDER BY"))return List.of(skill("a"),skill("b"));
-            if(q.contains("RETURN DISTINCT s.id"))return List.of(row(Map.of("id","a")));
+            if(q.contains("RETURN DISTINCT r.id AS role")) {
+                assertTrue(q.contains("r.assignedExpertId=$expert"));
+                assertEquals(expert.toString(),((Map<?,?>)c.getArgument(1)).get("expert"));
+                return List.of(row(Map.of("role","owned-role","id","a")));
+            }
             if(q.contains("AS prerequisiteLevel"))return List.of(row(Map.of("skill","a","level","FOUNDATION","prerequisite","b","prerequisiteLevel","FOUNDATION")));
             return List.of();});
-        var scopes=new Neo4jAssessmentPolicyCatalog(graph,json).discoverForEditor(organization,Purpose.SKILL_ASSESSMENT,UUID.randomUUID()).scopes();
+        var scopes=new Neo4jAssessmentPolicyCatalog(graph,json).discoverForEditor(organization,Purpose.SKILL_ASSESSMENT,expert).scopes();
         assertEquals(3,scopes.size());assertTrue(scopes.stream().allMatch(s->s.ownerId().equals("a")));
         assertEquals(2,scopes.stream().filter(s->s.levelId().equals("FOUNDATION")).findFirst().orElseThrow().groups().size());
     }
     @Test void oversizedReadStillFailsBeforeAdditionalQueriesOrHashing() {
         when(statements.records(anyString(),anyMap())).thenReturn(Collections.nCopies(10001,skill("a")));
-        var e=assertThrows(com.adaptlearngraph.services.AssessmentPolicyService.Failure.class,()->new Neo4jAssessmentPolicyCatalog(graph,json).discover(organization,Purpose.BASELINE));
+        var e=assertThrows(com.adaptlearngraph.exception.AssessmentFailure.class,()->new Neo4jAssessmentPolicyCatalog(graph,json).discover(organization,Purpose.BASELINE));
         assertEquals("CATALOG_CAPACITY_EXCEEDED",e.code);verify(statements).records(anyString(),anyMap());assertFalse(transactionOpen.get());
     }
     @Test void typedRecordsUseTheExistingBoundedReadTransactionWithoutMappedQueryConversion() {

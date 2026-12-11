@@ -168,6 +168,43 @@ public interface RuleAssessmentOutcomeJpaRepository extends Repository<RuleAsses
             """,nativeQuery=true)
     int independentEvidence(@Param("id") UUID id,@Param("org") UUID org,@Param("learner") UUID learner,@Param("attempt") UUID attempt,
             @Param("sourceVersion") long sourceVersion,@Param("skill") String skill,@Param("level") String level,@Param("snapshot") String snapshot);
+    @Modifying @Transactional(TransactionManagers.JPA)
+    @Query(value="""
+            INSERT INTO platform.skill_knowledge_evidence(id,organization_id,learner_id,skill_id,knowledge_level,requirement_snapshot,
+                source_kind,source_id,source_version,achieved_at)
+            SELECT :id,a.organization_id,a.learner_id,c.skill_id,c.knowledge_level,CAST(:snapshot AS jsonb),
+                'CERTIFICATE',c.id,c.revision,clock_timestamp()
+            FROM platform.rule_assessment_attempt a
+            JOIN platform.certificate_submission c ON c.organization_id=a.organization_id AND c.learner_id=a.learner_id
+                AND c.id::text=a.context_snapshot #>> '{context,certificateSubmissionId}' AND c.status='APPROVED'
+            JOIN platform.certificate_submission_decision d ON d.organization_id=c.organization_id AND d.submission_id=c.id
+                AND d.submission_revision=c.revision AND d.decision='APPROVED'
+                AND d.id::text=a.context_snapshot #>> '{context,certificateDecisionId}'
+            JOIN platform.pathway_requirement_step s ON s.organization_id=a.organization_id AND s.learner_id=a.learner_id
+                AND s.request_id::text=a.context_snapshot #>> '{context,requestId}'
+                AND s.revision=CAST(a.context_snapshot #>> '{context,pathwayRevision}' AS bigint)
+                AND s.step_id::text=a.context_snapshot #>> '{context,stepId}' AND s.provision='CERTIFICATE_ONLY'
+                AND s.requirement_snapshot=c.definition_snapshot->'requirement'
+                AND s.certificate_id=c.definition_id AND s.certificate_version=c.definition_version
+            WHERE a.id=:attempt AND a.organization_id=:org AND a.learner_id=:learner
+                AND a.purpose='SKILL_ASSESSMENT' AND a.state='FINALIZED' AND c.skill_id=:skill AND c.knowledge_level=:level
+                AND c.definition_snapshot->>'requestId'=s.request_id::text AND c.definition_snapshot->>'stepId'=s.step_id::text
+                AND c.definition_snapshot->'requirement'->>'skillVersion'=CAST(:snapshot AS jsonb)->>'skillVersion'
+            ON CONFLICT(organization_id,learner_id,skill_id,knowledge_level,source_kind,source_id,source_version) DO NOTHING
+            """,nativeQuery=true)
+    int certificateEvidence(@Param("id") UUID id,@Param("org") UUID org,@Param("learner") UUID learner,
+            @Param("attempt") UUID attempt,@Param("skill") String skill,@Param("level") String level,@Param("snapshot") String snapshot);
+
+    @Query(value="""
+            SELECT e.id FROM platform.skill_knowledge_evidence e
+            JOIN platform.certificate_submission c ON c.id=e.source_id AND c.organization_id=e.organization_id AND c.learner_id=e.learner_id
+                AND c.revision=e.source_version
+            WHERE e.organization_id=:org AND e.learner_id=:learner AND e.source_kind='CERTIFICATE' AND c.id=:submission
+                AND e.skill_id=:skill AND e.knowledge_level=:level
+            """,nativeQuery=true)
+    Optional<UUID> certificateEvidenceId(@Param("org") UUID org,@Param("learner") UUID learner,
+            @Param("submission") UUID submission,@Param("skill") String skill,@Param("level") String level);
+
     @Query(value="""
             SELECT id FROM platform.skill_knowledge_evidence WHERE organization_id=:org AND learner_id=:learner AND source_id=:attempt
                 AND source_kind='MODULE_ASSESSMENT' AND source_version=:sourceVersion AND skill_id=:skill AND knowledge_level=:level

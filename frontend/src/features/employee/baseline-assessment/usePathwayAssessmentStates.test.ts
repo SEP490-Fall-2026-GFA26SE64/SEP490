@@ -4,7 +4,7 @@ import { moduleAssessmentState, type AttemptOutcomeLike } from './usePathwayAsse
 const pathway = { selectionId: 'selection-1', selectionRevision: 2 }
 const step = { id: 'step-1' }
 const passed = (target: AttemptOutcomeLike['target']): AttemptOutcomeLike => ({
-  target, state: 'COMPLETED', results: [{ groupId: 'main', passed: true, vetoTriggered: false }],
+  target, state: 'FINALIZED', results: [{ groupId: 'main', passed: true, vetoTriggered: false }],
   groups: [{ id: 'main', role: 'MAIN' }],
 })
 

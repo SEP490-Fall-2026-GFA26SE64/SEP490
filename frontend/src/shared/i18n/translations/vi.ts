@@ -286,7 +286,7 @@ export const vi: TranslationKeys = {
       timelineHelp: 'Chọn yêu cầu để đưa graph tới node đó. Thứ tự hiển thị không tạo quan hệ tiên quyết.',
       help: 'Chọn yêu cầu để mở các module hoặc chứng chỉ liên quan.', expandAll: 'Mở toàn bộ nhánh', focus: 'Về nhánh đang chọn', current: 'Đang học', details: 'Chi tiết node',
       module: 'Module', certificate: 'Chứng chỉ', options: 'Lựa chọn', selected: 'Đang chọn',
-      roleEdges: 'Đường lộ trình: yêu cầu của Role; thứ tự hiển thị không thể hiện quan hệ tiên quyết.', optionEdges: 'Nét đứt: module hoặc chứng chỉ lựa chọn.',
+      roleEdges: 'Nét liền: kỹ năng trong Role; thứ tự hiển thị không thể hiện quan hệ tiên quyết.', optionEdges: 'Nét đứt: các mức kiến thức và lựa chọn module hoặc chứng chỉ trong kỹ năng.',
       certificateHelp: 'Mở phần nộp minh chứng hoặc lịch sử trong chi tiết node.',
     },
     request: 'Yêu cầu tạo lộ trình', sendRequest: 'Gửi yêu cầu', confirmNoLearning: 'Xác nhận không cần học thêm', requestHelp: 'Kiểm tra các kỹ năng và mức kiến thức cần học trước khi gửi yêu cầu tạo lộ trình.',
@@ -834,7 +834,7 @@ export const vi: TranslationKeys = {
     footer: 'Kết nối kỹ năng. Học tập có định hướng.',
   },
   nav: {
-    mySkills: 'Kỹ năng của tôi',
+    mySkills: 'Thành tựu',
     subscription: 'Gói đăng ký',
     departments: 'Phòng ban',
     orgSettings: 'Cài đặt tổ chức',

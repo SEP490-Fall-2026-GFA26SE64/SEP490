@@ -1,0 +1,51 @@
+name: WF05 frontend tests
+
+on:
+  push:
+    paths: ['frontend/**', '.github/workflows/wf05-frontend-tests.yml']
+  pull_request:
+    paths: ['frontend/**', '.github/workflows/wf05-frontend-tests.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      WF05_UI_OUTPUT_ROOT: ${{ runner.temp }}/wf05-frontend
+      WF05_UI_CACHE_DIR: ${{ runner.temp }}/wf05-vite
+      WF05_UI_RUN_ID: ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Type-check WF05 tests
+        run: npx tsc -p tsconfig.wf05-ui.json
+      - name: Run WF05 unit and component regressions
+        run: >-
+          npx vitest run
+          src/features/employee/baseline-assessment/usePathwayAssessmentStates.test.ts
+          src/features/employee/baseline-assessment/SharedSkillAssessmentEntry.test.tsx
+          src/features/employee/baseline-assessment/CertificateAssessmentStates.test.tsx
+          src/features/employee/baseline-assessment/WF05AssessmentStates.test.tsx
+          src/features/employee/target-roles/EmployeeUpskillingPage.test.tsx
+          src/features/employee/target-roles/WF05ServerRoleFlow.test.ts
+      - run: npx playwright install --with-deps chromium
+      - name: Check current WF05 UI with isolated HTTP fixtures
+        run: npx playwright test --config=playwright.wf05-ui.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wf05-frontend
+          path: ${{ runner.temp }}/wf05-frontend/
+          if-no-files-found: warn

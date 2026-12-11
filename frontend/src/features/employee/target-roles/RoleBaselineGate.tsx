@@ -11,6 +11,7 @@ import { startCommand, attemptPath, readContextAttempt } from '../baseline-asses
 import { useBaselineAttempt } from '../baseline-assessment/useBaselineAttempt'
 import type { RoleFlowView } from './currentRoleFlowApi'
 import { RolePathwayRequest } from './RolePathwayRequest'
+import type { RulePathway } from '../../../shared/api/requirementPathway'
 
 export function RoleBaselineGate({ view }: { view: RoleFlowView }) {
   const identity = useContext(WorkspaceSessionContext)?.identity
@@ -22,6 +23,13 @@ function OwnedRoleBaselineGate({ view }: { view: RoleFlowView }) {
   const progress = view.progress
   const identity = useContext(WorkspaceSessionContext)?.identity
   const selected = view.selection
+  const scope = `${identity?.organizationId ?? ''}:${identity?.accountId ?? ''}:${identity?.roles?.join(',') ?? ''}`
+  // Observe the request component's existing query; it remains the owner of fetching/polling.
+  const pathway = useQuery<RulePathway | null>({ queryKey: ['initialPathway', scope, 'ruleEmployee', null], enabled: false, gcTime: 60_000 })
+  const saved = pathway.isError ? undefined : pathway.data
+  const approved = Boolean(selected?.available && saved && !saved.archived && saved.reviewStatus === 'APPROVED' &&
+    saved.selectionId === selected.selectionId && saved.selectionRevision === selected.revision &&
+    saved.roleId === selected.role.id && saved.levelId === selected.levelId)
   const ownedAttempt = useQuery({queryKey:['baselineRetakeContext',identity?.organizationId,identity?.accountId,selected?.selectionId,selected?.revision],
     queryFn:({signal})=>readContextAttempt({selectionId:selected!.selectionId,selectionRevision:selected!.revision},'BASELINE',signal),
     enabled:Boolean(selected && ['BASELINE_REQUIRED','COMPLETE'].includes(progress.state)),retry:false,staleTime:0})
@@ -29,14 +37,14 @@ function OwnedRoleBaselineGate({ view }: { view: RoleFlowView }) {
   return <section aria-label={t('upskillingUi.roleSelection')} className="space-y-3 border-t border-border bg-muted/20 px-5 py-4">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-0 flex-1 space-y-2">
-        <Text variant="body-sm" role="status">{tr(`states.${stateKey}`)}</Text>
+        {!approved && <Text variant="body-sm" role="status">{tr(`states.${stateKey}`)}</Text>}
         <div className="flex flex-wrap gap-2">
           {progress.requiredCount > 0 && <Badge variant="outline">{tr('coverage')}: {progress.coveredCount}/{progress.requiredCount}</Badge>}
           {progress.baselineVersion !== null && <Text variant="caption">{tr('baselineVersion')}: {progress.baselineVersion}</Text>}
         </div>
       </div>
       <div className="flex flex-wrap gap-2">
-        <RolePathwayRequest view={view} disabled={state.locked} />
+        <RolePathwayRequest view={view} disabled={state.locked} compactApproved />
         {['BASELINE_REQUIRED','COMPLETE'].includes(progress.state) && selected && <Button size="sm" disabled={state.locked || ownedAttempt.isPending || ownedAttempt.isError} onClick={() => void state.run(startCommand({ selectionId:selected.selectionId,selectionRevision:selected.revision }, 'BASELINE', ownedAttempt.data?.state==='FINALIZED'?ownedAttempt.data.id:undefined))}>{progress.state==='COMPLETE' ? language==='vi'?'Làm lại Baseline':'Retake Baseline' : tr('start')}</Button>}
         {progress.state === 'RESUME' && progress.attemptId && <Link className={buttonVariants({ size: 'sm' })} to={attemptPath(progress.attemptId)}>{tr('resume')}</Link>}
         <Link className={buttonVariants({ size: 'sm', variant: 'outline' })} to="/employee/baseline-assessment?purpose=BASELINE"><History size={14} aria-hidden="true" />{t('employeeBaseline.baselineHistory')}</Link>
