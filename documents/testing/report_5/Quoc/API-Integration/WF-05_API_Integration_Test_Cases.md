@@ -30,10 +30,10 @@ Each feature has two checks for rejected input and missing permission.
 
 ```powershell
 cd backend
-.\mvnw.cmd -Dtest=Report5Wf05ApiIntegrationTest test
+.\mvnw.cmd -Pwf05-ci -Dtest=Report5Wf05ApiIntegrationTest test
 ```
 
-[Run notes and evidence](../../evidence/TC-WF05/runs/2026-12-05-revision-2/README.md)
+[Run notes and evidence](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/README.md)
 
 ## 3. Test case details
 
@@ -47,8 +47,8 @@ cd backend
 | Technique | Equivalence partitioning |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05ApiIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05ApiIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -79,8 +79,8 @@ The choice is rejected. Saved answers stay the same, and the answer key stays pr
 | Technique | Equivalence partitioning |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05ApiIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05ApiIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -110,8 +110,8 @@ Both Employees are denied. The original attempt stays the same.
 | Technique | Equivalence partitioning |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05ApiIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05ApiIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -141,8 +141,8 @@ The choice is rejected. The saved target stays the same.
 | Technique | Equivalence partitioning |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05ApiIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05ApiIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -172,8 +172,8 @@ Both requests are denied. No selection is added or changed.
 | Technique | Equivalence partitioning |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05ApiIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05ApiIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -204,8 +204,8 @@ Approval is rejected. The latest saved version remains in review.
 | Technique | Equivalence partitioning |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05ApiIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05ApiIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -235,8 +235,8 @@ Both are denied. The pathway and decisions stay private.
 | Technique | Equivalence partitioning |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05ApiIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05ApiIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -266,8 +266,8 @@ The assessment cannot start until Module B has been completed.
 | Technique | Equivalence partitioning |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05ApiIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05ApiIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -297,8 +297,8 @@ Both are denied. The pathway and progress remain private.
 | Technique | Equivalence partitioning |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05ApiIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05ApiIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -328,8 +328,8 @@ The rule is rejected. The active rule stays the same.
 | Technique | Equivalence partitioning |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05ApiIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05ApiIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -359,8 +359,8 @@ Both requests are denied. No rule or draft changes.
 | Technique | Equivalence partitioning |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05ApiIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05ApiIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -391,8 +391,8 @@ Each request is rejected. No result is created.
 | Technique | Equivalence partitioning |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05ApiIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05ApiIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest.xml) |
 
 **Pre-conditions**
 

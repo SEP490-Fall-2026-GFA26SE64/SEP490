@@ -1,0 +1,18 @@
+{
+  "run": "architecture",
+  "totals": {
+    "tests": 9,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "class": "com.adaptlearngraph.architecture.LayeredArchitectureTest",
+      "tests": 9,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

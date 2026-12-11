@@ -89,6 +89,6 @@
 
 ## Evidence
 
-- System demo: [TC-WF05-system-tests-historical.webm](../evidence/TC-WF05/videos/TC-WF05-system-tests-historical.webm)
-- End-to-end demo: [TC-WF05-e2e.webm](../evidence/TC-WF05/videos/TC-WF05-e2e.webm)
 - Round entries use the dates in the test records. A checkmark indicates a passed run of the listed case.
+
+- [Current system/UI/E2E evidence](../evidence/TC-WF05/runs/2026-12-11-ui-alignment/README.md)

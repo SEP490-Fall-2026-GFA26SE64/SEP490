@@ -70,7 +70,7 @@ class Report5Wf05UnitTest {
     }
 
     private static void assertPolicyFailure(String code, Runnable action) {
-        assertThatThrownBy(action::run).isInstanceOfSatisfying(AssessmentPolicyService.Failure.class, failure -> {
+        assertThatThrownBy(action::run).isInstanceOfSatisfying(com.adaptlearngraph.exception.AssessmentFailure.class, failure -> {
             assertThat(failure.status).isEqualTo(422);
             assertThat(failure).hasMessage(code);
         });

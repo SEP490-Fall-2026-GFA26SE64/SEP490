@@ -7,7 +7,9 @@
 
 Each feature has a main flow and an alternative flow checked in the browser.
 
-**Total:** 12 cases — Passed 12 · Failed 0 · Pending 0
+Current verification: [2026-12-11 results and limits](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/README.md). All documented cases below passed on the current application with isolated data; previous media have been superseded.
+
+**Current total (2026-12-11):** 12 cases ? Passed 12 ? Failed 0 ? Skipped 0
 
 ## 1. Test case list
 
@@ -21,7 +23,7 @@ Each feature has a main flow and an alternative flow checked in the browser.
 | [TC-WF05-ST06](#tc-wf05-st06--alternative-flow-a-failed-request-can-be-retried-and-a-rejected-pathway-keeps-its-history) | Alternative flow: A failed request can be retried and a rejected pathway keeps its history | `FR-WF05-03` | Feature: alternative flow | Auto | Passed |
 | [TC-WF05-ST07](#tc-wf05-st07--main-flow-an-employee-completes-extra-learning-after-missing-a-prerequisite) | Main flow: An Employee completes extra learning after missing a prerequisite | `FR-WF05-04` | Feature: main path | Auto | Passed |
 | [TC-WF05-ST08](#tc-wf05-st08--alternative-flow-two-module-choices-keep-separate-learning-progress) | Alternative flow: Two module choices keep separate learning progress | `FR-WF05-04` | Feature: alternative flow | Auto | Passed |
-| [TC-WF05-ST09](#tc-wf05-st09--main-flow-skill-assessment-and-certificate-approval-complete-requirements) | Main flow: Skill Assessment and certificate approval complete requirements | `FR-WF05-05` | Feature: main path | Auto | Passed |
+| [TC-WF05-ST09](#tc-wf05-st09--main-flow-module-and-approved-certificate-assessments-complete-requirements) | Main flow: Module and approved-certificate assessments complete requirements | `FR-WF05-05` | Feature: main path | Auto | Passed |
 | [TC-WF05-ST10](#tc-wf05-st10--alternative-flow-an-employee-corrects-rejected-certificate-evidence) | Alternative flow: An Employee corrects rejected certificate evidence | `FR-WF05-05` | Feature: alternative flow | Auto | Passed |
 | [TC-WF05-ST11](#tc-wf05-st11--main-flow-an-employee-saves-riasec-results-and-sees-job-suggestions) | Main flow: An Employee saves RIASEC results and sees job suggestions | `FR-WF05-06` | Feature: main path | Auto | Passed |
 | [TC-WF05-ST12](#tc-wf05-st12--alternative-flow-an-employee-resumes-a-riasec-draft-and-recovers-a-result) | Alternative flow: An Employee resumes a RIASEC draft and recovers a result | `FR-WF05-06` | Feature: alternative flow | Auto | Passed |
@@ -31,10 +33,11 @@ Each feature has a main flow and an alternative flow checked in the browser.
 ```powershell
 cd frontend
 $env:SYSTEM_TEST_BASE_URL = 'http://127.0.0.1:28088'
+$env:WF05_FIXTURE_FILE = '<absolute path to fresh isolated fixture JSON>'
 npx playwright test --config=playwright.report5-wf05.config.ts system-tests/EVIDENCE-WF05-system-tests.spec.ts
 ```
 
-[Run notes and evidence](../../evidence/TC-WF05/runs/2026-12-05-revision-2/README.md)
+[Run notes and evidence](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/README.md)
 
 ## 3. Test case details
 
@@ -48,10 +51,9 @@ npx playwright test --config=playwright.report5-wf05.config.ts system-tests/EVID
 | Technique | Use case testing |
 | Auto / Manual | Auto |
 | Test source | [EVIDENCE-WF05-system-tests.spec.ts](../../../../../frontend/system-tests/EVIDENCE-WF05-system-tests.spec.ts) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/playwright-revision-2-z-final-complete.json) |
-| Current evidence | [Open test recording](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-full/TC-WF05-ST01.webm) · [Open test screenshot](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-z-final-complete/TC-WF05-ST01-verified.png) |
-| Historical demo | [Open recording](../../evidence/TC-WF05/videos/TC-WF05-baseline-assessment.webm) · [Open screenshot](../../evidence/TC-WF05/screenshots/TC-WF05-F02-resumed.png) |
+| Final result | Passed (2026-12-11) |
+| Results | [Current test report](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/verification-summary.json) |
+| Current evidence | [Verified screenshot](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST01-verified.png) |
 
 **Pre-conditions**
 
@@ -84,10 +86,9 @@ The same questions, answer and deadline return. The result appears once in histo
 | Technique | Use case testing |
 | Auto / Manual | Auto |
 | Test source | [EVIDENCE-WF05-system-tests.spec.ts](../../../../../frontend/system-tests/EVIDENCE-WF05-system-tests.spec.ts) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/playwright-revision-2-z-final-complete.json) |
-| Current evidence | [Open test recording](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-middle/TC-WF05-ST02.webm) · [Open test screenshot](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-z-final-complete/TC-WF05-ST02-verified.png) |
-| Historical demo | [Open recording](../../evidence/TC-WF05/videos/TC-WF05-baseline-assessment.webm) · [Open screenshot](../../evidence/TC-WF05/screenshots/TC-WF05-S02-deadline.png) |
+| Final result | Passed (2026-12-11) |
+| Results | [Current test report](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/verification-summary.json) |
+| Current evidence | [Verified screenshot](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST02-verified.png) |
 
 **Pre-conditions**
 
@@ -119,10 +120,9 @@ The valid rule remains active. The saved result does not change after the deadli
 | Technique | Use case testing |
 | Auto / Manual | Auto |
 | Test source | [EVIDENCE-WF05-system-tests.spec.ts](../../../../../frontend/system-tests/EVIDENCE-WF05-system-tests.spec.ts) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/playwright-revision-2-z-final-complete.json) |
-| Current evidence | [Open test recording](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-full/TC-WF05-ST03.webm) · [Open test screenshot](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-z-final-complete/TC-WF05-ST03-verified.png) |
-| Historical demo | [Open recording](../../evidence/TC-WF05/videos/TC-WF05-role-selection.webm) · [Open screenshot](../../evidence/TC-WF05/screenshots/TC-WF05-F06-nonempty-evidence-preserved.png) |
+| Final result | Passed (2026-12-11) |
+| Results | [Current test report](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/verification-summary.json) |
+| Current evidence | [Verified screenshot](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST03-verified.png) |
 
 **Pre-conditions**
 
@@ -154,10 +154,9 @@ The new target stays selected and earlier proof remains available.
 | Technique | Use case testing |
 | Auto / Manual | Auto |
 | Test source | [EVIDENCE-WF05-system-tests.spec.ts](../../../../../frontend/system-tests/EVIDENCE-WF05-system-tests.spec.ts) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/playwright-revision-2-z-final-complete.json) |
-| Current evidence | [Open test recording](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-full/TC-WF05-ST04.webm) · [Open test screenshot](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-z-final-complete/TC-WF05-ST04-verified.png) |
-| Historical demo | [Open recording](../../evidence/TC-WF05/videos/TC-WF05-role-selection.webm) · [Open screenshot](../../evidence/TC-WF05/screenshots/TC-WF05-F05-target-locked.png) |
+| Final result | Passed (2026-12-11) |
+| Results | [Current test report](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/verification-summary.json) |
+| Current evidence | [Verified screenshot](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST04-verified.png) |
 
 **Pre-conditions**
 
@@ -189,10 +188,9 @@ Both changes are blocked. The original target and request remain.
 | Technique | Use case testing |
 | Auto / Manual | Auto |
 | Test source | [EVIDENCE-WF05-system-tests.spec.ts](../../../../../frontend/system-tests/EVIDENCE-WF05-system-tests.spec.ts) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/playwright-revision-2-z-final-complete.json) |
-| Current evidence | [Open test recording](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-scenarios-fresh/TC-WF05-ST05.webm) · [Open test screenshot](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-z-final-complete/TC-WF05-ST05-verified.png) |
-| Historical demo | [Open recording](../../evidence/TC-WF05/videos/TC-WF05-pathway-generation-and-review.webm) · [Open screenshot](../../evidence/TC-WF05/screenshots/TC-WF05-F08-approved.png) |
+| Final result | Passed (2026-12-11) |
+| Results | [Current test report](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/verification-summary.json) |
+| Current evidence | [Verified screenshot](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST05-verified.png) |
 
 **Pre-conditions**
 
@@ -225,10 +223,9 @@ The Employee sees the approved pathway and the saved module choices.
 | Technique | Use case testing |
 | Auto / Manual | Auto |
 | Test source | [EVIDENCE-WF05-system-tests.spec.ts](../../../../../frontend/system-tests/EVIDENCE-WF05-system-tests.spec.ts) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/playwright-revision-2-z-final-complete.json) |
-| Current evidence | [Open test recording](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-retry-exhausted/TC-WF05-ST06.webm) · [Open test screenshot](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-z-final-complete/TC-WF05-ST06-verified.png) |
-| Historical demo | [Open recording](../../evidence/TC-WF05/videos/TC-WF05-pathway-generation-and-review.webm) · [Open screenshot](../../evidence/TC-WF05/screenshots/TC-WF05-S04-03-retry-succeeded.png) |
+| Final result | Passed (2026-12-11) |
+| Results | [Current test report](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/verification-summary.json) |
+| Current evidence | [Verified screenshot](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST06-verified.png) |
 
 **Pre-conditions**
 
@@ -261,10 +258,9 @@ The failed request recovers under the same ID. The rejected request stays in his
 | Technique | Use case testing |
 | Auto / Manual | Auto |
 | Test source | [EVIDENCE-WF05-system-tests.spec.ts](../../../../../frontend/system-tests/EVIDENCE-WF05-system-tests.spec.ts) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/playwright-revision-2-z-final-complete.json) |
-| Current evidence | [Open test recording](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-scenarios-fresh/TC-WF05-ST07.webm) · [Open test screenshot](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-z-final-complete/TC-WF05-ST07-verified.png) |
-| Historical demo | [Open recording](../../evidence/TC-WF05/videos/TC-WF05-adaptive-learning.webm) · [Open screenshot](../../evidence/TC-WF05/screenshots/TC-WF05-F11-fresh-pass.png) |
+| Final result | Passed (2026-12-11) |
+| Results | [Current test report](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/verification-summary.json) |
+| Current evidence | [Verified screenshot](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST07-verified.png) |
 
 **Pre-conditions**
 
@@ -296,10 +292,9 @@ The pathway reaches Completed and keeps the first result.
 | Technique | Use case testing |
 | Auto / Manual | Auto |
 | Test source | [EVIDENCE-WF05-system-tests.spec.ts](../../../../../frontend/system-tests/EVIDENCE-WF05-system-tests.spec.ts) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/playwright-revision-2-z-final-complete.json) |
-| Current evidence | [Open test recording](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-veto-fresh/TC-WF05-ST08.webm) · [Open test screenshot](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-z-final-complete/TC-WF05-ST08-verified.png) |
-| Historical demo | [Open recording](../../evidence/TC-WF05/videos/TC-WF05-adaptive-learning.webm) · [Open screenshot](../../evidence/TC-WF05/screenshots/TC-WF05-F10-old-content-after-update.png) |
+| Final result | Passed (2026-12-11) |
+| Results | [Current test report](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/verification-summary.json) |
+| Current evidence | [Verified screenshot](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST08-verified.png) |
 
 **Pre-conditions**
 
@@ -322,7 +317,7 @@ The two modules keep separate progress, share the retry limit and retain earlier
 
 ---
 
-### TC-WF05-ST09 — Main flow: Skill Assessment and certificate approval complete requirements
+### TC-WF05-ST09 — Main flow: Module and approved-certificate assessments complete requirements
 
 | Property | Value |
 | :--- | :--- |
@@ -332,10 +327,9 @@ The two modules keep separate progress, share the retry limit and retain earlier
 | Technique | Use case testing |
 | Auto / Manual | Auto |
 | Test source | [EVIDENCE-WF05-system-tests.spec.ts](../../../../../frontend/system-tests/EVIDENCE-WF05-system-tests.spec.ts) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/playwright-revision-2-z-final-complete.json) |
-| Current evidence | [Open test recording](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-qualification-verified/TC-WF05-ST09.webm) · [Open test screenshot](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-z-final-complete/TC-WF05-ST09-verified.png) |
-| Historical demo | [Open recording](../../evidence/TC-WF05/videos/TC-WF05-certificate-submission-and-review.webm) · [Open screenshot](../../evidence/TC-WF05/screenshots/TC-WF05-S07-approved-fulfilled.png) |
+| Final result | Passed (2026-12-11) |
+| Results | [Current test report](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/verification-summary.json) |
+| Current evidence | [Verified screenshot](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST09-verified.png) |
 
 **Pre-conditions**
 
@@ -346,6 +340,8 @@ An Expert can set up rules and review the certificate.
 1. Activate the Skill Assessment rule.
 2. Finish the module and pass the assessment.
 3. Submit a certificate as Employee and approve it as Expert.
+4. Confirm approval alone leaves official evidence unchanged and the certificate requirement unmet.
+5. Explicitly start the assessment bound to that approved submission and pass it. Reload and verify its exact requirement and new evidence.
 
 **Test data**
 
@@ -353,7 +349,7 @@ One module and one certificate requirement
 
 **Expected result**
 
-The pathway shows credit for the skill and the approved certificate.
+The pathway shows credit after the module assessment and after the approved-certificate assessment qualify. Approval alone grants no official evidence; the assessment targets the exact submission and requirement.
 
 ---
 
@@ -367,10 +363,9 @@ The pathway shows credit for the skill and the approved certificate.
 | Technique | Use case testing |
 | Auto / Manual | Auto |
 | Test source | [EVIDENCE-WF05-system-tests.spec.ts](../../../../../frontend/system-tests/EVIDENCE-WF05-system-tests.spec.ts) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/playwright-revision-2-z-final-complete.json) |
-| Current evidence | [Open test recording](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-certificate-review/TC-WF05-ST10.webm) · [Open test screenshot](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-z-final-complete/TC-WF05-ST10-verified.png) |
-| Historical demo | [Open recording](../../evidence/TC-WF05/videos/TC-WF05-certificate-submission-and-review.webm) · [Open screenshot](../../evidence/TC-WF05/screenshots/TC-WF05-S06-rejected.png) |
+| Final result | Passed (2026-12-11) |
+| Results | [Current test report](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/verification-summary.json) |
+| Current evidence | [Verified screenshot](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST10-verified.png) |
 
 **Pre-conditions**
 
@@ -402,10 +397,9 @@ The failed skill attempt gives no credit. The original rejection remains and the
 | Technique | Use case testing |
 | Auto / Manual | Auto |
 | Test source | [EVIDENCE-WF05-system-tests.spec.ts](../../../../../frontend/system-tests/EVIDENCE-WF05-system-tests.spec.ts) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/playwright-revision-2-z-final-complete.json) |
-| Current evidence | [Open test recording](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-middle/TC-WF05-ST11.webm) · [Open test screenshot](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-z-final-complete/TC-WF05-ST11-verified.png) |
-| Historical demo | [Open recording](../../evidence/TC-WF05/videos/TC-WF05-riasec.webm) · [Open screenshot](../../evidence/TC-WF05/screenshots/TC-WF05-F18-real-ai-suggestions.png) |
+| Final result | Passed (2026-12-11) |
+| Results | [Current test report](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/verification-summary.json) |
+| Current evidence | [Verified screenshot](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST11-verified.png) |
 
 **Pre-conditions**
 
@@ -437,10 +431,9 @@ The six scores are 20. Suggestions match available jobs and the target role stay
 | Technique | Use case testing |
 | Auto / Manual | Auto |
 | Test source | [EVIDENCE-WF05-system-tests.spec.ts](../../../../../frontend/system-tests/EVIDENCE-WF05-system-tests.spec.ts) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/playwright-revision-2-z-final-complete.json) |
-| Current evidence | [Open test recording](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-full/TC-WF05-ST12.webm) · [Open test screenshot](../../evidence/TC-WF05/runs/2026-12-05-revision-2/revision-2-z-final-complete/TC-WF05-ST12-verified.png) |
-| Historical demo | [Open recording](../../evidence/TC-WF05/videos/TC-WF05-riasec.webm) · [Open screenshot](../../evidence/TC-WF05/screenshots/TC-WF05-F17-history-recovered.png) |
+| Final result | Passed (2026-12-11) |
+| Results | [Current test report](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/verification-summary.json) |
+| Current evidence | [Verified screenshot](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/screenshots/TC-WF05-ST12-verified.png) |
 
 **Pre-conditions**
 

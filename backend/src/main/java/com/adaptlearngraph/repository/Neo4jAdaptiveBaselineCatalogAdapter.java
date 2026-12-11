@@ -1,7 +1,7 @@
 package com.adaptlearngraph.repository;
 
 import com.adaptlearngraph.helper.AdaptiveBlueprintJson;
-import com.adaptlearngraph.repository.AdaptiveBlueprintEligibilityPort.DependencyUnavailable;
+import com.adaptlearngraph.exception.CatalogDependencyUnavailable;
 import com.adaptlearngraph.entities.domain.AdaptiveBlueprint.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.OffsetDateTime;
@@ -139,7 +139,7 @@ public final class Neo4jAdaptiveBaselineCatalogAdapter implements AdaptiveBaseli
             });
         } catch (Neo4jException | DataAccessException | TransactionException | IllegalArgumentException | IllegalStateException
                  | java.time.DateTimeException failure) {
-            throw new DependencyUnavailable("Published JobPosition catalog is unavailable or inconsistent", failure);
+            throw new CatalogDependencyUnavailable("Published JobPosition catalog is unavailable or inconsistent", failure);
         }
     }
 

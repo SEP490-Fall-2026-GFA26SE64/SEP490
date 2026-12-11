@@ -9,7 +9,7 @@ import com.adaptlearngraph.entities.domain.RuleAssessment.*;
 import com.adaptlearngraph.entities.domain.AssessmentPolicyScope.*;
 import com.adaptlearngraph.repository.*;
 import com.adaptlearngraph.services.RuleAssessmentAttemptService.*;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.*;
 import java.util.*;
@@ -78,22 +78,22 @@ class SharedSkillAttemptsTest {
     void latest(RuleAssessmentAttemptEntity row){when(rows.skillLatestFinished(org,learner,"skill","FOUNDATION","v1")).thenReturn(List.of(row));}
     @Test void allHistoricalModuleAttemptsConsumeTheSharedAllowance() {
         var previous=old("module-A","FINALIZED",now.minusSeconds(60));latest(previous);when(rows.skillCount(org,learner,"skill","FOUNDATION","v1")).thenReturn(3L);
-        assertEquals("RETAKE_LIMIT_REACHED",assertThrows(Failure.class,()->service.start(command("module-B",previous.getId()),UUID.randomUUID())).code);
+        assertEquals("RETAKE_LIMIT_REACHED",assertThrows(AssessmentFailure.class,()->service.start(command("module-B",previous.getId()),UUID.randomUUID())).code);
         verify(rows,never()).contextCount(any(),any(),anyString(),anyString());verify(rows,never()).insert(any());
     }
     @Test void cooldownUsesLatestFinishAcrossTheGroup() {
         var previous=old("module-A","FINALIZED",now.minusSeconds(10));latest(previous);
-        assertEquals("RETAKE_NOT_YET_AVAILABLE",assertThrows(Failure.class,()->service.start(command("module-B",previous.getId()),UUID.randomUUID())).code);
+        assertEquals("RETAKE_NOT_YET_AVAILABLE",assertThrows(AssessmentFailure.class,()->service.start(command("module-B",previous.getId()),UUID.randomUUID())).code);
     }
     @Test void multipleLegacyPapersBlockNewStartsWithoutChangingPapers() {
         var a=old("A","IN_PROGRESS",null);var b=old("B","IN_PROGRESS",null);
         when(rows.skillActive(org,learner,"skill","FOUNDATION","v1")).thenReturn(List.of(a,b));
-        assertEquals("MULTIPLE_ACTIVE_SKILL_ASSESSMENTS",assertThrows(Failure.class,()->service.start(command("C",null),UUID.randomUUID())).code);
+        assertEquals("MULTIPLE_ACTIVE_SKILL_ASSESSMENTS",assertThrows(AssessmentFailure.class,()->service.start(command("C",null),UUID.randomUUID())).code);
         verify(rows,never()).insert(any());verifyNoInteractions(outbox,jobs);
     }
     @Test void ambiguousLegacyScopeCannotResetAllowance() {
         when(rows.unresolvedSkillCount(org,learner,"skill","FOUNDATION")).thenReturn(1L);
-        assertEquals("SKILL_SCOPE_RECONCILIATION_REQUIRED",assertThrows(Failure.class,()->service.start(command("B",null),UUID.randomUUID())).code);
+        assertEquals("SKILL_SCOPE_RECONCILIATION_REQUIRED",assertThrows(AssessmentFailure.class,()->service.start(command("B",null),UUID.randomUUID())).code);
         verify(rows,never()).insert(any());
     }
     @Test void pureScopedHistoryRetainsActiveAndExpiredPapersAndUsesCorrectPageOffset() {
@@ -112,7 +112,7 @@ class SharedSkillAttemptsTest {
     }
     @Test void staleRetakeParentIsRejectedWithinTheSharedGroup() {
         latest(old("A","FINALIZED",now.minusSeconds(60)));
-        assertEquals("RETAKE_CONTEXT_CHANGED",assertThrows(Failure.class,()->service.start(command("B",UUID.randomUUID()),UUID.randomUUID())).code);
+        assertEquals("RETAKE_CONTEXT_CHANGED",assertThrows(AssessmentFailure.class,()->service.start(command("B",UUID.randomUUID()),UUID.randomUUID())).code);
     }
     @Test void activePaperFromAnotherModuleIsResumedWithoutInsertingOrRetargeting() {
         var active=old("module-A","IN_PROGRESS",null);group.set(UUID.randomUUID());frozen.set("{\"optionIds\":[\"a\",\"b\"],\"contentHash\":\"content\",\"mappingHash\":\"mapping\"}");
@@ -123,7 +123,7 @@ class SharedSkillAttemptsTest {
     @Test void baselineRemainsOnItsOriginalContext() {
         var start=new Start(Purpose.BASELINE,UUID.randomUUID(),1,null,null,null,null);
         doReturn(new Context(start.expectedSelectionId(),1,"baseline-key","{}",List.of())).when(contexts).resolve(actor,start);
-        assertEquals("ASSESSMENT_NOT_REQUIRED",assertThrows(Failure.class,()->service.start(start,UUID.randomUUID())).code);
+        assertEquals("ASSESSMENT_NOT_REQUIRED",assertThrows(AssessmentFailure.class,()->service.start(start,UUID.randomUUID())).code);
         verify(rows).contextHistory(eq(org),eq(learner),eq("BASELINE"),eq("baseline-key"),any());verify(rows,never()).skillActive(any(),any(),anyString(),anyString(),anyString());
     }
     @Test void idempotencyReceiptReplaysEvenAfterTheSourceModuleChanges() {
@@ -133,12 +133,12 @@ class SharedSkillAttemptsTest {
         when(receipts.receipt(org,learner,"RULE_START","ASSESSMENT_START",key)).thenReturn(Optional.of(receipt));
         var second=service.start(request,key);assertEquals(first.attemptId(),second.attemptId());
         verify(contexts,times(1)).resolve(actor,request);verify(rows,times(1)).insert(any());
-        assertEquals("IDEMPOTENCY_CONFLICT",assertThrows(Failure.class,()->service.start(command("different",null),key)).code);
+        assertEquals("IDEMPOTENCY_CONFLICT",assertThrows(AssessmentFailure.class,()->service.start(command("different",null),key)).code);
     }
     @Test void changedSkillVersionCannotDrawQuestionsFromTheNewCatalogForAnOldSnapshot() {
         var changed=new Scope("scope",Purpose.SKILL_ASSESSMENT,"skill","Skill","FOUNDATION","Foundation","FOUNDATION",0,"catalog",List.of(new GroupSpec(new ConfigurationRequirement("skill",KnowledgeLevel.FOUNDATION,List.of()),"Skill","v2",SkillProvisionMode.MODULE_ONLY,List.of())),true,List.of());
         when(catalog.scopes(org,Purpose.SKILL_ASSESSMENT)).thenReturn(List.of(changed));
-        assertEquals("SKILL_VERSION_CHANGED",assertThrows(Failure.class,()->service.start(command("B",null),UUID.randomUUID())).code);
+        assertEquals("SKILL_VERSION_CHANGED",assertThrows(AssessmentFailure.class,()->service.start(command("B",null),UUID.randomUUID())).code);
         verifyNoInteractions(bank);verify(rows,never()).insert(any());
     }
 

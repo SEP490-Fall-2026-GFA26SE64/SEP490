@@ -52,7 +52,7 @@ class RuleAssessmentContextTest {
                 List.of(new RoleBaselineFlow.Level("L","L","Senior",1,"Context","All",skills)));
         var incomplete=new CurrentRoleKnowledgeCatalog(selections,org->List.of(role),graph,evidence,new ObjectMapper(),1000);
         assertThatThrownBy(()->incomplete.resolve(actor,start(Purpose.BASELINE,null)))
-                .isInstanceOfSatisfying(AssessmentPolicyService.Failure.class,f->{assertThat(f.status).isEqualTo(422);assertThat(f.code).isEqualTo("ROLE_REQUIREMENTS_NOT_CONFIGURED");});
+                .isInstanceOfSatisfying(com.adaptlearngraph.exception.AssessmentFailure.class,f->{assertThat(f.status).isEqualTo(422);assertThat(f.code).isEqualTo("ROLE_REQUIREMENTS_NOT_CONFIGURED");});
         var attempts=mock(RuleAssessmentAttemptJpaRepository.class);
         var policies=mock(ScopedAssessmentPolicyJpaRepository.class);
         var groups=mock(RuleAssessmentOutcomeJpaRepository.class);

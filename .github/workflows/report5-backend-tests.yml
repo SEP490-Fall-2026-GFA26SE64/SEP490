@@ -58,7 +58,12 @@ jobs:
           cache: maven
 
       - name: Run ${{ matrix.workflow }} tests
+        if: matrix.workflow != 'WF-05'
         run: bash ./mvnw -B -ntp test "-Dtest=${{ matrix.tests }}"
+
+      - name: Run WF-05 Report 5 and current-engine regression tests
+        if: matrix.workflow == 'WF-05'
+        run: bash ./mvnw -B -ntp -Pwf05-ci test
 
       - name: Write test summary
         if: always()

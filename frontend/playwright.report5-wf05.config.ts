@@ -9,7 +9,7 @@ if (target.hostname !== '127.0.0.1' || target.port !== '28088') {
 const runId = process.env.WF05_RUN_ID ?? new Date().toISOString().replace(/[:.]/g, '-')
 if (!/^[a-z0-9-]+$/i.test(runId)) throw new Error('Invalid WF05_RUN_ID')
 process.env.WF05_RUN_ID = runId
-const outputDir = path.resolve('test-results/report5-wf05', runId)
+const outputDir = path.resolve(process.env.WF05_OUTPUT_ROOT ?? 'test-results/report5-wf05', runId)
 
 export default defineConfig({
   testDir: './system-tests',

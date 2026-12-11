@@ -31,7 +31,7 @@ class PathwayCompletionJobsTest {
         when(identity.current()).thenReturn(owner);when(store.status(owner.actor(),request)).thenReturn(new PathwayCompletionService.Progress("COMPLETED",""));
         assertThat(jobs.status(request).phase()).isEqualTo("COMPLETED");
         verify(store,never()).start(any(),any(),any());verify(completion,never()).advance(any());
-        doThrow(new AssessmentPolicyService.Failure(403,"FORBIDDEN")).when(completion).authorize();
+        doThrow(new com.adaptlearngraph.exception.AssessmentFailure(403,"FORBIDDEN")).when(completion).authorize();
         assertThatThrownBy(()->jobs.start(request)).hasMessage("FORBIDDEN");
     }
     @Test void schedulerAdvancesPersistedWorkUnderRevalidatedEmployeeIdentity() {
@@ -39,12 +39,12 @@ class PathwayCompletionJobsTest {
         jobs.processNext();verify(completion).advance(request);verify(identity).execute(eq(owner),any());verify(store,never()).fail(any(),any(),anyBoolean());
     }
     @Test void changingAssessmentContextRetriesFromSavedProgressWithABound() {
-        var job=job(1);claim(job);when(completion.advance(request)).thenThrow(new AssessmentPolicyService.Failure(409,"ASSESSMENT_CONTEXT_CHANGED"));
+        var job=job(1);claim(job);when(completion.advance(request)).thenThrow(new com.adaptlearngraph.exception.AssessmentFailure(409,"ASSESSMENT_CONTEXT_CHANGED"));
         jobs.processNext();verify(store).fail(job,"ASSESSMENT_CONTEXT_CHANGED",true);
         var exhausted=job(5);claim(exhausted);jobs.processNext();verify(store).fail(exhausted,"ASSESSMENT_CONTEXT_CHANGED",false);
     }
     @Test void genuineBusinessAndAuthorizationFailuresAreNotBypassed() {
-        var job=job(1);claim(job);when(completion.advance(request)).thenThrow(new AssessmentPolicyService.Failure(409,"CERTIFICATE_APPROVAL_REQUIRED"));
+        var job=job(1);claim(job);when(completion.advance(request)).thenThrow(new com.adaptlearngraph.exception.AssessmentFailure(409,"CERTIFICATE_APPROVAL_REQUIRED"));
         jobs.processNext();verify(store).fail(job,"CERTIFICATE_APPROVAL_REQUIRED",false);
         doThrow(new RoleBaselineFlow.Failure(403,"FORBIDDEN")).when(completion).advance(request);
         jobs.processNext();verify(store).fail(job,"FORBIDDEN",false);

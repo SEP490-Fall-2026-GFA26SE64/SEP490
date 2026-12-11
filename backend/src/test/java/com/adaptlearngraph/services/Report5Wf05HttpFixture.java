@@ -1,6 +1,11 @@
 package com.adaptlearngraph.services;
 
 import com.adaptlearngraph.apis.*;
+import com.adaptlearngraph.advice.AssessmentPolicyExceptionHandler;
+import com.adaptlearngraph.advice.CurrentRoleFlowExceptionHandler;
+import com.adaptlearngraph.advice.RequirementPathwayExceptionHandler;
+import com.adaptlearngraph.advice.RuleAssessmentExceptionHandler;
+import com.adaptlearngraph.advice.SharedSkillAssessmentExceptionHandler;
 import com.adaptlearngraph.config.ScopedAssessmentPolicySecurity;
 import com.adaptlearngraph.config.WorkspaceEntitlementConfiguration;
 import com.adaptlearngraph.config.WorkspaceInitialPathwaySecurity;
@@ -53,7 +58,10 @@ abstract class Report5Wf05HttpFixture {
         TestPropertySourceUtils.addInlinedPropertiesToEnvironment(web,
                 "assessment.baseline.workspace.enabled=true", "pathway.initial.enabled=true", "riasec.enabled=true");
         new AnnotatedBeanDefinitionReader(web).register(WebConfiguration.class, WorkspaceEntitlementConfiguration.class,
-                ScopedAssessmentPolicySecurity.class, WorkspaceInitialPathwaySecurity.class);
+                ScopedAssessmentPolicySecurity.class, WorkspaceInitialPathwaySecurity.class,
+                AssessmentPolicyExceptionHandler.class, CurrentRoleFlowExceptionHandler.class,
+                RequirementPathwayExceptionHandler.class, RuleAssessmentExceptionHandler.class,
+                SharedSkillAssessmentExceptionHandler.class);
         web.registerBean(ObjectMapper.class, () -> json);
         web.registerBean(SubscriptionIdentity.class, () -> () -> {
             if (identity == null) throw new SubscriptionFailure(SubscriptionFailure.Code.UNAUTHENTICATED, "Sign in required");
@@ -99,7 +107,7 @@ abstract class Report5Wf05HttpFixture {
     }
 
     RuleAssessmentController assessments(RuleAssessmentAttemptService service) {
-        return new RuleAssessmentController(service, json, database().bean(OrganizationMembershipJpaRepository.class));
+        return new RuleAssessmentController(service, json, new RuleAssessmentDemoService(service, database().bean(OrganizationMembershipJpaRepository.class)));
     }
 
     RequirementPathwayController pathway(RequirementPathwayPersistenceTest fixture) {

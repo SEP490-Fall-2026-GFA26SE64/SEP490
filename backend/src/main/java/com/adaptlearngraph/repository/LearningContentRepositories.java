@@ -19,7 +19,12 @@ public record LearningContentRepositories(LearningUploadSettingsJpaRepository se
         Objects.requireNonNull(completions); Objects.requireNonNull(selfStudies);
     }
 
-    public static LearningContentRepositories from(AdaptiveAttemptRepositories.Lookup beans) {
+    /** Bean lookup for this repository group. */
+    public interface Lookup {
+        <T> T bean(Class<T> type);
+    }
+
+    public static LearningContentRepositories from(Lookup beans) {
         return new LearningContentRepositories(beans.bean(LearningUploadSettingsJpaRepository.class),
                 beans.bean(LearningSettingsAuditJpaRepository.class), beans.bean(LearningAssetJpaRepository.class),
                 beans.bean(LearningVideoVerificationJpaRepository.class), beans.bean(ManualLearningPathwayJpaRepository.class),

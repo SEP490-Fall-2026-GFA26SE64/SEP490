@@ -21,6 +21,9 @@ class CertificateSubmissionServiceTest extends ServicePersistenceTestSupport {
         var first=f.submit("https://example.test/evidence",null,null);assertThat(first.status()).isEqualTo("PENDING");assertThat(f.evidence()).isZero();
         if(i==2){assertThatThrownBy(()->f.submit("https://example.test/another",null,null)).hasMessage("CERTIFICATE_REVIEW_PENDING");assertThat(f.submissions.history(f.p.request,f.step,0,20)).hasSize(1);}
         if(i==3){f.p.expert();f.reviews.decide(first.id(),UUID.randomUUID().toString(),new CertificateReviewService.Decide(first.revision(),"REJECTED","Evidence is unclear"));f.employee();var replacement=f.submit("https://example.test/replacement",null,first.id());assertThat(replacement.status()).isEqualTo("PENDING");assertThat(replacement.replacesSubmissionId()).isEqualTo(first.id());var history=f.submissions.history(f.p.request,f.step,0,20);assertThat(history).hasSize(2);assertThat(history.get(1).status()).isEqualTo("REJECTED");assertThat(history.get(1).link()).isEqualTo("https://example.test/evidence");assertThat(history.get(1).decision().reason()).isEqualTo("Evidence is unclear");assertThat(f.evidence()).isZero();}
-        if(i==4){f.p.expert();f.reviews.decide(first.id(),UUID.randomUUID().toString(),new CertificateReviewService.Decide(first.revision(),"APPROVED",""));f.employee();assertThatThrownBy(()->f.submit("https://example.test/duplicate",null,null)).hasMessage("REQUIREMENT_ALREADY_ACHIEVED");assertThat(f.evidence()).isEqualTo(1);}
+        if(i==4){f.p.expert();f.reviews.decide(first.id(),UUID.randomUUID().toString(),new CertificateReviewService.Decide(first.revision(),"APPROVED",""));f.employee();
+            assertThatThrownBy(()->f.submit("https://example.test/duplicate",null,null)).hasMessage("REPLACED_SUBMISSION_REQUIRED");assertThat(f.evidence()).isZero();
+            f.passAssessment(first.id());
+            assertThatThrownBy(()->f.submit("https://example.test/duplicate",null,null)).hasMessage("REQUIREMENT_ALREADY_ACHIEVED");assertThat(f.evidence()).isEqualTo(1);}
     });}
 }

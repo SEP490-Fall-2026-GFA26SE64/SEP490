@@ -1,7 +1,6 @@
 package com.adaptlearngraph.config;
 
 import com.adaptlearngraph.repository.RegistrationSecrets;
-import com.adaptlearngraph.repository.WorkspaceBaselineTestFixtures;
 
 import com.adaptlearngraph.helper.PayOsPaymentGateway;
 import com.adaptlearngraph.AdaptLearnGraphApplication;
@@ -40,10 +39,6 @@ public final class SubscriptionTestRuntime {
     public static class RuntimeConfiguration {}
     @TestConfiguration(proxyBeanMethods=false)
     public static class Fixtures {
-        @Bean WorkspaceBaselineTestFixtures baselineFixtures(JdbcTemplate jdbc, RegistrationSecrets secrets,
-                org.springframework.transaction.PlatformTransactionManager manager, org.neo4j.driver.Driver graph, ObjectMapper json) {
-            return new WorkspaceBaselineTestFixtures(jdbc,secrets,manager,graph,json);
-        }
         @Bean(destroyMethod="close") Provider provider(ObjectMapper mapper) throws Exception { return new Provider(mapper); }
         @Bean @Primary PaymentGateway isolatedPaymentGateway(Provider provider,ObjectMapper mapper) {
             return new PayOsPaymentGateway(provider.client,mapper);

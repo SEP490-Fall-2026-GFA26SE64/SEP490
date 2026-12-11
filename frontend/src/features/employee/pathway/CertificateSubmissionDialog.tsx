@@ -1,6 +1,6 @@
 import { AlertCircle, Award, ExternalLink, Eye, FileText, Trash2, UploadCloud } from 'lucide-react'
 import { useToast } from '../../../shared/hooks/useToast'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { prepareCertificateSubmission, readCertificateHistory, sendCertificateSubmission, uploadCertificate, type CertificateSubmission, type PendingCertificateUpload } from '../../../shared/api/certificates'
 import { PathwayError, type PendingPathwayCommand } from '../../../shared/api/initialPathway'
@@ -39,6 +39,12 @@ export function CertificateSubmissionDialog({ scope, pathway, step, onClose }: {
   const latest = offset === 0 ? history.data?.[0] : null
   const blocked = busy || Boolean(pendingUpload || pendingSubmit)
   const canSubmit = offset === 0 && history.isSuccess && !history.isFetching && latest?.status !== 'PENDING' && latest?.status !== 'APPROVED' && !pathway.archived && !step.learningLocked && step.state !== 'FULFILLED' && !submitted
+  const latestSubmissionId = latest?.id, latestSubmissionStatus = latest?.status
+  useEffect(() => {
+    if (offset === 0 && latestSubmissionId && latestSubmissionStatus) {
+      void client.invalidateQueries({ queryKey: ['initialPathway', scope] })
+    }
+  }, [client, scope, offset, latestSubmissionId, latestSubmissionStatus])
 
   function pickFile(picked: File | null) {
     setInvalid(null)

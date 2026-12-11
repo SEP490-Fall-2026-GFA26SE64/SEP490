@@ -14,9 +14,9 @@ import type { RulePathway } from '../../../shared/api/requirementPathway'
 import './MasteryJourneyGraph.css'
 import { PageLoader } from '../../../shared/components/ui/PageLoader'
 
-export function MasteryJourneyGraph({ assigned, assignmentState, targets, records, incomplete, unavailable, targetsState, scopeKey, tools, pathway, openSelectionId, linear = false, suppressAutoScroll = true, onAssignedRoleClick }: {
+export function MasteryJourneyGraph({ assigned, assignmentState, targets, records, incomplete, unavailable, targetsState, scopeKey, tools, pathway, openSelectionId, linear = false, initiallyExpanded = false, suppressAutoScroll = true, onAssignedRoleClick }: {
   assigned: JourneyRole | null; assignmentState?: 'loading' | 'unavailable' | 'empty' | 'ready'; targets: JourneyRole[]; records: KnowledgeNode[]; incomplete: boolean; unavailable: boolean; targetsState: 'loading' | 'unavailable' | 'empty' | 'ready'
-  onAssignedRoleClick?:()=>void; suppressAutoScroll?: boolean; linear?: boolean; openSelectionId?: string | null; scopeKey: string; tools?: ReactNode; pathway?: RulePathway | null
+  onAssignedRoleClick?:()=>void; suppressAutoScroll?: boolean; linear?: boolean; initiallyExpanded?: boolean; openSelectionId?: string | null; scopeKey: string; tools?: ReactNode; pathway?: RulePathway | null
 }) {
   const { t, language } = useTranslation(), copy = (en: string, vi: string) => language === 'vi' ? vi : en
   const maskId=useId().replace(/:/g,'')
@@ -28,7 +28,7 @@ export function MasteryJourneyGraph({ assigned, assignmentState, targets, record
   const {data:saved}=useQuery({queryKey:viewKey,queryFn:async()=>({roleId:null as string|null,skillKey:null as string|null,expanded:false}),initialData:{roleId:null as string|null,skillKey:null as string|null,expanded:false},enabled:false,gcTime:Infinity})
   const [width, setWidth] = useState(600), [roleId, setRoleId] = useState<string | null>(linear ? targets[0]?.id ?? null : saved.roleId), [skillKey, setSkillKey] = useState<string | null>(linear?null:saved.skillKey), [detailKey, setDetailKey] = useState<string | null>(null)
   const [roleHeights,setRoleHeights]=useState(new Map<string,number>())
-  const [targetsExpanded,setTargetsExpanded]=useState(linear || saved.expanded)
+  const [targetsExpanded,setTargetsExpanded]=useState(linear || initiallyExpanded || saved.expanded)
   useEffect(()=>{client.setQueryData(viewKey,{roleId,skillKey,expanded:targetsExpanded})},[client,viewKey,roleId,skillKey,targetsExpanded])
   const openedSelection = useRef<string | null>(null)
   useEffect(()=>{

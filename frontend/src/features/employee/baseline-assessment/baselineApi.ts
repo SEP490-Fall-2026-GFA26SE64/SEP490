@@ -2,7 +2,7 @@ import { workspaceFetch } from '../../../shared/api/workspaceFetch'
 import { parseAssessmentBankIssues, type AssessmentBankIssue } from '../../../shared/api/assessmentBankIssues'
 export type AssessmentPurpose = 'BASELINE' | 'SKILL_ASSESSMENT'
 export type AttemptState = 'IN_PROGRESS' | 'FINALIZED'
-export interface AssessmentTarget { selectionId: string | null; selectionRevision: number; stepId?: string | null; moduleId?: string | null; moduleRevision?: number | null }
+export interface AssessmentTarget { selectionId: string | null; selectionRevision: number; stepId?: string | null; moduleId?: string | null; moduleRevision?: number | null; certificateSubmissionId?: string | null }
 export interface Requirement { skillId: string; knowledgeLevel: string; outcomeCodes: string[] }
 export interface AssessmentGroup { id: string; skillName: string; requirement: Requirement; role: 'TARGET' | 'MAIN' | 'PREREQUISITE'; totalCount: number; requiredCorrectCount: number; mandatoryRequired: boolean }
 export interface GroupResult { groupId: string; correctCount: number; totalCount: number; mandatorySatisfied: boolean; passed: boolean; vetoTriggered: boolean; reasons: string[] }
@@ -26,7 +26,8 @@ export const employeeBaselineEnabled = import.meta.env.VITE_EMPLOYEE_ADAPTIVE_BA
 export const attemptPath = (id: string) => '/employee/baseline-assessment/' + encodeURIComponent(id)
 export function startCommand(target: AssessmentTarget, purpose: AssessmentPurpose = 'BASELINE', previousAttemptId: string | null = null): BaselineCommand {
   return command('', { purpose, expectedSelectionId: target.selectionId, expectedSelectionRevision: target.selectionRevision, previousAttemptId,
-    stepId: target.stepId ?? null, moduleId: target.moduleId ?? null, moduleRevision: target.moduleRevision ?? null })
+    stepId: target.stepId ?? null, moduleId: target.moduleId ?? null, moduleRevision: target.moduleRevision ?? null,
+    ...(target.certificateSubmissionId ? { certificateSubmissionId: target.certificateSubmissionId } : {}) })
 }
 export function answerCommand(attempt: BaselineAttempt, item: PresentedItem, selectedOptionId: string) {
   return command('/' + encodeURIComponent(attempt.id) + '/answers', { expectedRevision: attempt.revision, position: item.position, itemVersionId: item.itemVersionId, selectedOptionId })
@@ -53,6 +54,7 @@ export const readContextAttempt = (target: AssessmentTarget, purpose: Assessment
   if (target.stepId) params.set('stepId', target.stepId)
   if (target.moduleId) params.set('moduleId', target.moduleId)
   if (target.moduleRevision) params.set('moduleRevision', String(target.moduleRevision))
+  if (target.certificateSubmissionId) params.set('certificateSubmissionId', target.certificateSubmissionId)
   return request('/context?' + params, value => value === null ? null : parseAttempt(value), { signal })
 }
 async function request<T>(path: string, parse: (value: unknown) => T, init: RequestInit = {}): Promise<T> {
@@ -106,7 +108,7 @@ function parseAttempt(value: unknown): BaselineAttempt {
   for (const g of groups) if (items.filter(i => i.groupId === g.id).length !== g.totalCount) throw Error()
   if (new Set(results.map(r => r.groupId)).size !== results.length || results.some(r => !groups.some(g => g.id === r.groupId && g.totalCount === r.totalCount))) throw Error()
   return { id: text(v.attemptId), target: { selectionId: nullable(target.selectionId), selectionRevision: count(target.selectionRevision, target.selectionId === null && purpose === 'SKILL_ASSESSMENT' ? 0 : 1),
-    stepId: nullable(target.stepId), moduleId: nullable(target.moduleId), moduleRevision: target.moduleRevision === null ? null : count(target.moduleRevision, 1) },
+    stepId: nullable(target.stepId), moduleId: nullable(target.moduleId), moduleRevision: target.moduleRevision === null ? null : count(target.moduleRevision, 1), certificateSubmissionId: target.certificateSubmissionId == null ? null : text(target.certificateSubmissionId) },
     jobPositionId: target.selectionId === null ? (typeof target.jobPositionId === 'string' ? target.jobPositionId : '') : text(target.jobPositionId), jobPositionName: target.selectionId === null ? (typeof target.jobPositionName === 'string' ? target.jobPositionName : '') : text(target.jobPositionName), roleId: target.selectionId === null ? (typeof target.roleId === 'string' ? target.roleId : '') : text(target.roleId), roleName: target.selectionId === null ? (typeof target.roleName === 'string' ? target.roleName : '') : text(target.roleName), levelId: target.selectionId === null ? (typeof target.levelId === 'string' ? target.levelId : '') : text(target.levelId), levelName: target.selectionId === null ? (typeof target.levelName === 'string' ? target.levelName : '') : text(target.levelName),
     purpose: purpose as AssessmentPurpose, state: state as AttemptState, revision: count(v.revision, 1), startedAt, deadlineAt, observedAt, finishedAt, finishReason,
     previousAttemptId: nullable(v.previousAttemptId), expired: state !== 'IN_PROGRESS' || Date.parse(observedAt) >= Date.parse(deadlineAt),
@@ -130,7 +132,7 @@ function skillSummary(value: unknown): SkillAttemptSummary {
   const startedAt = date(r.startedAt), deadlineAt = date(r.deadlineAt), finishedAt = r.finishedAt === null ? null : date(r.finishedAt), finishReason = nullable(r.finishReason)
   if (Date.parse(deadlineAt) <= Date.parse(startedAt) || state === 'IN_PROGRESS' && (finishedAt !== null || finishReason !== null) || state === 'FINALIZED' && (!finishedAt || !['SUBMITTED', 'DEADLINE'].includes(finishReason ?? ''))) throw Error()
   return { id: text(r.attemptId), state: state as AttemptState, startedAt, deadlineAt, finishedAt, finishReason, previousAttemptId: nullable(r.previousAttemptId), target: {
-    selectionId: nullable(target.selectionId), selectionRevision: count(target.selectionRevision), stepId: nullable(target.stepId), moduleId: nullable(target.moduleId), moduleRevision: target.moduleRevision === null ? null : count(target.moduleRevision, 1), roleName: typeof target.roleName === 'string' ? target.roleName : '',
+    selectionId: nullable(target.selectionId), selectionRevision: count(target.selectionRevision), stepId: nullable(target.stepId), moduleId: nullable(target.moduleId), moduleRevision: target.moduleRevision === null ? null : count(target.moduleRevision, 1), certificateSubmissionId: target.certificateSubmissionId == null ? null : text(target.certificateSubmissionId), roleName: typeof target.roleName === 'string' ? target.roleName : '',
   } }
 }
 export function readSkillScope(locator: SkillScopeLocator, signal?: AbortSignal, page = 0): Promise<SkillScopeHistory> {

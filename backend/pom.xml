@@ -176,10 +176,10 @@
       <id>riasec</id>
       <build><plugins>
         <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId>
-          <configuration><testIncludes><testInclude>**/RiasecFlowTest.java</testInclude><testInclude>**/RiasecRulesTest.java</testInclude><testInclude>**/RiasecServiceTest.java</testInclude><testInclude>**/RiasecAiClientTest.java</testInclude><testInclude>**/ServiceUnitTestSupport.java</testInclude></testIncludes></configuration>
+          <configuration><testIncludes><testInclude>**/RiasecFlowTest.java</testInclude><testInclude>**/RiasecServiceTest.java</testInclude><testInclude>**/RiasecAiClientTest.java</testInclude><testInclude>**/ServiceUnitTestSupport.java</testInclude></testIncludes></configuration>
         </plugin>
         <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId>
-          <configuration><includes><include>**/RiasecFlowTest.java</include><include>**/RiasecRulesTest.java</include><include>**/RiasecServiceTest.java</include><include>**/RiasecAiClientTest.java</include></includes><failIfNoTests>true</failIfNoTests></configuration>
+          <configuration><includes><include>**/RiasecFlowTest.java</include><include>**/RiasecServiceTest.java</include><include>**/RiasecAiClientTest.java</include></includes><failIfNoTests>true</failIfNoTests></configuration>
         </plugin>
       </plugins></build>
     </profile>
@@ -222,6 +222,125 @@
               <include>**/CertificateSubmissionServiceTest.java</include>
               <include>**/CertificateReviewServiceTest.java</include>
             </includes><failIfNoTests>true</failIfNoTests></configuration>
+        </plugin>
+      </plugins></build>
+    </profile>
+    <!-- WF05 owns this explicit current-engine test/fixture set. Other jobs keep their existing source scope. -->
+    <profile>
+      <id>wf05-ci</id>
+      <build><plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId>
+          <configuration>
+            <testIncludes>
+                <testInclude>com/adaptlearngraph/architecture/LayeredArchitectureTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/apis/AssessmentPolicyControllerTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/http/SharedSkillScopeHttpTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/SharedSkillAttemptsTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/apis/PathwayCompletionControllerTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/PathwayCompletionJobsTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/repository/PolicyCatalogSnapshotTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/IndependentSkillFlowTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/DemoCheckpointServiceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/ControllerFailureBoundaryTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/BaselinePolicyEditorTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/CertificateEvidencePersistenceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/CertificateReviewServiceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/CertificateSubmissionServiceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/CurrentRoleSelectionStoreTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/LearningContentServiceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/LearningContentServiceUnitTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/Report5Wf05ApiIntegrationTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/Report5Wf05HttpFixture.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/Report5Wf05StateTransitionIntegrationTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/Report5Wf05UnitTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RequirementPathwayAdmissionServiceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RequirementPathwayGenerationPersistenceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RequirementPathwayGenerationServiceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RequirementPathwayLevelOrderPersistenceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RequirementPathwayLevelOrderTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RequirementPathwayPersistenceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RequirementPathwayPlanningServiceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RequirementPathwayReviewServiceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RequirementPathwayWorkflowTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RiasecAiClientTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RiasecServiceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RiasecWorkflowTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RoleBaselineFlowTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RoleBaselineFlowUnitTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RuleAssessmentAttemptPersistenceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RuleAssessmentAttemptServiceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RuleAssessmentContextTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RuleAssessmentDomainTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RuleAssessmentOutcomePersistenceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/RuleAssessmentTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/ScopedAssessmentPolicyPersistenceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/ScopedAssessmentPolicyServiceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/ServicePersistenceTestSupport.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/ServiceUnitTestSupport.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/SharedRoleBaselinePolicyTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/SharedSkillAssessmentPolicyPersistenceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/SharedSkillAssessmentServiceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/SkillKnowledgeEvidencePersistenceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/SkillLearningServiceTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/services/SkillLearningServiceUnitTest.java</testInclude>
+                <testInclude>com/adaptlearngraph/support/JpaTestContext.java</testInclude>
+            </testIncludes>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId>
+          <configuration>
+            <includes>
+              <include>**/BaselinePolicyEditorTest.java</include>
+              <include>**/DemoCheckpointServiceTest.java</include>
+              <include>**/ControllerFailureBoundaryTest.java</include>
+              <include>**/LayeredArchitectureTest.java</include>
+              <include>**/AssessmentPolicyControllerTest.java</include>
+              <include>**/SharedSkillScopeHttpTest.java</include>
+              <include>**/SharedSkillAttemptsTest.java</include>
+              <include>**/PathwayCompletionControllerTest.java</include>
+              <include>**/PathwayCompletionJobsTest.java</include>
+              <include>**/PolicyCatalogSnapshotTest.java</include>
+              <include>**/IndependentSkillFlowTest.java</include>
+              <include>**/CertificateEvidencePersistenceTest.java</include>
+              <include>**/CertificateReviewServiceTest.java</include>
+              <include>**/CertificateSubmissionServiceTest.java</include>
+              <include>**/CurrentRoleSelectionStoreTest.java</include>
+              <include>**/LearningContentServiceUnitTest.java</include>
+              <include>**/Report5Wf05ApiIntegrationTest.java</include>
+              <include>**/Report5Wf05StateTransitionIntegrationTest.java</include>
+              <include>**/Report5Wf05UnitTest.java</include>
+              <include>**/RequirementPathwayAdmissionServiceTest.java</include>
+              <include>**/RequirementPathwayGenerationPersistenceTest.java</include>
+              <include>**/RequirementPathwayGenerationServiceTest.java</include>
+              <include>**/RequirementPathwayLevelOrderPersistenceTest.java</include>
+              <include>**/RequirementPathwayLevelOrderTest.java</include>
+              <include>**/RequirementPathwayPersistenceTest.java</include>
+              <include>**/RequirementPathwayPlanningServiceTest.java</include>
+              <include>**/RequirementPathwayReviewServiceTest.java</include>
+              <include>**/RequirementPathwayWorkflowTest.java</include>
+              <include>**/RiasecAiClientTest.java</include>
+              <include>**/RiasecServiceTest.java</include>
+              <include>**/RiasecWorkflowTest.java</include>
+              <include>**/RoleBaselineFlowUnitTest.java</include>
+              <include>**/RuleAssessmentAttemptPersistenceTest.java</include>
+              <include>**/RuleAssessmentAttemptServiceTest.java</include>
+              <include>**/RuleAssessmentContextTest.java</include>
+              <include>**/RuleAssessmentDomainTest.java</include>
+              <include>**/RuleAssessmentOutcomePersistenceTest.java</include>
+              <include>**/RuleAssessmentTest.java</include>
+              <include>**/ScopedAssessmentPolicyPersistenceTest.java</include>
+              <include>**/ScopedAssessmentPolicyServiceTest.java</include>
+              <include>**/SharedRoleBaselinePolicyTest.java</include>
+              <include>**/SharedSkillAssessmentPolicyPersistenceTest.java</include>
+              <include>**/SharedSkillAssessmentServiceTest.java</include>
+              <include>**/SkillKnowledgeEvidencePersistenceTest.java</include>
+              <include>**/SkillLearningServiceUnitTest.java</include>
+            </includes>
+            <failIfNoTests>true</failIfNoTests>
+            <systemPropertyVariables><wf05.ci>true</wf05.ci></systemPropertyVariables>
+          </configuration>
         </plugin>
       </plugins></build>
     </profile>

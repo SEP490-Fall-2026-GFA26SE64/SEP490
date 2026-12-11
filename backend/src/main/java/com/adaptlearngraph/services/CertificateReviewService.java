@@ -75,14 +75,9 @@ public final class CertificateReviewService {
             UUID decision=UUID.randomUUID();submissions.decision(decision,actor.organizationId(),id,row.getRevision(),command.decision(),actor.accountId(),revisions.encode(assignment),reason,retry);
             if("APPROVED".equals(command.decision())) {
                 if(planning==null || review==null)throw new Failure(503,"PATHWAY_RECALCULATION_UNAVAILABLE");
-                UUID evidence=UUID.randomUUID();var snapshot=new LinkedHashMap<String,Object>();
-                snapshot.put("skillVersion",frozen.requirement().skillVersion());snapshot.put("skillName",frozen.requirement().skillName());
-                snapshot.put("requestId",frozen.requestId());snapshot.put("pathwayRevision",frozen.pathwayRevision());snapshot.put("stepId",frozen.stepId());
-                snapshot.put("definitionId",frozen.certificate().id());snapshot.put("definitionVersion",frozen.certificate().version());snapshot.put("decisionId",decision);
-                if(submissions.evidence(evidence,actor.organizationId(),row.getLearnerId(),id,revisions.encode(snapshot))!=1)throw new Failure(503,"CERTIFICATE_EVIDENCE_WRITE_INCOMPLETE");
-                outbox.insert(new OutboxEventEntity(UUID.randomUUID(),"KNOWLEDGE_EVIDENCE_ACCEPTED",evidence,1,Map.of("organizationId",actor.organizationId(),"learnerId",row.getLearnerId(),"evidenceId",evidence,"sourceKind","CERTIFICATE"),id,clock.clock()));
-                audit.insert(new com.adaptlearngraph.entities.AuditEventEntity(UUID.randomUUID(),actor.accountId(),"certificate","KNOWLEDGE_EVIDENCE_ACCEPTED",evidence,"1",clock.clock(),"ACCEPTED",id));
-                effects.resolveReviews(actor.organizationId(),row.getLearnerId(),evidence);
+                // Approval completes the learning source; the shared assessment outcome owns knowledge evidence.
+                audit.insert(new com.adaptlearngraph.entities.AuditEventEntity(UUID.randomUUID(),actor.accountId(),
+                        "certificate","CERTIFICATE_APPROVED_FOR_ASSESSMENT",id,"1",clock.clock(),"ACCEPTED",id));
                 var current=rules.current(actor.organizationId(),row.getLearnerId());
                 if(current.size()>1)throw new Failure(503,"CURRENT_PATHWAY_INTEGRITY_FAILURE");
                 for(var pointer:current) {

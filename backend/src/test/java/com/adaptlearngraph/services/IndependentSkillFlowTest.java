@@ -93,7 +93,7 @@ class IndependentSkillFlowTest {
         assertNull(context.selectionId());assertEquals(0,context.selectionRevision());assertEquals("INDEPENDENT_SKILL:m:1",context.contextKey());
         assertEquals(1,context.groups().size());verifyNoInteractions(selections);
         when(learning.completions(organization.toString(),learner.toString(),"skill")).thenReturn(List.of());
-        assertThrows(AssessmentPolicyService.Failure.class,()->catalog.resolve(new RoleBaselineFlow.Actor(organization,learner),command));
+        assertThrows(com.adaptlearngraph.exception.AssessmentFailure.class,()->catalog.resolve(new RoleBaselineFlow.Actor(organization,learner),command));
     }
     @Test void modulePortUsesOnlyTrustedEmployeeFallbackOutsideModuleFilter() {
         org.springframework.security.core.context.SecurityContextHolder.clearContext();
@@ -111,7 +111,7 @@ class IndependentSkillFlowTest {
         assertTrue(profiles.read("ALL",1,"skill").items().isEmpty());
         verify(data).page(owner.organizationId(),owner.learnerId(),"ALL","skill",21,20);
         verify(data,never()).page(any(),any(),anyString(),anyInt(),anyInt());
-        assertThrows(AssessmentPolicyService.Failure.class,()->profiles.read("ALL",0," "));
+        assertThrows(com.adaptlearngraph.exception.AssessmentFailure.class,()->profiles.read("ALL",0," "));
     }
     @Test void moduleFilterEmployeeIsRevalidatedBeforeOrganizationLock() {
         var context=org.springframework.security.core.context.SecurityContextHolder.getContext();
@@ -219,7 +219,7 @@ class IndependentSkillFlowTest {
         var scope=catalog.scopeForModule(new RoleBaselineFlow.Actor(organization,learner),"m",1);
         assertEquals("skill",scope.skillId());assertEquals("v1",scope.skillVersion());assertEquals(KnowledgeLevel.FOUNDATION,scope.knowledgeLevel());
         verifyNoInteractions(learning,selections,graph);
-        assertEquals(409,assertThrows(AssessmentPolicyService.Failure.class,()->catalog.scopeForModule(new RoleBaselineFlow.Actor(organization,learner),"m",2)).status);
+        assertEquals(409,assertThrows(com.adaptlearngraph.exception.AssessmentFailure.class,()->catalog.scopeForModule(new RoleBaselineFlow.Actor(organization,learner),"m",2)).status);
     }
 
 }

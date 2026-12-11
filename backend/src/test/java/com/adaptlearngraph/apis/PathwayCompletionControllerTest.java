@@ -22,7 +22,7 @@ class PathwayCompletionControllerTest {
         verify(jobs,times(1)).start(request);verify(jobs,times(1)).status(request);
     }
     @Test void preservesAuthorizationAndInvalidPathErrors() throws Exception {
-        when(jobs.start(request)).thenThrow(new AssessmentPolicyService.Failure(403,"FORBIDDEN"));
+        when(jobs.start(request)).thenThrow(new com.adaptlearngraph.exception.AssessmentFailure(403,"FORBIDDEN"));
         when(jobs.status(request)).thenThrow(new RoleBaselineFlow.Failure(401,"UNAUTHENTICATED"));
         http.perform(post(url())).andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("FORBIDDEN"));
         http.perform(get(url())).andExpect(status().isUnauthorized()).andExpect(jsonPath("$.code").value("UNAUTHENTICATED"));
