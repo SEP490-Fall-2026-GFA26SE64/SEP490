@@ -21,6 +21,8 @@ class SkillLearningServiceTest {
         documents=new ArrayList<>();completions=new HashMap<>();assigned=new HashSet<>();
         when(modules.actor()).thenAnswer(c->actor);
         when(modules.transaction(any())).thenAnswer(c->c.<Supplier<?>>getArgument(0).get());
+        when(modules.learnerTransaction(any(),any())).thenAnswer(c2->c2.<Supplier<?>>getArgument(1).get());
+        when(modules.share(any(),any())).thenAnswer(c2->modules.lock(c2.getArgument(0),c2.getArgument(1)));
         when(modules.catalog("MicroSkill")).thenAnswer(c->"org".equals(actor.organizationId())?List.of(new Choice("skill","Skill"),new Choice("other","Other")):List.of());
         when(modules.documents(anyString())).thenAnswer(c->"org".equals(c.getArgument(0))?documents:List.of());
         when(modules.lock(anyString(),anyString())).thenAnswer(c->documents.stream().filter(d->d.organizationId().equals(c.getArgument(0))&&d.id().equals(c.getArgument(1))).findFirst());

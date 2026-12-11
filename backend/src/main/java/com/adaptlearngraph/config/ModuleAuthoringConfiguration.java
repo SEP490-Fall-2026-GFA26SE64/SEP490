@@ -90,7 +90,7 @@ public class ModuleAuthoringConfiguration {
                 if(exact) {
                     var access=requirements.getIfAvailable();
                     if(access!=null && access.permits(module,revision))return true;
-                    var doc=modules.lock(organization,module).orElse(null);if(doc==null)return false;
+                    var doc=modules.share(organization,module).orElse(null);if(doc==null)return false;
                     var pin=modules.pinned(organization,learner,module);
                     int number=revision!=null?revision:pin.orElse(-1);
                     var packageRevision=doc.revisions().stream().filter(r->r.number()==number).findFirst().orElse(null);

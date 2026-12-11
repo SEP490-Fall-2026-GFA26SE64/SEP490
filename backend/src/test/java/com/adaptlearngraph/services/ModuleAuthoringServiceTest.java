@@ -30,6 +30,8 @@ class ModuleAuthoringServiceTest {
         when(port.requireKnowledge(eq("org"),eq("skill"),eq("FOUNDATION"),any())).thenReturn(
                 new KnowledgeDefinition(com.adaptlearngraph.entities.domain.KnowledgeLevel.FOUNDATION,"1.0",List.of()));
         when(port.transaction(any())).thenAnswer(call -> call.<Supplier<?>>getArgument(0).get());
+        when(port.learnerTransaction(any(),any())).thenAnswer(c2->c2.<Supplier<?>>getArgument(1).get());
+        when(port.share(any(),any())).thenAnswer(c2->port.lock(c2.getArgument(0),c2.getArgument(1)));
         when(port.jobPositions(any())).thenReturn(List.of("occ"));
         when(port.catalog("Expert")).thenReturn(List.of(new Choice("expert-a", "Expert A")));
         when(port.catalog("JobPosition")).thenReturn(List.of(new Choice("occ", "JobPosition")));

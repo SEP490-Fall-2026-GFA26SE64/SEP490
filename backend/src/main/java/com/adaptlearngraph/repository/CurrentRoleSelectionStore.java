@@ -54,7 +54,9 @@ public final class CurrentRoleSelectionStore implements Store {
     private record Snapshot(int snapshotVersion, Role role, String levelId) {}
 
     @Override public <T> T transaction(Actor a, Supplier<T> work) {
-        return tx.execute(status -> {
+        return DeadlockRetry.run("role-selection", () -> tx.execute(status -> {
+            // Account row first, then advisory locks (see PostgresAdvisoryLocks.lockAccount).
+            data.locks().lockAccount(a.learnerId());
             data.learners().insertForActiveAccount(a.organizationId(), a.learnerId());
             data.locks().lock("AB-ATTEMPT-ACTOR-V1\n" + a.organizationId() + "\n" + a.learnerId());
             var found = data.learners().lockActive(a.organizationId(), a.learnerId());
@@ -62,7 +64,7 @@ public final class CurrentRoleSelectionStore implements Store {
                 throw new Failure(403, "FORBIDDEN");
             }
             return work.get();
-        });
+        }));
     }
 
     @Override public Optional<Selection> current(Actor a) {

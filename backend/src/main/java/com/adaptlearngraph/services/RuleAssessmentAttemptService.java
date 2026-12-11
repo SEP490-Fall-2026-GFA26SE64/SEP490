@@ -576,8 +576,10 @@ public final class RuleAssessmentAttemptService {
         }
     }
 
+    private static final String INTEGRITY = "ASSESSMENT_INTEGRITY_FAILURE";
+
     private AssessmentFailure integrity() {
-        return new AssessmentFailure(503, "ASSESSMENT_INTEGRITY_FAILURE");
+        return new AssessmentFailure(503, INTEGRITY);
     }
 
     private Optional<View> receipt(RoleBaselineFlow.Actor a, String operation, String resource, UUID key, String hash) {
@@ -943,11 +945,23 @@ public final class RuleAssessmentAttemptService {
                     }
                 });
             } catch (RuntimeException failure) {
-                LOG.warn("Rule attempt {} in organization {} needs finalization retry ({})", due.getId(), due.getOrganizationId(),
-                    failure.getClass().getSimpleName());
+                String code = failure instanceof AssessmentFailure known ? known.code : failure.getClass().getSimpleName();
+                boolean permanent = INTEGRITY.equals(code);
+                if (permanent) {
+                    LOG.error("Rule attempt {} in organization {} cannot be finalized ({}): its stored paper is incomplete; parked until repaired",
+                        due.getId(), due.getOrganizationId(), code);
+                } else {
+                    LOG.warn("Rule attempt {} in organization {} needs finalization retry ({})", due.getId(),
+                        due.getOrganizationId(), code);
+                }
                 try {
-                    tx.executeWithoutResult(status -> attempts.deferFinalization(due.getOrganizationId(), due.getLearnerId(),
-                        due.getId()));
+                    tx.executeWithoutResult(status -> {
+                        if (permanent) {
+                            attempts.parkFinalization(due.getOrganizationId(), due.getLearnerId(), due.getId(), code);
+                        } else {
+                            attempts.deferFinalization(due.getOrganizationId(), due.getLearnerId(), due.getId(), code);
+                        }
+                    });
                 } catch (RuntimeException unavailable) {
                     LOG.warn("Could not retain finalization retry for attempt {}", due.getId());
                 }
