@@ -1,3 +1,5 @@
+UI media from this historical run have been superseded and removed; raw result metadata remains for traceability.
+
 # WF-05 — Report 5 revision 1
 
 Trần An Quốc · 2026-12-05 (UTC+7) · `review-2-198-gc34efc87` + test changes. The runtime JAR used in Compose has SHA-256 `4ad139d7c10fc751ad4daa7bf116f6073686b7a9c6cf8cb219a65e2915a4e33d`. Production Java and frontend source were unchanged by this task.
@@ -48,9 +50,9 @@ The fixture file uses `manager` and `expert` objects with `email` and `password`
 
 ## Historical media
 
-[E2E clip from 2026-12-04](../../videos/TC-WF05-e2e.webm) follows one learner and one pathway through four recorded segments. It shows the Baseline, Expert approval, learning and assessments, certificate approval, required supplementation and Completed/history. The full clip decoded successfully. Duration 08:00.24 and SHA-256 `a148e1e2c09c41afa4cc40bb25e9437b2c02e292394ba78e2b064448e22fa7cf`.
+[Current WF05 verification](../2026-12-11-ui-alignment/README.md) follows one learner and one pathway through four recorded segments. It shows the Baseline, Expert approval, learning and assessments, certificate approval, required supplementation and Completed/history. The full clip decoded successfully. Duration 08:00.24 and SHA-256 `a148e1e2c09c41afa4cc40bb25e9437b2c02e292394ba78e2b064448e22fa7cf`.
 
-[System compilation from 2026-12-03 and 2026-12-04](../../videos/TC-WF05-system-tests-historical.webm) combines the seven source videos for demonstration. The full 1280 × 800 WebM decoded successfully. Duration 33:39.67 and SHA-256 `f8099f9e6e375bca96b64c5de1f12131c45ee28b0b57c28a907e8c93c4f4cbb2`. Case labels are from the original recordings. [Source clips and case mapping](../../../../README.md#tc-wf05--seven-feature-videos-and-e2e).
+[Current WF05 verification](../2026-12-11-ui-alignment/README.md) combines the seven source videos for demonstration. The full 1280 × 800 WebM decoded successfully. Duration 33:39.67 and SHA-256 `f8099f9e6e375bca96b64c5de1f12131c45ee28b0b57c28a907e8c93c4f4cbb2`. Case labels are from the original recordings. [Source clips and case mapping](../../../../README.md#tc-wf05--seven-feature-videos-and-e2e).
 
 | Approximate start | Feature | Historical cases |
 | ---: | --- | --- |

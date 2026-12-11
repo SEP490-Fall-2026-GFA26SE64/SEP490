@@ -1,0 +1,636 @@
+{
+  "run": "full-wf05-final",
+  "report5_ci_case_count": 37,
+  "report5_ci_cases": [
+    {
+      "id": "TC-WF05-UT01",
+      "class": "Report5Wf05UnitTest",
+      "method": "baselineBuildsExactGroupRules",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT02",
+      "class": "Report5Wf05UnitTest",
+      "method": "baselineCountHonorsSmallestBankBoundary",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT03",
+      "class": "Report5Wf05UnitTest",
+      "method": "baselineRejectsPassingCountAboveTotal",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT04",
+      "class": "Report5Wf05UnitTest",
+      "method": "selectsPublishedRoleAndItsMemberLevel",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT05",
+      "class": "Report5Wf05UnitTest",
+      "method": "targetDurationRequiresPositiveIncrease",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT06",
+      "class": "Report5Wf05UnitTest",
+      "method": "activeAssessmentRejectsChangedTargetBeforeWrite",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT07",
+      "class": "Report5Wf05UnitTest",
+      "method": "generationRetainsAllModuleChoicesAndCertificateRoute",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT08",
+      "class": "Report5Wf05UnitTest",
+      "method": "lastEligibleOptionControlsApprovalReadiness",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT09",
+      "class": "Report5Wf05UnitTest",
+      "method": "rejectsMixedModuleAndCertificateProvision",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT10",
+      "class": "Report5Wf05UnitTest",
+      "method": "failedPrerequisiteCreatesTraceableSupplement",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT11",
+      "class": "Report5Wf05UnitTest",
+      "method": "lastRequiredBlockerControlsTargetRelease",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT12",
+      "class": "Report5Wf05UnitTest",
+      "method": "allWrongVetoPreservesPriorOfficialEvidence",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT13",
+      "class": "Report5Wf05UnitTest",
+      "method": "selectsExactMandatoryAndOrdinaryQuestionQuota",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT14",
+      "class": "Report5Wf05UnitTest",
+      "method": "exactQuestionQuotaAcceptsMinimumAndRejectsOneMissing",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT15",
+      "class": "Report5Wf05UnitTest",
+      "method": "wrongMandatoryAnswerOverridesPassingScore",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT16",
+      "class": "Report5Wf05UnitTest",
+      "method": "scoresSixtyRiasecAnswersExactly",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT17",
+      "class": "Report5Wf05UnitTest",
+      "method": "riasecAcceptsZeroAndMaximumProfiles",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-UT18",
+      "class": "Report5Wf05UnitTest",
+      "method": "rejectsAiPositionOutsideTrustedCatalog",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-IT01",
+      "class": "Report5Wf05ApiIntegrationTest",
+      "method": "rejectsOptionOutsideFrozenPaper",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-IT02",
+      "class": "Report5Wf05ApiIntegrationTest",
+      "method": "restrictsFrozenPaperToItsOwner",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-IT03",
+      "class": "Report5Wf05ApiIntegrationTest",
+      "method": "refusesLevelFromAnotherRole",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-IT04",
+      "class": "Report5Wf05ApiIntegrationTest",
+      "method": "requiresEmployeeSessionForTargetMutation",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-IT05",
+      "class": "Report5Wf05ApiIntegrationTest",
+      "method": "staleApprovalCannotChangeSavedProposal",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-IT06",
+      "class": "Report5Wf05ApiIntegrationTest",
+      "method": "hidesProposalFromUnassignedAndForeignExperts",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-IT07",
+      "class": "Report5Wf05ApiIntegrationTest",
+      "method": "anotherCompletedAlternativeCannotAdmitSkillAssessment",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-IT08",
+      "class": "Report5Wf05ApiIntegrationTest",
+      "method": "hidesPathwayFromOtherEmployees",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-IT09",
+      "class": "Report5Wf05ApiIntegrationTest",
+      "method": "invalidSkillPolicyRetainsActiveVersions",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-IT10",
+      "class": "Report5Wf05ApiIntegrationTest",
+      "method": "onlyExpertWithAssignmentCanChangeSkillPolicy",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-IT11",
+      "class": "Report5Wf05ApiIntegrationTest",
+      "method": "rejectsInvalidOrIncompleteRiasecWithoutChangingDraft",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-IT12",
+      "class": "Report5Wf05ApiIntegrationTest",
+      "method": "scopesRiasecResultsToAuthenticatedEmployee",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-STT01",
+      "class": "Report5Wf05StateTransitionIntegrationTest",
+      "method": "onlyReadyBaselineDraftReplacesActivePolicy",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-STT02",
+      "class": "Report5Wf05StateTransitionIntegrationTest",
+      "method": "submitAndDeadlineFinalizeOnce",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-STT03",
+      "class": "Report5Wf05StateTransitionIntegrationTest",
+      "method": "targetChangesOnlyAfterBoundWorkIsDone",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-STT04",
+      "class": "Report5Wf05StateTransitionIntegrationTest",
+      "method": "failedGenerationRetriesWithoutReplacingRequest",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-STT05",
+      "class": "Report5Wf05StateTransitionIntegrationTest",
+      "method": "supplementationNeedsNewQualifyingPaper",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-STT06",
+      "class": "Report5Wf05StateTransitionIntegrationTest",
+      "method": "certificateReplacementKeepsRejectedDecision",
+      "result": "Passed"
+    },
+    {
+      "id": "TC-WF05-STT07",
+      "class": "Report5Wf05StateTransitionIntegrationTest",
+      "method": "assignedCertificateApprovalThenAssessmentFulfillsExactlyOnce",
+      "result": "Passed"
+    }
+  ],
+  "business_service_unit_scenarios": 101,
+  "business_service_unit_ids": 24,
+  "business_service_results": {
+    "UT01/UTCID01": {
+      "class": "com.adaptlearngraph.services.BaselinePolicyEditorTest",
+      "result": "Passed"
+    },
+    "UT01/UTCID02": {
+      "class": "com.adaptlearngraph.services.BaselinePolicyEditorTest",
+      "result": "Passed"
+    },
+    "UT01/UTCID03": {
+      "class": "com.adaptlearngraph.services.BaselinePolicyEditorTest",
+      "result": "Passed"
+    },
+    "UT01/UTCID04": {
+      "class": "com.adaptlearngraph.services.BaselinePolicyEditorTest",
+      "result": "Passed"
+    },
+    "UT01/UTCID05": {
+      "class": "com.adaptlearngraph.services.BaselinePolicyEditorTest",
+      "result": "Passed"
+    },
+    "UT01/UTCID06": {
+      "class": "com.adaptlearngraph.services.BaselinePolicyEditorTest",
+      "result": "Passed"
+    },
+    "UT01/UTCID07": {
+      "class": "com.adaptlearngraph.services.BaselinePolicyEditorTest",
+      "result": "Passed"
+    },
+    "UT24/UTCID01": {
+      "class": "com.adaptlearngraph.services.CertificateReviewServiceTest",
+      "result": "Passed"
+    },
+    "UT24/UTCID02": {
+      "class": "com.adaptlearngraph.services.CertificateReviewServiceTest",
+      "result": "Passed"
+    },
+    "UT24/UTCID03": {
+      "class": "com.adaptlearngraph.services.CertificateReviewServiceTest",
+      "result": "Passed"
+    },
+    "UT24/UTCID04": {
+      "class": "com.adaptlearngraph.services.CertificateReviewServiceTest",
+      "result": "Passed"
+    },
+    "UT24/UTCID05": {
+      "class": "com.adaptlearngraph.services.CertificateReviewServiceTest",
+      "result": "Passed"
+    },
+    "UT22/UTCID01": {
+      "class": "com.adaptlearngraph.services.CertificateSubmissionServiceTest",
+      "result": "Passed"
+    },
+    "UT22/UTCID02": {
+      "class": "com.adaptlearngraph.services.CertificateSubmissionServiceTest",
+      "result": "Passed"
+    },
+    "UT22/UTCID03": {
+      "class": "com.adaptlearngraph.services.CertificateSubmissionServiceTest",
+      "result": "Passed"
+    },
+    "UT23/UTCID01": {
+      "class": "com.adaptlearngraph.services.CertificateSubmissionServiceTest",
+      "result": "Passed"
+    },
+    "UT23/UTCID02": {
+      "class": "com.adaptlearngraph.services.CertificateSubmissionServiceTest",
+      "result": "Passed"
+    },
+    "UT23/UTCID03": {
+      "class": "com.adaptlearngraph.services.CertificateSubmissionServiceTest",
+      "result": "Passed"
+    },
+    "UT23/UTCID04": {
+      "class": "com.adaptlearngraph.services.CertificateSubmissionServiceTest",
+      "result": "Passed"
+    },
+    "UT23/UTCID05": {
+      "class": "com.adaptlearngraph.services.CertificateSubmissionServiceTest",
+      "result": "Passed"
+    },
+    "UT06/UTCID04": {
+      "class": "com.adaptlearngraph.services.CurrentRoleSelectionStoreTest",
+      "result": "Passed"
+    },
+    "UT06/UTCID05": {
+      "class": "com.adaptlearngraph.services.CurrentRoleSelectionStoreTest",
+      "result": "Passed"
+    },
+    "UT12/UTCID01": {
+      "class": "com.adaptlearngraph.services.LearningContentServiceUnitTest",
+      "result": "Passed"
+    },
+    "UT12/UTCID02": {
+      "class": "com.adaptlearngraph.services.LearningContentServiceUnitTest",
+      "result": "Passed"
+    },
+    "UT12/UTCID03": {
+      "class": "com.adaptlearngraph.services.LearningContentServiceUnitTest",
+      "result": "Passed"
+    },
+    "UT08/UTCID01": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayAdmissionServiceTest",
+      "result": "Passed"
+    },
+    "UT08/UTCID02": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayAdmissionServiceTest",
+      "result": "Passed"
+    },
+    "UT08/UTCID03": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayAdmissionServiceTest",
+      "result": "Passed"
+    },
+    "UT09/UTCID04": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayGenerationPersistenceTest",
+      "result": "Passed"
+    },
+    "UT09/UTCID05": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayGenerationPersistenceTest",
+      "result": "Passed"
+    },
+    "UT09/UTCID06": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayGenerationPersistenceTest",
+      "result": "Passed"
+    },
+    "UT09/UTCID01": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayGenerationServiceTest",
+      "result": "Passed"
+    },
+    "UT09/UTCID02": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayGenerationServiceTest",
+      "result": "Passed"
+    },
+    "UT09/UTCID03": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayGenerationServiceTest",
+      "result": "Passed"
+    },
+    "UT14/UTCID01": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayPlanningServiceTest",
+      "result": "Passed"
+    },
+    "UT14/UTCID02": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayPlanningServiceTest",
+      "result": "Passed"
+    },
+    "UT14/UTCID03": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayPlanningServiceTest",
+      "result": "Passed"
+    },
+    "UT14/UTCID04": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayPlanningServiceTest",
+      "result": "Passed"
+    },
+    "UT14/UTCID05": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayPlanningServiceTest",
+      "result": "Passed"
+    },
+    "UT14/UTCID06": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayPlanningServiceTest",
+      "result": "Passed"
+    },
+    "UT10/UTCID01": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayReviewServiceTest",
+      "result": "Passed"
+    },
+    "UT10/UTCID02": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayReviewServiceTest",
+      "result": "Passed"
+    },
+    "UT10/UTCID03": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayReviewServiceTest",
+      "result": "Passed"
+    },
+    "UT11/UTCID01": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayReviewServiceTest",
+      "result": "Passed"
+    },
+    "UT11/UTCID02": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayReviewServiceTest",
+      "result": "Passed"
+    },
+    "UT11/UTCID03": {
+      "class": "com.adaptlearngraph.services.RequirementPathwayReviewServiceTest",
+      "result": "Passed"
+    },
+    "UT20/UTCID01": {
+      "class": "com.adaptlearngraph.services.RiasecAiClientTest",
+      "result": "Passed"
+    },
+    "UT20/UTCID02": {
+      "class": "com.adaptlearngraph.services.RiasecAiClientTest",
+      "result": "Passed"
+    },
+    "UT20/UTCID03": {
+      "class": "com.adaptlearngraph.services.RiasecAiClientTest",
+      "result": "Passed"
+    },
+    "UT18/UTCID01": {
+      "class": "com.adaptlearngraph.services.RiasecServiceTest",
+      "result": "Passed"
+    },
+    "UT18/UTCID02": {
+      "class": "com.adaptlearngraph.services.RiasecServiceTest",
+      "result": "Passed"
+    },
+    "UT18/UTCID03": {
+      "class": "com.adaptlearngraph.services.RiasecServiceTest",
+      "result": "Passed"
+    },
+    "UT19/UTCID01": {
+      "class": "com.adaptlearngraph.services.RiasecServiceTest",
+      "result": "Passed"
+    },
+    "UT19/UTCID02": {
+      "class": "com.adaptlearngraph.services.RiasecServiceTest",
+      "result": "Passed"
+    },
+    "UT19/UTCID03": {
+      "class": "com.adaptlearngraph.services.RiasecServiceTest",
+      "result": "Passed"
+    },
+    "UT21/UTCID01": {
+      "class": "com.adaptlearngraph.services.RiasecServiceTest",
+      "result": "Passed"
+    },
+    "UT21/UTCID02": {
+      "class": "com.adaptlearngraph.services.RiasecServiceTest",
+      "result": "Passed"
+    },
+    "UT21/UTCID03": {
+      "class": "com.adaptlearngraph.services.RiasecServiceTest",
+      "result": "Passed"
+    },
+    "UT05/UTCID01": {
+      "class": "com.adaptlearngraph.services.RoleBaselineFlowUnitTest",
+      "result": "Passed"
+    },
+    "UT05/UTCID02": {
+      "class": "com.adaptlearngraph.services.RoleBaselineFlowUnitTest",
+      "result": "Passed"
+    },
+    "UT05/UTCID03": {
+      "class": "com.adaptlearngraph.services.RoleBaselineFlowUnitTest",
+      "result": "Passed"
+    },
+    "UT06/UTCID01": {
+      "class": "com.adaptlearngraph.services.RoleBaselineFlowUnitTest",
+      "result": "Passed"
+    },
+    "UT06/UTCID02": {
+      "class": "com.adaptlearngraph.services.RoleBaselineFlowUnitTest",
+      "result": "Passed"
+    },
+    "UT06/UTCID03": {
+      "class": "com.adaptlearngraph.services.RoleBaselineFlowUnitTest",
+      "result": "Passed"
+    },
+    "UT07/UTCID01": {
+      "class": "com.adaptlearngraph.services.RoleBaselineFlowUnitTest",
+      "result": "Passed"
+    },
+    "UT07/UTCID02": {
+      "class": "com.adaptlearngraph.services.RoleBaselineFlowUnitTest",
+      "result": "Passed"
+    },
+    "UT07/UTCID03": {
+      "class": "com.adaptlearngraph.services.RoleBaselineFlowUnitTest",
+      "result": "Passed"
+    },
+    "UT02/UTCID01": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT02/UTCID02": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT02/UTCID03": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT02/UTCID04": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT02/UTCID05": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT02/UTCID06": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT02/UTCID07": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT03/UTCID01": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT03/UTCID02": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT03/UTCID03": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT03/UTCID04": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT03/UTCID05": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT04/UTCID01": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT04/UTCID02": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT04/UTCID03": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT04/UTCID04": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT04/UTCID05": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT04/UTCID06": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT04/UTCID07": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+      "result": "Passed"
+    },
+    "UT16/UTCID01": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentTest",
+      "result": "Passed"
+    },
+    "UT16/UTCID02": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentTest",
+      "result": "Passed"
+    },
+    "UT16/UTCID03": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentTest",
+      "result": "Passed"
+    },
+    "UT17/UTCID01": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentTest",
+      "result": "Passed"
+    },
+    "UT17/UTCID02": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentTest",
+      "result": "Passed"
+    },
+    "UT17/UTCID03": {
+      "class": "com.adaptlearngraph.services.RuleAssessmentTest",
+      "result": "Passed"
+    },
+    "UT15/UTCID04": {
+      "class": "com.adaptlearngraph.services.ScopedAssessmentPolicyServiceTest",
+      "result": "Passed"
+    },
+    "UT15/UTCID05": {
+      "class": "com.adaptlearngraph.services.ScopedAssessmentPolicyServiceTest",
+      "result": "Passed"
+    },
+    "UT15/UTCID06": {
+      "class": "com.adaptlearngraph.services.ScopedAssessmentPolicyServiceTest",
+      "result": "Passed"
+    },
+    "UT15/UTCID01": {
+      "class": "com.adaptlearngraph.services.SharedSkillAssessmentServiceTest",
+      "result": "Passed"
+    },
+    "UT15/UTCID02": {
+      "class": "com.adaptlearngraph.services.SharedSkillAssessmentServiceTest",
+      "result": "Passed"
+    },
+    "UT15/UTCID03": {
+      "class": "com.adaptlearngraph.services.SharedSkillAssessmentServiceTest",
+      "result": "Passed"
+    },
+    "UT13/UTCID01": {
+      "class": "com.adaptlearngraph.services.SkillLearningServiceUnitTest",
+      "result": "Passed"
+    },
+    "UT13/UTCID02": {
+      "class": "com.adaptlearngraph.services.SkillLearningServiceUnitTest",
+      "result": "Passed"
+    },
+    "UT13/UTCID03": {
+      "class": "com.adaptlearngraph.services.SkillLearningServiceUnitTest",
+      "result": "Passed"
+    }
+  }
+}

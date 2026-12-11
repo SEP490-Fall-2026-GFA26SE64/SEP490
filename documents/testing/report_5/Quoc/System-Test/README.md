@@ -7,4 +7,5 @@
 Test documentation, reports and evidence for `System-Test`.
 
 - Test cases: [WF-05_System_Test_Cases.md](./WF-05_System_Test_Cases.md)
-- Historical demo: [TC-WF05-system-tests-historical.webm](../../evidence/TC-WF05/videos/TC-WF05-system-tests-historical.webm)
+
+- [Current verification](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/README.md)
