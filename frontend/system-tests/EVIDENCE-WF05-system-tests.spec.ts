@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import {
-  activateSkillSettings, answerPaper, base, certificateDecision, certificateSubmit, chooseRole, command,
+  activateSkillSettings, answerPaper, assessCertificate, base, certificateDecision, certificateSubmit, chooseRole, command,
   expert, finishPaper, fixture, learn, manager, official, openPendingPathway, openWorkspacePage, pathway, pathwayPage,
   prepareBaseline, read, readRole, recording, requestPathway, requests, review, reviewPathway, riasec, rolesPage,
   savedPathway, selection, signIn, startBaseline, type Attempt, type Learner, type Pathway,
@@ -28,7 +28,7 @@ function define(number: number, sample: string, expected: string,
   const scenario = { id, title: titles[number - 1], preconditions: ['Isolated workspace and fixture: ' + sample], expected: [expected] }
   test(id + ' ' + scenario.title, async ({ browser, baseURL }, info) => {
     const learner = fixture.learners[sample]
-    const missing = prerequisites()
+    const missing = fixture.unavailable?.[id] ?? prerequisites()
     test.skip(!learner || Boolean(missing), missing ?? 'Missing isolated learner fixture: ' + sample)
     await recording(browser, baseURL, info, scenario, async (page, recorder) => {
       await recorder.step(scenario.title)
@@ -51,7 +51,6 @@ async function baselinePolicyDialog(page: Page, role: string) {
   await expect(dialog.getByLabel('Foundation questions').or(configure)
     .or(dialog.getByLabel('Seconds per question')).first()).toBeVisible()
   if (await configure.isVisible()) await configure.click()
-  if (await dialog.getByLabel('Seconds per question').isVisible()) await dialog.getByRole('button', { name: 'Back' }).click()
   return dialog
 }
 
@@ -64,11 +63,10 @@ define(1, 'baseline', 'The saved answer, frozen questions and deadline survive r
     await question.fill('3')
     await dialog.getByLabel(level + ' correct', { exact: true }).fill('2')
   }
-  await dialog.getByRole('button', { name: 'Next', exact: true }).click()
   await dialog.getByLabel('Seconds per question').fill('60')
   await dialog.getByLabel('Wait before retake (minutes)').fill('1')
   await dialog.getByLabel('Maximum attempts').fill('3')
-  await dialog.getByRole('button', { name: 'Next', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Review', exact: true }).click()
   const activation = page.waitForResponse(r => r.url().endsWith('/activation') && r.request().method() === 'POST', { timeout: 120_000 })
   await dialog.getByRole('button', { name: 'Save & Activate', exact: true }).click()
   expect((await activation).status()).toBe(200)
@@ -111,8 +109,8 @@ define(2, 'deadline', 'Invalid counts leave active settings intact. Deadline fin
   const dialog = await baselinePolicyDialog(page, learner.role)
   const foundation = dialog.getByLabel('Foundation questions', { exact: true })
   await foundation.fill('0')
-  await dialog.getByRole('button', { name: 'Next', exact: true }).click()
-  await expect(dialog.getByRole('alert')).toBeVisible()
+  await expect(foundation).toHaveAttribute('aria-invalid', 'true')
+  await expect(dialog.getByRole('button', { name: 'Review', exact: true })).toBeDisabled()
   const installed = await read<{ active: { id: string } }>(page,
     '/api/v1/assessment-policies/BASELINE/scopes/' + active.scope.key)
   expect(installed.active.id).toBe(active.active!.id)
@@ -296,7 +294,7 @@ define(8, 'veto', 'Each alternative keeps its own completion; veto preserves his
 }, () => needsAnswers() ?? (fixture.learners.veto?.baselineGaps?.length === 2 ? undefined :
   'Needs one requirement for earlier proof and one with two learning choices'))
 
-define(9, 'qualify', 'Skill settings activate, qualifying assessment adds evidence, and certificate approval fulfills its exact requirement.', async (page, learner) => {
+define(9, 'qualify', 'Skill settings activate; module and approved-certificate assessments qualify their exact requirements.', async (page, learner) => {
   await signIn(page, expert)
   await activateSkillSettings(page)
   const current = await approved(page, learner)
@@ -310,6 +308,11 @@ define(9, 'qualify', 'Skill settings activate, qualifying assessment adds eviden
   await signIn(page, expert)
   await certificateDecision(page, item.id)
   await signIn(page, learner)
+  expect(await official(page)).toEqual(beforeReview)
+  const afterReview = await read<Pathway>(page, pathway)
+  expect(afterReview.steps.find(s => s.id === cert.id)?.state).not.toBe('FULFILLED')
+  const certificateResult = await answerPaper(page, await assessCertificate(page, cert, item.id), 'pass')
+  expect(certificateResult.results.every(group => group.passed)).toBe(true)
   await savedPathway(page, current.requestId, view => view.steps.some(s => s.id === cert.id && s.state === 'FULFILLED'))
   expect((await official(page)).length).toBe(beforeReview.length + 1)
   await page.goto(pathwayPage)

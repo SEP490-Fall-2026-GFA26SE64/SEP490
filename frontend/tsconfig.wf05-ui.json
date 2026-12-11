@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": { "types": ["vite/client", "node"] },
+  "include": [
+    "src/features/employee/baseline-assessment/usePathwayAssessmentStates.test.ts",
+    "src/features/employee/baseline-assessment/SharedSkillAssessmentEntry.test.tsx",
+    "src/features/employee/baseline-assessment/CertificateAssessmentStates.test.tsx",
+    "src/features/employee/baseline-assessment/WF05AssessmentStates.test.tsx",
+    "src/features/employee/target-roles/EmployeeUpskillingPage.test.tsx",
+    "src/features/employee/target-roles/WF05ServerRoleFlow.test.ts",
+    "system-tests/WF05-current-ui.spec.ts",
+    "system-tests/EVIDENCE-WF05-system-tests.spec.ts",
+    "system-tests/EVIDENCE-WF05-e2e.spec.ts",
+    "system-tests/support/wf05-current.tsx",
+    "playwright.wf05-ui.config.ts",
+    "playwright.report5-wf05.config.ts",
+    "vite.wf05-ui.config.ts"
+  ]
+}

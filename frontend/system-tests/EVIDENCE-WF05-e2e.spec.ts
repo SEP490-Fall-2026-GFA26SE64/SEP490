@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test'
 import {
-  activateSkillSettings, answerPaper, base, certificateDecision, certificateSubmit, chooseRole, expert,
+  activateSkillSettings, answerPaper, assessCertificate, base, certificateDecision, certificateSubmit, chooseRole, expert,
   fixture, learn, manager, official, openWorkspacePage, pathwayPage, prepareBaseline, read, readRole,
-  recording, requestPathway, reviewPathway, savedPathway, signIn, startBaseline, type Attempt,
+  recording, requestPathway, reviewPathway, savedPathway, signIn, startBaseline, type Attempt, type Pathway,
 } from './support/report5Wf05'
 
 const scenario = {
   id: 'TC-WF05-E2E01',
-  title: 'Complete a real adaptive pathway from Baseline through learning and certificate approval',
+  title: 'Complete a real adaptive pathway through learning and approved-certificate assessment',
   preconditions: ['Fresh entitled Employee, L&D Manager and assigned Expert in the isolated test workspace',
     'Published Role-Level with module alternatives, a certificate requirement and a learnable prerequisite'],
   expected: ['Required learning and certificate evidence satisfy all roots. The old diagnostic and failing papers remain in history.'],
@@ -80,9 +80,14 @@ test(scenario.id + ' ' + scenario.title, async ({ browser, baseURL }, info) => {
     expect(expanded.targetReleased).toBe(false)
     const item = await certificateSubmit(page, expanded, certificate, 'https://example.test/wf05/e2e-certificate')
     expect(item.status).toBe('PENDING')
+    const beforeApproval = await official(page)
     await signIn(page, expert)
     await certificateDecision(page, item.id)
     await signIn(page, learner)
+    expect(await official(page)).toEqual(beforeApproval)
+    expect((await read<Pathway>(page, '/api/v1/employee/pathway'))
+      .steps.find(step => step.id === certificate.id)?.state).not.toBe('FULFILLED')
+    await answerPaper(page, await assessCertificate(page, certificate, item.id), 'pass')
     await savedPathway(page, requestId, view => view.steps.some(step => step.id === certificate.id && step.state === 'FULFILLED'))
 
     await recorder.step('Complete supplementary learning, then take a fresh full assessment and reopen history.')

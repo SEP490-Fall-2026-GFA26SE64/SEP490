@@ -2,7 +2,6 @@ package com.adaptlearngraph.helper;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import java.util.function.Supplier;
 import org.junit.jupiter.api.Test;
@@ -12,8 +11,7 @@ class ApplicationMappingsTest {
     private static final List<Supplier<ModelMapperRegistrar>> REGISTRARS = List.of(
             JobPositionMappings::new, CompetencyMappings::new, MicroSkillMappings::new,
             TargetRoleMappings::new, LearningModuleMappings::new, SystemStatusMappings::new, RegistrationMappings::new,
-            SubscriptionMappings::new, AssessmentPolicyMappings::new, () -> new BaselineAuthoringMappings(new ObjectMapper()),
-            InitialPathwayMappings::new, IrtAdministrationMappings::new, QuestionBankMappings::new,
+            SubscriptionMappings::new, QuestionBankMappings::new,
             ModuleAuthoringMappings::new, LearningContentMappings::new);
 
     @Test

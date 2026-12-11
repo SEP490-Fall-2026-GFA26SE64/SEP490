@@ -6,7 +6,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import com.adaptlearngraph.entities.domain.RuleAssessment.Purpose;
-import com.adaptlearngraph.services.AssessmentPolicyService.Failure;
+import com.adaptlearngraph.exception.AssessmentFailure;
 import com.adaptlearngraph.services.ScopedAssessmentPolicyService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
@@ -21,7 +21,8 @@ class AssessmentPolicyControllerTest {
     private static final UUID KEY = new UUID(0L, 9);
     private final ScopedAssessmentPolicyService policies = mock(ScopedAssessmentPolicyService.class);
     private final MockMvc mvc = MockMvcBuilders.standaloneSetup(new AssessmentPolicyController(
-            policies, new ObjectMapper().findAndRegisterModules())).build();
+            policies, new ObjectMapper().findAndRegisterModules()))
+            .setControllerAdvice(new com.adaptlearngraph.advice.AssessmentPolicyExceptionHandler()).build();
 
     private ScopedAssessmentPolicyService.Workspace workspace() {
         return new ScopedAssessmentPolicyService.Workspace(null, null, null, 3, List.of(), 0,
@@ -52,7 +53,7 @@ class AssessmentPolicyControllerTest {
 
     @Test
     void checksAuthorizationBeforeDecodingInvalidInput() throws Exception {
-        doThrow(new Failure(403, "FORBIDDEN")).when(policies).authorizeHttp("BASELINE");
+        doThrow(new AssessmentFailure(403, "FORBIDDEN")).when(policies).authorizeHttp("BASELINE");
         mvc.perform(post(PATH + "/draft").contentType("application/json").content("not json"))
                 .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("FORBIDDEN"));
         verify(policies, never()).createHttp(any(), anyString(), any());

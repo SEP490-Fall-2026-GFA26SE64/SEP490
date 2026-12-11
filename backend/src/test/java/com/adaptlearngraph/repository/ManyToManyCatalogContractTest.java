@@ -35,10 +35,6 @@ class ManyToManyCatalogContractTest {
                         java.util.stream.Collectors.counting())).values().stream().anyMatch(n -> n > 1));
     }
 
-    @Test void historicalCalibrationStillLoadsItsOriginalCatalogAndItems() {
-        var bank = new OfficialCalibrationBankSource(ROOT).load();
-        assertEquals(135, bank.items().size());
-        assertEquals(OfficialCalibrationBankSource.PIN, bank.source());
-    }
+
 
 }

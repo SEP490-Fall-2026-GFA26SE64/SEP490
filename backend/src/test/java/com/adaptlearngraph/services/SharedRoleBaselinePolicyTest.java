@@ -31,15 +31,20 @@ class SharedRoleBaselinePolicyTest {
         assertThat(((Policy)decoded).durationSeconds(1)).isEqualTo(600);
         assertThatThrownBy(()->json.readValue(old.replace("\"maxAttempts\":3","\"maxAttempts\":3.5"),Policy.class)).isInstanceOf(Exception.class);
     }
-    @Test void draftSaveAllowsEmptyBankAndDoesNotSumMemberLevelsIntoAnEmployeePaper() {
+    @Test void incompleteDraftAllowsEmptyBankAndReadyPolicyDoesNotSumMemberLevelsIntoAnEmployeePaper() {
         var bank=mock(AssessmentItemKnowledgeMappingJpaRepository.class);
         var groups=List.of(new GroupSpec(new ConfigurationRequirement("skill",KnowledgeLevel.FOUNDATION,List.of()),"Skill","v1",SkillProvisionMode.MODULE_ONLY,List.of()));
         var members=List.of(new MemberLevel("junior","Junior",1,groups,List.of()),new MemberLevel("senior","Senior",2,groups,List.of()));
         var scope=new Scope(AssessmentPolicyScope.roleKey("role"),Purpose.BASELINE,"role","Role","ALL_ROLE_LEVELS","All Role levels","ALL_ROLE_LEVELS",0,"a".repeat(64),groups,true,List.of(),null,members);
         var editor=new BaselinePolicyEditor(bank,10);
         var state=new BaselinePolicyEditor.Progress(3,true,List.of(new BaselinePolicyEditor.LevelRule(KnowledgeLevel.FOUNDATION,10,7)),null,600,3,30);
-        assertThat(editor.validate(UUID.randomUUID(),scope,state)).isEqualTo(policy(30));
+        var incomplete=new BaselinePolicyEditor.Progress(1,false,List.of(new BaselinePolicyEditor.LevelRule(KnowledgeLevel.FOUNDATION,null,null)),null,null,null);
+        assertThat(editor.validate(UUID.randomUUID(),scope,incomplete)).isNull();
         assertThat(editor.missingBanks(UUID.randomUUID(),scope)).extracting(BaselinePolicyEditor.BankIssue::roleLevelId).containsExactly("junior","senior");
+        assertThatThrownBy(()->editor.validate(UUID.randomUUID(),scope,state))
+                .isInstanceOfSatisfying(com.adaptlearngraph.exception.AssessmentFailure.class,f->assertThat(f.code).isEqualTo("QUESTION_COUNT_OUT_OF_RANGE"));
+        when(bank.availableCount(any(),eq("skill"),eq("FOUNDATION"),eq("v1"))).thenReturn(10);
+        assertThat(editor.validate(UUID.randomUUID(),scope,state)).isEqualTo(policy(30));
         assertThat(scope.key()).isNotEqualTo(AssessmentPolicyScope.key(Purpose.BASELINE,"role","junior"));
         assertThat(scope.key()).isNotEqualTo(AssessmentPolicyScope.key(Purpose.BASELINE,"role","senior"));
     }
