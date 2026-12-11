@@ -1085,56 +1085,6 @@ function buildSynthesizedSelection(
   }
 }
 
-function buildActiveRoleSelection(
-  roles: CurrentRole[],
-  ctx: EmployeeDepartmentContext,
-  startingPlacement: CurrentSelection | null,
-  assignedRank: number | null,
-): CurrentSelection | null {
-  if (typeof localStorage === 'undefined') return null
-  try {
-    const raw = localStorage.getItem(`alg_employee_active_role_${ctx.email}`)
-    if (!raw) return null
-    const parsed = JSON.parse(raw) as {
-      roleId?: string
-      roleCode?: string
-      roleTitle?: string
-      levelId?: string
-      level?: string
-      selectedAt?: string
-    }
-    if (!parsed.roleId && !parsed.roleCode && !parsed.roleTitle) return null
-    const activeCtx: EmployeeDepartmentContext = {
-      ...ctx,
-      assignedRoleId: parsed.roleId || null,
-      assignedRoleCode: parsed.roleCode || null,
-      assignedRoleTitle: parsed.roleTitle || null,
-      assignedLevel: parsed.level || parsed.levelId || null,
-    }
-    const sel = buildSynthesizedSelection(roles, activeCtx)
-    if (!sel) return null
-    if (startingPlacement) {
-      const isSameRole =
-        sel.role.id === startingPlacement.role.id ||
-        sel.role.code.toUpperCase() === startingPlacement.role.code.toUpperCase() ||
-        sel.role.name.toLowerCase() === startingPlacement.role.name.toLowerCase()
-      if (isSameRole && typeof assignedRank === 'number') {
-        const selLevel = sel.role.levels.find(l => l.id === sel.levelId)
-        const selRank = selLevel?.rank ?? normalizeLevelRank(sel.levelId)
-        if (typeof selRank === 'number' && selRank >= assignedRank) {
-          return null
-        }
-      }
-    }
-    return {
-      ...sel,
-      selectedAt: parsed.selectedAt || sel.selectedAt,
-    }
-  } catch {
-    return null
-  }
-}
-
 export const readRoleFlow = async (signal?: AbortSignal): Promise<RoleFlowView> => {
   const [ctx, deptRoles] = await Promise.all([
     resolveEmployeeDepartmentContext(),
@@ -1143,109 +1093,48 @@ export const readRoleFlow = async (signal?: AbortSignal): Promise<RoleFlowView> 
   const startingPlacement = buildSynthesizedSelection(deptRoles, ctx)
   const matchedAssignedLevel = startingPlacement?.role.levels.find(l => l.id === startingPlacement.levelId)
   const assignedRank = matchedAssignedLevel?.rank ?? normalizeLevelRank(ctx.assignedLevel)
-  const localActive = buildActiveRoleSelection(deptRoles, ctx, startingPlacement, assignedRank)
 
-  try {
-    const view = await request('target-role-selection', { method: 'GET', signal }, v => {
-      const data = object(v),
-        p = object(data.progress)
-      const placement = data.placement == null ? null : object(data.placement)
-      return {
-        selection: data.selection === null ? null : selection(data.selection),
-        progress: {
-          state: text(p.state),
-          requiredCount: num(p.requiredCount),
-          coveredCount: num(p.coveredCount),
-          attemptId: p.attemptId === null ? null : text(p.attemptId),
-          baselineVersion: p.baselineVersion === null ? null : num(p.baselineVersion),
-        },
-        placement: placement ? {
-          roleId: optionalText(placement.roleId),
-          roleCode: optionalText(placement.roleCode),
-          roleName: optionalText(placement.roleName),
-          levelName: optionalText(placement.levelName),
-        } : null,
-        targetLocked: data.targetLocked === undefined ? undefined : bool(data.targetLocked),
-      } satisfies RoleFlowView
-    })
-
-    let effectiveSelection: CurrentSelection | null = localActive ?? view.selection
-    if (effectiveSelection && startingPlacement) {
-      const isSameAsStartingRole =
-        effectiveSelection.role.id === startingPlacement.role.id ||
-        effectiveSelection.role.code.toUpperCase() === startingPlacement.role.code.toUpperCase() ||
-        effectiveSelection.role.name.toLowerCase() === startingPlacement.role.name.toLowerCase()
-      const currentSelectedRank =
-        effectiveSelection.role.levels.find(l => l.id === effectiveSelection?.levelId)?.rank ??
-        normalizeLevelRank(effectiveSelection.levelId)
-      if (
-        isSameAsStartingRole &&
-        typeof assignedRank === 'number' &&
-        typeof currentSelectedRank === 'number' &&
-        currentSelectedRank >= assignedRank
-      ) {
-        effectiveSelection = null
-      }
-    }
-
+  const view = await request('target-role-selection', { method: 'GET', signal }, v => {
+    const data = object(v),
+      p = object(data.progress)
+    const placement = data.placement == null ? null : object(data.placement)
     return {
-      selection: effectiveSelection,
-      startingPlacement,
-      placement: view.placement ?? (startingPlacement ? {
-        roleId: startingPlacement.role.id,
-        roleCode: startingPlacement.role.code,
-        roleName: startingPlacement.role.name,
-        levelName: matchedAssignedLevel?.name ?? ctx.assignedLevel ?? null,
-      } : null),
-      targetLocked: view.targetLocked ?? false,
+      selection: data.selection === null ? null : selection(data.selection),
       progress: {
-        state: effectiveSelection
-          ? view.progress.state === 'SELECT_ROLE'
-            ? 'READY'
-            : view.progress.state
-          : view.progress.state === 'RESUME'
-            ? 'RESUME'
-            : 'SELECT_ROLE',
-        requiredCount: effectiveSelection ? view.progress.requiredCount : 0,
-        coveredCount: effectiveSelection ? view.progress.coveredCount : 0,
-        attemptId: view.progress.attemptId,
-        baselineVersion: view.progress.baselineVersion,
+        state: text(p.state),
+        requiredCount: num(p.requiredCount),
+        coveredCount: num(p.coveredCount),
+        attemptId: p.attemptId === null ? null : text(p.attemptId),
+        baselineVersion: p.baselineVersion === null ? null : num(p.baselineVersion),
       },
-      assignedRoleId: ctx.assignedRoleId,
-      assignedRoleCode: ctx.assignedRoleCode,
-      assignedRoleTitle: ctx.assignedRoleTitle,
-      assignedLevel: ctx.assignedLevel,
-      assignedLevelRank: assignedRank,
-    }
-  } catch (err) {
-    if (signal?.aborted) throw err
-    if (!ctx.isEmployee && err instanceof RoleFlowError && (err.status === 401 || err.status === 403)) throw err
-    const totalSkills = localActive
-      ? localActive.role.levels.reduce((acc, l) => acc + l.skills.length, 0)
-      : 0
-    return {
-      selection: localActive,
-      startingPlacement,
-      placement: startingPlacement ? {
-        roleId: startingPlacement.role.id,
-        roleCode: startingPlacement.role.code,
-        roleName: startingPlacement.role.name,
-        levelName: matchedAssignedLevel?.name ?? ctx.assignedLevel ?? null,
+      placement: placement ? {
+        roleId: optionalText(placement.roleId),
+        roleCode: optionalText(placement.roleCode),
+        roleName: optionalText(placement.roleName),
+        levelName: optionalText(placement.levelName),
       } : null,
-      targetLocked: false,
-      progress: {
-        state: localActive ? 'READY' : 'SELECT_ROLE',
-        requiredCount: totalSkills,
-        coveredCount: 0,
-        attemptId: null,
-        baselineVersion: null,
-      },
-      assignedRoleId: ctx.assignedRoleId,
-      assignedRoleCode: ctx.assignedRoleCode,
-      assignedRoleTitle: ctx.assignedRoleTitle,
-      assignedLevel: ctx.assignedLevel,
-      assignedLevelRank: assignedRank,
-    }
+      targetLocked: data.targetLocked === undefined ? undefined : bool(data.targetLocked),
+    } satisfies RoleFlowView
+  })
+
+  // Assignment/catalog metadata describes the starting placement. The server's
+  // persisted selection, readiness and lock remain authoritative.
+  return {
+    selection: view.selection,
+    startingPlacement,
+    placement: view.placement ?? (startingPlacement ? {
+      roleId: startingPlacement.role.id,
+      roleCode: startingPlacement.role.code,
+      roleName: startingPlacement.role.name,
+      levelName: matchedAssignedLevel?.name ?? ctx.assignedLevel ?? null,
+    } : null),
+    targetLocked: view.targetLocked ?? false,
+    progress: view.progress,
+    assignedRoleId: ctx.assignedRoleId,
+    assignedRoleCode: ctx.assignedRoleCode,
+    assignedRoleTitle: ctx.assignedRoleTitle,
+    assignedLevel: ctx.assignedLevel,
+    assignedLevelRank: assignedRank,
   }
 }
 

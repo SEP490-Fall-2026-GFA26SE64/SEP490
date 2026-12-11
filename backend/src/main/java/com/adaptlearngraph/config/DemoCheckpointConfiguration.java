@@ -13,6 +13,10 @@ import org.springframework.jdbc.core.JdbcTemplate;
 @Profile("local & !prod")
 @ConditionalOnProperty(name="demo.checkpoint.enabled",havingValue="true")
 public class DemoCheckpointConfiguration {
+    @Bean com.adaptlearngraph.services.DemoCheckpointService demoCheckpointService(DemoCheckpointStore store,
+            com.adaptlearngraph.services.BrightpathDemoMembers members) {
+        return new com.adaptlearngraph.services.DemoCheckpointService(store,members);
+    }
     @Bean com.adaptlearngraph.services.BrightpathDemoMembers brightpathDemoMembers(com.adaptlearngraph.repository.JpaMemberActivationAdapter.Repositories data,
             com.adaptlearngraph.repository.RegistrationSecrets secrets,com.adaptlearngraph.repository.AuditEventJpaRepository audit,JdbcTemplate jdbc,
             @org.springframework.beans.factory.annotation.Qualifier(com.adaptlearngraph.constants.TransactionManagers.JPA) org.springframework.transaction.PlatformTransactionManager manager,

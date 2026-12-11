@@ -2,7 +2,6 @@ package com.adaptlearngraph.apis;
 
 import com.adaptlearngraph.endpoints.ApiEndpoints;
 import com.adaptlearngraph.exception.AssessmentFailure;
-import com.adaptlearngraph.repository.OrganizationMembershipJpaRepository;
 import com.adaptlearngraph.services.RuleAssessmentAttemptService.Answer;
 import com.adaptlearngraph.services.RuleAssessmentAttemptService.SkillHistory;
 import com.adaptlearngraph.services.RuleAssessmentAttemptService.Start;
@@ -40,15 +39,6 @@ public final class RuleAssessmentController {
     private final RuleAssessmentAttemptService attempts;
     private final ObjectMapper json;
     private final RuleAssessmentDemoService demo;
-
-    /** Retains existing direct constructor callers; Spring uses the service constructor below. */
-    public RuleAssessmentController(
-        RuleAssessmentAttemptService attempts,
-        ObjectMapper json,
-        OrganizationMembershipJpaRepository members
-    ) {
-        this(attempts, json, new RuleAssessmentDemoService(attempts, members));
-    }
 
     @Autowired
     public RuleAssessmentController(RuleAssessmentAttemptService attempts, ObjectMapper json, RuleAssessmentDemoService demo) {
