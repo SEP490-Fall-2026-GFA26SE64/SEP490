@@ -142,6 +142,9 @@ class Report5Wf05StateTransitionIntegrationTest extends Report5Wf05HttpFixture {
         p.expert();
         decide(submission, "APPROVED", null, UUID.randomUUID(), 200);
         pathwayEmployee(p);
+        assertThat(certificate.evidence()).isZero();
+        blockedTarget(p);
+        certificate.passAssessment(uuid(submission));
         var old = p.a.selection.selectionId();
         var history = rows("rule_assessment_attempt", "organization_id", p.a.f.org);
         var evidence = rows("skill_knowledge_evidence", "organization_id", p.a.f.org);
@@ -287,7 +290,7 @@ class Report5Wf05StateTransitionIntegrationTest extends Report5Wf05HttpFixture {
     }
 
     @Test @DisplayName("TC-WF05-STT07")
-    void assignedCertificateApprovalFulfillsExactlyOnce() throws Exception {
+    void assignedCertificateApprovalThenAssessmentFulfillsExactlyOnce() throws Exception {
         var f = certificateFixture();
         var p = f.p;
         var submission = submitCertificate(f, "https://example.test/evidence", null, null);
@@ -300,7 +303,7 @@ class Report5Wf05StateTransitionIntegrationTest extends Report5Wf05HttpFixture {
         var first = decide(submission, "APPROVED", null, key, 200);
         assertThat(decide(submission, "APPROVED", null, key, 200)).isEqualTo(first);
         error(decision(submission, "REJECTED", "Stale revision", UUID.randomUUID()), 409, "STALE_SUBMISSION");
-        assertThat(f.evidence()).isEqualTo(1);
+        assertThat(f.evidence()).isZero();
         pathwayEmployee(p);
         var reopened = body(mvc.perform(get(submissions(f)).param("stepId", f.step.toString())), 200).get(0);
         assertThat(reopened.path("status").asText()).isEqualTo("APPROVED");
@@ -308,9 +311,16 @@ class Report5Wf05StateTransitionIntegrationTest extends Report5Wf05HttpFixture {
         assertThat(json.treeToValue(reopened.path("decision"), CertificateSubmissionService.Decision.class).decidedAt())
                 .isAfter(java.time.Instant.EPOCH);
         var step = p.revisions.read(p.row()).steps().getFirst();
+        assertThat(step.state()).isNotEqualTo(RequirementPathway.State.FULFILLED);
+        assertThat(step.fulfilledEvidenceId()).isNull();
+        assertThat(p.a.selections.targetLocked(p.a.current)).isTrue();
+        assertThat(rows("rule_assessment_attempt", "organization_id", p.a.f.org)).isEqualTo(baseline);
+        f.passAssessment(uuid(submission));
+        step = p.revisions.read(p.row()).steps().getFirst();
         assertThat(step.state()).isEqualTo(RequirementPathway.State.FULFILLED);
         assertThat(step.fulfilledEvidenceId()).isNotNull();
-        assertThat(rows("rule_assessment_attempt", "organization_id", p.a.f.org)).isEqualTo(baseline);
+        assertThat(rows("rule_assessment_attempt", "organization_id", p.a.f.org)).isNotEqualTo(baseline);
+        assertThat(f.evidence()).isEqualTo(1);
     }
 
     private static void assertFinalized(RuleAssessmentAttemptService.View answer, String reason, int correct) {

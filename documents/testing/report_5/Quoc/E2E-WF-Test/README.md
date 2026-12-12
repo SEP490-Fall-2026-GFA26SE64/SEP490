@@ -7,4 +7,5 @@
 Test documentation, reports and evidence for `E2E-WF-Test`.
 
 - Test cases: [WF-05_E2E_WF_Test_Cases.md](./WF-05_E2E_WF_Test_Cases.md)
-- Historical demo: [TC-WF05-e2e.webm](../../evidence/TC-WF05/videos/TC-WF05-e2e.webm)
+
+- [Current verification](../../evidence/TC-WF05/runs/2026-12-11-ui-alignment/README.md)

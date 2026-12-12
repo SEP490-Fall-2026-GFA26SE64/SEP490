@@ -114,7 +114,7 @@ class RuleAssessmentAttemptPersistenceTest {
     @Test void bankBecomingEmptyAfterActivationBlocksWithoutCreatingAPartialAttempt() {
         var sql=ScopedAssessmentPolicyPersistenceTest.sql;
         sql.update("INSERT INTO platform.question_bank_identity(question_id,question_bank_id,code,retired) SELECT i.item_id,i.question_bank_id,upper(i.item_id::text),true FROM platform.item_version i JOIN platform.question_bank_scope s ON s.question_bank_id=i.question_bank_id WHERE s.organization_id=?",f.org);
-        var failure=org.junit.jupiter.api.Assertions.assertThrows(AssessmentPolicyService.Failure.class,()->service.start(command,UUID.randomUUID()));
+        var failure=org.junit.jupiter.api.Assertions.assertThrows(com.adaptlearngraph.exception.AssessmentFailure.class,()->service.start(command,UUID.randomUUID()));
         assertThat(failure.code).isEqualTo("REQUIRED_GROUP_BANK_EMPTY");assertThat(failure.details).hasSize(1);
         assertThat(sql.queryForObject("SELECT count(*) FROM platform.rule_assessment_attempt WHERE organization_id=?",Integer.class,f.org)).isZero();
     }

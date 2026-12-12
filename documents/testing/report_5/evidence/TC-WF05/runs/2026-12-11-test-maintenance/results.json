@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-11",
+  "wf05_backend": {
+    "tests": 266,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "class": "com.adaptlearngraph.apis.AssessmentPolicyControllerTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.apis.PathwayCompletionControllerTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.architecture.LayeredArchitectureTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.http.SharedSkillScopeHttpTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.repository.PolicyCatalogSnapshotTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.BaselinePolicyEditorTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.CertificateEvidencePersistenceTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.CertificateReviewServiceTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.CertificateSubmissionServiceTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.ControllerFailureBoundaryTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.CurrentRoleSelectionStoreTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.DemoCheckpointServiceTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.IndependentSkillFlowTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.LearningContentServiceUnitTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.PathwayCompletionJobsTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.Report5Wf05ApiIntegrationTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.Report5Wf05UnitTest",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RequirementPathwayAdmissionServiceTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RequirementPathwayGenerationPersistenceTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RequirementPathwayGenerationServiceTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RequirementPathwayLevelOrderPersistenceTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RequirementPathwayLevelOrderTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RequirementPathwayPersistenceTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RequirementPathwayPlanningServiceTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RequirementPathwayReviewServiceTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RequirementPathwayWorkflowTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RiasecAiClientTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RiasecServiceTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RiasecWorkflowTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RoleBaselineFlowUnitTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RuleAssessmentAttemptPersistenceTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RuleAssessmentAttemptServiceTest",
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RuleAssessmentContextTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RuleAssessmentDomainTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RuleAssessmentOutcomePersistenceTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.RuleAssessmentTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.ScopedAssessmentPolicyPersistenceTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.ScopedAssessmentPolicyServiceTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.SharedRoleBaselinePolicyTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.SharedSkillAssessmentPolicyPersistenceTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.SharedSkillAssessmentServiceTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.SharedSkillAttemptsTest",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.SkillKnowledgeEvidencePersistenceTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.adaptlearngraph.services.SkillLearningServiceUnitTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "other_ci_groups": {
+    "WF01": {
+      "tests": 147,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "WF02": {
+      "tests": 191,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "WF03-WF04": {
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "matrix_and_additions": {
+      "tests": 397,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "frontend": {
+    "unit_component_passed": 47,
+    "browser_ui_passed": 12,
+    "actual_api_system_passed": 12,
+    "actual_api_e2e_passed": 1
+  },
+  "cleanup": {
+    "retired_backend_test_fixture_files": 44,
+    "retired_recorder_files": 3,
+    "obsolete_media_files": 145,
+    "current_screenshots_retained": 19
+  },
+  "verification_notes": [
+    "Backend checks were executed in bounded selections. Earlier external-build path and shared-output failures are retained in outer logs; unchanged architecture rules passed using the standard target/test-classes layout.",
+    "Existing WF01/WF02/WF03-WF04 test cases were preserved. Five shared test files received only explicitly approved removal of WF05 references.",
+    "Current canonical Report5 backend test IDs and the 24-unit/101-scenario register were preserved.",
+    "GitHub CI for the new working tree has not run: commit/push approval remains required."
+  ],
+  "preservation": {
+    "application_source_changed_during_cleanup": false,
+    "unapproved_other_member_files_changed": [],
+    "staged_merge_preserved": true
+  }
+}

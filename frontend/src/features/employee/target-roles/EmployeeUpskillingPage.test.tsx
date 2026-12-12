@@ -7,21 +7,23 @@ import * as api from './currentRoleFlowApi'
 import * as baseline from '../baseline-assessment/baselineApi'
 import type { CurrentRole, RoleFlowView } from './currentRoleFlowApi'
 vi.mock('./currentRoleFlowApi', async () => ({ ...await vi.importActual('./currentRoleFlowApi'), currentRoles: vi.fn(), readRoleFlow: vi.fn(), chooseCurrentRole: vi.fn() }))
-vi.mock('../baseline-assessment/baselineApi', async () => ({ ...await vi.importActual('../baseline-assessment/baselineApi'), executeCommand: vi.fn() }))
+vi.mock('../baseline-assessment/baselineApi', async () => ({ ...await vi.importActual('../baseline-assessment/baselineApi'), executeCommand: vi.fn(), readContextAttempt: vi.fn(async () => null) }))
+vi.mock('../../../shared/api/requirementPathway', async original => ({ ...await original<typeof import('../../../shared/api/requirementPathway')>(), readRulePathway: vi.fn(async () => null) }))
 vi.mock('../../../shared/layouts/WorkspaceLayout', () => ({ WorkspaceLayout: ({ children }: { children: React.ReactNode }) => <main>{children}</main> }))
 vi.mock('./ActiveSkillSummary', () => ({ ActiveSkillSummary: () => <div>Existing skill summary</div> }))
 vi.mock('./UpskillSkillsPanel', () => ({ UpskillSkillsPanel: () => <div>Existing skills flow</div> }))
 vi.mock('../../../shared/i18n/LanguageContext', () => ({ useTranslation: () => ({ language: 'en', t: (key: string) => key }) }))
-const role: CurrentRole = { id: 'role-a', code: 'A', name: 'Role A', scope: 'Original scope', jobPositionId: 'occ-a', jobPositionName: 'JobPosition A', catalogVersion: 'f1', fingerprint: 'f1', levels: [{ id: 'l1', code: 'L1', name: 'Junior', rank: 1, context: 'Context', attainmentRule: 'ALL', skills: [] }] }
+const role: CurrentRole = { id: 'role-a', code: 'A', name: 'Role A', scope: 'Original scope', jobPositionId: 'occ-a', jobPositionName: 'JobPosition A', catalogVersion: 'f1', fingerprint: 'f1', levels: [{ id: 'l1', code: 'L1', name: 'Junior', rank: 1, context: 'Context', attainmentRule: 'ALL', duration: '3 months', skills: [] }] }
 const empty: RoleFlowView = { targetLocked: false, selection: null, progress: { state: 'SELECT_ROLE', requiredCount: 0, coveredCount: 0, attemptId: null, baselineVersion: null } }
 const selected: RoleFlowView = { targetLocked: false, selection: { selectionId: 'sel-1', role, revision: 1, selectedAt: '2026-10-24T00:00:00Z', available: true }, progress: { state: 'BASELINE_REQUIRED', requiredCount: 15, coveredCount: 0, attemptId: null, baselineVersion: 1 } }
 function show(query = '') { render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })}><MemoryRouter initialEntries={['/employee/upskilling' + query]}><EmployeeUpskillingPage /></MemoryRouter></QueryClientProvider>) }
 beforeEach(() => { vi.mocked(api.currentRoles).mockResolvedValue([role]); vi.mocked(api.readRoleFlow).mockResolvedValue(empty) })
 afterEach(cleanup)
-it.each(['', '?tab=invalid', '?tab=roles'])('RB01 Roles default and accessible heading without visible banner: %s', async query => {
+it.each(['', '?tab=invalid', '?tab=roles'])('RB01 Roles default with the current accessible page header: %s', async query => {
   show(query); await screen.findByText('Role A')
   expect(screen.getByRole('tab', { name: 'upskillingUi.roles' }).getAttribute('aria-selected')).toBe('true')
-  expect(screen.getByRole('heading', { level: 1 }).classList.contains('sr-only')).toBe(true)
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('nav.upskilling')
+  expect(screen.getByRole('heading', { level: 1 }).classList.contains('sr-only')).toBe(false)
   expect(api.chooseCurrentRole).not.toHaveBeenCalled()
 })
 it('RB01 keyboard tabs use Arrow/Home/End and explicit Skills retains its existing flow', () => {
@@ -52,6 +54,7 @@ it('RB12/16 pending baseline start survives summary collapse and tab changes; re
   vi.mocked(api.readRoleFlow).mockResolvedValue(selected)
   vi.mocked(baseline.executeCommand).mockRejectedValue(new baseline.BaselineError('NETWORK_ERROR'))
   show(); await screen.findByRole('button', { name: 'roleFlow.start' })
+  await waitFor(() => expect((screen.getByRole('button', { name: 'roleFlow.start' }) as HTMLButtonElement).disabled).toBe(false))
   fireEvent.click(screen.getByRole('button', { name: 'roleFlow.start' }))
   await screen.findByRole('button', { name: 'roleFlow.retry' })
   fireEvent.click(screen.getByRole('button', { name: 'upskillingUi.showDetails' })); fireEvent.click(screen.getByRole('button', { name: 'upskillingUi.showDetails' }))

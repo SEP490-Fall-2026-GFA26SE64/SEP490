@@ -51,14 +51,11 @@ type Plan = {
   baselineGaps?: LearningGoal[]
   failingGenerationRequest?: string
   aiFailure?: Credentials
+  unavailable?: Record<string, string>
 }
 const fixturePath = process.env.WF05_FIXTURE_FILE
-export const fixture: Plan = fixturePath
-  ? JSON.parse(readFileSync(path.resolve(fixturePath), 'utf8')) as Plan
-  : { learners: {
-    baseline: { email: 'employee@technova.com', role: 'Application Developer', level: 'Junior' },
-    deadline: { email: 'employee-se@workspace.dev.invalid', password: 'Workspace-Development-490!', role: 'Application Developer', level: 'Junior' },
-  } }
+if (!fixturePath) throw new Error('WF05_FIXTURE_FILE must identify fresh synthetic users in the isolated test stack.')
+export const fixture: Plan = JSON.parse(readFileSync(path.resolve(fixturePath), 'utf8')) as Plan
 
 export const manager = fixture.manager ?? { email: 'manager@technova.com' }
 export const expert = fixture.expert ?? { email: 'expert@technova.com' }
@@ -218,14 +215,31 @@ export async function official(page: Page) {
 
 async function openPathwayChoice(page: Page, step: Pathway['steps'][number], title: string) {
   await openWorkspacePage(page, pathwayPage)
-  const level = step.requirement.knowledgeLevel
-  const levelLabel = level.charAt(0) + level.substring(1).toLowerCase()
-  const branch = page.locator('.employee-graph-branch').filter({ has: page.locator('.employee-graph-requirement')
-    .filter({ has: page.getByText(step.requirement.skillName, { exact: true }) }).filter({ has: page.getByText(levelLabel, { exact: true }) }) })
-  const node = branch.locator('.employee-graph-requirement')
-  await node.click()
+  const choices = page.locator('[id$="-choices-' + step.id + '"]')
+  const group = page.locator('.employee-graph-skill').filter({ has: choices })
+  const skill = group.locator('.employee-graph-skill-node')
+  await expect(skill).toHaveCount(1)
+  if (await skill.getAttribute('aria-expanded') !== 'true') await skill.click()
+  const branch = group.locator('.employee-graph-branch').filter({ has: choices })
+  const node = branch.locator(':scope > .employee-graph-requirement')
+  if (await node.getAttribute('aria-expanded') !== 'true') await node.click()
   await branch.getByRole('button').filter({ has: page.getByText(title, { exact: true }) }).first().click()
   return page.getByRole('dialog', { name: title, exact: true })
+}
+
+/** Only an explicit learner action starts the assessment of the approved submission. */
+export async function assessCertificate(page: Page, step: Pathway['steps'][number], submissionId: string) {
+  const details = await openPathwayChoice(page, step, step.certificate!.name)
+  const action = details.getByRole('button', { name: /^(Take|Start|Retake|Open|Resume) Skill Assessment$/i }).first()
+  await expect(action).toBeEnabled()
+  const response = page.waitForResponse(r => new URL(r.url()).pathname === base && r.request().method() === 'POST')
+  await action.click()
+  const started = await response
+  expect(started.status(), await started.text()).toBe(200)
+  const paper = await started.json() as Attempt & { target: { stepId: string; certificateSubmissionId: string } }
+  expect(paper.target).toMatchObject({ stepId: step.id, certificateSubmissionId: submissionId })
+  await page.waitForURL(/baseline-assessment\/[0-9a-f-]+/)
+  return paper
 }
 
 export async function learn(page: Page, step: Pathway['steps'][number]) {
@@ -311,12 +325,10 @@ export async function activateSkillSettings(page: Page) {
   const configure = page.getByRole('button', { name: /^(Create configuration|Continue draft)$/i }).first()
   await configure.click()
   const dialog = page.getByRole('dialog')
-  const next = dialog.getByRole('button', { name: /^(Continue|Next)$/ })
-  for (let i = 0; i < 3 && await next.isVisible(); i++) await next.click()
+  await dialog.getByRole('button', { name: 'Review', exact: true }).click()
   const request = page.waitForResponse(r => new URL(r.url()).pathname === skillConfig + '/commands' &&
     r.request().postDataJSON()?.action === 'SAVE_ACTIVATE', { timeout: 120_000 })
   await dialog.getByRole('button', { name: /Save & activate/i }).click()
-  await page.getByRole('dialog', { name: 'Confirm configuration change' }).getByRole('button', { name: 'Confirm', exact: true }).click()
   const saved = await request
   expect(saved.status(), await saved.text()).toBe(200)
   const policy = await read<{ active: { id: string } | null }>(page, skillConfig)
@@ -327,6 +339,7 @@ export async function certificateSubmit(page: Page, current: Pathway, step: Path
   const details = await openPathwayChoice(page, step, step.certificate!.name)
   await details.getByRole('button', { name: 'Submit certificate evidence', exact: true }).click()
   const dialog = page.getByRole('dialog')
+  await dialog.getByRole('tab', { name: 'Link', exact: true }).click()
   await dialog.getByLabel('HTTPS evidence link').fill(link)
   const result = page.waitForResponse(r => new URL(r.url()).pathname.endsWith('/' + current.requestId + '/certificate-submissions')
     && r.request().method() === 'POST')
@@ -353,7 +366,7 @@ export async function certificateDecision(page: Page, id: string, reject = false
   const dialog = page.getByRole('dialog', { name: 'Review certificate evidence' })
   if (reject) {
     await expect(dialog.getByRole('button', { name: 'Reject evidence', exact: true })).toBeDisabled()
-    await dialog.getByLabel('Reason (required for rejection)').fill('Unreadable evidence')
+    await dialog.getByLabel('Notes / Reason (required to reject)').fill('Unreadable evidence')
   }
   await dialog.getByRole('button', { name: reject ? 'Reject evidence' : 'Approve evidence', exact: true }).click()
   const response = page.waitForResponse(r => new URL(r.url()).pathname === detailUrl + '/decision' && r.request().method() === 'POST')

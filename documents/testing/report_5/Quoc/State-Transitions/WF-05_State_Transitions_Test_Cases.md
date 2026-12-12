@@ -25,10 +25,10 @@ These tests check how saved work moves through its main stages.
 
 ```powershell
 cd backend
-.\mvnw.cmd -Dtest=Report5Wf05StateTransitionIntegrationTest test
+.\mvnw.cmd -Pwf05-ci -Dtest=Report5Wf05StateTransitionIntegrationTest test
 ```
 
-[Run notes and evidence](../../evidence/TC-WF05/runs/2026-12-05-revision-2/README.md)
+[Run notes and evidence](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/README.md)
 
 ## 3. Test case details
 
@@ -42,8 +42,8 @@ cd backend
 | Technique | State transition |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05StateTransitionIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05StateTransitionIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -74,8 +74,8 @@ Only valid versions become active. A paper already started keeps its rules.
 | Technique | State transition |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05StateTransitionIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05StateTransitionIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -107,8 +107,8 @@ Each paper has one saved result. A late answer cannot change it.
 | Technique | State transition |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05StateTransitionIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05StateTransitionIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -117,7 +117,8 @@ The Employee has an active target.
 **Procedure**
 
 1. Try changing the target during each open stage.
-2. Complete the required work and change the target.
+2. Approve the certificate and verify that the target is still locked without assessment evidence.
+3. Pass its Skill Assessment, complete the required work and change the target.
 
 **Test data**
 
@@ -139,8 +140,8 @@ The change succeeds after completion. History and earlier proof remain.
 | Technique | State transition |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05StateTransitionIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05StateTransitionIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -172,8 +173,8 @@ The retry uses the same request. Only the assigned Expert can approve the curren
 | Technique | State transition |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05StateTransitionIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05StateTransitionIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -204,8 +205,8 @@ The pathway reaches Completed. The earlier failed result is still in history.
 | Technique | State transition |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05StateTransitionIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05StateTransitionIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -237,8 +238,8 @@ The correction is pending and the original rejection stays in history.
 | Technique | State transition |
 | Auto / Manual | Auto |
 | Test source | [Report5Wf05StateTransitionIntegrationTest.java](../../../../../backend/src/test/java/com/adaptlearngraph/services/Report5Wf05StateTransitionIntegrationTest.java) |
-| Final result | Passed (2026-12-05, Trần An Quốc) |
-| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-05-revision-2/TEST-com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest.xml) |
+| Final result | Passed (2026-12-11, Trần An Quốc) |
+| Results | [Test report](../../evidence/TC-WF05/runs/2026-12-11-architecture-boundaries/TEST-com.adaptlearngraph.services.Report5Wf05StateTransitionIntegrationTest.xml) |
 
 **Pre-conditions**
 
@@ -248,6 +249,8 @@ A certificate is waiting for review.
 
 1. Try review as an unassigned Expert.
 2. Approve as the assigned Expert and repeat the same decision.
+3. Verify that approval creates no knowledge evidence or assessment attempt and keeps the target locked.
+4. Pass the certificate Skill Assessment and process its outcome; reopen the saved requirement.
 
 **Test data**
 
@@ -255,6 +258,6 @@ Assigned and unassigned Experts
 
 **Expected result**
 
-Only one approval and one matching proof are saved.
+Only one approval is saved. Approval enables Skill Assessment without awarding knowledge evidence. A qualifying assessment outcome creates one matching certificate proof and fulfills the requirement. Replaying the decision or outcome does not duplicate evidence; the original decision remains in history.
 
 ---

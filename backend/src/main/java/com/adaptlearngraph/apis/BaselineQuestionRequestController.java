@@ -2,7 +2,7 @@ package com.adaptlearngraph.apis;
 
 import com.adaptlearngraph.services.BaselineQuestionRequestService;
 import com.adaptlearngraph.services.ScopedAssessmentPolicyService;
-import com.adaptlearngraph.entities.domain.QuestionBank.Failure;
+import com.adaptlearngraph.exception.QuestionBankFailure;
 import java.util.*;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.*;
@@ -17,5 +17,5 @@ public final class BaselineQuestionRequestController {
     @GetMapping("/bulk-template") public ResponseEntity<?> template(){return response(requests.template().orElse(null));}
     @PutMapping("/bulk-template") public ResponseEntity<?> template(@RequestBody ScopedAssessmentPolicyService.BulkTemplate body){requests.template(body);return response(Map.of("saved",true));}
     private ResponseEntity<?> response(Object body){return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(body);}
-    @ExceptionHandler(Failure.class) public ResponseEntity<?> failure(Failure f){return ResponseEntity.status(f.status()).cacheControl(CacheControl.noStore()).body(Map.of("code",f.getMessage()));}
+    @ExceptionHandler(QuestionBankFailure.class) public ResponseEntity<?> failure(QuestionBankFailure f){return ResponseEntity.status(f.status()).cacheControl(CacheControl.noStore()).body(Map.of("code",f.getMessage()));}
 }
