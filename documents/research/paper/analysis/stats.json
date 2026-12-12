@@ -1,0 +1,114 @@
+{
+  "generatedFrom": [
+    "evidence-rq1/results/20261125-rerun/report.json",
+    "evidence-rq3/results/20261125-r2-runtime-parity/report.json"
+  ],
+  "bootstrapSeed": 20261212,
+  "bootstrapResamples": 10000,
+  "note": "Units are profiles (50 for RQ1, 100 for RQ3). RQ3 values are per-profile means over 30 replicates. Holm adjustment covers the four primary tests.",
+  "primary": [
+    {
+      "comparison": "RQ1 Hit@5: G0 vs C0",
+      "test": "Exact McNemar (binomial on discordant pairs, two-sided)",
+      "discordantFirstOnly": 7,
+      "discordantSecondOnly": 0,
+      "pValue": 0.015625,
+      "pHolm": 0.015625
+    },
+    {
+      "comparison": "RQ1 exact matches: G0 - C0",
+      "n": 50,
+      "positive": 29,
+      "zero": 21,
+      "negative": 0,
+      "meanDifference": 1.02,
+      "medianDifference": 1.0,
+      "bootstrapCi95": [
+        0.74,
+        1.32
+      ],
+      "test": "Wilcoxon signed-rank (two-sided, zero differences dropped)",
+      "nNonZero": 29,
+      "statistic": 0.0,
+      "pValue": 1.7310214585708468e-06,
+      "rankBiserial": 1.0,
+      "pHolm": 3.4620429171416936e-06
+    },
+    {
+      "comparison": "RQ3 D(40): S0 - A0",
+      "n": 100,
+      "positive": 72,
+      "zero": 27,
+      "negative": 1,
+      "meanDifference": 0.0427,
+      "medianDifference": 0.0293,
+      "bootstrapCi95": [
+        0.034,
+        0.0517
+      ],
+      "test": "Wilcoxon signed-rank (two-sided, zero differences dropped)",
+      "nNonZero": 73,
+      "statistic": 2.0,
+      "pValue": 1.2301247172114172e-13,
+      "rankBiserial": 0.999,
+      "pHolm": 4.920498868845669e-13
+    },
+    {
+      "comparison": "RQ3 D(40): A0 - S1",
+      "n": 100,
+      "positive": 69,
+      "zero": 31,
+      "negative": 0,
+      "meanDifference": 0.0136,
+      "medianDifference": 0.0055,
+      "bootstrapCi95": [
+        0.0097,
+        0.0178
+      ],
+      "test": "Wilcoxon signed-rank (two-sided, zero differences dropped)",
+      "nNonZero": 69,
+      "statistic": 0.0,
+      "pValue": 5.208744524307926e-13,
+      "rankBiserial": 1.0,
+      "pHolm": 1.5626233572923778e-12
+    }
+  ],
+  "secondary": [
+    {
+      "comparison": "RQ1 shortlist recall: G0 - C0",
+      "n": 50,
+      "positive": 29,
+      "zero": 21,
+      "negative": 0,
+      "meanDifference": 0.288,
+      "medianDifference": 0.2917,
+      "bootstrapCi95": [
+        0.2123,
+        0.3687
+      ],
+      "test": "Wilcoxon signed-rank (two-sided, zero differences dropped)",
+      "nNonZero": 29,
+      "statistic": 0.0,
+      "pValue": 2.2691870255637564e-06,
+      "rankBiserial": 1.0
+    },
+    {
+      "comparison": "RQ3 D(40): S0 - A0, profiles with unachieved prerequisites",
+      "n": 75,
+      "positive": 72,
+      "zero": 2,
+      "negative": 1,
+      "meanDifference": 0.0569,
+      "medianDifference": 0.0456,
+      "bootstrapCi95": [
+        0.0474,
+        0.067
+      ],
+      "test": "Wilcoxon signed-rank (two-sided, zero differences dropped)",
+      "nNonZero": 73,
+      "statistic": 2.0,
+      "pValue": 1.2301247172114172e-13,
+      "rankBiserial": 0.999
+    }
+  ]
+}
