@@ -22,7 +22,7 @@ it('renders a PDF inline from the expert file endpoint, supports fullscreen & bl
   const view = mount({ ...base, evidenceKind: 'PDF', mediaType: 'application/pdf' })
   const frame = await waitFor(() => { const node = view.container.querySelector('iframe'); expect(node).toBeTruthy(); return node! })
   expect(frame.getAttribute('title')).toBe('aws-cert.pdf')
-  await waitFor(() => expect(frame.getAttribute('src')).toBe('blob:evidence-1#view=FitH'))
+  await waitFor(() => expect(frame.getAttribute('src')).toBe('blob:evidence-1#toolbar=0&navpanes=0&view=FitH'))
   expect(vi.mocked(workspaceFetch).mock.calls[0][0]).toBe('/api/v1/expert/certificate-submissions/sub-1/file')
   expect(screen.getByText('PDF · 2.5 MB')).toBeTruthy()
   const download = screen.getByText('Download').closest('a')!

@@ -11,7 +11,7 @@ import { useToast } from '../../../shared/hooks/useToast'
 import { AdaptiveBaselineApiError } from './adaptiveBaselineApi'
 import { AssessmentTimingFields } from './AssessmentTimingFields'
 import { fill, minutesLabel } from './baselinePolicyPreview'
-import { BankUsageCell, ChecksStatus, ConfigReview, ConfigSteps, ReviewImpact, SectionInfoHint, type ReviewLevelRow, type ReviewPreviewRow, type ReviewTimingItem } from './ConfigReview'
+import { BankUsageCell, ConfigReview, ConfigSteps, ReviewImpact, SectionInfoHint, type ReviewLevelRow, type ReviewPreviewRow, type ReviewTimingItem } from './ConfigReview'
 import { readSharedSkill, sendSharedSkill, type SharedCommand, type SharedWorkspace } from './sharedSkillAssessmentApi'
 import { SHARED_LEVELS, configurationFromForm, diffShared, formFromConfiguration, levelSummary, ruleIssues, sharedPassRate, timingIssue, type SharedFormRule, type SharedLevel } from './sharedSkillPreview'
 
@@ -124,7 +124,7 @@ export function SharedSkillEditor({ initial, onClose }: { initial: SharedWorkspa
       </div>
       <div className="overflow-x-auto"><table className="w-full min-w-[40rem] table-fixed text-left text-body-sm">
         <thead className="border-b border-border bg-muted/40 text-caption uppercase tracking-wide text-muted-foreground"><tr>
-          <th scope="col" className="w-[20%] px-3 py-1.5 font-semibold">{tr('level')}</th><th scope="col" className="w-[17%] px-3 py-1.5 font-semibold">{tr('count')}</th><th scope="col" className="w-[20%] px-3 py-1.5 font-semibold">{tr('correct')}</th><th scope="col" className="w-[16%] px-3 py-1.5 font-semibold">{tr('mandatory')}</th><th scope="col" className="w-[27%] px-3 py-1.5 font-semibold">{tr('bank')}</th>
+          <th scope="col" className="w-[21%] px-3 py-1.5 font-semibold">{tr('level')}</th><th scope="col" className="w-[17%] px-3 py-1.5 font-semibold">{tr('count')}</th><th scope="col" className="w-[20%] px-3 py-1.5 font-semibold">{tr('correct')}</th><th scope="col" className="w-[16%] px-3 py-1.5 font-semibold">{tr('mandatory')}</th><th scope="col" className="w-[26%] px-3 py-1.5 font-semibold">{tr('bank')}</th>
         </tr></thead>
         <tbody>{SHARED_LEVELS.map(level => {
           const cap = capacity(level), maximum = cap?.maxQuestions ?? 0, rule = form.rules[level], issue = issues[level], rate = sharedPassRate(rule), used = Number(rule.count)
@@ -179,7 +179,7 @@ export function SharedSkillEditor({ initial, onClose }: { initial: SharedWorkspa
       <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5"><div className="flex flex-wrap gap-2">{workspace.active && <Badge variant="success">{tr('active')} · v{workspace.active.version}</Badge>}{workspace.draft && <Badge variant="secondary">{tr('draftSaved')}</Badge>}{dirty && <Badge variant="warning">{tr('unsaved')}</Badge>}</div><ConfigSteps reviewing={reviewing} canReview={canActivate} onStepChange={next => { if (next) setError(''); setMode(next ? 'review' : 'edit') }} /></div>
     </DialogHeader>
     {error && <div className="mb-2.5 flex flex-wrap items-center gap-2"><Text role="alert" tone="destructive" className="w-full">{error}</Text><Button size="sm" variant="outline" disabled={busy} onClick={reloadSaved}>{tr('reload')}</Button>{retry && <Button size="sm" variant="outline" disabled={busy} onClick={() => void send(retry.action, retry)}>{tr('retry')}</Button>}</div>}
-    <DialogBody className="grid gap-3.5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+    <DialogBody className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:items-start">
       {reviewing ? review : editor}
       {reviewing ? <aside aria-label={t('configReview.impactTitle')} className="min-w-0 space-y-2.5 lg:sticky lg:top-0"><ReviewImpact changes={reviewChanges} baseName={baseName} checks={checks} warning={tr('review.warning')} previewTitle={tr('summaryTitle')} previewRows={reviewSummaryRows} /></aside>
         : <aside aria-label={tr('summaryTitle')} className="min-w-0 space-y-2.5 lg:sticky lg:top-0">
@@ -188,15 +188,14 @@ export function SharedSkillEditor({ initial, onClose }: { initial: SharedWorkspa
               <h3 className="flex items-center gap-1.5 text-[length:var(--text-eyebrow)] font-bold uppercase tracking-wide text-primary-hover"><Gauge aria-hidden="true" className="size-3.5 text-primary" />{tr('summaryTitle')}</h3>
               <Text as="span" variant="caption" className="text-primary-hover/80">{tr('summaryHint')}</Text>
             </div>
-            <ul className="divide-y divide-border p-3" aria-live="polite">{SHARED_LEVELS.map(level => {
-              const summary = levelSummary(form.rules[level], form.seconds), rate = sharedPassRate(form.rules[level]); return <li key={level} className="py-1.5 first:pt-0 last:pb-0" data-testid={`skill-summary-${level}`}>
+            <ul className="divide-y divide-border p-3.5" aria-live="polite">{SHARED_LEVELS.map(level => {
+              const summary = levelSummary(form.rules[level], form.seconds), rate = sharedPassRate(form.rules[level]); return <li key={level} className="py-2 first:pt-0 last:pb-0" data-testid={`skill-summary-${level}`}>
                 <div className="flex items-baseline justify-between gap-2"><Text as="span" variant="body-sm" tone="foreground" className="font-semibold">{levelName(level)}</Text>
                   <Text as="span" variant="body-sm" tone="foreground" className="font-semibold tabular-nums">{summary.questions === null ? '—' : tr('summaryQuestions', { q: summary.questions })}{summary.seconds !== null && ` · ${tr('summaryMinutes', { m: minutesLabel(summary.seconds) })}`}</Text></div>
                 <Text as="span" variant="caption" className="block">{level === 'PREREQUISITE' ? tr('perGroup') : tr('perSkill')}{rate !== null && ` · ${tr('passRate', { n: rate })}`}</Text>
               </li>
             })}</ul>
           </section>
-          <ChecksStatus title={tr('checksTitle')} checks={checks} />
         </aside>}
     </DialogBody>
     <DialogFooter className="mt-3 flex-wrap pt-3">
