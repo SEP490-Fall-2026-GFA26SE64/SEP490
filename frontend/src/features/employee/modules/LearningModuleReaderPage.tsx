@@ -438,7 +438,7 @@ function LearningModuleReader({ moduleId }: { moduleId: string }) {
                               })
                             })
                           }
-                          className={`gap-1.5 text-body-sm font-semibold ${progress?.completedAt ? 'border-success/30 bg-success/15 text-success' : ''}`}
+                          className={`gap-1.5 text-sm font-semibold ${progress?.completedAt ? 'border-success/30 bg-success/15 text-success' : 'text-primary-foreground'}`}
                         >
                           <Check size={14} aria-hidden="true" />
                           {progress?.completedAt

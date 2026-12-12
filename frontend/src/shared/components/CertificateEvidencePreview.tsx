@@ -217,7 +217,7 @@ function EvidenceViewerFrame({
       {isPending && <LoadingCard label={loadingLabel} />}
       {error}
       {url && (isPdf
-        ? <iframe src={`${url}#view=FitH`} title={label} className="size-full border-0 bg-card" />
+        ? <iframe src={`${url}#toolbar=0&navpanes=0&view=FitH`} title={label} className="size-full border-0 bg-card" />
         : <div className="flex min-h-full min-w-full items-center justify-center p-3">
           <img
             src={url}

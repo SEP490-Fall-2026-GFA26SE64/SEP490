@@ -250,9 +250,9 @@ function OwnedQuestionBankWorkspace() {
         </div>
         {manager && pendingQuestions.length > 0 && (
           <div className="shrink-0 pb-0.5">
-            <Button size="sm" variant="outline" className="h-8 gap-1.5 border-warning/50 bg-warning/10 text-warning hover:bg-warning/20 font-medium" disabled={busy} onClick={() => { setBatchReviewIds(pendingQuestions.map(q => q.id)); setBatchViewedIds(new Set()); setBatchSearch(''); setBatchReviewOpen(true) }}>
+            <Button size="sm" variant="outline" className="h-8 gap-1.5 border-primary/30 bg-secondary/40 font-medium text-primary hover:bg-secondary" disabled={busy} onClick={() => { setBatchReviewIds(pendingQuestions.map(q => q.id)); setBatchViewedIds(new Set()); setBatchSearch(''); setBatchReviewOpen(true) }}>
               <CheckCheck className="size-4" aria-hidden="true" />
-              {copy('Batch review', 'Duyệt hàng loạt')} ({pendingQuestions.length})
+              {copy('Batch approve', 'Duyệt hàng loạt')} ({pendingQuestions.length})
             </Button>
           </div>
         )}
