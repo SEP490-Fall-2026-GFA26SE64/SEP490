@@ -24,16 +24,12 @@ Cập nhật 25/11/2026. Cả 3 câu hỏi nghiên cứu (**RQ1**, **RQ2**, **RQ
    - `G0` đạt **Hit Rate@5 = 96% (48/50)**, trung bình trùng **2.30/5** module; `C0` đạt **82% (41/50)**, trung bình **1.28/5**. Chênh lệch so cặp: +14 điểm % [CI 95% +6, +24], +1.02 module [+0.72, +1.32]. G0 nhiều hơn ở 29 hồ sơ, bằng ở 21, ít hơn ở 0.
    - Chưa có nhãn 0/1/2 đầy đủ, nên chưa tính Recall/nDCG trên toàn catalog. Giao diện: `/platform-admin/rq1-benchmark`.
 
-2. **RQ2 (Directed Prerequisite Query Latency — 1,000 / 5,000 / 10,000 Nodes) — pilot**:
-   - Ba graph Neo4j Community `5.26.33` riêng biệt, 1.8 cạnh/node, 50 warm-up + 100 truy vấn đo 3–5 hops. Ngày 24/11 chạy 1 lần mỗi quy mô ([files](results/rq2/20261124-standalone/)); ngày 25/11 chạy 3 vòng đổi thứ tự ([summary](results/rq2/20261125-rerun/summary.json), [evidence](evidence/rq2/20261125-rerun/README.md)).
-   - P50 theo vòng 25/11, dạng trung vị [min–max]:
-     - 1k: **12.77** [11.10–16.25] ms
-     - 5k: **17.79** [15.79–20.27] ms
-     - 10k: **16.34** [15.39–16.54] ms
-
-     P50 ngày 24/11: 9.24 / 6.01 / 12.13 ms.
-   - Độ trễ không tăng theo kích thước. Dao động giữa các lần chạy lớn ngang chênh lệch giữa các quy mô.
-   - Còn thiếu so với protocol: nhiều seed graph, 1.000 truy vấn mỗi khối, xuất đủ thời gian đo thô (hiện chỉ giữ 30 mẫu). Giao diện: `/platform-admin/graph-benchmark`.
+2. **RQ2 (Multi-Layer Pathfinding Latency: Neo4j vs. PostgreSQL — 1k / 10k) — updated 09/12/2026**:
+   - Đánh giá song song trên cùng bộ dữ liệu ontology năng lực 8 tầng, 9 loại quan hệ giữa **Neo4j `5.26.34`** (`allShortestPaths`) và **PostgreSQL `17.6`** có đánh chỉ mục (`WITH RECURSIVE` trên `rq2_benchmark_edge` + 8 bảng tầng), với 50 warm-up + **1.000 truy vấn đo** cân bằng (334 × 3-hop, 333 × 4-hop, 333 × 5-hop) cho mỗi quy mô và mỗi engine.
+   - Kết quả mới nhất ([dữ liệu đầu vào](data/rq2/), [kết quả chạy 1k & 10k](results/rq2/20261209-neo4j-vs-postgresql/)):
+     - **`1k` (1.000 nodes / 6.100 quan hệ)**: Neo4j Mean **4.74 ms** (P50 **4.65 ms**, P95 **6.42 ms**) vs. PostgreSQL Mean **20.18 ms** (P50 **19.57 ms**, P95 **25.61 ms**) → Neo4j nhanh hơn **4.26x**.
+     - **`10k` (10.000 nodes / 511.000 quan hệ)**: Neo4j Mean **6.10 ms** (P50 **6.14 ms**, P95 **9.32 ms**) vs. PostgreSQL Mean **42.13 ms** (P50 **38.15 ms**, P95 **71.67 ms**) → Neo4j nhanh hơn **6.91x**.
+   - Các lần chạy pilot trước đó (24–25/11) trên graph `MicroSkill`-only 1k/5k/10k (100 truy vấn) lưu tại [results/rq2/20261124-standalone/](results/rq2/20261124-standalone/) và [summary.json](results/rq2/20261125-rerun/summary.json). Giao diện: `/platform-admin/graph-benchmark`.
 
 3. **RQ3 (Adaptive Pathway Efficiency — 100 Profiles × 30 Seeded Replicates, Budget 40) — pilot, chưa final**:
    - Lần chạy r2 có runtime parity: `A0` gọi đúng transition runtime `RequirementPathwayRecalculationService.supplement`. Cả ba chính sách refresh qua `RequirementPathwayGenerationService.step` + `RequirementPathwayPlanningService.refreshedStep` và chấm điểm bằng `RuleAssessment.score` + `RuleAssessmentDecision.decide`. Lần chạy r1 trước đó tự cài lại logic bổ sung nên bị thay thế.
