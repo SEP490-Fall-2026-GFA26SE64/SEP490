@@ -1,5 +1,7 @@
 # RQ2 local setup
 
+> **Note:** The standalone scripts below (`compose.rq2-dev.yml`, `seed-rq2.sh`, `run-rq2-standalone.sh`) were used for the **24–26 November 2026** Neo4j-only `MicroSkill` pilot runs (`results/rq2/20261124-standalone/`, `20261125-rerun/`, `20261126-rerun/`). For the **9 December 2026** 8-layer **Neo4j 5.26.34 vs. PostgreSQL 17.6** benchmark (`results/rq2/20261209-neo4j-vs-postgresql/`), seeding and dual-engine execution are handled by `Rq2BenchmarkSeedBootstrap` and `PlatformGraphBenchmarkService` against `compose.dev.yml`.
+
 Set a local `RQ2_NEO4J_PASSWORD` in the environment or private Compose env file. From the repository root:
 
 ```sh

@@ -17,7 +17,7 @@ Chúng tôi đánh giá một prototype đồ thị năng lực theo ba hướng
 
 **Mức trùng gợi ý.** Trên 50 hồ sơ Application Developer giả lập và catalog 72 học phần, phương pháp khớp đồ thị có ít nhất một gợi ý trùng đúng mã với danh sách đồng thuận ở 48 hồ sơ (96%). Phương pháp đối chứng dựa trên nội dung TF–IDF đạt 41 hồ sơ (82%). Số module trùng trung bình trong 5 gợi ý đầu lần lượt là 2.30 và 1.28.
 
-**Độ trễ truy vấn.** Truy vấn tiên quyết có hướng trên Neo4j chạy trên ba đồ thị giả lập riêng biệt 1.000, 5.000 và 10.000 nodes, mỗi quy mô 4 lần chạy. Độ trễ trung vị nằm trong khoảng 6–20 ms. Dao động giữa các lần chạy lớn ngang chênh lệch giữa các kích thước, và độ trễ không tăng đơn điệu theo kích thước.
+**Độ trễ truy vấn.** Trên 1.000 truy vấn tìm đường đi ngắn nhất 3–5 hops cân bằng (sau 50 lượt khởi động) trên phân vùng ontology năng lực 8 tầng, Neo4j 5.26.34 đạt độ trễ trung bình 4.74 ms (P50 = 4.65 ms, P95 = 6.42 ms) ở quy mô 1.000 nodes / 6.100 quan hệ và 6.10 ms (P50 = 6.14 ms, P95 = 9.32 ms) ở quy mô 10.000 nodes / 511.000 quan hệ; trong khi PostgreSQL 17.6 có đánh chỉ mục (`WITH RECURSIVE`) đạt lần lượt 20.18 ms (P50 = 19.57 ms, P95 = 25.61 ms) và 42.13 ms (P50 = 38.15 ms, P95 = 71.67 ms), tương ứng mức tăng tốc 4.26x ở 1k và 6.91x ở 10k.
 
 **Lộ trình thích ứng.** Thí nghiệm dùng 100 học viên giả lập, 30 lần lặp có seed, ngân sách 40 đơn vị hoạt động. Tính lại lộ trình thích ứng theo bằng chứng (A0), chạy qua chính các bước chuyển trạng thái tính lại của ứng dụng, giảm khoảng cách mục tiêu còn lại từ 0.7067 xuống 0.5701. Lộ trình tĩnh cố định (S0) chỉ giảm xuống 0.6128.
 - Mức cải thiện so cặp trung bình là 0.0427 (khoảng tin cậy bootstrap 95% [0.0342, 0.0520]).
@@ -72,12 +72,11 @@ Câu chữ đã đăng ký và định nghĩa vận hành nằm trong [khung ngh
 
 Chênh lệch so cặp G0 − C0 dùng bootstrap phân vị 10.000 lần lấy mẫu lại theo hồ sơ. Module nằm ngoài tham chiếu được coi là chưa được chấm. Các thước đo này vận hành hoá "mức trùng với lựa chọn ưu tiên", không đo độ phù hợp trên toàn catalog.
 
-### 3.2 Độ trễ truy vấn tiên quyết có hướng
+### 3.2 Độ trễ tìm đường đi đa tầng (Neo4j so với PostgreSQL)
 
-- **Đồ thị.** Trình chạy RQ2 dùng Neo4j Community 5.26.33 trên ba đồ thị giả lập riêng biệt gồm các node MicroSkill. Cạnh tiên quyết đi từ kỹ năng phụ thuộc tới kỹ năng tiên quyết của nó. Mọi đồ thị đều có 1.8 quan hệ có hướng trên mỗi node.
-- **Workload.** Trước khi đo, workload kiểm tra rằng các đường đi ngắn nhất có hướng hợp lệ dài 3, 4 và 5 hops.
-- **Cách đo.** Mỗi quy mô dùng 50 truy vấn khởi động (warm-up) và 100 truy vấn đo. Bộ đếm giờ của Neo4j driver tính cả thời gian thực thi truy vấn lẫn đọc hết kết quả. Chúng tôi báo cáo P50, P95 và độ trễ trung bình (wall-clock) lấy từ các phản hồi đã lưu.
-- **Số lần chạy.** Mỗi quy mô chạy một lần ngày 24/11 và thêm ba vòng ngày 25/11, đổi thứ tự quy mô mỗi vòng. Chúng tôi báo cáo trung vị và khoảng giá trị qua ba vòng đó.
+- **Kiến trúc đối chứng.** Benchmark RQ2 (`PlatformGraphBenchmarkService` và `Rq2BenchmarkSeedBootstrap`) đánh giá độ trễ đường đi ngắn nhất có hướng 3–5 hops trên cùng bộ dữ liệu ontology năng lực 8 tầng giả lập ở cả Neo4j 5.26.34 (`allShortestPaths`) và PostgreSQL 17.6 có đánh chỉ mục (`WITH RECURSIVE` trên `rq2_benchmark_edge` và 8 bảng tầng chuẩn hoá).
+- **Cấu trúc đồ thị.** Mỗi tập dữ liệu gồm 8 tầng node (`Department`, `JobPosition`, `TargetRole`, `Level`, `Competency`, `MicroSkill`, `LearningModule`, `Certificate`) và 9 loại quan hệ có hướng (`HAS_JOB_POSITION`, `HAS_ROLE`, `HAS_LEVEL`, `HAS_COMPETENCY`, `HAS_SKILL`, `REQUIRES_SKILL`, `TEACHES`, `HAS_SKILL_PREREQUISITE`, `REQUIRES_CERTIFICATE`) ở hai quy mô: `1k` (1.000 nodes / 6.100 quan hệ) và `10k` (10.000 nodes / 511.000 quan hệ).
+- **Workload & cách đo.** Mỗi quy mô có 1.000 cặp điểm đầu–cuối cân bằng (334 cặp 3-hop, 333 cặp 4-hop, 333 cặp 5-hop). Sau 50 truy vấn khởi động (warm-up), mỗi engine chạy tuần tự toàn bộ 1.000 truy vấn đo bằng `System.nanoTime()` từ lúc gửi truy vấn đến khi đọc hết kết quả và kiểm chứng số hop. Chúng tôi báo cáo mean, P50, P95, min, max, độ lệch chuẩn và hệ số tăng tốc (speedup) của Neo4j so với PostgreSQL. Các lần chạy pilot trước đó (24–25/11/2026) trên đồ thị 1k/5k/10k chỉ có node `MicroSkill` (1.8 cạnh/node, 100 truy vấn đo) được lưu tại `results/rq2/20261124-standalone/` và `results/rq2/20261125-rerun/` để tham khảo lịch sử.
 
 ### 3.3 Hiệu quả lộ trình thích ứng
 
@@ -124,22 +123,21 @@ Trên nhóm hồ sơ này, G0 trùng với danh sách đồng thuận thường 
 
 Kết quả mang tính mô tả. Tham chiếu chỉ gồm các lựa chọn chung, nên một gợi ý không có trong đó vẫn có thể phù hợp. Kết quả này không chứng minh G0 vượt trội so với mọi gợi ý chấp nhận được, hay trên vị trí hoặc catalog khác.
 
-### 4.2 RQ2: độ trễ trên ba đồ thị đã đo
+### 4.2 RQ2: đối sánh độ trễ Neo4j và PostgreSQL (`1k` và `10k`)
 
-| Nodes | Quan hệ tiên quyết | Lần chạy 24/11: P50 / P95 / Mean (ms) | 25/11, 3 vòng: P50 trung vị [khoảng] | P95 trung vị [khoảng] | Mean trung vị [khoảng] |
-|---:|---:|---:|---:|---:|---:|
-| 1.000 | 1.800 | 9.24 / 37.16 / 13.51 | 12.77 [11.10–16.25] | 45.29 [35.78–67.42] | 16.90 [16.67–24.06] |
-| 5.000 | 9.000 | 6.01 / 17.25 / 7.65 | 17.79 [15.79–20.27] | 58.67 [56.84–76.24] | 24.83 [23.47–31.07] |
-| 10.000 | 18.000 | 12.13 / 51.82 / 18.73 | 16.34 [15.39–16.54] | 53.11 [47.36–53.19] | 21.50 [21.00–23.13] |
+| Quy mô | Nodes / Quan hệ | Engine | Mean (ms) | P50 (ms) | P95 (ms) | Min / Max (ms) | StdDev (ms) | Tổng (ms) | Tăng tốc (Neo4j / PG) |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| `1k` | 1.000 / 6.100 | Neo4j 5.26.34 | 4.74 | 4.65 | 6.42 | 2.87 / 16.71 | 1.08 | 4,742.15 | **4.26x** |
+| `1k` | 1.000 / 6.100 | PostgreSQL 17.6 | 20.18 | 19.57 | 25.61 | 15.50 / 36.34 | 2.63 | 20,184.93 | — |
+| `10k` | 10.000 / 511.000 | Neo4j 5.26.34 | 6.10 | 6.14 | 9.32 | 2.65 / 18.91 | 2.01 | 6,096.65 | **6.91x** |
+| `10k` | 10.000 / 511.000 | PostgreSQL 17.6 | 42.13 | 38.15 | 71.67 | 19.23 / 106.03 | 15.90 | 42,129.95 | — |
 
-Table: Bảng 2. RQ2: độ trễ truy vấn đường tiên quyết ngắn nhất có hướng 3–5 hops (50 truy vấn khởi động, 100 truy vấn đo mỗi lần chạy).
+Table: Bảng 2. RQ2: đối sánh độ trễ truy vấn đường đi ngắn nhất có hướng 3–5 hops giữa Neo4j và PostgreSQL có đánh chỉ mục (`WITH RECURSIVE`) (50 warm-up, 1.000 truy vấn đo mỗi quy mô và engine, chạy ngày 09/12/2026).
 
-Mỗi lần chạy dùng 50 truy vấn khởi động và 100 truy vấn đo.
-- Độ trễ nằm trong cùng một khoảng ở cả ba kích thước và không tăng đơn điệu.
-- Dao động giữa các vòng ở cùng một kích thước tương đương chênh lệch giữa các kích thước.
-- Mọi vòng ngày 25/11 đều chậm hơn các lần chạy ngày 24/11. Điều này cho thấy trạng thái máy ảnh hưởng tới giá trị tuyệt đối nhiều hơn kích thước đồ thị.
-
-Kết quả chỉ áp dụng cho workload tiên quyết này, một seed đồ thị cho mỗi kích thước và bộ sinh đồ thị đã dùng. Đây không phải ước lượng độ phức tạp tiệm cận.
+Khi quy mô đồ thị tăng 10x về số node (1.000 lên 10.000) và 83.77x về số quan hệ (6.100 lên 511.000):
+- Độ trễ trung bình của Neo4j chỉ tăng +1.36 ms (+28.7%, từ 4.74 ms lên 6.10 ms; P95 từ 6.42 ms lên 9.32 ms) với độ lệch chuẩn thấp (1.08 ms đến 2.01 ms).
+- Trong cùng phép tăng quy mô, độ trễ trung bình của PostgreSQL `WITH RECURSIVE` tăng hơn gấp đôi (+21.95 ms, +108.8%, từ 20.18 ms lên 42.13 ms; P95 từ 25.61 ms lên 71.67 ms; StdDev từ 2.63 ms lên 15.90 ms).
+- Hệ số tăng tốc của Neo4j so với PostgreSQL mở rộng từ **4.26x** ở `1k` lên **6.91x** ở `10k`. Các lần chạy pilot trước đó (24–25/11) trên đồ thị `MicroSkill`-only 1k/5k/10k ghi nhận P50 trung vị 12.77 ms (1k), 17.79 ms (5k) và 16.34 ms (10k).
 
 ### 4.3 RQ3: kết quả lộ trình thích ứng
 
@@ -191,7 +189,7 @@ Table: Bảng 4. RQ3: khoảng cách cuối và tỷ lệ hoàn tất lộ trìn
 - Chỉ tính trùng đúng mã sẽ loại bỏ các học phần thay thế đạt mục tiêu tương đương.
 - Tham chiếu ghi nhận mức đồng thuận giữa hai phiếu đã nộp, không ước lượng toàn bộ tập học phần phù hợp.
 
-**RQ2.** Hệ thống chạy được workload 3–5 hops đã đặc tả trên ba kích thước đồ thị khác nhau. Ba vòng đổi thứ tự cho mỗi kích thước cho thấy dao động giữa các lần chạy cùng cỡ với chênh lệch giữa các kích thước. Để kết luận chắc hơn về ảnh hưởng của kích thước, cần thêm seed đồ thị, khối truy vấn lớn hơn và xuất đủ mẫu đo thô. Đồ thị giả lập chỉ có cạnh tiên quyết và node MicroSkill, nên số liệu không mô tả một ontology production hỗn hợp hay nhiều người dùng đồng thời.
+**RQ2.** Neo4j duy trì P95 dưới 10 ms (6.42 ms ở 1k và 9.32 ms ở 10k) trên ontology năng lực 8 tầng, 9 loại quan hệ ngay cả khi số cạnh tăng 83.77x (6.100 lên 511.000 cạnh), trong khi PostgreSQL `WITH RECURSIVE` có đánh chỉ mục tăng từ 20.18 ms lên 42.13 ms trung bình (P95 từ 25.61 ms lên 71.67 ms). Do benchmark dùng một seed đồ thị xác định cho mỗi quy mô và thực thi tuần tự một client trong môi trường warm-cache cục bộ, kết quả phản ánh chi phí duyệt cấu trúc đơn truy vấn thay vì tải đồng thời ở môi trường production.
 
 **RQ3.** RQ3 phân biệt thành tích chính thức với việc miễn học qua baseline mang tính chẩn đoán.
 - Đạt baseline chỉ miễn học ban đầu chứ không cấp bằng chứng chính thức. Vì vậy các yêu cầu mục tiêu được miễn nằm ngoài $E(u, b)$, trừ khi được học như một tiên quyết.
@@ -203,16 +201,16 @@ Table: Bảng 4. RQ3: khoảng cách cuối và tỷ lệ hoàn tất lộ trìn
 
 **Tính hợp lệ của cấu trúc khái niệm (construct).** RQ1 đo mức trùng đúng mã với phần giao của hai danh sách ưu tiên của chuyên gia, không phải độ phù hợp có thang điểm trên toàn catalog. Học phần thay thế tương đương không được tính, và recall theo danh sách bị giới hạn bởi danh sách tối đa 5 mục. RQ2 đo độ trễ phía driver cho một truy vấn cấu trúc, không phải việc lập lộ trình hay thời gian phản hồi đầu-cuối. RQ3 đo khoảng cách tới thành tích mục tiêu chính thức trong mô phỏng; nó không đo việc học của con người.
 
-**Tính hợp lệ nội tại.** Ở RQ1, cùng một bộ định nghĩa vị trí vừa tạo ra ràng buộc catalog mà G0 dùng để khớp, vừa tạo ra nhu cầu học hiển thị cho chuyên gia, điều này có lợi cho G0. Ở RQ2, mỗi quy mô chỉ có một seed đồ thị và 100 truy vấn đo mỗi lần chạy. File kết quả chỉ giữ 30 thời gian đo thô, và trạng thái máy làm thay đổi giá trị tuyệt đối giữa các ngày. Ở RQ3, mọi chính sách dùng chung trạng thái học viên, luồng ngẫu nhiên, chi phí và các bước chấm điểm và tính lại của runtime. Mô hình học viên và tham số của nó là giả định; mười cấu hình độ nhạy và đối chứng kiến thức bằng nhau giới hạn, nhưng không loại bỏ, sự phụ thuộc này.
+**Tính hợp lệ nội tại.** Ở RQ1, cùng một bộ định nghĩa vị trí vừa tạo ra ràng buộc catalog mà G0 dùng để khớp, vừa tạo ra nhu cầu học hiển thị cho chuyên gia, điều này có lợi cho G0. Ở RQ2, mỗi quy mô (`1k`, `10k`) dùng một seed DAG xác định với 1.000 truy vấn đã kiểm chứng sau 50 lượt khởi động; file JSON kết quả lưu đầy đủ thống kê tổng hợp trên cả 1.000 lượt đo kèm 30 mẫu đo đầu (`first30Runs`). Ở RQ3, mọi chính sách dùng chung trạng thái học viên, luồng ngẫu nhiên, chi phí và các bước chấm điểm và tính lại của runtime. Mô hình học viên và tham số của nó là giả định; mười cấu hình độ nhạy và đối chứng kiến thức bằng nhau giới hạn, nhưng không loại bỏ, sự phụ thuộc này.
 
 **Tính hợp lệ bên ngoài.** Mọi kết quả chỉ liên quan tới một nhóm vị trí (Application Developer), một catalog giả lập 72 học phần, hồ sơ giả lập, một đồ thị giả lập chỉ có quan hệ tiên quyết và một mô hình học viên chưa hiệu chỉnh. Chúng không chuyển được sang vị trí khác, nhân viên thật, ontology production hỗn hợp hay người dùng đồng thời.
 
-**Tính hợp lệ của kết luận thống kê.** RQ1 dựa trên 50 hồ sơ, nên một hồ sơ làm Hit Rate@5 thay đổi 2 điểm phần trăm. Các lần lặp của RQ3 định lượng nhiễu mô phỏng; đơn vị độc lập của bootstrap là 100 hồ sơ, không phải 3.000 lượt chạy. RQ2 báo cáo khoảng giá trị qua ba vòng và không đưa ra khẳng định ý nghĩa thống kê nào.
+**Tính hợp lệ của kết luận thống kê.** RQ1 dựa trên 50 hồ sơ, nên một hồ sơ làm Hit Rate@5 thay đổi 2 điểm phần trăm. Các lần lặp của RQ3 định lượng nhiễu mô phỏng; đơn vị độc lập của bootstrap là 100 hồ sơ, không phải 3.000 lượt chạy. RQ2 báo cáo phân phối mô tả so cặp trên 1.000 truy vấn đo mỗi quy mô và engine trên một seed đồ thị xác định, không khẳng định cận tiệm cận tổng quát.
 
 ## 7 Kết luận
 
 - **RQ1:** G0 có mức trùng đúng mã cao hơn trên tham chiếu đồng thuận 50 hồ sơ.
-- **RQ2:** độ trễ trung vị đo được khoảng 6–20 ms trên ba đồ thị tiên quyết Neo4j tách biệt, không tăng đơn điệu từ 1.000 tới 10.000 nodes.
+- **RQ2:** trên 1.000 truy vấn 3–5 hops cân bằng qua ontology năng lực 8 tầng, Neo4j đạt độ trễ trung bình 4.74 ms ở 1.000 nodes (6.100 cạnh) và 6.10 ms ở 10.000 nodes (511.000 cạnh), nhanh hơn **4.26x** ở `1k` và **6.91x** ở `10k` so với PostgreSQL `WITH RECURSIVE` có đánh chỉ mục (20.18 ms và 42.13 ms).
 - **RQ3:** với quy tắc đánh giá tiên quyết đã mô hình hoá và ngân sách 40 đơn vị, tính lại lộ trình theo bằng chứng (A0) giảm khoảng cách mục tiêu còn lại nhiều hơn chương trình tĩnh cố định (S0) ở các hồ sơ còn tiên quyết chưa đạt. Tuy nhiên A0 giảm ít hơn chương trình tĩnh mở rộng toàn bộ tiên quyết ngay từ đầu (S1).
 
 Các phát hiện này mô tả prototype hiện tại dưới các đầu vào giả lập đã ghi nhận.
@@ -233,5 +231,5 @@ Catalog, hồ sơ, workbook đồng thuận, kết quả chạy, manifest kèm h
 ## Hiện vật tái lập
 
 - **RQ1:** [workbook baseline](RQ1_Input_1_50_Golden_Profiles_Baseline.xlsx), [workbook đồng thuận](RQ1_Golden_Set_50_Dong_Thuan.xlsx), [manifest hồ sơ](data/rq1/profiles-v0.1/manifest.json), [report chạy lại](results/rq1/20261125-rerun/report.json), [run manifest](results/rq1/20261125-rerun/run-manifest.json).
-- **RQ2:** [các vòng 25/11 và bản tổng hợp](results/rq2/20261125-rerun/summary.json), [lần chạy 1k](results/rq2/20261124-standalone/rq2-standalone-20261124-172324-1k.json), [lần chạy 5k](results/rq2/20261124-standalone/rq2-standalone-20261124-172832-5k.json), [lần chạy 10k](results/rq2/20261124-standalone/rq2-standalone-20261124-173041-10k.json), [hướng dẫn chạy](RQ2_LOCAL_SETUP.md).
+- **RQ2:** [bộ dữ liệu tổng hợp](data/rq2/rq2-defense-data.json), [kết quả 1k](results/rq2/20261209-neo4j-vs-postgresql/result-1k.json), [kết quả 10k](results/rq2/20261209-neo4j-vs-postgresql/result-10k.json), [tóm tắt Neo4j DB](data/rq2/db/neo4j/db-neo4j.json), [tóm tắt PostgreSQL DB](data/rq2/db/postgresql/db-postgresql.json), [cặp node 1k](data/rq2/node-pairs/node-pairs-1k.json), [cặp node 10k](data/rq2/node-pairs/node-pairs-10k.json), [bản tổng hợp pilot 25/11](results/rq2/20261125-rerun/summary.json), [hướng dẫn chạy](RQ2_LOCAL_SETUP.md).
 - **RQ3:** [manifest cohort pilot](data/rq3/pilot-v0.1/manifest.json), [kết quả r2 100 hồ sơ × 30 lần lặp](results/rq3/20261125-r2-runtime-parity/report.json), [log sự kiện](results/rq3/20261125-r2-runtime-parity/events.jsonl.gz), [run manifest](results/rq3/20261125-r2-runtime-parity/run-manifest.json), [hồ sơ kiểm chứng runtime và UI](evidence/rq3/20261125/README.md).

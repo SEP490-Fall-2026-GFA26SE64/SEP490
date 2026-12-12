@@ -202,7 +202,7 @@ Trong 300 dòng fixture được kiểm tra, với điều kiện cũ (trộn nh
 
 Mẫu này là bằng chứng chẩn đoán, không phải xác thực toàn bộ fixture hay workload có hướng mới. Một kết quả "không có đường" không phân biệt được điểm đầu/cuối bị thiếu với một cặp không tới được.
 
-Từ sau audit, một trình chạy độc lập đã đo trên các đồ thị tách biệt thật 1.000, 5.000 và 10.000 nodes, với fixture 3/4/5 hops được Cypher xác thực. Phần còn phải sửa: xuất đủ mẫu đo thô (hiện giữ 30 thời gian), báo cáo theo độ sâu và nhiều seed đồ thị. Audit gọi trực tiếp các phương thức của service; nó không kiểm tra phân quyền HTTP hay hành vi UI. Protocol và bằng chứng được giữ trong RQ2_GRAPH_LATENCY_EXPERIMENT_2.md và evidence/rq2/20261122-current-service-audit/.
+Từ sau audit, một trình chạy độc lập ban đầu đã đo trên các đồ thị `MicroSkill` tách biệt 1.000, 5.000 và 10.000 nodes (24–25/11/2026). Sau đó, `PlatformGraphBenchmarkService` và `Rq2BenchmarkSeedBootstrap` đã được nâng cấp để chạy 1.000 truy vấn đa tầng 3–5 hops cân bằng (50 khởi động, phân bổ 334/333/333) trên cùng bộ dữ liệu 8 tầng, 9 loại quan hệ ở hai quy mô `1k` (1.000 nodes / 6.100 cạnh) và `10k` (10.000 nodes / 511.000 cạnh), đối chứng song song Neo4j 5.26.34 (trung bình `4.74 ms` ở 1k, `6.10 ms` ở 10k) với PostgreSQL 17.6 `WITH RECURSIVE` có đánh chỉ mục (trung bình `20.18 ms` ở 1k, `42.13 ms` ở 10k; tăng tốc `4.26x` và `6.91x`). Protocol, kết quả và dữ liệu JSON được lưu trong `RQ2_GRAPH_LATENCY_EXPERIMENT_2.md`, `data/rq2/`, `results/rq2/20261209-neo4j-vs-postgresql/` và `evidence/rq2/20261122-current-service-audit/`.
 
 <!-- pagebreak -->
 

@@ -41,4 +41,4 @@ The single 24 November runs gave P50 values of 9.24, 6.01 and 12.13 ms ([files](
 - One graph seed per scale. The service reuses one fixture set.
 - 100 measured queries per run, not the protocol's 1,000.
 - Each export keeps only the 30 most recent timings. P50, P95 and mean come from the service's own aggregation, not from stored raw samples.
-- There is no SQL comparison, so the results do not compare Neo4j with SQL.
+- **Historical pilot note:** These 24–26 November 2026 standalone/rerun runs did not include a SQL comparison. They were subsequently complemented and superseded by the **9 December 2026** 8-layer, 9-relationship **Neo4j 5.26.34 vs. PostgreSQL 17.6 (`WITH RECURSIVE`)** 1,000-query benchmark in [results/rq2/20261209-neo4j-vs-postgresql/](../../../results/rq2/20261209-neo4j-vs-postgresql/) (datasets in [data/rq2/](../../../data/rq2/)).

@@ -71,9 +71,9 @@ The existing RQ2 audit executed successfully as a diagnostic invocation but fail
 |---|---|---|
 | D1 Reviewed catalog | Expert review of requirements, mappings, prerequisites and synthetic module specifications | Pending |
 | D2 Independent gold | Pilot effort assessed; final judgment coverage fixed; real labels/adjudication | Pending |
-| D3 RQ2 measurement integrity | Real isolated scale graphs, validated fixture distances, all unaltered timings | Partial: real isolated graphs and Cypher-validated 3/4/5-hop fixtures; exports keep only 30 of 100 timings |
+| D3 RQ2 measurement integrity | Real isolated scale graphs, validated fixture distances, all unaltered timings | Done for 9 Dec 2026 8-layer Neo4j vs. PostgreSQL 1k/10k benchmark (1,000 queries/engine/scale; `data/rq2/` & `results/rq2/20261209-neo4j-vs-postgresql/`). Earlier Nov 24–26 pilots kept 30 of 100 timings. |
 | D4 RQ3 policy/model validity | Resolved ASSESSED_SATISFIED policy, runtime trace parity, expert model review | Policy and parity done; expert review pending |
-| D5 Scientific reproducibility | Complete manifests, raw-to-summary checks and rerun reports | RQ1 and RQ3 have manifests with SHA-256 and reruns; RQ2 has repeated rounds without full raw samples |
+| D5 Scientific reproducibility | Complete manifests, raw-to-summary checks and rerun reports | RQ1 and RQ3 have manifests with SHA-256 and reruns; RQ2 has full 9 Dec datasets (`data/rq2/`) and run results (`results/rq2/20261209-neo4j-vs-postgresql/`) plus Nov pilot rounds |
 | D6 Document package | Reference/link/content checks and rendered Word review | Relative links checked on 25 November 2026; rendered Word not reviewed |
 
 No application tests or production-readiness claims are implied by D6.

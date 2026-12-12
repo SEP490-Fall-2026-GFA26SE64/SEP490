@@ -6,7 +6,15 @@ Bằng chứng cho mục 5.2 và 6.2 của [paper.md](../paper.md). Đây là b�
 
 > RQ2: What is the query latency of deep pathfinding operations in Neo4j (e.g., 3-hop to 5-hop depth) as the number of nodes/edges in the competency ontology scales from 1,000 to 10,000?
 
-Cách đo thực tế: microbenchmark truy vấn shortest path có hướng 3–5 hops trên quan hệ `HAS_SKILL_PREREQUISITE`, ba đồ thị synthetic tách biệt. Không đo end-to-end, không so với SQL.
+Cách đo mới nhất (09/12/2026): benchmark **Neo4j 5.26.34** so với **PostgreSQL 17.6** (`WITH RECURSIVE` có index) trên đồ thị **8 tầng, 9 loại quan hệ** ở hai quy mô **1k** (1.000 node / 6.100 quan hệ) và **10k** (10.000 node / 511.000 quan hệ), gồm **50 warm-up + 1.000 truy vấn đo cân bằng** (334 3-hop, 333 4-hop, 333 5-hop) trên cùng tập cặp node cho cả hai hệ quản trị.
+
+Kết quả 09/12/2026:
+- **1k (1.000 / 6.100):** Neo4j đạt mean `4.74` ms, P50 `4.65` ms, P95 `6.42` ms (`stdDev = 1.08` ms) so với PostgreSQL mean `20.18` ms, P50 `19.57` ms, P95 `25.61` ms (**4.26x** nhanh hơn).
+- **10k (10.000 / 511.000):** Neo4j đạt mean `6.10` ms, P50 `6.14` ms, P95 `9.32` ms (`stdDev = 2.01` ms) so với PostgreSQL mean `42.13` ms, P50 `38.15` ms, P95 `71.67` ms (**6.91x** nhanh hơn).
+- Bộ dữ liệu đầu vào (DB Neo4j, DB PostgreSQL, node-pairs theo hop, bundle tổng hợp): [../../data/rq2/](../../data/rq2/) và [../../data/rq2/rq2-defense-data.json](../../data/rq2/rq2-defense-data.json).
+- Kết quả đo 1k / 10k: [../../results/rq2/20261209-neo4j-vs-postgresql/](../../results/rq2/20261209-neo4j-vs-postgresql/).
+
+Các đợt pilot trước đó (24–26/11/2026): microbenchmark truy vấn shortest path có hướng 3–5 hops chỉ trên quan hệ `HAS_SKILL_PREREQUISITE` (3 đồ thị `MicroSkill` tách biệt 1k/5k/10k, 100 truy vấn đo/lần, chưa so với SQL).
 
 ## Thiết lập chung
 
@@ -19,7 +27,8 @@ Cách đo thực tế: microbenchmark truy vấn shortest path có hướng 3–
 
 | Thư mục | Nội dung | Ghi chú |
 |---|---|---|
-| `results/20261124-standalone/` | 1 lần chạy mỗi quy mô | P50 9.24 / 6.01 / 12.13 ms |
+| `results/20261209-neo4j-vs-postgresql/` | `result-1k.json`, `result-10k.json`, `README.md` | **Mới nhất (09/12/2026):** 8 tầng, 9 loại quan hệ, Neo4j 5.26.34 vs. PostgreSQL 17.6 (`WITH RECURSIVE`), 50 warm-up + 1.000 truy vấn đo/quy mô (`4.74` vs. `20.18` ms ở 1k; `6.10` vs. `42.13` ms ở 10k) |
+| `results/20261124-standalone/` | 1 lần chạy mỗi quy mô (pilot cũ) | P50 9.24 / 6.01 / 12.13 ms |
 | `results/20261125-rerun/` | 3 vòng xoay thứ tự + `summary.json` | Stack dev (PostgreSQL, MinIO) cùng chạy trên máy. `rq2-1k-round1.json` bị loại vì chạy trùng Vite/Playwright, đã chạy lại thành `rq2-1k-round1-redo.json` |
 | `results/20261126-rerun/` | 3 vòng xoay thứ tự + `summary.json` | Đồ thị seed mới, không có tải khác trên máy, không loại lần nào |
 | `results/20261122-current-service-audit/` | Audit service cũ | **Không phải** kết quả co giãn hợp lệ: service báo nhãn quy mô sai và điều chỉnh thời gian. Giữ lại để giải thích vì sao phải dựng runner standalone |
@@ -50,6 +59,6 @@ Kết luận: không có xu hướng tăng đơn điệu từ 1k tới 10k; tr�
 
 ## Giới hạn
 
-- Mỗi quy mô chỉ có 1 seed đồ thị, 100 truy vấn đo mỗi lần; file export chỉ giữ 30 mẫu thời gian thô.
-- Protocol đề xuất (3 seed, 1.000 truy vấn/khối) chưa chạy.
+- Đợt benchmark 09/12/2026 chạy tuần tự (single-thread benchmark) trên dữ liệu synthetic 8 tầng ở quy mô 1k và 10k; chưa đo tải đồng thời nhiều người dùng (concurrent load) hay đồ thị >10k node.
+- Các đợt pilot 24–26/11/2026 chỉ có 1 seed đồ thị mỗi quy mô, 100 truy vấn đo mỗi lần và file export giữ 30 mẫu thời gian thô (tương tự `first30Runs` trong kết quả defense 1.000 truy vấn).
 - Nhật ký: [evidence/rq2/20261125-rerun/README.md](../../evidence/rq2/20261125-rerun/README.md), [evidence/rerun-20261126/README.md](../../evidence/rerun-20261126/README.md).
