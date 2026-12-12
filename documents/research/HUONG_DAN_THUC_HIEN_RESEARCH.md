@@ -26,7 +26,7 @@ Cập nhật 25/11/2026. Đây là điểm bắt đầu cho cả nhóm. Cả ba 
 |---|---|---|
 | Khung nghiên cứu | Khung, protocol RQ1–RQ3, bản thảo bài báo | Tổng quan tài liệu đầy đủ cho công bố, duyệt cuối của giảng viên |
 | RQ1 | Catalog 20 skill / 72 module, 500 hồ sơ (450/50), phiếu đồng thuận Top 5 của hai chuyên gia, kết quả G0 vs C0 chạy lại được ([evidence](evidence/rq1/20261125/README.md)) | Chuyên gia duyệt catalog; nhãn 0/1/2 đầy đủ cho toàn catalog để tính Recall/nDCG |
-| RQ2 | Ba graph Neo4j riêng 1k/5k/10k, cặp 3/4/5 hops được kiểm bằng Cypher, đo lặp nhiều vòng ([evidence](evidence/rq2/20261125-rerun/README.md)) | Nhiều seed graph, 1.000 truy vấn/khối, xuất đủ toàn bộ thời gian đo thô |
+| RQ2 | Đã chạy benchmark 8 tầng, 9 quan hệ so sánh Neo4j 5.26.34 vs. PostgreSQL 17.6 (`WITH RECURSIVE`) với 1.000 truy vấn cân bằng 3–5 hop tại 1k (`4.74` vs. `20.18` ms, **4.26x**) và 10k (`6.10` vs. `42.13` ms, **6.91x**), dữ liệu lưu tại `data/rq2/` và kết quả tại `results/rq2/20261209-neo4j-vs-postgresql/`; kèm 3 đợt pilot `MicroSkill`-only 1k/5k/10k trước đó ([evidence](evidence/rq2/20261125-rerun/README.md)) | Thử tải đồng thời nhiều người dùng (concurrent load) và quy mô >10k node |
 | RQ3 | Mô phỏng 100 hồ sơ × 30 lần lặp dùng đúng transition runtime, log sự kiện, độ nhạy 10 cấu hình ([evidence](evidence/rq3/20261125/README.md)) | Chuyên gia rà simulator/rubric; khóa manifest cohort |
 
 Tất cả kết quả hiện là **pilot**: chưa có chuyên gia độc lập duyệt dữ liệu và giả định, nên chưa gọi là final.
@@ -39,7 +39,7 @@ Tất cả kết quả hiện là **pilot**: chưa có chuyên gia độc lập 
 
 **Bước 3:** làm 5–10 hồ sơ pilot, đo thời gian gắn nhãn và bất đồng. Sau đó chốt đánh giá toàn catalog hay phương án nhãn hạn chế có kiểm soát. Module chưa chấm không phải module sai. Không dùng 50 hồ sơ cuối để chỉnh thuật toán.
 
-**Bước 4 (RQ2, còn lại):** xuất đủ toàn bộ thời gian đo thô thay vì 30 mẫu gần nhất, thêm nhiều seed graph và khối 1.000 truy vấn nếu giảng viên yêu cầu thiết kế đầy đủ.
+**Bước 4 (RQ2, cập nhật 09/12/2026):** Đã hoàn tất benchmark 1.000 truy vấn/quy mô (50 warm-up + 1.000 đo cân bằng 3–5 hop) đối chứng Neo4j vs. PostgreSQL tại 1k và 10k trong `data/rq2/` và `results/rq2/20261209-neo4j-vs-postgresql/` (xuất `first30Runs` + `first10Paths` và toàn bộ 1.000 cặp node). Nếu giảng viên yêu cầu thêm tải đồng thời nhiều người dùng hoặc nhiều seed graph hơn, có thể mở rộng thêm từ harness hiện tại.
 
 **Bước 5 (RQ3, còn lại):** chính sách ASSESSED_SATISFIED và runtime parity đã giải quyết bằng test. Còn chuyên gia rà giả định mô phỏng và các mức thử độ nhạy.
 
@@ -65,7 +65,7 @@ Không ghi đè lần chạy cũ. Không lưu mật khẩu, thông tin nhân vi�
 - **Pilot:** thử quy trình/dữ liệu/tham số; được dùng để sửa thiết kế trước khi khóa.
 - **Final experiment:** chạy đúng protocol đã khóa, dữ liệu độc lập, lưu đủ bằng chứng; có thể cho kết quả Graph/Adaptive tốt hơn, bằng hoặc kém hơn.
 
-Không đổi tên pilot thành final sau khi đã chỉnh tham số từ kết quả. Không tạo trước con số HR/P95/Distance hoặc viết kết luận thắng khi chưa đo. RQ2 không chứng minh Neo4j hơn SQL vì không có đối chứng SQL; RQ3 không chứng minh nhân viên thật học nhanh hơn vì chưa có nghiên cứu thực địa.
+Không đổi tên pilot thành final sau khi đã chỉnh tham số từ kết quả. Không tạo trước con số HR/P95/Distance hoặc viết kết luận thắng khi chưa đo. Đợt pilot RQ2 tháng 11 không so sánh SQL, nhưng đợt benchmark RQ2 ngày 09/12/2026 đã đối chứng trực tiếp Neo4j 5.26.34 với PostgreSQL 17.6 (`WITH RECURSIVE`) trên cùng 1.000 cặp node 3–5 hop; RQ3 không chứng minh nhân viên thật học nhanh hơn vì chưa có nghiên cứu thực địa.
 
 ## 7 Bước tiếp theo
 

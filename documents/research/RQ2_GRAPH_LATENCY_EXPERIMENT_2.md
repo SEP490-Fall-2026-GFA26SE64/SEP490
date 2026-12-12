@@ -105,8 +105,24 @@ Three rounds per scale with rotated order (1k→5k→10k, 5k→10k→1k, 10k→1
 | 5,000 | 9,000 | 3 | 17.79 [15.79–20.27] | 58.67 [56.84–76.24] | 24.83 [23.47–31.07] |
 | 10,000 | 18,000 | 3 | 16.34 [15.39–16.54] | 53.11 [47.36–53.19] | 21.50 [21.00–23.13] |
 
-The spread between rounds at one scale is as large as the difference between scales. Latency does not rise monotonically from 1k to 10k. Today's runs were all slower than the single 24 November runs, so host state matters more than graph size in this range. Remaining gaps against this protocol:
-- One graph seed per scale.
-- 100 instead of 1,000 measured queries.
-- Only 30 raw timings are kept per export.
-- No per-depth breakdown.
+The spread between rounds at one scale is as large as the difference between scales. Latency does not rise monotonically from 1k to 10k. Today's runs were all slower than the single 24 November runs, so host state matters more than graph size in this range.
+
+## Multi-layer Neo4j vs. PostgreSQL benchmark (9 December 2026)
+
+Executed via `PlatformGraphBenchmarkService` and `Rq2BenchmarkSeedBootstrap` on identical 8-layer (`Department`, `JobPosition`, `TargetRole`, `Level`, `Competency`, `MicroSkill`, `LearningModule`, `Certificate`), 9-relationship-type synthetic competency ontology datasets in **Neo4j `5.26.34`** (`allShortestPaths`) and **PostgreSQL `17.6`** (`WITH RECURSIVE` over indexed `rq2_benchmark_edge` + 8 normalized tables), using 50 warm-up queries and **1,000 balanced measured queries** (334 × 3-hop, 333 × 4-hop, 333 × 5-hop) per scale and engine:
+
+| Scale | Nodes / Edges | Engine | Mean (ms) | P50 (ms) | P95 (ms) | Min / Max (ms) | StdDev (ms) | Total (ms) | Speedup |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| `1k` | 1,000 / 6,100 | Neo4j 5.26.34 | 4.74 | 4.65 | 6.42 | 2.87 / 16.71 | 1.08 | 4,742.15 | **4.26x** |
+| `1k` | 1,000 / 6,100 | PostgreSQL 17.6 | 20.18 | 19.57 | 25.61 | 15.50 / 36.34 | 2.63 | 20,184.93 | — |
+| `10k` | 10,000 / 511,000 | Neo4j 5.26.34 | 6.10 | 6.14 | 9.32 | 2.65 / 18.91 | 2.01 | 6,096.65 | **6.91x** |
+| `10k` | 10,000 / 511,000 | PostgreSQL 17.6 | 42.13 | 38.15 | 71.67 | 19.23 / 106.03 | 15.90 | 42,129.95 | — |
+
+Benchmark artifacts:
+- Input datasets (`db/neo4j/`, `db/postgresql/`, `node-pairs/`, and combined bundle): [data/rq2/](data/rq2/), [rq2-defense-data.json](data/rq2/rq2-defense-data.json)
+- Run results (`result-1k.json`, `result-10k.json`): [result-1k.json](results/rq2/20261209-neo4j-vs-postgresql/result-1k.json), [result-10k.json](results/rq2/20261209-neo4j-vs-postgresql/result-10k.json)
+
+Remaining gaps:
+- One deterministic graph seed per scale (multi-seed replication not yet run).
+- Exports retain summary statistics over all 1,000 timings plus the first 30 raw timings (`first30Runs`).
+- No per-depth latency breakdown in the JSON summary.
