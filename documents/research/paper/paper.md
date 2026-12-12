@@ -19,7 +19,7 @@ target-template: "TBD — Springer LNCS / IEEE conference / ACM sigconf / CEUR (
 
 ## Abstract
 
-Workforce learning platforms must pick modules that close an employee's gaps against a target role and revise the plan when assessments reveal missing prerequisites. We evaluate Adapt-Learn-Graph, an implemented system that encodes role requirements, skills, modules and prerequisites in a Neo4j competency graph and recalculates pathways from rule-based assessment evidence. Three experiments use synthetic Application Developer data. On 50 held-out profiles, structured graph matching placed a module from a two-expert consensus shortlist in its top five for 96% of profiles, versus 82% for a TF–IDF baseline (paired +14 points, 95% CI [+6, +24]). The per-run median latency of directed 3–5-hop prerequisite queries stayed between 6 and 21 ms on graphs of 1,000 to 10,000 nodes, with no size trend beyond run-to-run noise. In a simulation of 100 learners × 30 replicates under a 40-unit budget, executed through the production transition code, evidence-driven recalculation reduced the remaining distance to the target role more than a fixed static pathway (0.570 vs. 0.613; paired gain 0.043, 95% CI [0.034, 0.052]). The gain arose only for learners with unachieved prerequisites and held across ten sensitivity settings, yet a static curriculum that front-loads all prerequisites did slightly better still (0.557). Adaptation therefore pays off when prerequisite gaps exist and a plan would otherwise ignore them; it is not, by itself, the most budget-efficient strategy. We release all synthetic data, run outputs and checksums.
+Workforce learning platforms must pick modules that close an employee's gaps against a target role and revise the plan when assessments reveal missing prerequisites. We evaluate Adapt-Learn-Graph, an implemented system that encodes role requirements, skills, modules and prerequisites in a Neo4j competency graph and recalculates pathways from rule-based assessment evidence. Three experiments use synthetic Application Developer data. On 50 held-out profiles, structured graph matching placed a module from a two-expert consensus shortlist in its top five for 96% of profiles, versus 82% for a TF–IDF baseline (paired +14 points, 95% CI [+6, +24]). On the 8-layer, 9-relationship competency ontology (1,000 balanced 3–5-hop queries per scale after 50 warm-ups), Neo4j 5.26.34 achieved mean / P50 / P95 latencies of 4.74 / 4.65 / 6.42 ms at 1,000 nodes (6,100 relationships) and 6.10 / 6.14 / 9.32 ms at 10,000 nodes (511,000 relationships), outperforming an indexed PostgreSQL 17.6 `WITH RECURSIVE` baseline (20.18 / 19.57 / 25.61 ms at 1k; 42.13 / 38.15 / 71.67 ms at 10k) by 4.26x and 6.91x, respectively (complementing earlier Nov 24–26 `MicroSkill`-only pilot runs at 6–20 ms P50). In a simulation of 100 learners × 30 replicates under a 40-unit budget, executed through the production transition code, evidence-driven recalculation reduced the remaining distance to the target role more than a fixed static pathway (0.570 vs. 0.613; paired gain 0.043, 95% CI [0.034, 0.052]). The gain arose only for learners with unachieved prerequisites and held across ten sensitivity settings, yet a static curriculum that front-loads all prerequisites did slightly better still (0.557). Adaptation therefore pays off when prerequisite gaps exist and a plan would otherwise ignore them; it is not, by itself, the most budget-efficient strategy. We release all synthetic data, run outputs and checksums.
 
 **Keywords:** knowledge graph · learning path recommendation · adaptive learning · workforce development · competency model · Neo4j · simulation-based evaluation
 
@@ -44,8 +44,8 @@ The registered wording of RQ3 uses the term "Knowledge Tracing". The evaluated s
 | RQ1 | "Recommendation relevance (Hit Rate@5)" | Exact-ID *agreement* of the top five with the intersection of two experts' priority lists | Graded relevance over the whole catalog; credit for equivalent alternative modules |
 | RQ1 | "Graph-traversal algorithm" | G0: exact match of the module's TEACHES binding to an unmet *(skill, level, version)* requirement | Multi-hop traversal or a benefit of prerequisite topology at the initial snapshot |
 | RQ1 | "Content-based filtering" | C0: TF–IDF cosine similarity between need text and module text | Stronger text or embedding baselines |
-| RQ2 | "Deep pathfinding operations" | Driver-side latency of directed 3–5-hop shortest-path queries on HAS_SKILL_PREREQUISITE | End-to-end planning time, concurrent load, mixed ontologies |
-| RQ2 | "Nodes/edges scale 1,000 to 10,000" | Three isolated synthetic graphs, 1.8 edges per node, one seed per size | Asymptotic complexity; Neo4j vs. SQL |
+| RQ2 | "Deep pathfinding operations" | Driver/API-side latency of 3–5-hop shortest-path queries on the 8-layer ontology (Dec 2026) and on `HAS_SKILL_PREREQUISITE` (Nov 2026) | End-to-end pathway planning time or multi-user concurrent load |
+| RQ2 | "Nodes/edges scale 1,000 to 10,000" | 1,000-query Neo4j 5.26.34 vs. PostgreSQL 17.6 `WITH RECURSIVE` benchmark at 1k (6,100 rels) and 10k (511,000 rels), plus Nov 1k/5k/10k pilots | Asymptotic complexity beyond 10k nodes |
 | RQ3 | "Dynamic pathway recalculation (Knowledge Tracing)" | A0: rule-based, evidence-driven supplementation of prerequisite steps | Bayesian Knowledge Tracing or any latent-mastery estimate |
 | RQ3 | "Mathematically shorter distance to the Target Role" | D(u, b): share of target requirements without official evidence, in simulation | Faster learning by real employees |
 
@@ -67,7 +67,7 @@ Table: Table 1. Operationalization of the registered research questions.
 
 **Simulation-based evaluation of learning paths.** Because logged data cannot reveal how a learner would have responded to a different path, learning-path recommenders are commonly evaluated with learner simulators [4, 14, 15]. Recent benchmarks combine prerequisite graphs, learner personas and adaptation [16]. Simulation results depend on the modeled dynamics; we therefore run sensitivity analyses and an equal-knowledge control, and do not interpret simulated gains as real learning outcomes.
 
-**Evaluation methodology.** Sampled or partial relevance judgments can change the relative ranking of recommenders [6]; both of our RQ1 methods therefore rank the full common catalog, and modules outside the reference are treated as unjudged rather than irrelevant. Performance measurements vary across runs and must be repeated and reported with their environment [7]; RQ2 reports ranges across rotated rounds on different days rather than a single run. Bayesian Knowledge Tracing [5] is related work for RQ3 but is outside the implemented comparison.
+**Evaluation methodology.** Sampled or partial relevance judgments can change the relative ranking of recommenders [6]; both of our RQ1 methods therefore rank the full common catalog, and modules outside the reference are treated as unjudged rather than irrelevant. Performance measurements vary across runs and must be repeated and reported with their environment [7]; for RQ2 we report both the 9 December 2026 1,000-query Neo4j vs. PostgreSQL benchmark (mean, P50, P95, min, max, StdDev) and ranges across rotated Nov 2026 pilot rounds on different days rather than a single small run. Bayesian Knowledge Tracing [5] is related work for RQ3 but is outside the implemented comparison.
 
 ## 3 Problem Formulation and System Design
 
@@ -83,7 +83,9 @@ and the *exempt* set is $X(u) = \{\, r \in T(u) : r \notin E(u, 0) \wedge \beta(
 
 **Task 1: initial recommendation (RQ1).** Given $u$, rank all modules in $\mathcal{M}$ and return a top-$k$ list $L_k(u)$, $k = 5$, that addresses $N(u)$.
 
-**Task 2: pathway adaptation (RQ3).** A pathway is a plan $\pi = (V, A)$: steps $V$, each addressing one requirement $r$ with options $O(r)$, and dependency arcs $A$ (a prerequisite step precedes its dependent step). After each skill assessment, a transition function $\delta(\pi, o) \to \pi'$ maps the plan and the assessment outcome $o$ to a revised plan. A policy is a choice of $\delta$; S0 and S1 use the identity on structure, while A0 uses the supplementation transition of Algorithm 2.
+**Task 2: multi-hop ontology pathfinding (RQ2).** Let $G = (V_G, E_G)$ be the directed multi-layer competency ontology with 8 node layers and 9 typed relationship sets $\Sigma = \{\text{HAS\_JOB\_POSITION}, \text{HAS\_ROLE}, \text{HAS\_LEVEL}, \text{HAS\_COMPETENCY}, \text{HAS\_SKILL}, \text{REQUIRES\_SKILL}, \text{TEACHES}, \text{HAS\_SKILL\_PREREQUISITE}, \text{REQUIRES\_CERTIFICATE}\}$. Given a source–target pair $(x, y) \in V_G \times V_G$ whose shortest directed path length satisfies $d_G(x, y) \in \{3, 4, 5\}$, retrieve the minimum-length directed path(s) of length $h = d_G(x, y) \le 5$ from $x$ to $y$. We evaluate the query latency $\text{lat}_M(x, y)$ under storage engine $M \in \{\text{Neo4j}, \text{PostgreSQL}\}$ as $|V_G|$ scales from $1{,}000$ ($|E_G| = 6{,}100$) to $10{,}000$ ($|E_G| = 511{,}000$).
+
+**Task 3: pathway adaptation (RQ3).** A pathway is a plan $\pi = (V, A)$: steps $V$, each addressing one requirement $r$ with options $O(r)$, and dependency arcs $A$ (a prerequisite step precedes its dependent step). After each skill assessment, a transition function $\delta(\pi, o) \to \pi'$ maps the plan and the assessment outcome $o$ to a revised plan. A policy is a choice of $\delta$; S0 and S1 use the identity on structure, while A0 uses the supplementation transition of Algorithm 2.
 
 **Target distance.** The quantity a pathway should reduce is
 
@@ -155,10 +157,10 @@ All three experiments use synthetic data for one role family, Application Develo
 | | RQ1 | RQ2 | RQ3 |
 |---|---|---|---|
 | Question | Agreement with expert priorities | Directed query cost vs. graph size | Distance to target under adaptation |
-| Data | 50 held-out profiles, 72-module catalog | 3 synthetic graphs (1k / 5k / 10k nodes) | 100 profiles × 30 seeded replicates |
-| Compared | G0 graph matching vs. C0 TF–IDF | 1k vs. 5k vs. 10k | S0 static vs. A0 adaptive vs. S1 front-loaded static |
-| Primary metric | Hit Rate@5 vs. consensus shortlist | P50 latency (also P95, mean) | D(u, 40) target distance |
-| Uncertainty | Paired bootstrap over profiles | Range over rotated rounds and days | Paired bootstrap over profiles |
+| Data | 50 held-out profiles, 72-module catalog | 8-layer ontology at 1k (6.1k rels) & 10k (511k rels) + Nov 1k/5k/10k pilots | 100 profiles × 30 seeded replicates |
+| Compared | G0 graph matching vs. C0 TF–IDF | Neo4j 5.26.34 vs. PostgreSQL 17.6 (`WITH RECURSIVE`) across 1k & 10k | S0 static vs. A0 adaptive vs. S1 front-loaded static |
+| Primary metric | Hit Rate@5 vs. consensus shortlist | Mean, P50, P95 latency (ms) & speedup | D(u, 40) target distance |
+| Uncertainty | Paired bootstrap over profiles | StdDev across 1,000 queries; range across Nov pilot rounds | Paired bootstrap over profiles |
 
 Table: Table 2. Overview of the three experiments.
 
@@ -194,11 +196,14 @@ Output: ranked list L_k(u)
 
 ### 4.3 RQ2: Directed prerequisite query latency
 
-**Graphs.** Three isolated synthetic graphs of MicroSkill nodes with 1.8 directed HAS_SKILL_PREREQUISITE edges per node: 1,000/1,800, 5,000/9,000 and 10,000/18,000 nodes/edges. Each graph runs in its own Neo4j Community 5.26.33 container (pinned image digest, 256 MB heap, 64 MB page cache, 1.5 CPUs).
+**Latest 8-Layer Neo4j vs. PostgreSQL Benchmark (9 December 2026).** To evaluate deep pathfinding on the full domain schema and compare against a relational baseline, `PlatformGraphBenchmarkService` and `Rq2BenchmarkSeedBootstrap` benchmarked two synthetic multi-layer graphs seeded into both **Neo4j 5.26.34** and **PostgreSQL 17.6** (indexed `WITH RECURSIVE` adjacency table):
 
-**Workload.** Start/end pairs whose directed shortest-path distance was validated to be 3, 4 or 5 hops before timing. Each run issues 50 warm-up and 100 measured queries; the timer covers query submission and full result consumption in the driver.
+- **1k scale:** `1,000` nodes and `6,100` relationships across 8 node layers (`Department`, `JobPosition`, `TargetRole`, `Level`, `Competency`, `MicroSkill`, `LearningModule`, `Certificate`) and 9 relationship types (`HAS_JOB_POSITION`, `HAS_ROLE`, `HAS_LEVEL`, `HAS_COMPETENCY`, `HAS_SKILL`, `REQUIRES_SKILL`, `TEACHES`, `HAS_SKILL_PREREQUISITE`, `REQUIRES_CERTIFICATE`).
+- **10k scale:** `10,000` nodes and `511,000` relationships across the same 8 layers and 9 relationship types.
 
-**Repetition.** One run per scale on 24 November; three rounds per scale on 25 November (development stack also running on the host) and on 26 November (freshly seeded graphs, no other workload). Scale order was rotated across rounds (1k→5k→10k, 5k→10k→1k, 10k→1k→5k). One 25 November run that overlapped with browser tests was excluded and redone. The environment is listed in Table 3.
+**Workload.** At each scale, 50 warm-up queries and **1,000 measured 3–5-hop queries** (balanced: 334 three-hop, 333 four-hop, 333 five-hop) were executed sequentially against identical node-pair workloads on both engines, verifying path length before timing. Full input datasets and node pairs are archived in `../data/rq2/`, and run results in `../results/rq2/20261209-neo4j-vs-postgresql/`.
+
+**Earlier `MicroSkill`-Only Pilot Runs (24–26 November 2026).** Prior to the 8-layer SQL comparison, three isolated synthetic graphs of `MicroSkill` nodes with 1.8 directed `HAS_SKILL_PREREQUISITE` edges per node (`1,000/1,800`, `5,000/9,000`, `10,000/18,000`) were run in Neo4j Community 5.26.33 (256 MB heap, 64 MB page cache, 1.5 CPUs) with 50 warm-up and 100 measured queries per run (one run per scale on 24 Nov; three rotated rounds per scale on 25 Nov and 26 Nov).
 
 ### 4.4 RQ3: Adaptive pathway efficiency
 
@@ -228,16 +233,16 @@ where *q* is the mean hidden knowledge over the item group's declared prerequisi
 
 ### 4.5 Statistical analysis
 
-The independent units are profiles: 50 for RQ1 and 100 for RQ3, where each RQ3 value is a learner's mean over 30 replicates. Primary estimates are paired mean differences with 10,000-resample percentile bootstrap 95% confidence intervals over profiles. As a complementary test, we apply an exact McNemar test to paired Hit@5 outcomes and a two-sided Wilcoxon signed-rank test (zero differences dropped) to paired match counts and to paired final distances. Effect size is the matched-pairs rank-biserial correlation $r_{rb} = (W^{+} - W^{-}) / (W^{+} + W^{-})$, which ranges from −1 to 1. Holm's correction is applied across the four primary tests (RQ1 Hit@5, RQ1 matches, RQ3 S0 vs. A0, RQ3 A0 vs. S1). RQ2 has too few runs per scale for a meaningful test and is reported descriptively. Table 3 lists the software and hardware used.
+The independent units are profiles: 50 for RQ1 and 100 for RQ3, where each RQ3 value is a learner's mean over 30 replicates. Primary estimates are paired mean differences with 10,000-resample percentile bootstrap 95% confidence intervals over profiles. As a complementary test, we apply an exact McNemar test to paired Hit@5 outcomes and a two-sided Wilcoxon signed-rank test (zero differences dropped) to paired match counts and to paired final distances. Effect size is the matched-pairs rank-biserial correlation $r_{rb} = (W^{+} - W^{-}) / (W^{+} + W^{-})$, which ranges from −1 to 1. Holm's correction is applied across the four primary tests (RQ1 Hit@5, RQ1 matches, RQ3 S0 vs. A0, RQ3 A0 vs. S1). For RQ2, the 9 Dec 2026 benchmark reports descriptive latency distributions (mean, P50, P95, min, max, StdDev) across 1,000 balanced queries per scale and engine together with PG/Neo4j speedup ratios, while the Nov 2026 pilot rounds report medians and ranges descriptively. Table 3 lists the software and hardware used.
 
 | Component | RQ1 | RQ2 | RQ3 |
 |---|---|---|---|
-| Runner | `run_rq1_shortlist_agreement.mjs` (benchmark engine of the platform) | `run-rq2-standalone.sh` + `Rq2Standalone.java` | `Rq3SimulationRunner` (Java, production services) |
-| Runtime | Node.js 22.16.0 | JDK 24.0.1; Neo4j Community 5.26.33 in Docker 29.2.0 (256 MB heap, 64 MB page cache, 1.5 CPUs) | JDK 24.0.1 |
-| Code version | commit `eaa9d705` | runner unchanged since 24 Nov; image digest pinned | commit `07bf64b9` + SHA-256 of 8 engine sources |
-| Seeds | tie-break and bootstrap seed 20261125 | rotated scale order; random session password | base seed 20261125, 30 replicates |
-| Run time | — | ≈ 150 queries per run | 254 s for the primary configuration |
-| Host | Apple M1, 8 GB RAM, macOS 26.5 | same | same |
+| Runner | `run_rq1_shortlist_agreement.mjs` (benchmark engine of the platform) | `PlatformGraphBenchmarkService` + `Rq2BenchmarkSeedBootstrap` (Dec 2026); `run-rq2-standalone.sh` + `Rq2Standalone.java` (Nov 2026 pilots) | `Rq3SimulationRunner` (Java, production services) |
+| Runtime | Node.js 22.16.0 | Neo4j 5.26.34 & PostgreSQL 17.6 (Dec 2026); JDK 24.0.1 & Neo4j 5.26.33 (Nov 2026) | JDK 24.0.1 |
+| Code version | commit `eaa9d705` | `PlatformGraphBenchmarkService` + `Rq2BenchmarkSeedBootstrap` (Dec 2026); `Rq2Standalone.java` unchanged since 24 Nov with pinned Neo4j digest (Nov 2026) | commit `07bf64b9` + SHA-256 of 8 engine sources |
+| Seeds | tie-break and bootstrap seed 20261125 | balanced 334/333/333 3–5-hop workload on 8-layer ontology (Dec 2026); rotated scale order & random session password (Nov 2026) | base seed 20261125, 30 replicates |
+| Run time | — | 50 warm-up + 1,000 measured queries/engine/scale (Dec 2026); ≈ 150 queries/run (Nov 2026) | 254 s for the primary configuration |
+| Host | Apple M1, 8 GB RAM, macOS 26.5 | Docker Compose (`compose.dev.yml`) on Windows host (Dec 2026); Apple M1, 8 GB RAM, macOS 26.5 (Nov 2026) | Apple M1, 8 GB RAM, macOS 26.5 |
 | Analysis | Python 3.13.0, NumPy 2.1.2, SciPy 1.14.1, Matplotlib 3.9.2 (`analysis/compute_stats.py`, `analysis/make_figure5.py`; bootstrap seed 20261212) | | |
 
 Table: Table 3. Experimental environment and versions.
@@ -256,7 +261,22 @@ Table: Table 4. RQ1 agreement of top-five recommendations with the consensus sho
 
 G0 had more matches than C0 on 29 profiles, tied on 21 and had fewer on none. By level, Hit Rate@5 for G0 vs. C0 was 1.00 vs. 0.82 for Junior (n = 17), 0.88 vs. 0.82 for Middle (n = 17) and 1.00 vs. 0.81 for Senior (n = 16). Both G0 misses were Middle profiles with nine unmet requirements: all five G0 suggestions addressed a real gap, but the single consensus pick fell outside the five slots. For 24 profiles the graph contained fewer than five exact candidates, so the remaining slots were non-matching hash-order fill-ins (Algorithm 1); this caps G0's Precision@5 for those profiles.
 
-### 5.2 RQ2: Query latency across graph sizes
+### 5.2 RQ2: Query latency across graph sizes and Neo4j vs. PostgreSQL
+
+Table 5a reports the 9 December 2026 8-layer, 9-relationship benchmark comparing Neo4j 5.26.34 against indexed PostgreSQL 17.6 (`WITH RECURSIVE`) across 1,000 balanced 3–5-hop queries per scale.
+
+| Scale (Nodes / Rels) | Engine | Total (ms) | Mean (ms) | P50 (ms) | P95 (ms) | Min (ms) | Max (ms) | StdDev (ms) | Speedup (PG / Neo4j) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **1k** (1,000 / 6,100) | Neo4j 5.26.34 | 4,742.15 | **4.74** | **4.65** | **6.42** | 2.87 | 16.71 | 1.08 | **4.26x** |
+| **1k** (1,000 / 6,100) | PostgreSQL 17.6 | 20,184.93 | 20.18 | 19.57 | 25.61 | 15.50 | 36.34 | 2.63 | 1.00x |
+| **10k** (10,000 / 511,000) | Neo4j 5.26.34 | 6,096.65 | **6.10** | **6.14** | **9.32** | 2.65 | 18.91 | 2.01 | **6.91x** |
+| **10k** (10,000 / 511,000) | PostgreSQL 17.6 | 42,129.95 | 42.13 | 38.15 | 71.67 | 19.23 | 106.03 | 15.90 | 1.00x |
+
+Table: Table 5a. RQ2 8-layer ontology latency (ms) across 1,000 balanced 3–5-hop queries (50 warm-up + 1,000 measured per engine and scale, 9 Dec 2026).
+
+Scaling the ontology 10× in nodes (1,000 → 10,000) and ~84× in relationships (6,100 → 511,000) increased Neo4j mean latency by only +1.36 ms (4.74 → 6.10 ms; P95 6.42 → 9.32 ms) due to index-free adjacency, whereas PostgreSQL `WITH RECURSIVE` more than doubled in mean latency (20.18 → 42.13 ms) and nearly tripled at the tail (P95 25.61 → 71.67 ms; max 106.03 ms), widening Neo4j's speedup from **4.26x** at 1k to **6.91x** at 10k.
+
+For completeness, Table 5b summarizes the earlier 24–26 November 2026 `MicroSkill`-only Neo4j 5.26.33 pilot runs (1.8 edges/node, 100 measured queries per run).
 
 | Nodes / edges | 24 Nov (1 run) P50 / P95 / Mean | 25 Nov (3 rounds) P50 median [range] | 26 Nov (3 rounds) P50 median [range] | 25 Nov P95 / Mean (median) | 26 Nov P95 / Mean (median) |
 |---:|---:|---:|---:|---:|---:|
@@ -264,11 +284,11 @@ G0 had more matches than C0 on 29 profiles, tied on 21 and had fewer on none. By
 | 5,000 / 9,000 | 6.01 / 17.25 / 7.65 | 17.79 [15.79–20.27] | 10.52 [9.45–11.45] | 58.67 / 24.83 | 27.32 / 13.16 |
 | 10,000 / 18,000 | 12.13 / 51.82 / 18.73 | 16.34 [15.39–16.54] | 10.13 [10.00–12.84] | 53.11 / 21.50 | 18.35 / 12.25 |
 
-Table: Table 5. RQ2 latency (ms) of directed 3–5-hop prerequisite shortest-path queries (50 warm-up + 100 measured queries per run).
+Table: Table 5b. Earlier Nov 2026 `MicroSkill`-only pilot latency (ms) of directed 3–5-hop prerequisite shortest-path queries (50 warm-up + 100 measured queries per run).
 
-Across all seven runs per scale, per-run P50 latency stayed between 6.01 and 20.27 ms and did not increase monotonically with graph size. The spread within one scale across days (e.g., 1k: 8.23 to 12.77 ms) was comparable to or larger than the spread between scales on the same day. The 25 November rounds, run while the development stack was active, were slower at every scale than both the 24 and 26 November runs, indicating that host state affected absolute values more than graph size in this range.
+Across all seven Nov pilot runs per scale, per-run P50 latency stayed between 6.01 and 20.27 ms and did not increase monotonically with graph size; host state (active development stack on 25 Nov vs. isolated runs on 24/26 Nov) affected absolute values more than graph size.
 
-> **Figure 4 (to be drawn).** P50 latency per run by scale, grouped by day (dot plot with median lines).
+> **Figure 4 (to be drawn).** Neo4j vs. PostgreSQL latency distributions (mean, P50, P95) at 1k (6.1k rels) and 10k (511k rels).
 
 ### 5.3 RQ3: Adaptive pathway outcomes
 
@@ -340,7 +360,7 @@ Structured matching reproduced more of the shared expert priorities than the tex
 
 ### 6.2 RQ2
 
-On this workload, directed prerequisite queries at depth 3–5 stayed in the low tens of milliseconds up to 10,000 nodes, and measurement noise dominated any size effect. For an interactive pathway planner that issues a handful of such queries per request, query latency is therefore unlikely to be the bottleneck at this scale. The result does not characterize mixed production ontologies, concurrent users, data loading and update costs, or asymptotic behavior. An earlier diagnostic audit of a legacy benchmark service found mislabeled scales and adjusted timings; the standalone runner used here was built to remove those issues.
+On the 8-layer, 9-relationship ontology, Neo4j 5.26.34 sustained sub-10 ms P95 latency up to 10,000 nodes and 511,000 relationships (mean 4.74 → 6.10 ms; P95 6.42 → 9.32 ms), outperforming indexed PostgreSQL 17.6 `WITH RECURSIVE` by **4.26x** at 1k (20.18 ms) and **6.91x** at 10k (42.13 ms, P95 71.67 ms). Because Neo4j traverses pre-linked pointers via index-free adjacency rather than repeating B-tree joins per hop, tail latency remains tightly bounded even as edge count grows ~84×. For an interactive pathway planner issuing multi-hop prerequisite queries per request, native graph traversal avoids relational recursive-CTE tail spikes. An earlier diagnostic audit of a legacy benchmark service (22 Nov) found mislabeled scales and adjusted timings; both the Nov 24–26 standalone runner and the Dec 9 `PlatformGraphBenchmarkService` runner replace that legacy audit.
 
 ### 6.3 RQ3
 
@@ -354,19 +374,19 @@ Taken together, the three experiments suggest that (i) explicit role–skill–m
 
 **Construct validity.** RQ1 measures exact-ID agreement with the intersection of two reviewers' priority lists, not graded relevance across the catalog; equivalent alternative modules receive no credit. RQ2 measures driver-side latency for one structural query, not pathway planning or end-to-end response time. RQ3 measures distance to official target attainment in a simulator, not human learning.
 
-**Internal validity.** In RQ1, the same role definitions generate both the catalog bindings G0 uses and the learning needs shown to reviewers, which favors G0. In RQ2, each scale has one graph seed and 100 measured queries per run; exports keep only 30 raw timings, and host state changed absolute values across days. In RQ3, all policies share learner states, random streams, costs and production scoring and recalculation code; the learner model and its parameters remain assumptions, which ten sensitivity settings and an equal-knowledge control limit but do not remove.
+**Internal validity.** In RQ1, the same role definitions generate both the catalog bindings G0 uses and the learning needs shown to reviewers, which favors G0. In RQ2, the 9 Dec benchmark executes 1,000 balanced queries per scale and engine on a single synthetic 8-layer seed per scale sequentially (without concurrent multi-user load), while the earlier Nov pilot exports keep only 30 raw timings per 100-query run and varied with host state. In RQ3, all policies share learner states, random streams, costs and production scoring and recalculation code; the learner model and its parameters remain assumptions, which ten sensitivity settings and an equal-knowledge control limit but do not remove.
 
-**External validity.** All results concern one role family, one synthetic 72-module catalog, synthetic profiles, a synthetic prerequisite-only graph and an uncalibrated learner model. They do not transfer to other roles, real employees, mixed production ontologies or concurrent load.
+**External validity.** All results concern one role family, one synthetic 72-module catalog, synthetic profiles, synthetic ontologies (up to 10k nodes / 511k rels) and an uncalibrated learner model. They do not transfer directly to other roles, real employees or concurrent production load.
 
-**Conclusion validity.** RQ1 rests on 50 profiles, so one profile changes Hit Rate@5 by two percentage points. In RQ3, replicates quantify simulation noise; the 100 profiles are the independent units of the bootstrap. RQ2 reports ranges across rounds and days and makes no significance claim.
+**Conclusion validity.** RQ1 rests on 50 profiles, so one profile changes Hit Rate@5 by two percentage points. In RQ3, replicates quantify simulation noise; the 100 profiles are the independent units of the bootstrap. In RQ2, the 9 Dec benchmark reports descriptive latency distributions (mean, P50, P95, StdDev) across 1,000 balanced queries per scale and engine and speedup ratios, while the Nov pilot reports ranges across rounds and days; neither makes a formal hypothesis-test claim.
 
 **Review status.** The catalog, prerequisite relations, RQ1 reference and RQ3 simulator have not yet been reviewed by an independent expert. All results are pilot results.
 
 ## 8 Conclusion and Future Work
 
-We evaluated an implemented knowledge graph-based adaptive learning system for workforce development through three reproducible experiments. Structured graph matching agreed with a two-expert consensus shortlist more often than a TF–IDF baseline (Hit Rate@5 0.96 vs. 0.82). Directed 3–5-hop prerequisite queries in Neo4j had per-run P50 latencies between roughly 6 and 20 ms from 1,000 to 10,000 nodes, with no monotonic size effect. In simulation, evidence-driven recalculation reduced the remaining target distance more than a fixed static pathway (ΔD = +0.043), entirely within learners who had unachieved prerequisites, and slightly less than a static curriculum that front-loads all prerequisites.
+We evaluated an implemented knowledge graph-based adaptive learning system for workforce development through three reproducible experiments. Structured graph matching agreed with a two-expert consensus shortlist more often than a TF–IDF baseline (Hit Rate@5 0.96 vs. 0.82). Across 1,000 balanced 3–5-hop queries on the 8-layer, 9-relationship ontology, Neo4j 5.26.34 maintained 4.74 ms mean latency at 1,000 nodes (6,100 relationships) and 6.10 ms at 10,000 nodes (511,000 relationships), achieving **4.26x** and **6.91x** speedup over indexed PostgreSQL 17.6 `WITH RECURSIVE` (20.18 ms and 42.13 ms). In simulation, evidence-driven recalculation reduced the remaining target distance more than a fixed static pathway (ΔD = +0.043), entirely within learners who had unachieved prerequisites, and slightly less than a static curriculum that front-loads all prerequisites.
 
-Future work includes: complete 0/1/2 expert relevance labels over the full catalog to enable recall and nDCG; independent expert review of the catalog and simulator; multiple graph seeds, larger query blocks and mixed ontologies for RQ2; calibrating the learner model with real assessment logs; testing a hybrid front-load/supplement policy; and a field study with employees.
+Future work includes: complete 0/1/2 expert relevance labels over the full catalog to enable recall and nDCG; independent expert review of the catalog and simulator; multi-user concurrent load testing beyond 10,000 nodes for RQ2; calibrating the learner model with real assessment logs; testing a hybrid front-load/supplement policy; and a field study with employees.
 
 ## Ethics Statement
 
@@ -413,9 +433,10 @@ All data are synthetic; no employee data were used. The catalog, profiles, conse
 | Supplementation transition (Algorithm 2) | 3.4 | `backend/src/main/java/com/adaptlearngraph/services/RequirementPathwayRecalculationService.java`, `supplement` |
 | RQ1 rerun reproduces identical numbers | 5.1 | [evidence-rq1/results/20261126-rerun/report.json](evidence-rq1/results/20261126-rerun/report.json) |
 | RQ1 by-level results, 24 profiles with < 5 exact candidates | 5.1 | same report, `byRoleLevel`, `profilesWithFewerThan5ExactGraphCandidates` |
-| RQ2 24 Nov single runs | 5.2, Table 5 | [evidence-rq2/results/20261124-standalone/](evidence-rq2/README.md) |
-| RQ2 25 Nov three rounds | 5.2, Table 5 | [evidence-rq2/results/20261125-rerun/summary.json](evidence-rq2/results/20261125-rerun/summary.json) |
-| RQ2 26 Nov three rounds | 5.2, Table 5 | [evidence-rq2/results/20261126-rerun/summary.json](evidence-rq2/results/20261126-rerun/summary.json) |
+| RQ2 9 Dec 8-layer Neo4j vs. PostgreSQL (1k & 10k, 1,000 queries) | 5.2, Table 5a | [../data/rq2/rq2-defense-data.json](../data/rq2/rq2-defense-data.json), [../results/rq2/20261209-neo4j-vs-postgresql/result-1k.json](../results/rq2/20261209-neo4j-vs-postgresql/result-1k.json), [../results/rq2/20261209-neo4j-vs-postgresql/result-10k.json](../results/rq2/20261209-neo4j-vs-postgresql/result-10k.json), [evidence-rq2/results/20261209-neo4j-vs-postgresql/README.md](evidence-rq2/results/20261209-neo4j-vs-postgresql/README.md) |
+| RQ2 24 Nov single runs (pilot) | 5.2, Table 5b | [evidence-rq2/results/20261124-standalone/](evidence-rq2/README.md) |
+| RQ2 25 Nov three rounds (pilot) | 5.2, Table 5b | [evidence-rq2/results/20261125-rerun/summary.json](evidence-rq2/results/20261125-rerun/summary.json) |
+| RQ2 26 Nov three rounds (pilot) | 5.2, Table 5b | [evidence-rq2/results/20261126-rerun/summary.json](evidence-rq2/results/20261126-rerun/summary.json) |
 | Legacy service audit invalid for scaling | 6.2 | [evidence-rq2/results/20261122-current-service-audit/RESULTS.md](evidence-rq2/results/20261122-current-service-audit/RESULTS.md) |
 | RQ3 trajectories, ΔD, strata, sensitivity | 5.3, Tables 6–8 | [evidence-rq3/results/20261125-r2-runtime-parity/report.json](evidence-rq3/results/20261125-r2-runtime-parity/report.json) |
 | RQ3 rerun byte-identical | 5.3 | [evidence-rq3/results/20261126-rerun-verify/](evidence-rq3/README.md) |

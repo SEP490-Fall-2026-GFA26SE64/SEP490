@@ -182,8 +182,23 @@ Chi tiết trong [evidence](evidence/rq2/20261125-rerun/README.md); file từng 
 - Độ trễ không tăng đơn điệu từ 1k lên 10k.
 - Mọi lần chạy ngày 25/11 đều chậm hơn các lần chạy đơn ngày 24/11, nên trạng thái máy quan trọng hơn kích thước đồ thị trong khoảng này.
 
+## Benchmark đa tầng Neo4j so với PostgreSQL (09/12/2026)
+
+Chạy qua `PlatformGraphBenchmarkService` và `Rq2BenchmarkSeedBootstrap` trên cùng bộ dữ liệu ontology năng lực giả lập 8 tầng (`Department`, `JobPosition`, `TargetRole`, `Level`, `Competency`, `MicroSkill`, `LearningModule`, `Certificate`) và 9 loại quan hệ giữa **Neo4j `5.26.34`** (`allShortestPaths`) và **PostgreSQL `17.6`** (`WITH RECURSIVE` trên `rq2_benchmark_edge` có đánh chỉ mục + 8 bảng chuẩn hoá), với 50 truy vấn khởi động và **1.000 truy vấn đo cân bằng** (334 × 3-hop, 333 × 4-hop, 333 × 5-hop) cho mỗi quy mô và engine:
+
+| Quy mô | Nodes / Cạnh | Engine | Mean (ms) | P50 (ms) | P95 (ms) | Min / Max (ms) | StdDev (ms) | Tổng (ms) | Tăng tốc |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| `1k` | 1.000 / 6.100 | Neo4j 5.26.34 | 4.74 | 4.65 | 6.42 | 2.87 / 16.71 | 1.08 | 4,742.15 | **4.26x** |
+| `1k` | 1.000 / 6.100 | PostgreSQL 17.6 | 20.18 | 19.57 | 25.61 | 15.50 / 36.34 | 2.63 | 20,184.93 | — |
+| `10k` | 10.000 / 511.000 | Neo4j 5.26.34 | 6.10 | 6.14 | 9.32 | 2.65 / 18.91 | 2.01 | 6,096.65 | **6.91x** |
+| `10k` | 10.000 / 511.000 | PostgreSQL 17.6 | 42.13 | 38.15 | 71.67 | 19.23 / 106.03 | 15.90 | 42,129.95 | — |
+
+Hiện vật phục vụ bảo vệ:
+Hiện vật dữ liệu và kết quả:
+- Dữ liệu đầu vào (`db/neo4j/`, `db/postgresql/`, `node-pairs/`, và file tổng hợp): [data/rq2/](data/rq2/), [rq2-defense-data.json](data/rq2/rq2-defense-data.json)
+- Kết quả chạy (`result-1k.json`, `result-10k.json`): [result-1k.json](results/rq2/20261209-neo4j-vs-postgresql/result-1k.json), [result-10k.json](results/rq2/20261209-neo4j-vs-postgresql/result-10k.json)
+
 **Còn thiếu so với protocol:**
-- Mỗi quy mô chỉ có một seed đồ thị.
-- 100 thay vì 1.000 truy vấn đo.
-- Mỗi file xuất chỉ giữ 30 thời gian đo thô.
-- Chưa phân rã theo độ sâu.
+- Mỗi quy mô dùng một seed đồ thị xác định (chưa chạy lặp nhiều seed).
+- File xuất lưu thống kê trên cả 1.000 lượt đo kèm 30 mẫu đo đầu (`first30Runs`).
+- Chưa tách thống kê độ trễ theo từng độ sâu 3/4/5 hops trong bản tổng hợp JSON.
