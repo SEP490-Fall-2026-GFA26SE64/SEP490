@@ -20,6 +20,11 @@ public final class RuleAssessmentDemoService {
             || attemptId != null && attempts.lotusAutoFillAllowed(attemptId, this::lotusAllowed);
     }
 
+    /** RIASEC is a questionnaire, not an assessment paper; do not relax paper autofill guards. */
+    public boolean riasecAutoFillAccess() {
+        return attempts.autoFillAllowed(actor -> allowed(actor) || lotusAllowed(actor));
+    }
+
     public RuleAssessmentAttemptService.View autoFill(UUID id, long expectedRevision, UUID key) {
         return attempts.autoFill(id, expectedRevision, key, this::allowed, this::lotusAllowed);
     }

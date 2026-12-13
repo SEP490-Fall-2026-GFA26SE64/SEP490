@@ -196,6 +196,7 @@ services:
       <<: *backend-environment
       SPRING_PROFILES_ACTIVE: local,workspace-baseline,workspace-development
       WORKSPACE_LOTUS_SEED_REPLACE_LEGACY: ${WORKSPACE_LOTUS_SEED_REPLACE_LEGACY:-false}
+      WORKSPACE_LOTUS_SEED_EXPAND_BACKEND: ${WORKSPACE_LOTUS_SEED_EXPAND_BACKEND:-false}
       DEMO_LOTUS_HANH_RESET_TOKEN: ${DEMO_LOTUS_HANH_RESET_TOKEN:-}
       RIASEC_ENABLED: ${RIASEC_ENABLED:-true}
       RIASEC_OLLAMA_URL: http://riasec-ollama:11434
