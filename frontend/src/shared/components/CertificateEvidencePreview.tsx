@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { useQuery } from '@tanstack/react-query'
 import { Check, Copy, Download, ExternalLink, FileText, ImageIcon, Link2, Maximize2, RotateCw, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { certificateFilePath, readCertificateFile, type CertificateSubmission } from '../api/certificates'
 import { useTranslation } from '../i18n/LanguageContext'
-import { cn } from '../lib/utils'
+import { cn, formatEvidenceSize } from '../lib/utils'
 import { InitialPathwayFeedback } from './InitialPathwayFeedback'
 import { Text } from './typography/Text'
 import { Badge } from './ui/Badge'
@@ -13,27 +13,26 @@ import { LoadingCard } from './ui/LoadingCard'
 
 type Evidence = Pick<CertificateSubmission, 'id' | 'evidenceKind' | 'link' | 'filename' | 'mediaType' | 'byteSize'>
 
-export function formatEvidenceSize(bytes: number | null, locale: string) {
-  if (bytes === null) return null
-  if (bytes < 1024) return `${bytes.toLocaleString(locale)} B`
-  if (bytes < 1048576) return `${(bytes / 1024).toLocaleString(locale, { maximumFractionDigits: 1 })} KB`
-  return `${(bytes / 1048576).toLocaleString(locale, { maximumFractionDigits: 2 })} MB`
-}
-
 function linkHost(link: string) {
   try { return new URL(link).host } catch { return link }
 }
 
+function createBlobUrlStore(blob: Blob | null | undefined) {
+  let url: string | null = null
+  return {
+    snapshot: () => url,
+    subscribe: (notify: () => void) => {
+      url = blob ? URL.createObjectURL(blob) : null
+      notify()
+      return () => { if (url) URL.revokeObjectURL(url); url = null }
+    },
+  }
+}
+
 /** Manages an object URL for a Blob/File and revokes it cleanly on change or unmount. */
 function useBlobUrl(blob: Blob | null | undefined) {
-  const [url, setUrl] = useState<string | null>(null)
-  useEffect(() => {
-    if (!blob) { setUrl(null); return }
-    const objectUrl = URL.createObjectURL(blob)
-    setUrl(objectUrl)
-    return () => { URL.revokeObjectURL(objectUrl) }
-  }, [blob])
-  return url
+  const resource = useMemo(() => createBlobUrlStore(blob), [blob])
+  return useSyncExternalStore(resource.subscribe, resource.snapshot, () => null)
 }
 
 /** Inline viewer for submitted certificate evidence: PDF/image render in place with zoom, rotate, fullscreen & download. */
@@ -163,8 +162,14 @@ function EvidenceViewerFrame({
   const [zoom, setZoom] = useState(100)
   const [rotation, setRotation] = useState(0)
   const [fullscreen, setFullscreen] = useState(false)
+  const [source, setSource] = useState(blob)
 
-  useEffect(() => { setZoom(100); setRotation(0); setFullscreen(false) }, [blob])
+  if (source !== blob) {
+    setSource(blob)
+    setZoom(100)
+    setRotation(0)
+    setFullscreen(false)
+  }
   useEffect(() => {
     if (!fullscreen) return
     const onKey = (event: KeyboardEvent) => {
