@@ -135,7 +135,7 @@ export const en = {
     review: { open: 'Review', back: 'Back to edit', title: 'Review before activation', compare: 'Compared with active {name} · {n} changed', noChanges: 'Same settings as active {name}.', first: 'No active version yet — activating creates the first version.', new: 'After activation', warning: 'Replaces the active policy for new baseline assessments of this Role. Attempts already in progress keep their papers and deadlines.', reason: 'Review your settings before activating, or save a draft for later.' },
     saveDraft: 'Save draft', saveActivate: 'Save & Activate', unsaved: 'Unsaved changes', configure: 'Configure',
     history: { timeline: 'Timeline', compare: 'Compared with {name}', firstVersion: 'First version: nothing earlier to compare.', changes: '{n} changed', noChanges: 'No changes', setting: 'Setting', seconds: 'Seconds per question', attempts: 'Maximum attempts', wait: 'Retake wait (minutes)', draft: 'Saved draft', abandoned: 'Abandoned draft', active: 'Active', replaced: 'Replaced', empty: 'No saved versions or drafts yet.', valueNote: 'Knowledge levels show correct/questions per Skill.', legacy: 'Historical Role level policy · read only' },
-    filters: { label: 'Filter by status', WORKLIST: 'Needs action', UNCONFIGURED: 'Not configured', DRAFT: 'Drafts', ALL: 'All incl. waiting' },
+    filters: { label: 'Filter by status', WORKLIST: 'Needs action', UNCONFIGURED: 'Not configured', DRAFT: 'Drafts', ALL: 'All Roles' },
     fixCatalog: 'Complete Role catalog', disabledReason: 'Complete the Role catalog before configuring.',
   },
   baselineWizard: {
