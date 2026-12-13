@@ -1,0 +1,205 @@
+{
+  "runId": "20261213-constraint-metrics",
+  "profiles": 50,
+  "k": 5,
+  "sources": {
+    "G0/C0 top-5": "evidence-rq1/results/20261126-rerun/report.json",
+    "BM25": "analysis/build_rq1_blind_pool.py (k1=1.2, b=0.75)",
+    "profiles": "data/rq1/profiles-v0.1/gold50-profiles.jsonl"
+  },
+  "definitions": {
+    "needCoverage": "|distinct needs (skill, level) taught by the top-5| / min(|needs|, 5)",
+    "onTargetRate": "distinct needs taught at the exact level / 5",
+    "violationRate": "modules that teach no need at its level / 5 (redundant second modules for a covered need are not violations)",
+    "categories": "ON_TARGET, REDUNDANT (same need already covered higher), WRONG_LEVEL (needed skill, other level), ALREADY_ACHIEVED (official evidence), BASELINE_PASSED (passed initial test), NOT_REQUIRED (not in target)",
+    "identicalOutcomePairs": "pairs in the top-5 whose learning outcomes are word-for-word identical"
+  },
+  "caveat": "G0 satisfies on-target by construction when enough matching modules exist; this is a constraint check, not perceived relevance.",
+  "summary": {
+    "G0": {
+      "needCoverage": 0.959,
+      "onTargetRate": 0.644,
+      "violationRate": 0.264,
+      "identicalOutcomePairs": 0.46,
+      "firstModuleOnTarget": 1.0,
+      "violationsByType": {
+        "ON_TARGET": 161,
+        "REDUNDANT": 23,
+        "WRONG_LEVEL": 4,
+        "ALREADY_ACHIEVED": 22,
+        "BASELINE_PASSED": 20,
+        "NOT_REQUIRED": 20
+      },
+      "byLevel": {
+        "Junior": {
+          "needCoverage": 0.9618,
+          "onTargetRate": 0.6941,
+          "violationRate": 0.2235
+        },
+        "Middle": {
+          "needCoverage": 0.9529,
+          "onTargetRate": 0.6118,
+          "violationRate": 0.2824
+        },
+        "Senior": {
+          "needCoverage": 0.9625,
+          "onTargetRate": 0.625,
+          "violationRate": 0.2875
+        }
+      }
+    },
+    "C0": {
+      "needCoverage": 0.6517,
+      "onTargetRate": 0.384,
+      "violationRate": 0.58,
+      "identicalOutcomePairs": 0.32,
+      "firstModuleOnTarget": 0.64,
+      "violationsByType": {
+        "ON_TARGET": 96,
+        "REDUNDANT": 9,
+        "WRONG_LEVEL": 133,
+        "ALREADY_ACHIEVED": 6,
+        "BASELINE_PASSED": 4,
+        "NOT_REQUIRED": 2
+      },
+      "byLevel": {
+        "Junior": {
+          "needCoverage": 0.6039,
+          "onTargetRate": 0.3765,
+          "violationRate": 0.6118
+        },
+        "Middle": {
+          "needCoverage": 0.7039,
+          "onTargetRate": 0.4118,
+          "violationRate": 0.5176
+        },
+        "Senior": {
+          "needCoverage": 0.6469,
+          "onTargetRate": 0.3625,
+          "violationRate": 0.6125
+        }
+      }
+    },
+    "BM25": {
+      "needCoverage": 0.6303,
+      "onTargetRate": 0.392,
+      "violationRate": 0.564,
+      "identicalOutcomePairs": 0.42,
+      "firstModuleOnTarget": 0.64,
+      "violationsByType": {
+        "ON_TARGET": 98,
+        "REDUNDANT": 11,
+        "WRONG_LEVEL": 91,
+        "ALREADY_ACHIEVED": 16,
+        "BASELINE_PASSED": 25,
+        "NOT_REQUIRED": 9
+      },
+      "byLevel": {
+        "Junior": {
+          "needCoverage": 0.6333,
+          "onTargetRate": 0.4353,
+          "violationRate": 0.5176
+        },
+        "Middle": {
+          "needCoverage": 0.6176,
+          "onTargetRate": 0.3765,
+          "violationRate": 0.5765
+        },
+        "Senior": {
+          "needCoverage": 0.6406,
+          "onTargetRate": 0.3625,
+          "violationRate": 0.6
+        }
+      }
+    }
+  },
+  "primaryTests": [
+    {
+      "comparison": "needCoverage G0 - C0",
+      "meanDifference": 0.3073,
+      "bootstrapCi95": [
+        0.2303,
+        0.3897
+      ],
+      "positive": 32,
+      "zero": 18,
+      "negative": 0,
+      "pValue": 7.340616900246187e-07,
+      "rankBiserial": 1.0,
+      "pHolm": 7.340616900246187e-07
+    },
+    {
+      "comparison": "violationRate G0 - C0",
+      "meanDifference": -0.316,
+      "bootstrapCi95": [
+        -0.396,
+        -0.24
+      ],
+      "positive": 0,
+      "zero": 16,
+      "negative": 34,
+      "pValue": 3.226762760114268e-07,
+      "rankBiserial": -1.0,
+      "pHolm": 6.453525520228536e-07
+    }
+  ],
+  "secondaryTests": [
+    {
+      "comparison": "needCoverage G0 - BM25",
+      "meanDifference": 0.3287,
+      "bootstrapCi95": [
+        0.259,
+        0.399
+      ],
+      "positive": 36,
+      "zero": 14,
+      "negative": 0,
+      "pValue": 1.461760093807016e-07,
+      "rankBiserial": 1.0,
+      "pHolm": 4.3852802814210485e-07
+    },
+    {
+      "comparison": "needCoverage BM25 - C0",
+      "meanDifference": -0.0213,
+      "bootstrapCi95": [
+        -0.1073,
+        0.0637
+      ],
+      "positive": 15,
+      "zero": 20,
+      "negative": 15,
+      "pValue": 0.6943914137559594,
+      "rankBiserial": -0.082,
+      "pHolm": 1.0
+    },
+    {
+      "comparison": "violationRate G0 - BM25",
+      "meanDifference": -0.3,
+      "bootstrapCi95": [
+        -0.364,
+        -0.236
+      ],
+      "positive": 0,
+      "zero": 13,
+      "negative": 37,
+      "pValue": 9.428333577832479e-08,
+      "rankBiserial": -1.0,
+      "pHolm": 3.7713334311329917e-07
+    },
+    {
+      "comparison": "violationRate BM25 - C0",
+      "meanDifference": -0.016,
+      "bootstrapCi95": [
+        -0.072,
+        0.04
+      ],
+      "positive": 15,
+      "zero": 19,
+      "negative": 16,
+      "pValue": 0.5640212818939532,
+      "rankBiserial": -0.117,
+      "pHolm": 1.0
+    }
+  ],
+  "testMethod": "Wilcoxon signed-rank (two-sided, zero differences dropped), paired bootstrap 95% CI (10000 resamples, seed 20261212), Holm within each family"
+}

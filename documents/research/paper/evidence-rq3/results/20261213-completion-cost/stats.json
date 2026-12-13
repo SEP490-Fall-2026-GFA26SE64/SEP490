@@ -1,0 +1,70 @@
+{
+  "source": "per-profile.csv",
+  "profiles": 100,
+  "tests": [
+    {
+      "comparison": "S0 - A0",
+      "meanDifference": 14.6793,
+      "positive": 74,
+      "zero": 26,
+      "negative": 0,
+      "wilcoxonStatistic": 0.0,
+      "p": 7.731935839492252e-14,
+      "rankBiserial": 1.0
+    },
+    {
+      "comparison": "A0 - S1",
+      "meanDifference": 1.798,
+      "positive": 73,
+      "zero": 26,
+      "negative": 1,
+      "wilcoxonStatistic": 4.0,
+      "p": 9.095346170118415e-14,
+      "rankBiserial": 0.9971
+    }
+  ],
+  "strata": {
+    "HAS_UNACHIEVED_PREREQUISITES": {
+      "n": 75,
+      "S0": 62.53,
+      "A0": 42.95,
+      "S1": 40.56
+    },
+    "ALL_PREREQUISITES_ALREADY_ACHIEVED": {
+      "n": 25,
+      "S0": 14.68,
+      "A0": 14.68,
+      "S1": 14.68
+    },
+    "Junior": {
+      "n": 34,
+      "S0": 49.65,
+      "A0": 34.71,
+      "S1": 32.65
+    },
+    "Middle": {
+      "n": 33,
+      "S0": 49.42,
+      "A0": 35.53,
+      "S1": 33.92
+    },
+    "Senior": {
+      "n": 33,
+      "S0": 52.66,
+      "A0": 37.46,
+      "S1": 35.75
+    }
+  },
+  "meanLearningActions": {
+    "S0": 25.283,
+    "A0": 17.943,
+    "S1": 17.044
+  },
+  "learningEqualsAssessments": true,
+  "hoursIllustration": {
+    "assumption": "2 h per module learning action, 1 h per assessment attempt (illustrative, not measured)",
+    "S0": 75.8,
+    "A0": 53.8,
+    "S1": 51.1
+  }
+}

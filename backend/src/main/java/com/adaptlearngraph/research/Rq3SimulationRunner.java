@@ -322,6 +322,19 @@ public final class Rq3SimulationRunner {
     private final List<ProfileInput> profiles;
     private final Map<String, List<ReqSpec>> prerequisiteMap;
     private final Set<ReqSpec> allCatalogRequirements;
+    /**
+     * Sensitivity only (default 0, which leaves every published run unchanged): share of a learner's unachieved
+     * prerequisites, outside the learning needs, that the learner already knows without official evidence.
+     * Selected requirements start with the hidden knowledge of officially achieved ones (0.80-0.95).
+     */
+    private double latentKnownPrerequisiteShare = 0.0;
+
+    /** Sets the latent-known prerequisite share for subsequent runs (sensitivity analysis only). */
+    public Rq3SimulationRunner withLatentKnownPrerequisiteShare(double share) {
+        if (share < 0.0 || share > 1.0) throw new IllegalArgumentException("Share must be in [0, 1]");
+        this.latentKnownPrerequisiteShare = share;
+        return this;
+    }
     private final RulePathwayCatalog.Snapshot catalog;
     private final Map<String, String> engineSourceSha256;
     private final Map<String, String> inputSha256;
@@ -554,6 +567,18 @@ public final class Rq3SimulationRunner {
             else if (profile.baselineExemptKeys().contains(r.key())) z0 = 0.34 + 0.24 * u;
             else z0 = 0.20 + 0.18 * u;
             z.put(r.key(), z0);
+        }
+        if (latentKnownPrerequisiteShare > 0.0) {
+            // Same unachieved-prerequisite set that S1 front-loads; draws are keyed so all policies share them.
+            List<ReqSpec> expanded = new ArrayList<>();
+            Set<String> visitedLatent = new LinkedHashSet<>();
+            for (ReqSpec need : profile.learningNeeds()) addWithPrerequisitesTopological(need, officialKeys, visitedLatent, expanded, new LinkedHashMap<>());
+            for (ReqSpec r : expanded) {
+                if (needKeys.contains(r.key())) continue;
+                if (uniform01(replicateSeed + "|latent_known|" + profile.profileId() + "|" + r.key()) < latentKnownPrerequisiteShare) {
+                    z.put(r.key(), 0.80 + 0.15 * uniform01(replicateSeed + "|latent_z|" + profile.profileId() + "|" + r.key()));
+                }
+            }
         }
 
         Plan plan = refresh(request, initialPlan(request, profile, policy, officialKeys), officialByProofKey);

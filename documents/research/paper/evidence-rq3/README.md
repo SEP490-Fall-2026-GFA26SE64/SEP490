@@ -24,6 +24,8 @@ Lưu ý thuật ngữ: hệ thống được đánh giá là **evidence-driven r
 | `results/20261125-r2-runtime-parity/run-manifest.json` | Commit, SHA-256 của 8 file engine và 5 input, thời gian chạy 254 s |
 | `results/20261125-r2-runtime-parity/SHA256SUMS.txt` | Checksum gốc (gồm cả 2 file log lớn không sao chép) |
 | `results/20261126-rerun-verify/` | Lần chạy lại ngày 26/11: `report.json` giống từng byte với r2 |
+| `results/20261213-completion-cost/` | Bảng 7b: chi phí tới khi học xong (ngân sách 400, không bị cắt). Kiểm định trong `stats.json`. Xem [README](results/20261213-completion-cost/README.md) |
+| `results/20261213-latent-prereq/` | Bảng 8b: kịch bản tiên quyết chưa đạt nhưng đã biết (share 0–1). Dòng share = 0 khớp r2. Xem [README](results/20261213-latent-prereq/README.md) |
 
 **Không sao chép** (10 MB, xem tại chỗ): [`events.jsonl.gz`](../../results/rq3/20261125-r2-runtime-parity/events.jsonl.gz) (265.904 sự kiện phía policy) và [`hidden-state.jsonl.gz`](../../results/rq3/20261125-r2-runtime-parity/hidden-state.jsonl.gz) (trạng thái ẩn chỉ evaluator thấy).
 
@@ -49,6 +51,17 @@ java -cp backend/target/classes:<maven classpath> com.adaptlearngraph.research.R
 - S1 − A0 = −0.0136, CI 95% [−0.0177, −0.0098].
 - 25 hồ sơ đã đạt mọi tiên quyết: ba chính sách cho kết quả giống hệt (ΔD = 0).
 - Độ nhạy: ΔD dương ở cả 10 cấu hình (+0.0177 tới +0.0524); S1 luôn thấp hơn A0.
+
+## Hai góc nhìn trong paper (từ 13/12/2026)
+
+Paper báo cáo RQ3 theo hai góc nhìn bổ sung cho nhau (Bảng 6a):
+
+| Góc nhìn | Chỉ số | S0 | A0 | S1 |
+|---|---|---:|---:|---:|
+| Ngân sách cố định (40) | D(u, 40) | 0.613 | 0.570 | 0.557 |
+| Học đến xong (ngân sách 400) | Chi phí tới khi học xong (đơn vị) | 50.6 | 35.9 | 34.1 |
+
+D(u, 40) là chỉ số chính đã định trước. Góc nhìn học đến xong được thêm sau pilot, vì ở ngân sách 40 khoảng một nửa số lần chạy chưa học xong. Paper ghi rõ điều này ở mục 4.4. Hai kiểm định của nó được đưa vào cùng nhóm hiệu chỉnh Holm với bốn kiểm định chính (`analysis/compute_stats.py`, `analysis/stats.json`). Chi tiết ở [results/20261213-completion-cost/](results/20261213-completion-cost/README.md).
 
 ## Giới hạn
 

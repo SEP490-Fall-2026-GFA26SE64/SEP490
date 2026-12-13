@@ -1,0 +1,838 @@
+{
+  "analysis" : "RQ3 latent-known prerequisite sensitivity",
+  "generatedAt" : "2026-12-13T12:51:29.532503Z",
+  "gitCommit" : "d19783ac",
+  "gitWorkingTree" : "uncommitted changes may be present; engineSourceSha256 identifies the exact sources",
+  "baseSeed" : 20261125,
+  "replicates" : 30,
+  "profiles" : 100,
+  "primaryParameters" : {
+    "eta" : 0.2,
+    "guess" : 0.2,
+    "slip" : 0.1,
+    "lambda" : 0.5,
+    "budget" : 40,
+    "learningCost" : 1.0,
+    "assessmentCost" : 1.0,
+    "equalKnowledge" : false
+  },
+  "definition" : "For each learner and replicate, each unachieved prerequisite outside the learning needs (the set S1 front-loads) is independently marked as already known with probability = share; its initial hidden knowledge is then drawn from 0.80-0.95 (the range used for officially achieved requirements). It still has no official evidence. Draws are keyed by seed, learner and requirement, so all three policies see the same learners.",
+  "deltaSigns" : "deltaS0minusA0 > 0 and deltaS1minusA0 > 0 mean A0 is closer to the target",
+  "runtimeSeconds" : 38,
+  "engineSourceSha256" : {
+    "backend/src/main/java/com/adaptlearngraph/entities/domain/RequirementPathway.java" : "234073149f4e3f0a8e0e5c797bb72d8c7ba6a2f165a92ee883a15acdc1cf6d24",
+    "backend/src/main/java/com/adaptlearngraph/entities/domain/RuleAssessment.java" : "edddee3e5a69de5270788ce53ffd4979d4675345fb276adf10d46875955a8eb4",
+    "backend/src/main/java/com/adaptlearngraph/entities/domain/RuleAssessmentDecision.java" : "03c2ed2e78579a6c5234b351765df15c4769173186d400f2970ae9c94ee27be8",
+    "backend/src/main/java/com/adaptlearngraph/research/Rq3Distance.java" : "11918cffd2ec3c2b9cd89687e06a738a53cc66ae18ec52f95eabc4971e2bae11",
+    "backend/src/main/java/com/adaptlearngraph/research/Rq3SimulationRunner.java" : "b4daafae907a8e1c5dd1351a5073498a51a4912ed9aee1b8ca850ae63d998a2e",
+    "backend/src/main/java/com/adaptlearngraph/services/RequirementPathwayGenerationService.java" : "dae7645c7b584b2573c751d569bfe33efde5ae503bb23c7b4df46629a1dc6c17",
+    "backend/src/main/java/com/adaptlearngraph/services/RequirementPathwayPlanningService.java" : "469b360e02cd8da730e66b2525ba494ef6a11fbff4fc985b4d0450ba6e1a4e26",
+    "backend/src/main/java/com/adaptlearngraph/services/RequirementPathwayRecalculationService.java" : "6e5744057cee8cf7acd03f3f0b8ed22a12f5ad62740bdc31ebfe55e4e3f4282c"
+  },
+  "rows" : [ {
+    "latentKnownPrerequisiteShare" : 0.0,
+    "dS0" : 0.6128,
+    "dA0" : 0.5701,
+    "dS1" : 0.5565,
+    "gapS0" : 0.2616,
+    "gapA0" : 0.1921,
+    "gapS1" : 0.1617,
+    "targetTrajectoryS0" : {
+      "0" : 0.7067,
+      "10" : 0.6792,
+      "20" : 0.6541,
+      "30" : 0.6322,
+      "40" : 0.6128
+    },
+    "targetTrajectoryA0" : {
+      "0" : 0.7067,
+      "10" : 0.6748,
+      "20" : 0.6363,
+      "30" : 0.5995,
+      "40" : 0.5701
+    },
+    "targetTrajectoryS1" : {
+      "0" : 0.7067,
+      "10" : 0.6605,
+      "20" : 0.6186,
+      "30" : 0.5834,
+      "40" : 0.5565
+    },
+    "deltaS0minusA0" : {
+      "mean" : 0.0427,
+      "ci95Low" : 0.0342,
+      "ci95High" : 0.052,
+      "stdErr" : 0.0046
+    },
+    "deltaS1minusA0" : {
+      "mean" : -0.0136,
+      "ci95Low" : -0.0177,
+      "ci95High" : -0.0098,
+      "stdErr" : 0.002
+    },
+    "a0WinsTiesLossesVsS0" : [ 72, 27, 1 ],
+    "a0BetterTiesWorseVsS1" : [ 0, 31, 69 ],
+    "a0MeanSupplementedPrerequisites" : 1.2617,
+    "meanLearningActions" : {
+      "S1" : 13.793,
+      "A0" : 14.0837,
+      "S0" : 14.9407
+    },
+    "meanAssessments" : {
+      "S1" : 13.793,
+      "A0" : 14.0837,
+      "S0" : 14.9407
+    },
+    "secondaryOutcomes" : [ {
+      "policy" : "S0",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.494,
+      "releaseRate" : 0.494,
+      "gapClosedCount" : 1482,
+      "gapCensoredCount" : 1518,
+      "restrictedMeanCostToGapClosure" : 29.8813,
+      "meanCostAmongGapAttainers" : 19.5169,
+      "releasedCount" : 1482,
+      "releaseCensoredCount" : 1518,
+      "restrictedMeanCostToRelease" : 29.8813,
+      "meanBudgetUsed" : 29.8813,
+      "meanLearningActions" : 14.9407,
+      "meanAssessmentAttempts" : 14.9407,
+      "meanRetakes" : 10.6207,
+      "meanFailedAttempts" : 12.179,
+      "meanDistinctRemedialRequirements" : 0.0,
+      "meanDistinctAssignedModules" : 4.32,
+      "meanReviewEvents" : 1.2147,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 1518,
+        "PATHWAY_RELEASED" : 1482
+      }
+    }, {
+      "policy" : "A0",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.6183,
+      "releaseRate" : 0.6183,
+      "gapClosedCount" : 1855,
+      "gapCensoredCount" : 1145,
+      "restrictedMeanCostToGapClosure" : 28.1673,
+      "meanCostAmongGapAttainers" : 20.8636,
+      "releasedCount" : 1855,
+      "releaseCensoredCount" : 1145,
+      "restrictedMeanCostToRelease" : 28.1673,
+      "meanBudgetUsed" : 28.1673,
+      "meanLearningActions" : 14.0837,
+      "meanAssessmentAttempts" : 14.0837,
+      "meanRetakes" : 8.5167,
+      "meanFailedAttempts" : 10.0717,
+      "meanDistinctRemedialRequirements" : 1.2617,
+      "meanDistinctAssignedModules" : 5.567,
+      "meanReviewEvents" : 2.713,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 1145,
+        "PATHWAY_RELEASED" : 1855
+      }
+    }, {
+      "policy" : "S1",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.644,
+      "releaseRate" : 0.644,
+      "gapClosedCount" : 1932,
+      "gapCensoredCount" : 1068,
+      "restrictedMeanCostToGapClosure" : 27.586,
+      "meanCostAmongGapAttainers" : 20.7236,
+      "releasedCount" : 1932,
+      "releaseCensoredCount" : 1068,
+      "restrictedMeanCostToRelease" : 27.586,
+      "meanBudgetUsed" : 27.586,
+      "meanLearningActions" : 13.793,
+      "meanAssessmentAttempts" : 13.793,
+      "meanRetakes" : 8.384,
+      "meanFailedAttempts" : 9.391,
+      "meanDistinctRemedialRequirements" : 0.0,
+      "meanDistinctAssignedModules" : 5.409,
+      "meanReviewEvents" : 3.7377,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 1068,
+        "PATHWAY_RELEASED" : 1932
+      }
+    } ],
+    "byPrerequisiteExposure" : [ {
+      "stratumKey" : "HAS_UNACHIEVED_PREREQUISITES",
+      "profileCount" : 75,
+      "baselineTargetDistance" : 0.7699,
+      "s0FinalTargetDistance" : 0.672,
+      "a0FinalTargetDistance" : 0.6151,
+      "s1FinalTargetDistance" : 0.597,
+      "deltaTargetDistance" : 0.0569,
+      "s0FinalGapDistance" : 0.3424,
+      "a0FinalGapDistance" : 0.2497,
+      "s1FinalGapDistance" : 0.2091,
+      "deltaGapDistance" : 0.0927,
+      "s0ReleaseRate" : 0.3409,
+      "a0ReleaseRate" : 0.5067,
+      "s1ReleaseRate" : 0.5409
+    }, {
+      "stratumKey" : "ALL_PREREQUISITES_ALREADY_ACHIEVED",
+      "profileCount" : 25,
+      "baselineTargetDistance" : 0.5169,
+      "s0FinalTargetDistance" : 0.4351,
+      "a0FinalTargetDistance" : 0.4351,
+      "s1FinalTargetDistance" : 0.4351,
+      "deltaTargetDistance" : 0.0,
+      "s0FinalGapDistance" : 0.0195,
+      "a0FinalGapDistance" : 0.0195,
+      "s1FinalGapDistance" : 0.0195,
+      "deltaGapDistance" : 0.0,
+      "s0ReleaseRate" : 0.9533,
+      "a0ReleaseRate" : 0.9533,
+      "s1ReleaseRate" : 0.9533
+    } ]
+  }, {
+    "latentKnownPrerequisiteShare" : 0.25,
+    "dS0" : 0.6076,
+    "dA0" : 0.569,
+    "dS1" : 0.5541,
+    "gapS0" : 0.2249,
+    "gapA0" : 0.1787,
+    "gapS1" : 0.1519,
+    "targetTrajectoryS0" : {
+      "0" : 0.7067,
+      "10" : 0.6778,
+      "20" : 0.651,
+      "30" : 0.6278,
+      "40" : 0.6076
+    },
+    "targetTrajectoryA0" : {
+      "0" : 0.7067,
+      "10" : 0.6737,
+      "20" : 0.6344,
+      "30" : 0.5979,
+      "40" : 0.569
+    },
+    "targetTrajectoryS1" : {
+      "0" : 0.7067,
+      "10" : 0.658,
+      "20" : 0.6156,
+      "30" : 0.5806,
+      "40" : 0.5541
+    },
+    "deltaS0minusA0" : {
+      "mean" : 0.0386,
+      "ci95Low" : 0.0309,
+      "ci95High" : 0.0469,
+      "stdErr" : 0.0041
+    },
+    "deltaS1minusA0" : {
+      "mean" : -0.0149,
+      "ci95Low" : -0.019,
+      "ci95High" : -0.0111,
+      "stdErr" : 0.002
+    },
+    "a0WinsTiesLossesVsS0" : [ 72, 27, 1 ],
+    "a0BetterTiesWorseVsS1" : [ 0, 27, 73 ],
+    "a0MeanSupplementedPrerequisites" : 1.1693,
+    "meanLearningActions" : {
+      "S1" : 13.626,
+      "A0" : 13.8643,
+      "S0" : 14.4687
+    },
+    "meanAssessments" : {
+      "S1" : 13.626,
+      "A0" : 13.8643,
+      "S0" : 14.4687
+    },
+    "secondaryOutcomes" : [ {
+      "policy" : "S0",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.5413,
+      "releaseRate" : 0.5413,
+      "gapClosedCount" : 1624,
+      "gapCensoredCount" : 1376,
+      "restrictedMeanCostToGapClosure" : 28.9373,
+      "meanCostAmongGapAttainers" : 19.564,
+      "releasedCount" : 1624,
+      "releaseCensoredCount" : 1376,
+      "restrictedMeanCostToRelease" : 28.9373,
+      "meanBudgetUsed" : 28.9373,
+      "meanLearningActions" : 14.4687,
+      "meanAssessmentAttempts" : 14.4687,
+      "meanRetakes" : 10.1487,
+      "meanFailedAttempts" : 11.5587,
+      "meanDistinctRemedialRequirements" : 0.0,
+      "meanDistinctAssignedModules" : 4.32,
+      "meanReviewEvents" : 1.221,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 1376,
+        "PATHWAY_RELEASED" : 1624
+      }
+    }, {
+      "policy" : "A0",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.6307,
+      "releaseRate" : 0.6307,
+      "gapClosedCount" : 1892,
+      "gapCensoredCount" : 1108,
+      "restrictedMeanCostToGapClosure" : 27.7287,
+      "meanCostAmongGapAttainers" : 20.5423,
+      "releasedCount" : 1892,
+      "releaseCensoredCount" : 1108,
+      "restrictedMeanCostToRelease" : 27.7287,
+      "meanBudgetUsed" : 27.7287,
+      "meanLearningActions" : 13.8643,
+      "meanAssessmentAttempts" : 13.8643,
+      "meanRetakes" : 8.3913,
+      "meanFailedAttempts" : 9.8257,
+      "meanDistinctRemedialRequirements" : 1.1693,
+      "meanDistinctAssignedModules" : 5.473,
+      "meanReviewEvents" : 2.5143,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 1108,
+        "PATHWAY_RELEASED" : 1892
+      }
+    }, {
+      "policy" : "S1",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.658,
+      "releaseRate" : 0.658,
+      "gapClosedCount" : 1974,
+      "gapCensoredCount" : 1026,
+      "restrictedMeanCostToGapClosure" : 27.252,
+      "meanCostAmongGapAttainers" : 20.6261,
+      "releasedCount" : 1974,
+      "releaseCensoredCount" : 1026,
+      "restrictedMeanCostToRelease" : 27.252,
+      "meanBudgetUsed" : 27.252,
+      "meanLearningActions" : 13.626,
+      "meanAssessmentAttempts" : 13.626,
+      "meanRetakes" : 8.18,
+      "meanFailedAttempts" : 9.148,
+      "meanDistinctRemedialRequirements" : 0.0,
+      "meanDistinctAssignedModules" : 5.446,
+      "meanReviewEvents" : 3.471,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 1026,
+        "PATHWAY_RELEASED" : 1974
+      }
+    } ],
+    "byPrerequisiteExposure" : [ {
+      "stratumKey" : "HAS_UNACHIEVED_PREREQUISITES",
+      "profileCount" : 75,
+      "baselineTargetDistance" : 0.7699,
+      "s0FinalTargetDistance" : 0.665,
+      "a0FinalTargetDistance" : 0.6136,
+      "s1FinalTargetDistance" : 0.5938,
+      "deltaTargetDistance" : 0.0514,
+      "s0FinalGapDistance" : 0.2933,
+      "a0FinalGapDistance" : 0.2318,
+      "s1FinalGapDistance" : 0.1961,
+      "deltaGapDistance" : 0.0615,
+      "s0ReleaseRate" : 0.404,
+      "a0ReleaseRate" : 0.5231,
+      "s1ReleaseRate" : 0.5596
+    }, {
+      "stratumKey" : "ALL_PREREQUISITES_ALREADY_ACHIEVED",
+      "profileCount" : 25,
+      "baselineTargetDistance" : 0.5169,
+      "s0FinalTargetDistance" : 0.4351,
+      "a0FinalTargetDistance" : 0.4351,
+      "s1FinalTargetDistance" : 0.4351,
+      "deltaTargetDistance" : 0.0,
+      "s0FinalGapDistance" : 0.0195,
+      "a0FinalGapDistance" : 0.0195,
+      "s1FinalGapDistance" : 0.0195,
+      "deltaGapDistance" : 0.0,
+      "s0ReleaseRate" : 0.9533,
+      "a0ReleaseRate" : 0.9533,
+      "s1ReleaseRate" : 0.9533
+    } ]
+  }, {
+    "latentKnownPrerequisiteShare" : 0.5,
+    "dS0" : 0.6029,
+    "dA0" : 0.5681,
+    "dS1" : 0.5516,
+    "gapS0" : 0.1968,
+    "gapA0" : 0.1656,
+    "gapS1" : 0.143,
+    "targetTrajectoryS0" : {
+      "0" : 0.7067,
+      "10" : 0.6767,
+      "20" : 0.6481,
+      "30" : 0.624,
+      "40" : 0.6029
+    },
+    "targetTrajectoryA0" : {
+      "0" : 0.7067,
+      "10" : 0.6726,
+      "20" : 0.6325,
+      "30" : 0.5965,
+      "40" : 0.5681
+    },
+    "targetTrajectoryS1" : {
+      "0" : 0.7067,
+      "10" : 0.6556,
+      "20" : 0.6123,
+      "30" : 0.5776,
+      "40" : 0.5516
+    },
+    "deltaS0minusA0" : {
+      "mean" : 0.0348,
+      "ci95Low" : 0.028,
+      "ci95High" : 0.0422,
+      "stdErr" : 0.0036
+    },
+    "deltaS1minusA0" : {
+      "mean" : -0.0165,
+      "ci95Low" : -0.0208,
+      "ci95High" : -0.0126,
+      "stdErr" : 0.0021
+    },
+    "a0WinsTiesLossesVsS0" : [ 72, 27, 1 ],
+    "a0BetterTiesWorseVsS1" : [ 0, 27, 73 ],
+    "a0MeanSupplementedPrerequisites" : 1.0777,
+    "meanLearningActions" : {
+      "S1" : 13.464,
+      "A0" : 13.6473,
+      "S0" : 14.0613
+    },
+    "meanAssessments" : {
+      "S1" : 13.464,
+      "A0" : 13.6473,
+      "S0" : 14.0613
+    },
+    "secondaryOutcomes" : [ {
+      "policy" : "S0",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.58,
+      "releaseRate" : 0.58,
+      "gapClosedCount" : 1740,
+      "gapCensoredCount" : 1260,
+      "restrictedMeanCostToGapClosure" : 28.1227,
+      "meanCostAmongGapAttainers" : 19.5218,
+      "releasedCount" : 1740,
+      "releaseCensoredCount" : 1260,
+      "restrictedMeanCostToRelease" : 28.1227,
+      "meanBudgetUsed" : 28.1227,
+      "meanLearningActions" : 14.0613,
+      "meanAssessmentAttempts" : 14.0613,
+      "meanRetakes" : 9.7413,
+      "meanFailedAttempts" : 11.0203,
+      "meanDistinctRemedialRequirements" : 0.0,
+      "meanDistinctAssignedModules" : 4.32,
+      "meanReviewEvents" : 1.2323,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 1260,
+        "PATHWAY_RELEASED" : 1740
+      }
+    }, {
+      "policy" : "A0",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.65,
+      "releaseRate" : 0.65,
+      "gapClosedCount" : 1950,
+      "gapCensoredCount" : 1050,
+      "restrictedMeanCostToGapClosure" : 27.2947,
+      "meanCostAmongGapAttainers" : 20.4533,
+      "releasedCount" : 1950,
+      "releaseCensoredCount" : 1050,
+      "restrictedMeanCostToRelease" : 27.2947,
+      "meanBudgetUsed" : 27.2947,
+      "meanLearningActions" : 13.6473,
+      "meanAssessmentAttempts" : 13.6473,
+      "meanRetakes" : 8.2683,
+      "meanFailedAttempts" : 9.5823,
+      "meanDistinctRemedialRequirements" : 1.0777,
+      "meanDistinctAssignedModules" : 5.379,
+      "meanReviewEvents" : 2.3203,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 1050,
+        "PATHWAY_RELEASED" : 1950
+      }
+    }, {
+      "policy" : "S1",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.673,
+      "releaseRate" : 0.673,
+      "gapClosedCount" : 2019,
+      "gapCensoredCount" : 981,
+      "restrictedMeanCostToGapClosure" : 26.928,
+      "meanCostAmongGapAttainers" : 20.5765,
+      "releasedCount" : 2019,
+      "releaseCensoredCount" : 981,
+      "restrictedMeanCostToRelease" : 26.928,
+      "meanBudgetUsed" : 26.928,
+      "meanLearningActions" : 13.464,
+      "meanAssessmentAttempts" : 13.464,
+      "meanRetakes" : 7.9853,
+      "meanFailedAttempts" : 8.911,
+      "meanDistinctRemedialRequirements" : 0.0,
+      "meanDistinctAssignedModules" : 5.4787,
+      "meanReviewEvents" : 3.222,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 981,
+        "PATHWAY_RELEASED" : 2019
+      }
+    } ],
+    "byPrerequisiteExposure" : [ {
+      "stratumKey" : "HAS_UNACHIEVED_PREREQUISITES",
+      "profileCount" : 75,
+      "baselineTargetDistance" : 0.7699,
+      "s0FinalTargetDistance" : 0.6588,
+      "a0FinalTargetDistance" : 0.6124,
+      "s1FinalTargetDistance" : 0.5904,
+      "deltaTargetDistance" : 0.0464,
+      "s0FinalGapDistance" : 0.2559,
+      "a0FinalGapDistance" : 0.2143,
+      "s1FinalGapDistance" : 0.1842,
+      "deltaGapDistance" : 0.0416,
+      "s0ReleaseRate" : 0.4556,
+      "a0ReleaseRate" : 0.5489,
+      "s1ReleaseRate" : 0.5796
+    }, {
+      "stratumKey" : "ALL_PREREQUISITES_ALREADY_ACHIEVED",
+      "profileCount" : 25,
+      "baselineTargetDistance" : 0.5169,
+      "s0FinalTargetDistance" : 0.4351,
+      "a0FinalTargetDistance" : 0.4351,
+      "s1FinalTargetDistance" : 0.4351,
+      "deltaTargetDistance" : 0.0,
+      "s0FinalGapDistance" : 0.0195,
+      "a0FinalGapDistance" : 0.0195,
+      "s1FinalGapDistance" : 0.0195,
+      "deltaGapDistance" : 0.0,
+      "s0ReleaseRate" : 0.9533,
+      "a0ReleaseRate" : 0.9533,
+      "s1ReleaseRate" : 0.9533
+    } ]
+  }, {
+    "latentKnownPrerequisiteShare" : 0.75,
+    "dS0" : 0.5985,
+    "dA0" : 0.5677,
+    "dS1" : 0.5493,
+    "gapS0" : 0.1676,
+    "gapA0" : 0.1515,
+    "gapS1" : 0.1354,
+    "targetTrajectoryS0" : {
+      "0" : 0.7067,
+      "10" : 0.6752,
+      "20" : 0.6453,
+      "30" : 0.6203,
+      "40" : 0.5985
+    },
+    "targetTrajectoryA0" : {
+      "0" : 0.7067,
+      "10" : 0.6711,
+      "20" : 0.6304,
+      "30" : 0.5954,
+      "40" : 0.5677
+    },
+    "targetTrajectoryS1" : {
+      "0" : 0.7067,
+      "10" : 0.6527,
+      "20" : 0.609,
+      "30" : 0.5748,
+      "40" : 0.5493
+    },
+    "deltaS0minusA0" : {
+      "mean" : 0.0308,
+      "ci95Low" : 0.0248,
+      "ci95High" : 0.0372,
+      "stdErr" : 0.0032
+    },
+    "deltaS1minusA0" : {
+      "mean" : -0.0184,
+      "ci95Low" : -0.0229,
+      "ci95High" : -0.0142,
+      "stdErr" : 0.0022
+    },
+    "a0WinsTiesLossesVsS0" : [ 72, 27, 1 ],
+    "a0BetterTiesWorseVsS1" : [ 0, 27, 73 ],
+    "a0MeanSupplementedPrerequisites" : 0.9773,
+    "meanLearningActions" : {
+      "S1" : 13.2297,
+      "A0" : 13.3207,
+      "S0" : 13.521
+    },
+    "meanAssessments" : {
+      "S1" : 13.2297,
+      "A0" : 13.3207,
+      "S0" : 13.521
+    },
+    "secondaryOutcomes" : [ {
+      "policy" : "S0",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.6313,
+      "releaseRate" : 0.6313,
+      "gapClosedCount" : 1894,
+      "gapCensoredCount" : 1106,
+      "restrictedMeanCostToGapClosure" : 27.042,
+      "meanCostAmongGapAttainers" : 19.4752,
+      "releasedCount" : 1894,
+      "releaseCensoredCount" : 1106,
+      "restrictedMeanCostToRelease" : 27.042,
+      "meanBudgetUsed" : 27.042,
+      "meanLearningActions" : 13.521,
+      "meanAssessmentAttempts" : 13.521,
+      "meanRetakes" : 9.201,
+      "meanFailedAttempts" : 10.35,
+      "meanDistinctRemedialRequirements" : 0.0,
+      "meanDistinctAssignedModules" : 4.32,
+      "meanReviewEvents" : 1.2353,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 1106,
+        "PATHWAY_RELEASED" : 1894
+      }
+    }, {
+      "policy" : "A0",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.6753,
+      "releaseRate" : 0.6753,
+      "gapClosedCount" : 2026,
+      "gapCensoredCount" : 974,
+      "restrictedMeanCostToGapClosure" : 26.6413,
+      "meanCostAmongGapAttainers" : 20.2192,
+      "releasedCount" : 2026,
+      "releaseCensoredCount" : 974,
+      "restrictedMeanCostToRelease" : 26.6413,
+      "meanBudgetUsed" : 26.6413,
+      "meanLearningActions" : 13.3207,
+      "meanAssessmentAttempts" : 13.3207,
+      "meanRetakes" : 8.0453,
+      "meanFailedAttempts" : 9.2427,
+      "meanDistinctRemedialRequirements" : 0.9773,
+      "meanDistinctAssignedModules" : 5.2753,
+      "meanReviewEvents" : 2.0897,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 974,
+        "PATHWAY_RELEASED" : 2026
+      }
+    }, {
+      "policy" : "S1",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.6867,
+      "releaseRate" : 0.6867,
+      "gapClosedCount" : 2060,
+      "gapCensoredCount" : 940,
+      "restrictedMeanCostToGapClosure" : 26.4593,
+      "meanCostAmongGapAttainers" : 20.2806,
+      "releasedCount" : 2060,
+      "releaseCensoredCount" : 940,
+      "restrictedMeanCostToRelease" : 26.4593,
+      "meanBudgetUsed" : 26.4593,
+      "meanLearningActions" : 13.2297,
+      "meanAssessmentAttempts" : 13.2297,
+      "meanRetakes" : 7.711,
+      "meanFailedAttempts" : 8.6057,
+      "meanDistinctRemedialRequirements" : 0.0,
+      "meanDistinctAssignedModules" : 5.5187,
+      "meanReviewEvents" : 2.96,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 940,
+        "PATHWAY_RELEASED" : 2060
+      }
+    } ],
+    "byPrerequisiteExposure" : [ {
+      "stratumKey" : "HAS_UNACHIEVED_PREREQUISITES",
+      "profileCount" : 75,
+      "baselineTargetDistance" : 0.7699,
+      "s0FinalTargetDistance" : 0.653,
+      "a0FinalTargetDistance" : 0.6119,
+      "s1FinalTargetDistance" : 0.5874,
+      "deltaTargetDistance" : 0.0411,
+      "s0FinalGapDistance" : 0.217,
+      "a0FinalGapDistance" : 0.1955,
+      "s1FinalGapDistance" : 0.1741,
+      "deltaGapDistance" : 0.0215,
+      "s0ReleaseRate" : 0.524,
+      "a0ReleaseRate" : 0.5827,
+      "s1ReleaseRate" : 0.5978
+    }, {
+      "stratumKey" : "ALL_PREREQUISITES_ALREADY_ACHIEVED",
+      "profileCount" : 25,
+      "baselineTargetDistance" : 0.5169,
+      "s0FinalTargetDistance" : 0.4351,
+      "a0FinalTargetDistance" : 0.4351,
+      "s1FinalTargetDistance" : 0.4351,
+      "deltaTargetDistance" : 0.0,
+      "s0FinalGapDistance" : 0.0195,
+      "a0FinalGapDistance" : 0.0195,
+      "s1FinalGapDistance" : 0.0195,
+      "deltaGapDistance" : 0.0,
+      "s0ReleaseRate" : 0.9533,
+      "a0ReleaseRate" : 0.9533,
+      "s1ReleaseRate" : 0.9533
+    } ]
+  }, {
+    "latentKnownPrerequisiteShare" : 1.0,
+    "dS0" : 0.5932,
+    "dA0" : 0.5662,
+    "dS1" : 0.5465,
+    "gapS0" : 0.1357,
+    "gapA0" : 0.1358,
+    "gapS1" : 0.126,
+    "targetTrajectoryS0" : {
+      "0" : 0.7067,
+      "10" : 0.6735,
+      "20" : 0.642,
+      "30" : 0.6157,
+      "40" : 0.5932
+    },
+    "targetTrajectoryA0" : {
+      "0" : 0.7067,
+      "10" : 0.6696,
+      "20" : 0.6282,
+      "30" : 0.5937,
+      "40" : 0.5662
+    },
+    "targetTrajectoryS1" : {
+      "0" : 0.7067,
+      "10" : 0.6499,
+      "20" : 0.6055,
+      "30" : 0.5713,
+      "40" : 0.5465
+    },
+    "deltaS0minusA0" : {
+      "mean" : 0.027,
+      "ci95Low" : 0.0218,
+      "ci95High" : 0.0325,
+      "stdErr" : 0.0028
+    },
+    "deltaS1minusA0" : {
+      "mean" : -0.0197,
+      "ci95Low" : -0.0244,
+      "ci95High" : -0.0154,
+      "stdErr" : 0.0023
+    },
+    "a0WinsTiesLossesVsS0" : [ 72, 27, 1 ],
+    "a0BetterTiesWorseVsS1" : [ 0, 27, 73 ],
+    "a0MeanSupplementedPrerequisites" : 0.8733,
+    "meanLearningActions" : {
+      "S1" : 13.0273,
+      "A0" : 13.0323,
+      "S0" : 12.8343
+    },
+    "meanAssessments" : {
+      "S1" : 13.0273,
+      "A0" : 13.0323,
+      "S0" : 12.8343
+    },
+    "secondaryOutcomes" : [ {
+      "policy" : "S0",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.6933,
+      "releaseRate" : 0.6933,
+      "gapClosedCount" : 2080,
+      "gapCensoredCount" : 920,
+      "restrictedMeanCostToGapClosure" : 25.6687,
+      "meanCostAmongGapAttainers" : 19.3298,
+      "releasedCount" : 2080,
+      "releaseCensoredCount" : 920,
+      "restrictedMeanCostToRelease" : 25.6687,
+      "meanBudgetUsed" : 25.6687,
+      "meanLearningActions" : 12.8343,
+      "meanAssessmentAttempts" : 12.8343,
+      "meanRetakes" : 8.5143,
+      "meanFailedAttempts" : 9.5137,
+      "meanDistinctRemedialRequirements" : 0.0,
+      "meanDistinctAssignedModules" : 4.32,
+      "meanReviewEvents" : 1.2427,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 920,
+        "PATHWAY_RELEASED" : 2080
+      }
+    }, {
+      "policy" : "A0",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.6963,
+      "releaseRate" : 0.6963,
+      "gapClosedCount" : 2089,
+      "gapCensoredCount" : 911,
+      "restrictedMeanCostToGapClosure" : 26.0647,
+      "meanCostAmongGapAttainers" : 19.9876,
+      "releasedCount" : 2089,
+      "releaseCensoredCount" : 911,
+      "restrictedMeanCostToRelease" : 26.0647,
+      "meanBudgetUsed" : 26.0647,
+      "meanLearningActions" : 13.0323,
+      "meanAssessmentAttempts" : 13.0323,
+      "meanRetakes" : 7.861,
+      "meanFailedAttempts" : 8.9183,
+      "meanDistinctRemedialRequirements" : 0.8733,
+      "meanDistinctAssignedModules" : 5.1713,
+      "meanReviewEvents" : 1.856,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 911,
+        "PATHWAY_RELEASED" : 2089
+      }
+    }, {
+      "policy" : "S1",
+      "runs" : 3000,
+      "proportionTargetDistanceZero" : 0.0,
+      "proportionInitialGapClosed" : 0.702,
+      "releaseRate" : 0.702,
+      "gapClosedCount" : 2106,
+      "gapCensoredCount" : 894,
+      "restrictedMeanCostToGapClosure" : 26.0547,
+      "meanCostAmongGapAttainers" : 20.1349,
+      "releasedCount" : 2106,
+      "releaseCensoredCount" : 894,
+      "restrictedMeanCostToRelease" : 26.0547,
+      "meanBudgetUsed" : 26.0547,
+      "meanLearningActions" : 13.0273,
+      "meanAssessmentAttempts" : 13.0273,
+      "meanRetakes" : 7.4667,
+      "meanFailedAttempts" : 8.32,
+      "meanDistinctRemedialRequirements" : 0.0,
+      "meanDistinctAssignedModules" : 5.5607,
+      "meanReviewEvents" : 2.6917,
+      "stopReasons" : {
+        "BUDGET_EXHAUSTED" : 894,
+        "PATHWAY_RELEASED" : 2106
+      }
+    } ],
+    "byPrerequisiteExposure" : [ {
+      "stratumKey" : "HAS_UNACHIEVED_PREREQUISITES",
+      "profileCount" : 75,
+      "baselineTargetDistance" : 0.7699,
+      "s0FinalTargetDistance" : 0.6459,
+      "a0FinalTargetDistance" : 0.6099,
+      "s1FinalTargetDistance" : 0.5836,
+      "deltaTargetDistance" : 0.036,
+      "s0FinalGapDistance" : 0.1745,
+      "a0FinalGapDistance" : 0.1746,
+      "s1FinalGapDistance" : 0.1615,
+      "deltaGapDistance" : -2.0E-4,
+      "s0ReleaseRate" : 0.6067,
+      "a0ReleaseRate" : 0.6107,
+      "s1ReleaseRate" : 0.6182
+    }, {
+      "stratumKey" : "ALL_PREREQUISITES_ALREADY_ACHIEVED",
+      "profileCount" : 25,
+      "baselineTargetDistance" : 0.5169,
+      "s0FinalTargetDistance" : 0.4351,
+      "a0FinalTargetDistance" : 0.4351,
+      "s1FinalTargetDistance" : 0.4351,
+      "deltaTargetDistance" : 0.0,
+      "s0FinalGapDistance" : 0.0195,
+      "a0FinalGapDistance" : 0.0195,
+      "s1FinalGapDistance" : 0.0195,
+      "deltaGapDistance" : 0.0,
+      "s0ReleaseRate" : 0.9533,
+      "a0ReleaseRate" : 0.9533,
+      "s1ReleaseRate" : 0.9533
+    } ]
+  } ]
+}

@@ -16,7 +16,15 @@ Kết quả 09/12/2026:
 
 Các đợt pilot trước đó (24–26/11/2026): microbenchmark truy vấn shortest path có hướng 3–5 hops chỉ trên quan hệ `HAS_SKILL_PREREQUISITE` (3 đồ thị `MicroSkill` tách biệt 1k/5k/10k, 100 truy vấn đo/lần, chưa so với SQL).
 
-## Thiết lập chung
+## Thiết lập đợt 09/12/2026 (Neo4j vs. PostgreSQL)
+
+- Neo4j 5.26.34 (`allShortestPaths`) và PostgreSQL 17.6 (`WITH RECURSIVE` trên bảng `rq2_benchmark_edge` có index + 8 bảng chuẩn hoá).
+- Code: `PlatformGraphBenchmarkService` + `Rq2BenchmarkSeedBootstrap`.
+- Máy: Docker Compose (`compose.dev.yml`) trên máy Windows (theo bảng môi trường ở mục 4 của paper).
+- Mỗi quy mô và mỗi hệ: 50 truy vấn warm-up + 1.000 truy vấn đo (334/333/333 cho 3/4/5 hops), cùng tập cặp node.
+- Chi tiết và kết quả: [results/20261209-neo4j-vs-postgresql/README.md](results/20261209-neo4j-vs-postgresql/README.md).
+
+## Thiết lập các đợt pilot 24–26/11/2026 (chỉ Neo4j)
 
 - Neo4j Community 5.26.33, image `neo4j@sha256:c5fd91e41d44858ea678813fd53f8e60602e771a7656c502385247ffbcb0aec0`, mỗi quy mô một container (256 MB heap, 64 MB page cache, 1.5 CPU).
 - Đồ thị: chỉ node MicroSkill, 1.8 cạnh có hướng/node → 1.000/1.800, 5.000/9.000, 10.000/18.000.
@@ -35,7 +43,7 @@ Các đợt pilot trước đó (24–26/11/2026): microbenchmark truy vấn sho
 
 Thứ tự vòng: (1) 1k→5k→10k, (2) 5k→10k→1k, (3) 10k→1k→5k.
 
-## Lệnh chạy lại
+## Lệnh chạy lại (pilot 24–26/11)
 
 ```bash
 documents/research/tools/run-rq2-standalone.sh <scale>
@@ -47,7 +55,9 @@ python3 documents/research/tools/summarize_rq2_runs.py documents/research/result
 
 Hướng dẫn đầy đủ: [RQ2_LOCAL_SETUP.md](../../RQ2_LOCAL_SETUP.md).
 
-## Kết quả (P50 / P95 / Mean, ms)
+## Kết quả pilot 24–26/11/2026 (P50 / P95 / Mean, ms)
+
+Kết quả đợt 09/12/2026 nằm ở phần đầu file và trong `results/20261209-neo4j-vs-postgresql/`.
 
 | Nodes | 24/11 (1 lần) | 25/11: trung vị 3 vòng [min–max] | 26/11: trung vị 3 vòng [min–max] |
 |---:|---|---|---|
@@ -55,7 +65,7 @@ Hướng dẫn đầy đủ: [RQ2_LOCAL_SETUP.md](../../RQ2_LOCAL_SETUP.md).
 | 5.000 | 6.01 / 17.25 / 7.65 | 17.79 [15.79–20.27] / 58.67 / 24.83 | 10.52 [9.45–11.45] / 27.32 / 13.16 |
 | 10.000 | 12.13 / 51.82 / 18.73 | 16.34 [15.39–16.54] / 53.11 / 21.50 | 10.13 [10.00–12.84] / 18.35 / 12.25 |
 
-Kết luận: không có xu hướng tăng đơn điệu từ 1k tới 10k; trạng thái máy ảnh hưởng tới giá trị tuyệt đối nhiều hơn kích thước đồ thị.
+Kết luận của các đợt pilot: không có xu hướng tăng đơn điệu từ 1k tới 10k; trạng thái máy ảnh hưởng tới giá trị tuyệt đối nhiều hơn kích thước đồ thị.
 
 ## Giới hạn
 

@@ -1,0 +1,22 @@
+@page { size: A4; margin: 20mm 18mm; }
+body { font-family: "Times New Roman", Times, serif; font-size: 11pt; line-height: 1.4; color: #111; max-width: none; margin: 0; }
+h1 { font-size: 17pt; text-align: center; margin: 0 0 8pt; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; } h3 { font-size: 11.5pt; margin: 12pt 0 4pt; }
+p { text-align: justify; margin: 0 0 7pt; }
+table { border-collapse: collapse; width: 100%; font-size: 8.5pt; margin: 6pt 0 10pt; }
+tr { page-break-inside: avoid; }
+table { break-inside: avoid; page-break-inside: avoid; }
+thead { display: table-header-group; }
+/* Appendix A is longer than a page: start it on a new page and let it break between rows */
+h2[id^="appendix-a"] { break-before: page; page-break-before: always; }
+h2[id^="appendix-a"] ~ table { break-inside: auto; page-break-inside: auto; }
+h2, h3, caption { page-break-after: avoid; }
+th, td { border: 0.5pt solid #999; padding: 2pt 4pt; vertical-align: top; text-align: left; }
+th { background: #f0f0f0; }
+pre, code { font-family: Menlo, Consolas, monospace; font-size: 8pt; }
+pre { background: #f6f6f6; padding: 6pt; white-space: pre-wrap; page-break-inside: avoid; }
+blockquote { margin: 6pt 0; padding: 4pt 8pt; border-left: 3pt solid #ccc; color: #333; font-size: 10pt; }
+figure { margin: 8pt 0 12pt; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; }
+figcaption { font-size: 9pt; text-align: justify; margin-top: 4pt; }
+a { color: #1a4f9c; text-decoration: none; }
