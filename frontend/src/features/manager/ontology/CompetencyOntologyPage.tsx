@@ -1,3 +1,4 @@
+import { Select } from '../../../shared/components/ui/Select'
 import { useResettableState } from '../../../shared/hooks/useResettableState'
 import {
   AlertCircle,
@@ -1873,17 +1874,9 @@ function OwnedCompetencyOntologyPage() {
                       </button>
                     )}
 
-                    <div className="flex items-center gap-1.5 bg-background border border-border rounded-lg px-2.5 py-1.5 shadow-2xs shrink-0">
+                    <div className="flex min-w-0 items-center gap-2 shrink-0">
                       <span className="text-[11px] text-muted-foreground font-medium">Sort:</span>
-                      <select
-                        value={skillSortBy}
-                        onChange={(e) => setSkillSortBy(e.target.value as 'latest' | 'title' | 'code')}
-                        className="text-xs bg-transparent text-foreground border-0 focus:outline-none cursor-pointer font-medium"
-                      >
-                        <option value="latest">Latest</option>
-                        <option value="title">Title (A–Z)</option>
-                        <option value="code">Code (A–Z)</option>
-                      </select>
+                      <Select size="sm" className="min-w-32" aria-label="Sort Micro-skills" value={skillSortBy} onChange={value => setSkillSortBy(value as 'latest' | 'title' | 'code')} options={[{ value: 'latest', label: 'Latest' }, { value: 'title', label: 'Title (A–Z)' }, { value: 'code', label: 'Code (A–Z)' }]} />
                     </div>
                   </div>
                 </div>
@@ -2112,20 +2105,9 @@ function OwnedCompetencyOntologyPage() {
                       />
                     </div>
 
-                    <div className="flex items-center gap-1.5 bg-background border border-border rounded-lg px-2.5 py-1.5 shadow-2xs shrink-0">
+                    <div className="flex min-w-0 items-center gap-2 shrink-0">
                       <span className="text-[11px] text-muted-foreground font-medium">Status:</span>
-                      <select
-                        value={prereqTypeFilter}
-                        onChange={(e) => {
-                          setPrereqTypeFilter(e.target.value)
-                          setPrereqCurrentPage(1)
-                        }}
-                        className="text-xs bg-transparent text-foreground border-0 focus:outline-none cursor-pointer font-medium"
-                      >
-                        <option value="all">All</option>
-                        <option value="ACTIVE">Active</option>
-                        <option value="INACTIVE">Inactive</option>
-                      </select>
+                      <Select size="sm" className="min-w-28" aria-label="Filter prerequisite status" value={prereqTypeFilter} onChange={value => { setPrereqTypeFilter(value); setPrereqCurrentPage(1) }} options={[{ value: 'all', label: 'All' }, { value: 'ACTIVE', label: 'Active' }, { value: 'INACTIVE', label: 'Inactive' }]} />
                     </div>
                   </div>
                 </div>
@@ -2346,17 +2328,9 @@ function OwnedCompetencyOntologyPage() {
                       </button>
                     )}
 
-                    <div className="flex items-center gap-1.5 bg-background border border-border rounded-lg px-2.5 py-1.5 shadow-2xs shrink-0">
+                    <div className="flex min-w-0 items-center gap-2 shrink-0">
                       <span className="text-[11px] text-muted-foreground font-medium">Sort:</span>
-                      <select
-                        value={competencySortBy}
-                        onChange={(e) => setCompetencySortBy(e.target.value as 'latest' | 'title' | 'code')}
-                        className="text-xs bg-transparent text-foreground border-0 focus:outline-none cursor-pointer font-medium"
-                      >
-                        <option value="latest">Latest</option>
-                        <option value="title">Name (A–Z)</option>
-                        <option value="code">Code (A–Z)</option>
-                      </select>
+                      <Select size="sm" className="min-w-32" aria-label="Sort Competencies" value={competencySortBy} onChange={value => setCompetencySortBy(value as 'latest' | 'title' | 'code')} options={[{ value: 'latest', label: 'Latest' }, { value: 'title', label: 'Name (A–Z)' }, { value: 'code', label: 'Code (A–Z)' }]} />
                     </div>
                   </div>
                 </div>

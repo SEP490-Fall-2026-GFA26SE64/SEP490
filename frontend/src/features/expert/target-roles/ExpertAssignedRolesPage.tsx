@@ -1,3 +1,4 @@
+import { Select } from '../../../shared/components/ui/Select'
 import { useResettableState } from '../../../shared/hooks/useResettableState'
 import {
   AlertCircle,
@@ -1961,67 +1962,26 @@ export function ExpertAssignedRolesPage() {
                   )}
                 </div>
 
-                <div className="flex items-center gap-1.5 bg-background border border-border rounded-lg px-2.5 py-1.5 shadow-2xs shrink-0">
+                <div className="flex min-w-0 items-center gap-2 shrink-0">
                   <span className="text-[11px] text-muted-foreground font-medium">
                     Status:
                   </span>
-                  <select
-                    value={statusFilter}
-
-                    onChange={(e) =>
-                      setStatusFilter(
-                        e.target.value as
-                          | 'all'
-                          | 'published'
-                          | 'unpublished'
-                                                    | 'submitted'
-                          | 'sent'
-                          | 'draft'
-                          | 'feedback'
-                          | 'rejected',
-                      )
-                    }
-
-                    aria-label="Filter by Status"
-
-                    className="text-xs bg-transparent text-foreground border-0 focus:outline-none cursor-pointer font-medium"
-                  >
-                    <option value="all">All ({assignedRoles.length})</option>
-                    <option value="draft">Drafts ({draftCount})</option>
-                    {stagedCount > 0 && (
-                      <option value="staged">Staged ({stagedCount})</option>
-                    )}
-                    <option value="submitted">
-                      Submitted ({submittedCount})
-                    </option>
-                    <option value="published">
-                      Published ({publishedCount})
-                    </option>
-                    <option value="unpublished">
-                      Unpublished ({unpublishedCount})
-                    </option>
-                    <option value="rejected">Rejected ({rejectedCount})</option>
-                  </select>
+                  <Select size="sm" className="min-w-36" aria-label="Filter by Status" value={statusFilter} onChange={value => setStatusFilter(value as typeof statusFilter)} options={[
+                      { value: 'all', label: `All (${assignedRoles.length})` },
+                      { value: 'draft', label: `Drafts (${draftCount})` },
+                      ...(stagedCount > 0 ? [{ value: 'staged', label: `Staged (${stagedCount})` }] : []),
+                      { value: 'submitted', label: `Submitted (${submittedCount})` },
+                      { value: 'published', label: `Published (${publishedCount})` },
+                      { value: 'unpublished', label: `Unpublished (${unpublishedCount})` },
+                      { value: 'rejected', label: `Rejected (${rejectedCount})` },
+                    ]} />
                 </div>
 
-                <div className="flex items-center gap-1.5 bg-background border border-border rounded-lg px-2.5 py-1.5 shadow-2xs shrink-0">
+                <div className="flex min-w-0 items-center gap-2 shrink-0">
                   <span className="text-[11px] text-muted-foreground font-medium">
                     Sort:
                   </span>
-                  <select
-                    value={sortBy}
-
-                    onChange={(e) =>
-                      setSortBy(e.target.value as 'latest' | 'title')
-                    }
-
-                    aria-label="Sort Roles"
-
-                    className="text-xs bg-transparent text-foreground border-0 focus:outline-none cursor-pointer font-medium"
-                  >
-                    <option value="latest">Latest</option>
-                    <option value="title">Title (A–Z)</option>
-                  </select>
+                  <Select size="sm" className="min-w-32" aria-label="Sort Roles" value={sortBy} onChange={value => setSortBy(value as 'latest' | 'title')} options={[{ value: 'latest', label: 'Latest' }, { value: 'title', label: 'Title (A–Z)' }]} />
                 </div>
               </div>
             </div>
@@ -3299,17 +3259,7 @@ export function ExpertAssignedRolesPage() {
                                 <span className="text-destructive">*</span>
                               </label>
 
-                              <select
-                                value={selectedParentCompId}
-                                onChange={(e) => setSelectedParentCompId(e.target.value)}
-                                className="w-full h-8 px-2.5 rounded-md bg-background border border-border text-foreground text-xs focus:outline-none focus:ring-1 focus:ring-primary shadow-2xs truncate"
-                              >
-                                {commonCompObjects.map((c) => (
-                                  <option key={c.id} value={c.id}>
-                                    {c.code} — {c.name}
-                                  </option>
-                                ))}
-                              </select>
+                              <Combobox size="sm" inlineDropdown placement="bottom" clearable={false} wrapOptions aria-label="From Competency" value={selectedParentCompId} onChange={setSelectedParentCompId} options={commonCompObjects.map(c => ({ value: c.id, label: `${c.code} — ${c.name}` }))} />
                             </div>
 
                             <div>
