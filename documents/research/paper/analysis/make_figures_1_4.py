@@ -4,8 +4,9 @@ Figure 1: architecture. Figure 2: graph schema with a real catalog example
 (research-ad-0.1). Figure 3: pathway lifecycle. Figure 4: RQ2 latency summary
 (mean, P50, P95) from the 9 December 2026 benchmark result files.
 
-Figures 1-3 are drafts drawn from the descriptions in Sections 3.2-3.4 and must be
-checked by the team against the implemented system. Run from documents/research/paper/:
+Figures 1-3 were checked on 13 December 2026 against the backend source
+(RuleAssessmentDecision, RequirementPathwayRecalculationService, the Neo4j Cypher
+relationship patterns) and documents/neo4j_schema.md. Run from documents/research/paper/:
 
     python3 analysis/make_figures_1_4.py
 """
@@ -71,23 +72,20 @@ def save(fig, name):
 
 
 def figure1():
-    fig, ax = canvas(9.6, 5.4, 10, 5.6)
-    box(ax, 5, 5.05, 3.6, 0.75, "React client", "employee, reviewer and administrator screens", FILL["client"])
-    ax.add_patch(FancyBboxPatch((0.6, 2.1), 8.8, 1.95, boxstyle="round,pad=0.02,rounding_size=0.06",
+    fig, ax = canvas(8.0, 4.4, 12, 6.6)
+    box(ax, 6, 6.0, 4.0, 0.8, "Web client (React)", fill=FILL["client"], title_size=10)
+    ax.add_patch(FancyBboxPatch((0.5, 2.75), 11, 2.2, boxstyle="round,pad=0.02,rounding_size=0.08",
                                 fc=FILL["server"], ec=LINE, lw=1.0))
-    ax.text(5, 3.88, "Spring Boot back end", ha="center", va="center", weight="bold", size=9.5)
-    for x, t, b in [(2.15, "Assessment", "RuleAssessment.score\nRuleAssessmentDecision\n.decide"),
-                    (5.0, "Pathway planning", "initial pathway: one step\nper unmet requirement"),
-                    (7.85, "Recalculation", "RequirementPathway\nRecalculationService\n.supplement")]:
-        box(ax, x, 2.85, 2.5, 1.2, t, b, "white", title_size=8.5)
-    stores = [(1.9, "Neo4j", "competency ontology: roles,\nlevels, MicroSkills, modules,\nprerequisites (no private\nlearner data)"),
-              (5.0, "PostgreSQL", "accounts, assessments,\nofficial evidence, reviews,\nrequirement snapshots,\npathway steps"),
-              (8.1, "MinIO", "private module content\n(only through back-end\nauthorization)")]
-    for x, t, b in stores:
-        box(ax, x, 0.72, 2.7, 1.4, t, b, FILL["store"])
-    arrow(ax, (5, 4.67), (5, 4.07), "REST API", dx=0.5, dy=0)
-    for x, lab in [(1.9, "catalog and topology"), (5.0, "evidence and pathway history"), (8.1, "content")]:
-        arrow(ax, (x, 2.08), (x, 1.44), lab, dx=0, dy=0)
+    ax.text(6, 4.62, "Back end (Spring Boot)", ha="center", va="center", weight="bold", size=10)
+    for x, t in [(2.6, "Assessment\nscoring"), (6.0, "Pathway\ngeneration"), (9.4, "Pathway\nrecalculation")]:
+        box(ax, x, 3.55, 2.9, 1.05, t, fill="white", title_size=9.5)
+    for x, t, b in [(1.9, "Neo4j", "competency graph"),
+                    (6.0, "PostgreSQL", "learners, assessments,\nevidence, pathways"),
+                    (10.1, "MinIO", "private module content")]:
+        box(ax, x, 0.85, 3.3, 1.1, t, b, FILL["store"], title_size=10)
+    arrow(ax, (6, 5.58), (6, 4.97), "REST API", dx=0.75, dy=0)
+    for x0, x1, lab in [(5.0, 1.9, "read"), (6.0, 6.0, "read / write"), (7.0, 10.1, "read / write")]:
+        arrow(ax, (x0, 2.73), (x1, 1.42), lab, lpos=0.5, dy=0)
     save(fig, "figure1_architecture")
 
 
@@ -104,59 +102,54 @@ def figure2():
     assert edge["prerequisiteSkillId"] == pre and edge["prerequisiteKnowledgeLevel"] == "FOUNDATION"
     teach = [t["moduleId"] for t in cat["teaching-bindings"] if t["skillId"] == dep and t["knowledgeLevel"] == "INTERMEDIATE"]
     teach_pre = [t["moduleId"] for t in cat["teaching-bindings"] if t["skillId"] == pre and t["knowledgeLevel"] == "FOUNDATION"]
-    assert len(teach) == 2
+    assert len(teach) == 2 and len(teach_pre) == 1
 
-    fig, ax = canvas(10.0, 5.6, 12, 6.8)
-    box(ax, 1.6, 5.9, 2.7, 0.85, ":TargetRole", "Application Developer", FILL["node"])
-    box(ax, 1.6, 3.6, 2.7, 0.85, ":Level", "Middle", FILL["node"])
-    box(ax, 6.0, 3.6, 3.3, 0.95, ":MicroSkill  " + dep, skills[dep]["researchFocus"], FILL["skill"])
-    box(ax, 6.0, 0.9, 3.3, 0.95, ":MicroSkill  " + pre, skills[pre]["researchFocus"], FILL["skill"])
-    arrow(ax, (1.6, 5.46), (1.6, 4.04), "HAS_LEVEL", dx=0, dy=0)
-    arrow(ax, (2.97, 3.6), (4.33, 3.6), "REQUIRES_SKILL\n{knowledgeLevel:\nINTERMEDIATE}", dy=0.62)
-    arrow(ax, (6.0, 3.11), (6.0, 1.39), "HAS_SKILL_PREREQUISITE\n(INTERMEDIATE needs FOUNDATION)", dx=0, dy=0)
-    ys = (5.75, 4.45)
-    for y, mid in zip(ys, teach):
-        box(ax, 10.2, y, 3.3, 0.9, ":LearningModule", modules[mid]["title"], FILL["module"], title_size=8.5)
-        arrow(ax, (8.53, y), (7.4, 4.09 if y > 5 else 3.85))
-    ax.text(10.2, 3.6, "both: TEACHES {PRIMARY, INTERMEDIATE}", ha="center", size=7.5, color=TEXT_2)
-    ax.text(10.2, 6.45, "two interchangeable modules\nfor the same requirement", ha="center", size=8,
-            style="italic", color=TEXT_2)
-    box(ax, 10.2, 1.9, 3.3, 0.9, ":LearningModule", modules[teach_pre[0]]["title"], FILL["module"], title_size=8.5)
-    arrow(ax, (8.53, 1.9), (7.67, 1.05))
-    ax.text(10.2, 1.05, "TEACHES {PRIMARY, FOUNDATION}", ha="center", size=7.5, color=TEXT_2)
+    fig, ax = canvas(9.6, 4.8, 15.6, 7.4)
+    bw = 4.0
+    box(ax, 1.8, 6.4, 3.2, 1.0, ":TargetRole", "Application Developer", FILL["node"], title_size=10)
+    box(ax, 1.8, 3.7, 3.2, 1.0, ":Level", "Middle", FILL["node"], title_size=10)
+    box(ax, 7.0, 3.7, bw, 1.0, ":MicroSkill " + dep, skills[dep]["researchFocus"], FILL["skill"], title_size=10)
+    box(ax, 7.0, 0.8, bw, 1.0, ":MicroSkill " + pre, skills[pre]["researchFocus"], FILL["skill"], title_size=10)
+    arrow(ax, (1.8, 5.88), (1.8, 4.22), "HAS_LEVEL", dx=0, dy=0, size=8.5)
+    arrow(ax, (3.42, 3.7), (4.98, 3.7), "REQUIRES_SKILL\n[INTERMEDIATE]", dy=0.78, size=8.5)
+    arrow(ax, (7.0, 3.18), (7.0, 1.32), "HAS_SKILL_PREREQUISITE\n[INTERMEDIATE \u2192 FOUNDATION]", dx=0, dy=0, size=8.5)
+    for y, mid in zip((5.6, 4.1), teach):
+        box(ax, 13.2, y, 4.6, 1.0, ":LearningModule", modules[mid]["title"], FILL["module"], title_size=9.5)
+        arrow(ax, (10.88, y), (9.02, 3.95 if y > 5 else 3.7))
+    box(ax, 13.2, 0.8, 4.6, 1.0, ":LearningModule", modules[teach_pre[0]]["title"], FILL["module"], title_size=9.5)
+    arrow(ax, (10.88, 0.8), (9.02, 0.8), "TEACHES\n[FOUNDATION]", dy=0.55, size=8.5)
+    ax.text(9.9, 5.25, "TEACHES\n[INTERMEDIATE]", ha="center", va="center", size=8.5, color=TEXT_2)
+    ax.text(13.2, 6.55, "two interchangeable modules", ha="center", size=8.5, style="italic", color=TEXT_2)
     save(fig, "figure2_graph_schema")
 
 
 def figure3():
-    fig, ax = canvas(10.0, 6.4, 12, 7.6)
-    box(ax, 2.0, 6.8, 3.0, 0.9, "Baseline assessment", "diagnostic evidence only", FILL["node"])
-    box(ax, 2.0, 4.8, 3.0, 1.15, "Exempt", "passed baseline item:\nno learning step,\nno official evidence", FILL["warn"])
-    box(ax, 6.4, 6.8, 3.2, 0.9, "Initial pathway", "one step per unmet requirement", FILL["node"])
-    box(ax, 6.4, 5.2, 3.2, 0.75, "Learn module", "", FILL["skill"])
-    box(ax, 6.4, 3.75, 3.2, 0.75, "Skill assessment", "", FILL["skill"])
-    box(ax, 2.0, 1.5, 3.0, 1.0, "Official evidence", "counts towards the\ntarget role", FILL["evidence"])
-    box(ax, 6.4, 1.5, 3.2, 1.0, "Main group failed", "study further, then retake", FILL["node"])
-    box(ax, 10.3, 1.75, 3.0, 1.65, "Prerequisite group failed",
-        "if the prerequisite has no\nofficial evidence: add or\nreuse a prerequisite step\nand block the dependent step\n(otherwise: review only)", FILL["warn"])
-    arrow(ax, (3.52, 6.8), (4.78, 6.8), "unmet", dy=0.2)
-    arrow(ax, (2.0, 6.33), (2.0, 5.4), "passed item", dx=0.55, dy=0)
-    arrow(ax, (6.4, 6.33), (6.4, 5.6))
-    arrow(ax, (6.4, 4.8), (6.4, 4.15))
-    arrow(ax, (4.78, 3.6), (2.6, 2.03), "pass", lpos=0.75, dx=-0.3, dy=0.1)
-    arrow(ax, (6.4, 3.35), (6.4, 2.03), "main fail", dx=0.55, dy=0)
-    arrow(ax, (8.02, 3.6), (9.6, 2.68), "prerequisite fail", dx=0.45, dy=0.25)
-    ax.annotate("", xy=(4.78, 5.2), xytext=(4.78, 1.5),
+    fig, ax = canvas(9.8, 3.9, 16.4, 5.9)
+    top, low, w, h = 4.1, 1.0, 2.6, 1.05
+    xs = [1.4, 4.8, 8.2, 11.6, 15.0]
+    box(ax, xs[0], top, w, h, "Baseline\nassessment", fill=FILL["node"])
+    box(ax, xs[1], top, w, h, "Initial pathway", "one step per\nunmet requirement", FILL["node"])
+    box(ax, xs[2], top, w, h, "Study module", fill=FILL["skill"])
+    box(ax, xs[3], top, w, h, "Skill\nassessment", fill=FILL["skill"])
+    box(ax, xs[4], top, w, h, "Official\nevidence", fill=FILL["evidence"])
+    box(ax, xs[0], low, w, h, "Exempt", "no study step,\nno official evidence", FILL["warn"])
+    box(ax, xs[3], low, 3.0, h + 0.1, "Prerequisite step", "added or reused;\ndependent step blocked", FILL["warn"])
+    arrow(ax, (xs[0] + w / 2 + 0.02, top), (xs[1] - w / 2 - 0.02, top), "not passed", dy=0.78, size=8.5)
+    arrow(ax, (xs[1] + w / 2 + 0.02, top), (xs[2] - w / 2 - 0.02, top))
+    arrow(ax, (xs[2] + w / 2 + 0.02, top), (xs[3] - w / 2 - 0.02, top))
+    arrow(ax, (xs[3] + w / 2 + 0.02, top), (xs[4] - w / 2 - 0.02, top), "main passed, no\nmissing prerequisite", dy=0.95, size=8.5)
+    arrow(ax, (xs[0], top - h / 2 - 0.02), (xs[0], low + h / 2 + 0.02), "passed", dx=0.5, dy=0, size=8.5)
+    arrow(ax, (xs[3], top - h / 2 - 0.02), (xs[3], low + h / 2 + 0.12),
+          "prerequisite group failed,\nno official evidence", dx=1.45, dy=0, size=8.5)
+    ax.annotate("", xy=(xs[2] + 0.4, top - h / 2 - 0.02), xytext=(xs[3] - 1.45, low + 0.2),
                 arrowprops=dict(arrowstyle="-|>", color=LINE, lw=1.0, ls=(0, (3, 2)),
-                                connectionstyle="arc3,rad=-0.3", shrinkA=2, shrinkB=2))
-    ax.text(4.05, 4.3, "retake", size=7.5, color=TEXT_2)
-    ax.annotate("", xy=(8.02, 5.2), xytext=(10.3, 2.68),
+                                connectionstyle="arc3,rad=-0.25", shrinkA=2, shrinkB=2))
+    ax.text(6.9, 1.55, "study and pass the\nprerequisite first", ha="center", size=8.5, color=TEXT_2)
+    ax.annotate("", xy=(xs[2] + 0.3, top + h / 2 + 0.02), xytext=(xs[3] - 0.3, top + h / 2 + 0.02),
                 arrowprops=dict(arrowstyle="-|>", color=LINE, lw=1.0, ls=(0, (3, 2)),
-                                connectionstyle="arc3,rad=0.3", shrinkA=2, shrinkB=2))
-    ax.text(10.6, 4.55, "learn and pass the\nprerequisite step, then\nretake the dependent", size=7.5,
-            color=TEXT_2, ha="center")
-    ax.text(6.0, 0.35, "Resolving a pathway step never counts as official target achievement; "
-            "only a passed skill assessment grants official evidence.", ha="center", size=7.5,
-            style="italic", color=TEXT_2)
+                                connectionstyle="arc3,rad=0.55", shrinkA=2, shrinkB=2))
+    ax.text((xs[2] + xs[3]) / 2, top + h / 2 + 0.85, "main group failed: study further, then retake",
+            ha="center", size=8.5, color=TEXT_2)
     save(fig, "figure3_pathway_lifecycle")
 
 
