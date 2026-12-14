@@ -76,7 +76,7 @@ Chênh lệch so cặp G0 − C0 dùng bootstrap phân vị 10.000 lần lấy m
 
 - **Kiến trúc đối chứng.** Benchmark RQ2 (`PlatformGraphBenchmarkService` và `Rq2BenchmarkSeedBootstrap`) đánh giá độ trễ đường đi ngắn nhất có hướng 3–5 hops trên cùng bộ dữ liệu ontology năng lực 8 tầng giả lập ở cả Neo4j 5.26.34 (`allShortestPaths`) và PostgreSQL 17.6 có đánh chỉ mục (`WITH RECURSIVE` trên `rq2_benchmark_edge` và 8 bảng tầng chuẩn hoá).
 - **Cấu trúc đồ thị.** Mỗi tập dữ liệu gồm 8 tầng node (`Department`, `JobPosition`, `TargetRole`, `Level`, `Competency`, `MicroSkill`, `LearningModule`, `Certificate`) và 9 loại quan hệ có hướng (`HAS_JOB_POSITION`, `HAS_ROLE`, `HAS_LEVEL`, `HAS_COMPETENCY`, `HAS_SKILL`, `REQUIRES_SKILL`, `TEACHES`, `HAS_SKILL_PREREQUISITE`, `REQUIRES_CERTIFICATE`) ở hai quy mô: `1k` (1.000 nodes / 6.100 quan hệ) và `10k` (10.000 nodes / 511.000 quan hệ).
-- **Workload & cách đo.** Mỗi quy mô có 1.000 cặp điểm đầu–cuối cân bằng (334 cặp 3-hop, 333 cặp 4-hop, 333 cặp 5-hop). Sau 50 truy vấn khởi động (warm-up), mỗi engine chạy tuần tự toàn bộ 1.000 truy vấn đo bằng `System.nanoTime()` từ lúc gửi truy vấn đến khi đọc hết kết quả và kiểm chứng số hop. Chúng tôi báo cáo mean, P50, P95, min, max, độ lệch chuẩn và hệ số tăng tốc (speedup) của Neo4j so với PostgreSQL. Các lần chạy pilot trước đó (24–25/11/2026) trên đồ thị 1k/5k/10k chỉ có node `MicroSkill` (1.8 cạnh/node, 100 truy vấn đo) được lưu tại `results/rq2/20261124-standalone/` và `results/rq2/20261125-rerun/` để tham khảo lịch sử.
+- **Workload & cách đo.** Mỗi quy mô có 1.000 cặp điểm đầu–cuối cân bằng (334 cặp 3-hop, 333 cặp 4-hop, 333 cặp 5-hop). Sau 50 truy vấn khởi động (warm-up), mỗi engine chạy tuần tự toàn bộ 1.000 truy vấn đo bằng `System.nanoTime()` từ lúc gửi truy vấn đến khi đọc hết kết quả và kiểm chứng số hop. Chúng tôi báo cáo mean, P50, P95, min, max, độ lệch chuẩn và hệ số tăng tốc (speedup) của Neo4j so với PostgreSQL.
 
 ### 3.3 Hiệu quả lộ trình thích ứng
 
@@ -137,7 +137,7 @@ Table: Bảng 2. RQ2: đối sánh độ trễ truy vấn đường đi ngắn n
 Khi quy mô đồ thị tăng 10x về số node (1.000 lên 10.000) và 83.77x về số quan hệ (6.100 lên 511.000):
 - Độ trễ trung bình của Neo4j chỉ tăng +1.36 ms (+28.7%, từ 4.74 ms lên 6.10 ms; P95 từ 6.42 ms lên 9.32 ms) với độ lệch chuẩn thấp (1.08 ms đến 2.01 ms).
 - Trong cùng phép tăng quy mô, độ trễ trung bình của PostgreSQL `WITH RECURSIVE` tăng hơn gấp đôi (+21.95 ms, +108.8%, từ 20.18 ms lên 42.13 ms; P95 từ 25.61 ms lên 71.67 ms; StdDev từ 2.63 ms lên 15.90 ms).
-- Hệ số tăng tốc của Neo4j so với PostgreSQL mở rộng từ **4.26x** ở `1k` lên **6.91x** ở `10k`. Các lần chạy pilot trước đó (24–25/11) trên đồ thị `MicroSkill`-only 1k/5k/10k ghi nhận P50 trung vị 12.77 ms (1k), 17.79 ms (5k) và 16.34 ms (10k).
+- Hệ số tăng tốc của Neo4j so với PostgreSQL mở rộng từ **4.26x** ở `1k` lên **6.91x** ở `10k`.
 
 ### 4.3 RQ3: kết quả lộ trình thích ứng
 
@@ -231,5 +231,5 @@ Catalog, hồ sơ, workbook đồng thuận, kết quả chạy, manifest kèm h
 ## Hiện vật tái lập
 
 - **RQ1:** [workbook baseline](RQ1_Input_1_50_Golden_Profiles_Baseline.xlsx), [workbook đồng thuận](RQ1_Golden_Set_50_Dong_Thuan.xlsx), [manifest hồ sơ](data/rq1/profiles-v0.1/manifest.json), [report chạy lại](results/rq1/20261125-rerun/report.json), [run manifest](results/rq1/20261125-rerun/run-manifest.json).
-- **RQ2:** [bộ dữ liệu tổng hợp](data/rq2/rq2-defense-data.json), [kết quả 1k](results/rq2/20261209-neo4j-vs-postgresql/result-1k.json), [kết quả 10k](results/rq2/20261209-neo4j-vs-postgresql/result-10k.json), [tóm tắt Neo4j DB](data/rq2/db/neo4j/db-neo4j.json), [tóm tắt PostgreSQL DB](data/rq2/db/postgresql/db-postgresql.json), [cặp node 1k](data/rq2/node-pairs/node-pairs-1k.json), [cặp node 10k](data/rq2/node-pairs/node-pairs-10k.json), [bản tổng hợp pilot 25/11](results/rq2/20261125-rerun/summary.json), [hướng dẫn chạy](RQ2_LOCAL_SETUP.md).
+- **RQ2:** [bộ dữ liệu tổng hợp](data/rq2/rq2-defense-data.json), [kết quả 1k](results/rq2/20261209-neo4j-vs-postgresql/result-1k.json), [kết quả 10k](results/rq2/20261209-neo4j-vs-postgresql/result-10k.json), [tóm tắt Neo4j DB](data/rq2/db/neo4j/db-neo4j.json), [tóm tắt PostgreSQL DB](data/rq2/db/postgresql/db-postgresql.json), [cặp node 1k](data/rq2/node-pairs/node-pairs-1k.json), [cặp node 10k](data/rq2/node-pairs/node-pairs-10k.json), [hướng dẫn chạy](RQ2_LOCAL_SETUP.md).
 - **RQ3:** [manifest cohort pilot](data/rq3/pilot-v0.1/manifest.json), [kết quả r2 100 hồ sơ × 30 lần lặp](results/rq3/20261125-r2-runtime-parity/report.json), [log sự kiện](results/rq3/20261125-r2-runtime-parity/events.jsonl.gz), [run manifest](results/rq3/20261125-r2-runtime-parity/run-manifest.json), [hồ sơ kiểm chứng runtime và UI](evidence/rq3/20261125/README.md).

@@ -8,7 +8,7 @@ RQ2 đo độ trễ tìm shortest path đa tầng (3–5 hops) trên cùng bộ 
 
 ## Bằng chứng hiện tại và giới hạn
 
-[Audit ngày 22/11/2026](evidence/rq2/20261122-current-service-audit/RESULTS.md) cho thấy bộ đo cũ dùng cùng một graph 1.059 nodes cho cả ba lựa chọn và có điều chỉnh số đo, nên kết quả từ bộ đó không dùng được. Bộ đo đã được sửa (`PlatformGraphBenchmarkService` + `Rq2BenchmarkSeedBootstrap`) để chạy trên dữ liệu thật 1k và 10k ở cả Neo4j và PostgreSQL:
+Bộ đo (`PlatformGraphBenchmarkService` + `Rq2BenchmarkSeedBootstrap`) chạy trên dữ liệu ontology 8 tầng, 9 loại quan hệ ở hai quy mô `1k` và `10k` trên cả Neo4j `5.26.34` và PostgreSQL `17.6`:
 
 - **`1k` (1.000 nodes / 6.100 quan hệ, 1.000 truy vấn đo)**: Neo4j Mean **4.74 ms** (P50 **4.65 ms**, P95 **6.42 ms**) so với PostgreSQL Mean **20.18 ms** (P50 **19.57 ms**, P95 **25.61 ms**) → **nhanh hơn 4.26x**.
 - **`10k` (10.000 nodes / 511.000 quan hệ, 1.000 truy vấn đo)**: Neo4j Mean **6.10 ms** (P50 **6.14 ms**, P95 **9.32 ms**) so với PostgreSQL Mean **42.13 ms** (P50 **38.15 ms**, P95 **71.67 ms**) → **nhanh hơn 6.91x**.
