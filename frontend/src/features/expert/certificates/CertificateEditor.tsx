@@ -1,3 +1,4 @@
+import { Award } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { editCertificate, resubmitCertificate, submitCertificates, type CertificateDirectory, type CertificateDraft, type CertificateInput } from '../../../shared/api/certificateAuthoringApi'
 import type { CertificateDefinition } from '../../../shared/api/certificates'
@@ -30,8 +31,8 @@ export function CertificateEditor({ directory, draft, previous, onClose, onSubmi
   } catch (e) { const ambiguous = e instanceof PathwayError && e.ambiguous; setUncertain(ambiguous); if (!ambiguous) key.current = null; setError(e instanceof Error ? e.message : String(e)) }
   finally { mutation.current = false; setBusy(false) }
  }
- return <Dialog open onOpenChange={v => { if (!v && !blocked) onClose() }} size="wide" className="module-management-dialog h-[88dvh]" ariaLabel={copy('Certificate details', 'Thông tin chứng chỉ')}>
-  <DialogHeader><DialogTitle>{draft ? copy('Edit certificate draft', 'Sửa bản nháp chứng chỉ') : copy('Create certificate', 'Tạo chứng chỉ')}</DialogTitle></DialogHeader>
+ return <Dialog open onOpenChange={v => { if (!v && !blocked) onClose() }} size="wide" className="module-management-dialog max-w-3xl" ariaLabel={copy('Certificate details', 'Thông tin chứng chỉ')}>
+  <DialogHeader className="border-b border-border pb-4"><DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><Award className="size-5" /></span>{draft ? copy('Edit certificate draft', 'Sửa bản nháp chứng chỉ') : copy('Create certificate', 'Tạo chứng chỉ')}</DialogTitle></DialogHeader>
   <div className="mb-3 shrink-0"><ManagementSteps current={step} steps={[copy('Skill & level', 'Skill & mức'), copy('Certificate details', 'Thông tin chứng chỉ'), copy('Review & submit', 'Xem lại & gửi duyệt')]} /></div>
   <DialogBody className="space-y-4 px-1 py-2">
    {draft?.reason && <p className="rounded-lg border border-destructive/30 p-3 text-destructive">{draft.reason}</p>}

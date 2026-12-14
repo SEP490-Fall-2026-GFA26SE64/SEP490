@@ -1,3 +1,4 @@
+import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { useToast } from '../../../shared/hooks/useToast'
 import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -18,7 +19,7 @@ import { CertificateSubmissionDialog } from './CertificateSubmissionDialog'
 import { readCurrentKnowledgeTarget } from '../baseline-assessment/assignedKnowledgeRoleApi'
 import { PathwayPlaceholder } from './PathwayPlaceholder'
 import { BypassedGapsPanel } from '../components/BypassedGapsPanel'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../shared/components/ui/Tabs'
+import { Tabs, TabsContent, SlidingTabsList, TabsTrigger } from '../../../shared/components/ui/Tabs'
 import { PathwayHistory } from './PathwayHistory'
 import { CompletePathwayButton } from './CompletePathwayButton'
 
@@ -32,10 +33,10 @@ export function RequirementEmployeePathway({ scope }: { scope: string }) {
     if (value === 'history') next.set('tab', value); else next.delete('tab')
     setParams(next)
   }}>
-    <div className="flex justify-end"><TabsList aria-label={vi ? 'Lộ trình học tập' : 'Pathways'} className="w-auto gap-1">
+    <PageHeader title={vi ? 'Lộ trình học tập' : 'Adaptive Pathway'} description={vi ? 'Theo dõi lộ trình hiện tại và xem lại các hành trình đã qua.' : 'Follow your current learning pathway and revisit your previous journeys.'} icon={<GitBranch size={20} aria-hidden="true" />} actions={    <SlidingTabsList aria-label={vi ? 'Lộ trình học tập' : 'Pathways'} className="w-auto">
       <TabsTrigger value="current" className="gap-2"><GitBranch size={15} aria-hidden="true" />{vi ? 'Hiện tại' : 'Current'}</TabsTrigger>
       <TabsTrigger value="history" className="gap-2"><History size={15} aria-hidden="true" />{vi ? 'Lịch sử' : 'History'}</TabsTrigger>
-    </TabsList></div>
+    </SlidingTabsList>} />
     <TabsContent value="current">{tab === 'current' && content}</TabsContent>
     <TabsContent value="history"><PathwayHistory key={scope} scope={scope}>{content}</PathwayHistory></TabsContent>
   </Tabs>

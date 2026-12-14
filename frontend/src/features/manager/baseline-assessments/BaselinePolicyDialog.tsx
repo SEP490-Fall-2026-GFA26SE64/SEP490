@@ -69,8 +69,8 @@ export function BaselinePolicyDialog({ scopeKey, initialAction, onClose, onActiv
     void execute({ purpose: 'BASELINE', scopeKey, kind: 'progress', commandKey: crypto.randomUUID(), draftId: draft?.id ?? null,
       expectedRevision: draft?.revision ?? 0, expectedActivationRevision: workspace.activationRevision, expectedCatalogHash: workspace.scope.catalogHash, editorState }, dismiss, activateAfterSave)
   }
-  return <><Dialog open onOpenChange={open => { if (!open) close() }} size="wide" className="max-w-6xl p-5 sm:p-6" ariaLabel={t('scopedPolicy.baselineTitle')}>
-    <DialogHeader className="mb-3 space-y-1"><DialogTitle><SlidersHorizontal className="size-5 text-primary" />{workspace?.scope.ownerName ?? t('scopedPolicy.baselineTitle')}</DialogTitle><DialogDescription>{legacy ? t('baselineConfig.history.legacy') : t('baselineConfig.roleNote')}</DialogDescription>
+  return <><Dialog open onOpenChange={open => { if (!open) close() }} size="wide" className="max-w-6xl p-4 sm:p-5" ariaLabel={t('scopedPolicy.baselineTitle')}>
+    <DialogHeader className="mb-2 space-y-1"><DialogTitle><SlidersHorizontal className="size-5 text-primary" />{workspace?.scope.ownerName ?? t('scopedPolicy.baselineTitle')}</DialogTitle><DialogDescription>{legacy ? t('baselineConfig.history.legacy') : t('baselineConfig.roleNote')}</DialogDescription>
       <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5"><div className="flex flex-wrap gap-2">{workspace?.active && <Badge variant="success">{t('scopedPolicy.ACTIVE')} · v{workspace.active.version}</Badge>}{draft && <Badge variant="secondary">{t('scopedPolicy.DRAFT')}</Badge>}{dirty && <Badge variant="warning">{t('baselineConfig.unsaved')}</Badge>}</div>{workspace && editing && !legacy && <ConfigSteps reviewing={showReview} canReview={workspace.scope.ready && formStatus.canActivate} onStepChange={setReviewing} />}</div>
     </DialogHeader>
     {error != null && <div className="mb-3">{renderError(error)}</div>}
@@ -84,7 +84,7 @@ export function BaselinePolicyDialog({ scopeKey, initialAction, onClose, onActiv
         {workspace.scope.readinessIssues.map(issue => <Text key={issue} variant="caption">{t(`scopedPolicy.errors.${issue}`, issue)}</Text>)}
         <BaselinePolicyHistory key={historyPage} workspace={workspace} page={historyPage} disabled={locked} onPage={setHistoryPage} />
       </DialogBody>}
-    <DialogFooter className="mt-3 flex-wrap pt-3">
+    <DialogFooter className="mt-2 flex-wrap pt-2">
       {showReview ? <>
         <Button variant="outline" className="mr-auto" leftIcon={<ArrowLeft size={14} />} disabled={locked} onClick={() => setReviewing(false)}>{t('baselineConfig.review.back')}</Button>
         <Button variant="secondary" disabled={locked} isLoading={busy && !activating && saving} onClick={() => form.current?.save(false)}>{t('baselineConfig.saveDraft')}</Button>
@@ -96,7 +96,6 @@ export function BaselinePolicyDialog({ scopeKey, initialAction, onClose, onActiv
           <Button variant="secondary" disabled={locked} isLoading={busy && !activating && saving} onClick={() => form.current?.save(false)}>{t('baselineConfig.saveDraft')}</Button>
           <Button disabled={locked || !workspace.scope.ready || !formStatus.canActivate} onClick={() => setReviewing(true)}>{t('baselineConfig.review.open')}</Button>
         </> : <Button disabled={locked} onClick={() => { setReviewing(false); setEditing(true) }}>{t('baselineConfig.configure')}</Button>)}
-        {editing && !legacy && workspace && <Text variant="caption" role="status" tone={formStatus.canActivate && workspace.scope.ready ? undefined : 'destructive'} className="w-full sm:text-right">{t(!(formStatus.canActivate && workspace.scope.ready) ? 'baselineConfig.blockedReason' : 'baselineConfig.review.reason')}</Text>}
       </>}
     </DialogFooter>
   </Dialog>

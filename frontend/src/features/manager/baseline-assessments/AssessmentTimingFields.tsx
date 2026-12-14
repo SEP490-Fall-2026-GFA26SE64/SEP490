@@ -11,13 +11,14 @@ type Value = string | number
  * One layout for the "Time & retakes" step of both the Skill Assessment and the Baseline Assessment
  * configuration: duration first, then the retake rules (attempts, then the wait before the next attempt).
  */
-export function AssessmentTimingFields({ values, onChange, disabled, maxSeconds, note, compact = false }: {
+export function AssessmentTimingFields({ values, onChange, disabled, maxSeconds, note, compact = false, errors }: {
   values: Record<TimingField, Value>
   onChange: (field: TimingField, value: string) => void
   disabled?: boolean
   maxSeconds?: number
   note?: ReactNode
   /** One row of three fields with no group boxes; hints are folded into the note line. */
+  errors?: Partial<Record<TimingField, string>>
   compact?: boolean
 }) {
   const { language } = useTranslation(), copy = (en: string, vi: string) => language === 'vi' ? vi : en
@@ -25,7 +26,7 @@ export function AssessmentTimingFields({ values, onChange, disabled, maxSeconds,
   const field = (key: TimingField, label: string, hint: string, min: number, step: number | 'any', example: string, max?: number, shown = label, unit?: string) =>
     <label key={key} className="flex flex-col gap-1.5 sm:row-span-3 sm:grid sm:grid-rows-subgrid sm:gap-1.5">
       <Text as="span" tone="foreground" variant="body-sm" className="self-end font-semibold">{shown} <span aria-hidden="true" className="text-destructive">*</span></Text>
-      <Input className={unit ? 'pr-14' : undefined} rightIcon={unit && <span className="text-[length:var(--text-caption)]">{unit}</span>} type="number" required min={min} max={max} step={step} inputMode={step === 'any' ? 'decimal' : 'numeric'} aria-label={label} placeholder={copy(`e.g. ${example}`, `VD: ${example}`)} value={values[key]} disabled={disabled} onChange={event => onChange(key, event.target.value)} />
+      <Input aria-invalid={Boolean(errors?.[key])} aria-describedby={errors?.[key]} className={`${unit ? 'pr-14' : ''} ${errors?.[key] ? 'border-destructive focus:border-destructive focus:ring-destructive' : ''}`} rightIcon={unit && <span className="text-[length:var(--text-caption)]">{unit}</span>} type="number" required min={min} max={max} step={step} inputMode={step === 'any' ? 'decimal' : 'numeric'} aria-label={label} placeholder={copy(`e.g. ${example}`, `VD: ${example}`)} value={values[key]} disabled={disabled} onChange={event => onChange(key, event.target.value)} />
       <Text as="span" variant="caption">{hint}</Text>
     </label>
   const group = (icon: ReactNode, title: string, children: ReactNode) =>
@@ -37,7 +38,7 @@ export function AssessmentTimingFields({ values, onChange, disabled, maxSeconds,
     const cell = (key: TimingField, label: string, min: number, step: number | 'any', example: string, max?: number, shown = label, unit?: string) =>
       <label key={key} className="flex min-w-0 flex-col gap-1">
         <Text as="span" tone="foreground" variant="caption" className="truncate font-semibold" title={shown}>{shown} <span aria-hidden="true" className="text-destructive">*</span></Text>
-        <Input className={unit ? 'h-8 pr-14 text-body-sm' : 'h-8 text-body-sm'} rightIcon={unit && <span className="text-[length:var(--text-caption)] text-muted-foreground">{unit}</span>} type="number" required min={min} max={max} step={step} inputMode={step === 'any' ? 'decimal' : 'numeric'} aria-label={label} placeholder={copy(`e.g. ${example}`, `VD: ${example}`)} value={values[key]} disabled={disabled} onChange={event => onChange(key, event.target.value)} />
+        <Input aria-invalid={Boolean(errors?.[key])} aria-describedby={errors?.[key]} className={`h-8 text-body-sm ${unit ? 'pr-14' : ''} ${errors?.[key] ? 'border-destructive focus:border-destructive focus:ring-destructive' : ''}`} rightIcon={unit && <span className="text-[length:var(--text-caption)] text-muted-foreground">{unit}</span>} type="number" required min={min} max={max} step={step} inputMode={step === 'any' ? 'decimal' : 'numeric'} aria-label={label} placeholder={copy(`e.g. ${example}`, `VD: ${example}`)} value={values[key]} disabled={disabled} onChange={event => onChange(key, event.target.value)} />
       </label>
     return <div className="space-y-1.5">
       <div className="grid gap-2.5 sm:grid-cols-3">

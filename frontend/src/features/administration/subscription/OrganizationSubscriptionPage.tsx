@@ -44,6 +44,7 @@ function SubscriptionContent({ identity, organization, principal }: { identity: 
   const canRenew = !!value && value.workspaceStatus !== 'SUSPENDED' && !value.scheduled && !unresolved && !value.seatChangeBlocked && order.isSuccess
   const refresh = () => { void order.refetch(); void summary.refetch() }
   return <AdminPageLayout identity={identity} organizationName={value?.organizationName}
+    icon={<CreditCard size={26} aria-hidden="true" />}
     title={c('Organization subscription', 'Gói đăng ký tổ chức')}
     description={c('Review your selected plan, subscription periods and billing history.', 'Xem gói đã chọn, kỳ đăng ký và lịch sử thanh toán.')}
     actions={<Link className={buttonVariants({ variant: 'outline' })} to="/admin/users">

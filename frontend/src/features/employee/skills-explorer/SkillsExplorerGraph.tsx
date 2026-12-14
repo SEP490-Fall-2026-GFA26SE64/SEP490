@@ -109,15 +109,13 @@ export function SkillsExplorerGraph({ scene: sourceScene, states, inPathway, onA
     if (!element || disabled) return
     function wheel(event: WheelEvent) {
       const previous = cameraRef.current
-      if (event.ctrlKey || event.metaKey) {
-        event.preventDefault()
-        const rect = element!.getBoundingClientRect(), x = event.clientX - rect.left, y = event.clientY - rect.top
-        const next = Math.max(.65, Math.min(1.5, previous.zoom + (event.deltaY > 0 ? -.06 : .06))), ratio = next / previous.zoom
-        setCamera({ zoom: next, x: x - (x - previous.x) * ratio, y: y - (y - previous.y) * ratio })
-      } else if (scene.height * previous.zoom > bounds.height) {
-        const y = Math.max(bounds.height - scene.height * previous.zoom - 16, Math.min(24, previous.y - event.deltaY))
-        if (y !== previous.y) { event.preventDefault(); setCamera({ ...previous, y }) }
-      }
+      if (!event.deltaY) return
+      event.preventDefault()
+      const rect = element!.getBoundingClientRect(), x = event.clientX - rect.left, y = event.clientY - rect.top
+      const next = Math.max(.65, Math.min(1.5, previous.zoom + (event.deltaY > 0 ? -.06 : .06))), ratio = next / previous.zoom
+      const camera = { zoom: next, x: x - (x - previous.x) * ratio, y: y - (y - previous.y) * ratio }
+      cameraRef.current = camera
+      setCamera(camera)
     }
     element.addEventListener('wheel', wheel, { passive: false })
     return () => element.removeEventListener('wheel', wheel)

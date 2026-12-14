@@ -9,7 +9,7 @@ import { LearningLessonList } from '../../../shared/components/learning/Learning
 import type { LearningLesson } from '../../../shared/api/moduleAuthoringApi'
 import { Fragment, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { WorkspaceSessionContext } from '../../../shared/auth/workspaceSession'
-import { BookOpen, CheckCheck, CheckCircle2, ChevronDown, ChevronRight, ClipboardCheck, Clock, CornerDownRight, Layers, Plus, Search, Upload, Zap } from 'lucide-react'
+import { BookOpen, CheckCheck, CheckCircle2, ChevronDown, ChevronRight, ClipboardCheck, Clock, CornerDownRight, Layers, Plus, Search, Upload, UserRoundCog, Zap } from 'lucide-react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { StatCard } from '../../../shared/components/ui/StatCard'
@@ -426,6 +426,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
 
   return <WorkspaceLayout><div className="relative space-y-6 pb-16 text-[length:var(--text-body)] text-foreground">
     <PageHeader
+      icon={<BookOpen size={26} aria-hidden="true" />}
       title={expert && mode === 'modules' ? copy('Learning modules', 'Quản lý module học') : title}
       description={expert && mode === 'modules'
         ? copy('Create focused learning packages, manage lessons, and track revision lifecycles.', 'Xây dựng các gói bài học thích ứng theo kỹ năng, quản lý nội dung chi tiết và theo dõi tiến trình phê duyệt.')
@@ -448,8 +449,8 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
       </>}
     </CardContent></Card> : <>
       {loading && !managerLearning && <span role="status" className="sr-only">{copy('Loading', 'Đang tải')}</span>}
-      {expert && mode === 'modules' && <Dialog open={moduleImportOpen} onOpenChange={open => { if (!moduleImportBusy) setModuleImportOpen(open) }} className="module-management-dialog w-[96vw] max-w-7xl max-h-[94dvh]" ariaLabel={copy('Import modules', 'Nhập module')} closeLabel={copy('Close import', 'Đóng cửa sổ nhập')}>
-        <DialogHeader><DialogTitle>{copy('Import modules and lessons', 'Import module và bài học')}</DialogTitle></DialogHeader>
+      {expert && mode === 'modules' && <Dialog open={moduleImportOpen} onOpenChange={open => { if (!moduleImportBusy) setModuleImportOpen(open) }} size="wide" className="module-management-dialog" ariaLabel={copy('Import modules', 'Nhập module')} closeLabel={copy('Close import', 'Đóng cửa sổ nhập')}>
+        <DialogHeader className="border-b border-border pb-4"><DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><Upload className="size-5" /></span>{copy('Import modules and lessons', 'Import module và bài học')}</DialogTitle></DialogHeader>
         <LearningImportPanel embedded showHeading={false} onClose={() => setModuleImportOpen(false)} onBusyChange={setModuleImportBusy} onImported={() => void load()} />
       </Dialog>}
       {mode === 'learning' ? <Card><CardContent className="space-y-4 pt-6">
@@ -821,9 +822,9 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
     </>}
 
     <CatalogModuleDetails history={catalogSelection?.authoring ? historyView(catalogSelection.authoring) : undefined} content={catalogSelection ? publishedModuleRevision(catalogSelection)?.payload.content ?? catalogSelection.authoring?.revisions.find(revision => revision.payload.contentUri === catalogSelection.module.contentUri && revision.payload.contentVersion === catalogSelection.module.contentVersion)?.payload.content : undefined} authoringLabel={statusFilterValue === 'RELEASED' ? copy('View working revisions & history', 'Xem bản soạn thảo và lịch sử') : undefined} module={catalogSelection?.module ?? null} hasHistory={catalogSelection?.authoring !== null && catalogSelection !== null} staff={staff} onOpenAuthoring={catalogSelection?.authoring ? () => { const doc = catalogSelection.authoring!; setCatalogSelection(null); void run(async () => { setSelected(await moduleRequest<ModuleDocument>(`/modules/${doc.id}`)); setEditing(false) }) } : undefined} onClose={() => setCatalogSelection(null)} />
-    <Dialog open={editing} onOpenChange={open => { if (!busy && !contentBusy) { setEditing(open); if (!open) setSelected(null) } }} size="wide" className="module-authoring-dialog w-[96vw] max-w-3xl max-h-[88vh] h-auto p-4 sm:p-5" ariaLabel={copy('Module editor', 'Chỉnh sửa module')}>
-      <DialogHeader>
-        <DialogTitle>{selected ? copy('Create a revised package', 'Chỉnh sửa gói học') : copy('Create module', 'Tạo module')}</DialogTitle>
+    <Dialog open={editing} onOpenChange={open => { if (!busy && !contentBusy) { setEditing(open); if (!open) setSelected(null) } }} size="wide" className="module-management-dialog module-authoring-dialog max-w-3xl" ariaLabel={copy('Module editor', 'Chỉnh sửa module')}>
+      <DialogHeader className="border-b border-border pb-4">
+        <DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><BookOpen className="size-5" /></span>{selected ? copy('Create a revised package', 'Chỉnh sửa gói học') : copy('Create module', 'Tạo module')}</DialogTitle>
         <p className="text-xs text-muted-foreground">
           {authoringSection === 'details'
             ? copy('Step 1 of 2 · Module details', 'Bước 1/2 · Thông tin module')
@@ -1013,8 +1014,8 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
       </form>
     </Dialog>
 
-    <Dialog open={Boolean(selected) && !editing} onOpenChange={open => { if (!open) setSelected(null) }} className="module-management-dialog w-[96vw] max-w-7xl max-h-[94dvh]" ariaLabel={mode === 'approvals' ? copy('Review module request', 'Duyệt yêu cầu module') : copy('Module details', 'Chi tiết module')}>
-      <DialogHeader><DialogTitle>{selected && latest(selected).payload.title}</DialogTitle>{selected && <div className="flex flex-wrap items-center gap-2"><CopyableId code={selected.id} vi={language === 'vi'} entity={copy('module ID', 'mã module')} /><span className="text-xs text-muted-foreground">{copy('Status', 'Trạng thái')}</span><StatusBadge tone={statusTone(latest(selected).state)} vi={language === 'vi'}>{['SUBMITTED', 'RELEASED', 'DRAFT', 'RETURNED'].includes(latest(selected).state) ? undefined : stateLabels[latest(selected).state]}</StatusBadge>{selected.releasedRevision != null && latest(selected).state !== 'RELEASED' && <span className="text-xs text-muted-foreground">({copy('Published revision', 'Bản phát hành')} {selected.releasedRevision})</span>}</div>}</DialogHeader>
+    <Dialog open={Boolean(selected) && !editing} onOpenChange={open => { if (!open) setSelected(null) }} size="wide" className="module-management-dialog" ariaLabel={mode === 'approvals' ? copy('Review module request', 'Duyệt yêu cầu module') : copy('Module details', 'Chi tiết module')}>
+      <DialogHeader className="border-b border-border pb-4"><DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><BookOpen className="size-5" /></span>{selected && latest(selected).payload.title}</DialogTitle>{selected && <div className="flex flex-wrap items-center gap-2"><CopyableId code={selected.id} vi={language === 'vi'} entity={copy('module ID', 'mã module')} /><span className="text-xs text-muted-foreground">{copy('Status', 'Trạng thái')}</span><StatusBadge tone={statusTone(latest(selected).state)} vi={language === 'vi'}>{['SUBMITTED', 'RELEASED', 'DRAFT', 'RETURNED'].includes(latest(selected).state) ? undefined : stateLabels[latest(selected).state]}</StatusBadge>{selected.releasedRevision != null && latest(selected).state !== 'RELEASED' && <span className="text-xs text-muted-foreground">({copy('Published revision', 'Bản phát hành')} {selected.releasedRevision})</span>}</div>}</DialogHeader>
       {selected && mode === 'approvals' ? <ModuleApprovalReview key={selected.id + ':' + selected.lockVersion} doc={selected} staff={staff} person={person} formatTime={formatTime} labels={stateLabels} history={historyView(selected)} copy={copy} /> : selected && <DialogBody className="space-y-4 py-2">
         <CatalogModuleDetails key={selected.id + "-" + selected.lockVersion}
           module={latest(selected).payload} content={latest(selected).payload.content}
@@ -1144,20 +1145,22 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
       />
     })()}
 
-    <Dialog open={responsibilityDoc !== null} onOpenChange={open => { if (!open && !busy) setResponsibilityDoc(null) }} ariaLabel={copy('Change responsible person', 'Đổi người phụ trách')}>
-      <DialogHeader><DialogTitle>{copy('Change responsible person', 'Đổi người phụ trách')}</DialogTitle></DialogHeader>
-      <form className="space-y-4" onSubmit={event => {
+    <Dialog open={responsibilityDoc !== null} onOpenChange={open => { if (!open && !busy) setResponsibilityDoc(null) }} className="max-w-2xl" ariaLabel={copy('Change responsible person', 'Đổi người phụ trách')}>
+      <DialogHeader className="border-b border-border pb-4"><DialogTitle className="min-w-0 text-lg font-semibold [overflow-wrap:anywhere]"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><UserRoundCog className="size-5" /></span>{copy('Change responsible person', 'Đổi người phụ trách')}</DialogTitle></DialogHeader>
+      <form className="flex min-h-0 flex-1 flex-col" onSubmit={event => {
         event.preventDefault(); if (!responsibilityDoc || !responsibilityTarget) return; const doc = responsibilityDoc; void run(async () => {
           await moduleRequest<ModuleDocument>(`/modules/${encodeURIComponent(doc.id)}/responsible-expert`, 'PUT', { expectedVersion: doc.lockVersion, expertId: responsibilityTarget })
           setResponsibilityDoc(null); setCatalogSelection(null); await load(); setNotice(copy('Responsible person changed. The previous owner is retained in history.', 'Đã đổi người phụ trách. Người phụ trách trước được giữ trong lịch sử.'))
         })
       }}>
-        <DialogBody className="space-y-4">
-          <p className="break-words text-body-sm">{responsibilityDoc && latest(responsibilityDoc).payload.title}</p>
-          <p className="text-body-sm">{copy('Current responsible person', 'Người phụ trách hiện tại')}: {person(responsibilityDoc?.responsibleExpertId ?? responsibilityDoc?.createdBy)}</p>
+        <DialogBody className="space-y-4 py-1">
+          <p className="rounded-xl border border-primary/20 bg-secondary/40 p-3 text-body-sm font-semibold [overflow-wrap:anywhere]">{responsibilityDoc && latest(responsibilityDoc).payload.title}</p>
+          <p className="rounded-lg border border-border bg-background p-3 text-body-sm">{copy('Current responsible person', 'Người phụ trách hiện tại')}: {person(responsibilityDoc?.responsibleExpertId ?? responsibilityDoc?.createdBy)}</p>
           <Field label={copy('New responsible person', 'Người phụ trách mới')}>
             <Combobox
-              size="md"
+              inlineDropdown
+              placement="bottom"
+              wrapOptions
               clearable={false}
               disabled={busy}
               aria-label={copy('New responsible person', 'Người phụ trách mới')}
@@ -1172,25 +1175,27 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
             />
           </Field>
           {!experts.some(expert => expert.id !== (responsibilityDoc?.responsibleExpertId ?? responsibilityDoc?.createdBy)) && <p role="status" className="text-body-sm text-muted-foreground">{copy('No other active Expert is available in this organization.', 'Không có Expert đang hoạt động khác trong tổ chức.')}</p>}
-          <p className="text-body-sm text-muted-foreground">{copy('Editing responsibility will move to the selected Expert. The creator, content and previous owners remain recorded.', 'Quyền chỉnh sửa chuyển sang Expert được chọn. Người tạo, nội dung và lịch sử người phụ trách được giữ nguyên.')}</p>
+          <p className="rounded-lg bg-muted/40 p-3 text-caption leading-relaxed text-muted-foreground">{copy('Editing responsibility will move to the selected Expert. The creator, content and previous owners remain recorded.', 'Quyền chỉnh sửa chuyển sang Expert được chọn. Người tạo, nội dung và lịch sử người phụ trách được giữ nguyên.')}</p>
           {error && <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{moduleAuthoringMessage(error, language === 'vi')}</div>}
         </DialogBody>
         <DialogFooter><Button type="button" variant="outline" disabled={busy} onClick={() => setResponsibilityDoc(null)}>{copy('Cancel', 'Hủy')}</Button><Button type="submit" disabled={busy || !responsibilityTarget}>{copy('Confirm transfer', 'Xác nhận chuyển giao')}</Button></DialogFooter>
       </form>
     </Dialog>
 
-    <Dialog open={contentOpen} onOpenChange={open => { if (!busy) setContentOpen(open) }} className="max-w-3xl" ariaLabel={copy('Create content', 'Tạo nội dung')}>
-      <DialogHeader><DialogTitle>{copy('Create a content version', 'Tạo phiên bản nội dung')}</DialogTitle></DialogHeader>
-      <form className="space-y-4 overflow-y-auto px-1" onSubmit={event => { event.preventDefault(); void run(async () => { await moduleRequest('/contents/lessons', 'POST', contentForm); setContentOpen(false); await load(); setNotice(copy('Content saved. It will be reviewed with its module.', 'Đã lưu nội dung. Nội dung sẽ được duyệt cùng module.')) }) }}>
+    <Dialog open={contentOpen} onOpenChange={open => { if (!busy) setContentOpen(open) }} size="wide" className="max-w-3xl" ariaLabel={copy('Create content', 'Tạo nội dung')}>
+      <DialogHeader className="border-b border-border pb-4"><DialogTitle className="min-w-0 text-lg font-semibold [overflow-wrap:anywhere]"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><BookOpen className="size-5" /></span>{copy('Create a content version', 'Tạo phiên bản nội dung')}</DialogTitle></DialogHeader>
+      <form className="flex min-h-0 flex-1 flex-col" onSubmit={event => { event.preventDefault(); void run(async () => { await moduleRequest('/contents/lessons', 'POST', contentForm); setContentOpen(false); await load(); setNotice(copy('Content saved. It will be reviewed with its module.', 'Đã lưu nội dung. Nội dung sẽ được duyệt cùng module.')) }) }}>
+        <DialogBody className="space-y-4 py-1">
         {error && <div role="alert" tabIndex={-1} className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{moduleAuthoringMessage(error, language === 'vi')}</div>}
         <fieldset disabled={busy || contentBusy} className="space-y-4"><Field label={copy('Title', 'Tiêu đề')}><Input required maxLength={240} value={contentForm.title} onChange={e => setContentForm({ ...contentForm, title: e.target.value })} /></Field>
           <LearningLessonsEditor onBusyChange={setContentBusy} disabled={busy || contentBusy} lessons={contentForm.lessons} onChange={lessons => setContentForm({ ...contentForm, lessons })} /></fieldset>
+        </DialogBody>
         <DialogFooter><Button type="button" variant="outline" disabled={busy || contentBusy} onClick={() => setContentOpen(false)}>{copy('Cancel', 'Hủy')}</Button><Button disabled={busy || contentBusy} type="submit">{copy('Save content', 'Lưu nội dung')}</Button></DialogFooter>
       </form>
     </Dialog>
-    <Dialog open={preview !== null} onOpenChange={open => { if (!open) setPreview(null) }} className="max-w-3xl" ariaLabel={copy('Content preview', 'Xem trước nội dung')}><DialogHeader><DialogTitle>{preview?.title}</DialogTitle></DialogHeader><div className="overflow-y-auto">{preview && <LearningLessonList lessons={preview.lessons} />}</div></Dialog>
+    <Dialog open={preview !== null} onOpenChange={open => { if (!open) setPreview(null) }} size="wide" className="max-w-6xl" ariaLabel={copy('Content preview', 'Xem trước nội dung')}><DialogHeader className="border-b border-border pb-4"><DialogTitle className="min-w-0 text-lg font-semibold [overflow-wrap:anywhere]"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><BookOpen className="size-5" /></span>{preview?.title}</DialogTitle></DialogHeader><DialogBody>{preview && <LearningLessonList lessons={preview.lessons} />}</DialogBody><DialogFooter><Button variant="outline" size="sm" onClick={() => setPreview(null)}>{copy('Close', 'Đóng')}</Button></DialogFooter></Dialog>
     <Dialog open={confirm !== null} onOpenChange={open => { if (!busy && !contentBusy && !open) setConfirm(null) }} ariaLabel={confirm ? actionLabels[confirm.action] : ''}>
-      <DialogHeader><DialogTitle>{confirm && actionLabels[confirm.action]}</DialogTitle></DialogHeader>
+      <DialogHeader className="border-b border-border pb-4"><DialogTitle className="min-w-0 text-lg font-semibold [overflow-wrap:anywhere]"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><ClipboardCheck className="size-5" /></span>{confirm && actionLabels[confirm.action]}</DialogTitle></DialogHeader>
       <p className="break-words text-[length:var(--text-body-sm)]">{confirm && latest(confirm.doc).payload.title}</p>
       {confirm?.action === 'delete' && <p className="mt-3 text-[length:var(--text-body-sm)] text-destructive">{copy('This permanently removes the unreferenced draft.', 'Thao tác này xóa vĩnh viễn bản nháp chưa được sử dụng.')}</p>}
       {error && <div role="alert" tabIndex={-1} className="mt-3 rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{moduleAuthoringMessage(error, language === 'vi')}</div>}
