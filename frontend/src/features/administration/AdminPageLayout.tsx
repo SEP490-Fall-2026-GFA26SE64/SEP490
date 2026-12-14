@@ -4,11 +4,12 @@ import { WorkspaceLayout } from '../../shared/layouts/WorkspaceLayout'
 import { PageHeader } from '../../shared/components/ui/PageHeader'
 import { request, type Identity } from '../subscription/subscriptionApi'
 
-export function AdminPageLayout({ identity, organizationName, title, description, actions, children }: {
+export function AdminPageLayout({ identity, organizationName, title, description, icon, actions, children }: {
   identity: Identity
   organizationName?: string | null
   title: string
   description?: string
+  icon?: ReactNode
   actions?: ReactNode
   children: ReactNode
 }) {
@@ -20,7 +21,7 @@ export function AdminPageLayout({ identity, organizationName, title, description
       cache.clear()
     }}>
     <div className="admin-page space-y-6 pb-8">
-      <PageHeader title={title} description={description} actions={actions} />
+      <PageHeader title={title} description={description} icon={icon} actions={actions} />
       {children}
     </div>
   </WorkspaceLayout>

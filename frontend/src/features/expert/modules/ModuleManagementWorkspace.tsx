@@ -426,6 +426,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
 
   return <WorkspaceLayout><div className="relative space-y-6 pb-16 text-[length:var(--text-body)] text-foreground">
     <PageHeader
+      icon={<BookOpen size={26} aria-hidden="true" />}
       title={expert && mode === 'modules' ? copy('Learning modules', 'Quản lý module học') : title}
       description={expert && mode === 'modules'
         ? copy('Create focused learning packages, manage lessons, and track revision lifecycles.', 'Xây dựng các gói bài học thích ứng theo kỹ năng, quản lý nội dung chi tiết và theo dõi tiến trình phê duyệt.')

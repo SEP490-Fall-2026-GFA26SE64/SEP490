@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Trash2,
   Upload,
+  Waypoints,
 } from 'lucide-react'
 import { OntologyExcelImportModal } from './components/OntologyExcelImportModal'
 import * as React from 'react'
@@ -1676,6 +1677,7 @@ function OwnedCompetencyOntologyPage() {
       <div className="space-y-6 pb-16">
         {/* Actions Bar */}
         <PageHeader
+          icon={<Waypoints size={26} aria-hidden="true" />}
           title="Competency Ontology"
           description="Manage domain competencies, technical micro-skills, and prerequisite relationships across your knowledge graph."
           actions={
