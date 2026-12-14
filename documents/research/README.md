@@ -29,7 +29,7 @@ Cập nhật 25/11/2026. Cả 3 câu hỏi nghiên cứu (**RQ1**, **RQ2**, **RQ
    - Kết quả mới nhất ([dữ liệu đầu vào](data/rq2/), [kết quả chạy 1k & 10k](results/rq2/20261209-neo4j-vs-postgresql/)):
      - **`1k` (1.000 nodes / 6.100 quan hệ)**: Neo4j Mean **4.74 ms** (P50 **4.65 ms**, P95 **6.42 ms**) vs. PostgreSQL Mean **20.18 ms** (P50 **19.57 ms**, P95 **25.61 ms**) → Neo4j nhanh hơn **4.26x**.
      - **`10k` (10.000 nodes / 511.000 quan hệ)**: Neo4j Mean **6.10 ms** (P50 **6.14 ms**, P95 **9.32 ms**) vs. PostgreSQL Mean **42.13 ms** (P50 **38.15 ms**, P95 **71.67 ms**) → Neo4j nhanh hơn **6.91x**.
-   - Các lần chạy pilot trước đó (24–25/11) trên graph `MicroSkill`-only 1k/5k/10k (100 truy vấn) lưu tại [results/rq2/20261124-standalone/](results/rq2/20261124-standalone/) và [summary.json](results/rq2/20261125-rerun/summary.json). Giao diện: `/platform-admin/graph-benchmark`.
+   - Giao diện: `/platform-admin/graph-benchmark`.
 
 3. **RQ3 (Adaptive Pathway Efficiency — 100 Profiles × 30 Seeded Replicates, Budget 40) — pilot, chưa final**:
    - Lần chạy r2 có runtime parity: `A0` gọi đúng transition runtime `RequirementPathwayRecalculationService.supplement`. Cả ba chính sách refresh qua `RequirementPathwayGenerationService.step` + `RequirementPathwayPlanningService.refreshedStep` và chấm điểm bằng `RuleAssessment.score` + `RuleAssessmentDecision.decide`. Lần chạy r1 trước đó tự cài lại logic bổ sung nên bị thay thế.

@@ -10,18 +10,7 @@ All three experiments were rerun from commit `74be9cfd` (working tree with unrel
 
 ## RQ2: directed 3–5-hop shortest path
 
-- Runner: `documents/research/tools/run-rq2-standalone.sh` per scale, three rounds with rotated order (1k→5k→10k, 5k→10k→1k, 10k→1k→5k), sequential, no other workload on the host.
-- Setup: `docker compose -f compose.rq2-standalone.yml down -v` before round 1, so every graph was freshly seeded. Neo4j Community 5.26.33 (`neo4j@sha256:c5fd91e4…0aec0`), 256 MB heap, 64 MB page cache, 1.5 CPUs. Random session password, never written to disk. 50 warm-ups + 100 measured queries per run.
-- Output: [results/rq2/20261126-rerun/](../../results/rq2/20261126-rerun/summary.json) (nine run files + `summary.json` from `summarize_rq2_runs.py`). No run was excluded.
-
-| Nodes | Edges | Runs | P50 median [min–max] ms | P95 median [min–max] ms | Mean median [min–max] ms |
-|---:|---:|---:|---:|---:|---:|
-| 1,000 | 1,800 | 3 | 8.23 [8.02–9.26] | 27.61 [13.79–30.82] | 10.08 [8.82–14.01] |
-| 5,000 | 9,000 | 3 | 10.52 [9.45–11.45] | 27.32 [17.95–28.65] | 13.16 [10.59–14.94] |
-| 10,000 | 18,000 | 3 | 10.13 [10.00–12.84] | 18.35 [16.86–31.45] | 12.25 [10.82–17.14] |
-
-- Reading: all runs were faster than the 25 November rerun (P50 medians 12.77 / 17.79 / 16.34 ms), when the dev stack was also running. As before, there is no monotonic increase from 1k to 10k, and host state affects absolute values more than graph size in this range.
-- Limitations unchanged: one graph seed per scale, 100 measured queries per run, exports keep 30 raw timings, no SQL comparison.
+- Superseded and removed in favor of the **9 December 2026** 8-layer, 9-relationship **Neo4j 5.26.34 vs. PostgreSQL 17.6 (`WITH RECURSIVE`)** 1,000-query benchmark in [results/rq2/20261209-neo4j-vs-postgresql/](../../results/rq2/20261209-neo4j-vs-postgresql/) and [evidence/rq2/20261209-neo4j-vs-postgresql/](../rq2/20261209-neo4j-vs-postgresql/).
 
 ## RQ3: pathway efficiency simulation
 

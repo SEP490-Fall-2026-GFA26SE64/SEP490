@@ -2,11 +2,9 @@
 
 > Bản dịch tiếng Việt để tham khảo. Bản chính là [RQ2_GRAPH_LATENCY_EXPERIMENT_2.md](RQ2_GRAPH_LATENCY_EXPERIMENT_2.md); nếu hai bản khác nhau thì theo bản tiếng Anh.
 
-Protocol phiên bản 0.2, cập nhật 25/11/2026.
+Protocol phiên bản 0.3, cập nhật 09/12/2026.
 
-**Trạng thái: pilot.**
-- **Đã có:** đo độc lập trên ba đồ thị tách biệt thật (1.000 / 5.000 / 10.000 node MicroSkill), Neo4j Community 5.26.33. Mỗi quy mô chạy một lần ngày 24/11 và ba vòng đổi thứ tự ngày 25/11.
-- **Chưa làm:** thiết kế nhiều seed với 1.000 truy vấn, và xuất đầy đủ mẫu đo thô.
+**Trạng thái:** đã chạy benchmark song song **Neo4j 5.26.34 vs. PostgreSQL 17.6 (`WITH RECURSIVE`)** trên đồ thị **8 tầng, 9 loại quan hệ** ở hai quy mô `1k` (1.000 node / 6.100 quan hệ) và `10k` (10.000 node / 511.000 quan hệ), gồm 50 warm-up + **1.000 truy vấn đo cân bằng** (334 3-hop, 333 4-hop, 333 5-hop) mỗi quy mô và engine.
 
 ## Câu hỏi đã đăng ký
 
@@ -16,41 +14,12 @@ Protocol phiên bản 0.2, cập nhật 25/11/2026.
 
 Câu chữ giữ nguyên từ [Version 2, mục 3.3](../FA26SE267_KNOWLEDGE_GRAPH_BASED_ADAPTIVE_LEARNING__haht43_Version_2.md).
 
-**Workload chính:** đường đi ngắn nhất có hướng giữa các node MicroSkill qua quan hệ `HAS_SKILL_PREREQUISITE`.
+**Workload chính:** đường đi ngắn nhất có hướng 3–5 hops trên ontology 8 tầng, 9 loại quan hệ, chạy đối chứng song song trên Neo4j `5.26.34` (`allShortestPaths`) và PostgreSQL `17.6` (`WITH RECURSIVE` có đánh chỉ mục).
 
 **Phạm vi:**
-- Đường tiên quyết ngắn nhất là một benchmark truy vấn cấu trúc. Nó không phải bộ lập lộ trình của production, và không chứng minh tính khả thi ngữ nghĩa ở mọi cấp độ kiến thức.
-- Thí nghiệm không khẳng định gì về Neo4j so với SQL, hay về tải đồng thời trên production.
+- Truy vấn đường ngắn nhất là một benchmark truy vấn cấu trúc; không phải bộ lập lộ trình end-to-end hay kiểm thử tải đồng thời nhiều người dùng trên production.
 
 Bảng 8.40/12.60/16.90 ms và các tỷ lệ nguyên nhân trong bản nháp trước là số giả lập điền tạm. Không được dùng lại như kết quả đo.
-
-## Bằng chứng chẩn đoán thực tế
-
-[Audit ngày 22/11](evidence/rq2/20261122-current-service-audit/RESULTS.md) gọi trực tiếp service hiện có trên Neo4j 5.26.32 cục bộ, dùng Java 24.0.1.
-- Đây là lần chạy chẩn đoán với truy vấn cũ trộn nhiều loại quan hệ, không phải chạy theo protocol có hướng đã sửa.
-- Số lượng trong database là 1.059 nodes và 4.795 quan hệ, giống nhau trước và sau khi chạy.
-
-| Quy mô chọn | Số node thật của đồ thị | Số node service báo | Mean phản hồi (ms) | P95 phản hồi (ms) |
-|---|---:|---:|---:|---:|
-| 1k | 1.059 | 1.098 | 12.88 | 21.01 |
-| 5k | 1.059 | 5.000 | 26.64 | 60.26 |
-| 10k | 1.059 | 10.000 | 30.05 | 64.26 |
-
-Mỗi phản hồi dùng 100 truy vấn đo và 50 truy vấn khởi động trên bộ 1. Các giá trị này đã bị cộng độ lệch nhân tạo theo quy mô và có mức sàn thời gian, nên **không phải phép đo co giãn hợp lệ**.
-- Trong 100 cặp đầu của mỗi bộ (300 cặp tổng cộng): 225 cặp không có đường, 14 đường ngắn hơn 3 hops, và chỉ 61 kết quả 3–5 hops hợp lệ.
-- Một kết quả "không có đường" không cho biết điểm đầu/cuối bị thiếu hay chỉ là không tới được.
-- Các phát hiện này không mô tả bộ dữ liệu chưa kiểm tra của thành viên khác, hay mọi dòng fixture.
-
-**Những gì đã có trong bộ đo cũ:** UI/API, Neo4j driver, bộ đếm giờ và phép tính tổng hợp.
-
-**Những gì sai:**
-- Số lượng theo quy mô và giá trị bảng được viết cứng.
-- Truy vấn cũ chấp nhận quan hệ hỗn hợp không có hướng, và vẫn tính các cặp không có đường.
-- Phần phân rã theo giai đoạn dùng tỷ lệ cố định.
-- File xuất chỉ giữ 30 thời gian đo và 10 đường mẫu.
-- Test trình duyệt hiện có không kiểm tra độ chính xác của phép đo.
-
-Test NFR-P02 riêng dùng 4 truy vấn catalog với 3 lần khởi động và 10 lần đo; đó không phải thí nghiệm RQ2 này.
 
 ## Thiết kế dữ liệu
 
@@ -148,39 +117,21 @@ RETURN length(p) AS hops
 
 **Pilot và bản cuối.** Pilot có thể dùng 100 truy vấn đo cho mỗi quy mô để kiểm tra quy trình, nhưng không thay thế được protocol nhiều seed với 1.000 truy vấn.
 
-Trạng thái hiện tại: **pilot. Các lần chạy 100 truy vấn trên ba quy mô, lặp ba vòng (25/11/2026)**.
+## Benchmark đa tầng Neo4j so với PostgreSQL (09/12/2026)
 
-## Kết quả đo độc lập trên ba quy mô (24/11/2026)
+Chạy qua `PlatformGraphBenchmarkService` và `Rq2BenchmarkSeedBootstrap` trên cùng bộ dữ liệu ontology năng lực giả lập 8 tầng (`Department`, `JobPosition`, `TargetRole`, `Level`, `Competency`, `MicroSkill`, `LearningModule`, `Certificate`) và 9 loại quan hệ giữa **Neo4j `5.26.34`** (`allShortestPaths`) và **PostgreSQL `17.6`** (`WITH RECURSIVE` trên `rq2_benchmark_edge` có đánh chỉ mục + 8 bảng chuẩn hoá), với 50 truy vấn khởi động và **1.000 truy vấn đo cân bằng** (334 × 3-hop, 333 × 4-hop, 333 × 5-hop) cho mỗi quy mô và engine:
 
-Chạy bằng [tools/Rq2Standalone.java](tools/Rq2Standalone.java) theo [RQ2_LOCAL_SETUP.md](RQ2_LOCAL_SETUP.md), trên các container Neo4j Community `5.26.33` tách biệt:
-- `1.8` cạnh `HAS_SKILL_PREREQUISITE` có hướng cho mỗi node `MicroSkill`.
-- 50 truy vấn khởi động và 100 truy vấn đường ngắn nhất 3–5 hops có đo, cho mỗi quy mô.
+| Quy mô | Nodes / Cạnh | Engine | Mean (ms) | P50 (ms) | P95 (ms) | Min / Max (ms) | StdDev (ms) | Tổng (ms) | Tăng tốc |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| `1k` | 1.000 / 6.100 | Neo4j 5.26.34 | 4.74 | 4.65 | 6.42 | 2.87 / 16.71 | 1.08 | 4,742.15 | **4.26x** |
+| `1k` | 1.000 / 6.100 | PostgreSQL 17.6 | 20.18 | 19.57 | 25.61 | 15.50 / 36.34 | 2.63 | 20,184.93 | — |
+| `10k` | 10.000 / 511.000 | Neo4j 5.26.34 | 6.10 | 6.14 | 9.32 | 2.65 / 18.91 | 2.01 | 6,096.65 | **6.91x** |
+| `10k` | 10.000 / 511.000 | PostgreSQL 17.6 | 42.13 | 38.15 | 71.67 | 19.23 / 106.03 | 15.90 | 42,129.95 | — |
 
-| Nodes | Quan hệ tiên quyết | Số truy vấn đo | P50 (ms) | P95 (ms) | Mean (ms) | File kết quả |
-|---:|---:|---:|---:|---:|---:|---|
-| 1.000 | 1.800 | 100 | 9.24 | 37.16 | 13.51 | [results/rq2/20261124-standalone/rq2-standalone-20261124-172324-1k.json](results/rq2/20261124-standalone/rq2-standalone-20261124-172324-1k.json) |
-| 5.000 | 9.000 | 100 | 6.01 | 17.25 | 7.65 | [results/rq2/20261124-standalone/rq2-standalone-20261124-172832-5k.json](results/rq2/20261124-standalone/rq2-standalone-20261124-172832-5k.json) |
-| 10.000 | 18.000 | 100 | 12.13 | 51.82 | 18.73 | [results/rq2/20261124-standalone/rq2-standalone-20261124-173041-10k.json](results/rq2/20261124-standalone/rq2-standalone-20261124-173041-10k.json) |
-
-## Các vòng lặp (25/11/2026)
-
-**Cách chạy.**
-- Ba vòng cho mỗi quy mô, đổi thứ tự mỗi vòng: 1k→5k→10k, 5k→10k→1k, 10k→1k→5k.
-- Cùng trình chạy, cùng image `neo4j@sha256:c5fd91e4…`, đồ thị được nạp mới.
-- Một lần chạy 1k bị trùng thời điểm với test trình duyệt trên cùng máy; lần đó đã được chạy lại và loại khỏi bảng tổng hợp.
-
-Chi tiết trong [evidence](evidence/rq2/20261125-rerun/README.md); file từng lần chạy và [summary.json](results/rq2/20261125-rerun/summary.json) nằm trong `results/rq2/20261125-rerun/`.
-
-| Nodes | Cạnh | Số lần chạy | P50 trung vị [min–max] ms | P95 trung vị [min–max] ms | Mean trung vị [min–max] ms |
-|---:|---:|---:|---:|---:|---:|
-| 1.000 | 1.800 | 3 | 12.77 [11.10–16.25] | 45.29 [35.78–67.42] | 16.90 [16.67–24.06] |
-| 5.000 | 9.000 | 3 | 17.79 [15.79–20.27] | 58.67 [56.84–76.24] | 24.83 [23.47–31.07] |
-| 10.000 | 18.000 | 3 | 16.34 [15.39–16.54] | 53.11 [47.36–53.19] | 21.50 [21.00–23.13] |
-
-**Nhận xét.**
-- Dao động giữa các vòng ở cùng một quy mô lớn ngang chênh lệch giữa các quy mô.
-- Độ trễ không tăng đơn điệu từ 1k lên 10k.
-- Mọi lần chạy ngày 25/11 đều chậm hơn các lần chạy đơn ngày 24/11, nên trạng thái máy quan trọng hơn kích thước đồ thị trong khoảng này.
+Hiện vật phục vụ bảo vệ:
+Hiện vật dữ liệu và kết quả:
+- Dữ liệu đầu vào (`db/neo4j/`, `db/postgresql/`, `node-pairs/`, và file tổng hợp): [data/rq2/](data/rq2/), [rq2-defense-data.json](data/rq2/rq2-defense-data.json)
+- Kết quả chạy (`result-1k.json`, `result-10k.json`): [result-1k.json](results/rq2/20261209-neo4j-vs-postgresql/result-1k.json), [result-10k.json](results/rq2/20261209-neo4j-vs-postgresql/result-10k.json)
 
 ## Benchmark đa tầng Neo4j so với PostgreSQL (09/12/2026)
 

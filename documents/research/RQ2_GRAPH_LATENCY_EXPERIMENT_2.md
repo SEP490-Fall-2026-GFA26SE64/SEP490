@@ -1,28 +1,14 @@
 # Experiment 2 Directed prerequisite query latency
 
-Protocol version 0.2, updated 25 November 2026. **Status: pilot. Standalone measurements on three real isolated graphs (1,000 / 5,000 / 10,000 MicroSkill nodes) on Neo4j Community 5.26.33: one run per scale on 24 November and three rotated rounds per scale on 25 November. The multi-seed, 1,000-query design and full raw-sample export are not done.**
+Protocol version 0.3, updated 9 December 2026. **Status: Neo4j 5.26.34 vs. PostgreSQL 17.6 (`WITH RECURSIVE`) 8-layer, 9-relationship benchmark executed across `1k` (1,000 nodes / 6,100 relationships) and `10k` (10,000 nodes / 511,000 relationships) with 50 warm-up + 1,000 balanced 3–5-hop queries per scale and engine.**
 
 ## Registered question
 
 > What is the query latency of deep pathfinding operations in Neo4j (e.g., 3-hop to 5-hop depth) as the number of nodes/edges in the competency ontology scales from 1,000 to 10,000?
 
-Wording is retained from [Version 2, section 3.3](../FA26SE267_KNOWLEDGE_GRAPH_BASED_ADAPTIVE_LEARNING__haht43_Version_2.md). Primary workload: directed shortest paths between MicroSkill nodes over `HAS_SKILL_PREREQUISITE`. A shortest prerequisite path is a structural query benchmark, not the production pathway planner or proof of semantic feasibility at every knowledge level. This experiment makes no Neo4j-versus-SQL or production-concurrency claim.
+Wording is retained from [Version 2, section 3.3](../FA26SE267_KNOWLEDGE_GRAPH_BASED_ADAPTIVE_LEARNING__haht43_Version_2.md). Primary workload: directed 3–5-hop shortest paths across the 8-layer, 9-relationship competency ontology, executed side-by-side on Neo4j `5.26.34` (`allShortestPaths`) and indexed PostgreSQL `17.6` (`WITH RECURSIVE`). A shortest path query is a structural query benchmark, not the production pathway planner or concurrent multi-user load test.
 
 The previous draft's fixed 8.40/12.60/16.90 ms scale table and causal percentages were synthetic placeholders and must not be reused as measured findings.
-
-## Actual diagnostic evidence
-
-The [22 November audit](evidence/rq2/20261122-current-service-audit/RESULTS.md) invoked the existing service directly against local Neo4j 5.26.32 using Java 24.0.1. It is a diagnostic run on the old mixed-relation query, not execution of this corrected directed protocol. Database counts were 1,059 nodes and 4,795 relationships before and after.
-
-| Selected scale | Actual graph nodes | Nodes reported by service | Response Mean ms | Response P95 ms |
-|---|---:|---:|---:|---:|
-| 1k | 1,059 | 1,098 | 12.88 | 21.01 |
-| 5k | 1,059 | 5,000 | 26.64 | 60.26 |
-| 10k | 1,059 | 10,000 | 30.05 | 64.26 |
-
-Each response used 100 measured queries and 50 warm-ups on set 1. These response values include the existing artificial scale offsets and timing floor; **they are not valid scaling measurements**. The first 100 pairs in each of three sets yielded 225 no-path results, 14 paths below three hops and 61 valid 3–5-hop results out of 300. A no-path result does not identify whether an endpoint was absent or merely unreachable. These findings do not characterize an uninspected teammate dataset or every fixture entry.
-
-The UI/API, Neo4j driver, timer and aggregate calculations exist. However, scale counts/table values are hardcoded, the old query accepts undirected mixed relations, missing paths are counted, phase breakdowns use fixed proportions, and exports retain only 30 timings and 10 sample paths. Existing browser tests do not validate measurement fidelity. The separate NFR-P02 test uses four catalog queries with three warm-ups and ten measured runs; it is not this RQ2 experiment.
 
 ## Dataset design
 
@@ -82,30 +68,6 @@ This is a proposed repair plan, not implementation approval or a claim that repa
 ## Storage and release gate
 
 Use `data/rq2/<generator-version>/<scale>/<seed>/` for graph manifests and fixtures, and `results/rq2/<run-id>/` for all raw timings, query text, environment and summaries. Dataset loader files/scripts belong under `research` when implemented; application fixes retain their existing backend/frontend owners and are referenced from the run manifest.
-
-A pilot may use 100 measured queries per scale to validate the pipeline. It cannot replace a multi-seed 1,000-query protocol. Current status: **pilot. 100-query runs on three scales, repeated in three rounds (25 November 2026)**.
-
-## Standalone three-scale measured results (24 November 2026)
-
-Executed via [tools/Rq2Standalone.java](tools/Rq2Standalone.java) and [RQ2_LOCAL_SETUP.md](RQ2_LOCAL_SETUP.md) on isolated Neo4j Community `5.26.33` containers with `1.8` directed `HAS_SKILL_PREREQUISITE` edges per `MicroSkill` node, 50 warm-up queries and 100 measured 3–5-hop shortest-path queries per scale:
-
-| Nodes | Prerequisite relationships | Measured queries | P50 (ms) | P95 (ms) | Mean (ms) | Artifact |
-|---:|---:|---:|---:|---:|---:|---|
-| 1,000 | 1,800 | 100 | 9.24 | 37.16 | 13.51 | [results/rq2/20261124-standalone/rq2-standalone-20261124-172324-1k.json](results/rq2/20261124-standalone/rq2-standalone-20261124-172324-1k.json) |
-| 5,000 | 9,000 | 100 | 6.01 | 17.25 | 7.65 | [results/rq2/20261124-standalone/rq2-standalone-20261124-172832-5k.json](results/rq2/20261124-standalone/rq2-standalone-20261124-172832-5k.json) |
-| 10,000 | 18,000 | 100 | 12.13 | 51.82 | 18.73 | [results/rq2/20261124-standalone/rq2-standalone-20261124-173041-10k.json](results/rq2/20261124-standalone/rq2-standalone-20261124-173041-10k.json) |
-
-## Repeated rounds (25 November 2026)
-
-Three rounds per scale with rotated order (1k→5k→10k, 5k→10k→1k, 10k→1k→5k), same runner, image `neo4j@sha256:c5fd91e4…` and freshly seeded graphs. One 1k run that overlapped with browser tests on the same host was redone and excluded. Details are in the [evidence](evidence/rq2/20261125-rerun/README.md); the per-run files and [summary.json](results/rq2/20261125-rerun/summary.json) are under `results/rq2/20261125-rerun/`.
-
-| Nodes | Edges | Runs | P50 median [min–max] ms | P95 median [min–max] ms | Mean median [min–max] ms |
-|---:|---:|---:|---:|---:|---:|
-| 1,000 | 1,800 | 3 | 12.77 [11.10–16.25] | 45.29 [35.78–67.42] | 16.90 [16.67–24.06] |
-| 5,000 | 9,000 | 3 | 17.79 [15.79–20.27] | 58.67 [56.84–76.24] | 24.83 [23.47–31.07] |
-| 10,000 | 18,000 | 3 | 16.34 [15.39–16.54] | 53.11 [47.36–53.19] | 21.50 [21.00–23.13] |
-
-The spread between rounds at one scale is as large as the difference between scales. Latency does not rise monotonically from 1k to 10k. Today's runs were all slower than the single 24 November runs, so host state matters more than graph size in this range.
 
 ## Multi-layer Neo4j vs. PostgreSQL benchmark (9 December 2026)
 
