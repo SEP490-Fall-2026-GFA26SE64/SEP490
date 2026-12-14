@@ -36,6 +36,7 @@ DialogTitle,
 } from '../../../shared/components/ui/Dialog'
 import { Input } from '../../../shared/components/ui/Input'
 import { PageHeader } from '../../../shared/components/ui/PageHeader'
+import { Select } from '../../../shared/components/ui/Select'
 import { Pagination } from '../../../shared/components/ui/Pagination'
 import { StatCard } from '../../../shared/components/ui/StatCard'
 import { useToast } from "../../../shared/hooks/useToast"
@@ -567,6 +568,7 @@ export function DepartmentsManagementPage() {
       <div className="space-y-6">
         {/* Top Header */}
         <PageHeader
+          icon={<Building2 size={26} aria-hidden="true" />}
           title="Departments"
           description="Organize company departments, assign leadership, and track team competency coverage across your business units."
           actions={
@@ -613,7 +615,7 @@ export function DepartmentsManagementPage() {
         </div>
 
         {/* DEPARTMENTS DIRECTORY TABLE CARD (10 Items per page) */}
-        <Card className="border border-border shadow-xs overflow-hidden">
+        <Card className="border border-border shadow-xs">
           <CardHeader>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
@@ -642,27 +644,19 @@ export function DepartmentsManagementPage() {
                   />
                 </div>
 
-                <div className="flex items-center gap-1.5 bg-background border border-border rounded-lg px-2.5 py-1.5 shadow-2xs">
-                  <span className="text-[11px] text-muted-foreground font-medium">Status:</span>
-                  <select
-                    value={statusFilter}
-                    onChange={(e) => {
-                      setStatusFilter(e.target.value as 'ALL' | 'active' | 'inactive')
-                      setCurrentPage(1)
-                    }}
-                    aria-label="Filter by Status"
-                    className="text-xs bg-transparent text-foreground border-0 focus:outline-none cursor-pointer font-medium"
-                  >
-                    <option value="ALL">All ({totalDepts})</option>
-                    <option value="active">Active ({activeCount})</option>
-                    <option value="inactive">Inactive ({inactiveCount})</option>
-                  </select>
-                </div>
+                <Select size="sm" className="w-full sm:w-44" placement="bottom"
+                  value={statusFilter} aria-label="Filter by Status"
+                  onChange={value => { setStatusFilter(value as 'ALL' | 'active' | 'inactive'); setCurrentPage(1) }}
+                  options={[
+                    { value: 'ALL', label: `All (${totalDepts})` },
+                    { value: 'active', label: `Active (${activeCount})` },
+                    { value: 'inactive', label: `Inactive (${inactiveCount})` },
+                  ]} />
               </div>
             </div>
           </CardHeader>
 
-          <CardContent className="p-0">
+          <CardContent className="overflow-hidden rounded-b-lg p-0">
             {orgDepartments.length === 0 ? (
               <div className="p-12 text-center text-muted-foreground space-y-3">
                 <Building2 className="h-10 w-10 mx-auto text-muted-foreground/40" />

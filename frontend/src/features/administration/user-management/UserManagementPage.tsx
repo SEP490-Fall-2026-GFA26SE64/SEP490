@@ -11,6 +11,7 @@ import { Card,CardContent,CardDescription,CardHeader,CardTitle } from '../../../
 import { Combobox,type ComboboxOption } from '../../../shared/components/ui/Combobox'
 import { Dialog,DialogDescription,DialogFooter,DialogHeader,DialogTitle } from '../../../shared/components/ui/Dialog'
 import { Input } from '../../../shared/components/ui/Input'
+import { Select } from '../../../shared/components/ui/Select'
 import { Pagination } from '../../../shared/components/ui/Pagination'
 import { StatCard } from '../../../shared/components/ui/StatCard'
 import { useTranslation } from "../../../shared/i18n/LanguageContext"
@@ -384,6 +385,7 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
 
   return (
     <AdminPageLayout
+      icon={<Users size={26} aria-hidden="true" />}
       identity={identity}
       organizationName={summary.data?.organizationName}
       title={c('User Accounts', 'Tài khoản người dùng')}
@@ -493,33 +495,15 @@ function UserDirectory({ identity, organization, principal }: { identity: Identi
                     />
                   </div>
 
-                  <div className="flex items-center gap-1.5 bg-background border border-border rounded-lg px-2.5 py-1.5 shadow-2xs">
-                    <span className="text-[11px] text-muted-foreground font-medium">{c('Role:', 'Vai trò:')}</span>
-                    <select
-                      aria-label={c('Filter by role', 'Lọc theo vai trò')}
-                      className="text-xs bg-transparent text-foreground border-0 focus:outline-none cursor-pointer font-medium"
-                      value={role}
-                      onChange={event => { setRole(event.target.value); setPage(1) }}
-                    >
-                      <option value="">{c('All roles', 'Tất cả vai trò')}</option>
-                      {ROLES.map(value => <option key={value} value={value}>{roleName(value, c)}</option>)}
-                    </select>
-                  </div>
+                  <Select size="sm" className="w-full sm:w-44" placement="bottom"
+                    aria-label={c('Filter by role', 'Lọc theo vai trò')} value={role}
+                    onChange={value => { setRole(value); setPage(1) }}
+                    options={[{ value: '', label: c('All roles', 'Tất cả vai trò') }, ...ROLES.map(value => ({ value, label: roleName(value, c) }))]} />
 
-                  <div className="flex items-center gap-1.5 bg-background border border-border rounded-lg px-2.5 py-1.5 shadow-2xs">
-                    <span className="text-[11px] text-muted-foreground font-medium">{c('Status:', 'Trạng thái:')}</span>
-                    <select
-                      aria-label={c('Filter by status', 'Lọc theo trạng thái')}
-                      className="text-xs bg-transparent text-foreground border-0 focus:outline-none cursor-pointer font-medium"
-                      value={status}
-                      onChange={event => { setStatus(event.target.value); setPage(1) }}
-                    >
-                      <option value="">{c('All statuses', 'Tất cả trạng thái')}</option>
-                      {['ACTIVE', 'INACTIVE', 'PENDING', 'EXPIRED', 'ACCOUNT_DISABLED'].map(value => (
-                        <option key={value} value={value}>{statusName(value, c)}</option>
-                      ))}
-                    </select>
-                  </div>
+                  <Select size="sm" className="w-full sm:w-48" placement="bottom"
+                    aria-label={c('Filter by status', 'Lọc theo trạng thái')} value={status}
+                    onChange={value => { setStatus(value); setPage(1) }}
+                    options={[{ value: '', label: c('All statuses', 'Tất cả trạng thái') }, ...['ACTIVE', 'INACTIVE', 'PENDING', 'EXPIRED', 'ACCOUNT_DISABLED'].map(value => ({ value, label: statusName(value, c) }))]} />
                 </div>
               </div>
             </CardHeader>

@@ -2870,6 +2870,7 @@ export function TargetRolesPage() {
         {/* Actions Bar */}
 
         <PageHeader
+          icon={<Briefcase size={26} aria-hidden="true" />}
           title="Target Roles"
           description="Define target job roles, assign subject matter experts, and establish competency benchmarks for your teams."
           actions={

@@ -1,0 +1,6 @@
+.sliding-tabs { position:relative; isolation:isolate; display:inline-grid; grid-template-columns:repeat(var(--tab-count),minmax(0,1fr)); width:max-content; max-width:100%; height:auto; gap:0; padding:4px; border:1px solid hsl(var(--primary) / .18); border-radius:12px; background:hsl(var(--secondary) / .6); }
+.sliding-tabs::before { content:""; position:absolute; z-index:-1; left:4px; top:4px; bottom:4px; width:calc((100% - 8px) / var(--tab-count)); border-radius:8px; background:hsl(var(--primary)); box-shadow:0 2px 6px hsl(var(--primary) / .18); transform:translateX(calc(var(--tab-index) * 100%)); transition:transform 260ms cubic-bezier(.22,1,.36,1); }
+.sliding-tabs > [role="tab"] { min-width:0; padding:8px 14px; background:transparent; box-shadow:none; transition:color 180ms ease; }
+.sliding-tabs > [role="tab"][data-state="active"] { color:hsl(var(--primary-foreground)); background:transparent; box-shadow:none; }
+.sliding-tabs > [role="tab"][data-state="inactive"] { color:hsl(var(--muted-foreground)); }
+@media (prefers-reduced-motion:reduce) { .sliding-tabs::before,.sliding-tabs > [role="tab"] { transition:none; } }

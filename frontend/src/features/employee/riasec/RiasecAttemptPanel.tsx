@@ -93,11 +93,10 @@ export function RiasecAttemptPanel({ attempt, manifest, answers, index, locked, 
           <div ref={headingRef} tabIndex={-1} style={{ outline: 'none' }}><Heading level={3} size="card" className="whitespace-pre-wrap break-words">{item.text[language]}</Heading></div>
           <RadioGroup value={answers.has(item.id) ? String(answers.get(item.id)) : undefined} onChange={value => onRate(Number(value))}
             disabled={locked} aria-label={item.text[language]} className={saving ? '[&_input:disabled]:opacity-100' : undefined}>
-            {manifest.responses.map((response, responseIndex) => <label key={response.code} htmlFor={`riasec-${attempt.attemptId}-${item.id}-${response.code}`}
+            {manifest.responses.map(response => <label key={response.code} htmlFor={`riasec-${attempt.attemptId}-${item.id}-${response.code}`}
               className={`flex items-start gap-3 rounded-xl border-2 p-4 text-body-sm transition-colors focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 ${answers.get(item.id) === response.code ? 'border-primary bg-secondary shadow-sm' : 'border-muted-foreground/35 bg-card'} ${locked ? '' : 'cursor-pointer hover:border-primary/60 hover:bg-secondary/40'}`}>
               <RadioGroupItem name={`riasec-${item.id}`} id={`riasec-${attempt.attemptId}-${item.id}-${response.code}`} value={String(response.code)} />
               <span className="whitespace-pre-wrap break-words">{response.label[language]}</span>
-              <kbd aria-hidden="true" className="ml-auto rounded border border-border bg-muted px-2 text-caption text-muted-foreground">{responseIndex + 1}</kbd>
             </label>)}
           </RadioGroup>
           <Text variant="caption">{language === 'vi' ? 'Phím 1–5: chọn đáp án · Enter / →: câu sau · ←: câu trước' : 'Keys 1–5: choose an answer · Enter / →: next · ←: previous'}</Text>
