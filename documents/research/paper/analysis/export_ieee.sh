@@ -9,18 +9,21 @@ TMP=$(mktemp -d)
 awk 'NR==1 && /^---$/ {fm=1; next} fm && /^---$/ {fm=0; next} !fm' paper.md > "$TMP/paper.md"
 pandoc "$TMP/paper.md" -f markdown -t docx --resource-path=. -o "$OUT/$NAME.docx"
 pandoc "$TMP/paper.md" -f markdown -t html5 -s --embed-resources --mathml --resource-path=. \
-  --css analysis/ieee.css --metadata pagetitle="Adapt-Learn-Graph capstone paper (IEEE format)" -o "$TMP/raw.html"
-# IEEE table captions ("TABLE IV" on its own line) and full-width figures 2, 3 and 5
+  --css analysis/ieee.css --metadata lang=en-US --metadata pagetitle="Adapt-Learn-Graph capstone paper (IEEE format)" -o "$TMP/raw.html"
+# table captions ("TABLE 4" on its own line; Arabic numbers so they differ from the Roman section numbers) and full-width figures 2, 3 and 6
 python3 - "$TMP/raw.html" "$TMP/$NAME.html" <<'PY'
 import re, sys
 h = open(sys.argv[1], encoding='utf-8').read()
-h = re.sub(r'<caption>(\s*(?:<p>)?)Table ([IVXL]+)\.\s*',
+h = re.sub(r'<caption>(\s*(?:<p>)?)Table (\d+)\.\s*',
            lambda m: f'<caption>{m.group(1)}<span class="tno">TABLE {m.group(2)}</span><br>', h)
 def wide(m):
     fig = m.group(0)
-    return fig.replace('<figure>', '<figure class="wide">', 1) if re.search(r'Fig\. [235]\.', fig) else fig
+    return fig.replace('<figure>', '<figure class="wide">', 1) if re.search(r'Fig\. [236]\.', fig) else fig
 h = re.sub(r'<figure>.*?</figure>', wide, h, flags=re.S)
 h = re.sub(r'<colgroup>.*?</colgroup>', '', h, flags=re.S)  # let columns size to their content
+# tag each table with its number (class "t5" for TABLE 5) so the CSS can tune single tables
+h = re.sub(r'<table([^>]*)>(\s*<caption>(?:\s*<p>)?<span class="tno">TABLE (\d+)</span>)',
+           lambda m: f'<table class="t{m.group(3)}"{m.group(1)}>{m.group(2)}', h)
 # hanging reference numbers
 def refs(m):
     return re.sub(r'<p>\[(\d+)\]\s*', r'<p><span class="rn">[\1]</span>', m.group(0))
