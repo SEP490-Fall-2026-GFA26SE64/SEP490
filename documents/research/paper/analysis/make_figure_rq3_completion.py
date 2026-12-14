@@ -3,7 +3,8 @@
 Mean steps per run for S0, A0 and S1, split into modules assigned (each assessed once) and
 retakes; steps = modules assigned + retakes holds exactly in the run report. The bracket gives the
 paired S0 - A0 difference with its 95% bootstrap interval from the same report (units / 2).
-Run from documents/research/paper/:
+Writes the paper version (one column) and a wider version for the research component report
+(figure_rq3_completion_report.*). Run from documents/research/paper/:
 
     python3 analysis/make_figure_rq3_completion.py
 """
@@ -30,7 +31,7 @@ TEXT_2 = "#666666"
 GRID = "#e6e6e6"
 
 
-def main():
+def draw(figsize, name, adjust):
     report = json.loads((RUN / "report.json").read_text())
     by_policy = {o["policy"]: o for o in report["secondaryOutcomes"]}
     diff = report["costS0minusA0"]  # in activity units; one step = 2 units
@@ -38,7 +39,7 @@ def main():
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": TEXT_2,
                          "axes.labelcolor": TEXT, "xtick.color": TEXT_2, "ytick.color": TEXT_2,
                          "hatch.linewidth": 0.6})
-    fig, ax = plt.subplots(figsize=(3.5, 2.25), dpi=300)
+    fig, ax = plt.subplots(figsize=figsize, dpi=300)
 
     rows = []
     for i, (key, label, color) in enumerate(POLICIES):
@@ -74,15 +75,23 @@ def main():
     ax.set_axisbelow(True)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
-    fig.subplots_adjust(left=0.15, right=0.99, bottom=0.2, top=0.97)
+    fig.subplots_adjust(**adjust)
 
     OUT.mkdir(exist_ok=True)
-    fig.savefig(OUT / f"{NAME}.png", facecolor="white")
-    fig.savefig(OUT / f"{NAME}.pdf", facecolor="white")
+    fig.savefig(OUT / f"{name}.png", facecolor="white")
+    fig.savefig(OUT / f"{name}.pdf", facecolor="white")
+    plt.close(fig)
     with open(OUT / f"{NAME}.csv", "w") as f:
         f.write("policy,meanModulesAssigned,meanRetakes,meanSteps\n")
         for key, modules, retakes, steps in rows:
             f.write(f"{key},{modules:.4f},{retakes:.4f},{steps:.4f}\n")
+
+
+def main():
+    # one column of the IEEE paper
+    draw((3.5, 2.25), NAME, dict(left=0.15, right=0.99, bottom=0.2, top=0.97))
+    # full text width of the research component report (Figure 7 there)
+    draw((6.0, 2.9), f"{NAME}_report", dict(left=0.09, right=0.99, bottom=0.17, top=0.97))
 
 
 if __name__ == "__main__":

@@ -89,11 +89,15 @@ Table: Table 1. Operationalization of the registered research questions.
 $$N(u) = \{\, r \in T(u) : r \notin E(u, 0) \wedge \beta(u, r) \neq \text{pass} \,\},$$[(1)]{.eqno}
 :::
 
-and the *exempt* set is $X(u) = \{\, r \in T(u) : r \notin E(u, 0) \wedge \beta(u, r) = \text{pass} \,\}$.
+and the *exempt* set holds those passed at baseline,
+
+::: {.eq}
+$$X(u) = \{\, r \in T(u) : r \notin E(u, 0) \wedge \beta(u, r) = \text{pass} \,\}.$$
+:::
 
 *Task 1: initial recommendation (RQ1):* Given $u$, rank all modules in $\mathcal{M}$ and return a top-$k$ list $L_k(u)$, $k = 5$, that addresses $N(u)$.
 
-*Task 2: multi-hop ontology pathfinding (RQ2):* Let $G = (V_G, E_G)$ be the directed multi-layer competency ontology with 8 node layers and 9 typed relationship sets $\Sigma$: `HAS_JOB_POSITION`, `HAS_ROLE`, `HAS_LEVEL`, `HAS_COMPETENCY`, `HAS_SKILL`, `REQUIRES_SKILL`, `TEACHES`, `HAS_SKILL_PREREQUISITE` and `REQUIRES_CERTIFICATE`. Given a source–target pair $(x, y) \in V_G \times V_G$ whose shortest directed path length satisfies $d_G(x, y) \in \{3, 4, 5\}$, retrieve the minimum-length directed path(s) of length $h = d_G(x, y) \le 5$ from $x$ to $y$. We evaluate the query latency $\text{lat}_M(x, y)$ under storage engine $M \in \{\text{Neo4j}, \text{PostgreSQL}\}$ as $|V_G|$ scales from $1{,}000$ ($|E_G| = 6{,}100$) to $10{,}000$ ($|E_G| = 511{,}000$).
+*Task 2: multi-hop ontology pathfinding (RQ2):* Let $G = (V_G, E_G)$ be the directed multi-layer competency ontology with 8 node layers and 9 typed relationship sets $\Sigma$ (listed in Section IV-C). Given a pair of nodes $(x, y)$ whose shortest directed distance is $d_G(x, y) \in \{3, 4, 5\}$ hops, retrieve the shortest directed path(s) from $x$ to $y$. We evaluate the query latency $\text{lat}_M(x, y)$ of each storage engine $M$ (Neo4j or PostgreSQL) as the graph grows from 1,000 nodes and 6,100 relationships to 10,000 nodes and 511,000 relationships.
 
 *Task 3: pathway adaptation (RQ3):* A pathway is a plan $\pi = (V, A)$: steps $V$, each addressing one requirement $r$ with options $O(r)$, and dependency arcs $A$ (a prerequisite step precedes its dependent step). After each skill assessment, a transition function $\delta(\pi, o) \to \pi'$ maps the plan and the assessment outcome $o$ to a revised plan. A policy is a choice of $\delta$; S0 and S1 use the identity on structure, while A0 uses the supplementation transition of Algorithm 1.
 
@@ -103,21 +107,27 @@ and the *exempt* set is $X(u) = \{\, r \in T(u) : r \notin E(u, 0) \wedge \beta(
 $$D(u, b) = \frac{|\, T(u) \setminus E(u, b) \,|}{|\, T(u) \,|} \in [0, 1],$$[(2)]{.eqno}
 :::
 
-and the initial-gap distance is $D_{\text{gap}}(u, b) = |N(u) \setminus E(u, b)| \,/\, |N(u)|$. Because $X(u) \cap E(u, b)$ is empty unless an exempt requirement is later studied and assessed, $D(u, b) \geq |X(u)| / |T(u)|$ whenever no exempt requirement is studied and assessed; this is why no simulated run reached $D = 0$ (Section V-C).
+and the initial-gap distance is the same fraction over the initial needs,
+
+::: {.eq}
+$$D_{\text{gap}}(u, b) = \frac{|\, N(u) \setminus E(u, b) \,|}{|\, N(u) \,|}.$$
+:::
+
+Because $X(u) \cap E(u, b)$ is empty unless an exempt requirement is later studied and assessed, $D(u, b) \geq |X(u)| / |T(u)|$ whenever no exempt requirement is studied and assessed; this is why no simulated run reached $D = 0$ (Section V-C).
 
 ### B. Architecture
 
-Adapt-Learn-Graph is a web platform with a React front end and a Spring Boot back end. Data ownership is split by store:
+Adapt-Learn-Graph is a web platform with a React front end and a Spring Boot back end. Data ownership is split by store (Fig. 1; registration, subscriptions, notifications and RIASEC guidance are omitted):
 
 - *Neo4j:* holds the organization-scoped competency ontology: target roles and their levels, competencies, MicroSkills, learning modules, certificate definitions, explicit required knowledge levels and exact prerequisite pairs. It holds no private learner data.
 - *PostgreSQL:* holds organizations, accounts, assessments, results, official evidence, review records, learner requirement snapshots and pathway steps.
 - *MinIO:* holds private module content, accessed only through backend authorization.
 
-![Fig. 1. Components of Adapt-Learn-Graph used in this study. The back end reads the competency graph from Neo4j, stores learners, assessments, official evidence and pathways in PostgreSQL, and serves private module content from MinIO. Other platform services (registration, subscriptions, notifications, RIASEC guidance) are omitted.](figures/figure1_architecture.png)
+![Fig. 1. Components of Adapt-Learn-Graph used in this study.](figures/figure1_architecture.png)
 
 ### C. Competency graph
 
-Listing 1 gives the core graph schema. A requirement is identified by the triple *(skill, knowledge level, skill version)*. Each module teaches exactly one skill at one knowledge level and skill version; several modules may be interchangeable alternatives for the same requirement. Prerequisite edges run from a dependent skill to its prerequisite and record the knowledge level on each side.
+Listing 1 gives the core graph schema. A requirement is identified by the triple *(skill, knowledge level, skill version)*. Each module teaches exactly one skill at one knowledge level and skill version; several modules may be interchangeable alternatives for the same requirement. Prerequisite edges run from a dependent skill to its prerequisite and record the knowledge level on each side. Fig. 2 instantiates the schema with a requirement from the research catalog (research-ad-0.1): the Middle level of Application Developer requires MS-FS03 (Application API contracts) at INTERMEDIATE level, which has the prerequisite MS-CORE03 (Verifiable software requirements) at FOUNDATION level, and two interchangeable modules teach MS-FS03. Bracketed labels are relationship properties; Competency nodes are omitted.
 
 ```{.listing}
 Listing 1  Core graph schema
@@ -133,7 +143,7 @@ Listing 1  Core graph schema
     {knowledgeLevel, skillVersion}]->(:MicroSkill)
 ```
 
-![Fig. 2. Graph schema illustrated with a requirement from the research catalog (research-ad-0.1). The Middle level of Application Developer requires MS-FS03 (Application API contracts) at INTERMEDIATE level; this requirement has the prerequisite MS-CORE03 (Verifiable software requirements) at FOUNDATION level, and two interchangeable modules teach it. Bracketed labels are relationship properties; Competency nodes are omitted.](figures/figure2_graph_schema.png)
+![Fig. 2. Example requirement from the research catalog in the schema of Listing 1.](figures/figure2_graph_schema.png)
 
 ### D. Evidence model and pathway engine
 
@@ -142,7 +152,7 @@ The engine distinguishes two kinds of evidence:
 - *Diagnostic baseline evidence:* A baseline assessment per role identifies initial learning needs. Passing a baseline item *exempts* the learner from an initial learning task but does not grant official achievement.
 - *Official achievement evidence:* Granted only by a skill assessment whose main group passes and whose failed prerequisite groups, if any, already have official evidence, after the learner has studied the step's module (or, where configured, an approved certificate). Only official evidence counts towards the target role.
 
-The initial pathway contains one step per unmet requirement, each offering the compatible module alternatives. After each skill assessment, a rule engine scores the main and prerequisite question groups. When a prerequisite group fails and the learner has no prior official achievement for that prerequisite, the recalculation transition adds or reuses a prerequisite step and blocks the dependent step until official prerequisite evidence is earned. A resolved pathway step is never counted as official target achievement. Algorithm 1 summarizes the transition; it is a pure function of the plan and the failed groups and awards no evidence.
+The initial pathway contains one step per unmet requirement, each offering the compatible module alternatives. After each skill assessment, a rule engine scores the main and prerequisite question groups. When a prerequisite group fails and the learner has no prior official achievement for that prerequisite, the recalculation transition adds or reuses a prerequisite step and blocks the dependent step until official prerequisite evidence is earned. A resolved pathway step is never counted as official target achievement. Algorithm 1 summarizes the transition; it is a pure function of the plan and the failed groups and awards no evidence. Fig. 3 shows the resulting step lifecycle: a failed main group leads to further study and a retake, a failed prerequisite group without official prerequisite evidence triggers Algorithm 1, and a failed prerequisite group whose prerequisite is already official only opens a review, without revoking that evidence.
 
 ```text
 Algorithm 1  Evidence-driven supplementation  δ_A0(π, p, a, F)
@@ -165,7 +175,7 @@ Output: revised plan π'
 14: return π'                             ▷ no step resolution enters E(u, b)
 ```
 
-![Fig. 3. Pathway lifecycle. A passed baseline item exempts the learner from a study step but grants no official evidence. Official evidence requires a skill assessment in which the main group passes and no prerequisite is missing. A failed main group leads to further study and a retake; a failed prerequisite group without official prerequisite evidence adds or reuses a prerequisite step and blocks the dependent step (Algorithm 1). A failed prerequisite group whose prerequisite is already official only opens a review, without revoking it.](figures/figure3_pathway_lifecycle.png)
+![Fig. 3. Pathway step lifecycle and evidence rules.](figures/figure3_pathway_lifecycle.png)
 
 ## IV. Evaluation Methodology
 
@@ -258,7 +268,6 @@ The independent units are profiles: 50 for RQ1 and 100 for RQ3, where each RQ3 v
 |---|---|---|---|
 | Runner | `run_rq1_shortlist_agreement.mjs` (benchmark engine of the platform) | `PlatformGraphBenchmarkService` + `Rq2BenchmarkSeedBootstrap` | `Rq3SimulationRunner` (Java, production services); `Rq3CompletionCost` for the completion view (Dec 2026) |
 | Runtime | Node.js 22.16.0 | Neo4j 5.26.34 & PostgreSQL 17.6 | JDK 24.0.1 |
-| Code version | commit `eaa9d705` | `PlatformGraphBenchmarkService` + `Rq2BenchmarkSeedBootstrap` (9 Dec 2026 run) | commit `07bf64b9` + SHA-256 of 8 engine sources (primary); commit `d19783ac` with uncommitted changes, identified by the SHA-256 of the same 8 sources (13 Dec 2026 runs) |
 | Seeds | tie-break and bootstrap seed 20261125 | balanced 334/333/333 3–5-hop workload on the 8-layer ontology | base seed 20261125, 30 replicates |
 | Run time | — | 50 warm-up + 1,000 measured queries/engine/scale | 254 s for the primary configuration; 12 s for the completion view (budget 400); 38 s for the already-known-prerequisite analysis |
 | Analysis | Python 3.13.0, NumPy 2.1.2, SciPy 1.14.1, Matplotlib 3.9.2 (`analysis/compute_stats.py`, `analysis/make_figure5.py`, `analysis/make_figure_rq3_completion.py`; bootstrap seed 20261212) | | |
@@ -292,7 +301,7 @@ G0 covered more needs than C0 on 32 profiles and fewer on none (Wilcoxon $p = 7.
 
 ### B. RQ2: Query latency across graph sizes and Neo4j vs. PostgreSQL
 
-Table 6 reports the 9 December 2026 8-layer, 9-relationship benchmark comparing Neo4j 5.26.34 against indexed PostgreSQL 17.6 (`WITH RECURSIVE`) across 1,000 balanced 3–5-hop queries per scale.
+Table 6 and Fig. 4 report the 9 December 2026 8-layer, 9-relationship benchmark comparing Neo4j 5.26.34 against indexed PostgreSQL 17.6 (`WITH RECURSIVE`) across 1,000 balanced 3–5-hop queries per scale; only summary statistics were exported, so Fig. 4 shows no full distributions.
 
 | Scale (Nodes / Rels) | Engine | Total (ms) | Mean (ms) | P50 (ms) | P95 (ms) | Min (ms) | Max (ms) | StdDev (ms) | Speedup (PG / Neo4j) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -306,7 +315,7 @@ Table: Table 6. RQ2 8-layer ontology latency (ms) across 1,000 balanced 3–5-ho
 Scaling the ontology 10× in nodes (1,000 → 10,000) and ~84× in relationships (6,100 → 511,000) increased Neo4j mean latency by only +1.36 ms (4.74 → 6.10 ms; P95 6.42 → 9.32 ms), consistent with index-free adjacency, whereas PostgreSQL `WITH RECURSIVE` more than doubled in mean latency (20.18 → 42.13 ms) and nearly tripled at the tail (P95 25.61 → 71.67 ms; max 106.03 ms), widening Neo4j's speedup from 4.26x at 1k to 6.91x at 10k.
 
 
-![Fig. 4. RQ2 latency summary for the 9 December 2026 benchmark: mean, P50 and P95 over 1,000 balanced 3- to 5-hop queries per engine and scale. Only summary statistics were exported, so full distributions are not shown.](figures/figure4_rq2_latency.png)
+![Fig. 4. RQ2 mean, P50 and P95 latency by engine and scale.](figures/figure4_rq2_latency.png)
 
 ### C. RQ3: Adaptive pathway outcomes
 
@@ -341,7 +350,7 @@ For the 25 profiles whose prerequisites were all officially achieved at baseline
 
 When every run is allowed to finish, the difference is larger and easier to read than at budget 40. A0 completed the pathway with 14.7 fewer units than S0 (35.9 vs. 50.6, a 29% reduction; 95% CI [11.6, 17.9]). In study–assessment steps, a learner needed 17.94 steps to finish the pathway under A0 and 25.28 under S0, 7.34 fewer (95% CI [5.78, 8.97]); among the 75 learners with unachieved prerequisites the saving was 9.79 steps (21.48 vs. 31.26), and the 25 learners without them needed 7.34 steps under every policy. It was cheaper for 74 profiles, tied for 26 and never more expensive. Most of the saving comes from retakes: S0 needed 21.0 retakes per run on average and A0 12.4, because a learner whose prerequisite is missing keeps failing under a fixed plan until a chance pass. S1 was cheaper than A0 by a further 1.8 units, or 0.90 steps (17.04 vs. 17.94; 5%; 95% CI [1.4, 2.2] units). Every policy performs exactly one learning action before each assessment attempt, so the ordering does not depend on how units are converted into time. As an illustration only, with 2 hours per learning action and 1 hour per assessment, completion would take 75.8, 53.8 and 51.1 hours under S0, A0 and S1. These hours are assumed, not measured.
 
-![Fig. 5. RQ3 study–assessment steps to complete the pathway (budget raised to 400; 100 profiles × 30 replicates): mean steps per run, split into modules assigned (each assessed once) and retakes. The bracket gives the paired S0 − A0 difference with its 95% bootstrap interval.](figures/figure_rq3_completion.png)
+![Fig. 5. RQ3 steps to completion by policy: modules assigned and retakes.](figures/figure_rq3_completion.png)
 
 Table 11 in the Appendix varies one parameter at a time. ΔD remained positive with confidence intervals above zero in all ten settings, and S1 remained below A0 in all of them. The gain persisted with no item-level prerequisite coupling (λ = 0), which indicates that the advantage comes mainly from the evaluator withholding achievement while a prerequisite group fails — a condition S0 can satisfy only by chance — rather than from the simulator's coupling assumption. The S1–A0 gap narrowed as the budget grew (−0.0177 at 20, −0.0038 at 80).
 
@@ -357,9 +366,9 @@ Table: Table 9. RQ3 at budget 40 when a share ρ of the unachieved prerequisites
 
 Table 9 tests the condition under which front-loading should waste budget. It did not help A0: as more prerequisites were already known, S1's lead over A0 widened (−0.0136 to −0.0197), and A0 was never better than S1 for any profile. A0 still beat S0 at every share, with a shrinking margin (+0.043 to +0.027). The production decision rule explains the pattern. When a prerequisite group fails inside a skill assessment, the main requirement is still achieved if that prerequisite already has official evidence, and is withheld if it does not. S1 certifies prerequisites early, which is cheap when the learner already knows them, and thereafter a chance prerequisite failure no longer blocks the main requirement. A0 never assesses a known prerequisite on its own, so it remains exposed to such failures and still supplemented 0.87 prerequisites per run at ρ = 1. The prerequisite study that S1 front-loads is therefore not wasted: it buys official evidence.
 
-![Fig. 6. RQ3 target distance by budget checkpoint. (a) Mean D(b) for S0, A0 and S1 over 100 profiles. (b) Paired differences S0 − A0 and S1 − A0 with 95% paired bootstrap bands; values above zero mean A0 is closer to the target. Between-profile variation is large, so uncertainty is shown on the paired differences rather than on the means.](figures/figure5_rq3_trajectories.png)
+![Fig. 6. RQ3 target distance by budget checkpoint: (a) mean D(b); (b) paired differences with 95% bootstrap bands.](figures/figure5_rq3_trajectories.png)
 
-Figure 6 shows that the S0 − A0 gap opens steadily after checkpoint 10 and that S1 stays ahead of A0 throughout, with the largest S1 advantage around checkpoint 20, when S1 has already studied prerequisites that A0 has not yet discovered.
+Fig. 6 shows that the S0 − A0 gap opens steadily after checkpoint 10 and that S1 stays ahead of A0 throughout, with the largest S1 advantage around checkpoint 20, when S1 has already studied prerequisites that A0 has not yet discovered. In panel (b), values above zero mean A0 is closer to the target; because between-profile variation is large, uncertainty is shown on the paired differences rather than on the means.
 
 ### D. Statistical tests
 
@@ -420,7 +429,7 @@ This study involved no human participants as learners and used no employee data.
 
 ## Data and Code Availability
 
-All data are synthetic; no employee data were used. The catalog, profiles, consensus workbook, run outputs, run manifests with SHA-256 hashes and rerun commands are in the project repository under `documents/research/`. Evidence for this paper is collected in [evidence-rq1/](evidence-rq1/README.md), [evidence-rq2/](evidence-rq2/README.md) and [evidence-rq3/](evidence-rq3/README.md); [evidence-map.md](evidence-map.md) maps each claim in this paper to its evidence file.
+All data are synthetic; no employee data were used. The catalog, profiles, consensus workbook, run outputs, run manifests with SHA-256 hashes and rerun commands are kept with the project materials under `documents/research/`. Evidence for this paper is collected in [evidence-rq1/](evidence-rq1/README.md), [evidence-rq2/](evidence-rq2/README.md) and [evidence-rq3/](evidence-rq3/README.md); [evidence-map.md](evidence-map.md) maps each claim in this paper to its evidence file.
 
 ## Appendix
 
