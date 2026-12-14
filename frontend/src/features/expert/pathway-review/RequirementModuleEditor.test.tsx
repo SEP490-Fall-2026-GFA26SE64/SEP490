@@ -38,7 +38,8 @@ it('includes the exact candidate revision at the intended node and prepares a re
 it('explains an exact Skill version mismatch despite identical names and knowledge labels', () => {
   const data = detail(); data.plan.steps[0].requirement.skillVersion = 'skill-v2'; data.candidates = []
   mount(data)
-  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'step-0' } })
+  fireEvent.click(screen.getByRole('button', { name: 'moduleReview.skillFilter' }))
+  fireEvent.click(screen.getByRole('option', { name: 'Validate inputs · knowledgeLevel.FOUNDATION' }))
   expect(screen.getByRole('note').textContent).toBe('moduleReview.versionMismatch')
   expect((screen.getByRole('button', { name: 'moduleReview.include' }) as HTMLButtonElement).disabled).toBe(true)
 })
@@ -53,7 +54,8 @@ it('reveals actionable check results and reports a successful check explicitly',
 it('explains the certificate-only provision restriction without weakening module eligibility', () => {
   const data = detail(); data.plan.steps[0].requirement.provision = 'CERTIFICATE_ONLY'; data.candidates = []
   mount(data)
-  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'step-0' } })
+  fireEvent.click(screen.getByRole('button', { name: 'moduleReview.skillFilter' }))
+  fireEvent.click(screen.getByRole('option', { name: 'Validate inputs · knowledgeLevel.FOUNDATION' }))
   expect(screen.getByRole('note').textContent).toBe('moduleReview.certificateRequirement')
   expect((screen.getByRole('button', { name: 'moduleReview.include' }) as HTMLButtonElement).disabled).toBe(true)
 })

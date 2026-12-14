@@ -14,7 +14,7 @@ export function ModuleCatalogResults({ items, view, vi, busy, labels, reasons, o
 }) {
   const columns = [vi ? 'Module' : 'Module', vi ? 'Kỹ năng' : 'Skill', vi ? 'Mức kiến thức' : 'Knowledge level', vi ? 'Tiến độ học' : 'Learning progress', vi ? 'Thao tác' : 'Actions']
   return <div className="learning-catalog">
-    <div className={view === 'list' ? 'catalog-table' : 'catalog-grid'} role={view === 'list' ? 'table' : undefined} aria-label={vi ? 'Danh sách module' : 'Learning modules'}>
+    <div className={view === 'list' ? 'catalog-table' : `catalog-grid${items.length === 1 ? ' catalog-grid-single' : ''}`} role={view === 'list' ? 'table' : undefined} aria-label={vi ? 'Danh sách module' : 'Learning modules'}>
       {view === 'list' && <div className="catalog-columns" role="row">{columns.map(column => <span key={column} role="columnheader">{column}</span>)}</div>}
       {items.map(item => {
         const m = item.module

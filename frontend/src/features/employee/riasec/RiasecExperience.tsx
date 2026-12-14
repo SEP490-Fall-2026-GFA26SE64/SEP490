@@ -32,7 +32,9 @@ function Assessment({ active, attemptId }: { active: boolean; attemptId?: string
   const returnPath = '/employee/overview?tab=riasec'
   const openAttempt = (id: string) => navigate('/employee/riasec/attempt/' + encodeURIComponent(id), { state: { riasecEditorId: editorId } })
 
-  const autoFillAllowed = useAutoFillAccess()
+  const identity = useContext(WorkspaceSessionContext)?.identity
+  const lotusDemo = identity?.organizationId === '5eed0000-0000-4000-8000-000000000001' && identity.accountId === '7cd19901-96f6-3fe9-8c6c-869b15c55a00'
+  const autoFillAllowed = useAutoFillAccess(undefined, 'RIASEC')
   const { language, t } = useTranslation(), vi = language === 'vi'
   const ui = (key: string) => t(`riasecUi.${key}`)
   const copy = (en: string, vn: string) => vi ? vn : en
@@ -190,7 +192,7 @@ function Assessment({ active, attemptId }: { active: boolean; attemptId?: string
       </div>
       {view && view.draft.draftId === attemptId && <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
         <div className="flex flex-wrap items-center gap-3"><span className="rounded-lg border border-primary/20 bg-secondary px-3 py-2 text-sm font-semibold text-secondary-foreground">{copy('Answered', 'Đã trả lời')} {answers.size} / 60</span><span role="status" className={`text-sm font-medium ${saveError ? 'text-destructive' : 'text-muted-foreground'}`}>{view.draft.editorId !== editorId ? copy('Open in another tab', 'Đang mở ở tab khác') : saving ? copy('Saving…', 'Đang lưu…') : saveError ? copy('Not saved', 'Chưa lưu') : copy('All changes saved', 'Đã lưu mọi thay đổi')}</span></div>
-        {autoFillAllowed && <div className="shrink-0"><Button variant="secondary" disabled={locked || saving} onClick={() => { const next = new Map(manifest.items.map((item, i) => [item.id, i >= 10 && i < 20 ? 4 : i >= 50 ? 3 : 2])); setAnswers(next); pending.current = Object.fromEntries(next); void flush() }}>Auto fill answer</Button></div>}
+        {autoFillAllowed && <div className="shrink-0"><Button variant="secondary" disabled={locked || saving} onClick={() => { const backendScores: Record<string, number> = { R: 22, I: 36, A: 17, S: 12, E: 16, C: 29 }; const next = new Map(manifest.items.map((item, i) => { const score = backendScores[item.id[0]], index = Number(item.id.slice(1)) - 1; return [item.id, lotusDemo ? Math.floor(score / 10) + (index < score % 10 ? 1 : 0) : i >= 10 && i < 20 ? 4 : i >= 50 ? 3 : 2] })); setAnswers(next); pending.current = Object.fromEntries(next); void flush() }}>Auto fill answer</Button></div>}
       </div>}
     </CardContent></Card>}
     {attemptPage && view && view.draft.draftId !== attemptId && <EmptyState title={copy('This attempt is no longer active.', 'Lượt làm bài này không còn hoạt động.')} />}

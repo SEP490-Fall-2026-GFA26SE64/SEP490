@@ -49,7 +49,7 @@ export function SkillsExplorer({ skills, search, pathway, dialogOpen, onSelect, 
     return new Map(skills.map(skill => [skill.id, explorerSkillStates(skill, entries, complete)]))
   }, [skills, profile.data, denied, complete])
   const pathwaySkills = useMemo(() => new Set(denied ? [] : skills.filter(skill => inCurrentPathway(skill, pathway)).map(skill => skill.id)), [skills, pathway, denied])
-  const rawTier = params.get('explore') ?? (params.has('exploreRole') ? 'role' : 'job')
+  const rawTier = params.get('explore') ?? (params.get('exploreRole') || params.get('jobPositionId') ? 'role' : 'job')
   const view = useMemo<ExplorerView>(() => ({
     tier: tiers.includes(rawTier as ExplorerTier) ? rawTier as ExplorerTier : 'job',
     jobId: params.get('jobPositionId') ?? current?.roles.find(role => role.id === params.get('exploreRole'))?.jobPositionId ?? '', roleId: params.get('exploreRole') ?? '',

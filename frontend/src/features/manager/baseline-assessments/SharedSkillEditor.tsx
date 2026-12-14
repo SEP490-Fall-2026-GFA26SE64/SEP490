@@ -11,16 +11,16 @@ import { useToast } from '../../../shared/hooks/useToast'
 import { AdaptiveBaselineApiError } from './adaptiveBaselineApi'
 import { AssessmentTimingFields } from './AssessmentTimingFields'
 import { fill, minutesLabel } from './baselinePolicyPreview'
-import { BankUsageCell, ConfigReview, ConfigSteps, ReviewImpact, SectionInfoHint, type ReviewLevelRow, type ReviewPreviewRow, type ReviewTimingItem } from './ConfigReview'
+import { ChecksStatus, ConfigReview, ConfigSteps, ReviewImpact, SectionInfoHint, type ReviewLevelRow, type ReviewPreviewRow, type ReviewTimingItem } from './ConfigReview'
 import { readSharedSkill, sendSharedSkill, type SharedCommand, type SharedWorkspace } from './sharedSkillAssessmentApi'
-import { SHARED_LEVELS, configurationFromForm, diffShared, formFromConfiguration, levelSummary, ruleIssues, sharedPassRate, timingIssue, type SharedFormRule, type SharedLevel } from './sharedSkillPreview'
+import { SHARED_LEVELS, configurationFromForm, diffShared, formFromConfiguration, levelSummary, ruleIssues, timingIssue, type SharedFormRule, type SharedLevel } from './sharedSkillPreview'
 
 const FIELDS = ['count', 'correct', 'mandatory'] as const
 
 /**
  * Shared Skill Assessment editor: one page (levels, bank usage and timing with a live summary), then a Review step that
  * compares the result with the active configuration. Activation is only offered from Review. Typed values are kept as
- * entered and explained at the field; the server bounds are the same, so nothing is silently clamped.
+ * entered and explained in the validation panel; the server bounds are the same, so nothing is silently clamped.
  */
 export function SharedSkillEditor({ initial, onClose }: { initial: SharedWorkspace; onClose: (action?: SharedCommand['action']) => void }) {
   const { t } = useTranslation(), { toast } = useToast(), tr = (key: string, values: Record<string, string | number> = {}) => fill(t(`skillConfig.${key}`), values)
@@ -53,6 +53,18 @@ export function SharedSkillEditor({ initial, onClose }: { initial: SharedWorkspa
   // Review is only meaningful for a valid configuration; an invalid one falls back to the editor.
   const reviewing = mode === 'review' && canActivate
   const checks = [{ ok: nameOk, label: tr('checkName') }, { ok: fieldsOk, label: tr('checkFields') }, { ok: !timing, label: tr('checkTiming') }, { ok: bankOk, label: tr('checkBank') }]
+
+  const timingErrors = Object.fromEntries((['seconds', 'attempts', 'wait'] as const).filter(field => timingIssue({ seconds: '60', attempts: '1', wait: '0', [field]: form[field] }) !== null).map(field => [field, `skill-${field}-issue`]))
+  const detailChecks = [
+    ...(!nameOk ? [{ id: 'skill-name-issue', ok: false, label: tr('checkName') }] : []),
+    ...SHARED_LEVELS.flatMap(level => FIELDS.flatMap(field => {
+      const issue = issues[level][field]
+      if (!issue) return []
+      const max = field === 'count' ? (issue === 'aboveServer' ? 500 : capacity(level)?.maxQuestions ?? 0) : field === 'mandatory' && issue === 'aboveMandatoryBank' ? capacity(level)?.mandatoryQuestions ?? 0 : form.rules[level].count
+      return [{ id: `skill-${level}-${field}-issue`, ok: false, label: `${levelName(level)} · ${tr(field)}: ${tr(`issues.${issue}`, { max })}` }]
+    })),
+    ...Object.keys(timingErrors).map(field => ({ id: `skill-${field}-issue`, ok: false, label: tr(`timing.${field}`) })),
+  ]
 
   function update(level: SharedLevel, field: keyof SharedFormRule, value: string) { setRetry(null); setForm(current => ({ ...current, rules: { ...current.rules, [level]: { ...current.rules[level], [field]: value } } })) }
   async function send(action: SharedCommand['action'], same?: SharedCommand) {
@@ -100,12 +112,12 @@ export function SharedSkillEditor({ initial, onClose }: { initial: SharedWorkspa
     { key: 'wait', label: tr('fields.wait'), before: activeConfig ? formatWait(activeConfig.retakeWaitSeconds) : null, after: formatWait(configuration.retakeWaitSeconds), changed: Boolean(activeConfig && activeConfig.retakeWaitSeconds !== configuration.retakeWaitSeconds) },
   ] : []
   const reviewSummaryRows: ReviewPreviewRow[] = SHARED_LEVELS.map(level => {
-    const summary = levelSummary(form.rules[level], form.seconds), rate = sharedPassRate(form.rules[level])
+    const summary = levelSummary(form.rules[level], form.seconds)
     return {
       id: level,
       label: levelName(level),
       meta: `${summary.questions === null ? '—' : tr('summaryQuestions', { q: summary.questions })}${summary.seconds !== null ? ` · ${tr('summaryMinutes', { m: minutesLabel(summary.seconds) })}` : ''}`,
-      submeta: `${level === 'PREREQUISITE' ? tr('perGroup') : tr('perSkill')}${rate !== null ? ` · ${tr('passRate', { n: rate })}` : ''}`,
+      submeta: `${level === 'PREREQUISITE' ? tr('perGroup') : tr('perSkill')}`,
     }
   })
 
@@ -113,7 +125,7 @@ export function SharedSkillEditor({ initial, onClose }: { initial: SharedWorkspa
     <div className="flex flex-wrap items-center gap-2.5 rounded-lg border border-primary/15 bg-secondary/40 px-3.5 py-2">
       <label className="flex min-w-0 flex-1 items-center gap-2.5">
         <Text as="span" variant="caption" className="shrink-0 font-bold uppercase tracking-wide text-primary-hover">{tr('name')}</Text>
-        <Input className="h-8 bg-card text-body-sm" maxLength={200} value={form.name} disabled={locked} aria-invalid={!nameOk} onChange={event => { setRetry(null); setForm(current => ({ ...current, name: event.target.value })) }} />
+        <Input className={`h-8 bg-card text-body-sm ${!nameOk ? 'border-destructive focus:border-destructive focus:ring-destructive' : ''}`} maxLength={200} value={form.name} disabled={locked} aria-invalid={!nameOk} aria-describedby={!nameOk ? 'skill-name-issue' : undefined} onChange={event => { setRetry(null); setForm(current => ({ ...current, name: event.target.value })) }} />
       </label>
       <SectionInfoHint label={tr('name')} text={tr('nameHint')} />
     </div>
@@ -124,16 +136,13 @@ export function SharedSkillEditor({ initial, onClose }: { initial: SharedWorkspa
       </div>
       <div className="overflow-x-auto"><table className="w-full min-w-[40rem] table-fixed text-left text-body-sm">
         <thead className="border-b border-border bg-muted/40 text-caption uppercase tracking-wide text-muted-foreground"><tr>
-          <th scope="col" className="w-[21%] px-3 py-1.5 font-semibold">{tr('level')}</th><th scope="col" className="w-[17%] px-3 py-1.5 font-semibold">{tr('count')}</th><th scope="col" className="w-[20%] px-3 py-1.5 font-semibold">{tr('correct')}</th><th scope="col" className="w-[16%] px-3 py-1.5 font-semibold">{tr('mandatory')}</th><th scope="col" className="w-[26%] px-3 py-1.5 font-semibold">{tr('bank')}</th>
+          <th scope="col" className="w-[28%] px-3 py-1.5 font-semibold">{tr('level')}</th><th scope="col" className="w-[24%] px-3 py-1.5 font-semibold">{tr('count')}</th><th scope="col" className="w-[24%] px-3 py-1.5 font-semibold">{tr('correct')}</th><th scope="col" className="w-[24%] px-3 py-1.5 font-semibold">{tr('mandatory')}</th>
         </tr></thead>
         <tbody>{SHARED_LEVELS.map(level => {
-          const cap = capacity(level), maximum = cap?.maxQuestions ?? 0, rule = form.rules[level], issue = issues[level], rate = sharedPassRate(rule), used = Number(rule.count)
-          const limit = (field: typeof FIELDS[number]) => field === 'count' ? (issue.count === 'aboveServer' ? 500 : maximum) : field === 'mandatory' && issue[field] === 'aboveMandatoryBank' ? cap?.mandatoryQuestions ?? 0 : rule.count
+          const cap = capacity(level), maximum = cap?.maxQuestions ?? 0, rule = form.rules[level], issue = issues[level]
           const input = (field: typeof FIELDS[number]) => <div className="space-y-0.5">
-            <div className="flex items-center gap-1.5"><Input className="h-8 w-[4.25rem] text-body-sm" type="number" required min={field === 'mandatory' ? 0 : 1} step={1} disabled={locked || maximum < 1} value={rule[field]} aria-invalid={issue[field] !== null}
-              aria-label={`${levelName(level)} ${tr(`aria.${field}`)}`} aria-describedby={`skill-${level}-${field}-issue`} onChange={event => update(level, field, event.target.value)} />
-              {field === 'correct' && rate !== null && <Text as="span" variant="caption" className="font-semibold tabular-nums" title={tr('passRate', { n: rate })}>{rate}%</Text>}</div>
-            <Text id={`skill-${level}-${field}-issue`} variant="caption" tone="destructive" className="empty:hidden">{issue[field] ? tr(`issues.${issue[field]}`, { max: limit(field) }) : null}</Text>
+            <div className="flex items-center gap-1.5"><Input className={`h-8 w-[4.25rem] text-body-sm ${issue[field] ? 'border-destructive focus:border-destructive focus:ring-destructive' : ''}`} type="number" required min={field === 'mandatory' ? 0 : 1} step={1} disabled={locked || maximum < 1} value={rule[field]} aria-invalid={issue[field] !== null}
+              aria-label={`${levelName(level)} ${tr(`aria.${field}`)}`} aria-describedby={issue[field] ? `skill-${level}-${field}-issue` : undefined} onChange={event => update(level, field, event.target.value)} /></div>
           </div>
           return <tr key={level} className="border-t border-border align-middle">
             <th scope="row" className="px-3 py-1.5 font-normal"><Text as="span" variant="body-sm" tone="foreground" className="block font-semibold leading-tight">{levelName(level)}</Text>
@@ -141,11 +150,7 @@ export function SharedSkillEditor({ initial, onClose }: { initial: SharedWorkspa
             <td className="px-3 py-1.5">{input('count')}</td>
             <td className="px-3 py-1.5">{input('correct')}</td>
             <td className="px-3 py-1.5">{input('mandatory')}</td>
-            <td className="px-3 py-1.5 align-middle">{maximum < 1 ? <Text as="span" variant="caption" className="block">{tr('noBank')}</Text>
-              : <BankUsageCell used={Number.isFinite(used) ? used : 0} max={maximum} over={issue.count === 'aboveBank'} label={levelName(level)} details={[
-                tr('mandatoryBank', { n: cap!.mandatoryQuestions }),
-                cap!.limitingSkills.length > 0 && <>{tr('limitedBy')}: <span className="font-semibold text-foreground">{cap!.limitingSkills.join(', ')}</span></>,
-              ]} />}</td>
+
           </tr>
         })}</tbody>
       </table></div>
@@ -156,8 +161,7 @@ export function SharedSkillEditor({ initial, onClose }: { initial: SharedWorkspa
         <SectionInfoHint label={tr('timingTitle')} text={tr('timingNote')} />
       </div>
       <div className="p-3">
-        <AssessmentTimingFields compact maxSeconds={3600} disabled={locked} values={form} onChange={(field, value) => { setRetry(null); setForm(current => ({ ...current, [field]: value })) }} />
-        {timing && <Text variant="caption" tone="destructive" className="mt-1.5 block">{tr(`timing.${timing}`)}</Text>}
+        <AssessmentTimingFields errors={timingErrors} compact maxSeconds={3600} disabled={locked} values={form} onChange={(field, value) => { setRetry(null); setForm(current => ({ ...current, [field]: value })) }} />
       </div>
     </section>
   </div>
@@ -174,12 +178,12 @@ export function SharedSkillEditor({ initial, onClose }: { initial: SharedWorkspa
     timingItems={reviewTiming}
     changedCount={reviewChanges} />
 
-  return <><ManagementDialog open size="wide" className="max-w-6xl p-5 sm:p-6" onOpenChange={open => { if (!open) close() }} ariaLabel={tr('dialog')}>
-    <DialogHeader className="mb-3 space-y-1"><DialogTitle><SlidersHorizontal className="size-5 text-primary" />{tr('title')}</DialogTitle><DialogDescription>{tr('description')}</DialogDescription>
+  return <><ManagementDialog open size="wide" className="max-w-6xl p-4 sm:p-5" onOpenChange={open => { if (!open) close() }} ariaLabel={tr('dialog')}>
+    <DialogHeader className="mb-2 space-y-1"><DialogTitle><SlidersHorizontal className="size-5 text-primary" />{tr('title')}</DialogTitle><DialogDescription>{tr('description')}</DialogDescription>
       <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5"><div className="flex flex-wrap gap-2">{workspace.active && <Badge variant="success">{tr('active')} · v{workspace.active.version}</Badge>}{workspace.draft && <Badge variant="secondary">{tr('draftSaved')}</Badge>}{dirty && <Badge variant="warning">{tr('unsaved')}</Badge>}</div><ConfigSteps reviewing={reviewing} canReview={canActivate} onStepChange={next => { if (next) setError(''); setMode(next ? 'review' : 'edit') }} /></div>
     </DialogHeader>
     {error && <div className="mb-2.5 flex flex-wrap items-center gap-2"><Text role="alert" tone="destructive" className="w-full">{error}</Text><Button size="sm" variant="outline" disabled={busy} onClick={reloadSaved}>{tr('reload')}</Button>{retry && <Button size="sm" variant="outline" disabled={busy} onClick={() => void send(retry.action, retry)}>{tr('retry')}</Button>}</div>}
-    <DialogBody className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:items-start">
+    <DialogBody className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
       {reviewing ? review : editor}
       {reviewing ? <aside aria-label={t('configReview.impactTitle')} className="min-w-0 space-y-2.5 lg:sticky lg:top-0"><ReviewImpact changes={reviewChanges} baseName={baseName} checks={checks} warning={tr('review.warning')} previewTitle={tr('summaryTitle')} previewRows={reviewSummaryRows} /></aside>
         : <aside aria-label={tr('summaryTitle')} className="min-w-0 space-y-2.5 lg:sticky lg:top-0">
@@ -188,17 +192,17 @@ export function SharedSkillEditor({ initial, onClose }: { initial: SharedWorkspa
               <h3 className="flex items-center gap-1.5 text-[length:var(--text-eyebrow)] font-bold uppercase tracking-wide text-primary-hover"><Gauge aria-hidden="true" className="size-3.5 text-primary" />{tr('summaryTitle')}</h3>
               <Text as="span" variant="caption" className="text-primary-hover/80">{tr('summaryHint')}</Text>
             </div>
-            <ul className="divide-y divide-border p-3.5" aria-live="polite">{SHARED_LEVELS.map(level => {
-              const summary = levelSummary(form.rules[level], form.seconds), rate = sharedPassRate(form.rules[level]); return <li key={level} className="py-2 first:pt-0 last:pb-0" data-testid={`skill-summary-${level}`}>
+            <ul className="divide-y divide-border px-3 py-2" aria-live="polite">{SHARED_LEVELS.map(level => {
+              const summary = levelSummary(form.rules[level], form.seconds); return <li key={level} className="py-1.5 first:pt-0 last:pb-0" data-testid={`skill-summary-${level}`}>
                 <div className="flex items-baseline justify-between gap-2"><Text as="span" variant="body-sm" tone="foreground" className="font-semibold">{levelName(level)}</Text>
                   <Text as="span" variant="body-sm" tone="foreground" className="font-semibold tabular-nums">{summary.questions === null ? '—' : tr('summaryQuestions', { q: summary.questions })}{summary.seconds !== null && ` · ${tr('summaryMinutes', { m: minutesLabel(summary.seconds) })}`}</Text></div>
-                <Text as="span" variant="caption" className="block">{level === 'PREREQUISITE' ? tr('perGroup') : tr('perSkill')}{rate !== null && ` · ${tr('passRate', { n: rate })}`}</Text>
               </li>
             })}</ul>
           </section>
+          <ChecksStatus title={tr('checksTitle')} checks={[...detailChecks, ...(!bankOk ? [{ ok: false, label: tr('noBankReason') }] : [])]} />
         </aside>}
     </DialogBody>
-    <DialogFooter className="mt-3 flex-wrap pt-3">
+    <DialogFooter className="mt-2 flex-wrap pt-2">
       {reviewing ? <>
         <Button variant="outline" className="mr-auto" leftIcon={<ArrowLeft size={14} />} disabled={locked} onClick={() => setMode('edit')}>{tr('review.back')}</Button>
         <Button variant="secondary" disabled={locked || !canSave} isLoading={running === 'SAVE_DRAFT'} onClick={() => void send('SAVE_DRAFT')}>{tr('saveDraft')}</Button>
@@ -208,7 +212,6 @@ export function SharedSkillEditor({ initial, onClose }: { initial: SharedWorkspa
         <Button variant="outline" disabled={locked} onClick={close}>{tr('close')}</Button>
         <Button variant="secondary" disabled={locked || !canSave} isLoading={running === 'SAVE_DRAFT'} onClick={() => void send('SAVE_DRAFT')}>{tr('saveDraft')}</Button>
         <Button disabled={locked || !canActivate} onClick={() => { setError(''); setMode('review') }}>{tr('review.open')}</Button>
-        <Text variant="caption" role="status" tone={canActivate ? undefined : 'destructive'} className="w-full sm:text-right">{!canSave ? tr('blockedReason') : !canActivate ? tr('noBankReason') : tr('review.reason')}</Text>
       </>}
     </DialogFooter>
   </ManagementDialog>

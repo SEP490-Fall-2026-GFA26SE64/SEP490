@@ -59,12 +59,82 @@ final class LotusLearningSeed {
         this.tx = new TransactionTemplate(beans.getBean(TransactionManagers.JPA, PlatformTransactionManager.class));
     }
 
+    /** Lotus-only catalog expansion; never changes the shared definitions of other tenants. */
+    static Org expanded(Org org) {
+        require(ORGANIZATION.equals(org.id()), "Unexpected Lotus seed tenant");
+        var departments = org.departments().stream().map(department -> new DemoOrganizationsSeedData.Dept(
+                department.code(), department.name(), department.description(), department.jobs().stream().map(job -> {
+                    if (!job.code().equals("BACKEND-DEV")) return job;
+                    var roles = new ArrayList<>(job.roles());
+                    roles.add(new DemoOrganizationsSeedData.Role("BE-API", "Backend API Engineer", "Designs reliable service APIs", List.of("Java Core", "Express and NestJS")));
+                    roles.add(new DemoOrganizationsSeedData.Role("BE-INTEGRATION", "Backend Integration Engineer", "Integrates Java and asynchronous services", List.of("JavaScript Runtime", "Spring Boot")));
+                    roles.add(new DemoOrganizationsSeedData.Role("BE-PLATFORM", "Backend Platform Engineer", "Builds reusable backend service foundations", List.of("Java Core", "Spring Boot")));
+                    roles.add(new DemoOrganizationsSeedData.Role("BE-LEAD", "Backend Technical Lead", "Guides backend delivery and technical handoff", List.of("JavaScript Runtime", "Express and NestJS")));
+                    return new DemoOrganizationsSeedData.Job(job.code(), job.name(), List.copyOf(roles));
+                }).toList())).toList();
+        return new Org(org.number(), org.code(), org.name(), org.slug(), org.domain(), org.industry(), org.headcount(),
+                org.country(), org.plan(), org.billing(), org.suspended(), org.employees(), org.experts(), departments);
+    }
+
+    /** Opt-in append for completed v1: keep learner history, original roles, resources and policies intact. */
+    void expandBackendDemo(Org org, List<Person> people) {
+        require(ORGANIZATION.equals(org.id()), "Unexpected Lotus seed tenant");
+        tx.executeWithoutResult(status -> {
+            db.execute("SELECT pg_advisory_xact_lock(hashtext('lotus-learning-seed-v1'))");
+            require(Boolean.TRUE.equals(db.queryForObject("SELECT completed FROM platform.lotus_seed_release WHERE organization_id=? AND version=1", Boolean.class, ORGANIZATION)), "Completed Lotus v1 required");
+            var additions = roles(org, people).stream().filter(role -> Set.of("BE-API", "BE-INTEGRATION", "BE-PLATFORM", "BE-LEAD").stream().anyMatch(code -> imported("TargetRole", code).equals(role.id()))).toList();
+            require(additions.size() == 4, "Missing Lotus Backend expansion");
+            appendBackendStructure(org, additions);
+            var activations = beans.getBean(ScopedAssessmentPolicyJpaRepository.class);
+            var fresh = additions.stream().filter(role -> activations.active(ORGANIZATION, "BASELINE", AssessmentPolicyScope.roleKey(role.id())).isEmpty()).toList();
+            if (fresh.isEmpty()) return;
+            for (var role : fresh) db.update("""
+                    INSERT INTO platform.module_job_position_grant(organization_id,expert_id,job_position_id,active)
+                    VALUES (?,?,?,true) ON CONFLICT DO NOTHING
+                    """, ORG, role.expert().id().toString(), role.jobId());
+            ontology(fresh, false);
+            var manager = people.stream().filter(p -> p.role().equals("LD_MANAGER")).findFirst().orElseThrow();
+            policies(manager, fresh, true);
+        });
+    }
+
+    private void appendBackendStructure(Org org, List<RoleSeed> additions) {
+            var rows = additions.stream().map(role -> {
+                var code = org.departments().stream().flatMap(d -> d.jobs().stream()).flatMap(j -> j.roles().stream())
+                        .filter(r -> imported("TargetRole", r.code()).equals(role.id())).findFirst().orElseThrow().code();
+                return Map.of("id", role.id(), "job", role.jobId(), "name", role.name(), "scope", role.scope(), "code", code,
+                        "levels", java.util.stream.IntStream.range(0, LEVELS.size()).mapToObj(i -> Map.of("id", imported("Level", code+":"+(i+1)),
+                                "name", LEVELS.get(i), "code", "L"+(i+1), "rank", i+1)).toList());
+            }).toList();
+            graph.write(g -> {
+                // Refuse to overwrite a Role authored independently under a reserved demo ID.
+                require(!g.single("UNWIND $rows AS row MATCH (r:TargetRole {id:row.id}) WHERE coalesce(r.organizationId,'')<>$org OR (coalesce(r.lotusSeedSource,'')<>$source AND NOT (r.source='REGISTRATION_IMPORT' AND r.status='STAGED' AND r.assignedExpertId IS NULL AND r.skillTargets='[]')) RETURN count(r)>0 AS conflict", Map.of("rows", rows, "org", ORG, "source", SOURCE)).get("conflict").asBoolean(), "Existing authored expansion Roles must be preserved");
+                g.execute("""
+                        UNWIND $rows AS row
+                        MATCH (j:JobPosition {id:row.job,organizationId:$org})
+                        MERGE (r:TargetRole {id:row.id,organizationId:$org})
+                        ON CREATE SET r.code=row.code,r.name=row.name,r.scope=row.scope,r.description=row.scope,
+                            r.source='REGISTRATION_IMPORT',r.lotusSeedSource=$source,r.status='STAGED',r.version=$version,
+                            r.isStaffingEnabled=true,r.skillTargets='[]',r.createdAt=$at,r.updatedAt=$at
+                        MERGE (j)-[jr:HAS_ROLE]->(r)
+                        ON CREATE SET jr.id=j.id+':'+r.id,jr.organizationId=$org,jr.status='ACTIVE',jr.version=$version
+                        WITH row,r UNWIND row.levels AS level
+                        MERGE (l:Level {id:level.id,organizationId:$org})
+                        ON CREATE SET l.name=level.name,l.code=level.code,l.rank=level.rank,l.status='ACTIVE',l.version=$version,
+                            l.source='REGISTRATION_IMPORT',l.attainmentRule='ALL_MANDATORY_SKILLS'
+                        MERGE (r)-[rl:HAS_LEVEL]->(l)
+                        ON CREATE SET rl.id=r.id+':'+l.id,rl.organizationId=$org,rl.status='ACTIVE',rl.version=$version
+                        """, Map.of("rows", rows, "org", ORG, "source", SOURCE, "version", VERSION, "at", Instant.now().toString()));
+                return null;
+            });
+    }
+
     void apply(Org org, List<Person> people) {
         require(ORGANIZATION.equals(org.id()), "Unexpected Lotus seed tenant");
         var manifest = manifest();
         var roles = roles(org, people);
         var manager = people.stream().filter(p -> p.role().equals("LD_MANAGER")).findFirst().orElseThrow();
-        require(roles.size() == 8 && roles.stream().allMatch(role -> manifest.skills().keySet().containsAll(role.skills())),
+        require(roles.size() == 12 && roles.stream().allMatch(role -> manifest.skills().keySet().containsAll(role.skills())),
                 "Incomplete Lotus Role inventory");
 
         tx.executeWithoutResult(status -> {
@@ -80,6 +150,7 @@ final class LotusLearningSeed {
                     WHERE organization_id=? AND setup_state='PROVISIONING'
                     """, ORGANIZATION) == 1, "Pending Lotus workspace missing");
             structure(org);
+            appendBackendStructure(org, roles.stream().filter(role -> Set.of("BE-API", "BE-INTEGRATION", "BE-PLATFORM", "BE-LEAD").stream().anyMatch(code -> imported("TargetRole", code).equals(role.id()))).toList());
             ontology(roles, replacing);
             for (var role : roles) {
                 db.update("""
@@ -238,7 +309,9 @@ final class LotusLearningSeed {
     private List<RoleSeed> roles(Org org, List<Person> people) {
         var experts = people.stream().filter(p -> p.role().equals("DOMAIN_EXPERT") && p.active()).toList();
         var result = new ArrayList<RoleSeed>();
-        for (var department : org.departments()) for (var job : department.jobs()) for (var role : job.roles()) {
+        // Keep the original eight Role/Expert assignments stable when appending demo Roles.
+        for (boolean extra : List.of(false, true)) for (var department : org.departments()) for (var job : department.jobs()) for (var role : job.roles()) {
+            if (extra != Set.of("BE-API", "BE-INTEGRATION", "BE-PLATFORM", "BE-LEAD").contains(role.code())) continue;
             var skills = new ArrayList<>(role.skills().subList(0, 2));
             skills.addAll(SHARED_SKILLS);
             result.add(new RoleSeed(imported("TargetRole", role.code()), imported("JobPosition", job.code()),
@@ -468,16 +541,20 @@ final class LotusLearningSeed {
         });
     }
 
-    private void policies(Person manager, List<RoleSeed> roles) {
+    private void policies(Person manager, List<RoleSeed> roles) { policies(manager, roles, false); }
+
+    private void policies(Person manager, List<RoleSeed> roles, boolean append) {
         var catalog = beans.getBean(AssessmentPolicyCatalog.class);
         var scopes = beans.getBean(ScopedAssessmentPolicyJpaRepository.class);
         var policies = beans.getBean(AssessmentRulePolicyJpaRepository.class);
         var bank = beans.getBean(AssessmentItemKnowledgeMappingJpaRepository.class);
         var editor = new BaselinePolicyEditor(bank, 1000);
         var baseline = catalog.scopes(ORGANIZATION, RuleAssessment.Purpose.BASELINE).stream()
-                .filter(AssessmentPolicyScope.Scope::sharedBaseline).toList();
+                .filter(AssessmentPolicyScope.Scope::sharedBaseline)
+                .filter(scope -> roles.stream().anyMatch(role -> role.id().equals(scope.ownerId()))).toList();
         require(baseline.size() == roles.size(), "Missing baseline Role scopes");
         for (var scope : baseline) {
+            if (append && scopes.active(ORGANIZATION, "BASELINE", scope.key()).isPresent()) continue;
             require(scope.ready() && scope.memberLevels().size() == LEVELS.size()
                     && editor.missingBanks(ORGANIZATION, scope).isEmpty(), "Lotus baseline inputs incomplete: " + scope.ownerName());
             var groups = scope.groups().stream().map(group -> new RuleAssessment.GroupRule(group.requirement().skillId(),
@@ -491,6 +568,7 @@ final class LotusLearningSeed {
             policies.insert(row);
             require(scopes.activate(ORGANIZATION, "BASELINE", scope.key(), row.getId(), manager.id()) == 1, "Baseline activation failed");
         }
+        if (!append) {
         var config = new SharedSkillAssessmentService.Configuration("Lotus skill assessment",
                 Map.of("FOUNDATION", testRule(false), "INTERMEDIATE", testRule(false), "ADVANCED", testRule(false)),
                 testRule(true), 60, 10, 0);
@@ -505,6 +583,7 @@ final class LotusLearningSeed {
             require(workspace.active() == null && workspace.draft() == null, "Existing Lotus Skill Assessment settings must be preserved");
             require(service.command(new SharedSkillAssessmentService.Command(id("skill-policy", expert.id()), "SAVE_ACTIVATE",
                     null, 0, 0, workspace.capacityHash(), config)).active() != null, "Skill Assessment activation failed");
+        }
         }
         graph.write(g -> {
             g.execute("""

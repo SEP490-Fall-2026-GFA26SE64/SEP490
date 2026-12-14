@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { cn } from '../../lib/utils'
+import './slidingTabs.css'
 
 interface TabsContextValue {
   value: string
@@ -38,6 +39,15 @@ export function TabsList({ className, children, ...props }: React.HTMLAttributes
       {children}
     </div>
   )
+}
+
+/** Equal-width segmented navigation with a sliding selection surface. */
+export function SlidingTabsList({ children, className, style, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  const context = React.useContext(TabsContext)
+  if (!context) throw new Error('SlidingTabsList must be used within Tabs')
+  const tabs = React.Children.toArray(children).filter(React.isValidElement) as React.ReactElement<{ value: string }>[]
+  const index = Math.max(0, tabs.findIndex(tab => tab.props.value === context.value))
+  return <TabsList {...props} className={cn('sliding-tabs', className)} style={{ ...style, '--tab-index': index, '--tab-count': Math.max(1, tabs.length) } as React.CSSProperties}>{children}</TabsList>
 }
 
 export interface TabsTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

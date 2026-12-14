@@ -4,6 +4,8 @@ import { Filter, MousePointerClick, RotateCcw, Search, ShieldAlert, Waypoints } 
 import { Badge } from '../../../shared/components/ui/Badge'
 import { Button } from '../../../shared/components/ui/Button'
 import { Input } from '../../../shared/components/ui/Input'
+import { Select } from '../../../shared/components/ui/Select'
+import { Combobox } from '../../../shared/components/ui/Combobox'
 import { PageLoader } from '../../../shared/components/ui/PageLoader'
 import { Heading } from '../../../shared/components/typography/Heading'
 import { Text } from '../../../shared/components/typography/Text'
@@ -15,7 +17,6 @@ import { DEFAULT_FILTERS, knowledgeGraphView, LAYER_LABELS, SCOPE_LABELS, scopeO
 import { fetchOrganizationKnowledgeGraph, KnowledgeGraphApiError } from './organizationKnowledgeGraphApi'
 
 type Copy = (en: string, vi: string) => string
-const SELECT_CLASS = 'h-10 w-full min-w-0 rounded-md border border-input bg-card px-2 text-body-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring'
 const RELATION_COPY: Record<string, { out: [string, string]; in: [string, string] }> = {
   HAS_ROLE: { out: ['Target roles', 'Vai trò mục tiêu'], in: ['Job position', 'Vị trí công việc'] },
   HAS_LEVEL: { out: ['Levels', 'Cấp độ'], in: ['Target role', 'Vai trò mục tiêu'] },
@@ -108,16 +109,16 @@ function Explorer({ catalog, c }: { catalog: PlatformCatalog; c: Copy }) {
           <Input value={filters.query} onChange={event => update({ query: event.target.value })} placeholder={c('Name or code', 'Tên hoặc mã')} className="pl-8" />
         </label>
         <label className="block text-caption">{c('Node type', 'Loại node')}
-          <select className={SELECT_CLASS} value={filters.type} onChange={event => update({ type: event.target.value as KnowledgeGraphFilters['type'] })}>
-            <option value="all">{c('All types', 'Tất cả loại')}</option>
-            {KNOWLEDGE_GRAPH_LABELS.map(label => <option key={label} value={label}>{c(...CATALOG_LABEL_COPY[label])} ({counts.get(label) ?? 0})</option>)}
-          </select>
+          <Select value={filters.type} placement="bottom" aria-label={c('Node type', 'Loại node')}
+            onChange={value => update({ type: value as KnowledgeGraphFilters['type'] })}
+            options={[{ value: 'all', label: c('All types', 'Tất cả loại') }, ...KNOWLEDGE_GRAPH_LABELS.map(label => ({ value: label, label: `${c(...CATALOG_LABEL_COPY[label])} (${counts.get(label) ?? 0})` }))]} />
         </label>
         {SCOPE_LABELS.map(label => <label key={label} className="block text-caption">{c(...CATALOG_LABEL_COPY[label])}
-          <select className={SELECT_CLASS} value={filters.scopes[label] ?? ''} onChange={event => update({ scopes: withScope(filters.scopes, label, event.target.value) })}>
-            <option value="">{c('All', 'Tất cả')}</option>
-            {scopeOptions(catalog, filters.scopes, label).map(node => <option key={node.id} value={node.id}>{node.name}</option>)}
-          </select>
+          <Combobox role="combobox" inlineDropdown clearable={false} wrapOptions placement="bottom"
+            value={filters.scopes[label] ?? ''} aria-label={c(...CATALOG_LABEL_COPY[label])}
+            searchPlaceholder={c('Search options...', 'Tìm lựa chọn...')} emptyMessage={c('No options found.', 'Không tìm thấy lựa chọn.')}
+            onChange={value => update({ scopes: withScope(filters.scopes, label, value) })}
+            options={[{ value: '', label: c('All', 'Tất cả') }, ...scopeOptions(catalog, filters.scopes, label).map(node => ({ value: node.id, label: node.name }))]} />
         </label>)}
         <fieldset className="space-y-1">
           <legend className="text-caption">{c('Show layers', 'Hiển thị lớp')}</legend>

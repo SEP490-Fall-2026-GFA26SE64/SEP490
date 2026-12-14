@@ -1,7 +1,7 @@
 import { GraduationCap, Target } from 'lucide-react'
 import { Navigate, useLocation, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '../../../shared/components/ui/PageHeader'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../../shared/components/ui/Tabs'
+import { Tabs, TabsContent, SlidingTabsList, TabsTrigger } from '../../../shared/components/ui/Tabs'
 import { useTranslation } from '../../../shared/i18n/LanguageContext'
 import { WorkspaceLayout } from '../../../shared/layouts/WorkspaceLayout'
 import { CurrentRolePanel } from './CurrentRolePanel'
@@ -28,6 +28,8 @@ export function EmployeeUpskillingPage() {
   }
   return <WorkspaceLayout>
     <div className={`employee-upskilling-page${tab === 'skills' ? ' explorer-mode' : ''}`}>
+
+    <Tabs value={tab} onValueChange={changeTab} className={tab === 'skills' ? "employee-upskilling-tabs min-w-0 gap-5" : "min-w-0 space-y-5 pb-8"}>
     <PageHeader
       title={t('nav.upskilling')}
       description={
@@ -36,11 +38,7 @@ export function EmployeeUpskillingPage() {
           : 'Explore target job roles, review active skills, and start your personalized upskilling journey.'
       }
       icon={<Target size={20} aria-hidden="true" />}
-      className="mb-5"
-    />
-    <Tabs value={tab} onValueChange={changeTab} className={tab === 'skills' ? "employee-upskilling-tabs min-w-0" : "min-w-0 space-y-5 pb-8"}>
-      <div className="employee-upskilling-switch flex justify-end">
-        <TabsList role="tablist" aria-label={t('nav.upskilling')} className="w-auto gap-1">
+      actions={<SlidingTabsList role="tablist" aria-label={t('nav.upskilling')} className="w-auto">
           {(['roles', 'skills'] as const).map(value => <TabsTrigger key={value} value={value}
             id={`upskilling-${value}-tab`} role="tab" aria-selected={tab === value}
             aria-controls={`upskilling-${value}-panel`} tabIndex={tab === value ? 0 : -1}
@@ -55,8 +53,8 @@ export function EmployeeUpskillingPage() {
             {value === 'roles' ? <Target size={15} aria-hidden="true" /> : <GraduationCap size={15} aria-hidden="true" />}
             {t(`upskillingUi.${value}`)}
           </TabsTrigger>)}
-        </TabsList>
-      </div>
+        </SlidingTabsList>}
+    />
       {/* Keep exact pending selection/start commands alive when switching to Skills. */}
       <div hidden={tab !== 'roles'} id="upskilling-roles-panel" role="tabpanel" aria-labelledby="upskilling-roles-tab" className="min-w-0">
         <CurrentRolePanel />

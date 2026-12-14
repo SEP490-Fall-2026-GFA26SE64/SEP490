@@ -1,3 +1,4 @@
+import { Combobox } from '../../../shared/components/ui/Combobox'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Award, BookOpen, CheckCircle2, Eye, GripVertical, ListChecks, Plus, RefreshCw, Search, X } from 'lucide-react'
@@ -11,12 +12,11 @@ import { Card } from '../../../shared/components/ui/Card'
 import { Dialog, DialogBody, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '../../../shared/components/ui/Dialog'
 import { Input } from '../../../shared/components/ui/Input'
 import { LoadingCard } from '../../../shared/components/ui/LoadingCard'
-import { ModuleMarkdown } from '../../../shared/components/ui/ModuleMarkdown'
+import { LearningContentPreview } from '../../../shared/components/learning/LearningContentPreview'
 import { Heading } from '../../../shared/components/typography/Heading'
 import { Text } from '../../../shared/components/typography/Text'
 import { useTranslation } from '../../../shared/i18n/LanguageContext'
 import { RequirementModuleGraph, type ModuleDragEvents } from './RequirementModuleGraph'
-import { ModuleAssessmentConfiguration } from './ModuleAssessmentConfiguration'
 import { validationIssueText } from './validationIssueText'
 import { useToast } from '../../../shared/hooks/useToast'
 
@@ -194,7 +194,7 @@ export function RequirementModuleEditor({ id, scope, detail, disabled, saveConfl
       <Card className={`relative isolate flex h-[clamp(30rem,75dvh,52rem)] min-h-0 min-w-0 flex-col overflow-hidden border-primary/25 shadow-sm ${dragged?.from === 'graph' ? 'ring-2 ring-primary' : ''}`} data-module-drop-zone="catalog">
         <div className="space-y-3 border-b border-primary/20 bg-secondary/40 p-4"><div className="flex items-center justify-between gap-2"><Heading level={2} size="card">{language==='vi'?'Tài nguyên học':'Learning resources'}</Heading><Badge variant="outline">{candidates.length+availableCertificates.length}</Badge></div><Text variant="caption" className="text-foreground">{language==='vi'?'Chọn module hoặc chứng chỉ phù hợp với yêu cầu.':'Include eligible modules or certificates for each requirement.'}</Text>
           <Input leftIcon={<Search size={14} />} value={search} onChange={event => setSearch(event.target.value)} placeholder={tr('search')} aria-label={tr('search')} className="h-9" />
-          <select value={focus} onChange={event => setFocus(event.target.value)} aria-label={tr('skillFilter')} className="h-9 w-full rounded-md border border-input bg-background px-3 text-body-sm"><option value="">{tr('allSkills')}</option>{detail.plan.steps.map(step => <option key={step.id} value={step.id}>{step.requirement.skillName} · {t('knowledgeLevel.' + step.requirement.knowledgeLevel)}</option>)}</select>
+          <Combobox placement="bottom" clearable={false} wrapOptions value={focus} onChange={setFocus} aria-label={tr('skillFilter')} options={[{ value: '', label: tr('allSkills') }, ...detail.plan.steps.map(step => ({ value: step.id, label: `${step.requirement.skillName} · ${t('knowledgeLevel.' + step.requirement.knowledgeLevel)}` }))]} />
           {focusedStep && <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/20 bg-card p-2"><div><Text variant="body-sm" className="font-semibold">{focusedStep.requirement.skillName}</Text><Text variant="caption">{tr('requiredLevel')}: {t('knowledgeLevel.' + focusedStep.requirement.knowledgeLevel)}</Text></div></div>}
         </div>
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-background/40 p-4">
@@ -218,18 +218,54 @@ export function RequirementModuleEditor({ id, scope, detail, disabled, saveConfl
       const empty = step && editableStep(step) && step.options.length === 0
       return <div key={`${issue.stepId}:${issue.reason}`} className="rounded-lg border border-warning/40 bg-warning/5 p-4 space-y-2">{step && <button type="button" className="block w-full min-w-0 whitespace-normal rounded text-left font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => { setValidationOpen(false); setFocus(step.id); setSearch(''); requestAnimationFrame(() => { const node = (Array.from(document.querySelectorAll('[data-step-id]')) as HTMLElement[]).find(el => el.dataset.stepId === step.id); node?.scrollIntoView({ block: 'center', behavior: 'smooth' }); node?.querySelector<HTMLButtonElement>('button')?.focus() }) }}><span className="block break-words underline underline-offset-4">{language === 'vi' ? 'Kỹ năng: ' : 'Skill: '}{step.requirement.skillName}</span><span className="mt-1 break-words text-caption font-medium text-foreground">{language === 'vi' ? 'Mức kiến thức: ' : 'Knowledge level: '}{t('knowledgeLevel.' + step.requirement.knowledgeLevel)}</span></button>}<Text variant="body-sm" tone="foreground">{empty ? language === 'vi' ? 'Chưa thêm module cho kỹ năng ở mức này. Chọn kỹ năng phía trên để tới danh sách module phù hợp và thêm ít nhất 1 module.' : 'This Skill has no included module at the required knowledge level. Select the Skill above to find suitable modules and include at least one.' : validationIssueText(issue.reason, step, language === 'vi')}</Text></div>
     })}</DialogBody><DialogFooter><Button onClick={() => setValidationOpen(false)}>{language === 'vi' ? 'Tôi đã hiểu' : 'I understand'}</Button></DialogFooter></Dialog>}
-    {selectedCertificate && <Dialog open size="wide" onOpenChange={open=>{if(!open)setSelectedCertificate(null)}} ariaLabel={selectedCertificate.name}><DialogHeader><DialogTitle><Award size={18} />{selectedCertificate.name}</DialogTitle></DialogHeader><DialogBody className="space-y-3"><Badge variant="secondary">{language==='vi'?'Chứng chỉ':'Certificate'}</Badge><Text className="whitespace-pre-wrap break-words">{selectedCertificate.description}</Text><a className="text-primary underline" href={selectedCertificate.referenceUrl} target="_blank" rel="noopener noreferrer">{language==='vi'?'Xem thông tin chứng chỉ':'View certificate reference'}</a></DialogBody><DialogFooter><Button variant="outline" onClick={()=>setSelectedCertificate(null)}>{language==='vi'?'Đóng':'Close'}</Button></DialogFooter></Dialog>}
+    {selectedCertificate && <Dialog open size="wide" className="max-w-3xl" onOpenChange={open => { if (!open) setSelectedCertificate(null) }} ariaLabel={selectedCertificate.name}>
+      <DialogHeader className="border-b border-border pb-4">
+        <DialogTitle className="min-w-0"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><Award className="size-5" /></span><span className="break-words [overflow-wrap:anywhere]">{selectedCertificate.name}</span></DialogTitle>
+        <DialogDescription>{language === 'vi' ? 'Chi tiết chứng chỉ trong lộ trình đang duyệt.' : 'Certificate details for the pathway under review.'}</DialogDescription>
+      </DialogHeader>
+      <DialogBody className="space-y-5 py-2">
+        <div className="flex flex-wrap gap-2"><Badge variant="secondary">{language === 'vi' ? 'Chứng chỉ' : 'Certificate'}</Badge><Badge variant="outline">{language === 'vi' ? 'Phiên bản' : 'Version'} {selectedCertificate.version}</Badge></div>
+        <section className="space-y-2 rounded-xl border border-border bg-background p-4"><Heading level={3} size="card">{language === 'vi' ? 'Mô tả chứng chỉ' : 'Certificate description'}</Heading><Text className="whitespace-pre-wrap break-words">{selectedCertificate.description?.trim() || (language === 'vi' ? 'Chưa có mô tả cho chứng chỉ này.' : 'No description is available for this certificate.')}</Text></section>
+        <section className="space-y-2"><Heading level={3} size="card">{language === 'vi' ? 'Nguồn tham chiếu' : 'Reference'}</Heading><a className="inline-flex rounded-md text-body-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" href={selectedCertificate.referenceUrl} target="_blank" rel="noopener noreferrer">{language === 'vi' ? 'Xem thông tin chứng chỉ' : 'View certificate reference'}</a></section>
+      </DialogBody>
+      <DialogFooter><Button variant="outline" size="sm" onClick={() => setSelectedCertificate(null)}>{language === 'vi' ? 'Đóng' : 'Close'}</Button></DialogFooter>
+    </Dialog>}
     {selected && <ReviewModuleDetail exclusion={selected.exclusion} outsideScope={selected.stepId === null} scope={scope} module={selected.module} included={selected.stepId !== null && (chosen[selected.stepId] ?? []).includes(optionKey(selected.module))} disabled={blocked || !selected.stepId || !editableStep(detail.plan.steps.find(step => step.id === selected.stepId)!)} onClose={() => setSelected(null)} onChange={include => { if (selected.stepId) change(selected.stepId, selected.module, include) }} />}
   </div>
 }
 
 function ReviewModuleDetail({ scope, module, included, disabled, outsideScope, exclusion, onClose, onChange }: { exclusion?: string | null; outsideScope: boolean; scope: string; module: RuleModuleOption; included: boolean; disabled: boolean; onClose: () => void; onChange: (include: boolean) => void }) {
-  const { t } = useTranslation()
+  const { t, language } = useTranslation()
+  const vi = language === 'vi'
   const query = useQuery({ queryKey: ['moduleReviewDetail', scope, module.moduleId, module.moduleRevision], queryFn: ({ signal }) => moduleRequest<ModuleDocument>('/modules/' + encodeURIComponent(module.moduleId), 'GET', undefined, signal), retry: false })
   const payload = query.data?.revisions.find(revision => revision.number === module.moduleRevision)?.payload
-  return <Dialog open size="wide" className="max-w-3xl border-border" onOpenChange={open => { if (!open) onClose() }} ariaLabel={module.title}>
-    <DialogHeader className="mb-5"><DialogTitle><BookOpen className="size-5 shrink-0 text-primary" />{module.title}</DialogTitle><DialogDescription>{module.moduleId} · {module.contentVersion}</DialogDescription></DialogHeader>
-    <DialogBody className="space-y-4">{payload && <ModuleAssessmentConfiguration key={`${module.moduleId}:${module.moduleRevision}`} scope={scope} payload={payload} />}{query.data?.createdBy === 'DEVELOPMENT_SEED' && <div className="space-y-2 rounded-lg bg-muted/40 p-3"><Badge variant="secondary">{t('moduleReview.seedLabel')}</Badge><Text variant="caption">{t('moduleReview.seedHelp')}</Text></div>}{query.isPending && <LoadingCard label={t('initialPathway.loading')} />}{query.error && <InitialPathwayFeedback error={query.error} onRetry={() => void query.refetch()} />}{!query.isPending && !query.error && !payload && <Text>{t('initialPathway.state.UNAVAILABLE')}</Text>}{payload && <><div className="flex flex-wrap gap-2"><Badge variant="secondary">{t('knowledgeLevel.' + payload.knowledgeLevel)}</Badge><Badge variant="outline">{payload.duration} {t('moduleReview.minutes')}</Badge></div><div className="module-review-content"><ModuleMarkdown markdown={payload.content.markdown} /></div></>}</DialogBody>
-    <DialogFooter><div className="mr-auto max-w-sm self-center">{outsideScope && <Text variant="body-sm" tone="foreground">{exclusion ?? t('moduleReview.notEligible')}</Text>}</div><Button size="sm" variant="outline" className="border-border font-semibold" onClick={onClose}>{t('common.close')}</Button><Button size="sm" variant={included ? 'destructive' : 'primary'} disabled={disabled} onClick={() => onChange(!included)}>{t('moduleReview.' + (included ? 'exclude' : 'include'))}</Button></DialogFooter>
+  const lessons = payload?.content.lessons?.length ? payload.content.lessons : payload?.content.markdown?.trim() ? [{
+    id: payload.content.id, title: payload.title, type: 'TEXT' as const,
+    body: payload.content.markdown, bodyFormat: 'MARKDOWN' as const,
+    durationSeconds: payload.duration * 60, durationSource: 'MANUAL' as const,
+    videoSource: null, assetId: null, videoUrl: null,
+  }] : []
+  return <Dialog open size="wide" className="max-w-6xl h-[85dvh]" onOpenChange={open => { if (!open) onClose() }} ariaLabel={module.title}>
+    <DialogHeader className="border-b border-border pb-4">
+      <DialogTitle className="min-w-0"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><BookOpen className="size-5" /></span><span className="break-words [overflow-wrap:anywhere]">{module.title}</span></DialogTitle>
+      <DialogDescription>{vi ? 'Xem nội dung module của phiên bản trong lộ trình đang duyệt.' : 'Preview the module revision used in this pathway.'}</DialogDescription>
+    </DialogHeader>
+    <DialogBody className="space-y-5 py-2">
+      {query.data?.createdBy === 'DEVELOPMENT_SEED' && <div className="space-y-2 rounded-lg bg-muted/40 p-3"><Badge variant="secondary">{t('moduleReview.seedLabel')}</Badge><Text variant="caption">{t('moduleReview.seedHelp')}</Text></div>}
+      {query.isPending && <LoadingCard label={t('initialPathway.loading')} />}
+      {query.error && <InitialPathwayFeedback error={query.error} onRetry={() => void query.refetch()} />}
+      {!query.isPending && !query.error && !payload && <Text role="status">{t('initialPathway.state.UNAVAILABLE')}</Text>}
+      {payload && <>
+        <section className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-background p-4" aria-label={vi ? 'Thông tin module' : 'Module information'}>
+          <Badge variant="secondary">{t('knowledgeLevel.' + payload.knowledgeLevel)}</Badge><Badge variant="outline">{payload.duration} {t('moduleReview.minutes')}</Badge>
+          <Badge variant="outline">{vi ? 'Phiên bản nội dung' : 'Content version'} {module.contentVersion}</Badge>
+          <Badge variant="outline">{lessons.length} {vi ? 'bài học' : 'lessons'}</Badge>
+        </section>
+        <section className="min-w-0 space-y-3"><Heading level={3} size="subsection">{vi ? 'Nội dung học' : 'Learning content'}</Heading>
+          {lessons.length ? <LearningContentPreview key={`${module.moduleId}:${module.moduleRevision}`} lessons={lessons} label={`${vi ? 'Phiên bản nội dung' : 'Content version'} ${module.contentVersion}`} /> : <Text role="status" className="rounded-lg border border-border bg-muted/20 p-4">{vi ? 'Phiên bản module này chưa có nội dung bài học để xem.' : 'No lesson content is available for this module revision.'}</Text>}
+        </section>
+      </>}
+    </DialogBody>
+    <DialogFooter className="flex-wrap"><div className="mr-auto max-w-sm self-center">{outsideScope && <Text variant="body-sm" tone="foreground">{exclusion ?? t('moduleReview.notEligible')}</Text>}</div><Button size="sm" variant="outline" onClick={onClose}>{t('common.close')}</Button><Button size="sm" variant={included ? 'destructive' : 'primary'} disabled={disabled} onClick={() => onChange(!included)}>{t('moduleReview.' + (included ? 'exclude' : 'include'))}</Button></DialogFooter>
   </Dialog>
 }

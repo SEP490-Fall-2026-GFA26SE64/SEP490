@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Award } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import { PageHeader } from '../../../shared/components/ui/PageHeader'
@@ -10,8 +11,7 @@ import { CertificateManagementWorkspace } from './CertificateManagementWorkspace
 export function CertificatesPage({ manager = false }: { manager?: boolean }) {
   const { language } = useTranslation(), vi = language === 'vi'
   const [params, setParams] = useSearchParams(), tab = params.get('tab') === 'review' ? 'review' : 'manage'
-  return <WorkspaceLayout><div className="space-y-6 pb-12">
-    <PageHeader
+  const pageHeader = (actions?: ReactNode) => <PageHeader
       title={
         manager
           ? (vi ? 'Phê duyệt chứng chỉ' : 'Certificate Approvals')
@@ -27,9 +27,12 @@ export function CertificatesPage({ manager = false }: { manager?: boolean }) {
               : 'Manage recognized certificates and review submitted learner competency evidence.')
       }
       icon={<Award size={20} aria-hidden="true" />}
+      actions={actions}
     />
+  return <WorkspaceLayout><div className="space-y-6 pb-12">
+    {manager && pageHeader()}
     {manager ? <CertificateManagementWorkspace manager /> : <Tabs value={tab} onValueChange={value => setParams({ tab: value })} className="space-y-5">
-      <CertificateManagementWorkspace navigation={<TabsList className="h-auto flex-wrap gap-1 border border-border p-1"><TabsTrigger value="manage">{vi ? 'Danh mục chứng chỉ' : 'Certificate catalog'}</TabsTrigger><TabsTrigger value="review">{vi ? 'Duyệt minh chứng' : 'Evidence review'}</TabsTrigger></TabsList>} evidenceReview={tab === 'review' ? <TabsContent value="review"><CertificatesTab mode="review" /></TabsContent> : undefined} />
+      <CertificateManagementWorkspace renderHeader={pageHeader} navigation={<TabsList className="h-auto flex-wrap gap-1 border border-border p-1"><TabsTrigger value="manage">{vi ? 'Danh mục chứng chỉ' : 'Certificate catalog'}</TabsTrigger><TabsTrigger value="review">{vi ? 'Duyệt minh chứng' : 'Evidence review'}</TabsTrigger></TabsList>} evidenceReview={tab === 'review' ? <TabsContent value="review"><CertificatesTab mode="review" /></TabsContent> : undefined} />
     </Tabs>}
   </div></WorkspaceLayout>
 }
