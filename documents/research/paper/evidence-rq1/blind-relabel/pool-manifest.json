@@ -1,0 +1,70 @@
+{
+  "protocolVersion": "0.3-blind-pooled",
+  "createdOn": "2026-12-13",
+  "seed": 20261213,
+  "poolDepth": 5,
+  "prereqCap": 5,
+  "randomControlsPerProfile": 2,
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75,
+    "documentText": "title + description + learningOutcomes + includedScope",
+    "queryText": "skill name + definition + knowledge-level words for each learning need"
+  },
+  "gold": {
+    "profiles": 50,
+    "totalJudgementsPerReviewer": 676,
+    "poolSize": {
+      "min": 9,
+      "max": 17,
+      "mean": 13.52
+    },
+    "modulesProposedBySource": {
+      "G0": 250,
+      "C0": 250,
+      "OLD_SHORTLIST": 139,
+      "BM25": 250,
+      "RANDOM": 100,
+      "PREREQ": 100
+    },
+    "modulesProposedOnlyBySource": {
+      "G0": 85,
+      "C0": 75,
+      "BM25": 76,
+      "RANDOM": 100,
+      "PREREQ": 69,
+      "OLD_SHORTLIST": 13
+    }
+  },
+  "pilot": {
+    "profiles": [
+      "SYN-10D118BBB45B",
+      "SYN-058E8795A2DA",
+      "SYN-0145A91B8BF1",
+      "SYN-0321D6F013A5",
+      "SYN-0250545F7EBB"
+    ],
+    "totalJudgements": 56,
+    "note": "Pilot uses EXACT graph matches (hash order) as a stand-in for G0; calibration only, never scored."
+  },
+  "inputs": {
+    "data/rq1/profiles-v0.1/gold50-profiles.jsonl": "8734a1f181d68e72351344d52465798f0012d5dd730637ff8d3c23248bb2efd2",
+    "data/rq1/profiles-v0.1/profiles.jsonl": "4235e9467cc475c8bd9e40d2bb0333e34aa30cfd9e75dc907a40d872b5e2a510",
+    "data/rq1/profiles-v0.1/splits.json": "3c4e89c1cbb6bf5fa286c46695e03e8b357dcd7ce96a2030606a077007c62023",
+    "data/rq1/profiles-v0.1/catalog-snapshot/modules.json": "d0dcaf5cbad77f70ea1aba899d24bdb38e2fbe527bbad8ca2be62a3bbc238af3",
+    "data/rq1/profiles-v0.1/catalog-snapshot/skills.json": "ebe552b512607a26474dc60c9cfdc72dd5eae2ddef753cdf1f10041ecbcdb94f",
+    "data/rq1/profiles-v0.1/catalog-snapshot/role.json": "45a7ff835b5182e0129a32874c5ff4ecfb6b733a0def46e5e60f0f72a881afae",
+    "data/rq1/profiles-v0.1/catalog-snapshot/teaching-bindings.json": "f98767d61c8c09b7156d7f95a613e72a9c7007a9d0a484a4038d7d1bd4392cce",
+    "data/rq1/profiles-v0.1/catalog-snapshot/prerequisites.json": "4a06e1ab2d07fc64b4f4484877e079948baff1988569673908c99aafa10df4fc",
+    "paper/evidence-rq1/results/20261126-rerun/report.json": "05f58ee86b849a63d9a9d1a28d09753505fbbcbeaa3ae882ae11f433908edbff"
+  },
+  "outputs": {
+    "RQ1_Blind_Pool_Reviewer_A.xlsx": "c6d39b480943647f91e081c32c4818dbb7f85a70d1f43ae4c52a2ca2f03301bd",
+    "RQ1_Blind_Pool_Reviewer_B.xlsx": "09290e0411695a1788bb6d041c38e1cf6272e35d7c58d3b0ff81a7f8498493c8",
+    "RQ1_Blind_Pool_Pilot_Calibration.xlsx": "9d38d0bed319bd2eb01b880030c8f88860a78b63dc114797d8849dac0bd87887"
+  },
+  "keyFiles": {
+    "KEY_DO_NOT_SEND/pool-key.csv": "5a0ad77093dd4220a6c80520c16f748fb36066e15c4a8697a8e7eb9d5d877dde",
+    "KEY_DO_NOT_SEND/pilot-key.csv": "b7e47693843f1abedf85e48cafae36df723473c0ea62d6fd89ad5192d9b27171"
+  }
+}

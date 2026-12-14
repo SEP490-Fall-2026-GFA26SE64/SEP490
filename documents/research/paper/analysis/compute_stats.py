@@ -5,6 +5,7 @@ analysis/stats.json. Run from documents/research/paper/:
 
     python3 analysis/compute_stats.py
 """
+import csv
 import json
 from pathlib import Path
 
@@ -15,6 +16,8 @@ HERE = Path(__file__).resolve().parent
 PAPER = HERE.parent
 RQ1 = PAPER / "evidence-rq1/results/20261125-rerun/report.json"
 RQ3 = PAPER / "evidence-rq3/results/20261125-r2-runtime-parity/report.json"
+# Completion view (added after the pilot, 13 Dec 2026): same learners, budget raised to 400 so every run finishes.
+RQ3_COMPLETION = PAPER / "evidence-rq3/results/20261213-completion-cost/per-profile.csv"
 SEED = 20261212
 RESAMPLES = 10_000
 
@@ -87,12 +90,21 @@ def main():
     s1 = np.array([p["s1FinalTargetDistance"] for p in rq3])
     exposed = np.array([p["unachievedPrerequisiteCount"] > 0 for p in rq3])
 
+    with RQ3_COMPLETION.open(encoding="utf-8") as fh:
+        completion = {row["profileId"]: row for row in csv.DictReader(fh)}
+    order = [p["profileId"] for p in rq3]
+    c_s0 = np.array([float(completion[i]["s0Cost"]) for i in order])
+    c_a0 = np.array([float(completion[i]["a0Cost"]) for i in order])
+    c_s1 = np.array([float(completion[i]["s1Cost"]) for i in order])
+
     primary = [
         mcnemar_exact(int(((g0_hit == 1) & (c0_hit == 0)).sum()), int(((g0_hit == 0) & (c0_hit == 1)).sum()),
                       "RQ1 Hit@5: G0 vs C0"),
         wilcoxon(matches, "RQ1 exact matches: G0 - C0"),
         wilcoxon(s0 - a0, "RQ3 D(40): S0 - A0"),
         wilcoxon(a0 - s1, "RQ3 D(40): A0 - S1"),
+        wilcoxon(c_s0 - c_a0, "RQ3 cost to completion: S0 - A0"),
+        wilcoxon(c_a0 - c_s1, "RQ3 cost to completion: A0 - S1"),
     ]
     holm(primary)
     secondary = [
@@ -100,11 +112,12 @@ def main():
         wilcoxon((s0 - a0)[exposed], "RQ3 D(40): S0 - A0, profiles with unachieved prerequisites"),
     ]
     out = {
-        "generatedFrom": [str(RQ1.relative_to(PAPER)), str(RQ3.relative_to(PAPER))],
+        "generatedFrom": [str(RQ1.relative_to(PAPER)), str(RQ3.relative_to(PAPER)), str(RQ3_COMPLETION.relative_to(PAPER))],
         "bootstrapSeed": SEED,
         "bootstrapResamples": RESAMPLES,
         "note": "Units are profiles (50 for RQ1, 100 for RQ3). RQ3 values are per-profile means over 30 replicates. "
-                "Holm adjustment covers the four primary tests.",
+                "Holm adjustment covers six tests: the four pre-specified primary tests and the two RQ3 cost-to-completion tests "
+                "added after the pilot (13 Dec 2026).",
         "primary": primary,
         "secondary": secondary,
     }

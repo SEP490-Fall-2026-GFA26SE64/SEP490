@@ -1,11 +1,12 @@
 {
   "generatedFrom": [
     "evidence-rq1/results/20261125-rerun/report.json",
-    "evidence-rq3/results/20261125-r2-runtime-parity/report.json"
+    "evidence-rq3/results/20261125-r2-runtime-parity/report.json",
+    "evidence-rq3/results/20261213-completion-cost/per-profile.csv"
   ],
   "bootstrapSeed": 20261212,
   "bootstrapResamples": 10000,
-  "note": "Units are profiles (50 for RQ1, 100 for RQ3). RQ3 values are per-profile means over 30 replicates. Holm adjustment covers the four primary tests.",
+  "note": "Units are profiles (50 for RQ1, 100 for RQ3). RQ3 values are per-profile means over 30 replicates. Holm adjustment covers six tests: the four pre-specified primary tests and the two RQ3 cost-to-completion tests added after the pilot (13 Dec 2026).",
   "primary": [
     {
       "comparison": "RQ1 Hit@5: G0 vs C0",
@@ -71,6 +72,44 @@
       "pValue": 5.208744524307926e-13,
       "rankBiserial": 1.0,
       "pHolm": 1.5626233572923778e-12
+    },
+    {
+      "comparison": "RQ3 cost to completion: S0 - A0",
+      "n": 100,
+      "positive": 74,
+      "zero": 26,
+      "negative": 0,
+      "meanDifference": 14.6793,
+      "medianDifference": 9.4,
+      "bootstrapCi95": [
+        11.5833,
+        18.0041
+      ],
+      "test": "Wilcoxon signed-rank (two-sided, zero differences dropped)",
+      "nNonZero": 74,
+      "statistic": 0.0,
+      "pValue": 7.731935839492252e-14,
+      "rankBiserial": 1.0,
+      "pHolm": 4.639161503695352e-13
+    },
+    {
+      "comparison": "RQ3 cost to completion: A0 - S1",
+      "n": 100,
+      "positive": 73,
+      "zero": 26,
+      "negative": 1,
+      "meanDifference": 1.798,
+      "medianDifference": 1.3,
+      "bootstrapCi95": [
+        1.4513,
+        2.1613
+      ],
+      "test": "Wilcoxon signed-rank (two-sided, zero differences dropped)",
+      "nNonZero": 74,
+      "statistic": 4.0,
+      "pValue": 9.095346170118415e-14,
+      "rankBiserial": 0.997,
+      "pHolm": 4.639161503695352e-13
     }
   ],
   "secondary": [
