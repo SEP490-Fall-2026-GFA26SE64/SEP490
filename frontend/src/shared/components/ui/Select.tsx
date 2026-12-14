@@ -19,6 +19,7 @@ export interface SelectProps {
   className?: string
   triggerClassName?: string
   size?: 'default' | 'md' | 'sm'
+  placement?: 'auto' | 'bottom' | 'top'
   wrapOptions?: boolean
   'aria-label'?: string
   'aria-invalid'?: boolean
@@ -37,6 +38,7 @@ export function Select({
   triggerClassName,
   size = 'default',
   wrapOptions = false,
+  placement = 'auto',
   'aria-label': ariaLabel,
   'aria-invalid': ariaInvalid,
   'aria-required': ariaRequired,
@@ -49,13 +51,14 @@ export function Select({
   const listId = React.useId()
 
   const checkPlacement = React.useCallback(() => {
+    if (placement !== 'auto') { setOpenUpward(placement === 'top'); return }
     if (triggerRef.current) {
       const rect = triggerRef.current.getBoundingClientRect()
       const spaceBelow = window.innerHeight - rect.bottom
       const spaceAbove = rect.top
       setOpenUpward(spaceBelow < 240 && spaceAbove > spaceBelow)
     }
-  }, [])
+  }, [placement])
 
   const toggleOpen = () => {
     setIsOpen(prev => {

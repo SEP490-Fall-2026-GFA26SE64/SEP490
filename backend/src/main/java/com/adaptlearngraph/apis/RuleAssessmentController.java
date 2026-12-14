@@ -109,8 +109,9 @@ public final class RuleAssessmentController {
     }
 
     @GetMapping("/auto-fill-access")
-    public ResponseEntity<Boolean> autoFillAccess(@RequestParam(required = false) UUID attemptId) {
-        return ok(demo.autoFillAccess(attemptId));
+    public ResponseEntity<Boolean> autoFillAccess(@RequestParam(required = false) UUID attemptId,
+        @RequestParam(defaultValue = "ASSESSMENT") String purpose) {
+        return ok("RIASEC".equals(purpose) ? demo.riasecAutoFillAccess() : demo.autoFillAccess(attemptId));
     }
 
     @PostMapping(value = "/{id}/auto-fill", consumes = "application/json")

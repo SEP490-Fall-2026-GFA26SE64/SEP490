@@ -53,8 +53,8 @@ export function CertificateImportDialog({ onClose, onSubmitted }: { onClose: () 
   finally { mutation.current = false; setBusy(false) }
  }
 
- return <Dialog open onOpenChange={open => { if (!open && !busy && !uncertain) onClose() }} className="module-management-dialog w-[96vw] max-w-6xl max-h-[90dvh] p-5 sm:p-6" ariaLabel={copy('Import certificates', 'Nhập chứng chỉ')}>
-  <DialogHeader className="mb-3"><DialogTitle><Award size={18} className="text-primary" />{copy('Import certificates', 'Nhập chứng chỉ')}</DialogTitle></DialogHeader>
+ return <Dialog open onOpenChange={open => { if (!open && !busy && !uncertain) onClose() }} size="wide" className="module-management-dialog max-w-6xl" ariaLabel={copy('Import certificates', 'Nhập chứng chỉ')}>
+  <DialogHeader className="border-b border-border pb-4 mb-3"><DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><Award className="size-5" /></span>{copy('Import certificates', 'Nhập chứng chỉ')}</DialogTitle></DialogHeader>
   <div className="mb-3 shrink-0">
    <LinearStepper ariaLabel={copy('Import progress', 'Tiến trình nhập')} currentStep={step} steps={[copy('Upload', 'Tải tệp'), copy('Review', 'Kiểm tra'), copy('Confirm', 'Xác nhận')]} />
   </div>

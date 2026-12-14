@@ -12,6 +12,7 @@ import { StatCard } from '../../../shared/components/ui/StatCard'
 import { Input } from '../../../shared/components/ui/Input'
 import { Combobox } from '../../../shared/components/ui/Combobox'
 import { Pagination } from '../../../shared/components/ui/Pagination'
+import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { Tabs, TabsList, TabsTrigger } from '../../../shared/components/ui/Tabs'
 import { DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogBody } from '../../../shared/components/ui/Dialog'
 import { ManagementDialog as Dialog } from '../../../shared/components/ui/ManagementUi'
@@ -32,9 +33,12 @@ export function SkillAssessmentConfigurationPage() {
   return <SharedSkillAssessmentPage />
 }
 export function AssessmentConfigurationWorkspace({ purpose }: { purpose: AssessmentPurpose }) {
-  const session = useContext(WorkspaceSessionContext), { t } = useTranslation()
+  const session = useContext(WorkspaceSessionContext), { t, language } = useTranslation()
   const key = `${session?.identity.organizationId}:${session?.identity.accountId}:${session?.identity.roles?.join(',')}:${purpose}`
-  return <div className="min-w-0 space-y-5 pb-8"><Heading level={1} className="sr-only">{t(purpose === 'BASELINE' ? 'scopedPolicy.baselineTitle' : 'scopedPolicy.skillTitle')}</Heading>
+  return <div className="min-w-0 space-y-5 pb-8">
+    {purpose === 'BASELINE' ? <PageHeader icon={<SlidersHorizontal size={26} aria-hidden="true" />} title={t('scopedPolicy.baselineTitle')}
+      description={language === 'vi' ? 'Quản lý cấu hình Baseline cho các vị trí và xem lịch sử phiên bản.' : 'Manage Baseline settings for Roles and review configuration history.'} />
+      : <Heading level={1} className="sr-only">{t('scopedPolicy.skillTitle')}</Heading>}
     <ScopeDirectory key={key} purpose={purpose} />
   </div>
 }

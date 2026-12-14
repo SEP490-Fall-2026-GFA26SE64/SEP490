@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Compass } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import type { RulePathway } from '../../../shared/api/requirementPathway'
 import { Heading } from '../../../shared/components/typography/Heading'
@@ -49,7 +49,17 @@ export function OverviewNextAction({ pathway: latestPathway }: { pathway: RulePa
   }, [pathway, step, option, setHeld])
   return <section className="overview-v4-next" aria-labelledby="overview-next-title">
     <Text variant="eyebrow">{copy('Your next step', 'Việc nên làm tiếp')}</Text>
-    {!active || !step ? <>
+    {pathway.timing?.state === 'COMPLETED' ? <>
+      <div className="flex size-12 items-center justify-center rounded-2xl border border-success/20 bg-success/10 text-success"><CheckCircle2 size={26} aria-hidden="true" /></div>
+      <Heading level={2} size="section" id="overview-next-title">{copy('Pathway completed', 'Đã hoàn thành lộ trình')}</Heading>
+      <Text variant="body-sm">{copy('You have completed this learning journey. Keep growing with a new role or discover a skill beyond your current plan.', 'Bạn đã hoàn thành hành trình này. Tiếp tục phát triển với vị trí mục tiêu mới hoặc khám phá kỹ năng ngoài kế hoạch hiện tại.')}</Text>
+      <div className="w-full space-y-2 rounded-xl border border-primary/20 bg-secondary/40 p-4">
+        <Heading level={3} size="card" className="flex items-center gap-2"><Compass size={18} className="text-primary" aria-hidden="true" />{copy('Find your next step', 'Khám phá bước tiếp theo')}</Heading>
+        <Text variant="body-sm">{copy('Explore Roles to choose your next goal, or browse Skills to focus on something new.', 'Khám phá Vị trí để chọn mục tiêu tiếp theo, hoặc tìm Kỹ năng mới mà bạn muốn phát triển.')}</Text>
+        <div className="flex flex-wrap gap-2 pt-1"><Link className={buttonVariants({ variant: 'primary', size: 'sm' })} to="/employee/upskilling?tab=roles">{copy('Explore roles', 'Khám phá vị trí')}</Link><Link className={buttonVariants({ variant: 'outline', size: 'sm' })} to="/employee/upskilling?tab=skills">{copy('Explore skills', 'Khám phá kỹ năng')}</Link></div>
+      </div>
+      <Link className={buttonVariants({ variant: 'link', size: 'sm' })} to={employeePathwayPath}>{copy('Review completed pathway', 'Xem lại lộ trình đã hoàn thành')}</Link>
+    </> : !active || !step ? <>
       <Heading level={2} size="section" id="overview-next-title">{pathway.timing?.state === 'COMPLETED' ? copy('Pathway completed', 'Đã hoàn thành lộ trình') : !active ? t('initialPathway.state.' + status, copy('Review your pathway status', 'Xem trạng thái lộ trình')) : copy('Review your pathway progress', 'Xem tiến độ lộ trình')}</Heading>
       <Text variant="body-sm">{active ? copy('Review the recorded outcomes and any remaining pathway updates.', 'Xem kết quả đã ghi nhận và các cập nhật còn lại của lộ trình.') : copy('Open your pathway to see its current status and available actions.', 'Mở lộ trình để xem trạng thái và hành động hiện có.')}</Text>
       <Link className={buttonVariants({ variant: 'primary' })} to={employeePathwayPath}>{copy('View pathway', 'Xem lộ trình')}<ArrowRight size={16} aria-hidden="true" /></Link>

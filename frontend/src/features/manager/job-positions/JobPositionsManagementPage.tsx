@@ -959,6 +959,7 @@ export function JobPositionsManagementPage() {
       <div className="space-y-6 pb-16">
         {/* Actions Bar (Styled identical to Target Roles / Discipline page) */}
         <PageHeader
+          icon={<FolderTree size={26} aria-hidden="true" />}
           title="Job Positions"
           description={
             isLdManager && managerDepartment

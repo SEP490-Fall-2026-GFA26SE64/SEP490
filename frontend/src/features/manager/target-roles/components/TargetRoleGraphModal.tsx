@@ -1,3 +1,4 @@
+import { Select } from '../../../../shared/components/ui/Select'
 import {
 AlertCircle,
 Eye,
@@ -1101,19 +1102,7 @@ export function TargetRoleGraphModal({
           {/* Level Filter Selector */}
           <div className="flex items-center gap-1.5 pl-1.5 border-l border-border">
             <Filter className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-            <select
-              value={selectedLevelFilter}
-              onChange={(e) => setSelectedLevelFilter(e.target.value)}
-              className="h-7 px-2 text-xs rounded-lg bg-muted/60 border border-border text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer transition-all"
-              aria-label="Filter by Level"
-            >
-              <option value="ALL">All Levels</option>
-              {(effectiveLevels as string[]).map((lvl) => (
-                <option key={lvl} value={lvl}>
-                  {lvl}
-                </option>
-              ))}
-            </select>
+            <Select size="sm" placement="bottom" className="min-w-36" value={selectedLevelFilter} onChange={setSelectedLevelFilter} aria-label="Filter by Level" options={[{ value: 'ALL', label: 'All Levels' }, ...(effectiveLevels as string[]).map(level => ({ value: level, label: level }))]} />
           </div>
         </div>
 

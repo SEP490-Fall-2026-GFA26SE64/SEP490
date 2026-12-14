@@ -57,6 +57,29 @@ jobs:
           java-version: '21'
           cache: maven
 
+      - name: Cache Maven Wrapper distribution
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/wrapper/dists
+          key: ${{ runner.os }}-${{ runner.arch }}-maven-wrapper-${{ hashFiles('backend/.mvn/wrapper/maven-wrapper.properties') }}
+
+      - name: Bootstrap Maven Wrapper
+        shell: bash
+        env:
+          MVNW_VERBOSE: 'true'
+        run: |
+          for attempt in 1 2 3; do
+            if bash ./mvnw -B -ntp --version; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Maven Wrapper bootstrap failed (attempt $attempt/3); retrying in 10 seconds."
+              sleep 10
+            fi
+          done
+          echo "Maven Wrapper could not start after 3 attempts."
+          exit 1
+
       - name: Run ${{ matrix.workflow }} tests
         if: matrix.workflow != 'WF-05'
         run: bash ./mvnw -B -ntp test "-Dtest=${{ matrix.tests }}"
