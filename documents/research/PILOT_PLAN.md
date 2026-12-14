@@ -45,10 +45,10 @@ Complete preparation means the English framework, literature map, protocols, gui
 Current measured evidence (25 November 2026):
 
 - **RQ1:** shortlist-agreement rerun, [evidence](evidence/rq1/20261125/README.md).
-- **RQ2:** standalone three-scale runs on 24 November and repeated rounds on 25 November, [evidence](evidence/rq2/20261125-rerun/README.md).
+- **RQ2:** 8-layer Neo4j `5.26.34` vs. PostgreSQL `17.6` (`WITH RECURSIVE`) 1k/10k benchmark (1,000 queries/scale/engine), [evidence](evidence/rq2/20261209-neo4j-vs-postgresql/README.md) and [results](results/rq2/20261209-neo4j-vs-postgresql/README.md).
 - **RQ3:** pilot with runtime parity, [evidence](evidence/rq3/20261125/README.md).
 
-All three are pilot-level. The [old-service RQ2 diagnostic audit](evidence/rq2/20261122-current-service-audit/RESULTS.md) is history only; do not copy it into result tables.
+All three are pilot-level.
 
 ## Catalog preparation completed
 

@@ -92,13 +92,9 @@ The proposed design uses three graph seeds and three measured blocks per seed, 5
 
 Persist every timing and outcome. Report median, mean, P95, failures and variability by graph and block, with the chosen quantile convention. Verify counts and graph identity before and after execution. No synthetic offset, latency floor or fixed comparison table may enter measured output.
 
-## Existing service diagnostic evidence
+## RQ2 Benchmark Execution
 
-The 22 November 2026 diagnostic execution used a real local graph containing 1,059 nodes and 4,795 relationships at every requested scale. The service reported 1,098, 5,000 and 10,000 nodes for the three settings and applied timing adjustments. Therefore its returned latency values cannot answer RQ2's scale question.
-
-Among 300 inspected fixture entries, 225 returned no path, 14 returned a path below three hops, and 61 returned a three-to-five-hop path under the old mixed, undirected predicate. This sample is diagnostic evidence, not validation of the full fixtures or the new directed workload. No result does not distinguish an absent endpoint from an unreachable pair.
-
-Since the audit, a standalone runner initially measured isolated 1,000-, 5,000-, and 10,000-node `MicroSkill`-only graphs (24–25 November 2026). Subsequently, `PlatformGraphBenchmarkService` and `Rq2BenchmarkSeedBootstrap` were upgraded to execute 1,000 balanced 3–5-hop multi-layer pathfinding queries (50 warm-ups, 334/333/333 hop allocation) across identical 8-layer, 9-relationship datasets at `1k` (1,000 nodes / 6,100 edges) and `10k` (10,000 nodes / 511,000 edges) side-by-side on Neo4j 5.26.34 (`4.74 ms` mean at 1k, `6.10 ms` at 10k) vs. indexed PostgreSQL 17.6 `WITH RECURSIVE` (`20.18 ms` mean at 1k, `42.13 ms` at 10k; `4.26x` and `6.91x` speedups). Protocol, results, and JSON artifacts are recorded in `RQ2_GRAPH_LATENCY_EXPERIMENT_2.md`, `data/rq2/`, `results/rq2/20261209-neo4j-vs-postgresql/`, and `evidence/rq2/20261122-current-service-audit/`.
+`PlatformGraphBenchmarkService` and `Rq2BenchmarkSeedBootstrap` execute 1,000 balanced 3–5-hop multi-layer pathfinding queries (50 warm-ups, 334/333/333 hop allocation) across identical 8-layer, 9-relationship datasets at `1k` (1,000 nodes / 6,100 edges) and `10k` (10,000 nodes / 511,000 edges) side-by-side on Neo4j 5.26.34 (`4.74 ms` mean at 1k, `6.10 ms` at 10k) vs. indexed PostgreSQL 17.6 `WITH RECURSIVE` (`20.18 ms` mean at 1k, `42.13 ms` at 10k; `4.26x` and `6.91x` speedups). Protocol, results, and JSON artifacts are recorded in `RQ2_GRAPH_LATENCY_EXPERIMENT_2.md`, `data/rq2/`, `results/rq2/20261209-neo4j-vs-postgresql/`, and `evidence/rq2/20261209-neo4j-vs-postgresql/`.
 
 <!-- pagebreak -->
 
