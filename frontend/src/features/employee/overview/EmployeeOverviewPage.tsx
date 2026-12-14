@@ -11,7 +11,7 @@ import { Card } from '../../../shared/components/ui/Card'
 import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { PageLoader } from '../../../shared/components/ui/PageLoader'
 import { Progress } from '../../../shared/components/ui/Progress'
-import { Tabs, TabsList, TabsTrigger } from '../../../shared/components/ui/Tabs'
+import { Tabs, SlidingTabsList, TabsTrigger } from '../../../shared/components/ui/Tabs'
 import { useTranslation } from '../../../shared/i18n/LanguageContext'
 import { WorkspaceLayout } from '../../../shared/layouts/WorkspaceLayout'
 import { attemptPath, employeeBaselineEnabled } from '../baseline-assessment/baselineApi'
@@ -75,9 +75,9 @@ function OwnedEmployeeOverview() {
   const dataReady = Boolean(real)
   const baselineResume = real?.flow.progress.state === 'RESUME' && real.flow.progress.attemptId
   return <div className="employee-overview-container overview-progress-page overview-v4">
-    <PageHeader title={copy('Learning overview', 'Tổng quan học tập')} description={copy('Your next step and your progress, in one place.', 'Việc nên làm tiếp và tiến độ học tập của bạn.')} icon={<LayoutDashboard size={20} aria-hidden="true" />} />
+    <PageHeader title={copy('Learning overview', 'Tổng quan học tập')} description={copy('Your next step and your progress, in one place.', 'Việc nên làm tiếp và tiến độ học tập của bạn.')} icon={<LayoutDashboard size={20} aria-hidden="true" />} actions={
     <Tabs value={tab} onValueChange={value => setTab(value as 'overview' | 'riasec')} className="flex justify-end">
-      <TabsList role="tablist" aria-label={copy('Profile sections', 'Các mục hồ sơ')} className="w-auto gap-1">
+      <SlidingTabsList role="tablist" aria-label={copy('Profile sections', 'Các mục hồ sơ')} className="w-auto">
         {(['overview', 'riasec'] as const).map(value => <TabsTrigger key={value} value={value} role="tab" aria-selected={tab === value} tabIndex={tab === value ? 0 : -1}
           className="gap-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           onKeyDown={event => {
@@ -90,8 +90,9 @@ function OwnedEmployeeOverview() {
           {value === 'overview' ? <LayoutDashboard size={15} aria-hidden="true" /> : <Sparkles size={15} aria-hidden="true" />}
           {value === 'overview' ? copy('Overview', 'Tổng quan') : 'RIASEC'}
         </TabsTrigger>)}
-      </TabsList>
+      </SlidingTabsList>
     </Tabs>
+    } />
     <div hidden={tab !== 'riasec'} role="tabpanel" id="overview-riasec-panel" aria-labelledby="overview-riasec-tab" className="min-w-0">
       {(riasecOpened || tab === 'riasec') && <RiasecExperience scope={identity?.organizationId + ':' + identity?.accountId} active={tab === 'riasec'} enabled={Boolean(identity?.organizationId && identity?.accountId && identity.roles?.includes('EMPLOYEE'))} />}
     </div>
@@ -108,7 +109,7 @@ function OwnedEmployeeOverview() {
             <Text variant="eyebrow">{copy('Your next step', 'Việc nên làm tiếp')}</Text>
             <Heading level={2} size="section" id="overview-next-title">{baselineResume ? t('roleFlow.resume') : selected ? copy('Prepare your learning pathway', 'Chuẩn bị lộ trình học tập') : copy('Choose your target role', 'Chọn vị trí mục tiêu')}</Heading>
             <Text variant="body-sm">{baselineResume ? t('roleFlow.states.RESUME') : selected ? t('roleFlow.states.' + real.flow.progress.state, copy('Continue in Upskilling to review your Baseline and pathway requirements.', 'Tiếp tục tại Upskilling để xem yêu cầu Baseline và lộ trình.')) : copy('Select a target in Upskilling to begin your learning plan.', 'Chọn mục tiêu tại Upskilling để bắt đầu kế hoạch học tập.')}</Text>
-            <Link className={buttonVariants({ variant: 'primary' })} to={baselineResume ? attemptPath(baselineResume) : '/employee/upskilling?tab=roles'}>{baselineResume ? t('roleFlow.resume') : copy('Open Upskilling', 'Mở Upskilling')}<ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link className={buttonVariants({ variant: 'primary' })} to={baselineResume ? attemptPath(baselineResume) : '/employee/upskilling?tab=roles'}>{baselineResume ? t('roleFlow.resume') : copy('Choose target role', 'Chọn vị trí mục tiêu')}</Link>
           </section>}
         </Card>
         <Card className="overview-v4-goal">
@@ -135,8 +136,8 @@ function OwnedEmployeeOverview() {
         })}</ul> : <Text role="status" variant="body-sm" className="p-5">{!selected ? copy('Select a target role to see its requirements.', 'Chọn vị trí mục tiêu để xem yêu cầu.') : !pathway ? copy('Your pathway has not been created yet.', 'Lộ trình chưa được tạo.') : copy('No remaining learning requirements. Review the current pathway for its completion status.', 'Không còn yêu cầu học tập cần hoàn thành. Xem trạng thái hoàn tất tại lộ trình hiện tại.')}</Text>}</Card>
       </section>}
       <div className="overview-v4-links">
-        <Card className="overview-v4-option"><div><Heading level={2} size="card">{t('nav.upskilling')}</Heading><Text variant="body-sm">{copy('Explore skills beyond your current plan.', 'Khám phá kỹ năng ngoài kế hoạch hiện tại.')}</Text></div><Link className={buttonVariants({ variant: 'outline' })} to="/employee/upskilling?tab=skills">{copy('Explore skills', 'Khám phá kỹ năng')}<ArrowRight size={16} aria-hidden="true" /></Link></Card>
-        <Card className="overview-v4-option"><div><Heading level={2} size="card" className="flex items-center gap-2"><Award size={18} aria-hidden="true" />{t('nav.mySkills')}</Heading><Text variant="body-sm">{copy('Review your achieved skills and assessment evidence.', 'Xem kỹ năng đã đạt và minh chứng đánh giá.')}</Text></div><Link className={buttonVariants({ variant: 'outline' })} to="/employee/my-skills">{copy('View achievements', 'Xem thành tựu')}<ArrowRight size={16} aria-hidden="true" /></Link></Card>
+        <Card className="overview-v4-option"><div><Heading level={2} size="subsection" className="flex items-center gap-2"><Target size={20} className="text-primary" aria-hidden="true" />{t('nav.upskilling')}</Heading><Text variant="body-sm">{copy('Explore skills beyond your current plan.', 'Khám phá kỹ năng ngoài kế hoạch hiện tại.')}</Text></div><Link className={buttonVariants({ variant: 'outline' })} to="/employee/upskilling?tab=skills">{copy('Explore skills', 'Khám phá kỹ năng')}</Link></Card>
+        <Card className="overview-v4-option"><div><Heading level={2} size="subsection" className="flex items-center gap-2"><Award className="text-primary" size={20} aria-hidden="true" />{t('nav.mySkills')}</Heading><Text variant="body-sm">{copy('Review your achieved skills and assessment evidence.', 'Xem kỹ năng đã đạt và minh chứng đánh giá.')}</Text></div><Link className={buttonVariants({ variant: 'outline' })} to="/employee/my-skills">{copy('View achievements', 'Xem thành tựu')}</Link></Card>
       </div>
     </div>}
   </div>

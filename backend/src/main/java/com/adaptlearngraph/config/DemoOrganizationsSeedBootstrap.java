@@ -92,6 +92,8 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner, BeanFa
     private ListableBeanFactory beans;
     @Value("${workspace.lotus-seed.replace-legacy:false}")
     private boolean replaceLegacyLotus;
+    @Value("${workspace.lotus-seed.expand-backend:false}")
+    private boolean expandLotusBackend;
     private final boolean enabled;
 
     public DemoOrganizationsSeedBootstrap(JdbcTemplate jdbc, ObjectMapper json, RegistrationSecrets secrets,
@@ -126,9 +128,12 @@ public class DemoOrganizationsSeedBootstrap implements ApplicationRunner, BeanFa
             try {
                 var people = people(org, now);
                 if (org.detailed()) {
-                    if (beans != null && beans.getBeanProvider(com.adaptlearngraph.services.RequirementPathwayGenerationService.class).getIfAvailable() != null
-                            && newLotusOrPending(org, people, passwordHash, now))
-                        new LotusLearningSeed(beans, jdbc, json, graphProvider.getObject()).apply(org, people);
+                    if (beans != null && beans.getBeanProvider(com.adaptlearngraph.services.RequirementPathwayGenerationService.class).getIfAvailable() != null) {
+                        var lotus = LotusLearningSeed.expanded(org);
+                        var seed = new LotusLearningSeed(beans, jdbc, json, graphProvider.getObject());
+                        if (newLotusOrPending(org, people, passwordHash, now)) seed.apply(lotus, people);
+                        else if (expandLotusBackend) seed.expandBackendDemo(lotus, people);
+                    }
                     seeded++;
                     continue;
                 }

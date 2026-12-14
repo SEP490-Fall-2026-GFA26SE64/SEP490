@@ -18,8 +18,6 @@ jobs:
       run:
         working-directory: frontend
     env:
-      WF05_UI_OUTPUT_ROOT: ${{ runner.temp }}/wf05-frontend
-      WF05_UI_CACHE_DIR: ${{ runner.temp }}/wf05-vite
       WF05_UI_RUN_ID: ci
     steps:
       - uses: actions/checkout@v4
@@ -28,6 +26,10 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+      - name: Set isolated verification paths
+        run: |
+          echo "WF05_UI_OUTPUT_ROOT=$RUNNER_TEMP/wf05-frontend" >> "$GITHUB_ENV"
+          echo "WF05_UI_CACHE_DIR=$RUNNER_TEMP/wf05-vite" >> "$GITHUB_ENV"
       - run: npm ci
       - name: Type-check WF05 tests
         run: npx tsc -p tsconfig.wf05-ui.json

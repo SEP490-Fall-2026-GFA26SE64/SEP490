@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { AlertTriangle, ArrowRight, Check, CheckCircle2, ChevronDown, CircleAlert, Gauge, Info, ShieldCheck } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Check, CheckCircle2, CircleAlert, Gauge, Info, ShieldCheck } from 'lucide-react'
 import { Text } from '../../../shared/components/typography/Text'
 import { Badge } from '../../../shared/components/ui/Badge'
 import { Progress } from '../../../shared/components/ui/Progress'
@@ -48,29 +48,15 @@ export function ConfigSteps({
   </ol>
 }
 
-export interface ReadinessCheck { ok: boolean; label: string }
+export interface ReadinessCheck { ok: boolean; label: string; id?: string }
 
-function CheckList({ checks }: { checks: ReadinessCheck[] }) {
-  const tr = useCopy()
-  return <ul className="space-y-1.5">{checks.map(check => <li key={check.label} className="flex items-start gap-2 text-body-sm">
-    {check.ok ? <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" /> : <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-destructive" />}
-    <span><span className="sr-only">{check.ok ? tr('passed') : tr('notMet')}</span>{check.label}</span>
-  </li>)}</ul>
-}
-
-/** One status line when every check passes (expandable); the full list as soon as something needs attention. */
+/** Compact error-only feedback; successful checks do not consume dialog space. */
 export function ChecksStatus({ title, checks }: { title: string; checks: ReadinessCheck[] }) {
-  const tr = useCopy(), failing = checks.filter(check => !check.ok).length
-  return <section aria-label={title} className="space-y-1.5 rounded-lg border border-border bg-card p-3">
-    <h3 className="text-[length:var(--text-eyebrow)] font-bold uppercase tracking-wide text-primary-hover">{title}</h3>
-    {failing ? <><Text as="span" variant="caption" tone="destructive" className="block font-semibold">{tr('checksOpen', { n: failing, total: checks.length })}</Text><CheckList checks={checks} /></>
-      : <details className="group">
-        <summary className="flex cursor-pointer list-none items-center gap-2 text-body-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden">
-          <CheckCircle2 aria-hidden="true" className="size-4 shrink-0 text-success" />{tr('checksPassed', { n: checks.length })}
-          <ChevronDown aria-hidden="true" className="ml-auto size-4 text-muted-foreground transition-transform group-open:rotate-180" />
-        </summary>
-        <div className="pt-2"><CheckList checks={checks} /></div>
-      </details>}
+  const errors = checks.filter(check => !check.ok)
+  if (!errors.length) return null
+  return <section aria-label={title} aria-live="polite" className="space-y-2 rounded-lg border border-destructive/25 bg-card p-3">
+    <h3 className="flex items-center gap-2 text-caption font-semibold text-destructive"><CircleAlert aria-hidden="true" className="size-4 shrink-0" />{title}</h3>
+    <ul className="max-h-40 space-y-1.5 overflow-y-auto overscroll-contain text-body-sm leading-snug text-destructive">{errors.map(error => <li id={error.id} key={error.id ?? error.label} className="break-words">{error.label}</li>)}</ul>
   </section>
 }
 
@@ -210,8 +196,6 @@ function InlineDiff({ before, after, changed }: { before: string | null; after: 
   </span>
 }
 
-const pct = (correct: number, count: number) => count > 0 ? Math.round((correct / count) * 100) : 0
-
 /**
  * Structured Review view: shows 100% of settings up front grouped into clear sections
  * (Name, Questions per knowledge level table, Time & retakes 3-card row) with cell-level inline diffs
@@ -254,6 +238,7 @@ export function ConfigReview({
   const [filter, setFilter] = useState<'all' | 'changed'>('all')
   const activeFilter = baseName && changedCount > 0 ? filter : 'all'
 
+  const showDiff = activeFilter === 'changed'
   const levelChanged = (row: ReviewLevelRow) => {
     if (!baseName || !row.before) return false
     return row.before.count !== row.after.count
@@ -266,7 +251,7 @@ export function ConfigReview({
   const showName = Boolean(nameItem) && (activeFilter === 'all' || Boolean(nameItem?.changed))
 
   const formatQuestions = (n: number) => tr('unitQuestions', { n })
-  const formatCorrect = (correct: number, count: number) => `${correct} (${pct(correct, count)}%)`
+  const formatCorrect = (correct: number) => String(correct)
 
   return <section aria-label={label} className="min-w-0 space-y-3">
     <div className="flex flex-wrap items-start justify-between gap-2">
@@ -294,13 +279,13 @@ export function ConfigReview({
       </div>
     </div>}
 
-    {showName && nameItem && <div data-changed={nameItem.changed ? 'true' : undefined} className={cn('flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-card px-4 py-2.5', nameItem.changed ? 'border-primary/30 border-l-2 border-l-primary bg-secondary/35' : 'border-border')}>
+    {showName && nameItem && <div data-changed={(showDiff && nameItem.changed) ? 'true' : undefined} className={cn('flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-card px-4 py-2.5', (showDiff && nameItem.changed) ? 'border-primary/30 border-l-2 border-l-primary bg-secondary/35' : 'border-border')}>
       <div className="flex items-center gap-2">
         <span className="text-[length:var(--text-eyebrow)] font-bold uppercase tracking-wide text-primary-hover">{nameItem.label}</span>
-        {nameItem.changed && <Badge variant="secondary" className="text-[11px]">{tr('changedBadge')}</Badge>}
+        {(showDiff && nameItem.changed) && <Badge variant="secondary" className="text-[11px]">{tr('changedBadge')}</Badge>}
       </div>
       <div className="text-body-sm font-semibold">
-        <InlineDiff before={nameItem.before} after={nameItem.after} changed={nameItem.changed} />
+        <InlineDiff before={nameItem.before} after={nameItem.after} changed={(showDiff && nameItem.changed)} />
       </div>
     </div>}
 
@@ -309,7 +294,7 @@ export function ConfigReview({
         <h4>{levelsTitle}</h4>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[28rem] text-left text-body-sm">
+        <table className="w-full min-w-[28rem] table-fixed text-center text-body-sm [&_td>span]:justify-center">
           <thead className="border-b border-border bg-muted/40 text-caption uppercase tracking-wide text-muted-foreground">
             <tr>
               <th scope="col" className="px-4 py-2 font-semibold">{levelColumns.level}</th>
@@ -320,13 +305,13 @@ export function ConfigReview({
           </thead>
           <tbody className="divide-y divide-border">
             {visibleLevels.map(row => {
-              const isChanged = levelChanged(row)
-              const countChanged = Boolean(baseName && row.before && row.before.count !== row.after.count)
-              const correctChanged = Boolean(baseName && row.before && (row.before.correct !== row.after.correct || row.before.count !== row.after.count))
-              const mandatoryChanged = Boolean(showMandatory && baseName && row.before && row.before.mandatory !== row.after.mandatory)
+              const isChanged = showDiff && levelChanged(row)
+              const countChanged = Boolean(showDiff && baseName && row.before && row.before.count !== row.after.count)
+              const correctChanged = Boolean(showDiff && baseName && row.before && (row.before.correct !== row.after.correct))
+              const mandatoryChanged = Boolean(showDiff && showMandatory && baseName && row.before && row.before.mandatory !== row.after.mandatory)
               return <tr key={row.key} data-changed={isChanged ? 'true' : undefined} className={cn(isChanged && 'bg-secondary/30')}>
                 <th scope="row" className={cn('px-4 py-2 align-middle font-normal', isChanged && 'border-l-2 border-l-primary')}>
-                  <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="flex flex-wrap items-center justify-center gap-1.5">
                     <span className="font-semibold text-foreground">{row.label}</span>
                     {isChanged && <Badge variant="secondary" className="text-[11px]">{tr('changedBadge')}</Badge>}
                   </div>
@@ -336,7 +321,7 @@ export function ConfigReview({
                   <InlineDiff before={row.before ? formatQuestions(row.before.count) : null} after={formatQuestions(row.after.count)} changed={countChanged} />
                 </td>
                 <td className="px-4 py-2 align-middle">
-                  <InlineDiff before={row.before ? formatCorrect(row.before.correct, row.before.count) : null} after={formatCorrect(row.after.correct, row.after.count)} changed={correctChanged} />
+                  <InlineDiff before={row.before ? formatCorrect(row.before.correct) : null} after={formatCorrect(row.after.correct)} changed={correctChanged} />
                 </td>
                 {showMandatory && <td className="px-4 py-2 align-middle">
                   <InlineDiff before={row.before?.mandatory !== undefined ? formatQuestions(row.before.mandatory) : null} after={formatQuestions(row.after.mandatory ?? 0)} changed={mandatoryChanged} />
@@ -353,14 +338,14 @@ export function ConfigReview({
         <h4>{timingTitle}</h4>
       </div>
       <div className={cn('grid gap-2.5 p-3', visibleTiming.length === 1 ? 'grid-cols-1' : visibleTiming.length === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-3')}>
-        {visibleTiming.map(item => <div key={item.key} data-changed={item.changed ? 'true' : undefined} data-testid={`review-timing-${item.key}`}
-          className={cn('space-y-1 rounded-lg border p-2.5', item.changed ? 'border-primary/40 bg-secondary/35' : 'border-border bg-background/60')}>
+        {visibleTiming.map(item => <div key={item.key} data-changed={(showDiff && item.changed) ? 'true' : undefined} data-testid={`review-timing-${item.key}`}
+          className={cn('space-y-1 rounded-lg border p-2.5', (showDiff && item.changed) ? 'border-primary/40 bg-secondary/35' : 'border-border bg-background/60')}>
           <div className="flex items-center justify-between gap-2">
             <span className="text-caption font-medium text-muted-foreground">{item.label}</span>
-            {item.changed && <Badge variant="secondary" className="text-[11px]">{tr('changedBadge')}</Badge>}
+            {(showDiff && item.changed) && <Badge variant="secondary" className="text-[11px]">{tr('changedBadge')}</Badge>}
           </div>
           <div className="text-body-sm font-semibold">
-            <InlineDiff before={item.before} after={item.after} changed={item.changed} />
+            <InlineDiff before={item.before} after={item.after} changed={(showDiff && item.changed)} />
           </div>
         </div>)}
       </div>

@@ -7,6 +7,7 @@ import {
   Building2,
   CalendarClock,
   CreditCard,
+  LayoutDashboard,
   MailWarning,
   Network,
   Target,
@@ -86,6 +87,7 @@ function Dashboard({ identity, organization, principal }: { identity: Identity; 
 
   return (
     <AdminPageLayout
+      icon={<LayoutDashboard size={26} aria-hidden="true" />}
       identity={identity}
       organizationName={summary.data?.organizationName}
       title={c('Dashboard', 'Bảng điều khiển')}

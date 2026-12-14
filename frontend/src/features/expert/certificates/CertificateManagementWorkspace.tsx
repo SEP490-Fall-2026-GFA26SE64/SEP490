@@ -20,7 +20,6 @@ import { statusTone } from '../../../shared/components/ui/StatusBadge.helpers'
 import { Pagination } from '../../../shared/components/ui/Pagination'
 import { CopyableId } from '../../../shared/components/ui/CopyableId'
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from '../../../shared/components/ui/Dialog'
-import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { FormField } from '../../../shared/components/ui/FormField'
 import { Combobox } from '../../../shared/components/ui/Combobox'
 import { BatchReviewDialog } from '../../../shared/components/review/BatchReviewDialog'
@@ -28,7 +27,7 @@ import { PageLoader } from '../../../shared/components/ui/PageLoader'
 import { CertificateImportDialog } from './CertificateImportDialog'
 import { CertificateEditor } from './CertificateEditor'
 type Row = { id: string; name: string; skillId: string; skillName: string; level: string; state: string; input: CertificateInput; author: string; version: string; draft?: CertificateDraft; published?: CertificateDefinition }
-export function CertificateManagementWorkspace({ manager = false, navigation, evidenceReview }: { manager?: boolean; navigation?: ReactNode; evidenceReview?: ReactNode }) {
+export function CertificateManagementWorkspace({ manager = false, navigation, evidenceReview, renderHeader }: { manager?: boolean; navigation?: ReactNode; evidenceReview?: ReactNode; renderHeader?: (actions?: ReactNode) => ReactNode }) {
  const identity = useContext(WorkspaceSessionContext)?.identity, { language, t } = useTranslation(), vi = language === 'vi', copy = (en: string, vn: string) => vi ? vn : en
  const { toast } = useToast(), client = useQueryClient(), [params] = useSearchParams()
  const queryKey = ['certificate-authoring', identity?.organizationId, identity?.accountId, manager]
@@ -84,13 +83,15 @@ export function CertificateManagementWorkspace({ manager = false, navigation, ev
  const statusBadge = (state: string) => <StatusBadge tone={statusTone(state)}>{states[state] ?? state}</StatusBadge>
  const versionLabel = (r: Row) => r.published || data?.published.some(p => p.id === r.draft?.definitionId) ? copy('Published version', 'Phiên bản đã phát hành') : copy('Content revision', 'Phiên bản nội dung')
  const person = (id: string) => data?.experts.find(e => e.id === id)?.name ?? id
- if (query.isPending) return <PageLoader />
- if (query.isError || !data || data.manager !== manager) return <Card><CardContent className="space-y-4 pt-6"><p role="alert">{query.error instanceof Error ? query.error.message : copy('Certificate access unavailable.', 'Không thể truy cập chứng chỉ.')}</p><Button onClick={() => void query.refetch()}>{copy('Retry', 'Thử lại')}</Button></CardContent></Card>
- return <div className="space-y-6">
-  <PageHeader title={copy('Certificates', 'Chứng chỉ')} description={manager ? copy('Review certificate requests and browse the published catalog.', 'Duyệt yêu cầu chứng chỉ và tra cứu danh mục đã phát hành.') : copy('Create certificates for skill levels and track their review status.', 'Tạo chứng chỉ cho từng mức kỹ năng và theo dõi trạng thái duyệt.')} actions={manager ? undefined : <div className="flex flex-wrap items-center gap-2">
+ if (query.isPending) return <>{renderHeader?.()}<PageLoader /></>
+ if (query.isError || !data || data.manager !== manager) return <>{renderHeader?.()}<Card><CardContent className="space-y-4 pt-6"><p role="alert">{query.error instanceof Error ? query.error.message : copy('Certificate access unavailable.', 'Không thể truy cập chứng chỉ.')}</p><Button onClick={() => void query.refetch()}>{copy('Retry', 'Thử lại')}</Button></CardContent></Card></>
+ const headerActions = !manager ? <div className="flex flex-wrap items-center gap-2">
    <Button variant="outline" size="sm" leftIcon={<Upload className="h-4 w-4" aria-hidden="true" />} onClick={() => setImportOpen(true)} className="border border-primary/20 bg-secondary font-semibold text-primary shadow-2xs hover:bg-secondary/80">{copy('Import certificates', 'Nhập chứng chỉ')}</Button>
    <Button variant="primary" size="sm" leftIcon={<Plus className="h-4 w-4" aria-hidden="true" />} onClick={() => setEditor({})} className="font-semibold shadow-2xs">{copy('Create certificate', 'Tạo chứng chỉ')}</Button>
-  </div>} />
+  </div> : undefined
+ return <div className="space-y-6">
+  {renderHeader ? renderHeader(headerActions) : headerActions}
+
   <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
    <StatCard title={copy('Total certificates', 'Tổng chứng chỉ')} value={rows.filter(r => r.state !== 'SUPERSEDED').length} variant="gradient" icon={<Award className="h-4 w-4 text-primary" aria-hidden="true" />} valueClassName="text-primary" description={copy('Across your workspace', 'Trong tổ chức')} />
    <StatCard title={copy('Published certificates', 'Chứng chỉ đã phát hành')} value={data.published.length} variant="gradient" icon={<CheckCircle2 className="h-4 w-4 text-success" aria-hidden="true" />} valueClassName="text-success" description={copy('Available for new pathways', 'Dùng cho pathway tạo mới')} />
@@ -119,8 +120,8 @@ export function CertificateManagementWorkspace({ manager = false, navigation, ev
   </CardContent></Card>}
   {importOpen && <CertificateImportDialog onClose={() => setImportOpen(false)} onSubmitted={refresh} />}
   {editor && <CertificateEditor directory={data} {...editor} onClose={() => setEditor(null)} onSubmitted={refresh} />}
-  {shownDetail && <Dialog open onOpenChange={v => { if (!v) setDetail(null) }} size="wide" className="module-management-dialog max-w-3xl max-h-[90dvh]" ariaLabel={copy('Certificate details', 'Chi tiết chứng chỉ')}>
-   <DialogHeader><DialogTitle><Award size={18} className="text-primary" />{copy('Certificate details', 'Chi tiết chứng chỉ')}</DialogTitle><p className="text-sm text-foreground">{copy('Certificate content and publication information', 'Nội dung chứng chỉ và thông tin phát hành')}</p></DialogHeader>
+  {shownDetail && <Dialog open onOpenChange={v => { if (!v) setDetail(null) }} size="wide" className="module-management-dialog max-w-3xl" ariaLabel={copy('Certificate details', 'Chi tiết chứng chỉ')}>
+   <DialogHeader className="border-b border-border pb-4"><DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><Award className="size-5" /></span>{copy('Certificate details', 'Chi tiết chứng chỉ')}</DialogTitle><p className="text-sm text-foreground">{copy('Certificate content and publication information', 'Nội dung chứng chỉ và thông tin phát hành')}</p></DialogHeader>
    <DialogBody className="space-y-4 px-1 py-1"><section className="rounded-xl border border-border bg-card p-4"><CertificateFacts input={shownDetail.input} skillName={shownDetail.skillName} version={shownDetail.version} versionLabel={versionLabel(shownDetail)} status={statusBadge(shownDetail.state)} /></section>
     {shownDetail.state === 'PUBLISHING' && <p className="rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm font-medium">{copy('L&D has approved this certificate. Publication is in progress; it becomes available when the status is Published.', 'L&D đã duyệt chứng chỉ. Hệ thống đang phát hành; chứng chỉ sẽ khả dụng khi trạng thái chuyển thành Đã phát hành.')}</p>}
     {shownDetail.input.replacesDefinitionId && <section className="space-y-2 rounded-xl border border-primary/40 bg-secondary/40 p-4"><h3 className="font-semibold text-primary">{copy('Replaces a certificate for new pathways', 'Thay thế chứng chỉ cho lộ trình mới')}</h3><p className="text-xs font-semibold text-foreground">{copy('Original certificate', 'Chứng chỉ gốc')}</p><p className="font-medium">{data.published.find(p => p.id === shownDetail.input.replacesDefinitionId)?.name ?? rows.find(r => r.draft?.definitionId === shownDetail.input.replacesDefinitionId)?.name ?? shownDetail.input.replacesDefinitionId}</p><p className="text-sm text-foreground">{copy('Existing pathways keep the original certificate. This replacement applies only to pathways created after publication.', 'Lộ trình đã tạo giữ nguyên chứng chỉ gốc. Bản thay thế chỉ áp dụng cho lộ trình tạo sau khi phát hành.')}</p></section>}
@@ -186,7 +187,7 @@ export function CertificateManagementWorkspace({ manager = false, navigation, ev
    }}
   />}
   {rejectTarget && <Dialog open onOpenChange={v => { if (!v && !busy) setRejectTarget(null) }} ariaLabel={copy('Reject certificate', 'Từ chối chứng chỉ')}>
-   <DialogHeader><DialogTitle>{copy('Reject certificate', 'Từ chối chứng chỉ')}</DialogTitle><p className="break-words text-[length:var(--text-body-sm)] text-muted-foreground">{rejectTarget.input.name}</p></DialogHeader>
+   <DialogHeader className="border-b border-border pb-4"><DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><Award className="size-5" /></span>{copy('Reject certificate', 'Từ chối chứng chỉ')}</DialogTitle><p className="break-words text-[length:var(--text-body-sm)] text-muted-foreground">{rejectTarget.input.name}</p></DialogHeader>
    <form className="space-y-3" onSubmit={e => { e.preventDefault(); if (!rejectReason.trim()) return; void decide([rejectTarget], 'REJECT', rejectReason.trim()).then(ok => { if (ok) { setRejectTarget(null); setDetail(null) } }) }}>
     <FormField label={copy('Reason sent to the Expert', 'Lý do gửi cho Expert')}><textarea required maxLength={2000} rows={4} disabled={busy} className="w-full rounded-lg border border-border bg-card px-3 py-2 text-[length:var(--text-body-sm)] focus:outline-none focus:ring-2 focus:ring-primary" value={rejectReason} onChange={e => setRejectReason(e.target.value)} /></FormField>
     {error && <p role="alert" className="text-[length:var(--text-body-sm)] text-destructive">{error}</p>}

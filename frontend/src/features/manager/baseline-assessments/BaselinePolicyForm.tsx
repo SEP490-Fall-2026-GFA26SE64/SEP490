@@ -6,8 +6,8 @@ import { Progress } from '../../../shared/components/ui/Progress'
 import { Text } from '../../../shared/components/typography/Text'
 import { useTranslation } from '../../../shared/i18n/LanguageContext'
 import { AssessmentTimingFields } from './AssessmentTimingFields'
-import { diffSnapshots, fill, levelIssues, memberPapers, minutesLabel, passRate, snapshotFromEditor, snapshotFromPolicy, type BaselineFormLevel } from './baselinePolicyPreview'
-import { BankUsageCell, ConfigReview, ReviewImpact, SectionInfoHint, type ReviewLevelRow, type ReviewPreviewRow, type ReviewTimingItem } from './ConfigReview'
+import { diffSnapshots, fill, levelIssues, memberPapers, minutesLabel, snapshotFromEditor, snapshotFromPolicy, type BaselineFormLevel } from './baselinePolicyPreview'
+import { ChecksStatus, ConfigReview, ReviewImpact, SectionInfoHint, type ReviewLevelRow, type ReviewPreviewRow, type ReviewTimingItem } from './ConfigReview'
 import type { BaselineEditorState, PolicyWorkspace } from './scopedAssessmentPolicyApi'
 
 export interface BaselineFormHandle { save: (dismiss?: boolean) => void; saveAndActivate: () => void }
@@ -119,13 +119,26 @@ export const BaselinePolicyForm = forwardRef<BaselineFormHandle, {
   function save(dismiss = false) { try { const state = (() => { try { return snapshot(3) } catch { return snapshot(1) } })(); setInvalid(false); onSave(state, dismiss) } catch { setInvalid(true) } }
   function saveAndActivate() { try { const state = snapshot(3); setInvalid(false); onSave(state, false, true) } catch { setInvalid(true) } }
   useImperativeHandle(ref, () => ({ save, saveAndActivate }))
+  const timingErrors = Object.fromEntries((['seconds', 'attempts', 'wait'] as const).filter(field => {
+    const raw = values[field], n = Number(raw), seconds = n * 60
+    return !raw.trim() || (field === 'wait' ? !Number.isFinite(seconds) || seconds < 0 || seconds > 2147483647 || Math.abs(seconds - Math.round(seconds)) > 0.000001 : !Number.isSafeInteger(n) || n < 1 || n > 2147483647)
+  }).map(field => [field, `baseline-${field}-issue`]))
+  const detailChecks = values.levels.flatMap((row, index) => (['count', 'correct'] as const).flatMap(field => {
+    const issue = issues[index][field]
+    return issue ? [{ id: `baseline-${row.knowledgeLevel}-${field}-issue`, ok: false, label: `${t('knowledgeLevel.' + row.knowledgeLevel)} · ${tr(field)}: ${tr(`issues.${issue}`, { max: field === 'correct' && issues[index].count === null ? row.count : workspace.capacities.find(item => item.knowledgeLevel === row.knowledgeLevel)?.maxQuestions ?? 0 })}` }] : []
+  }))
+  const timingMessages = {
+    seconds: copy('Seconds per question: enter a whole number from 1 to 2147483647.', 'Giây mỗi câu: nhập số nguyên từ 1 đến 2147483647.'),
+    attempts: copy('Maximum attempts: enter a whole number from 1 to 2147483647.', 'Số lượt tối đa: nhập số nguyên từ 1 đến 2147483647.'),
+    wait: copy('Retake wait: enter a nonnegative duration in whole seconds, at most 2147483647 seconds.', 'Chờ làm lại: nhập thời gian không âm theo giây nguyên, tối đa 2147483647 giây.'),
+  }
   const checks = [
     { ok: workspace.scope.ready, label: tr('checkCatalog') },
     { ok: fieldsOk, label: tr('checkFields') },
     { ok: papersOk, label: tr('checkPapers', { max: workspace.maxPaperItems }) },
     { ok: timingOk, label: tr('checkTiming') },
   ]
-  return <DialogBody className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:items-start">
+  return <DialogBody className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
     {reviewing ? <ConfigReview label={tr('review.title')} title={tr('review.title')} baseName={baseName}
       summary={baseName ? (reviewChanges ? tr('review.compare', { name: baseName, n: reviewChanges }) : tr('review.noChanges', { name: baseName })) : tr('review.first')}
       levelsTitle={tr('questionsTitle')}
@@ -136,33 +149,27 @@ export const BaselinePolicyForm = forwardRef<BaselineFormHandle, {
       changedCount={reviewChanges} />
     : <div className="min-w-0 space-y-2.5">
       {!progress && !policy && <Text variant="caption">{copy('Suggested values are filled in. Adjust them to match your assessment.', 'Các ô đã có giá trị gợi ý. Bạn có thể sửa để phù hợp bài đánh giá.')}</Text>}
-      {!workspace.scope.ready && <Text role="status" tone="destructive" variant="body-sm">{copy('The Role catalog is incomplete. Configure its required Skills and knowledge levels before activation.', 'Catalog vị trí chưa hoàn chỉnh. Cần cấu hình kỹ năng yêu cầu và mức kiến thức trước khi kích hoạt.')}</Text>}
-      {invalid && <Text role="alert" tone="destructive" variant="body-sm">{copy('Fix the highlighted fields and Role levels before saving.', 'Sửa các ô và Role Level được đánh dấu trước khi lưu.')}</Text>}
       <section className="overflow-hidden rounded-lg border border-border bg-card">
         <div className="flex items-center justify-between gap-2 border-b border-primary/15 bg-secondary/70 px-3.5 py-2">
           <h3 className="text-[length:var(--text-eyebrow)] font-bold uppercase tracking-wide text-primary-hover">{tr('questionsTitle')}</h3>
           {values.levels.length > 0 && <SectionInfoHint label={tr('questionsTitle')} text={tr('questionsHint')} />}
         </div>
         {!values.levels.length ? <Text role="status" variant="body-sm" className="p-3.5">{!workspace.scope.groups.length ? copy('No required Skills are configured for this Role. Configure its Role requirements first.', 'Vị trí chưa được cấu hình kỹ năng yêu cầu. Hãy hoàn tất yêu cầu của vị trí trước.') : copy('No eligible questions. Add and publish questions for this Role’s required Skills first.', 'Chưa có câu hỏi hợp lệ. Thêm và xuất bản câu hỏi cho Skill của vị trí trước.')}</Text> : <div className="overflow-x-auto"><table className="w-full min-w-[34rem] table-fixed text-left text-body-sm"><thead className="border-b border-border bg-muted/40 text-caption uppercase tracking-wide text-muted-foreground"><tr>
-          <th scope="col" className="w-[25%] px-3 py-1.5 font-semibold">{tr('level')}</th><th scope="col" className="w-[21%] px-3 py-1.5 font-semibold">{tr('count')}</th><th scope="col" className="w-[24%] px-3 py-1.5 font-semibold">{tr('correct')}</th><th scope="col" className="w-[30%] px-3 py-1.5 font-semibold">{tr('bank')}</th>
+          <th scope="col" className="w-[36%] px-3 py-1.5 font-semibold">{tr('level')}</th><th scope="col" className="w-[32%] px-3 py-1.5 font-semibold">{tr('count')}</th><th scope="col" className="w-[32%] px-3 py-1.5 font-semibold">{tr('correct')}</th>
         </tr></thead><tbody>{values.levels.map((row, index) => {
             const capacity = workspace.capacities.find(item => item.knowledgeLevel === row.knowledgeLevel), maximum = capacity?.maxQuestions ?? 0
-            const issue = issues[index], rate = passRate(row), used = Number(row.count)
+            const issue = issues[index], used = Number(row.count)
             const skills = new Set(workspace.scope.groups.filter(group => group.requirement.knowledgeLevel === row.knowledgeLevel).map(group => group.skillName))
-            const message = (field: 'count' | 'correct') => issue[field] && tr(`issues.${issue[field]}`, { max: field === 'correct' && issue.count === null ? row.count : maximum })
             const input = (field: 'count' | 'correct') => <div className="space-y-0.5"><div className="flex items-center gap-1.5">
-              <Input className="h-8 w-[4.25rem] text-body-sm" type="number" required min={1} max={Math.max(0, field === 'correct' && issue.count === null ? used : maximum)} step={1} aria-invalid={issue[field] !== null && issue[field] !== 'required'} aria-describedby={`baseline-${row.knowledgeLevel}-${field}-issue`}
+              <Input className={`h-8 w-[4.25rem] text-body-sm ${issue[field] ? 'border-destructive focus:border-destructive focus:ring-destructive' : ''}`} type="number" required min={1} max={Math.max(0, field === 'correct' && issue.count === null ? used : maximum)} step={1} aria-invalid={issue[field] !== null} aria-describedby={issue[field] ? `baseline-${row.knowledgeLevel}-${field}-issue` : undefined}
                 aria-label={`${t('knowledgeLevel.' + row.knowledgeLevel)} ${copy(field === 'count' ? 'questions' : 'correct', field === 'count' ? 'số câu' : 'số câu đúng')}`} value={row[field]} disabled={locked || maximum < 1}
-                onChange={event => setValues(previous => ({ ...previous, levels: previous.levels.map((item, position) => position === index ? { ...item, [field]: event.target.value } : item) }))} />
-              {field === 'correct' && rate !== null && <Text as="span" variant="caption" className="font-semibold tabular-nums" title={tr('passRate', { n: rate })}>{rate}%</Text>}</div>
-              <Text id={`baseline-${row.knowledgeLevel}-${field}-issue`} variant="caption" tone={issue[field] && issue[field] !== 'required' ? 'destructive' : undefined} className="empty:hidden">{message(field) || null}</Text>
+                onChange={event => setValues(previous => ({ ...previous, levels: previous.levels.map((item, position) => position === index ? { ...item, [field]: event.target.value } : item) }))} /></div>
             </div>
             return <tr key={row.knowledgeLevel} className="border-t border-border align-middle">
               <th scope="row" className="px-3 py-1.5 font-normal"><Text as="span" variant="body-sm" tone="foreground" className="block font-semibold leading-tight">{t('knowledgeLevel.' + row.knowledgeLevel)}</Text><Text as="span" variant="caption" className="block leading-tight">{tr('skills', { n: skills.size })}</Text></th>
               <td className="px-3 py-1.5">{input('count')}</td>
               <td className="px-3 py-1.5">{input('correct')}</td>
-              <td className="px-3 py-1.5 align-middle"><BankUsageCell used={Number.isFinite(used) ? used : 0} max={maximum} over={issue.count === 'aboveBank'} label={t('knowledgeLevel.' + row.knowledgeLevel)}
-                details={[capacity && maximum > 0 && capacity.limitingSkills.length > 0 && <>{tr('limitedBy')}: <span className="font-semibold text-foreground">{capacity.limitingSkills.join(', ')}</span></>]} /></td>
+
             </tr>
           })}</tbody></table></div>}
         </section>
@@ -172,7 +179,7 @@ export const BaselinePolicyForm = forwardRef<BaselineFormHandle, {
             <SectionInfoHint label={tr('timingTitle')} text={tr('timingNote')} />
           </div>
           <div className="p-3">
-            <AssessmentTimingFields compact values={values} disabled={locked} onChange={(field, value) => setValues(previous => ({ ...previous, [field]: value }))} />
+            <AssessmentTimingFields errors={timingErrors} compact values={values} disabled={locked} onChange={(field, value) => setValues(previous => ({ ...previous, [field]: value }))} />
           </div>
         </section>
       </div>}
@@ -183,8 +190,8 @@ export const BaselinePolicyForm = forwardRef<BaselineFormHandle, {
           <h3 className="flex items-center gap-1.5 text-[length:var(--text-eyebrow)] font-bold uppercase tracking-wide text-primary-hover"><Gauge aria-hidden="true" className="size-3.5 text-primary" />{tr('previewTitle')}</h3>
           <Text as="span" variant="caption" className="text-primary-hover/80">{tr('previewHint')}</Text>
         </div>
-        <div className="space-y-2.5 p-3.5">
-          {!papers.length ? <Text variant="body-sm">{tr('previewEmpty')}</Text> : <ul className="divide-y divide-border" aria-live="polite">{papers.map(paper => <li key={paper.id} className="space-y-1 py-2 first:pt-0 last:pb-0" data-testid={`baseline-paper-${paper.id}`}>
+        <div className="space-y-2 p-3">
+          {!papers.length ? <Text variant="body-sm">{tr('previewEmpty')}</Text> : <ul className="divide-y divide-border" aria-live="polite">{papers.map(paper => <li key={paper.id} className="space-y-1 py-1.5 first:pt-0 last:pb-0" data-testid={`baseline-paper-${paper.id}`}>
             <div className="flex items-baseline justify-between gap-2"><Text as="span" variant="body-sm" tone="foreground" className="font-semibold">{paper.name}</Text>
               <Text as="span" variant="body-sm" tone={paper.over ? 'destructive' : 'foreground'} className="font-semibold tabular-nums">{tr('paperQuestions', { q: paper.questions })}{paper.seconds !== null && paper.complete && ` · ${tr('paperMinutes', { m: minutesLabel(paper.seconds) })}`}</Text></div>
             <div className="flex items-center gap-2"><Progress className="flex-1" value={paper.questions} max={Math.max(1, workspace.maxPaperItems)} variant={paper.over ? 'destructive' : paper.questions > workspace.maxPaperItems * 0.85 ? 'warning' : 'success'} aria-label={`${paper.name}: ${tr('paperQuestions', { q: paper.questions })}`} />
@@ -194,6 +201,8 @@ export const BaselinePolicyForm = forwardRef<BaselineFormHandle, {
           <Text variant="caption" className="block border-t border-border pt-2">{tr('paperLimit', { max: workspace.maxPaperItems })}</Text>
         </div>
       </section>
+      <ChecksStatus title={tr('checksTitle')} checks={[...detailChecks, ...Object.entries(timingErrors).map(([field, id]) => ({ id, ok: false, label: timingMessages[field as keyof typeof timingMessages] })), ...(!workspace.scope.ready ? [{ ok: false, label: tr('checkCatalog') }] : []), ...(!papersOk && fieldsOk ? [{ ok: false, label: tr('checkPapers', { max: workspace.maxPaperItems }) }] : [])]} />
+      {invalid && <Text role="alert" tone="destructive" variant="body-sm">{copy('Fix the highlighted fields and Role levels before saving.', 'Sửa các ô và Role Level được đánh dấu trước khi lưu.')}</Text>}
     </aside>}
   </DialogBody>
 })

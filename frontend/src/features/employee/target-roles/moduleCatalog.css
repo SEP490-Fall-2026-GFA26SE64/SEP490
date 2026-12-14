@@ -54,3 +54,6 @@
 .catalog-action [role="alert"] { overflow-wrap: anywhere; }
 
 .catalog-card .catalog-action { width: 100%; flex-direction: row; flex-wrap: wrap; }
+
+/* A single module fills its content region instead of leaving an empty column. */
+.catalog-grid.catalog-grid-single { grid-template-columns:minmax(0,1fr); }

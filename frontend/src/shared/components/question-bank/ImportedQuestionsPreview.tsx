@@ -1,3 +1,4 @@
+import { Select } from '../ui/Select'
 import { useState } from 'react'
 import type { BankQuestion, BankRow, BankContent } from '../../api/questionBankApi'
 import { useTranslation } from '../../i18n/LanguageContext'
@@ -35,7 +36,7 @@ export function ImportedQuestionsPreview({ questions = [], reviewRows, initialIn
       <DialogHeader><DialogTitle>{reviewRows ? (vi ? `Xem trước khi import · ${items.length} câu hỏi` : `Review import · ${items.length} questions`) : (vi ? `Import thành công · ${items.length} câu hỏi nháp` : `Import completed · ${items.length} draft questions`)}</DialogTitle></DialogHeader>
       <DialogBody style={{ outline: 'none' }}><div className="grid min-w-0 gap-3 lg:grid-cols-[13rem_minmax(0,1fr)]">
         <aside className="min-w-0 rounded-lg border border-border bg-background p-2">
-          <select className="h-10 w-full min-w-0 rounded border border-border bg-card px-2 lg:hidden" aria-label={vi ? 'Chọn câu hỏi vừa nhập' : 'Select imported question'} value={index} onChange={event => setPosition(Number(event.target.value))}>{items.map((q, i) => <option key={q.id} value={i}>{i + 1}. {q.content?.prompt}</option>)}</select>
+          <Select className="lg:hidden" aria-label={vi ? 'Chọn câu hỏi vừa nhập' : 'Select imported question'} value={String(index)} onChange={value => setPosition(Number(value))} options={items.map((q, i) => ({ value: String(i), label: `${i + 1}. ${q.content?.prompt ?? ''}` }))} />
           <nav className="hidden max-h-[65dvh] space-y-1 overflow-y-auto lg:block" aria-label={vi ? 'Câu hỏi vừa nhập' : 'Imported questions'}>{items.map((q, i) => <Button key={q.id} variant={i === index ? 'secondary' : 'ghost'} aria-current={i === index ? 'step' : undefined} className="h-auto min-h-12 w-full justify-start whitespace-normal p-3 text-left [&>span]:min-w-0 [&>span]:whitespace-normal" onClick={() => setPosition(i)}><span className="line-clamp-3 [overflow-wrap:anywhere]">{i + 1}. {q.content?.prompt}</span></Button>)}</nav>
         </aside>
         <div className="min-w-0">{!expanded && preview}</div>
