@@ -8,7 +8,7 @@ import { graphToken, ontologyNodeStyle } from '../../../../shared/components/ui/
 import { useTranslation } from '../../../../shared/i18n/LanguageContext'
 import { formatRequiredKnowledge } from '../../../manager/target-roles/roleKnowledgePresentation'
 import type { ConfigurationEdge, ConfigurationGraph, ConfigurationNode } from './roleConfigurationModel'
-import { mountRoleGraphLabels, roleGraphNodeCaption, type RoleGraphNodeLabel, type RoleGraphRelationLabel } from './roleConfigurationLabels'
+import { roleGraphNodeLabel } from './roleConfigurationLabels'
 import { layoutConfigurationTree, type TreePosition } from './roleConfigurationTree'
 
 interface Props {
@@ -24,7 +24,7 @@ const focusAnimation = () => window.matchMedia('(prefers-reduced-motion: reduce)
   ? false as const
   : { duration: 320, easingFunction: 'easeInOutCubic' as const }
 
-const ontologyKinds = { role: 'targetRole', level: 'level', competency: 'competency', skill: 'skill' } as const
+const ontologyKinds = { role: 'targetRole', level: 'level', competency: 'competency', skill: 'skill', prerequisite: 'skill' } as const
 const mixColor = (color: string, base: string, amount: number) => `color-mix(in oklab, ${color} ${amount}%, ${base})`
 
 // vis-network 10 supports this option at runtime but omits it from EdgeOptions.
@@ -81,7 +81,6 @@ export function RoleConfigurationGraph({ graph, selection, focus, levels, hidden
   const { language, t } = useTranslation()
   const vi = language === 'vi'
   const container = React.useRef<HTMLDivElement>(null)
-  const labelLayer = React.useRef<HTMLDivElement>(null)
   const network = React.useRef<Network | null>(null)
   const datasets = React.useRef<{ nodes: DataSet<QuickMatchNode, 'id'>; edges: DataSet<QuickMatchEdge, 'id'> } | null>(null)
   const current = React.useRef({ graph, onSelect })
@@ -135,7 +134,7 @@ export function RoleConfigurationGraph({ graph, selection, focus, levels, hidden
       autoResize: true, physics: false,
       layout: { improvedLayout: false },
       interaction: { dragNodes: false, dragView: true, zoomView: true, hover: true, keyboard: { enabled: true, bindToWindow: false } },
-      nodes: { shape: 'box', margin: { top: 10, bottom: 10, left: 11, right: 11 }, widthConstraint: { minimum: 148, maximum: 190 }, shapeProperties: { borderRadius: 10 }, font: { face: 'IBM Plex Sans', size: 14 }, borderWidth: 1.5 },
+      nodes: { shape: 'box', margin: { top: 12, bottom: 12, left: 14, right: 14 }, widthConstraint: { minimum: 160, maximum: 190 }, shapeProperties: { borderRadius: 10 }, font: { face: 'IBM Plex Sans', size: 14, multi: 'html' }, borderWidth: 1.5 },
       edges: { width: 1.5, smooth: { enabled: true, type: 'cubicBezier', forceDirection: 'vertical', roundness: 0.45 } },
     })
     datasets.current = data
@@ -182,7 +181,7 @@ export function RoleConfigurationGraph({ graph, selection, focus, levels, hidden
   React.useEffect(() => {
     const instance = network.current
     const data = datasets.current
-    if (!instance || !data || !container.current || !labelLayer.current || hidden) return
+    if (!instance || !data || !container.current || hidden) return
     const surface = graphToken('card')
     const canvas = graphToken('background')
     const byId = new Map(visible.map(node => [node.id, node]))
@@ -205,10 +204,6 @@ export function RoleConfigurationGraph({ graph, selection, focus, levels, hidden
     const branch = new Set([...highlighted].flatMap(edge => [edge.from, edge.to]))
     const selectedSet = new Set(selectedIds)
     const palette = (kind: ConfigurationNode['kind']) => {
-      if (kind === 'prerequisite') {
-        const border = graphToken('destructive')
-        return { background: mixColor(border, surface, 8), border }
-      }
       const { color } = ontologyNodeStyle(ontologyKinds[kind], '', '')
       if (typeof color === 'object' && color.border) {
         const background = mixColor(color.border, surface, kind === 'role' ? 10 : 8)
@@ -218,7 +213,6 @@ export function RoleConfigurationGraph({ graph, selection, focus, levels, hidden
     }
     const colors = new Map((['role', 'level', 'competency', 'skill', 'prerequisite'] as const).map(kind => [kind, palette(kind)]))
     const muted = graphToken('muted-foreground')
-    const nodeLabels: RoleGraphNodeLabel[] = []
     const nodes: QuickMatchNode[] = visible.flatMap(node => {
       const point = positions.get(node.id)
       if (!point) return []
@@ -226,14 +220,13 @@ export function RoleConfigurationGraph({ graph, selection, focus, levels, hidden
       const related = branch.has(node.id)
       const anchor = node.kind === 'role' || (node.kind === 'level' && Boolean(node.level && levels.includes(node.level)))
       const color = colors.get(node.kind)!
-      const caption = roleGraphNodeCaption(node, t)
-      nodeLabels.push({ id: node.id, kind: node.kind, ...caption, active: selected || anchor })
+      const fontSize = node.kind === 'role' || node.kind === 'level' ? 16 : 14
       return {
         id: node.id, ...point, fixed: true,
-        label: [caption.heading, caption.name?.slice(0, 52), caption.knowledge].filter(Boolean).join('\n'),
+        label: roleGraphNodeLabel(node, t),
         widthConstraint: node.kind === 'role' || node.kind === 'level' ? { minimum: 82, maximum: 130 } : undefined,
         borderWidth: selected || anchor ? 2.2 : related ? 1.55 : 1.05, borderWidthSelected: 2.6,
-        shapeProperties: { borderDashes: node.kind === 'prerequisite' ? [5, 4] : false, borderRadius: 10 },
+        shapeProperties: { borderRadius: 10 },
         color: {
           background: selected || anchor ? mixColor(color.border, surface, 15)
             : related ? color.background : mixColor(color.border, surface, 5),
@@ -245,41 +238,43 @@ export function RoleConfigurationGraph({ graph, selection, focus, levels, hidden
         chosen: { label: false, node: (values, _id, isSelected, isHovered) => {
           if (isHovered && !isSelected) values.borderWidth = 2.5
         } },
-        // The invisible canvas label sizes the card. The HTML caption paints its text.
-        font: { color: 'transparent', face: 'IBM Plex Sans', size: node.kind === 'level' ? 17 : 16 },
+        // The same renderer measures and paints the label, so wrapping stays inside its node at every zoom.
+        font: {
+          color: graphToken('foreground'), face: 'IBM Plex Sans', size: fontSize, multi: 'html',
+          bold: { face: 'IBM Plex Sans', size: fontSize, mod: 'bold' },
+          mono: { face: 'IBM Plex Sans', size: 13, mod: '', color: muted },
+        },
       }
     })
-    const relationLabels: RoleGraphRelationLabel[] = []
     const edges: QuickMatchEdge[] = visibleEdges.filter(edge => positions.has(edge.from) && positions.has(edge.to)).map(edge => {
       const active = highlighted.has(edge)
       const from = byId.get(edge.from)!
       const to = byId.get(edge.to)!
       const directLevelSkill = from.kind === 'level' && to.kind === 'skill'
       const tone = edge.prerequisite ? graphToken('destructive') : directLevelSkill ? muted : colors.get(to.kind)?.border ?? muted
-      const color = mixColor(tone, canvas, directLevelSkill ? (active ? 45 : 22) : (active ? 82 : 32))
+      const color = mixColor(tone, canvas, directLevelSkill ? (active ? 45 : 25) : (active ? 85 : 62))
       const relationship = edge.prerequisite ? (vi ? 'Tiên quyết' : 'Prerequisite')
         : to.kind === 'level' ? (vi ? 'Có Level' : 'Has Level')
         : to.kind === 'competency' ? (vi ? 'Có Competency' : 'Has Competency')
         : directLevelSkill ? (vi ? 'Yêu cầu Skill' : 'Requires Skill') : (vi ? 'Có Skill' : 'Has Skill')
-      // Label primary relationships next to the focused item. Secondary target links stay quiet.
-      if (active && !directLevelSkill && (selectedSet.has(edge.from) || selectedSet.has(edge.to))) {
-        relationLabels.push({ from: from.id, to: to.id, text: relationship, kind: edge.prerequisite ? 'prerequisite' : to.kind })
-      }
       return {
         id: JSON.stringify([edge.from, edge.to, !!edge.prerequisite]),
         from: edge.from, to: edge.to,
+        label: relationship,
+        font: { face: 'IBM Plex Sans', size: directLevelSkill ? 9 : 10, color: tone, align: 'horizontal', strokeWidth: 3, strokeColor: canvas },
         dashes: edge.prerequisite ? [6, 5] : directLevelSkill ? [4, 4] : false,
-        arrows: { to: { enabled: true, scaleFactor: active ? 0.52 : 0.36 } },
-        // The node fill masks the remaining shaft. The offset keeps the arrowhead clear of its border.
+        arrows: { to: { enabled: true, type: 'triangle', scaleFactor: edge.prerequisite ? 0.6 : 0.5 } },
+        // Keep Bezier endpoints at the node centers. Shortening them to the arrow core
+        // bends the last segment back on itself while its control points stay unchanged.
         arrowStrikethrough: true,
-        endPointOffset: { from: 0, to: active ? 9 : 7 },
-        width: directLevelSkill ? (active ? 1.3 : 0.85) : (active ? 2.2 : 1.1),
+        endPointOffset: { from: 0, to: 3 },
+        width: directLevelSkill ? (active ? 1.3 : 0.85) : (active ? 2 : 1.5),
         hoverWidth: 0.6,
         selectionWidth: 0,
         color: { color, highlight: tone, hover: tone, inherit: false },
         smooth: edge.prerequisite
-          ? { enabled: true, type: 'curvedCW', roundness: 0.22 }
-          : { enabled: true, type: 'cubicBezier', forceDirection: 'vertical', roundness: 0.55 },
+          ? { enabled: true, type: 'continuous', roundness: 0.15 }
+          : { enabled: true, type: 'cubicBezier', forceDirection: 'vertical', roundness: 0.4 },
       }
     })
     removeMissingItems(data.edges, edges)
@@ -299,7 +294,6 @@ export function RoleConfigurationGraph({ graph, selection, focus, levels, hidden
     if (focusChanged) appliedFocus.current = focus
     if (positions.has(selection) && instance.getSelectedNodes()[0] !== selection) instance.selectNodes([selection], false)
     setZoom(Math.round(instance.getScale() * 100))
-    return mountRoleGraphLabels(instance, labelLayer.current, nodeLabels, relationLabels)
   }, [graph.edges, visible, selection, focus, levels, showPrerequisites, hidden, t, vi, viewKey])
 
   const changeZoom = (factor: number) => {
@@ -333,7 +327,6 @@ export function RoleConfigurationGraph({ graph, selection, focus, levels, hidden
     </div>
     <div className="role-match-canvas relative min-h-0 flex-1">
       <div ref={container} className="absolute inset-0" tabIndex={0} role="group" aria-label={vi ? 'Graph; dùng bộ chọn phía trên để điều hướng bàn phím' : 'Graph; use the selector above for keyboard node navigation'} />
-      <div ref={labelLayer} className="role-tree-label-layer" aria-hidden="true" />
       {hintNode && <div ref={hintPanel} aria-hidden="true" className="role-tree-hover" data-open={hint?.open}>
         <span className="role-match-chip" data-kind={hintNode.kind}>{label(hintNode.kind)}</span>
         <p className="mt-1 font-semibold">{hintNode.name}</p>
@@ -342,11 +335,12 @@ export function RoleConfigurationGraph({ graph, selection, focus, levels, hidden
     </div>
     <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-card p-3 text-xs text-muted-foreground">
       <div className="flex flex-wrap gap-1.5">
-        {(['role', 'level', 'competency', 'skill', 'prerequisite'] as const).map(kind => (
+        {(['role', 'level', 'competency', 'skill'] as const).map(kind => (
           <span key={kind} className="role-match-chip" data-kind={kind}>
             {label(kind)}
           </span>
         ))}
+        <span className="role-tree-prerequisite-key">{label('prerequisite')}</span>
       </div>
       <button type="button" aria-pressed={showPrerequisites} onClick={() => setShowPrerequisites(value => !value)} className="rounded px-2 py-1 text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         {showPrerequisites ? (vi ? 'Ẩn prerequisite' : 'Hide prerequisites') : (vi ? 'Hiện prerequisite' : 'Show prerequisites')}

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { createPortal } from 'react-dom'
-import { ChevronRight, Info, Search, SlidersHorizontal, Trash2 } from 'lucide-react'
+import { Info, Search, SlidersHorizontal, Trash2 } from 'lucide-react'
 import { Button } from '../../../../shared/components/ui/Button'
 import { Combobox, type ComboboxOption } from '../../../../shared/components/ui/Combobox'
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from '../../../../shared/components/ui/Dialog'
@@ -88,24 +88,24 @@ export function QuickMatchKnowledge({ role, levels, competency, skill, initial =
   const [knowledge, setKnowledge] = React.useState(initial)
   const title = t('roleKnowledge.requiredLevels')
   const context = [
-    { kind: 'role', value: role },
-    { kind: 'level', value: levels.join(', ') },
-    ...(competency ? [{ kind: 'competency', value: competency }] : []),
-    { kind: 'skill', value: skill },
+    { kind: 'role', label: vi ? 'Vị trí' : 'Role', value: role },
+    { kind: 'level', label: vi ? 'Cấp bậc' : 'Career level', value: levels.join(', ') },
+    ...(competency ? [{ kind: 'competency', label: vi ? 'Năng lực' : 'Competency', value: competency }] : []),
+    { kind: 'skill', label: vi ? 'Kỹ năng' : 'Skill', value: skill },
   ]
   return (
     <Dialog open onOpenChange={onClose} ariaLabel={title} closeLabel={vi ? 'Đóng chọn knowledge' : 'Close knowledge selection'} className="role-config-child role-config-child-knowledge">
       <DialogHeader><DialogTitle>{title}</DialogTitle></DialogHeader>
       <DialogBody className="space-y-4 p-2">
-        <ol className="flex flex-wrap items-center gap-1.5" aria-label={vi ? 'Ngữ cảnh của Skill' : 'Skill context'}>
-          {context.map(({ kind, value }, index) => (
-            <li key={kind} className="flex min-w-0 items-center gap-1.5">
-              {index > 0 && <ChevronRight size={13} className="shrink-0 text-muted-foreground" />}
-              <span className="role-match-chip break-words" data-kind={kind}>{value}</span>
-            </li>
+        <dl className="role-knowledge-context" aria-label={vi ? 'Ngữ cảnh của Skill' : 'Skill context'}>
+          {context.map(({ kind, label, value }) => (
+            <div key={kind} className="role-knowledge-context-row">
+              <dt>{label}</dt>
+              <dd><span className="role-match-chip" data-kind={kind}>{value}</span></dd>
+            </div>
           ))}
-        </ol>
-        <RequiredKnowledgePicker value={knowledge} onChange={setKnowledge} className="flex-wrap" />
+        </dl>
+        <RequiredKnowledgePicker value={knowledge} onChange={setKnowledge} className="role-knowledge-picker" />
       </DialogBody>
       <DialogFooter>
         <Button size="sm" variant="ghost" onClick={onClose}>{vi ? 'Hủy' : 'Cancel'}</Button>

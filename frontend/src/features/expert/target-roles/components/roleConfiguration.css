@@ -16,71 +16,8 @@
   background-image: radial-gradient(hsl(var(--muted-foreground) / .14) .75px, transparent .75px);
   background-size: 18px 18px;
 }
-.role-tree-label-layer {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  font-family: var(--font-body);
-}
-.role-tree-caption, .role-tree-relation { position: absolute; }
-.role-tree-caption[hidden], .role-tree-relation[hidden] { display: none; }
-.role-tree-caption {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-  gap: 1px;
-  overflow: hidden;
-  padding-inline: var(--caption-padding, 4px);
-  text-align: center;
-  color: hsl(var(--foreground));
-  font-weight: 500;
-  line-height: 1.08;
-}
-.role-tree-caption-heading {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: var(--caption-heading-size, 13px);
-  font-weight: 650;
-}
-.role-tree-caption[data-active="true"] .role-tree-caption-heading { font-weight: 700; }
-.role-tree-caption-name {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-}
-.role-tree-caption-detail {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: hsl(var(--muted-foreground));
-  font-size: var(--caption-detail-size, 11px);
-  font-weight: 500;
-}
-.role-tree-caption[data-compact="true"] .role-tree-caption-name { -webkit-line-clamp: 1; }
-.role-tree-caption[data-show-name="false"] .role-tree-caption-name,
-.role-tree-caption[data-show-knowledge="false"] .role-tree-caption-detail { display: none; }
-.role-tree-relation {
-  transform: translate(-50%, -50%);
-  border-radius: .2rem;
-  background: hsl(var(--background));
-  padding: 0 3px;
-  color: hsl(var(--muted-foreground));
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-.role-tree-relation[data-kind="level"] { color: light-dark(hsl(239 68% 37%), hsl(239 85% 85%)); }
-.role-tree-relation[data-kind="competency"] { color: light-dark(hsl(263 66% 35%), hsl(263 83% 87%)); }
-.role-tree-relation[data-kind="skill"] { color: light-dark(hsl(142 72% 25%), hsl(142 70% 80%)); }
-.role-tree-relation[data-kind="prerequisite"] { color: hsl(var(--destructive)); }
-.dark .role-tree-label-layer { color-scheme: dark; }
+.role-tree-prerequisite-key { display: inline-flex; align-items: center; gap: .375rem; padding: .125rem .375rem; }
+.role-tree-prerequisite-key::before { content: ''; width: 1.5rem; border-top: 2px dashed hsl(var(--destructive)); }
 .role-match-level-picker {
   --level-accent: hsl(var(--primary));
   --level-selected: hsl(var(--primary-hover));
@@ -204,15 +141,10 @@
   --match-ink: light-dark(hsl(263 66% 35%), hsl(263 83% 87%));
   --match-tint: hsl(263 70% 56% / .11);
 }
-.role-match-chip[data-kind="skill"], .role-match-row[data-kind="skill"] {
+.role-match-chip[data-kind="skill"], .role-match-chip[data-kind="prerequisite"], .role-match-row[data-kind="skill"] {
   --match-color: hsl(var(--success));
   --match-ink: light-dark(hsl(142 72% 25%), hsl(142 70% 80%));
   --match-tint: hsl(var(--success) / .13);
-}
-.role-match-chip[data-kind="prerequisite"] {
-  --match-color: hsl(var(--destructive));
-  --match-ink: light-dark(hsl(0 67% 37%), hsl(0 80% 83%));
-  --match-tint: hsl(var(--destructive) / .1);
 }
 .role-match-chip {
   display: inline-block;
@@ -274,6 +206,18 @@
 .role-config-child > [tabindex="0"] { scrollbar-width: thin; }
 .role-config-child-competency { border-top-color: hsl(263 70% 56%); }
 .role-config-child-skill, .role-config-child-knowledge { border-top-color: hsl(var(--success)); }
+.role-config-child-knowledge { max-width: 38rem; }
+.role-knowledge-context { display: grid; gap: .75rem; min-width: 0; }
+.role-knowledge-context-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: start; gap: .75rem; }
+.role-knowledge-context-row dt { padding-top: .25rem; color: hsl(var(--muted-foreground)); font-size: var(--text-caption); line-height: 1.5; }
+.role-knowledge-context-row dd { min-width: 0; }
+.role-knowledge-context-row .role-match-chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; font-size: var(--text-body-sm); line-height: 1.5; }
+.role-knowledge-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+.role-knowledge-picker button { justify-content: center; min-width: 0; min-height: 2.25rem; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 479px) {
+  .role-knowledge-context-row { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .role-knowledge-context-row dt { padding-top: 0; }
+}
 .role-config-child h2 { color: hsl(var(--foreground)); }
 .role-config-child-filter h2 svg { color: hsl(var(--primary)); }
 @media (max-width: 1023px) {
