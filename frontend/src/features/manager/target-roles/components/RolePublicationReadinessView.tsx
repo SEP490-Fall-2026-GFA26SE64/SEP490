@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { AlertCircle, CheckCircle2, Loader2, BookOpen } from 'lucide-react'
 import { Badge } from '../../../../shared/components/ui/Badge'
+import { cn } from '../../../../shared/lib/utils'
 import {
   checkRoleReadiness,
 } from '../roleReadiness'
@@ -14,6 +15,7 @@ export interface RolePublicationReadinessViewProps {
   bankQuestions: BankQuestion[]
   isLoading?: boolean
   actor?: 'manager' | 'expert'
+  layout?: 'contained' | 'flow'
 }
 
 export function RolePublicationReadinessView({
@@ -22,7 +24,10 @@ export function RolePublicationReadinessView({
   bankQuestions,
   isLoading = false,
   actor = 'manager',
+  layout = 'contained',
 }: RolePublicationReadinessViewProps) {
+  const flow = layout === 'flow'
+  const badgeText = flow ? 'text-xs' : 'text-[10px]'
   const readiness = React.useMemo(() => {
     return checkRoleReadiness(role, modules, bankQuestions)
   }, [role, modules, bankQuestions])
@@ -36,36 +41,37 @@ export function RolePublicationReadinessView({
   } = readiness
 
   return (
-    <div className="p-4 sm:p-5 rounded-xl border border-border bg-card shadow-2xs flex flex-col flex-1 h-full min-h-0 space-y-4">
+    <div className={cn('p-4 sm:p-5 rounded-xl border border-border bg-card shadow-2xs space-y-4',
+      flow ? 'space-y-5 sm:p-6' : 'flex flex-col flex-1 h-full min-h-0')}>
       <div className="shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-border/70">
         <div>
           <div className="flex items-center flex-wrap gap-2">
-            <span className="text-xs font-bold text-foreground">
+            <h3 className={cn('text-xs font-bold text-foreground', flow && 'text-[length:var(--text-subsection)] font-semibold')}>
               Publication Readiness &amp; Content Validation
-            </span>
+            </h3>
             {isLoading ? (
               <Badge
                 variant="outline"
-                className="text-[10px] gap-1 py-0.5 text-muted-foreground"
+                className={cn(badgeText, 'gap-1 py-0.5 text-muted-foreground')}
               >
                 <Loader2 className="h-3 w-3 animate-spin" /> Verifying...
               </Badge>
             ) : isOverallReady ? (
-              <Badge variant="success" className="text-[10px] gap-1 py-0.5">
+              <Badge variant="success" className={cn(badgeText, 'gap-1 py-0.5')}>
                 <CheckCircle2 className="h-3 w-3" />
                 {actor === 'expert' ? 'Ready to Submit' : 'Ready to Publish'}
               </Badge>
             ) : (
               <Badge
                 variant="outline"
-                className="text-[10px] gap-1 py-0.5 bg-amber-500/15 !text-black dark:!text-white border-amber-500/30 font-bold"
+                className={cn(badgeText, 'gap-1 py-0.5 bg-amber-500/15 !text-black dark:!text-white border-amber-500/30 font-bold')}
                 style={{ color: '#000000' }}
               >
                 <AlertCircle className="h-3 w-3 !text-black dark:!text-white" style={{ color: '#000000' }} /> Action Required
               </Badge>
             )}
           </div>
-          <p className="text-[11px] text-muted-foreground mt-0.5">
+          <p className={cn('text-[11px] text-muted-foreground mt-0.5', flow && 'mt-1 text-sm')}>
             Automated verification of role levels, competencies, learning modules, and question bank coverage.
           </p>
         </div>
@@ -73,7 +79,8 @@ export function RolePublicationReadinessView({
 
       {/* 1. Level Architecture Checklist */}
       <div className="shrink-0 space-y-2.5">
-        <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+        <div className={cn('flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground',
+          flow && 'flex-wrap gap-2 text-[length:var(--text-caption)]')}>
           <span className="flex items-center gap-1.5">
             <span className="flex items-center justify-center h-4 w-4 rounded-full bg-muted text-[10px] text-foreground font-semibold">
               1
@@ -82,44 +89,46 @@ export function RolePublicationReadinessView({
           </span>
           <Badge
             variant={allLevelsValid ? 'success' : 'outline'}
-            className={
+            className={cn(badgeText,
               allLevelsValid
-                ? 'text-[10px] py-0 px-2'
-                : 'text-[10px] py-0 px-2 bg-amber-500/15 !text-black dark:!text-white border-amber-500/30 font-bold'
-            }
+                ? 'py-0 px-2'
+                : 'py-0 px-2 bg-amber-500/15 !text-black dark:!text-white border-amber-500/30 font-bold'
+            )}
             style={allLevelsValid ? undefined : { color: '#000000' }}
           >
             {levelValidation.filter((l) => l.isReady).length}/{levelValidation.length} Levels Complete
           </Badge>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div className={cn('grid gap-2.5', flow
+          ? 'grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-3'
+          : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4')}>
           {levelValidation.map((lv) => (
             <div
               key={lv.level}
-              className={`p-3 rounded-xl border text-xs transition-all flex flex-col justify-between ${
+              className={cn('p-3 rounded-xl border text-xs transition-all flex flex-col justify-between',
                 lv.isReady
                   ? 'bg-success/[0.04] border-success/30 shadow-2xs'
-                  : 'bg-muted/20 border-border shadow-2xs hover:border-border/80'
-              }`}
+                  : 'bg-muted/20 border-border shadow-2xs hover:border-border/80',
+                flow && 'min-w-0 p-4 text-sm')}
             >
-              <div className="flex items-center justify-between font-semibold pb-2 border-b border-border/50">
-                <span className="text-foreground font-bold truncate">{lv.level}</span>
+              <div className={cn('flex items-center justify-between font-semibold pb-2 border-b border-border/50', flow && 'flex-wrap gap-2')}>
+                <span className={cn('text-foreground font-bold', flow ? 'break-words' : 'truncate')}>{lv.level}</span>
                 {lv.isReady ? (
-                  <Badge variant="success" className="text-[10px] px-1.5 py-0 h-4 font-semibold gap-1">
+                  <Badge variant="success" className={cn(badgeText, 'px-1.5 py-0 font-semibold gap-1', !flow && 'h-4')}>
                     <CheckCircle2 className="h-2.5 w-2.5" /> Ready
                   </Badge>
                 ) : (
                   <Badge
                     variant="outline"
-                    className="text-[10px] px-1.5 py-0 h-4 font-bold gap-1 bg-amber-500/15 !text-black dark:!text-white border-amber-500/30"
+                    className={cn(badgeText, 'px-1.5 py-0 font-bold gap-1 bg-amber-500/15 !text-black dark:!text-white border-amber-500/30', !flow && 'h-4')}
                     style={{ color: '#000000' }}
                   >
                     <AlertCircle className="h-2.5 w-2.5 !text-black dark:!text-white" style={{ color: '#000000' }} /> Incomplete
                   </Badge>
                 )}
               </div>
-              <div className="space-y-1.5 pt-2 text-[11.5px]">
+              <div className={cn('space-y-1.5 pt-2 text-[11.5px]', flow && 'text-[length:var(--text-caption)]')}>
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">Competencies:</span>
                   <span
@@ -151,8 +160,9 @@ export function RolePublicationReadinessView({
       </div>
 
       {/* 2. Micro-skill Content Checklist */}
-      <div className="flex-1 flex flex-col min-h-0 space-y-2.5 pt-2 border-t border-border/60">
-        <div className="shrink-0 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+      <div className={cn('space-y-2.5 pt-2 border-t border-border/60', flow ? 'pt-4' : 'flex-1 flex flex-col min-h-0')}>
+        <div className={cn('shrink-0 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-muted-foreground',
+          flow && 'flex-wrap gap-2 text-[length:var(--text-caption)]')}>
           <span className="flex items-center gap-1.5">
             <span className="flex items-center justify-center h-4 w-4 rounded-full bg-muted text-[10px] text-foreground font-semibold">
               2
@@ -161,11 +171,11 @@ export function RolePublicationReadinessView({
           </span>
           <Badge
             variant={allSkillsValid ? 'success' : 'outline'}
-            className={
+            className={cn(badgeText,
               allSkillsValid
-                ? 'text-[10px] py-0 px-2'
-                : 'text-[10px] py-0 px-2 bg-amber-500/15 !text-black dark:!text-white border-amber-500/30 font-bold'
-            }
+                ? 'py-0 px-2'
+                : 'py-0 px-2 bg-amber-500/15 !text-black dark:!text-white border-amber-500/30 font-bold'
+            )}
             style={allSkillsValid ? undefined : { color: '#000000' }}
           >
             {skillValidation.filter((s) => s.isReady).length}/{skillValidation.length} Skills Covered
@@ -183,40 +193,36 @@ export function RolePublicationReadinessView({
             </p>
           </div>
         ) : (
-          <div className="flex-1 min-h-[140px] overflow-y-auto space-y-1.5 pr-1 [scrollbar-gutter:stable]">
+          <div className={cn('space-y-1.5', flow ? 'space-y-2' : 'flex-1 min-h-[140px] overflow-y-auto pr-1 [scrollbar-gutter:stable]')}>
             {skillValidation.map((sv) => (
               <div
-                key={sv.skillId}
-                className={`p-2.5 rounded-lg border text-xs flex items-center justify-between gap-2.5 ${
+                key={JSON.stringify([sv.levelName, sv.skillId])}
+                className={cn('p-2.5 rounded-lg border text-xs flex items-center justify-between gap-2.5',
                   sv.isReady
                     ? 'bg-background border-border shadow-2xs'
-                    : 'bg-destructive/5 border-destructive/25'
-                }`}
+                    : 'bg-destructive/5 border-destructive/25',
+                  flow && 'flex-wrap px-4 py-3 text-sm')}
               >
-                <div className="truncate min-w-0">
-                  <span className="font-semibold text-foreground truncate block">
+                <div className={cn('min-w-0', flow ? 'flex-1 break-words' : 'truncate')}>
+                  <span className={cn('font-semibold text-foreground block', !flow && 'truncate')}>
                     {sv.skillName}
                   </span>
                   {sv.levelName && (
-                    <span className="text-[10.5px] text-muted-foreground">
+                    <span className={cn('text-[10.5px] text-muted-foreground', flow && 'text-[length:var(--text-caption)]')}>
                       Level: {sv.levelName}
                     </span>
                   )}
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className={cn('flex items-center gap-1.5', flow ? 'flex-wrap' : 'shrink-0')}>
                   <Badge
                     variant={sv.hasModule ? 'outline' : 'destructive'}
-                    className={`text-[10px] py-0.5 px-2 gap-1 font-medium ${
-                      sv.hasModule ? 'text-foreground border-border bg-muted/40' : ''
-                    }`}
+                    className={cn(badgeText, 'py-0.5 px-2 gap-1 font-medium', sv.hasModule && 'text-foreground border-border bg-muted/40')}
                   >
                     {sv.hasModule ? '✓ Module' : '✗ No Module'}
                   </Badge>
                   <Badge
                     variant={sv.hasQuestions ? 'outline' : 'destructive'}
-                    className={`text-[10px] py-0.5 px-2 gap-1 font-medium ${
-                      sv.hasQuestions ? 'text-foreground border-border bg-muted/40' : ''
-                    }`}
+                    className={cn(badgeText, 'py-0.5 px-2 gap-1 font-medium', sv.hasQuestions && 'text-foreground border-border bg-muted/40')}
                   >
                     {sv.hasQuestions ? '✓ Question Bank' : '✗ No Questions'}
                   </Badge>
