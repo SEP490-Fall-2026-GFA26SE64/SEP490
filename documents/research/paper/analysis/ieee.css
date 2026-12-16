@@ -1,0 +1,102 @@
+/* IEEE conference layout (US Letter, two columns, Times 10 pt), approximating the IEEEtran conference template. */
+@page { size: 8.5in 11in; margin: 0.75in 0.625in 1in 0.625in; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-text-size-adjust: none; text-size-adjust: none; }
+body { font-family: "Times New Roman", Times, serif; font-size: 10pt; line-height: 1.17; color: #000;
+       margin: 0; max-width: none; padding: 0; hyphens: auto; -webkit-hyphens: auto; }
+header#title-block-header { display: none; }
+
+.ieee-title { font-size: 24pt; line-height: 1.12; text-align: center; margin: 0 0 12pt; text-wrap: balance; }
+.authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 8pt 0; margin: 0 0 14pt; }
+.author { width: 33%; text-align: center; font-size: 10pt; line-height: 1.2; }
+.author .aname { font-size: 11pt; }
+
+.cols { column-count: 2; column-gap: 0.25in; column-fill: balance; text-align: justify; }
+
+p { margin: 0; text-indent: 1em; text-align: justify; }
+h2 + p, h3 + p, .abstract p, .indexterms p, .scope p, li p, td p, th p, figcaption p { text-indent: 0; }
+p + p { margin-top: 0; }
+
+.abstract, .indexterms { font-weight: bold; font-size: 9pt; line-height: 1.15; margin: 0 0 6pt; }
+.abstract p, .indexterms p { text-indent: 0.6em; }
+/* first-page footnote at the foot of column 1 (placed in paper.md where column 1 ends) */
+.firstfoot { font-size: 8pt; line-height: 1.15; margin: 8pt 0 0; padding-top: 3pt; position: relative;
+             break-before: avoid; }
+.firstfoot::before { content: ""; position: absolute; top: 0; left: 0; width: 30%; border-top: 0.5pt solid #000; }
+.firstfoot p { text-indent: 0.6em; }
+.cont > p:first-child { text-indent: 0; }
+
+/* numbered display equations */
+.eq { position: relative; margin: 4pt 0; }
+.eq p { text-indent: 0; text-align: center; }
+.eq + p { text-indent: 0; }
+.eq .eqno { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+
+h2 { font-size: 10pt; font-weight: normal; font-variant: small-caps; text-align: center; letter-spacing: 0.02em;
+     margin: 10pt 0 5pt; break-after: avoid; page-break-after: avoid; }
+h3 { font-size: 10pt; font-weight: normal; font-style: italic; margin: 7pt 0 3pt; break-after: avoid; page-break-after: avoid; }
+
+ul, ol { margin: 2pt 0 2pt; padding-left: 1.4em; }
+li { margin: 0 0 1pt; text-align: justify; }
+
+/* tables: IEEE style, caption above, spanning both columns */
+table { column-span: all; -webkit-column-span: all; border-collapse: collapse; width: 100%; font-size: 8pt;
+        line-height: 1.15; margin: 6pt 0 8pt; break-inside: avoid; page-break-inside: avoid; }
+caption { caption-side: top; text-align: center; font-size: 8pt; margin-bottom: 3pt; font-variant: small-caps; }
+caption .tno { font-variant: normal; letter-spacing: 0.04em; }
+th, td { border-top: 0; border-bottom: 0; padding: 1.5pt 4pt; vertical-align: top; text-align: left; }
+thead th { border-top: 1pt solid #000; border-bottom: 0.5pt solid #000; font-weight: bold; }
+tbody tr:last-child td { border-bottom: 1pt solid #000; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+
+/* figures: caption below, "Fig. n." */
+figure { margin: 6pt 0 8pt; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+figure img { max-width: 100%; }
+figure.wide { column-span: all; -webkit-column-span: all; }
+figure.wide img { max-width: 80%; }
+figcaption { font-size: 8pt; text-align: center; line-height: 1.15; margin-top: 3pt; }
+
+/* code and algorithms */
+pre { column-span: all; -webkit-column-span: all; font-family: Menlo, Consolas, monospace; font-size: 7.4pt;
+      line-height: 1.25; white-space: pre-wrap; margin: 5pt 0 7pt; padding: 4pt 6pt; border-top: 1pt solid #000;
+      border-bottom: 1pt solid #000; break-inside: avoid; page-break-inside: avoid; }
+code { font-family: Menlo, Consolas, monospace; font-size: 8.4pt; }
+pre code { font-size: inherit; }
+math[display="block"] { margin: 4pt 0; }
+blockquote { margin: 0 0 4pt; padding: 0; font-size: 8pt; font-style: italic; }
+blockquote p { text-indent: 0; text-align: left; }
+
+.refs { font-size: 8pt; line-height: 1.17; }
+.refs p { text-indent: 0; padding-left: 2.4em; position: relative; margin-bottom: 2pt; text-align: left; }
+.refs .rn { position: absolute; left: 0; width: 2.2em; }
+a { color: #000; text-decoration: none; }
+.refs a { word-break: break-all; }
+
+/* appendix tables: smaller type, kept on one page like the others */
+h2#appendix ~ table { font-size: 7.6pt; }
+/* the appendix heading spans both columns so it moves with its table */
+h2#appendix { column-span: all; -webkit-column-span: all; break-after: avoid; page-break-after: avoid; }
+h2#appendix ~ table td { word-break: break-word; }
+hr { display: none; }
+
+.cols p, .cols li { font-size: 10pt; }
+.abstract p, .indexterms p { font-size: 9pt; }
+.firstfoot p { font-size: 8pt; }
+.cols blockquote p, .cols .refs p, .cols figcaption p, .cols td p, .cols th p { font-size: inherit; }
+td code, th code, caption code { font-size: 7pt; }
+
+/* listing that fits one column (Listing 1) */
+pre.listing { column-span: none; -webkit-column-span: none; font-size: 7pt; white-space: pre; }
+/* keep display equations clear of their number */
+.eq p { padding: 0 2.2em; }
+/* long class names in running text may break instead of overflowing the column */
+.cols p code, .cols li code { overflow-wrap: anywhere; }
+/* Chrome does not balance the columns of the last page: start reference [15] in the second column.
+   Re-check (or remove) this rule whenever the length of the paper changes. */
+.refs p:nth-of-type(15) { break-before: column; }
+/* Table 5: keep the method names on one line */
+.t5 td:first-child { white-space: nowrap; }
+/* no automatic hyphens in references (URLs, DOIs), code or tables */
+.refs, .refs p, code, pre, table { hyphens: manual; -webkit-hyphens: manual; }
+/* figure captions are short: centre them, also inside paragraphs */
+figcaption, figcaption p { text-align: center; text-indent: 0; }

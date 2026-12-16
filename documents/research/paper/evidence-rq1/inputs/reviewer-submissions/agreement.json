@@ -1,0 +1,423 @@
+{
+  "profiles": 50,
+  "intersectionEqualsConsensus": true,
+  "consensusMismatches": [],
+  "exactAgreement": 23,
+  "meanJaccard": 0.76,
+  "medianJaccard": 0.8,
+  "minJaccard": 0.111,
+  "meanOverlapAt5": 0.801,
+  "meanShared": 2.78,
+  "meanListSize": {
+    "EX-9": 3.42,
+    "EX-10": 3.68
+  },
+  "profilesWithAFiveModuleList": 26,
+  "meanJaccardThoseProfiles": 0.621,
+  "definitions": {
+    "jaccard": "|A∩B|/|A∪B|",
+    "overlapAt5": "|A∩B|/max(|A|,|B|), lists hold at most 5 modules"
+  },
+  "perProfile": [
+    {
+      "profileId": "SYN-0DBAA5DE1F7F",
+      "nEX9": 1,
+      "nEX10": 1,
+      "shared": 1,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-0E35D5A7A52B",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 3,
+      "jaccard": 0.42857142857142855,
+      "overlap": 0.6
+    },
+    {
+      "profileId": "SYN-14C4A6646A8F",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 4,
+      "jaccard": 0.6666666666666666,
+      "overlap": 0.8
+    },
+    {
+      "profileId": "SYN-1B914983A423",
+      "nEX9": 1,
+      "nEX10": 1,
+      "shared": 1,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-1EB1436EEC35",
+      "nEX9": 1,
+      "nEX10": 1,
+      "shared": 1,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-2243BCD301AD",
+      "nEX9": 3,
+      "nEX10": 4,
+      "shared": 3,
+      "jaccard": 0.75,
+      "overlap": 0.75
+    },
+    {
+      "profileId": "SYN-23A22471592F",
+      "nEX9": 3,
+      "nEX10": 3,
+      "shared": 3,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-34A4786ED68A",
+      "nEX9": 2,
+      "nEX10": 2,
+      "shared": 2,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-38C5AC39C21B",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 2,
+      "jaccard": 0.25,
+      "overlap": 0.4
+    },
+    {
+      "profileId": "SYN-39D02BB15E6E",
+      "nEX9": 4,
+      "nEX10": 4,
+      "shared": 4,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-3B1B2010187A",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 5,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-3B4B64E88818",
+      "nEX9": 1,
+      "nEX10": 2,
+      "shared": 1,
+      "jaccard": 0.5,
+      "overlap": 0.5
+    },
+    {
+      "profileId": "SYN-3FE75B2003FC",
+      "nEX9": 4,
+      "nEX10": 5,
+      "shared": 4,
+      "jaccard": 0.8,
+      "overlap": 0.8
+    },
+    {
+      "profileId": "SYN-49F0F65DC74D",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 4,
+      "jaccard": 0.6666666666666666,
+      "overlap": 0.8
+    },
+    {
+      "profileId": "SYN-4C98AAF3BE00",
+      "nEX9": 2,
+      "nEX10": 2,
+      "shared": 2,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-54F5EA278B11",
+      "nEX9": 1,
+      "nEX10": 2,
+      "shared": 1,
+      "jaccard": 0.5,
+      "overlap": 0.5
+    },
+    {
+      "profileId": "SYN-58C4FAE37081",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 1,
+      "jaccard": 0.1111111111111111,
+      "overlap": 0.2
+    },
+    {
+      "profileId": "SYN-58D3453003CF",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 1,
+      "jaccard": 0.1111111111111111,
+      "overlap": 0.2
+    },
+    {
+      "profileId": "SYN-5A475596F3F1",
+      "nEX9": 2,
+      "nEX10": 3,
+      "shared": 2,
+      "jaccard": 0.6666666666666666,
+      "overlap": 0.6666666666666666
+    },
+    {
+      "profileId": "SYN-5D5FD777C1BB",
+      "nEX9": 1,
+      "nEX10": 1,
+      "shared": 1,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-62832411D0A0",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 5,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-66B71DB27D98",
+      "nEX9": 3,
+      "nEX10": 3,
+      "shared": 3,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-6C5FD2963A35",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 5,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-6D1C38ECFDB9",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 3,
+      "jaccard": 0.42857142857142855,
+      "overlap": 0.6
+    },
+    {
+      "profileId": "SYN-7B2F73E9C465",
+      "nEX9": 2,
+      "nEX10": 2,
+      "shared": 2,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-7BC6D5012B89",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 5,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-7EFFF0FBC869",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 3,
+      "jaccard": 0.42857142857142855,
+      "overlap": 0.6
+    },
+    {
+      "profileId": "SYN-854B6073CACF",
+      "nEX9": 2,
+      "nEX10": 2,
+      "shared": 2,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-870163C753B7",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 4,
+      "jaccard": 0.6666666666666666,
+      "overlap": 0.8
+    },
+    {
+      "profileId": "SYN-922CDCAE9337",
+      "nEX9": 4,
+      "nEX10": 5,
+      "shared": 4,
+      "jaccard": 0.8,
+      "overlap": 0.8
+    },
+    {
+      "profileId": "SYN-9528E037FEA7",
+      "nEX9": 2,
+      "nEX10": 3,
+      "shared": 2,
+      "jaccard": 0.6666666666666666,
+      "overlap": 0.6666666666666666
+    },
+    {
+      "profileId": "SYN-98A481B50634",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 1,
+      "jaccard": 0.1111111111111111,
+      "overlap": 0.2
+    },
+    {
+      "profileId": "SYN-A07D4C2FABDF",
+      "nEX9": 4,
+      "nEX10": 4,
+      "shared": 4,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-ABFA1E9A372B",
+      "nEX9": 3,
+      "nEX10": 4,
+      "shared": 3,
+      "jaccard": 0.75,
+      "overlap": 0.75
+    },
+    {
+      "profileId": "SYN-B305B1C0F9D1",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 4,
+      "jaccard": 0.6666666666666666,
+      "overlap": 0.8
+    },
+    {
+      "profileId": "SYN-C39F87566C3B",
+      "nEX9": 2,
+      "nEX10": 2,
+      "shared": 2,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-C5BBB5EC68A2",
+      "nEX9": 4,
+      "nEX10": 5,
+      "shared": 4,
+      "jaccard": 0.8,
+      "overlap": 0.8
+    },
+    {
+      "profileId": "SYN-CBED36504900",
+      "nEX9": 2,
+      "nEX10": 2,
+      "shared": 2,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-CF601836CDAE",
+      "nEX9": 4,
+      "nEX10": 5,
+      "shared": 4,
+      "jaccard": 0.8,
+      "overlap": 0.8
+    },
+    {
+      "profileId": "SYN-D446285BF762",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 5,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-D4BDAAEFC8F0",
+      "nEX9": 4,
+      "nEX10": 5,
+      "shared": 4,
+      "jaccard": 0.8,
+      "overlap": 0.8
+    },
+    {
+      "profileId": "SYN-DB813A2E8BCA",
+      "nEX9": 1,
+      "nEX10": 1,
+      "shared": 1,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-E0A849DA064A",
+      "nEX9": 2,
+      "nEX10": 2,
+      "shared": 2,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-E5252CC72DAB",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 4,
+      "jaccard": 0.6666666666666666,
+      "overlap": 0.8
+    },
+    {
+      "profileId": "SYN-E5D5946ABA4F",
+      "nEX9": 2,
+      "nEX10": 2,
+      "shared": 2,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-E72D831EEABD",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 2,
+      "jaccard": 0.25,
+      "overlap": 0.4
+    },
+    {
+      "profileId": "SYN-EDE60B9F7ED5",
+      "nEX9": 1,
+      "nEX10": 1,
+      "shared": 1,
+      "jaccard": 1.0,
+      "overlap": 1.0
+    },
+    {
+      "profileId": "SYN-F0A7807BE0F1",
+      "nEX9": 3,
+      "nEX10": 5,
+      "shared": 3,
+      "jaccard": 0.6,
+      "overlap": 0.6
+    },
+    {
+      "profileId": "SYN-F25754402CF9",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 4,
+      "jaccard": 0.6666666666666666,
+      "overlap": 0.8
+    },
+    {
+      "profileId": "SYN-F7852D2BB591",
+      "nEX9": 5,
+      "nEX10": 5,
+      "shared": 3,
+      "jaccard": 0.42857142857142855,
+      "overlap": 0.6
+    }
+  ]
+}
