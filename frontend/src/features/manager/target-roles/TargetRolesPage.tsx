@@ -101,6 +101,7 @@ type TargetRoleModel,
 import { TargetRoleGraphModal } from './components/TargetRoleGraphModal'
 import { TargetRoleVersionDiff } from './components/TargetRoleVersionDiff'
 import { formatRequiredKnowledge } from './roleKnowledgePresentation'
+import { resolveRoleClassification } from './roleClassification'
 import { missingRoleLevelCompetencies,missingRoleLevelRequirements,roleRequirements,validRequiredKnowledge } from './roleRequirements'
 import { filterRolesForManagerDepartment, getManagerEffectiveStatus } from './TargetRolesPage.helpers'
 import { formatRoleVersion } from '../../expert/target-roles/ExpertAssignedRolesPage.helpers'
@@ -694,77 +695,20 @@ export function TargetRolesPage() {
               (tr.code?.toUpperCase() === rCode && tr.version === String(r.version || '1.0')),
           )
 
-          const rawFamilyCode =
-            typeof r.familyCode === 'string' && r.familyCode && r.familyCode !== 'SOFTWARE_ENGINEERING'
-              ? r.familyCode.trim()
-              : undefined
-
-          const explicitJobPositionCode =
-            (typeof r.jobPositionCode === 'string' && r.jobPositionCode
-              ? r.jobPositionCode
-              : rawFamilyCode) ||
-            meta?.jobPositionCode ||
-            storeRole?.jobPositionCode
-
-          const occ = resolveJobPositionForRole(
-            {
-              code: String(r.code || ''),
-              title: String(r.name || ''),
-              familyCode: String(r.familyCode || ''),
-              jobPositionCode: explicitJobPositionCode,
-            },
+          const {
+            department: effectiveDept,
+            departmentId: effectiveDeptId,
+            jobPositionCode: effectiveJobPositionCode,
+            jobPositionTitle: effectiveJobPositionTitle,
+            occ,
+          } = resolveRoleClassification({
+            raw: r,
             orgId,
-          )
-
-          const posCode = explicitJobPositionCode || String(r.familyCode || '').trim() || occ.code
-          const matchedJp = (liveJobPositions || []).find((jp) => {
-            const jpCode = jp.code.toLowerCase().trim()
-            const target = posCode.toLowerCase().trim()
-            return jpCode === target || jpCode === occ.code.toLowerCase().trim() || jpCode === rCode.toLowerCase()
+            liveDepts,
+            liveJobPositions,
+            meta,
+            storeRole,
           })
-
-          const matchedServerDept = (liveDepts || []).find((d) => {
-            const posCodes = (d.jobPositionCodes || []).map((c) => c.toLowerCase().trim())
-            const targetPos = posCode.toLowerCase().trim()
-            const basePos = targetPos.replace(/\.00$/, '')
-            const occBase = occ.code.toLowerCase().trim().replace(/\.00$/, '')
-            const rCodeLower = rCode.toLowerCase()
-            return (
-              (targetPos && posCodes.some((c) => c === targetPos || c.replace(/\.00$/, '') === basePos)) ||
-              (occ.code && posCodes.some((c) => c === occ.code.toLowerCase().trim() || c.replace(/\.00$/, '') === occBase)) ||
-              posCodes.some((c) => c === rCodeLower) ||
-              (d.code && (targetPos === d.code.toLowerCase() || rCodeLower === d.code.toLowerCase())) ||
-              (d.id && String(r.departmentId || '') === d.id) ||
-              (d.name && String(r.department || '').toLowerCase() === d.name.toLowerCase())
-            )
-          })
-
-          const localDepts = loadDepartments(orgId)
-          const matchedDept = matchedServerDept
-            ? { id: matchedServerDept.id, name: matchedServerDept.name }
-            : localDepts.find((d) =>
-                (d.linkedJobPositions || []).some(
-                  (p) => p.replace(/\.00$/, '').toLowerCase().trim() === occ.code.replace(/\.00$/, '').toLowerCase().trim(),
-                ),
-              )
-
-          const effectiveDept =
-            (typeof r.department === 'string' && r.department
-              ? r.department
-              : matchedDept?.name || undefined) ||
-            meta?.department ||
-            storeRole?.department
-
-          const effectiveDeptId =
-            (typeof r.departmentId === 'string' && r.departmentId
-              ? r.departmentId
-              : matchedDept?.id || undefined) ||
-            meta?.departmentId ||
-            storeRole?.departmentId
-
-          const effectiveJobPositionCode = explicitJobPositionCode || meta?.jobPositionCode || occ.code
-          const effectiveJobPositionTitle =
-            matchedJp?.name || meta?.jobPositionTitle || storeRole?.jobPositionTitle || occ.name
 
           const rawBackendExpertId = r.assignedExpertId ? String(r.assignedExpertId).trim() : ''
           const hasRealBackendExpert = Boolean(

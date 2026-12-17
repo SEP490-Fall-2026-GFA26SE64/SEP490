@@ -83,6 +83,10 @@ import { prepareConfiguration } from './components/roleConfigurationModel'
 import { fetchLearningModules, type LearningModuleDto } from '../../../shared/api/learningModuleApi'
 import { bankRequest, type BankView, type BankQuestion } from '../../../shared/api/questionBankApi'
 import { formatRequiredKnowledge } from '../../manager/target-roles/roleKnowledgePresentation'
+import {
+  getTargetRoleClassificationMetaMap,
+  resolveRoleClassification,
+} from '../../manager/target-roles/roleClassification'
 import { roleRequirements } from '../../manager/target-roles/roleRequirements'
 import { getMembers } from '../../subscription/subscriptionApi'
 import { getExpertEffectiveStatus, formatRoleVersion } from './ExpertAssignedRolesPage.helpers'
@@ -242,18 +246,23 @@ export function ExpertAssignedRolesPage() {
         selectedExpertId ||
         orgExperts[0]?.id ||
         ELIGIBLE_EXPERTS[0].id
-      const res = await fetch(
-        `/api/v1/organizations/${orgId}/roles?assignedExpertId=${encodeURIComponent(effectiveExpert)}`,
-        {
-          headers: {
-            'X-User-Role': 'DOMAIN_EXPERT',
-            'X-User-Id': effectiveExpert,
+      const [res, liveDepts, liveJobPositions] = await Promise.all([
+        fetch(
+          `/api/v1/organizations/${orgId}/roles?assignedExpertId=${encodeURIComponent(effectiveExpert)}`,
+          {
+            headers: {
+              'X-User-Role': 'DOMAIN_EXPERT',
+              'X-User-Id': effectiveExpert,
+            },
           },
-        },
-      )
+        ),
+        fetchDepartments(orgId).catch(() => [] as DepartmentDto[]),
+        fetchJobPositions(orgId).catch(() => [] as JobPositionDto[]),
+      ])
 
       if (res.ok) {
         const data = await res.json()
+        const classificationMetaMap = getTargetRoleClassificationMetaMap(orgId)
         const metaMap: Record<string, { isStaffingEnabled?: boolean; assignedExpertId?: string; levelDurations?: Record<string, string>; status?: string }> = (() => {
           try {
             const raw = localStorage.getItem(`target_roles_meta_${orgId}`)
@@ -275,6 +284,16 @@ export function ExpertAssignedRolesPage() {
                 formatRoleVersion(tr.version) === rVer),
           )
           const meta = metaMap[rId] || metaMap[rCode]
+          const classificationMeta =
+            classificationMetaMap[rCode] || classificationMetaMap[rId.toUpperCase()]
+          const classification = resolveRoleClassification({
+            raw: r,
+            orgId,
+            liveDepts,
+            liveJobPositions,
+            meta: classificationMeta,
+            storeRole,
+          })
           const rawBackendStatus = String(r.status || '').toLowerCase()
           const isStaffing = Boolean(
             rawBackendStatus === 'staged' ||
@@ -314,9 +333,10 @@ export function ExpertAssignedRolesPage() {
                 ? session?.identity?.fullName || session?.identity?.email
                 : '') ||
               String(r.assignedExpertId || ''),
-            department:
-              resolveJobPositionForRole({ title: String(r.name || ''), code: String(r.code || ''), familyCode: String(r.familyCode || '') }, orgId)?.name ||
-              'Software Engineering',
+            jobPositionCode: classification.jobPositionCode,
+            jobPositionTitle: classification.jobPositionTitle,
+            department: classification.department || 'Software Engineering',
+            departmentId: classification.departmentId,
             description: String(r.description || ''),
             responsibilities: Array.isArray(r.responsibilities)
               ? (r.responsibilities as string[])
@@ -540,7 +560,7 @@ export function ExpertAssignedRolesPage() {
 
     return sorted.filter((role) => {
       const effStatus = getExpertEffectiveStatus(role)
-      const occ = resolveJobPositionForRole(role)
+      const occ = resolveJobPositionForRole(role, orgId)
       const matchesSearch =
         !q ||
         Boolean(role.title && role.title.toLowerCase().includes(q)) ||
@@ -1464,7 +1484,7 @@ export function ExpertAssignedRolesPage() {
 
                             <td className="py-3 px-3">
                               {(() => {
-                                const occ = resolveJobPositionForRole(role)
+                                const occ = resolveJobPositionForRole(role, orgId)
 
                                 return (
                                   <span className="text-xs font-medium text-foreground">
@@ -1997,7 +2017,7 @@ export function ExpertAssignedRolesPage() {
               <>
                 {/* Unified Role Overview Card */}
             {(() => {
-              const occ = resolveJobPositionForRole(viewingDetailsRole)
+              const occ = resolveJobPositionForRole(viewingDetailsRole, orgId)
               const assignedExpert =
                 viewingDetailsRole.assignedExpertName ||
                 ELIGIBLE_EXPERTS.find(
