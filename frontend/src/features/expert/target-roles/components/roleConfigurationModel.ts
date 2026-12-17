@@ -1,6 +1,7 @@
 import type { CompetencyDto } from '../../../../shared/api/competencyApi'
 import type { PrerequisiteEdgeDto } from '../../../../shared/api/prerequisiteApi'
 import type { SkillTargetConfig, TargetRoleModel } from '../../../manager/data/ldManagerMockData'
+import { projectRolePrerequisites } from '../../../manager/target-roles/rolePrerequisitePresentation'
 
 export const configurationKey = (...parts: string[]) => JSON.stringify(parts)
 
@@ -83,7 +84,12 @@ export interface ConfigurationNode {
   knowledge?: string[]
   requiredBy?: string[]
 }
-export interface ConfigurationEdge { from: string; to: string; prerequisite?: boolean }
+export interface ConfigurationEdge {
+  from: string
+  to: string
+  prerequisite?: boolean
+  knowledgePairs?: Pick<PrerequisiteEdgeDto, 'dependentKnowledgeLevel' | 'prerequisiteKnowledgeLevel'>[]
+}
 export interface ConfigurationGraph { nodes: ConfigurationNode[]; edges: ConfigurationEdge[]; unclassified: boolean; cycle: boolean }
 
 /** Read-only projection. Exact Skill IDs keep catalog versions separate; knowledge pairs are not ranked/inherited. */
@@ -94,9 +100,6 @@ export function buildConfigurationGraph(
   const nodes: ConfigurationNode[] = [{ id: 'role', kind: 'role', name: role.title, code: role.code, meta: `${role.code} · v${role.version}` }]
   const edges: ConfigurationEdge[] = []
   let unclassified = false, cycle = false
-  const active = relations.filter(edge => edge.status.toUpperCase() === 'ACTIVE')
-  const outgoing = new Map<string, PrerequisiteEdgeDto[]>()
-  for (const edge of active) outgoing.set(edge.sourceSkillId, [...(outgoing.get(edge.sourceSkillId) ?? []), edge])
   levels.forEach(level => {
     const levelId = configurationKey('level', level)
     const compIds = role.levelCompetencies?.[level] ?? []
@@ -110,7 +113,7 @@ export function buildConfigurationGraph(
       edges.push({ from: parent, to: id })
       if (placed.has(target)) return
       placed.add(target)
-      for (const knowledge of target.requiredKnowledgeLevels ?? []) direct.set(configurationKey(target.skillId, knowledge.toUpperCase()), id)
+      direct.set(target.skillId, id)
       nodes.push({ id, kind: 'skill', name: target.skillName || target.skillCode || target.skillId, code: target.skillCode, meta: target.skillCode, knowledge: target.requiredKnowledgeLevels, level, competencyId, skillId: target.skillId })
     }
     for (const compId of compIds) {
@@ -124,41 +127,26 @@ export function buildConfigurationGraph(
     }
     // Existing targets without a resolvable membership remain visible/editable; never auto-assign a Competency.
     targets.filter(target => !placed.has(target)).forEach(target => addTarget(target, levelId))
-    const derived = new Map<string, ConfigurationNode>()
-    const visited = new Set<string>()
-    const walk = (skillId: string, knowledge: string, from: string, path: Set<string>) => {
-      const pair = configurationKey(skillId, knowledge)
-      if (visited.has(pair)) return
-      const nextPath = new Set(path).add(pair)
-      for (const relation of outgoing.get(skillId) ?? []) {
-        const dependent = relation.dependentKnowledgeLevel?.toUpperCase()
-        const required = relation.prerequisiteKnowledgeLevel?.toUpperCase()
-        if (dependent && dependent !== knowledge) continue
-        if (!dependent || !required) unclassified = true
-        const targetKnowledge = dependent && required ? required : ''
-        const targetPair = configurationKey(relation.targetSkillId, targetKnowledge)
-        if (nextPath.has(targetPair)) { cycle = true; continue }
-        const directId = direct.get(targetPair)
-        const id = directId ?? configurationKey('prerequisite', level, relation.targetSkillId, targetKnowledge)
-        if (from === id) continue
-        edges.push({ from, to: id, prerequisite: true })
-        if (!directId) {
-          const existing = derived.get(id)
-          const requiredBy = nodes.find(node => node.id === from)?.name ?? skillId
-          if (existing) existing.requiredBy = [...new Set([...(existing.requiredBy ?? []), requiredBy])]
-          else {
-            const node: ConfigurationNode = { id, kind: 'prerequisite', name: relation.targetSkillName || relation.targetSkillCode || relation.targetSkillId, code: relation.targetSkillCode, meta: relation.targetSkillCode ?? relation.targetSkillId, skillId: relation.targetSkillId, knowledge: targetKnowledge ? [targetKnowledge] : [], requiredBy: [requiredBy], level }
-            nodes.push(node); derived.set(id, node)
-          }
-        }
-        // A legacy unclassified edge has no knowledge pair to follow safely.
-        if (targetKnowledge) walk(relation.targetSkillId, targetKnowledge, id, nextPath)
-      }
-      visited.add(pair)
+    const projection = projectRolePrerequisites(targets.map(target => ({
+      skillId: target.skillId, skillCode: target.skillCode, skillName: target.skillName,
+      requiredKnowledgeLevels: target.requiredKnowledgeLevels ?? [],
+    })), relations)
+    unclassified ||= projection.unclassified
+    cycle ||= projection.cycle
+    const nodeId = (skillId: string) => direct.get(skillId) ?? configurationKey('prerequisite', level, skillId)
+    for (const skill of projection.derivedSkills) {
+      nodes.push({ id: nodeId(skill.skillId), kind: 'prerequisite', name: skill.skillName, code: skill.skillCode,
+        meta: skill.skillCode, skillId: skill.skillId, knowledge: skill.requiredKnowledgeLevels, requiredBy: skill.requiredBy, level })
     }
-    for (const target of targets) for (const knowledge of target.requiredKnowledgeLevels ?? []) {
-      walk(target.skillId, knowledge.toUpperCase(), configurationKey('skill', level, target.skillId), new Set())
+    const prerequisiteEdges = new Map<string, ConfigurationEdge>()
+    for (const relation of projection.relations) {
+      const from = nodeId(relation.sourceSkillId), to = nodeId(relation.targetSkillId)
+      const key = configurationKey(from, to)
+      const edge: ConfigurationEdge = prerequisiteEdges.get(key) ?? { from, to, prerequisite: true, knowledgePairs: [] }
+      edge.knowledgePairs?.push({ dependentKnowledgeLevel: relation.dependentKnowledgeLevel, prerequisiteKnowledgeLevel: relation.prerequisiteKnowledgeLevel })
+      prerequisiteEdges.set(key, edge)
     }
+    edges.push(...prerequisiteEdges.values())
   })
   const seen = new Set<string>()
   return { nodes, edges: edges.filter(edge => {

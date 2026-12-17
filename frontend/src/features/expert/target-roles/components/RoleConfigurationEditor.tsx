@@ -114,7 +114,7 @@ export function RoleConfigurationEditor({ organizationId, role, competencies, sk
   return <div className="role-config-workbench" hidden={hidden}>
     <RoleConfigurationGraph graph={graph} selection={effectiveSelection} focus={focus} levels={levels} onSelect={selectNode} hidden={hidden} />
     <Tabs value={activeTab} onValueChange={value => setStep(value === 'competencies' ? 1 : 2)}
-      className="role-config-panel" role="complementary" aria-label={vi ? 'Cấu hình yêu cầu' : 'Configure requirements'}>
+      className="role-config-panel scrollbar-hidden" role="complementary" aria-label={vi ? 'Cấu hình yêu cầu' : 'Configure requirements'} tabIndex={0}>
       <div className="role-config-context space-y-2 border-b border-border bg-card p-3">
         <SlidingTabsList className="role-match-step-tabs" aria-label={vi ? 'Nội dung cấu hình' : 'Configuration section'}>
           <TabsTrigger value="competencies" className="gap-2">

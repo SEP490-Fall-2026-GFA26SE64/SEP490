@@ -4,7 +4,7 @@
 .role-config-workbench[hidden] { display: none; }
 .role-config-graph, .role-config-panel { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
 .role-config-graph { background: hsl(var(--background)); }
-.role-config-panel { overflow-y: auto; scrollbar-gutter: stable; border-left: 1px solid hsl(var(--border)); background: hsl(var(--card)); }
+.role-config-panel { overflow-y: auto; border-left: 1px solid hsl(var(--border)); background: hsl(var(--card)); }
 .role-config-context { flex-shrink: 0; }
 .role-config-list { flex: 1; min-height: 4rem; }
 .role-config-panel-footer { position: sticky; bottom: 0; z-index: 10; }
@@ -220,6 +220,11 @@
 }
 .role-config-child h2 { color: hsl(var(--foreground)); }
 .role-config-child-filter h2 svg { color: hsl(var(--primary)); }
+.role-config-child-filter {
+  width: 100%;
+  max-width: 40rem;
+  height: min(36rem, calc(100dvh - 3rem));
+}
 @media (max-width: 1023px) {
   .role-config-workbench { grid-template-columns: minmax(0, 1fr) minmax(19rem, 42%); }
 }

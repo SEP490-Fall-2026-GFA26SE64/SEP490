@@ -1,12 +1,11 @@
 import * as React from 'react'
 import * as XLSX from 'xlsx'
 import {
-  FileSpreadsheet,
   Download,
   UploadCloud,
   CheckCircle2,
   AlertTriangle,
-  Sparkles,
+  Loader2,
   RotateCcw,
   FileCheck2,
 } from 'lucide-react'
@@ -335,25 +334,16 @@ export function RoleConfigExcelImportTab({
   const warningCount = parsedRows.filter((r) => r.warning).length
 
   return (
-    <div className="space-y-4 text-sm">
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Card className="flex min-w-0 flex-col gap-3 border border-primary/20 bg-secondary/40 py-0">
-          <CardHeader className="gap-3 p-4 pb-0 sm:p-5 sm:pb-0">
-            <span className="grid size-10 place-items-center rounded-lg bg-secondary text-primary">
-              <FileSpreadsheet size={20} aria-hidden="true" />
-            </span>
-            <CardTitle className="text-[length:var(--text-card)]">Role configuration template</CardTitle>
-            <CardDescription className="break-words text-sm">
-              Includes sample mappings for {role.title} ({role.code}) and formatting rules.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="mt-auto p-4 pt-0 sm:p-5 sm:pt-0">
-            <Button type="button" variant="outline" onClick={handleDownloadTemplate} leftIcon={<Download size={17} aria-hidden="true" />}>
-              Download Excel template
-            </Button>
-          </CardContent>
-        </Card>
-
+    <div className="space-y-5 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0 space-y-1">
+          <h3 className="text-[length:var(--text-subsection)] font-semibold text-foreground">Import role configuration</h3>
+          <p className="text-sm text-muted-foreground">Upload a spreadsheet, review the mappings, then apply them to this draft.</p>
+        </div>
+        <Button type="button" variant="outline" onClick={handleDownloadTemplate} leftIcon={<Download size={17} aria-hidden="true" />}>
+          Download Excel template
+        </Button>
+      </div>
         <Card
           onDragOver={(event) => {
             event.preventDefault()
@@ -361,12 +351,12 @@ export function RoleConfigExcelImportTab({
           }}
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
-          className={`flex min-w-0 flex-col gap-3 border-2 border-dashed py-0 motion-safe:transition-colors ${
+          className={`flex min-w-0 flex-col gap-4 border-2 border-dashed py-0 motion-safe:transition-colors sm:flex-row sm:items-center sm:justify-between ${
             isDragging ? 'border-primary bg-secondary' : 'border-border bg-card'
           }`}
         >
           <input ref={fileInputRef} type="file" accept=".xlsx, .xls" onChange={handleFileChange} className="hidden" />
-          <CardHeader className="gap-3 p-4 pb-0 sm:p-5 sm:pb-0">
+          <CardHeader className="min-w-0 gap-2 p-4 pb-0 sm:p-6">
             <span className="grid size-10 place-items-center rounded-lg bg-secondary text-primary">
               <UploadCloud size={20} aria-hidden="true" />
             </span>
@@ -375,16 +365,15 @@ export function RoleConfigExcelImportTab({
               Choose or drop a .xlsx or .xls file with Level, Competency and Micro-skill columns.
             </CardDescription>
           </CardHeader>
-          <CardContent className="mt-auto flex flex-wrap items-center gap-3 p-4 pt-0 sm:p-5 sm:pt-0">
+          <CardContent className="flex shrink-0 flex-col items-start gap-3 p-4 pt-0 sm:items-end sm:p-6 sm:pl-0">
             <Button type="button" variant="secondary" onClick={() => fileInputRef.current?.click()} leftIcon={<UploadCloud size={17} aria-hidden="true" />}>
               {selectedFileName ? 'Choose another file' : 'Choose Excel file'}
             </Button>
             {isProcessing && <span role="status" className="inline-flex items-center gap-1.5 text-primary">
-              <Sparkles size={15} aria-hidden="true" className="motion-safe:animate-spin" /> Processing spreadsheet…
+              <Loader2 size={15} aria-hidden="true" className="motion-safe:animate-spin" /> Processing spreadsheet…
             </span>}
           </CardContent>
         </Card>
-      </div>
 
       {/* Preview Section */}
       {parsedRows.length > 0 && (
@@ -494,7 +483,7 @@ export function RoleConfigExcelImportTab({
       )}
 
       {/* Action Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
         <Button
           type="button"
           variant="outline"
@@ -508,7 +497,7 @@ export function RoleConfigExcelImportTab({
           variant="primary"
           disabled={parsedRows.length === 0}
           onClick={handleApply}
-          leftIcon={<Sparkles className="h-4 w-4" />}
+          leftIcon={<FileCheck2 className="h-4 w-4" aria-hidden="true" />}
           className="shadow-xs font-semibold"
         >
           Apply to Role Draft ({parsedRows.length} Rows)

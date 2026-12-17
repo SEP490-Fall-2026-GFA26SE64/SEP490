@@ -257,10 +257,16 @@ export function RoleConfigurationGraph({ graph, selection, focus, levels, hidden
         : to.kind === 'level' ? (vi ? 'Có Level' : 'Has Level')
         : to.kind === 'competency' ? (vi ? 'Có Competency' : 'Has Competency')
         : directLevelSkill ? (vi ? 'Yêu cầu Skill' : 'Requires Skill') : (vi ? 'Có Skill' : 'Has Skill')
+      const requirementDetails = edge.knowledgePairs?.map(pair => {
+        const dependent = formatRequiredKnowledge(pair.dependentKnowledgeLevel ? [pair.dependentKnowledgeLevel] : [], t)
+        const required = formatRequiredKnowledge(pair.prerequisiteKnowledgeLevel ? [pair.prerequisiteKnowledgeLevel] : [], t)
+        return `${from.code || from.name} (${dependent}) → ${to.code || to.name} (${required})`
+      }).join('\n')
       return {
         id: JSON.stringify([edge.from, edge.to, !!edge.prerequisite]),
         from: edge.from, to: edge.to,
         label: relationship,
+        title: requirementDetails || relationship,
         font: { face: 'IBM Plex Sans', size: directLevelSkill ? 9 : 10, color: tone, align: 'horizontal', strokeWidth: 3, strokeColor: canvas },
         dashes: edge.prerequisite ? [6, 5] : directLevelSkill ? [4, 4] : false,
         arrows: { to: { enabled: true, type: 'triangle', scaleFactor: edge.prerequisite ? 0.6 : 0.5 } },

@@ -5,6 +5,7 @@ import { Button } from '../../../../shared/components/ui/Button'
 import { Combobox, type ComboboxOption } from '../../../../shared/components/ui/Combobox'
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from '../../../../shared/components/ui/Dialog'
 import { Input } from '../../../../shared/components/ui/Input'
+import { Text } from '../../../../shared/components/typography/Text'
 import { useTranslation } from '../../../../shared/i18n/LanguageContext'
 import { RequiredKnowledgePicker } from '../../../manager/target-roles/components/RequiredKnowledgePicker'
 import { validRequiredKnowledge } from '../../../manager/target-roles/roleRequirements'
@@ -39,22 +40,33 @@ export function QuickMatchFilters({ initial, defaults, departmentOptions, jobOpt
 
   return (
     <Dialog open onOpenChange={onClose} ariaLabel={title} closeLabel={vi ? 'Đóng bộ lọc' : 'Close filters'} className="role-config-child role-config-child-filter">
-      <DialogHeader><DialogTitle><SlidersHorizontal size={19} />{title}</DialogTitle></DialogHeader>
-      <DialogBody className="space-y-3 p-2">
-        <Input type="search" value={draft.query} onChange={event => setDraft({ ...draft, query: event.target.value })}
+      <DialogHeader className="mb-4">
+        <DialogTitle><SlidersHorizontal size={19} />{title}</DialogTitle>
+        <Text variant="body-sm" tone="muted">{vi ? 'Tìm trong danh mục và chọn điều kiện phù hợp.' : 'Search the catalog and choose matching criteria.'}</Text>
+      </DialogHeader>
+      <DialogBody className="space-y-5 p-1">
+        <div className="space-y-1.5">
+        <label htmlFor="role-match-filter-query" className="block text-sm font-medium">{vi ? 'Từ khóa' : 'Keyword'}</label>
+        <Input id="role-match-filter-query" type="search" value={draft.query} onChange={event => setDraft({ ...draft, query: event.target.value })}
           aria-label={vi ? 'Tên hoặc mã' : 'Name or code'} placeholder={vi ? 'Tìm theo tên hoặc mã…' : 'Search by name or code…'} leftIcon={<Search size={16} />}
           onKeyDown={event => { if (event.key === 'Enter') onApply(draft, parentId) }} />
-        <FilterField label={vi ? 'Phòng ban' : 'Department'} value={draft.department} options={departmentOptions}
-          onChange={department => setDraft({ ...draft, department, job: 'all' })} />
-        <FilterField label={vi ? 'Chức danh công việc' : 'Job Position'} value={draft.job} options={jobOptions(draft.department)}
-          onChange={job => setDraft({ ...draft, job })} />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <FilterField label={vi ? 'Phòng ban' : 'Department'} value={draft.department} options={departmentOptions}
+            onChange={department => setDraft({ ...draft, department, job: 'all' })} />
+          <FilterField label={vi ? 'Chức danh công việc' : 'Job Position'} value={draft.job} options={jobOptions(draft.department)}
+            onChange={job => setDraft({ ...draft, job })} />
+        </div>
         {parent && <FilterField label="Competency" value={parentId} options={parent.options} onChange={setParentId} />}
         <FilterField label={vi ? 'Trạng thái cấu hình' : 'Configuration status'} value={draft.availability} options={availability}
           onChange={value => setDraft({ ...draft, availability: value })} />
       </DialogBody>
-      <DialogFooter>
-        <Button size="sm" variant="ghost" onClick={() => setDraft(defaults)}>{vi ? 'Xóa lọc' : 'Reset filters'}</Button>
-        <Button size="sm" onClick={() => onApply(draft, parentId)}>{vi ? 'Áp dụng' : 'Apply filters'}</Button>
+      <DialogFooter className="mt-5 gap-2 sm:justify-between">
+        <Button variant="ghost" onClick={() => setDraft(defaults)}>{vi ? 'Xóa lọc' : 'Reset filters'}</Button>
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <Button variant="outline" onClick={onClose}>{vi ? 'Hủy' : 'Cancel'}</Button>
+          <Button onClick={() => onApply(draft, parentId)}>{vi ? 'Áp dụng' : 'Apply filters'}</Button>
+        </div>
       </DialogFooter>
     </Dialog>
   )
@@ -62,10 +74,12 @@ export function QuickMatchFilters({ initial, defaults, departmentOptions, jobOpt
 
 function FilterField({ label, ...props }: { label: string; value?: string; options: ComboboxOption[]; onChange: (value: string) => void }) {
   const id = React.useId()
+  const vi = useTranslation().language === 'vi'
   return (
-    <div className="space-y-1">
+    <div className="min-w-0 space-y-1.5">
       <label htmlFor={id} className="block text-sm font-medium">{label}</label>
-      <Combobox {...props} id={id} size="sm" inlineDropdown placement="bottom" wrapOptions clearable={false} aria-label={label} />
+      <Combobox {...props} id={id} portalDropdown wrapOptions clearable={false} aria-label={label}
+        searchPlaceholder={vi ? 'Tìm trong danh sách…' : 'Search options…'} emptyMessage={vi ? 'Không có kết quả phù hợp.' : 'No matching options.'} />
     </div>
   )
 }
