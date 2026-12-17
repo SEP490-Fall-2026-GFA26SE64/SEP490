@@ -2,6 +2,7 @@ import { Select } from '../../../../shared/components/ui/Select'
 import {
 AlertCircle,
 Eye,
+EyeOff,
 Filter,
 GitBranch,
 Maximize2,
@@ -16,7 +17,7 @@ import * as React from 'react'
 import { Network,type Edge,type Node,type Options } from 'vis-network'
 import { fetchCompetencies,type CompetencyDto } from '../../../../shared/api/competencyApi'
 import { fetchLearningModules,type LearningModuleDto } from '../../../../shared/api/learningModuleApi'
-import { fetchTargetRoleGraph,type TargetRoleGraphDto,type TargetRoleGraphSkillDto } from '../../../../shared/api/prerequisiteApi'
+import { fetchPrerequisites, fetchTargetRoleGraph, type PrerequisiteEdgeDto, type TargetRoleGraphDto, type TargetRoleGraphSkillDto } from '../../../../shared/api/prerequisiteApi'
 import { Badge } from '../../../../shared/components/ui/Badge'
 import { Button } from '../../../../shared/components/ui/Button'
 import { Dialog } from '../../../../shared/components/ui/Dialog'
@@ -29,6 +30,7 @@ type TargetRoleModel,
 import { PageLoader } from '../../../../shared/components/ui/PageLoader'
 import { formatRequiredKnowledge } from '../roleKnowledgePresentation'
 import { extractCleanRoleCode } from './TargetRoleGraphModal.helpers'
+import { projectRolePrerequisites } from '../rolePrerequisitePresentation'
 
 interface TargetRoleGraphModalProps {
   open: boolean
@@ -155,7 +157,7 @@ export function TargetRoleGraphModal({
   role,
   skillTargets,
 }: TargetRoleGraphModalProps) {
-  const { t } = useTranslation()
+  const { t, language } = useTranslation()
   const [loading, setLoading] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
   const [graphData, setGraphData] = React.useState<TargetRoleGraphDto | null>(null)
@@ -166,10 +168,19 @@ export function TargetRoleGraphModal({
   const [isFullscreen, setIsFullscreen] = React.useState(false)
   const [selectedLevelFilter, setSelectedLevelFilter] = React.useState<string>('ALL')
   const [searchQuery, setSearchQuery] = React.useState<string>('')
+  const [showPrerequisites, setShowPrerequisites] = React.useState(true)
+  const [prerequisiteError, setPrerequisiteError] = React.useState(false)
 
   const containerRef = React.useRef<HTMLDivElement>(null)
   const networkRef = React.useRef<Network | null>(null)
   const currentNodesRef = React.useRef<GraphCustomNode[]>([])
+  const selectedPrerequisites = React.useMemo(() => {
+    if (selectedNode?.category !== 'MicroSkill') return []
+    return projectRolePrerequisites([{
+      skillId: selectedNode.skillId, skillCode: selectedNode.code, skillName: selectedNode.name,
+      requiredKnowledgeLevels: selectedNode.requiredKnowledgeLevels,
+    }], graphData?.prerequisites ?? []).relations.filter(edge => edge.sourceSkillId === selectedNode.skillId)
+  }, [selectedNode, graphData])
 
   const activeCompany = getActiveCompany()
   const currentRole =
@@ -217,16 +228,20 @@ export function TargetRoleGraphModal({
     setSelectedNode(null)
     setSelectedLevelFilter('ALL')
     setSearchQuery('')
+    setShowPrerequisites(true)
+    setPrerequisiteError(false)
     try {
-      const [backendData, comps, modules] = await Promise.all([
+      const [backendData, comps, modules, prerequisites] = await Promise.all([
         fetchTargetRoleGraph(organizationId, roleId).catch(() => null),
         fetchCompetencies(organizationId).catch(() => []),
         fetchLearningModules(organizationId).catch(() => []),
+        fetchPrerequisites(organizationId).catch(() => null),
       ])
 
       const fetchedComps = comps || []
       setAllCompetencies(fetchedComps)
       setAllModules(modules || [])
+      setPrerequisiteError(prerequisites === null)
 
       const activeCompany = getActiveCompany()
       const currentRole =
@@ -279,7 +294,7 @@ export function TargetRoleGraphModal({
         track: backendData?.track || currentRole?.track || 'PROFESSIONAL',
         status: (backendData?.status || currentRole?.status || 'DRAFT').toUpperCase(),
         requiredSkills,
-        prerequisites: backendData && Array.isArray(backendData.prerequisites) ? backendData.prerequisites : [],
+        prerequisites: prerequisites ?? backendData?.prerequisites ?? [],
       })
     } catch (err) {
       console.error('Failed to load target role graph:', err)
@@ -325,7 +340,6 @@ export function TargetRoleGraphModal({
     }
 
     const reqSkills = Array.isArray(graphData.requiredSkills) ? graphData.requiredSkills : []
-    const prereqs = Array.isArray(graphData.prerequisites) ? graphData.prerequisites : []
 
     const useManualGrid = layoutMode === 'hierarchical'
 
@@ -602,13 +616,37 @@ export function TargetRoleGraphModal({
       : reqSkills
 
     // Deduplicate skills for clean staggered grid positioning while preserving all level edges below
-    const uniqueSkills: TargetRoleGraphSkillDto[] = []
-    const seenUniqueSkillIds = new Set<string>()
+    const directSkills = new Map<string, TargetRoleGraphSkillDto>()
     filteredReqSkills.forEach((sk) => {
-      if (!sk.skillId || seenUniqueSkillIds.has(sk.skillId)) return
-      seenUniqueSkillIds.add(sk.skillId)
-      uniqueSkills.push(sk)
+      if (!sk.skillId) return
+      const existing = directSkills.get(sk.skillId)
+      directSkills.set(sk.skillId, { ...sk, requiredKnowledgeLevels: [...new Set([
+        ...(existing?.requiredKnowledgeLevels ?? []), ...sk.requiredKnowledgeLevels,
+      ])] })
     })
+    const prerequisitesByLevel = new Map<string, TargetRoleGraphSkillDto[]>()
+    for (const skill of filteredReqSkills) {
+      const group = prerequisitesByLevel.get(skill.level || '') ?? []
+      group.push(skill)
+      prerequisitesByLevel.set(skill.level || '', group)
+    }
+    const derivedSkills = new Map<string, TargetRoleGraphSkillDto>()
+    const prerequisiteEdges = new Map<string, PrerequisiteEdgeDto>()
+    for (const targets of prerequisitesByLevel.values()) {
+      const projection = projectRolePrerequisites(targets, graphData.prerequisites)
+      for (const skill of projection.derivedSkills) {
+        if (directSkills.has(skill.skillId)) continue
+        const existing = derivedSkills.get(skill.skillId)
+        derivedSkills.set(skill.skillId, { ...skill, status: 'UNKNOWN', requiredKnowledgeLevels: [...new Set([
+          ...(existing?.requiredKnowledgeLevels ?? []), ...skill.requiredKnowledgeLevels,
+        ])] })
+      }
+      for (const edge of projection.relations) {
+        prerequisiteEdges.set(JSON.stringify([edge.sourceSkillId, edge.targetSkillId, edge.dependentKnowledgeLevel, edge.prerequisiteKnowledgeLevel]), edge)
+      }
+    }
+    const prereqs = showPrerequisites ? [...prerequisiteEdges.values()] : []
+    const uniqueSkills = [...directSkills.values(), ...(showPrerequisites ? derivedSkills.values() : [])]
 
     const lastCompRowY = compStartY + Math.max(0, compRowsCount - 1) * compRowGapY
     const skillStartY = lastCompRowY + 165
@@ -631,7 +669,7 @@ export function TargetRoleGraphModal({
       skillPosMap.set(skill.skillId, pos)
     })
 
-    filteredReqSkills.forEach((skill) => {
+    uniqueSkills.forEach((skill) => {
       if (!skill.skillId) return
       const hasIncomingPrereq = prereqs.some((p) => p.targetSkillId === skill.skillId)
       const nodeLevel = hasIncomingPrereq ? 4 : 3
@@ -669,6 +707,11 @@ export function TargetRoleGraphModal({
           status: skill.status || 'ACTIVE',
         },
       })
+    })
+
+    // Prerequisite-only nodes have no direct Role/Level or Competency assignment.
+    filteredReqSkills.forEach((skill) => {
+      if (!skill.skillId) return
 
       // Directed edge: (:Competency)-[:HAS_SKILL]->(:MicroSkill)
       // A competency connects to a micro-skill with HAS_SKILL strictly if the competency contains that skill
@@ -745,11 +788,11 @@ export function TargetRoleGraphModal({
     prereqs.forEach((p) => {
       if (seenNodeIds.has(p.sourceSkillId) && seenNodeIds.has(p.targetSkillId)) {
         addEdgeSafely({
-          id: `prereq-${p.sourceSkillId}-${p.targetSkillId}`,
+          id: JSON.stringify(['prerequisite', p.sourceSkillId, p.targetSkillId, p.dependentKnowledgeLevel, p.prerequisiteKnowledgeLevel]),
           from: p.sourceSkillId,
           to: p.targetSkillId,
           label: 'Prerequisite',
-          title: `Prerequisite: ${p.sourceSkillCode || p.sourceSkillId} requires ${p.targetSkillCode || p.targetSkillId}`,
+          title: `Prerequisite: ${p.sourceSkillCode || p.sourceSkillId} (${formatRequiredKnowledge(p.dependentKnowledgeLevel ? [p.dependentKnowledgeLevel] : [], t)}) requires ${p.targetSkillCode || p.targetSkillId} (${formatRequiredKnowledge(p.prerequisiteKnowledgeLevel ? [p.prerequisiteKnowledgeLevel] : [], t)})`,
           font: {
             size: 8,
             color: '#DC2626',
@@ -969,19 +1012,8 @@ export function TargetRoleGraphModal({
 
       const handleFitGraph = () => {
         if (!networkRef.current) return
-        networkRef.current.fit({
-          animation: { duration: 300, easingFunction: 'easeInOutQuad' },
-        })
-        setTimeout(() => {
-          if (!networkRef.current) return
-          const currentScale = networkRef.current.getScale()
-          if (currentScale < 0.8) {
-            networkRef.current.moveTo({
-              scale: 0.85,
-              animation: { duration: 250, easingFunction: 'easeInOutQuad' },
-            })
-          }
-        }, 350)
+        networkRef.current.fit({ animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? false : { duration: 300, easingFunction: 'easeInOutQuad' } })
       }
 
       network.once('stabilizationIterationsDone', handleFitGraph)
@@ -1024,7 +1056,7 @@ export function TargetRoleGraphModal({
       }
       networkRef.current = null
     }
-  }, [graphData, layoutMode, loading, role, propLevels, roleId, selectedLevelFilter, searchQuery, t, allCompetencies, allModules])
+  }, [graphData, layoutMode, loading, role, propLevels, roleId, selectedLevelFilter, searchQuery, t, allCompetencies, allModules, showPrerequisites])
 
   return (
     <Dialog
@@ -1169,13 +1201,8 @@ export function TargetRoleGraphModal({
             className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
             onClick={() => {
               if (!networkRef.current) return
-              networkRef.current.fit({ animation: { duration: 300, easingFunction: 'easeInOutQuad' } })
-              setTimeout(() => {
-                if (!networkRef.current) return
-                if (networkRef.current.getScale() < 0.8) {
-                  networkRef.current.moveTo({ scale: 0.85, animation: { duration: 200, easingFunction: 'easeInOutQuad' } })
-                }
-              }, 350)
+              networkRef.current.fit({ animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? false : { duration: 300, easingFunction: 'easeInOutQuad' } })
             }}
             title="Reset View"
             aria-label="Reset View"
@@ -1229,6 +1256,13 @@ export function TargetRoleGraphModal({
           </div>
         )}
 
+        {prerequisiteError && !loading && !error && (
+          <div role="status" className="absolute bottom-20 left-4 z-20 max-w-sm rounded-lg border border-border bg-card p-3 text-sm shadow-sm">
+            <p>{language === 'vi' ? 'Chưa tải được đầy đủ kỹ năng tiên quyết.' : 'Additional prerequisite skills could not be loaded.'}</p>
+            <Button variant="ghost" size="sm" onClick={() => void loadGraph()}>{language === 'vi' ? 'Thử lại' : 'Retry'}</Button>
+          </div>
+        )}
+
         {/* Floating Bottom-Right Legend */}
         <div className="absolute bottom-4 right-4 z-20 flex flex-wrap items-center gap-3 bg-card/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-border text-[11px] text-muted-foreground shadow-sm pointer-events-auto">
           <div className="flex items-center gap-1.5 font-medium text-foreground">
@@ -1255,10 +1289,14 @@ export function TargetRoleGraphModal({
             <span className="h-0.5 w-3 bg-cyan-600 inline-block" />
             <span className="text-cyan-700 font-medium">Teaches</span>
           </div>
-          <div className="flex items-center gap-1.5">
-            <span className="h-0.5 w-3 bg-destructive border-dashed inline-block" />
-            <span className="text-destructive font-medium">Prerequisite</span>
-          </div>
+          <button type="button" aria-pressed={showPrerequisites}
+            title={language === 'vi' ? 'Bật/tắt kỹ năng và quan hệ tiên quyết' : 'Toggle prerequisite skills and relationships'}
+            onClick={() => { setShowPrerequisites(value => !value); setSelectedNode(null) }}
+            className="flex items-center gap-1.5 rounded-md px-2 py-1 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <span className="w-4 border-t-2 border-dashed border-destructive" aria-hidden="true" />
+            <span className={showPrerequisites ? 'text-destructive font-semibold' : 'text-muted-foreground font-medium'}>Prerequisite</span>
+            {showPrerequisites ? <Eye size={14} aria-hidden="true" /> : <EyeOff size={14} aria-hidden="true" />}
+          </button>
         </div>
 
         {/* Floating Element Inspector Panel (Opens on LEFT side when clicking any node in the graph) */}
@@ -1444,23 +1482,21 @@ export function TargetRoleGraphModal({
                       <span className="text-muted-foreground text-[11px] font-semibold block">
                         Required Prerequisites:
                       </span>
-                      {(graphData?.prerequisites || []).filter((p) => p.targetSkillId === selectedNode.skillId).length === 0 ? (
+                      {selectedPrerequisites.length === 0 ? (
                         <div className="text-[11px] text-muted-foreground italic p-2 bg-muted/20 rounded border border-border">
-                          No internal prerequisites for this role requirement.
+                          {language === 'vi' ? 'Không có kỹ năng tiên quyết phù hợp với yêu cầu này.' : 'No applicable prerequisites for this role requirement.'}
                         </div>
                       ) : (
-                        (graphData?.prerequisites || [])
-                          .filter((p) => p.targetSkillId === selectedNode.skillId)
-                          .map((p) => (
+                        selectedPrerequisites.map((p) => (
                             <div
-                              key={`${p.sourceSkillId}-${p.targetSkillId}`}
+                              key={JSON.stringify([p.sourceSkillId, p.targetSkillId, p.dependentKnowledgeLevel, p.prerequisiteKnowledgeLevel])}
                               className="p-2 rounded bg-muted/20 border border-border text-[11px] flex items-center justify-between"
                             >
                               <span className="font-mono text-primary font-bold">
-                                {p.sourceSkillCode || p.sourceSkillId}
+                                {p.targetSkillCode || p.targetSkillId}
                               </span>
                               <Badge variant="outline" className="text-[10px]">
-                                Prerequisite
+                                {formatRequiredKnowledge(p.prerequisiteKnowledgeLevel ? [p.prerequisiteKnowledgeLevel] : [], t)}
                               </Badge>
                             </div>
                           ))

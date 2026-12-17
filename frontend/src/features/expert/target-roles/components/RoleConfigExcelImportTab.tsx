@@ -1,12 +1,11 @@
 import * as React from 'react'
 import * as XLSX from 'xlsx'
 import {
-  FileSpreadsheet,
   Download,
   UploadCloud,
   CheckCircle2,
   AlertTriangle,
-  Sparkles,
+  Loader2,
   RotateCcw,
   FileCheck2,
 } from 'lucide-react'
@@ -335,97 +334,65 @@ export function RoleConfigExcelImportTab({
   const warningCount = parsedRows.filter((r) => r.warning).length
 
   return (
-    <div className="space-y-4 text-xs">
-      {/* Template Download Card */}
-      <Card className="border border-primary/20 bg-primary/5">
-        <CardContent className="p-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0 border border-primary/30">
-              <FileSpreadsheet className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="font-semibold text-foreground text-xs">
-                Download Official Role Configuration Template
-              </p>
-              <p className="text-[11px] text-muted-foreground">
-                Includes sample mappings for {role.title} ({role.code}) and formatting rules.
-              </p>
-            </div>
-          </div>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={handleDownloadTemplate}
-            leftIcon={<Download className="h-3.5 w-3.5 text-primary" />}
-            className="border-primary/30 text-primary hover:bg-primary/10"
-          >
-            Download Excel Template
-          </Button>
-        </CardContent>
-      </Card>
-
-      {/* Drag & Drop Upload Zone */}
-      <div
-        onDragOver={(e) => {
-          e.preventDefault()
-          setIsDragging(true)
-        }}
-        onDragLeave={() => setIsDragging(false)}
-        onDrop={handleDrop}
-        onClick={() => fileInputRef.current?.click()}
-        className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-all ${
-          isDragging
-            ? 'border-primary bg-primary/10 shadow-xs'
-            : 'border-border hover:border-primary/50 hover:bg-muted/30 bg-card'
-        }`}
-      >
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept=".xlsx, .xls"
-          onChange={handleFileChange}
-          className="hidden"
-        />
-        <div className="flex flex-col items-center justify-center gap-2">
-          <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center text-muted-foreground">
-            <UploadCloud className="h-5 w-5 text-primary" />
-          </div>
-          <div>
-            <p className="font-semibold text-foreground text-xs">
-              {selectedFileName ? selectedFileName : 'Click to select or drag and drop your Excel file here'}
-            </p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">
-              Supports Microsoft Excel (.xlsx, .xls) with columns for Level, Competency, and Micro-skill.
-            </p>
-          </div>
-          {isProcessing && (
-            <div className="flex items-center gap-1.5 text-xs text-primary font-medium mt-1">
-              <Sparkles className="h-3.5 w-3.5 animate-spin" />
-              <span>Processing spreadsheet...</span>
-            </div>
-          )}
+    <div className="space-y-5 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0 space-y-1">
+          <h3 className="text-[length:var(--text-subsection)] font-semibold text-foreground">Import role configuration</h3>
+          <p className="text-sm text-muted-foreground">Upload a spreadsheet, review the mappings, then apply them to this draft.</p>
         </div>
+        <Button type="button" variant="outline" onClick={handleDownloadTemplate} leftIcon={<Download size={17} aria-hidden="true" />}>
+          Download Excel template
+        </Button>
       </div>
+        <Card
+          onDragOver={(event) => {
+            event.preventDefault()
+            setIsDragging(true)
+          }}
+          onDragLeave={() => setIsDragging(false)}
+          onDrop={handleDrop}
+          className={`flex min-w-0 flex-col gap-4 border-2 border-dashed py-0 motion-safe:transition-colors sm:flex-row sm:items-center sm:justify-between ${
+            isDragging ? 'border-primary bg-secondary' : 'border-border bg-card'
+          }`}
+        >
+          <input ref={fileInputRef} type="file" accept=".xlsx, .xls" onChange={handleFileChange} className="hidden" />
+          <CardHeader className="min-w-0 gap-2 p-4 pb-0 sm:p-6">
+            <span className="grid size-10 place-items-center rounded-lg bg-secondary text-primary">
+              <UploadCloud size={20} aria-hidden="true" />
+            </span>
+            <CardTitle className="break-words text-[length:var(--text-card)]">{selectedFileName || 'Upload Excel file'}</CardTitle>
+            <CardDescription className="text-sm">
+              Choose or drop a .xlsx or .xls file with Level, Competency and Micro-skill columns.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex shrink-0 flex-col items-start gap-3 p-4 pt-0 sm:items-end sm:p-6 sm:pl-0">
+            <Button type="button" variant="secondary" onClick={() => fileInputRef.current?.click()} leftIcon={<UploadCloud size={17} aria-hidden="true" />}>
+              {selectedFileName ? 'Choose another file' : 'Choose Excel file'}
+            </Button>
+            {isProcessing && <span role="status" className="inline-flex items-center gap-1.5 text-primary">
+              <Loader2 size={15} aria-hidden="true" className="motion-safe:animate-spin" /> Processing spreadsheet…
+            </span>}
+          </CardContent>
+        </Card>
 
       {/* Preview Section */}
       {parsedRows.length > 0 && (
         <Card className="border border-border">
-          <CardHeader className="p-3 pb-2 border-b border-border">
+          <CardHeader className="border-b border-border p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <FileCheck2 className="h-4 w-4 text-primary" />
-                <CardTitle className="text-xs font-bold text-foreground">
+                <CardTitle className="text-[length:var(--text-card)]">
                   Configuration Preview ({parsedRows.length} Rows)
                 </CardTitle>
               </div>
               <div className="flex items-center gap-1.5">
-                <Badge variant="success" className="text-[10px] px-2 py-0.5">
+                <Badge variant="success" className="text-xs px-2 py-0.5">
                   <CheckCircle2 className="h-3 w-3 mr-1" />
                   {validCount} Ready
                 </Badge>
                 {warningCount > 0 && (
-                  <Badge variant="warning" className="text-[10px] px-2 py-0.5">
+                  <Badge variant="warning" className="text-xs px-2 py-0.5">
                     <AlertTriangle className="h-3 w-3 mr-1" />
                     {warningCount} Warnings
                   </Badge>
@@ -439,45 +406,44 @@ export function RoleConfigExcelImportTab({
                     setSelectedFileName(null)
                   }}
                   leftIcon={<RotateCcw className="h-3 w-3" />}
-                  className="text-muted-foreground h-6 px-2 text-[11px]"
                 >
                   Clear
                 </Button>
               </div>
             </div>
-            <CardDescription className="text-[11px] text-muted-foreground mt-0.5">
+            <CardDescription className="mt-1 text-sm">
               Verify level and skill assignments before applying them to the active draft role.
             </CardDescription>
           </CardHeader>
 
-          <CardContent className="p-0 max-h-64 overflow-y-auto [scrollbar-gutter:stable]">
-            <table className="w-full text-[11px] text-left border-collapse">
-              <thead className="bg-muted/50 border-b border-border sticky top-0 z-10 text-muted-foreground uppercase text-[10px] font-bold">
+          <CardContent className="overflow-x-auto p-0" tabIndex={0} aria-label="Configuration preview">
+            <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+              <thead className="border-b border-border bg-muted/50 text-[length:var(--text-caption)] font-semibold text-muted-foreground">
                 <tr>
                   <th className="py-2 px-3">Level</th>
                   <th className="py-2 px-3">Competency</th>
                   <th className="py-2 px-3">Micro-skill</th>
-                  <th className="py-2 px-3">Mastery</th>
+                  <th className="py-2 px-3">Knowledge level</th>
                   <th className="py-2 px-3">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
                 {parsedRows.map((r, idx) => (
                   <tr key={idx} className="hover:bg-muted/20 transition-colors">
-                    <td className="py-1.5 px-3 font-semibold text-foreground">
-                      <Badge variant="outline" className="text-[10px]">
+                    <td className="px-3 py-3 font-semibold text-foreground">
+                      <Badge variant="outline" className="text-xs">
                         {r.level}
                       </Badge>
                     </td>
-                    <td className="py-1.5 px-3">
+                    <td className="px-3 py-3">
                       <span className="font-medium text-foreground block">{r.competencyCode}</span>
-                      <span className="text-[10px] text-muted-foreground line-clamp-1">{r.competencyName}</span>
+                      <span className="break-words text-[length:var(--text-caption)] text-muted-foreground">{r.competencyName}</span>
                     </td>
-                    <td className="py-1.5 px-3">
+                    <td className="px-3 py-3">
                       <span className="font-medium text-foreground block">{r.skillCode}</span>
-                      <span className="text-[10px] text-muted-foreground line-clamp-1">{r.skillName}</span>
+                      <span className="break-words text-[length:var(--text-caption)] text-muted-foreground">{r.skillName}</span>
                     </td>
-                    <td className="py-1.5 px-3">
+                    <td className="px-3 py-3">
                       <Badge
                         variant={
                           r.knowledgeLevel === 'ADVANCED'
@@ -486,7 +452,7 @@ export function RoleConfigExcelImportTab({
                               ? 'warning'
                               : 'secondary'
                         }
-                        className="text-[10px] px-1.5 py-0.2"
+                        className="text-xs px-2 py-0.5"
                       >
                         {r.knowledgeLevel === 'ADVANCED'
                           ? 'Advanced'
@@ -495,15 +461,15 @@ export function RoleConfigExcelImportTab({
                             : 'Foundation'}
                       </Badge>
                     </td>
-                    <td className="py-1.5 px-3">
+                    <td className="px-3 py-3">
                       {r.warning ? (
-                        <span className="text-[10px] text-amber-700 flex items-center gap-1" title={r.warning}>
-                          <AlertTriangle className="h-3 w-3 shrink-0 text-amber-600" />
-                          <span className="line-clamp-1">{r.warning}</span>
+                        <span className="flex items-start gap-1 text-[length:var(--text-caption)]">
+                          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
+                          <span className="break-words">{r.warning}</span>
                         </span>
                       ) : (
-                        <span className="text-[10px] text-emerald-700 flex items-center gap-1 font-medium">
-                          <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-600" />
+                        <span className="flex items-center gap-1 text-[length:var(--text-caption)] font-medium text-success">
+                          <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
                           <span>Ready</span>
                         </span>
                       )}
@@ -517,11 +483,10 @@ export function RoleConfigExcelImportTab({
       )}
 
       {/* Action Footer */}
-      <div className="flex items-center justify-between pt-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
         <Button
           type="button"
           variant="outline"
-          size="sm"
           onClick={onCancel}
         >
           Back to Manual View
@@ -530,10 +495,9 @@ export function RoleConfigExcelImportTab({
         <Button
           type="button"
           variant="primary"
-          size="sm"
           disabled={parsedRows.length === 0}
           onClick={handleApply}
-          leftIcon={<Sparkles className="h-4 w-4" />}
+          leftIcon={<FileCheck2 className="h-4 w-4" aria-hidden="true" />}
           className="shadow-xs font-semibold"
         >
           Apply to Role Draft ({parsedRows.length} Rows)
