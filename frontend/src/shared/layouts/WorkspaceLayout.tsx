@@ -23,6 +23,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Sliders,
+  Sparkles,
   Target,
   User,
   Users,
@@ -199,6 +200,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
         href: '/employee/pathway',
         icon: <GitFork size={15} />,
       },
+      { label: 'RIASEC', href: '/employee/riasec', icon: <Sparkles size={15} /> },
       { label: t('nav.mySkills'), href: '/employee/my-skills', icon: <Award size={15} /> },
     ]
   } else if (isExpert) {
@@ -397,7 +399,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
       )
     }
     if (itemHref === '/employee/riasec') {
-      return path === '/employee/riasec' || path === '/learner/riasec'
+      return path === '/employee/riasec' || path.startsWith('/employee/riasec/') || path === '/learner/riasec'
     }
     if (itemHref === '/employee/guidance') {
       return path === '/employee/guidance'

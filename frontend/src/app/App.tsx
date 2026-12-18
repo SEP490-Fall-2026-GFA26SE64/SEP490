@@ -27,6 +27,7 @@ const ResetPasswordPage = lazy(() => import('../features/auth/ResetPasswordPage'
 const MemberActivationPage = lazy(() => import('../features/subscription/WorkspaceLoginPage').then(module => ({ default: module.MemberActivationPage })))
 const AssessmentPage = lazy(() => import('../features/employee/assessment/AssessmentPage').then(module => ({ default: module.AssessmentPage })))
 const RiasecAttemptPage = lazy(() => import('../features/employee/riasec/RiasecExperience').then(module => ({ default: module.RiasecAttemptPage })))
+const RiasecPage = lazy(() => import('../features/employee/riasec/RiasecPage').then(module => ({ default: module.RiasecPage })))
 const RiasecRedirect = lazy(() => import('../features/employee/riasec/riasecNavigation').then(module => ({ default: module.RiasecRedirect })))
 const EmployeeBaselineRoute = lazy(() => import('../features/employee/baseline-assessment/EmployeeBaselinePage').then(module => ({ default: module.EmployeeBaselineRoute })))
 const MySkillsPage = lazy(() => import('../features/employee/baseline-assessment/MySkillsPage').then(module => ({ default: module.MySkillsPage })))
@@ -108,7 +109,7 @@ export default function App() {
             <Route path="/employee/overview" element={<EmployeeOverviewPage />} />
             <Route path="/employee/upskilling" element={<EmployeeUpskillingPage />} />
             <Route path="/employee/target-roles" element={<EmployeeTargetRolesPage />} />
-            <Route path="/employee/riasec" element={<RiasecRedirect />} />
+            <Route path="/employee/riasec" element={<RiasecPage />} />
             <Route path="/employee/riasec/attempt/:attemptId" element={<RiasecAttemptPage />} />
             <Route path="/employee/guidance" element={<Navigate to="/employee/upskilling?tab=roles" replace />} />
             <Route path="/employee/pathway" element={<AdaptivePathwayPage />} />

@@ -3,6 +3,8 @@
 .employee-pathway-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}
 .employee-pathway-graph-pane{min-width:0;container:pathway-canvas / inline-size}
 .employee-pathway-timeline{min-width:0;padding:4px}
+.employee-requirement-graph.is-review .employee-pathway-layout{grid-template-columns:minmax(0,1fr)}
+.employee-requirement-graph.is-review .employee-graph-viewport{height:clamp(22rem,52dvh,38rem)}
 .employee-graph-viewport{height:clamp(28rem,72svh,54rem);position:relative;overflow:auto;overflow-anchor:none;scroll-padding:24px;scrollbar-gutter:stable;scrollbar-width:thin;overscroll-behavior:contain;border:1px solid hsl(var(--border));border-radius:calc(var(--radius)*1.5);background:hsl(var(--background))}
 .employee-graph-viewport:focus-visible{outline:2px solid hsl(var(--ring));outline-offset:2px}
 .employee-graph-zoom-space{position:relative;width:100%;overflow:visible}

@@ -11,7 +11,7 @@ import { Text } from '../../../shared/components/typography/Text'
 import { Badge } from '../../../shared/components/ui/Badge'
 import { Button, buttonVariants } from '../../../shared/components/ui/Button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../../shared/components/ui/Card'
-import { Dialog, DialogBody, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '../../../shared/components/ui/Dialog'
+import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from '../../../shared/components/ui/Dialog'
 import { Input } from '../../../shared/components/ui/Input'
 import { EmptyState } from '../../../shared/components/ui/EmptyState'
 import { LoadingCard } from '../../../shared/components/ui/LoadingCard'
@@ -19,6 +19,7 @@ import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { StatCard } from '../../../shared/components/ui/StatCard'
 import { WorkspaceLayout } from '../../../shared/layouts/WorkspaceLayout'
 import { RequirementModuleEditor } from './RequirementModuleEditor'
+import { PathwayApprovalDialog } from './PathwayApprovalDialog'
 import { useToast } from '../../../shared/hooks/useToast'
 
 export function RequirementPathwayReviewQueue() {
@@ -97,12 +98,7 @@ export function RequirementPathwayReviewDetail({ scope, id }: { scope: string; i
     </>}
 
     {rejecting && d && <Dialog open onOpenChange={open => { if (!open && !blocked) setRejecting(false) }} ariaLabel={t('moduleReview.reject')}><DialogHeader><DialogTitle>{t('moduleReview.reject')}</DialogTitle></DialogHeader><DialogBody><Input aria-label={t('initialPathway.rejectionReason')} placeholder={t('initialPathway.rejectionReason')} maxLength={4000} value={reason} disabled={blocked} onChange={event => setReason(event.target.value)} /></DialogBody><DialogFooter><Button variant="outline" disabled={blocked} onClick={() => setRejecting(false)}>{t('initialPathway.cancel')}</Button><Button variant="destructive" disabled={blocked || !reason.trim()} onClick={() => void send(ruleReviewCommand(id, d, 'rejection', undefined, reason.trim()))}>{t('moduleReview.reject')}</Button></DialogFooter></Dialog>}
-    {approval && d && <Dialog open className="max-w-lg" onOpenChange={open => { if (!open && !blocked) setApproval(null) }} ariaLabel={t('moduleReview.approve')}><DialogHeader><DialogTitle><Compass className="size-5 text-primary" />{language === 'vi' ? 'Duyệt lộ trình' : 'Approve pathway'}</DialogTitle><DialogDescription>{language === 'vi' ? 'Kiểm tra nội dung đã lưu trước khi xác nhận.' : 'Review the saved learning plan before confirming.'}</DialogDescription></DialogHeader>
-      <DialogBody className="space-y-4">
-        <div className="rounded-lg border border-primary/20 bg-secondary/40 p-4 space-y-3"><div><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t('initialPathway.reviewUi.employee')}</p><p className="mt-1 font-semibold text-foreground">{d.status.learnerName}</p></div><div className="border-t border-primary/15 pt-3"><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t('initialPathway.targetRole')}</p><p className="mt-1 font-semibold text-foreground">{d.status.roleName}</p><Badge variant="outline" className="mt-2">{d.status.levelName}</Badge></div></div>
-        <div className="space-y-2"><p className="text-caption font-semibold text-foreground">{language === 'vi' ? 'Nội dung được duyệt' : 'Learning plan to approve'} <span className="text-primary">({d.plan.steps.filter(step => step.kind === 'REQUIRED').length})</span></p>{d.plan.steps.filter(step => step.kind === 'REQUIRED').map((step, index) => <div key={step.id} className="rounded-lg border border-border bg-card p-3 space-y-2"><p className="font-semibold text-foreground">{index + 1}. {step.requirement.skillName}</p><Badge variant="secondary">{t('knowledgeLevel.' + step.requirement.knowledgeLevel)}</Badge>{step.options.map(module => <p key={module.moduleId + ':' + module.moduleRevision} className="border-l-2 border-primary/30 pl-3 text-body-sm text-foreground">{module.title}</p>)}{step.certificate && <p className="border-l-2 border-primary/30 pl-3 text-body-sm text-foreground">{step.certificate.name}</p>}</div>)}</div>
-        <Text variant="caption">{language === 'vi' ? 'Sau khi duyệt, nhân viên có thể bắt đầu học theo lộ trình này.' : 'Approval lets the employee begin learning from this plan.'}</Text>
-      </DialogBody><DialogFooter><Button variant="outline" disabled={blocked} onClick={() => setApproval(null)}>{t('initialPathway.cancel')}</Button><Button disabled={blocked} onClick={() => void send(approval)}>{t('moduleReview.approve')}</Button></DialogFooter></Dialog>}
+    {approval && d && <PathwayApprovalDialog detail={d} blocked={blocked} busy={busy} onClose={() => setApproval(null)} onApprove={() => void send(approval)} />}
 
   </div>
 }
