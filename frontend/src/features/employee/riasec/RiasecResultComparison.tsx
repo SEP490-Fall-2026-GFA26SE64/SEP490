@@ -22,8 +22,8 @@ export function RiasecResultComparison({ result, activeIds, navigation, footer }
   const recommendations = result.aiStatus === 'SUCCEEDED' ? (result.recommendations ?? []).slice(0, 3) : []
   const comparison = recommendations.find(r => r.position.id === (hovered ?? focused ?? pinned))
   return <>
-    <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]" data-testid="riasec-comparison">
-      <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+    <div className="grid min-w-0 items-stretch gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]" data-testid="riasec-comparison">
+      <div className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm">
         {navigation}
         <RiasecRadarPanel scores={result.scores} comparison={comparison?.position} />
         {footer}

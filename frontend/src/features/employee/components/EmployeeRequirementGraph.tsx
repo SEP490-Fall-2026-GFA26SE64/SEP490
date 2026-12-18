@@ -1,4 +1,4 @@
-import { useCallback, useId, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Award, BookOpen, CheckCircle2, ChevronDown, LocateFixed, Lock, Flag, Crosshair, ZoomIn, ZoomOut } from 'lucide-react'
 import type { RuleModuleOption, RulePathway, RuleStep } from '../../../shared/api/requirementPathway'
@@ -60,13 +60,23 @@ function linkedSelection(steps: RuleStep[], params: URLSearchParams): Selection 
   return { stepId: step.id, ...(step.requirement.provision === 'CERTIFICATE_ONLY' && step.certificate ? { certificateOnly: true } : {}) }
 }
 
-export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentState, onCertificate, onInteractionLockChange }: {
-  pathway: RulePathway; steps: RuleStep[]; preview: boolean
-  assessmentState: ReturnType<typeof usePathwayAssessmentStates>; onCertificate?: (step: RuleStep) => void; onInteractionLockChange?: (locked: boolean) => void
-}) {
+type GraphProps = {
+  steps: RuleStep[]; preview: boolean
+  onCertificate?: (step: RuleStep) => void; onInteractionLockChange?: (locked: boolean) => void
+} & ({
+  mode?: 'employee'; pathway: RulePathway; assessmentState: ReturnType<typeof usePathwayAssessmentStates>
+} | {
+  mode: 'review'; pathway: Pick<RulePathway, 'roleName' | 'levelName' | 'archived'>; assessmentState?: never
+})
+
+const noAssessment = () => null
+
+export function EmployeeRequirementGraph(props: GraphProps) {
+  const { pathway, steps, preview, assessmentState = noAssessment, onCertificate, onInteractionLockChange } = props
+  const review = props.mode === 'review'
   const { t, language } = useTranslation(), vi = language === 'vi', tr = (key: string) => t('rulePathway.' + key)
   const [params] = useSearchParams(), id = useId()
-  const deepLink = linkedSelection(steps, params)
+  const deepLink = review ? null : linkedSelection(steps, params)
   const groups = groupSkillBranches(steps)
   const current = steps.flatMap(step => step.options.map(option => ({ step, option })))
     .find(({ step, option }) => assessmentState(step, option) === 'inProgress')
@@ -81,7 +91,7 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
   })
   const [expandedSkill, setExpandedSkill] = useState<string | null>(() => {
     const initial = deepLink?.stepId ?? current?.step.id
-    return groups.find(group => group.steps.some(step => step.id === initial))?.key ?? null
+    return groups.find(group => group.steps.some(step => step.id === initial))?.key ?? (review ? groups[0]?.key ?? null : null)
   })
   const [showAll, setShowAll] = useState(false), [detailsOpen, setDetailsOpen] = useState(Boolean(deepLink)), [locked, setLocked] = useState(false)
   const updateLock = useCallback((value: boolean) => { setLocked(value); onInteractionLockChange?.(value) }, [onInteractionLockChange])
@@ -93,7 +103,7 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
   const nodes = useRef(new Map<string, HTMLElement>()), paths = useRef(new Map<string, SVGPathElement>())
   const clips = useRef(new Map<string, SVGRectElement>()), skillClips = useRef(new Map<string, SVGRectElement>())
   const motion = useRef<ViewportMotion | null>(deepLink ? { kind: 'reveal', key: nodeKey(deepLink), readyAt: 0, height: 0 } : null)
-  const [zoom, setZoom] = useState(0.8)
+  const [zoom, setZoom] = useState(review ? 0.65 : 0.8)
   const zoomLayout = useRef<HTMLDivElement>(null), zoomSpace = useRef<HTMLDivElement>(null)
   function changeZoom(next: number) {
     motion.current = null
@@ -142,7 +152,7 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
     else holdNode(nodeKey({ stepId: next.stepId }))
     const group = groups.find(item => item.steps.some(step => step.id === next.stepId))
     if (group) setExpandedSkill(group.key)
-    setSelection(next); setDetailsOpen(openDetails); setShowAll(false)
+    setSelection(next); setDetailsOpen(!review && openDetails); setShowAll(false)
   }
 
   // Batch geometry once per frame. Skill selection locates its header after layout
@@ -297,17 +307,19 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
   function choiceNode(step: RuleStep, option?: RuleModuleOption) {
     const choice: Selection = { stepId: step.id, ...(option ? { optionKey: moduleKey(option) } : { certificateOnly: true }) }, active = nodeKey(selected) === nodeKey(choice)
     const state = assessmentState(step, option)
-    return <Button key={nodeKey(choice)} ref={registerNode(nodeKey(choice))} variant="outline" disabled={locked} aria-pressed={active} aria-haspopup="dialog" onClick={() => select(choice, false, true)} className={cn('employee-graph-node employee-graph-choice', !option && 'is-certificate', active && 'is-selected', state === 'failed' && 'is-failed', option && (option.completedAt || option.startedAt) && 'is-started')}>
+    return <Button key={nodeKey(choice)} ref={registerNode(nodeKey(choice))} variant="outline" disabled={locked} aria-pressed={active} aria-haspopup={review ? undefined : 'dialog'} onClick={() => select(choice, false, true)} className={cn('employee-graph-node employee-graph-choice', !option && 'is-certificate', active && 'is-selected', state === 'failed' && 'is-failed', option && (option.completedAt || option.startedAt) && 'is-started')}>
       <span className="space-y-2"><span className="employee-graph-type">{option ? <BookOpen className="size-4 shrink-0" aria-hidden="true" /> : <Award className="size-4 shrink-0" aria-hidden="true" />}{tr(option ? 'graph.module' : 'graph.certificate')}</span><span className="block font-semibold">{option?.title ?? step.certificate?.name}</span>
-        <span className="block">{option ? <Badge variant={option.completedAt ? 'success' : option.startedAt ? 'warning' : 'outline'}>{tr(option.completedAt ? 'contentComplete' : option.startedAt ? 'started' : 'notStarted')}</Badge> : <Badge variant={step.certificateProgress?.status === 'APPROVED' ? 'success' : step.certificateProgress?.status === 'REJECTED' ? 'destructive' : step.certificateProgress?.status === 'PENDING' ? 'warning' : 'outline'}>{certificateReviewLabel(step, language) ?? tr('notStarted')}</Badge>}</span>
+        <span className="block">{review ? <Badge variant="outline">{t('moduleReview.included')}</Badge> : option ? <Badge variant={option.completedAt ? 'success' : option.startedAt ? 'warning' : 'outline'}>{tr(option.completedAt ? 'contentComplete' : option.startedAt ? 'started' : 'notStarted')}</Badge> : <Badge variant={step.certificateProgress?.status === 'APPROVED' ? 'success' : step.certificateProgress?.status === 'REJECTED' ? 'destructive' : step.certificateProgress?.status === 'PENDING' ? 'warning' : 'outline'}>{certificateReviewLabel(step, language) ?? tr('notStarted')}</Badge>}</span>
         <span className="block"><AssessmentStatus state={state} partialLabel={tr('employeeLabels.partiallyPassed')} /></span>
       </span>
     </Button>
   }
   function progressLabel(group: SkillBranch) {
+    if (review) return group.total + ' ' + (vi ? 'mức kiến thức' : group.total === 1 ? 'knowledge level' : 'knowledge levels')
     return group.total ? group.met + '/' + group.total + ' ' + (vi ? 'mức đã đạt' : group.total === 1 ? 'level met' : 'levels met') : tr('employeeLabels.state.BYPASSED')
   }
   function progressMeter(group: SkillBranch) {
+    if (review) return null
     return <span className="employee-graph-skill-meter" aria-hidden="true"><span style={{ width: (group.total ? group.met / group.total * 100 : 0) + '%' }} /></span>
   }
   function levelBranch(step: RuleStep) {
@@ -323,8 +335,8 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
           <span className="employee-graph-type"><Crosshair className="size-5 shrink-0" aria-hidden="true" /><span>{tr('detail.knowledge')}</span><ChevronDown className={cn('ml-auto size-4 shrink-0', open && 'rotate-180')} aria-hidden="true" /></span>
           <span className="block font-semibold">{t('knowledgeLevel.' + step.requirement.knowledgeLevel)}</span>
           <span className="flex flex-wrap items-center gap-2">{step.state === 'FULFILLED' && <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />}
-            <Badge variant={step.state === 'FULFILLED' ? 'success' : 'warning'}>{tr('employeeLabels.state.' + step.state)}</Badge>
-            {!requirementResolved(step) && step.learningLocked && <Lock className="size-4 shrink-0" aria-label={tr('employeeLabels.locked')} />}
+            <Badge variant={review ? 'secondary' : step.state === 'FULFILLED' ? 'success' : 'warning'}>{review ? t('moduleReview.included') : tr('employeeLabels.state.' + step.state)}</Badge>
+            {!review && !requirementResolved(step) && step.learningLocked && <Lock className="size-4 shrink-0" aria-label={tr('employeeLabels.locked')} />}
           </span>
           <span className="block text-caption">{tr('graph.options')}: {choices.length}</span>
         </span>
@@ -335,17 +347,21 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
     </div>
   }
   const required = steps.filter(step => step.kind === 'REQUIRED' && step.state !== 'BYPASSED'), tracked = required, achieved = tracked.filter(step => step.state === 'FULFILLED').length
-  return <div className="employee-requirement-graph"><div className="employee-pathway-layout"><div className="employee-pathway-graph-pane space-y-3">
-    <div className="flex flex-wrap items-center justify-between gap-3"><Text variant="body-sm">{vi ? 'Chọn kỹ năng để mở các mức kiến thức.' : 'Select a Skill to show its knowledge levels.'}</Text><div className="flex flex-wrap gap-2">
-      <Button variant="outline" disabled={locked} aria-pressed={showAll} onClick={() => { holdNode(skillNodeKey(selectedGroup.key)); setExpandedSkill(selectedGroup.key); setShowAll(value => !value) }}>{tr(showAll ? 'graph.focus' : 'graph.expandAll')}</Button>
+  const expandButton = <Button variant="outline" className={review ? 'bg-card shadow-sm' : undefined} disabled={locked} aria-pressed={showAll} onClick={() => { holdNode(skillNodeKey(selectedGroup.key)); setExpandedSkill(selectedGroup.key); setShowAll(value => review || !value) }}>{tr(!review && showAll ? 'graph.focus' : 'graph.expandAll')}</Button>
+  const CanvasFrame = review ? 'div' : Fragment
+  return <div className={cn('employee-requirement-graph', review && 'is-review')}><div className="employee-pathway-layout"><div className={cn('employee-pathway-graph-pane', !review && 'space-y-3')}>
+    {!review && <div className="flex flex-wrap items-center justify-between gap-3"><Text variant="body-sm">{vi ? 'Chọn kỹ năng để mở các mức kiến thức.' : 'Select a Skill to show its knowledge levels.'}</Text><div className="flex flex-wrap gap-2">
+      {expandButton}
       <Button variant="outline" disabled={locked || !current || pathway.archived} onClick={() => { if (current) select({ stepId: current.step.id, optionKey: moduleKey(current.option) }, true) }}><LocateFixed className="mr-2 size-4" aria-hidden="true" />{tr('graph.current')}</Button>
       <Button variant="secondary" disabled={locked} aria-haspopup="dialog" onClick={() => { setExpandedSkill(selectedGroup.key); setDetailsOpen(true) }}>{tr('graph.details')}</Button>
-    </div></div>
-    <div className="flex flex-wrap items-center gap-2" role="group" aria-label={tr('employeeLabels.zoom')}>
+    </div></div>}
+    {!review && <div className="flex flex-wrap items-center gap-2" role="group" aria-label={tr('employeeLabels.zoom')}>
       <Button variant="outline" size="icon" disabled={zoom <= 0.65} aria-label={tr('employeeLabels.zoomOut')} onClick={() => changeZoom(zoom - 0.1)}><ZoomOut className="size-4" aria-hidden="true" /></Button>
       <Button variant="outline" aria-label={tr('employeeLabels.resetZoom')} onClick={() => changeZoom(1)}>{Math.round(zoom * 100)}%</Button>
       <Button variant="outline" size="icon" disabled={zoom >= 1.5} aria-label={tr('employeeLabels.zoomIn')} onClick={() => changeZoom(zoom + 0.1)}><ZoomIn className="size-4" aria-hidden="true" /></Button>
-    </div>
+    </div>}
+    <CanvasFrame {...(review ? { className: 'employee-review-canvas' } : {})}>
+    {review && <div className="employee-review-canvas-controls">{expandButton}</div>}
     <div ref={viewport} className="employee-graph-viewport" role="region" aria-label={t('pathway.interactiveRoadmap')} tabIndex={0}>
       <div ref={zoomSpace} className="employee-graph-zoom-space"><div ref={zoomLayout} className="employee-graph-zoom-layout"><div ref={canvas} className="employee-graph-canvas">
         <svg className="employee-graph-wires" aria-hidden="true">
@@ -396,10 +412,11 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
       </div>
     </div>
     </div></div>
-    <div className="flex flex-wrap gap-x-5 gap-y-2"><Text variant="caption">{tr('graph.roleEdges')}</Text><Text variant="caption">{tr('graph.optionEdges')}</Text></div>
-    <Text variant="caption" role="status" aria-live="polite">{tr('graph.selected')}: {selectedStep.requirement.skillName}{selected.optionKey ? ' · ' + selectedStep.options.find(option => moduleKey(option) === selected.optionKey)?.title : selected.certificateOnly ? ' · ' + selectedStep.certificate?.name : ''}</Text>
+    </CanvasFrame>
+    {!review && <><div className="flex flex-wrap gap-x-5 gap-y-2"><Text variant="caption">{tr('graph.roleEdges')}</Text><Text variant="caption">{tr('graph.optionEdges')}</Text></div>
+    <Text variant="caption" role="status" aria-live="polite">{tr('graph.selected')}: {selectedStep.requirement.skillName}{selected.optionKey ? ' · ' + selectedStep.options.find(option => moduleKey(option) === selected.optionKey)?.title : selected.certificateOnly ? ' · ' + selectedStep.certificate?.name : ''}</Text></>}
     </div>
-    <aside tabIndex={0} className="employee-pathway-timeline" aria-label={t('pathway.adaptiveTimeline')}>
+    {!review && <aside tabIndex={0} className="employee-pathway-timeline" aria-label={t('pathway.adaptiveTimeline')}>
       <section className="rounded-xl border border-border bg-card p-4" aria-labelledby={id + '-timeline'}><div className="flex flex-wrap items-center justify-between gap-2"><Heading id={id + '-timeline'} level={2} size="card">{t('pathway.adaptiveTimeline')}</Heading><Text as="span" variant="caption" tone="foreground" className="ml-auto font-semibold">{tr('employeeLabels.requirementsMet')}: {achieved}/{tracked.length}</Text></div><Text variant="caption" className="mt-2">{tr('graph.timelineHelp')}</Text><ol className="employee-pathway-mini-timeline mt-4">{groups.map((group, index) => {
         const first = group.steps[0], open = showAll || expandedSkill === group.key, full = group.total > 0 && group.met === group.total
         return <li key={group.key}>
@@ -419,7 +436,7 @@ export function EmployeeRequirementGraph({ pathway, steps, preview, assessmentSt
           </li>)}</ol>}
         </li>
       })}</ol></section>
-    </aside></div>
-    {detailsOpen && <RequirementDetails key={nodeKey(selected)} pathway={pathway} step={selectedStep} assessmentState={assessmentState} preview={preview} optionKey={selected.optionKey} certificateOnly={selected.certificateOnly} onClose={closeDetails} onCertificate={onCertificate} onLockChange={updateLock} onSelectStep={step => select({ stepId: step.id }, true)} />}
+    </aside>}</div>
+    {props.mode !== 'review' && detailsOpen && <RequirementDetails key={nodeKey(selected)} pathway={props.pathway} step={selectedStep} assessmentState={assessmentState} preview={preview} optionKey={selected.optionKey} certificateOnly={selected.certificateOnly} onClose={closeDetails} onCertificate={onCertificate} onLockChange={updateLock} onSelectStep={step => select({ stepId: step.id }, true)} />}
   </div>
 }

@@ -1,0 +1,42 @@
+.pathway-approval-grid{display:grid;grid-template-areas:"summary" "pathway";grid-template-columns:minmax(0,1fr);min-width:0;align-items:start;gap:1.5rem}
+.pathway-approval-pathway{grid-area:pathway;display:flex;min-width:0;flex-direction:column;gap:.75rem}
+.pathway-approval-summary{grid-area:summary;container:approval-summary / inline-size}
+.pathway-approval-summary-content{display:flex;flex-direction:column;gap:.75rem;padding:1rem}
+@container approval-summary (max-width:19rem){
+  .pathway-approval-counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pathway-approval-counts>div:last-child{grid-column:1/-1}
+}
+.pathway-approval-dialog .employee-requirement-graph.is-review .employee-pathway-graph-pane{display:flex;min-height:0;flex-direction:column;gap:.75rem}
+.pathway-approval-dialog .employee-review-canvas{position:relative;min-width:0;isolation:isolate}
+.pathway-approval-dialog .employee-review-canvas-controls{position:absolute;right:.75rem;top:.75rem;z-index:5;max-width:calc(100% - 1.5rem)}
+.pathway-approval-dialog .employee-requirement-graph.is-review .employee-graph-canvas{padding-top:7rem}
+.pathway-approval-dialog .employee-requirement-graph.is-review .employee-graph-viewport{
+  background-color:hsl(var(--muted) / .55);
+  background-image:radial-gradient(hsl(var(--muted-foreground) / .24) 1.25px,transparent 1.25px);
+  background-size:24px 24px;
+  scrollbar-width:none;scrollbar-gutter:auto;-ms-overflow-style:none;
+}
+.pathway-approval-dialog .employee-graph-viewport::-webkit-scrollbar{display:none;width:0;height:0}
+@media(min-width:560px) and (max-width:1023px){
+  .pathway-approval-summary-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1rem}
+  .pathway-approval-target,.pathway-approval-counts{border-top:0;padding-top:0}
+  .pathway-approval-counts{gap:.375rem}
+  .pathway-approval-counts>div{padding-inline:.375rem}
+}
+@media(min-width:1024px){
+  .pathway-approval-grid{grid-template-areas:"pathway summary";grid-template-columns:minmax(0,1fr) 21rem}
+}
+@media(min-width:1024px) and (min-height:720px){
+  .pathway-approval-dialog{height:min(56rem,calc(100dvh - 3rem))}
+  .pathway-approval-dialog .pathway-approval-body{display:flex;overflow:hidden}
+  .pathway-approval-grid{min-height:0;flex:1}
+  .pathway-approval-summary{display:flex;flex-direction:column;height:100%;min-height:0}
+  .pathway-approval-summary-card{display:flex;flex:1;flex-direction:column;min-height:0}
+  .pathway-approval-summary-card>div:first-child{flex-shrink:0}
+  .pathway-approval-summary-content{flex:1;justify-content:space-between}
+  .pathway-approval-pathway{height:100%;min-height:0}
+  .pathway-approval-dialog .employee-requirement-graph.is-review{min-height:0;flex:1}
+  .pathway-approval-dialog .employee-requirement-graph.is-review .employee-pathway-layout{height:100%;min-height:0;align-items:stretch}
+  .pathway-approval-dialog .employee-review-canvas{display:flex;min-height:0;flex:1}
+  .pathway-approval-dialog .employee-requirement-graph.is-review .employee-graph-viewport{height:auto;min-height:0;flex:1}
+}

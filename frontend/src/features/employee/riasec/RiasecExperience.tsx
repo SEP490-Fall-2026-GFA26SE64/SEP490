@@ -29,7 +29,7 @@ export function RiasecAttemptPage() {
 }
 function Assessment({ active, attemptId }: { active: boolean; attemptId?: string }) {
   const navigate = useNavigate(), location = useLocation(), attemptPage = Boolean(attemptId)
-  const returnPath = '/employee/overview?tab=riasec'
+  const returnPath = '/employee/riasec'
   const openAttempt = (id: string) => navigate('/employee/riasec/attempt/' + encodeURIComponent(id), { state: { riasecEditorId: editorId } })
 
   const identity = useContext(WorkspaceSessionContext)?.identity
@@ -168,7 +168,7 @@ function Assessment({ active, attemptId }: { active: boolean; attemptId?: string
     })
   }
   const navigation = <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-3">
-    <div className="min-w-0"><Heading level={2} size="card">{copy('RIASEC occupational interest results', 'Kết quả sở thích nghề nghiệp RIASEC')}</Heading>
+    <div className="min-w-0"><Heading level={2} size="card">{copy('RIASEC interest results for job positions', 'Kết quả sở thích RIASEC cho các vị trí làm việc')}</Heading>
       {result && <Text variant="caption">{new Date(result.submittedAt).toLocaleString(vi ? 'vi-VN' : 'en-GB')} · {result.id === view?.currentId ? copy('Current', 'Hiện hành') : copy('History', 'Lịch sử')}</Text>}
     </div>
     <Button ref={historyTrigger} size="sm" variant="outline" onClick={() => { setHistoryIntent(undefined); changeHistoryOpen(true) }}>{copy('Result history', 'Danh sách kết quả')}</Button>

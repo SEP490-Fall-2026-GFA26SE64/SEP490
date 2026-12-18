@@ -86,6 +86,8 @@ public final class RequirementPathwayReviewService {
 
     public record SelectionPreview(Plan plan, RequirementPathwayValidationService.Checked validation) {}
 
+    public record DurationPreview(String state, Integer durationMonths) {}
+
     public record Detail(
         Summary status,
         Plan plan,
@@ -95,7 +97,8 @@ public final class RequirementPathwayReviewService {
         List<RulePathwayCatalog.Related> related,
         List<UUID> reorderableStepIds,
         List<UUID> bypassableStepIds,
-        List<CertificateCandidate> certificateCandidates
+        List<CertificateCandidate> certificateCandidates,
+        DurationPreview duration
     ) {}
 
     public record ReviewState(String status, Long basis) {}
@@ -199,7 +202,44 @@ public final class RequirementPathwayReviewService {
             var cert = providers.certificates().get(step.requirement().key());
             return new CertificateCandidate(step.id(), new CertificateReference(cert.id(), cert.version(), cert.name(),
                 cert.referenceUrl(), cert.description()));
-        }).toList());
+        }).toList(), durationPreview(row));
+    }
+
+    /** Display-only projection. Only firstApproval may persist or start the pathway clock. */
+    private DurationPreview durationPreview(RequirementPathwayJpaRepository.Row row) {
+        if (row.getTimingStartedAt() != null) {
+            return new DurationPreview("STARTED", row.getTimingDurationMonths());
+        }
+        if (row.getPreviouslyApproved()) {
+            return new DurationPreview("LEGACY_UNTIMED", null);
+        }
+        if (row.getArchivedAt() != null) {
+            return new DurationPreview("UNAVAILABLE", null);
+        }
+        var learner = new RoleBaselineFlow.Actor(row.getOrganizationId(), row.getLearnerId());
+        var selected = selections.current(learner)
+            .filter(value -> value.selectionId().equals(row.getSelectionId()) && value.revision() == row.getSelectionRevision());
+        if (selected.isEmpty()) {
+            return new DurationPreview("UNAVAILABLE", null);
+        }
+        try {
+            var role = admission.timingRole(row.getOrganizationId(), selected.get().role().id());
+            if (role.roleVersion() == null || role.roleVersion().isBlank()) {
+                return new DurationPreview("UNAVAILABLE", null);
+            }
+            int months = RoleBaselineFlow.pathwayDuration(role, selected.get().levelId(), selections.placement(learner).orElse(null));
+            return new DurationPreview("ESTIMATED", months);
+        } catch (RoleBaselineFlow.Failure failure) {
+            if (failure.status >= 500) {
+                throw failure;
+            }
+            return new DurationPreview("UNAVAILABLE", null);
+        } catch (InitialPathwayFailure failure) {
+            if (failure.status() >= 500) {
+                throw failure;
+            }
+            return new DurationPreview("UNAVAILABLE", null);
+        }
     }
 
     private static boolean canBypass(Step step, RulePathwayCatalog.Snapshot fresh) {

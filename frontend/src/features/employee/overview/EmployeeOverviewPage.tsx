@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
-import { ArrowRight, Award, Briefcase, Calendar, LayoutDashboard, Sparkles, Target } from 'lucide-react'
-import { useContext, useState } from 'react'
-import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
+import { ArrowRight, Award, Briefcase, Calendar, LayoutDashboard, Target } from 'lucide-react'
+import { useContext } from 'react'
+import { Link, Navigate, useLocation } from 'react-router-dom'
 import { WorkspaceSessionContext } from '../../../shared/auth/workspaceSession'
 import { Heading } from '../../../shared/components/typography/Heading'
 import { Text } from '../../../shared/components/typography/Text'
@@ -11,12 +11,11 @@ import { Card } from '../../../shared/components/ui/Card'
 import { PageHeader } from '../../../shared/components/ui/PageHeader'
 import { PageLoader } from '../../../shared/components/ui/PageLoader'
 import { Progress } from '../../../shared/components/ui/Progress'
-import { Tabs, SlidingTabsList, TabsTrigger } from '../../../shared/components/ui/Tabs'
 import { useTranslation } from '../../../shared/i18n/LanguageContext'
 import { WorkspaceLayout } from '../../../shared/layouts/WorkspaceLayout'
 import { attemptPath, employeeBaselineEnabled } from '../baseline-assessment/baselineApi'
 import { readAssignedKnowledgeRole } from '../baseline-assessment/assignedKnowledgeRoleApi'
-import { RiasecExperience } from '../riasec/RiasecExperience'
+import { RiasecRedirect } from '../riasec/riasecNavigation'
 import { requirementResolved } from '../components/certificateLearningStatus'
 import { OverviewNextAction } from './OverviewNextAction'
 import { employeePathwayPath, overviewRequirementPath } from './overviewNavigation'
@@ -29,6 +28,7 @@ export function EmployeeOverviewPage() {
   const location = useLocation()
   // Keep existing profile bookmarks working after moving the section to Achievements.
   if (location.hash === '#competency-profile') return <Navigate replace to={{ pathname: '/employee/my-skills', search: location.search, hash: '' }} />
+  if (new URLSearchParams(location.search).get('tab') === 'riasec') return <RiasecRedirect />
   return <WorkspaceLayout><OwnedEmployeeOverview key={JSON.stringify([identity?.organizationId, identity?.accountId, identity?.roles])} /></WorkspaceLayout>
 }
 
@@ -37,24 +37,16 @@ function OwnedEmployeeOverview() {
   const copy = (en: string, vn: string) => vi ? vn : en
   const identity = useContext(WorkspaceSessionContext)?.identity
   const enabled = Boolean(employeeBaselineEnabled && identity?.organizationId && identity?.accountId && identity.roles?.includes('EMPLOYEE'))
-  const [params, setParams] = useSearchParams()
-  const tab = params.get('tab') === 'riasec' ? 'riasec' : 'overview'
-  const [riasecOpened, setRiasecOpened] = useState(tab === 'riasec')
-  if (tab === 'riasec' && !riasecOpened) setRiasecOpened(true)
-  const setTab = (value: 'overview' | 'riasec') => {
-    if (value === 'riasec') setRiasecOpened(true)
-    setParams(previous => { const next = new URLSearchParams(previous); next.set('tab', value); return next })
-  }
   const overview = useQuery({
     queryKey: ['employee-role-overview', identity?.organizationId, identity?.accountId],
-    queryFn: ({ signal }) => readRoleOverview(signal), enabled: enabled && tab === 'overview', retry: false,
+    queryFn: ({ signal }) => readRoleOverview(signal), enabled, retry: false,
     staleTime: 15_000, refetchOnWindowFocus: false,
     refetchInterval: query => query.state.error ? false : roleOverviewPollInterval(query.state.data),
   })
   const assignment = useQuery({
     queryKey: ['knowledge-profile-assigned-role', identity?.organizationId, identity?.accountId],
     queryFn: ({ signal }) => readAssignedKnowledgeRole(identity!.organizationId!, identity!.accountId!, signal),
-    enabled: enabled && tab === 'overview', retry: false, staleTime: 15_000, refetchOnWindowFocus: true,
+    enabled, retry: false, staleTime: 15_000, refetchOnWindowFocus: true,
   })
   const denied = [overview.error, assignment.error].some(error => error && 'status' in error && [401, 403].includes(Number(error.status)))
   const real = enabled && !denied && !overview.isError ? overview.data : undefined
@@ -75,28 +67,8 @@ function OwnedEmployeeOverview() {
   const dataReady = Boolean(real)
   const baselineResume = real?.flow.progress.state === 'RESUME' && real.flow.progress.attemptId
   return <div className="employee-overview-container overview-progress-page overview-v4">
-    <PageHeader title={copy('Learning overview', 'Tổng quan học tập')} description={copy('Your next step and your progress, in one place.', 'Việc nên làm tiếp và tiến độ học tập của bạn.')} icon={<LayoutDashboard size={20} aria-hidden="true" />} actions={
-    <Tabs value={tab} onValueChange={value => setTab(value as 'overview' | 'riasec')} className="flex justify-end">
-      <SlidingTabsList role="tablist" aria-label={copy('Profile sections', 'Các mục hồ sơ')} className="w-auto">
-        {(['overview', 'riasec'] as const).map(value => <TabsTrigger key={value} value={value} role="tab" aria-selected={tab === value} tabIndex={tab === value ? 0 : -1}
-          className="gap-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          onKeyDown={event => {
-            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
-            event.preventDefault()
-            const next = event.key === 'Home' ? 'overview' : event.key === 'End' ? 'riasec' : value === 'overview' ? 'riasec' : 'overview'
-            setTab(next)
-            event.currentTarget.parentElement?.querySelector<HTMLButtonElement>('[data-value="' + next + '"]')?.focus()
-          }} data-value={value} id={'overview-' + value + '-tab'} aria-controls={'overview-' + value + '-panel'}>
-          {value === 'overview' ? <LayoutDashboard size={15} aria-hidden="true" /> : <Sparkles size={15} aria-hidden="true" />}
-          {value === 'overview' ? copy('Overview', 'Tổng quan') : 'RIASEC'}
-        </TabsTrigger>)}
-      </SlidingTabsList>
-    </Tabs>
-    } />
-    <div hidden={tab !== 'riasec'} role="tabpanel" id="overview-riasec-panel" aria-labelledby="overview-riasec-tab" className="min-w-0">
-      {(riasecOpened || tab === 'riasec') && <RiasecExperience scope={identity?.organizationId + ':' + identity?.accountId} active={tab === 'riasec'} enabled={Boolean(identity?.organizationId && identity?.accountId && identity.roles?.includes('EMPLOYEE'))} />}
-    </div>
-    {tab === 'overview' && <div role="tabpanel" id="overview-overview-panel" aria-labelledby="overview-overview-tab" className="space-y-5">
+    <PageHeader title={copy('Learning overview', 'Tổng quan học tập')} description={copy('Your next step and your progress, in one place.', 'Việc nên làm tiếp và tiến độ học tập của bạn.')} icon={<LayoutDashboard size={20} aria-hidden="true" />} />
+    <div className="space-y-5">
       {enabled && overview.isPending ? <PageLoader label={copy('Loading learning overview…', 'Đang tải tổng quan học tập…')} /> : !dataReady && <Card role="status" className="space-y-3 p-5">
         <Text variant="body-sm">{!enabled ? copy('Learning data is unavailable in this workspace.', 'Dữ liệu học tập chưa khả dụng trong workspace này.')
           : denied ? copy('Access denied. Your learning overview cannot be displayed.', 'Không có quyền truy cập tổng quan học tập.')
@@ -139,7 +111,7 @@ function OwnedEmployeeOverview() {
         <Card className="overview-v4-option"><div><Heading level={2} size="subsection" className="flex items-center gap-2"><Target size={20} className="text-primary" aria-hidden="true" />{t('nav.upskilling')}</Heading><Text variant="body-sm">{copy('Explore skills beyond your current plan.', 'Khám phá kỹ năng ngoài kế hoạch hiện tại.')}</Text></div><Link className={buttonVariants({ variant: 'outline' })} to="/employee/upskilling?tab=skills">{copy('Explore skills', 'Khám phá kỹ năng')}</Link></Card>
         <Card className="overview-v4-option"><div><Heading level={2} size="subsection" className="flex items-center gap-2"><Award className="text-primary" size={20} aria-hidden="true" />{t('nav.mySkills')}</Heading><Text variant="body-sm">{copy('Review your achieved skills and assessment evidence.', 'Xem kỹ năng đã đạt và minh chứng đánh giá.')}</Text></div><Link className={buttonVariants({ variant: 'outline' })} to="/employee/my-skills">{copy('View achievements', 'Xem thành tựu')}</Link></Card>
       </div>
-    </div>}
+    </div>
   </div>
 }
 
