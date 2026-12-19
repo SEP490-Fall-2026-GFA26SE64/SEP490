@@ -1,0 +1,9 @@
+.module-filters label { font-size: var(--text-xs); }
+
+@media (min-width: 768px) {
+  .module-directory th,
+  .module-directory td { text-align: left; vertical-align: top; }
+  .module-directory th:last-child,
+  .module-directory td:last-child { text-align: right; }
+  .module-directory td:first-child > div { justify-content: flex-start; }
+}

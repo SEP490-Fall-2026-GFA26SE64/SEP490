@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "skills": {
+    "Java Core": ["an invoice service that converts incoming rows into immutable records", "Validate input before constructing records.", "Use value equality to deduplicate records.", "Keep collection ownership at the service boundary."],
+    "Spring Boot": ["an order API with an optional notification component", "Make dependencies explicit with constructor injection.", "Validate configuration at startup.", "Keep HTTP error translation at the controller boundary."],
+    "JavaScript Runtime": ["a notification service awaiting several network calls", "Await the operation that subsequent work depends on.", "Handle rejected promises at the owning boundary.", "Bound concurrency when calling a shared service."],
+    "Express and NestJS": ["a customer API handling malformed JSON and missing customers", "Validate input before calling domain logic.", "Use a consistent response for missing resources.", "Route unexpected failures to centralized error handling."],
+    "TypeScript": ["an account form whose server response can have two shapes", "Model alternatives as a discriminated union.", "Narrow the type before using variant fields.", "Validate unknown external data before assigning a domain type."],
+    "React": ["a searchable catalog with a server request per filter", "Use stable record IDs as list keys.", "Keep user input separate from remote request state.", "Discard stale responses when filters change."],
+    "Test Design": ["an enrollment form with a maximum seat count", "Cover values below, at, and above the boundary.", "Choose expected outcomes before executing the test.", "Use independent setup for each case."],
+    "Playwright Automation": ["a checkout page that updates after a network response", "Prefer a user-facing accessible locator.", "Wait for the expected state through a web-first assertion.", "Use a separate browser context per independent scenario."],
+    "Python for Data": ["a monthly dataset with missing and duplicate entries", "Define how missing values are handled before aggregation.", "Choose a stable business key for duplicate detection.", "Report how many rows were excluded from the result."],
+    "Machine Learning Fundamentals": ["a support ticket classifier evaluated over time", "Keep evaluation data separate from model training.", "Fit transformations on training data before applying them to evaluation data.", "Inspect per-class errors when labels are imbalanced."],
+    "Scrum Practice": ["a sprint with a delayed external dependency", "Keep changes visible against the sprint goal.", "Let the team adapt the plan as facts change.", "Use the retrospective to agree on a concrete improvement."],
+    "Stakeholder Management": ["a rollout with two departments holding competing priorities", "Record each stakeholder's desired outcome.", "Identify the decision owner before escalating a trade-off.", "Confirm agreements and next steps with affected teams."],
+    "UX Research": ["an interview study about onboarding abandonment", "Recruit participants who match the research question.", "Ask about recent behavior with open questions.", "Separate observed behavior from inferred motivation."],
+    "Interaction Design": ["a multi-step form with validation and recovery", "Keep valid input when a submission fails.", "Place actionable errors next to the affected fields.", "Show progress in terms the user recognizes."],
+    "Linux Administration": ["a service whose disk usage grows after rotation", "Find which filesystem is full before changing it.", "Check open deleted files as well as visible file sizes.", "Confirm service health after controlled cleanup."],
+    "Docker": ["a worker that must start consistently across environments", "Pin the base image and build dependencies.", "Keep runtime secrets outside the image layers.", "Mount persistent state on a named volume."],
+    "Change Verification": ["a release for an existing internal workflow", "Describe the expected behavior before the change.", "Compare before and after for the same input.", "Record the evidence and any cases still unverified."],
+    "Technical Handoff": ["a team taking ownership of an unfamiliar workflow", "Record who owns each remaining action.", "Include reproducible steps and observable outcomes.", "Explain how to recover from a partial failure."],
+    "Workflow Documentation": ["an operator following a monthly procedure", "State prerequisites before the first action.", "Use an explicit condition for every choice.", "Describe a completion signal the operator can verify."]
+  }
+}

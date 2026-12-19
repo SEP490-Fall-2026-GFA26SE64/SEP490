@@ -1,0 +1,2513 @@
+[
+  {
+    "tc": "TC-WF02-F01",
+    "sheet": "TC-WF02-F01",
+    "functionName": "Verify creating a competency successfully with valid required fields",
+    "cases": [
+      {
+        "tc": "TC-WF02-F01",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Code: COMP-MSG",
+          "Name: Deep Learning",
+          "Description: Integrates services asynchronously with Kafka/RabbitMQ: topics, consumer groups, retries and idempotent consumers.",
+          "Micro-skills: \"\""
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Competency Created: Registered COMP-MSG successfully."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F01",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Code: COMP-MSG (Duplicate)",
+          "Name: Deep Learning",
+          "Description: Integrates services asynchronously with Kafka/RabbitMQ: topics, consumer groups, retries and idempotent consumers.",
+          "Micro-skills: \"\""
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "DuplicateCompetencyException"
+        ],
+        "logs": [
+          "Duplicate Competency Code: A competency with code \"COMP-MSG\" already exists in this organization."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F01",
+        "id": "UTCID03",
+        "type": "A",
+        "conditions": [
+          "Code: \"\"",
+          "Name: Deep Learning",
+          "Description: Integrates services asynchronously with Kafka/RabbitMQ: topics, consumer groups, retries and idempotent consumers.",
+          "Micro-skills: \"\""
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Competency code is strictly required."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F01",
+        "id": "UTCID04",
+        "type": "B",
+        "conditions": [
+          "Code: COMP-MSG",
+          "Name: AI (Boundary min 2 chars)",
+          "Description: Integrates services asynchronously with Kafka/RabbitMQ: topics, consumer groups, retries and idempotent consumers.",
+          "Micro-skills: \"\""
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Competency Created: Registered COMP-MSG successfully."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F01",
+        "id": "UTCID05",
+        "type": "A",
+        "conditions": [
+          "Code: COMP-MSG",
+          "Name: \"\"",
+          "Description: Integrates services asynchronously with Kafka/RabbitMQ: topics, consumer groups, retries and idempotent consumers.",
+          "Micro-skills: \"\""
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Competency name and description must be between 2 and 128 characters."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F01",
+        "id": "UTCID06",
+        "type": "B",
+        "conditions": [
+          "Code: COMP-MSG",
+          "Name: Deep Learning",
+          "Description: Async service integration with Kafka and RabbitMQ via topics, consumer groups, retries, and idempotent consumers for resilience. (Boundary max 128 char)",
+          "Micro-skills: \"\""
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Competency Created: Registered COMP-MSG successfully."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F01",
+        "id": "UTCID07",
+        "type": "A",
+        "conditions": [
+          "Code: COMP-MSG",
+          "Name: Deep Learning",
+          "Description: \"\"",
+          "Micro-skills: MS-REST-DESIGN"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Competency name and description must be between 2 and 128 characters."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F01",
+        "id": "UTCID08",
+        "type": "N",
+        "conditions": [
+          "Code: COMP-MSG",
+          "Name: Deep Learning",
+          "Description: Integrates services asynchronously with Kafka/RabbitMQ: topics, consumer groups, retries and idempotent consumers.",
+          "Micro-skills: MS-REST-DESIGN"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Competency Created: Registered COMP-MSG successfully."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F01",
+        "id": "UTCID09",
+        "type": "B",
+        "conditions": [
+          "Code: COMP-MSG",
+          "Name: AI (Boundary min 2 chars)",
+          "Description: Integrates services asynchronously with Kafka/RabbitMQ: topics, consumer groups, retries and idempotent consumers.",
+          "Micro-skills: MS-REST-DESIGN"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Competency Created: Registered COMP-MSG successfully."
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F02",
+    "sheet": "TC-WF02-F02",
+    "functionName": "Verify editting a competency successfully with valid required fields",
+    "cases": [
+      {
+        "tc": "TC-WF02-F02",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Code: COMP-MSG",
+          "Name: Messaging & Event-Driven Integration",
+          "Description: Integrates services asynchronously with Kafka/RabbitMQ: topics, consumer groups, retries and idempotent consumers.",
+          "Micro-skills: \"\""
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Competency Updated: Saved changes to COMP-MSG."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F02",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Code: COMP-MSG (Duplicate)",
+          "Name: Messaging & Event-Driven Integration",
+          "Description: Integrates services asynchronously with Kafka/RabbitMQ: topics, consumer groups, retries and idempotent consumers.",
+          "Micro-skills: \"\""
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "DuplicateCompetencyException"
+        ],
+        "logs": [
+          "Duplicate Competency Code: A competency with code \"COMP-MSG\" already exists in this organization."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F02",
+        "id": "UTCID03",
+        "type": "A",
+        "conditions": [
+          "Code: \"\"",
+          "Name: Messaging & Event-Driven Integration",
+          "Description: Integrates services asynchronously with Kafka/RabbitMQ: topics, consumer groups, retries and idempotent consumers.",
+          "Micro-skills: \"\""
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Competency code is strictly required."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F02",
+        "id": "UTCID04",
+        "type": "B",
+        "conditions": [
+          "Code: COMP-MSG",
+          "Name: AI (Boundary min 2 chars)",
+          "Description: Integrates services asynchronously with Kafka/RabbitMQ: topics, consumer groups, retries and idempotent consumers.",
+          "Micro-skills: \"\""
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Competency Updated: Saved changes to COMP-MSG."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F02",
+        "id": "UTCID05",
+        "type": "A",
+        "conditions": [
+          "Code: COMP-MSG",
+          "Name: \"\"",
+          "Description: Integrates services asynchronously with Kafka/RabbitMQ: topics, consumer groups, retries and idempotent consumers.",
+          "Micro-skills: \"\""
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Competency name and description must be between 2 and 128 characters."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F02",
+        "id": "UTCID06",
+        "type": "B",
+        "conditions": [
+          "Code: COMP-MSG",
+          "Name: Messaging & Event-Driven Integration",
+          "Description: Async service integration with Kafka and RabbitMQ via topics, consumer groups, retries, and idempotent consumers for resilience. (Boundary max 128 char)",
+          "Micro-skills: \"\""
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Competency Updated: Saved changes to COMP-MSG."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F02",
+        "id": "UTCID07",
+        "type": "A",
+        "conditions": [
+          "Code: COMP-MSG",
+          "Name: Messaging & Event-Driven Integration",
+          "Description: \"\"",
+          "Micro-skills: MS-REST-DESIGN"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Competency name and description must be between 2 and 128 characters."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F02",
+        "id": "UTCID08",
+        "type": "N",
+        "conditions": [
+          "Code: COMP-MSG",
+          "Name: Messaging & Event-Driven Integration",
+          "Description: Integrates services asynchronously with Kafka/RabbitMQ: topics, consumer groups, retries and idempotent consumers.",
+          "Micro-skills: MS-REST-DESIGN"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Competency Updated: Saved changes to COMP-MSG."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F02",
+        "id": "UTCID09",
+        "type": "B",
+        "conditions": [
+          "Code: COMP-MSG",
+          "Name: AI (Boundary min 2 chars)",
+          "Description: Integrates services asynchronously with Kafka/RabbitMQ: topics, consumer groups, retries and idempotent consumers.",
+          "Micro-skills: MS-REST-DESIGN"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Competency Updated: Saved changes to COMP-MSG."
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F03",
+    "sheet": "TC-WF02-F03",
+    "functionName": "Verify searching competencies by keyword in the Competency page.",
+    "cases": [
+      {
+        "tc": "TC-WF02-F03",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Searchbar (Code): COMP-API",
+          "Searchbar (Name): REST API Design & Security",
+          "Searchbar (Description): Designs consistent, versioned REST APIs and secures them with Spring Security, OAuth2 and JWT.",
+          "Filter (Department): Software Engineering",
+          "Filter (Job Position): Backend Engineer",
+          "Sort: Latest"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Found list of competencies"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F03",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Searchbar (Code): COMP-INVALID-99",
+          "Searchbar (Name): REST API Design & Security",
+          "Searchbar (Description): Designs consistent, versioned REST APIs and secures them with Spring Security, OAuth2 and JWT.",
+          "Filter (Department): Software Engineering",
+          "Filter (Job Position): Backend Engineer",
+          "Sort: Latest"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "No competencies match your search."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F03",
+        "id": "UTCID03",
+        "type": "A",
+        "conditions": [
+          "Searchbar (Code): COMP-API",
+          "Searchbar (Name): Invalid name",
+          "Searchbar (Description): Designs consistent, versioned REST APIs and secures them with Spring Security, OAuth2 and JWT.",
+          "Filter (Department): Software Engineering",
+          "Filter (Job Position): Backend Engineer",
+          "Sort: Latest"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "No competencies match your search."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F03",
+        "id": "UTCID04",
+        "type": "A",
+        "conditions": [
+          "Searchbar (Code): COMP-API",
+          "Searchbar (Name): REST API Design & Security",
+          "Searchbar (Description): Invalid description",
+          "Filter (Department): Software Engineering",
+          "Filter (Job Position): Backend Engineer",
+          "Sort: Latest"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "No competencies match your search."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F03",
+        "id": "UTCID05",
+        "type": "A",
+        "conditions": [
+          "Searchbar (Code): COMP-API",
+          "Searchbar (Name): REST API Design & Security",
+          "Searchbar (Description): Designs consistent, versioned REST APIs and secures them with Spring Security, OAuth2 and JWT.",
+          "Filter (Department): People & Learning",
+          "Filter (Job Position): Backend Engineer",
+          "Sort: Latest"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "No competencies match your search."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F03",
+        "id": "UTCID06",
+        "type": "A",
+        "conditions": [
+          "Searchbar (Code): COMP-API",
+          "Searchbar (Name): REST API Design & Security",
+          "Searchbar (Description): Designs consistent, versioned REST APIs and secures them with Spring Security, OAuth2 and JWT.",
+          "Filter (Department): Software Engineering",
+          "Filter (Job Position): Human Resources Specialist",
+          "Sort: Latest"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "No competencies match your search."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F03",
+        "id": "UTCID07",
+        "type": "N",
+        "conditions": [
+          "Searchbar (Code): COMP-API",
+          "Searchbar (Name): REST API Design & Security",
+          "Searchbar (Description): Designs consistent, versioned REST APIs and secures them with Spring Security, OAuth2 and JWT.",
+          "Filter (Department): Software Engineering",
+          "Filter (Job Position): Backend Engineer",
+          "Sort: Latest"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Found list of competencies"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F03",
+        "id": "UTCID08",
+        "type": "N",
+        "conditions": [
+          "Searchbar (Code): COMP-API",
+          "Searchbar (Name): REST API Design & Security",
+          "Searchbar (Description): Designs consistent, versioned REST APIs and secures them with Spring Security, OAuth2 and JWT.",
+          "Filter (Department): Software Engineering",
+          "Filter (Job Position): Backend Engineer",
+          "Sort: Name (A-Z)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Found list of competencies"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F03",
+        "id": "UTCID09",
+        "type": "N",
+        "conditions": [
+          "Searchbar (Code): COMP-API",
+          "Searchbar (Name): REST API Design & Security",
+          "Searchbar (Description): Designs consistent, versioned REST APIs and secures them with Spring Security, OAuth2 and JWT.",
+          "Filter (Department): Software Engineering",
+          "Filter (Job Position): Backend Engineer",
+          "Sort: Code (A-Z)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Found list of competencies"
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F04",
+    "sheet": "TC-WF02-F04",
+    "functionName": "Verify deleting a competency with deletion integrity rules.",
+    "cases": [
+      {
+        "tc": "TC-WF02-F04",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Code: COMP-API",
+          "Delete Confirmation: Delete Competency",
+          "Mapped Micro-skills: None"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Competency Deleted"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F04",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Code: COMP-INVALID-99",
+          "Delete Confirmation: Delete Competency",
+          "Mapped Micro-skills: None"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "NoSuchElementException"
+        ],
+        "logs": [
+          "Cannot Delete Competency"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F04",
+        "id": "UTCID03",
+        "type": "A",
+        "conditions": [
+          "Code: COMP-API",
+          "Delete Confirmation: Delete Competency",
+          "Mapped Micro-skills: MS-REST-DESIGN"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalStateException"
+        ],
+        "logs": [
+          "Cannot Delete Competency"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F04",
+        "id": "UTCID04",
+        "type": "N",
+        "conditions": [
+          "Code: COMP-API",
+          "Delete Confirmation: Cancel",
+          "Mapped Micro-skills: None"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Action Cancelled"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F04",
+        "id": "UTCID05",
+        "type": "A",
+        "conditions": [
+          "Code: COMP-INVALID-99",
+          "Delete Confirmation: Cancel",
+          "Mapped Micro-skills: None"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Action Cancelled"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F04",
+        "id": "UTCID06",
+        "type": "N",
+        "conditions": [
+          "Code: COMP-API",
+          "Delete Confirmation: Cancel",
+          "Mapped Micro-skills: MS-REST-DESIGN"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Action Cancelled"
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F05",
+    "sheet": "TC-WF02-F05",
+    "functionName": "Verify creating a micro-skill with parent competency",
+    "cases": [
+      {
+        "tc": "TC-WF02-F05",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: Apache Kafka Producers & Consumers",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Micro-skill Created: Registered MS-KAFKA successfully."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F05",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Code: MS-KAFKA (Duplicate)",
+          "Name: Apache Kafka Producers & Consumers",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "DuplicateMicroSkillException"
+        ],
+        "logs": [
+          "Duplicate Code: Skill code must be globally unique."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F05",
+        "id": "UTCID03",
+        "type": "A",
+        "conditions": [
+          "Code: \"\"",
+          "Name: Apache Kafka Producers & Consumers",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Skill code is strictly required."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F05",
+        "id": "UTCID04",
+        "type": "B",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: Py (Boundary min 2 chars)",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Micro-skill Created: Registered MS-KAFKA successfully."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F05",
+        "id": "UTCID05",
+        "type": "A",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: \"\"",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Micro-skill name and description must be between 2 and 128 characters."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F05",
+        "id": "UTCID06",
+        "type": "B",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: Enterprise Python systems programming and asynchronous architecture framework design and implementation for distributed systems. (128 chars)",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Micro-skill Created: Registered MS-KAFKA successfully."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F05",
+        "id": "UTCID07",
+        "type": "A",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: Apache Kafka Producers & Consumers",
+          "Description: \"\"",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Micro-skill name and description must be between 2 and 128 characters."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F05",
+        "id": "UTCID08",
+        "type": "B",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: Apache Kafka Producers & Consumers",
+          "Description: Structured logging, Micrometer metrics, health checks, and distributed tracing with OpenTelemetry across modern backend systems. (Boundary max 128 char)",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Micro-skill Created: Registered MS-KAFKA successfully."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F05",
+        "id": "UTCID09",
+        "type": "N",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: Apache Kafka Producers & Consumers",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: \"\"",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Micro-skill Created: Registered MS-KAFKA successfully."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F05",
+        "id": "UTCID10",
+        "type": "B",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: Apache Kafka Producers & Consumers",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: \"\""
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Micro-skill Created: Registered MS-KAFKA successfully."
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F06",
+    "sheet": "TC-WF02-F06",
+    "functionName": "Verify updating a micro-skill with parent competency",
+    "cases": [
+      {
+        "tc": "TC-WF02-F06",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: Apache Kafka Producers & Consumers",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Micro-skill Updated: Saved changes to MS-KAFKA."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F06",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Code: MS-KAFKA (Duplicate)",
+          "Name: Apache Kafka Producers & Consumers",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "DuplicateMicroSkillException"
+        ],
+        "logs": [
+          "Duplicate Code: Skill code must be globally unique."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F06",
+        "id": "UTCID03",
+        "type": "A",
+        "conditions": [
+          "Code: \"\"",
+          "Name: Apache Kafka Producers & Consumers",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Skill code is strictly required."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F06",
+        "id": "UTCID04",
+        "type": "B",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: Py (Boundary min 2 chars)",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Micro-skill Updated: Saved changes to MS-KAFKA."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F06",
+        "id": "UTCID05",
+        "type": "A",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: \"\"",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Micro-skill name and description must be between 2 and 128 characters."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F06",
+        "id": "UTCID06",
+        "type": "B",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: Enterprise Python systems programming and asynchronous architecture framework design and implementation for distributed systems. (128 chars)",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Micro-skill Updated: Saved changes to MS-KAFKA."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F06",
+        "id": "UTCID07",
+        "type": "A",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: Apache Kafka Producers & Consumers",
+          "Description: \"\"",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Micro-skill name and description must be between 2 and 128 characters."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F06",
+        "id": "UTCID08",
+        "type": "B",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: Apache Kafka Producers & Consumers",
+          "Description: Structured logging, Micrometer metrics, health checks, and distributed tracing with OpenTelemetry across modern backend systems. (Boundary max 128 char)",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Micro-skill Updated: Saved changes to MS-KAFKA."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F06",
+        "id": "UTCID09",
+        "type": "N",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: Apache Kafka Producers & Consumers",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: \"\"",
+          "Knowledge Level: Foundation / Intermediate / Advanced (Configured passing condition)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Micro-skill Updated: Saved changes to MS-KAFKA."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F06",
+        "id": "UTCID10",
+        "type": "B",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Name: Apache Kafka Producers & Consumers",
+          "Description: Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Competency Relation: COMP-API",
+          "Knowledge Level: \"\""
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Micro-skill Updated: Saved changes to MS-KAFKA."
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F07",
+    "sheet": "TC-WF02-F07",
+    "functionName": "Verify deleting a micro-skill with parent competency with deletion protection when skill is referenced by Target Roles",
+    "cases": [
+      {
+        "tc": "TC-WF02-F07",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Delete Confirmation: Delete Micro-skill",
+          "Mapped Relations: None"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Micro-skill Deleted"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F07",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Code: MS-INVALID99",
+          "Delete Confirmation: Delete Micro-skill",
+          "Mapped Relations: None"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "NoSuchElementException / IllegalStateException"
+        ],
+        "logs": [
+          "Cannot Delete Micro-skill"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F07",
+        "id": "UTCID03",
+        "type": "A",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Delete Confirmation: Delete Micro-skill",
+          "Mapped Relations: MS-DOCKER/COMP-API"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "NoSuchElementException / IllegalStateException"
+        ],
+        "logs": [
+          "Cannot Delete Micro-skill"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F07",
+        "id": "UTCID04",
+        "type": "N",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Delete Confirmation: Cancel",
+          "Mapped Relations: None"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Action Cancelled"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F07",
+        "id": "UTCID05",
+        "type": "A",
+        "conditions": [
+          "Code: MS-INVALID99",
+          "Delete Confirmation: Cancel",
+          "Mapped Relations: None"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Action Cancelled"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F07",
+        "id": "UTCID06",
+        "type": "N",
+        "conditions": [
+          "Code: MS-KAFKA",
+          "Delete Confirmation: Cancel",
+          "Mapped Relations: MS-DOCKER/COMP-API"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Action Cancelled"
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F08",
+    "sheet": "TC-WF02-F08",
+    "functionName": "Verify searching micro-skills by keyword in the Micro-Skill page.",
+    "cases": [
+      {
+        "tc": "TC-WF02-F08",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Searchbar (Code): MS-KAFKA",
+          "Searchbar (Name): Apache Kafka Producers & Consumers",
+          "Searchbar (Description): Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Filter (Competency): All",
+          "Sort: Latest"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Found list of micro-skills"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F08",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Searchbar (Code): MS-INVALID99",
+          "Searchbar (Name): Apache Kafka Producers & Consumers",
+          "Searchbar (Description): Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Filter (Competency): All",
+          "Sort: Latest"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "No micro-skills match your search or filter."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F08",
+        "id": "UTCID03",
+        "type": "A",
+        "conditions": [
+          "Searchbar (Code): MS-KAFKA",
+          "Searchbar (Name): Invalid name",
+          "Searchbar (Description): Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Filter (Competency): All",
+          "Sort: Latest"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "No micro-skills match your search or filter."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F08",
+        "id": "UTCID04",
+        "type": "A",
+        "conditions": [
+          "Searchbar (Code): MS-KAFKA",
+          "Searchbar (Name): Apache Kafka Producers & Consumers",
+          "Searchbar (Description): Invalid description",
+          "Filter (Competency): All",
+          "Sort: Latest"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "No micro-skills match your search or filter."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F08",
+        "id": "UTCID05",
+        "type": "N",
+        "conditions": [
+          "Searchbar (Code): MS-KAFKA",
+          "Searchbar (Name): Apache Kafka Producers & Consumers",
+          "Searchbar (Description): Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Filter (Competency): COMP-API",
+          "Sort: Latest"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Found list of micro-skills"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F08",
+        "id": "UTCID06",
+        "type": "N",
+        "conditions": [
+          "Searchbar (Code): MS-KAFKA",
+          "Searchbar (Name): Apache Kafka Producers & Consumers",
+          "Searchbar (Description): Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Filter (Competency): All",
+          "Sort: Name (A-Z)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Found list of micro-skills"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F08",
+        "id": "UTCID07",
+        "type": "N",
+        "conditions": [
+          "Searchbar (Code): MS-KAFKA",
+          "Searchbar (Name): Apache Kafka Producers & Consumers",
+          "Searchbar (Description): Topics, partitions, consumer groups, offset management, retries and dead-letter topics with Spring for Apache Kafka.",
+          "Filter (Competency): All",
+          "Sort: Code (A-Z)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Found list of micro-skills"
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F09",
+    "sheet": "TC-WF02-F09",
+    "functionName": "Verify creating directed skill prerequisite edge with required knowledge levels",
+    "cases": [
+      {
+        "tc": "TC-WF02-F09",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Source Skill: MS-DOCKER",
+          "Target Skill: MS-SPRING-WEB",
+          "Edge Relationship: [:HAS_SKILL_PREREQUISITE] (New)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Prerequisite Edge Created: Directed prerequisite edge [:HAS_SKILL_PREREQUISITE] stored in Neo4j."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F09",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Source Skill: MS-SPRING-WEB",
+          "Target Skill: MS-DOCKER",
+          "Edge Relationship: [:HAS_SKILL_PREREQUISITE] (Duplicate / Cycle)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "PrerequisiteCycleException"
+        ],
+        "logs": [
+          "Prerequisite Rejected: Circular dependency detected: Prerequisite loop is not permitted."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F09",
+        "id": "UTCID03",
+        "type": "A",
+        "conditions": [
+          "Source Skill: MS-DOCKER",
+          "Target Skill: MS-DOCKER",
+          "Edge Relationship: [:HAS_SKILL_PREREQUISITE] (New)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Self-Edge Rejected: A micro-skill cannot be a prerequisite of itself."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F09",
+        "id": "UTCID04",
+        "type": "A",
+        "conditions": [
+          "Source Skill: MS-SPRING-WEB",
+          "Target Skill: MS-SPRING-WEB",
+          "Edge Relationship: [:HAS_SKILL_PREREQUISITE] (New)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Self-Edge Rejected: A micro-skill cannot be a prerequisite of itself."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F09",
+        "id": "UTCID05",
+        "type": "A",
+        "conditions": [
+          "Source Skill: \"\"",
+          "Target Skill: MS-SPRING-WEB",
+          "Edge Relationship: [:HAS_SKILL_PREREQUISITE] (New)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "NoSuchElementException"
+        ],
+        "logs": [
+          "Specified source or target micro-skill does not exist."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F09",
+        "id": "UTCID06",
+        "type": "A",
+        "conditions": [
+          "Source Skill: MS-DOCKER",
+          "Target Skill: \"\"",
+          "Edge Relationship: [:HAS_SKILL_PREREQUISITE] (New)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "NoSuchElementException"
+        ],
+        "logs": [
+          "Specified source or target micro-skill does not exist."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F09",
+        "id": "UTCID07",
+        "type": "A",
+        "conditions": [
+          "Source Skill: MS-DOCKER",
+          "Target Skill: MS-SPRING-WEB",
+          "Edge Relationship: [:HAS_SKILL_PREREQUISITE] (Duplicate / Cycle)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "PrerequisiteCycleException"
+        ],
+        "logs": [
+          "Prerequisite Rejected: Circular dependency detected: Prerequisite loop is not permitted."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F09",
+        "id": "UTCID08",
+        "type": "N",
+        "conditions": [
+          "Source Skill: MS-SPRING-WEB",
+          "Target Skill: MS-DOCKER",
+          "Edge Relationship: [:HAS_SKILL_PREREQUISITE] (New)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Prerequisite Edge Created: Directed prerequisite edge [:HAS_SKILL_PREREQUISITE] stored in Neo4j."
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F10",
+    "sheet": "TC-WF02-F10",
+    "functionName": "Verify L&D Manager creates Role and assigns Domain Expert",
+    "cases": [
+      {
+        "tc": "TC-WF02-F10",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Role Title: Application Security Specialist",
+          "Role Code: SEC-APP",
+          "Career Levels Hierarchy: 3 Levels: Junior (Rank 3), Mid (Rank 2), Senior (Rank 1)",
+          "Assigned Expert: David Thompson"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Target Role created in DRAFT / STAGED (or dispatched as SENT) with assigned expert."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F10",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Role Title: Application Security Specialist",
+          "Role Code: SEC-APP (duplicate)",
+          "Career Levels Hierarchy: 3 Levels: Junior (Rank 3), Mid (Rank 2), Senior (Rank 1)",
+          "Assigned Expert: David Thompson"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "DuplicateTargetRoleException / ResponseStatusException"
+        ],
+        "logs": [
+          "Duplicate role code"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F10",
+        "id": "UTCID03",
+        "type": "A",
+        "conditions": [
+          "Role Title: \"\"",
+          "Role Code: SEC-APP",
+          "Career Levels Hierarchy: 3 Levels: Junior (Rank 3), Mid (Rank 2), Senior (Rank 1)",
+          "Assigned Expert: David Thompson"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Role title (2–128 chars) and role code are strictly required."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F10",
+        "id": "UTCID04",
+        "type": "B",
+        "conditions": [
+          "Role Title: Application Security Specialist",
+          "Role Code: SEC-APP",
+          "Career Levels Hierarchy: 1 Level: Solo Lead (Min boundary)",
+          "Assigned Expert: David Thompson"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Target Role created in DRAFT / STAGED (or dispatched as SENT) with assigned expert."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F10",
+        "id": "UTCID05",
+        "type": "A",
+        "conditions": [
+          "Role Title: Application Security Specialist",
+          "Role Code: SEC-APP",
+          "Career Levels Hierarchy: 3 Levels: Junior (Rank 3), Mid (Rank 2), Senior (Rank 1)",
+          "Assigned Expert: \"\""
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Expert Required: Please select an assigned domain expert to dispatch this role for authoring."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F10",
+        "id": "UTCID06",
+        "type": "A",
+        "conditions": [
+          "Role Title: Application Security Specialist",
+          "Role Code: \"\"",
+          "Career Levels Hierarchy: 3 Levels: Junior (Rank 3), Mid (Rank 2), Senior (Rank 1)",
+          "Assigned Expert: David Thompson"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Role title (2–128 chars) and role code are strictly required."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F10",
+        "id": "UTCID07",
+        "type": "B",
+        "conditions": [
+          "Role Title: AI (Boundary min 2 chars)",
+          "Role Code: SEC-APP",
+          "Career Levels Hierarchy: 3 Levels: Junior (Rank 3), Mid (Rank 2), Senior (Rank 1)",
+          "Assigned Expert: David Thompson"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Target Role created in DRAFT / STAGED (or dispatched as SENT) with assigned expert."
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F11",
+    "sheet": "TC-WF02-F11",
+    "functionName": "Verify L&D Manager edit existing Role with the DRAFT/STAGED status",
+    "cases": [
+      {
+        "tc": "TC-WF02-F11",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Role Title: Application Security Specialist",
+          "Role Code: SEC-APP",
+          "Career Levels Hierarchy: 3 Levels: Junior (Rank 3), Middle (Rank 2), Senior (Rank 1)",
+          "Assigned Expert: David Thompson"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Target Role saved in DRAFT / STAGED (or dispatched as SENT) with assigned expert."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F11",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Role Title: Application Security Specialist",
+          "Role Code: SEC-APP (duplicate)",
+          "Career Levels Hierarchy: 3 Levels: Junior (Rank 3), Middle (Rank 2), Senior (Rank 1)",
+          "Assigned Expert: David Thompson"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "DuplicateTargetRoleException / ResponseStatusException"
+        ],
+        "logs": [
+          "Duplicate role code"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F11",
+        "id": "UTCID03",
+        "type": "A",
+        "conditions": [
+          "Role Title: \"\"",
+          "Role Code: SEC-APP",
+          "Career Levels Hierarchy: 3 Levels: Junior (Rank 3), Middle (Rank 2), Senior (Rank 1)",
+          "Assigned Expert: David Thompson"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Role title (2–128 chars) and role code are strictly required."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F11",
+        "id": "UTCID04",
+        "type": "B",
+        "conditions": [
+          "Role Title: Application Security Specialist",
+          "Role Code: SEC-APP",
+          "Career Levels Hierarchy: 1 Level: Solo Lead (Min boundary)",
+          "Assigned Expert: David Thompson"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Target Role saved in DRAFT / STAGED (or dispatched as SENT) with assigned expert."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F11",
+        "id": "UTCID05",
+        "type": "A",
+        "conditions": [
+          "Role Title: Application Security Specialist",
+          "Role Code: SEC-APP",
+          "Career Levels Hierarchy: 3 Levels: Junior (Rank 3), Middle (Rank 2), Senior (Rank 1)",
+          "Assigned Expert: \"\""
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Expert Required: Please select an assigned domain expert to dispatch this role for authoring."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F11",
+        "id": "UTCID06",
+        "type": "A",
+        "conditions": [
+          "Role Title: Application Security Specialist",
+          "Role Code: \"\"",
+          "Career Levels Hierarchy: 3 Levels: Junior (Rank 3), Middle (Rank 2), Senior (Rank 1)",
+          "Assigned Expert: David Thompson"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Validation Error: Role title (2–128 chars) and role code are strictly required."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F11",
+        "id": "UTCID07",
+        "type": "B",
+        "conditions": [
+          "Role Title: AI (Boundary min 2 chars)",
+          "Role Code: SEC-APP",
+          "Career Levels Hierarchy: 3 Levels: Junior (Rank 3), Middle (Rank 2), Senior (Rank 1)",
+          "Assigned Expert: David Thompson"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Target Role saved in DRAFT / STAGED (or dispatched as SENT) with assigned expert."
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F12",
+    "sheet": "TC-WF02-F12",
+    "functionName": "Verify Expert configures role with competencies and micro-skills and required knowledge levels per role level",
+    "cases": [
+      {
+        "tc": "TC-WF02-F12",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Target Role Level: LEVEL-02 (Middle)",
+          "Micro-skill Requirement: MS-REST-DESIGN",
+          "Knowledge Level: Intermediate",
+          "Competency Mapping: COMP-API"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Draft Saved: Draft configuration saved successfully with required knowledge levels (Foundation, Intermediate, Advanced)."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F12",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Target Role Level: LEVEL-02 (Middle)",
+          "Micro-skill Requirement: MS-REST-DESIGN",
+          "Knowledge Level: Intermediate",
+          "Competency Mapping: \"\""
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Competency selection is required."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F12",
+        "id": "UTCID03",
+        "type": "N",
+        "conditions": [
+          "Target Role Level: LEVEL-01 (Senior Level)",
+          "Micro-skill Requirement: MS-REST-DESIGN",
+          "Knowledge Level: Intermediate",
+          "Competency Mapping: COMP-API"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Draft Saved: Draft configuration saved successfully with required knowledge levels (Foundation, Intermediate, Advanced)."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F12",
+        "id": "UTCID04",
+        "type": "B",
+        "conditions": [
+          "Target Role Level: LEVEL-02 (Middle)",
+          "Micro-skill Requirement: MS-REST-DESIGN",
+          "Knowledge Level: Foundation (Min boundary)",
+          "Competency Mapping: COMP-API"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Draft Saved: Draft configuration saved successfully with required knowledge levels (Foundation, Intermediate, Advanced)."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F12",
+        "id": "UTCID05",
+        "type": "A",
+        "conditions": [
+          "Target Role Level: LEVEL-02 (Middle)",
+          "Micro-skill Requirement: MS-REST-DESIGN",
+          "Knowledge Level: \"\"",
+          "Competency Mapping: COMP-API"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Micro-skill selection and valid knowledge level (Foundation, Intermediate, Advanced) are required."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F12",
+        "id": "UTCID06",
+        "type": "A",
+        "conditions": [
+          "Target Role Level: LEVEL-02 (Middle)",
+          "Micro-skill Requirement: \"\"",
+          "Knowledge Level: Intermediate",
+          "Competency Mapping: COMP-API"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Micro-skill selection and valid knowledge level (Foundation, Intermediate, Advanced) are required."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F12",
+        "id": "UTCID07",
+        "type": "B",
+        "conditions": [
+          "Target Role Level: LEVEL-02 (Middle)",
+          "Micro-skill Requirement: MS-REST-DESIGN",
+          "Knowledge Level: Advanced (Max boundary)",
+          "Competency Mapping: COMP-API"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Draft Saved: Draft configuration saved successfully with required knowledge levels (Foundation, Intermediate, Advanced)."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F12",
+        "id": "UTCID08",
+        "type": "N",
+        "conditions": [
+          "Target Role Level: LEVEL-02 (Middle)",
+          "Micro-skill Requirement: MS-REST-DESIGN",
+          "Knowledge Level: Intermediate",
+          "Competency Mapping: COMP-API"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Configuration Submitted to L&D Manager: Complete configuration saved with required knowledge levels (Foundation, Intermediate, Advanced)."
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F13",
+    "sheet": "TC-WF02-F13",
+    "functionName": "Verify L&D Manager review with revision feedback",
+    "cases": [
+      {
+        "tc": "TC-WF02-F13",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Feedback Comment: Please add Docker containerization skill to Level 2 requirements.",
+          "FeedBack Confirmation: Confirm Return"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Target Role Returned for Revision: Role status transitions to REJECTED and feedback banner displays to Expert."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F13",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Feedback Comment: \"\"",
+          "FeedBack Confirmation: Confirm Return"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Invalid Revision Feedback: Revision feedback must be between 2 and 500 characters."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F13",
+        "id": "UTCID03",
+        "type": "B",
+        "conditions": [
+          "Feedback Comment: No (Boundary Min 2 char)",
+          "FeedBack Confirmation: Confirm Return"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Target Role Returned for Revision: Role status transitions to REJECTED and feedback banner displays to Expert."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F13",
+        "id": "UTCID04",
+        "type": "B",
+        "conditions": [
+          "Feedback Comment: Added Docker containerization to the Level 2 requirements. Containerizing services at this tier standardizes local setup, isolates dependencies, and aligns development environments with staging and production workflows. Let us make sure the requirement clearly covers building images, managing volumes and networks, and running multi-container setups cleanly via Docker Compose so engineers have practical, verifiable skills without adding unnecessary complexity before Level 3. (Boundary Max 500 char)",
+          "FeedBack Confirmation: Confirm Return"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Target Role Returned for Revision: Role status transitions to REJECTED and feedback banner displays to Expert."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F13",
+        "id": "UTCID05",
+        "type": "N",
+        "conditions": [
+          "Feedback Comment: Please add Docker containerization skill to Level 2 requirements.",
+          "FeedBack Confirmation: Cancel"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Action Cancelled"
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F14",
+    "sheet": "TC-WF02-F14",
+    "functionName": "Verify Expert Reconfigure Role with the REJECTED status",
+    "cases": [
+      {
+        "tc": "TC-WF02-F14",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Target Role Level: LEVEL-02 (Middle)",
+          "Micro-skill Requirement: MS-REST-DESIGN",
+          "Knowledge Level: Intermediate",
+          "Competency Mapping: COMP-API"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Draft Saved: Draft configuration saved successfully with required knowledge levels (Foundation, Intermediate, Advanced)."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F14",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Target Role Level: LEVEL-02 (Middle)",
+          "Micro-skill Requirement: MS-REST-DESIGN",
+          "Knowledge Level: Intermediate",
+          "Competency Mapping: \"\""
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Competency selection is required."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F14",
+        "id": "UTCID03",
+        "type": "N",
+        "conditions": [
+          "Target Role Level: LEVEL-01 (Senior Level)",
+          "Micro-skill Requirement: MS-REST-DESIGN",
+          "Knowledge Level: Intermediate",
+          "Competency Mapping: COMP-API"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Draft Saved: Draft configuration saved successfully with required knowledge levels (Foundation, Intermediate, Advanced)."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F14",
+        "id": "UTCID04",
+        "type": "B",
+        "conditions": [
+          "Target Role Level: LEVEL-02 (Middle)",
+          "Micro-skill Requirement: MS-REST-DESIGN",
+          "Knowledge Level: Foundation (Min boundary)",
+          "Competency Mapping: COMP-API"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Draft Saved: Draft configuration saved successfully with required knowledge levels (Foundation, Intermediate, Advanced)."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F14",
+        "id": "UTCID05",
+        "type": "A",
+        "conditions": [
+          "Target Role Level: LEVEL-02 (Middle)",
+          "Micro-skill Requirement: MS-REST-DESIGN",
+          "Knowledge Level: \"\"",
+          "Competency Mapping: COMP-API"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Micro-skill selection and valid knowledge level (Foundation, Intermediate, Advanced) are required."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F14",
+        "id": "UTCID06",
+        "type": "A",
+        "conditions": [
+          "Target Role Level: LEVEL-02 (Middle)",
+          "Micro-skill Requirement: \"\"",
+          "Knowledge Level: Intermediate",
+          "Competency Mapping: COMP-API"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Micro-skill selection and valid knowledge level (Foundation, Intermediate, Advanced) are required."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F14",
+        "id": "UTCID07",
+        "type": "B",
+        "conditions": [
+          "Target Role Level: LEVEL-02 (Middle)",
+          "Micro-skill Requirement: MS-REST-DESIGN",
+          "Knowledge Level: Advanced (Max boundary)",
+          "Competency Mapping: COMP-API"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Draft Saved: Draft configuration saved successfully with required knowledge levels (Foundation, Intermediate, Advanced)."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F14",
+        "id": "UTCID08",
+        "type": "N",
+        "conditions": [
+          "Target Role Level: LEVEL-02 (Middle)",
+          "Micro-skill Requirement: MS-REST-DESIGN",
+          "Knowledge Level: Intermediate",
+          "Competency Mapping: COMP-API"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Configuration Submitted to L&D Manager: Complete configuration saved with required knowledge levels (Foundation, Intermediate, Advanced)."
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F15",
+    "sheet": "TC-WF02-F15",
+    "functionName": "Verify L&D Manager publishes approved role",
+    "cases": [
+      {
+        "tc": "TC-WF02-F15",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Role: DEVOPS-ENG",
+          "Active Learners Enrolled: No Learners",
+          "Confirmation Prompt: Unpublished Target Role"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Target Role Unpublished: Role transitions to UNPUBLISHED; Expert sees UNPUBLISHED."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F15",
+        "id": "UTCID02",
+        "type": "B",
+        "conditions": [
+          "Role: DEVOPS-ENG",
+          "Active Learners Enrolled: Active Learners",
+          "Confirmation Prompt: Unpublished Target Role"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Role unpublished with warning: existing learner pathways preserved."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F15",
+        "id": "UTCID03",
+        "type": "N",
+        "conditions": [
+          "Role: DEVOPS-ENG",
+          "Active Learners Enrolled: No Learners",
+          "Confirmation Prompt: Keep Published"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Unpublish action was cancelled or role not found."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F15",
+        "id": "UTCID04",
+        "type": "N",
+        "conditions": [
+          "Role: DEVOPS-ENG",
+          "Active Learners Enrolled: Active Learners",
+          "Confirmation Prompt: Keep Published"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Unpublish action was cancelled or role not found."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F15",
+        "id": "UTCID05",
+        "type": "A",
+        "conditions": [
+          "Role: ROLE-INVALID",
+          "Active Learners Enrolled: No Learners",
+          "Confirmation Prompt: Unpublished Target Role"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "NoSuchElementException"
+        ],
+        "logs": [
+          "Unpublish action was cancelled or role not found."
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F16",
+    "sheet": "TC-WF02-F16",
+    "functionName": "Verify L&D Manager unpublishes approved role",
+    "cases": [
+      {
+        "tc": "TC-WF02-F16",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Role: DEVOPS-ENG",
+          "Complete Configuration: True",
+          "Role Details: Approve & Publish"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Target Role published: Role has been approved and published."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F16",
+        "id": "UTCID02",
+        "type": "A",
+        "conditions": [
+          "Role: DEVOPS-ENG",
+          "Complete Configuration: False",
+          "Role Details: Approve & Publish"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "NoSuchElementException / IncompleteRoleRequirementsException"
+        ],
+        "logs": [
+          "Publication blocked: Every role level must have at least one competency and one micro-skill before publishing."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F16",
+        "id": "UTCID03",
+        "type": "N",
+        "conditions": [
+          "Role: DEVOPS-ENG",
+          "Complete Configuration: True",
+          "Role Details: Close"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Publish action was cancelled or role not found."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F16",
+        "id": "UTCID04",
+        "type": "N",
+        "conditions": [
+          "Role: DEVOPS-ENG",
+          "Complete Configuration: False",
+          "Role Details: Close"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Publish action was cancelled or role not found."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F16",
+        "id": "UTCID05",
+        "type": "A",
+        "conditions": [
+          "Role: ROLE-INVALID",
+          "Complete Configuration: True",
+          "Role Details: Approve & Publish"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "NoSuchElementException / IncompleteRoleRequirementsException"
+        ],
+        "logs": [
+          "Publish action was cancelled or role not found."
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F17",
+    "sheet": "TC-WF02-F17",
+    "functionName": "Verify L&D Manager and Domain Expert can create predecessor of PUBLISHED/UNPUBLISHED role",
+    "cases": [
+      {
+        "tc": "TC-WF02-F17",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Actor: L&D Manager",
+          "Status: Published",
+          "Role: DEVOPS-ENG"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Successor Draft Created"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F17",
+        "id": "UTCID02",
+        "type": "N",
+        "conditions": [
+          "Actor: Expert",
+          "Status: Published",
+          "Role: DEVOPS-ENG"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Successor Draft Created"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F17",
+        "id": "UTCID03",
+        "type": "N",
+        "conditions": [
+          "Actor: L&D Manager",
+          "Status: Unpublished",
+          "Role: DEVOPS-ENG"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Successor Draft Created"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F17",
+        "id": "UTCID04",
+        "type": "N",
+        "conditions": [
+          "Actor: L&D Manager",
+          "Status: Unpublished",
+          "Role: DEVOPS-ENG"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Successor Draft Created"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F17",
+        "id": "UTCID05",
+        "type": "B",
+        "conditions": [
+          "Actor: L&D Manager / Expert",
+          "Status: Published",
+          "Role: DEVOPS-ENG (Active successor draft already exists)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Active Draft Exists: Only 1 active successor draft is allowed at a time."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F17",
+        "id": "UTCID06",
+        "type": "A",
+        "conditions": [
+          "Actor: L&D Manager",
+          "Status: Published",
+          "Role: ROLE-INVALID"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "NoSuchElementException"
+        ],
+        "logs": [
+          "Role not found."
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F18",
+    "sheet": "TC-WF02-18",
+    "functionName": "Verify viewing graph with existing competencies and micro-skills.",
+    "cases": [
+      {
+        "tc": "TC-WF02-F18",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "Canvas Action: INITIALIZE_GRAPH (Load nodes and relationships)",
+          "Graph Scale: 1.0x (Default viewport)",
+          "Entity: All Entities (Roles, Competencies, Skills)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Interactive Ontology Playground initialized cleanly with action toolbar (Zoom, Pan, Fit to Viewport, Clear Canvas).",
+          "Neighbors Expanded: Connected Levels, Competencies, and Micro-skills rendered on canvas."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F18",
+        "id": "UTCID02",
+        "type": "N",
+        "conditions": [
+          "Canvas Action: TOGGLE_FILTER / NEIGHBOR_EXPAND / RESET_VIEW",
+          "Graph Scale: 1.0x (Default viewport)",
+          "Entity: All Entities (Roles, Competencies, Skills)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Neighbors Expanded: Connected Levels, Competencies, and Micro-skills rendered on canvas."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F18",
+        "id": "UTCID03",
+        "type": "N",
+        "conditions": [
+          "Canvas Action: ZOOM_GESTURE (Pinch/Scroll)",
+          "Graph Scale: 1.0x (Default viewport)",
+          "Entity: All Entities (Roles, Competencies, Skills)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Neighbors Expanded: Connected Levels, Competencies, and Micro-skills rendered on canvas.",
+          "Viewport scale clamped to supported boundaries (0.2x - 2.5x)."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F18",
+        "id": "UTCID04",
+        "type": "B",
+        "conditions": [
+          "Canvas Action: INITIALIZE_GRAPH (Load nodes and relationships)",
+          "Graph Scale: 2.5x (Max zoom in boundary)",
+          "Entity: All Entities (Roles, Competencies, Skills)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Neighbors Expanded: Connected Levels, Competencies, and Micro-skills rendered on canvas.",
+          "Viewport scale clamped to supported boundaries (0.2x - 2.5x)."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F18",
+        "id": "UTCID05",
+        "type": "B",
+        "conditions": [
+          "Canvas Action: INITIALIZE_GRAPH (Load nodes and relationships)",
+          "Graph Scale: 0.2x (Min zoom out boundary)",
+          "Entity: All Entities (Roles, Competencies, Skills)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Neighbors Expanded: Connected Levels, Competencies, and Micro-skills rendered on canvas.",
+          "Viewport scale clamped to supported boundaries (0.2x - 2.5x)."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F18",
+        "id": "UTCID06",
+        "type": "N",
+        "conditions": [
+          "Canvas Action: INITIALIZE_GRAPH (Load nodes and relationships)",
+          "Graph Scale: 1.0x (Default viewport)",
+          "Entity: Skills Only"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Neighbors Expanded: Connected Levels, Competencies, and Micro-skills rendered on canvas."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F18",
+        "id": "UTCID07",
+        "type": "A",
+        "conditions": [
+          "Canvas Action: INITIALIZE_GRAPH (Load nodes and relationships)",
+          "Graph Scale: 1.0x (Default viewport)",
+          "Entity: None"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "NoSuchElementException"
+        ],
+        "logs": [
+          "Database contains zero ontology nodes to display."
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F19",
+    "sheet": "TC-WF02-19",
+    "functionName": "Verify linking two micro-skills with directed prerequisite relationship on canvas",
+    "cases": [
+      {
+        "tc": "TC-WF02-F19",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "User Canvas Action: DRAG_EDGE (Skill A -> Skill B)",
+          "Drag Gesture: Completed on valid target node",
+          "Graph Topology State: DAG Valid (Acyclic directed graph)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Prerequisite Saved: [:HAS_SKILL_PREREQUISITE] created on canvas and synced to Neo4j."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F19",
+        "id": "UTCID02",
+        "type": "N",
+        "conditions": [
+          "User Canvas Action: KEYWORD_SEARCH",
+          "Drag Gesture: Completed on valid target node",
+          "Graph Topology State: DAG Valid (Acyclic directed graph)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Matching node highlighted and focused in canvas viewport."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F19",
+        "id": "UTCID03",
+        "type": "A",
+        "conditions": [
+          "User Canvas Action: DRAG_EDGE (Skill A -> Skill B)",
+          "Drag Gesture: Completed on valid target node",
+          "Graph Topology State: Circular Loop Created (A -> B -> A)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "PrerequisiteCycleException"
+        ],
+        "logs": [
+          "Prerequisite Rejected: Circular dependency detected; edge rejected to preserve DAG structure."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F19",
+        "id": "UTCID04",
+        "type": "A",
+        "conditions": [
+          "User Canvas Action: DRAG_EDGE (Skill A -> Skill B)",
+          "Drag Gesture: Self-link gesture on same node",
+          "Graph Topology State: DAG Valid (Acyclic directed graph)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Self-Loop Disallowed: A node cannot form a prerequisite or membership relationship with itself."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F19",
+        "id": "UTCID05",
+        "type": "N",
+        "conditions": [
+          "User Canvas Action: DRAG_EDGE (Skill A -> Skill B)",
+          "Drag Gesture: Mouse release on empty canvas (Cancelled)",
+          "Graph Topology State: DAG Valid (Acyclic directed graph)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Action Cancelled"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F19",
+        "id": "UTCID07",
+        "type": "N",
+        "conditions": [
+          "User Canvas Action: RESET_LAYOUT",
+          "Drag Gesture: Completed on valid target node",
+          "Graph Topology State: DAG Valid (Acyclic directed graph)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Canvas Cleared: Removed all nodes from playground canvas without deleting database entities."
+        ]
+      }
+    ]
+  },
+  {
+    "tc": "TC-WF02-F20",
+    "sheet": "TC-WF02-20",
+    "functionName": "Verify linking competency with micro-skill with directed relationship on canvas",
+    "cases": [
+      {
+        "tc": "TC-WF02-F20",
+        "id": "UTCID01",
+        "type": "N",
+        "conditions": [
+          "User Canvas Action: DRAG_EDGE (Competency -> Skill)",
+          "Drag Gesture: Completed on valid target node",
+          "Graph Topology State: DAG Valid (Acyclic directed graph)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Competency Mapping Saved: [:INCLUDES_SKILL] relationship created on canvas and synced to Neo4j."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F20",
+        "id": "UTCID02",
+        "type": "N",
+        "conditions": [
+          "User Canvas Action: KEYWORD_SEARCH",
+          "Drag Gesture: Completed on valid target node",
+          "Graph Topology State: DAG Valid (Acyclic directed graph)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Matching node highlighted and focused in canvas viewport."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F20",
+        "id": "UTCID04",
+        "type": "A",
+        "conditions": [
+          "User Canvas Action: DRAG_EDGE (Competency -> Skill)",
+          "Drag Gesture: Self-link gesture on same node",
+          "Graph Topology State: DAG Valid (Acyclic directed graph)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [
+          "IllegalArgumentException"
+        ],
+        "logs": [
+          "Self-Loop Disallowed: A node cannot form a prerequisite or membership relationship with itself."
+        ]
+      },
+      {
+        "tc": "TC-WF02-F20",
+        "id": "UTCID05",
+        "type": "N",
+        "conditions": [
+          "User Canvas Action: DRAG_EDGE (Competency -> Skill)",
+          "Drag Gesture: Mouse release on empty canvas (Cancelled)",
+          "Graph Topology State: DAG Valid (Acyclic directed graph)"
+        ],
+        "expectedReturn": "F",
+        "exceptions": [],
+        "logs": [
+          "Action Cancelled"
+        ]
+      },
+      {
+        "tc": "TC-WF02-F20",
+        "id": "UTCID07",
+        "type": "N",
+        "conditions": [
+          "User Canvas Action: RESET_LAYOUT",
+          "Drag Gesture: Completed on valid target node",
+          "Graph Topology State: DAG Valid (Acyclic directed graph)"
+        ],
+        "expectedReturn": "T",
+        "exceptions": [],
+        "logs": [
+          "Canvas Cleared: Removed all nodes from playground canvas without deleting database entities."
+        ]
+      }
+    ]
+  }
+]
