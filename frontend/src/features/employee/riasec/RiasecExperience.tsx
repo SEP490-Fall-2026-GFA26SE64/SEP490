@@ -34,7 +34,7 @@ function Assessment({ active, attemptId }: { active: boolean; attemptId?: string
 
   const identity = useContext(WorkspaceSessionContext)?.identity
   const lotusDemo = identity?.organizationId === '5eed0000-0000-4000-8000-000000000001' && identity.accountId === '7cd19901-96f6-3fe9-8c6c-869b15c55a00'
-  const autoFillAllowed = useAutoFillAccess(undefined, 'RIASEC')
+  const autoFillAllowed = useAutoFillAccess()
   const { language, t } = useTranslation(), vi = language === 'vi'
   const ui = (key: string) => t(`riasecUi.${key}`)
   const copy = (en: string, vn: string) => vi ? vn : en

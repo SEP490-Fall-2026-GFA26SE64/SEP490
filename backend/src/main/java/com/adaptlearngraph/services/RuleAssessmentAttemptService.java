@@ -317,11 +317,12 @@ public final class RuleAssessmentAttemptService {
         Predicate<RoleBaselineFlow.Actor> lotusAllowed
     ) {
         var actor = actor();
-        if (allowed.test(actor)) {
-            return fillAnswers(id, expected, key, actor, allowed, FillMode.BRIGHTPATH);
-        }
+        // The shared Employee permission also matches Lotus; retain its existing answer preset.
         if (lotusAllowed.test(actor)) {
             return fillAnswers(id, expected, key, actor, lotusAllowed, FillMode.LOTUS);
+        }
+        if (allowed.test(actor)) {
+            return fillAnswers(id, expected, key, actor, allowed, FillMode.BRIGHTPATH);
         }
         throw new AssessmentFailure(403, "FORBIDDEN");
     }

@@ -12,7 +12,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
-/** Local allowlisted convenience runner. Every write uses the ordinary learning/assessment lifecycle. */
+/** Employee convenience runner. Every write uses the ordinary learning/assessment lifecycle. */
 @Service
 @Profile("local & workspace-baseline & !prod & !local-baseline-demo")
 @ConditionalOnProperty(name = "assessment.baseline.workspace.enabled", havingValue = "true")

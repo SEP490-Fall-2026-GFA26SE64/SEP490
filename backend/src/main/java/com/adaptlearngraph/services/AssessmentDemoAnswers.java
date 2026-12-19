@@ -4,7 +4,6 @@ import com.adaptlearngraph.entities.domain.KnowledgeLevel;
 import com.adaptlearngraph.entities.domain.RuleAssessment.Group;
 import com.adaptlearngraph.entities.domain.RuleAssessment.GroupRole;
 import com.adaptlearngraph.entities.domain.RuleAssessment.Purpose;
-import com.adaptlearngraph.exception.AssessmentFailure;
 import com.adaptlearngraph.repository.Neo4jWorkspaceCatalogWriter;
 import com.adaptlearngraph.services.RuleAssessmentAttemptService.View;
 import java.util.HashMap;
@@ -38,11 +37,12 @@ final class AssessmentDemoAnswers {
     ) {
         var names = new HashMap<String, String>();
         current.groups().forEach(g -> names.put(g.requirement().skillId(), g.skillName()));
+        // Other papers remain available to this Employee through the ordinary preset.
+        if (mode == FillMode.LOTUS && !AssessmentDemoAnswers.lotusPaper(actor, current)) {
+            mode = FillMode.BRIGHTPATH;
+        }
         boolean firstTransaction = mode == FillMode.BRIGHTPATH && !baseline && previousAttemptId == null && current.groups()
             .stream().anyMatch(g -> g.role() == GroupRole.MAIN && g.skillName().equals("Transaction Management") && g.requirement().knowledgeLevel() == KnowledgeLevel.ADVANCED);
-        if (mode == FillMode.LOTUS && !AssessmentDemoAnswers.lotusPaper(actor, current)) {
-            throw new AssessmentFailure(403, "FORBIDDEN");
-        }
         boolean firstReactAdvanced = mode == FillMode.LOTUS && !baseline && previousAttemptId == null
             && current.groups().stream().anyMatch(g -> g.role() == GroupRole.MAIN && g.skillName().equals("React")
                 && g.requirement().knowledgeLevel() == KnowledgeLevel.ADVANCED);

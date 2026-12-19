@@ -62,7 +62,7 @@ The hierarchy becomes **skill/requirement → module alternatives** (or the assi
 
 ## Baseline/pathway/Skill Assessment — source update, 2026-11-18
 
-The allowlisted local demo action **Complete remaining requirements** continues accepted work after reload, navigation or closing the page; reopening retrieves the saved running/final status. Concurrent clicks reuse active work. Genuine certificate/video/configuration or authorization blockers retain progress and an explicit error for later retry.
+The workspace action **Complete remaining requirements** is available to every authenticated active Employee for their own current approved pathway, without email or organization-code restrictions. It continues accepted work after reload, navigation or closing the page; reopening retrieves the saved running/final status. Concurrent clicks reuse active work. Genuine certificate/video/configuration or authorization blockers retain progress and an explicit error for later retry. Auto fill for Baseline, Skill Assessment and RIASEC uses the Employee session for visibility, including after Retake, without a separate capability request. Existing endpoint profile/feature configuration and assessment rules still apply.
 
 Current source freezes baseline papers/timing, binds Role/Level at pathway request, shows only accepted learning choices and preserves exact per-module progress/assessment history. Admin placement and the learning target remain separate. Official evidence is exact Skill+knowledge+Skill version; baseline pass stays diagnostic. MAIN pass, content completion and official achievement are separate while mandatory supplements remain.
 
