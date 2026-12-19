@@ -19,7 +19,7 @@ async function fixture(page: Page) {
       unexpected.push(request.method() + ' ' + path); return route.fulfill({ status: 501, json: { code: 'UNEXPECTED_MUTATION' } })
     }
     if (path.endsWith('/workspace-auth/csrf')) return route.fulfill({ json: { headerName: 'X-CSRF-TOKEN', token: 'isolated-ui-token' } })
-    if (path.endsWith('/auto-fill-access')) return route.fulfill({ json: false })
+    if (path === `/api/v1/employee/pathways/${state.plan.requestId}/complete-remaining`) return route.fulfill({ json: { phase: 'IDLE', detail: '' } })
     if (path.endsWith('/bypassed-gaps')) return route.fulfill({ json: [] })
     if (path.endsWith('/employee/pathway') || path.endsWith('/pathways/archive-fixture')) {
       if (state.delay) await readGate
@@ -76,6 +76,8 @@ for (const width of [1440, 390]) {
     })
     test('Skills group levels/progress; graph toggles but timeline always reopens; alternatives retain exact status', async ({ page }, info) => {
       const f = await fixture(page); await f.open()
+      // The ordinary fixture Employee has helper access without an email/organization allowlist.
+      await expect(page.getByRole('button', { name: 'Complete remaining requirements', exact: true })).toBeEnabled()
       const java = graph(page).getByRole('button', { name: /^Java ·/ })
       await expect(java).toHaveCount(1); await expect(java).toContainText('1/2')
       await java.click(); await expect(java).toHaveAttribute('aria-expanded', 'true')
