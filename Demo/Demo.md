@@ -360,7 +360,7 @@ Cấu hình cây năng lực chuẩn logic cấp bậc:
 1. Đăng nhập **David Thompson (Domain Expert)** trên `http://localhost:8099`.
 2. Vào **Modules → Import modules**.
 3. Chọn [05_Learning_Modules_Java_Backend_Demo.zip](./05_Learning_Modules_Java_Backend_Demo.zip), tải nguyên file ZIP.
-4. Kiểm tra danh sách **40 module / 80 bài đọc**.
+4. Kiểm tra danh sách **40 module / 80 lesson** (16 video MP4 và 64 bài đọc Word). Mở thử lesson đầu của một module Foundation để xem video.
 5. Review nội dung → xác nhận import → gửi các module cho L&D duyệt.
 
 ### 8.2. Expert import Certificate
