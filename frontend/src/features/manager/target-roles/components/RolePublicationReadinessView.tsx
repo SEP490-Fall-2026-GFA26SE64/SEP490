@@ -188,7 +188,7 @@ export function RolePublicationReadinessView({
                 className={cn('p-2.5 rounded-lg border text-xs flex items-center justify-between gap-2.5',
                   sv.isReady
                     ? 'bg-background border-border shadow-2xs'
-                    : 'bg-destructive/5 border-destructive/25',
+                    : 'bg-warning/5 border-warning/25',
                   flow && 'flex-wrap px-4 py-3 text-sm')}
               >
                 <div className={cn('min-w-0', flow ? 'flex-1 break-words' : 'truncate')}>
@@ -203,13 +203,13 @@ export function RolePublicationReadinessView({
                 </div>
                 <div className={cn('flex items-center gap-1.5', flow ? 'flex-wrap' : 'shrink-0')}>
                   <Badge
-                    variant={sv.hasModule ? 'outline' : 'destructive'}
+                    variant={sv.hasModule ? 'outline' : 'warning'}
                     className={cn(badgeText, 'py-0.5 px-2 gap-1 font-medium', sv.hasModule && 'text-foreground border-border bg-muted/40')}
                   >
                     {sv.hasModule ? '✓ Module' : '✗ No Module'}
                   </Badge>
                   <Badge
-                    variant={sv.hasQuestions ? 'outline' : 'destructive'}
+                    variant={sv.hasQuestions ? 'outline' : 'warning'}
                     className={cn(badgeText, 'py-0.5 px-2 gap-1 font-medium', sv.hasQuestions && 'text-foreground border-border bg-muted/40')}
                   >
                     {sv.hasQuestions ? '✓ Question Bank' : '✗ No Questions'}
