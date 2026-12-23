@@ -65,14 +65,16 @@ for (const width of [1440, 390]) test(`split view keeps the list compact and app
   const list = dialog.getByRole('region', { name: 'Modules awaiting approval' })
   const preview = dialog.getByTestId('batch-review-preview')
 
-  // Grouped by skill by default; first module previewed and counted as reviewed.
+  // Grouped by skill by default; the list comes first and View opens a module beside it.
+  await expect(preview).toBeHidden()
+  await list.getByRole('button', { name: 'View Module m01', exact: true }).click()
   await expect(list.getByRole('checkbox', { name: 'Select all in Database design' })).toBeChecked()
   await expect(preview.getByRole('heading', { name: 'Module m01' })).toBeVisible()
   await expect(dialog.getByText('12 selected · 1/12 reviewed')).toBeVisible()
 
   // The list height must not change when a preview is shown (no inline expansion).
   const before = (await list.boundingBox())!.height
-  await list.getByRole('button', { name: /Module m03/ }).click()
+  await list.getByRole('button', { name: /^Module m03/ }).click()
   await expect(preview.getByRole('heading', { name: 'Module m03' })).toBeVisible()
   expect((await list.boundingBox())!.height).toBe(before)
   const dialogBox = (await dialog.boundingBox())!
@@ -81,11 +83,12 @@ for (const width of [1440, 390]) test(`split view keeps the list compact and app
   await page.screenshot({ path: info.outputPath('split-view.png') })
 
   // Keyboard navigation opens the next module.
-  await list.getByRole('button', { name: /Module m03/ }).press('ArrowDown')
+  await list.getByRole('button', { name: /^Module m03/ }).press('ArrowDown')
   await expect(preview.getByRole('heading', { name: 'Module m05' })).toBeVisible()
   await expect(dialog.getByText('12 selected · 3/12 reviewed')).toBeVisible()
 
   // Request overview: the request type is a highlighted heading line and labels are visually distinct from values.
+  await preview.getByRole('tab', { name: 'Module information', exact: true }).click()
   const overview = preview.getByRole('region', { name: 'Request overview' })
   await expect(overview.getByText('Publish revision', { exact: true })).toBeVisible()
   await expect(overview.getByText('Revision 1', { exact: true })).toBeVisible()
@@ -130,6 +133,7 @@ test('per-module return requires feedback and removes the module from the batch'
   await page.setViewportSize({ width: 1440, height: 900 })
   const { state, dialog } = await setup(page)
   const preview = dialog.getByTestId('batch-review-preview')
+  await dialog.getByRole('button', { name: 'View Module m01', exact: true }).click()
   await preview.getByRole('button', { name: 'Return for changes', exact: true }).click()
   const confirm = page.getByRole('dialog', { name: 'Return for changes' })
   await confirm.getByRole('button', { name: 'Confirm' }).click()
@@ -138,7 +142,7 @@ test('per-module return requires feedback and removes the module from the batch'
   await confirm.getByRole('button', { name: 'Confirm' }).click()
   await expect.poll(() => state.commands, { timeout: 30000 }).toEqual([{ id: 'm01', action: 'return', feedback: 'Add a practice exercise.' }])
   await expect(dialog.getByTestId('batch-review-row')).toHaveCount(11, { timeout: 15000 })
-  await expect(preview.getByRole('heading', { name: /Module m/ })).toBeVisible()
+  await expect(preview).toBeHidden()
 })
 
 test('partial batch failure is reported and the failed module stays in the list', async ({ page }) => {
@@ -146,12 +150,12 @@ test('partial batch failure is reported and the failed module stays in the list'
   await page.setViewportSize({ width: 1440, height: 900 })
   const { state, dialog } = await setup(page, { failId: 'm01' })
   const list = dialog.getByRole('region', { name: 'Modules awaiting approval' })
-  await list.getByRole('button', { name: /Module m02/ }).click()
+  await list.getByRole('button', { name: /^Module m02/ }).click()
   await dialog.getByRole('checkbox', { name: 'Select all shown' }).uncheck()
   for (const id of ['m01', 'm02']) await list.getByRole('checkbox', { name: `Select Module ${id}` }).check()
   await dialog.getByRole('button', { name: 'Approve', exact: true }).click()
   await expect.poll(() => state.batches.length, { timeout: 30000 }).toBe(1)
   await expect(dialog.getByRole('alert')).toContainText('Module m01')
   await expect(dialog.getByTestId('batch-review-row')).toHaveCount(11, { timeout: 15000 })
-  await expect(list.getByRole('button', { name: /Module m01/ })).toBeVisible()
+  await expect(list.getByRole('button', { name: /^Module m01/ })).toBeVisible()
 })

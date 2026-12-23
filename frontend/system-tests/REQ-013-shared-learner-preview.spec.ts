@@ -83,7 +83,7 @@ for (const width of [1440, 390]) test(`Import preview shows batch reference and 
   if (width === 1440) await page.screenshot({ path: '/tmp/sep490-review-module-buttons.png' })
   await page.getByRole('button', { name: 'Continue import', exact: true }).click()
   await expect(page.getByText(/Existing modules are not updated/)).toBeVisible()
-  await page.getByRole('button', { name: 'Confirm import', exact: true }).click()
+  await page.getByRole('button', { name: 'Save draft', exact: true }).click()
   await expect.poll(() => state.importCommands.length).toBe(1)
   expect(state.importCommands[0]).toEqual({ confirmOwnedDuplicates: false })
   const result = page.getByRole('dialog', { name: 'Import modules', exact: true })

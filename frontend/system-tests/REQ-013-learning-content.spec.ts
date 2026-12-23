@@ -610,7 +610,7 @@ test('Excel import validates, blocks unresolved drafts and requires explicit con
     .getByRole('button', { name: 'Continue import', exact: true })
     .click()
   await page
-    .getByRole('button', { name: 'Confirm import', exact: true })
+    .getByRole('button', { name: 'Save draft', exact: true })
     .click()
   await expect(
     page.getByText('Imported. Submit the drafts for review.', { exact: true }),

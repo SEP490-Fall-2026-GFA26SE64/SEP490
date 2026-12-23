@@ -81,8 +81,16 @@ for (const [name, email, workspace, valid] of [[demo('05_Learning_Modules_Java_B
     await page.screenshot({ path: info.outputPath('learner-390.png') })
     await page.setViewportSize({ width: 1440, height: 900 })
   }
+  if (name.includes('05_')) {
+    await learner.getByRole('combobox', { name: 'Select module' }).click()
+    await learner.getByRole('option').first().click()
+    await expect(learner.locator('.lesson-document')).toBeVisible()
+    const title = (await learner.getByRole('article').getAttribute('aria-label'))!
+    await expect(learner.getByRole('heading', { name: title, exact: true })).toHaveCount(1)
+    await page.screenshot({ path: info.outputPath('learner.png'), animations: 'disabled' })
+  }
   await learner.getByRole('button', { name: 'Back to import review' }).click()
-  if (valid) { await next.click(); await expect(page.getByRole('heading', { name: 'Ready to import this batch?' })).toBeVisible() }
+  if (valid) { await next.click(); await expect(page.getByRole('heading', { name: 'Ready to import this batch?' })).toBeVisible(); await expect(page.getByRole('list', { name: 'Modules in import' })).toBeVisible(); await page.screenshot({ path: info.outputPath('confirm.png') }) }
   session.clean()
 })
 for (const name of [demo('06_Certificates_Java_Backend.xlsx'), sample('CRT_01_invalid_rows.xlsx')]) test(`certificates: ${basename(name)}`, async ({ page }, info) => {
@@ -110,9 +118,13 @@ test('certificates: a changed published certificate needs a choice', async ({ pa
   const ui = await upload(page, 'Import certificates', { name: 'conflict.xlsx', mimeType: 'application/octet-stream', buffer: XLSX.write(book, { type: 'buffer', bookType: 'xlsx' }) }, /certificate-definitions\/preview$/)
   await page.screenshot({ path: info.outputPath('conflict.png') })
   const next = ui.dialog.getByRole('button', { name: /^(Review \d+ certificates|Finish)/ })
-  await expect(ui.dialog.getByText('Changed fields: Description')).toBeVisible()
   await expect(next).toBeDisabled()
-  await ui.dialog.getByRole('radio', { name: 'Use imported and submit for review' }).check()
+  await ui.dialog.getByRole('button', { name: 'Compare and choose' }).click()
+  const compare = page.getByRole('dialog', { name: 'Review certificate' })
+  await expect(compare.getByText('Changed fields: Description')).toBeVisible()
+  await compare.getByRole('radio', { name: 'Use imported and submit for review' }).check()
+  await page.screenshot({ path: info.outputPath('compare.png'), animations: 'disabled' })
+  await compare.getByRole('button', { name: 'Back to import review' }).click()
   await expect(next).toBeEnabled(); await next.click()
   await expect(page.getByRole('heading', { name: '1 certificates to submit' })).toBeVisible()
   session.clean()
@@ -144,5 +156,6 @@ test('questions: rejected demo file, then 200 valid questions reach confirmation
   await page.getByRole('dialog', { name: 'Review question preview' }).getByRole('button', { name: 'Back to import review' }).click()
   await dialog.getByRole('button', { name: 'Continue to confirmation' }).click()
   await expect(page.getByRole('heading', { name: 'Ready to create drafts' })).toBeVisible()
+  await expect(dialog).not.toContainText(body.rows[0].code)
   session.clean()
 })

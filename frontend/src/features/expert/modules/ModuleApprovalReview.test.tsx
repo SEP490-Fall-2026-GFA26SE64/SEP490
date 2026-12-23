@@ -30,6 +30,9 @@ it('keeps current content separate from historical comparison and recorded snaps
  const doc=document(), person=(id:string|null|undefined)=>id??'—'
  doc.revisions[1].feedback='Previously recorded feedback'
  render(<ModuleApprovalReview doc={doc} staff={[]} person={person} formatTime={person} labels={{FOUNDATION:'Foundation'}} history={<p>Actual recorded timeline</p>} copy={en=>en} />)
+ expect(screen.getAllByRole('tab').map(tab=>tab.textContent)).toEqual(['Lessons (0)','Module information','Version history'])
+ expect(screen.getByText('This module has no lessons yet.')).toBeTruthy()
+ fireEvent.click(screen.getByRole('tab',{name:'Module information'}))
  const overview=screen.getByRole('region',{name:'Request overview'})
  expect(within(overview).getByText('sender')).toBeTruthy();expect(within(overview).getByText('owner')).toBeTruthy()
  expect(within(overview).getByText('editor')).toBeTruthy()

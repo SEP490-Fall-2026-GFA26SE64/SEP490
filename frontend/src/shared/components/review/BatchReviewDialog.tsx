@@ -9,6 +9,9 @@ export interface BatchReviewGroup { key: string; label: string }
 
 export interface BatchReviewLabels {
   list: string
+  /** Row buttons that open an item in the preview and close it again. */
+  view: string
+  hide: string
   selectAll: string
   selectGroup: (group: string) => string
   selectItem: (title: string) => string
@@ -17,7 +20,6 @@ export interface BatchReviewLabels {
   summary: (selected: number, viewed: number) => string
   unviewedHint: (count: number) => string
   nextUnviewed: string
-  emptyPreview: string
   empty: string
   loading: string
   cancel: string
@@ -64,7 +66,7 @@ function GroupCheckbox({ ids, selected, disabled, label, onChange }: { ids: stri
 }
 
 /**
- * Split-view batch review: a compact, selectable list on the left and the focused item's preview on the right.
+ * Batch review: a selectable list first; a row's View button opens that item in a wide preview beside the list.
  * Approving with unopened items selected asks for confirmation: with `allowUnviewed` the reviewer acknowledges approving
  * them unopened; otherwise only the opened items are approved (used where the server requires a recorded view).
  */
@@ -73,11 +75,17 @@ export function BatchReviewDialog<T>({ open, onOpenChange, title, description, i
   const [confirming, setConfirming] = useState(false), [acknowledged, setAcknowledged] = useState(false)
   const listRef = useRef<HTMLDivElement>(null)
   const ids = items.map(getId)
-  const activeId = focusedId && ids.includes(focusedId) ? focusedId : ids[0] ?? null
+  const activeId = focusedId && ids.includes(focusedId) ? focusedId : null
   const focused = items.find(item => getId(item) === activeId) ?? null
+
+  const listOnly = !focused
 
   // Opening an item in the preview pane is what counts as reviewing it.
   useEffect(() => { if (open && activeId) onView(activeId) }, [open, activeId, onView])
+
+  const previewRef = useRef<HTMLElement>(null)
+  // Stacked on small screens, a preview opened from the list would otherwise stay below the fold.
+  useEffect(() => { if (activeId && window.matchMedia?.('(max-width: 1023px)').matches) previewRef.current?.scrollIntoView({ block: 'start' }) }, [activeId])
 
   const focus = (id: string, moveDomFocus = false) => {
     setFocusedId(id)
@@ -86,9 +94,9 @@ export function BatchReviewDialog<T>({ open, onOpenChange, title, description, i
   const onListKey = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
     const target = event.target as HTMLElement
-    if (target.tagName === 'INPUT') return
+    if (target.tagName === 'INPUT' || !activeId) return
     event.preventDefault()
-    const index = activeId ? ids.indexOf(activeId) : -1
+    const index = ids.indexOf(activeId)
     const next = ids[Math.min(ids.length - 1, Math.max(0, index + (event.key === 'ArrowDown' ? 1 : -1)))]
     if (next) focus(next, true)
   }
@@ -111,15 +119,15 @@ export function BatchReviewDialog<T>({ open, onOpenChange, title, description, i
     else groups.push({ group, items: [item] })
   }
 
-  return <Dialog open={open} onOpenChange={value => { if (!busy) onOpenChange(value) }} size="wide" className="module-management-dialog h-[calc(100dvh-2rem)] max-w-7xl p-4 sm:h-[calc(100dvh-3rem)] sm:p-6" ariaLabel={title}>
+  return <Dialog open={open} onOpenChange={value => { if (!busy) onOpenChange(value) }} size="wide" className={cn('module-management-dialog h-[calc(100dvh-2rem)] p-4 sm:h-[calc(100dvh-3rem)] sm:p-6', listOnly ? 'max-w-4xl' : 'max-w-7xl')} ariaLabel={title}>
     <DialogHeader className="mb-3">
       <DialogTitle><CheckCheck size={18} className="text-primary" aria-hidden="true" />{title}</DialogTitle>
       {description && <DialogDescription>{description}</DialogDescription>}
     </DialogHeader>
     {filters && <div className="mb-3 shrink-0">{filters}</div>}
     {alert && <div className="mb-3 shrink-0">{alert}</div>}
-    <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto lg:grid lg:grid-cols-[minmax(300px,2fr)_minmax(0,3fr)] lg:overflow-hidden">
-      <section aria-label={labels.list} className="flex max-h-[34dvh] shrink-0 flex-col overflow-hidden rounded-lg border border-border bg-card lg:max-h-none lg:min-h-0">
+    <div className={cn('flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto lg:grid lg:overflow-hidden', listOnly ? 'lg:grid-cols-1' : 'lg:grid-cols-[minmax(300px,1fr)_minmax(0,2.4fr)]')}>
+      <section aria-label={labels.list} className={cn('flex flex-col overflow-hidden rounded-lg border border-border bg-card lg:max-h-none lg:min-h-0', listOnly ? 'min-h-0 flex-1' : 'max-h-[34dvh] shrink-0')}>
         <div className="flex shrink-0 items-center gap-2 border-b border-border bg-muted/40 px-3 py-2 text-[length:var(--text-caption)] font-medium text-muted-foreground">
           <GroupCheckbox ids={ids} selected={selectedIds} disabled={busy || loading} label={labels.selectAll} onChange={checked => toggle(ids, checked)} />
           <span className="flex-1">{labels.selectAll}</span>
@@ -142,10 +150,11 @@ export function BatchReviewDialog<T>({ open, onOpenChange, title, description, i
                   return <li key={id} data-testid="batch-review-row" className={cn('flex items-center gap-2 px-3 py-2 transition-colors', active ? 'bg-secondary' : 'hover:bg-muted/40')}>
                     <input type="checkbox" className="size-4 shrink-0 accent-primary" aria-label={labels.selectItem(row.title)} disabled={busy} checked={selectedIds.includes(id)} onChange={event => toggle([id], event.target.checked)} />
                     <button type="button" data-review-id={id} aria-current={active ? 'true' : undefined} onClick={() => focus(id)} className="min-w-0 flex-1 rounded text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                      <span className={cn('block truncate text-[length:var(--text-body-sm)] font-medium', active && 'text-primary')}>{row.title}</span>
+                      <span className={cn('line-clamp-4 text-[length:var(--text-body-sm)] font-medium [overflow-wrap:anywhere]', active && 'text-primary')}>{row.title}</span>
                       <span className="block truncate text-[length:var(--text-caption)] text-muted-foreground">{row.meta}</span>
                     </button>
                     {row.aside}
+                    <Button type="button" size="sm" variant={active ? 'secondary' : 'outline'} className="shrink-0" aria-label={`${active ? labels.hide : labels.view} ${row.title}`} aria-expanded={active} onClick={() => active ? setFocusedId(null) : focus(id)}>{active ? labels.hide : labels.view}</Button>
                     <span className={cn('size-2 shrink-0 rounded-full', seen ? 'bg-success' : 'border border-muted-foreground/50')} title={seen ? labels.viewed : labels.notViewed}><span className="sr-only">{seen ? labels.viewed : labels.notViewed}</span></span>
                   </li>
                 })}
@@ -154,9 +163,9 @@ export function BatchReviewDialog<T>({ open, onOpenChange, title, description, i
           })}
         </div>
       </section>
-      <section aria-label={focused ? renderRow(focused).title : labels.emptyPreview} data-testid="batch-review-preview" className="flex min-h-[70dvh] shrink-0 flex-col rounded-lg border border-border bg-card p-3 sm:p-4 lg:min-h-0 lg:shrink lg:overflow-y-auto">
-        {focused ? <Fragment key={getId(focused)}>{renderPreview(focused)}</Fragment> : <p className="m-auto text-[length:var(--text-body-sm)] text-muted-foreground">{labels.emptyPreview}</p>}
-      </section>
+      {focused !== null && <section ref={previewRef} aria-label={renderRow(focused).title} data-testid="batch-review-preview" className="flex min-h-[70dvh] shrink-0 flex-col rounded-lg border border-border bg-card p-3 sm:p-4 lg:min-h-0 lg:shrink lg:overflow-y-auto">
+        <Fragment key={getId(focused)}>{renderPreview(focused)}</Fragment>
+      </section>}
     </div>
     <DialogFooter className="mt-3 flex-col gap-2 pt-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0 text-[length:var(--text-caption)]" role="status">

@@ -25,7 +25,7 @@ export function ModuleApprovalReview({ doc, staff, person, formatTime, labels, h
   ]
   const group=(icon:ReactNode,title:string,items:typeof submission)=><div className="min-w-0 space-y-3"><h4 className="flex items-center gap-1.5 text-[length:var(--text-body-sm)] font-semibold text-foreground">{icon}{title}</h4><DetailList items={items} /></div>
   return <DialogBody className="space-y-4 py-1">
-    <CatalogModuleDetails module={revision.payload} content={revision.payload.content}
+    <CatalogModuleDetails lessonsFirst module={revision.payload} content={revision.payload.content}
       review={{by:revision.decidedBy,at:revision.decidedAt}} embedded
       hasHistory={doc.history.length>0} onClose={()=>{}} staff={staff}
       previewLabel={`${copy("Reviewing revision", "Phiên bản đang xem")} ${revision.number} · ${labels[revision.state] ?? revision.state}`}

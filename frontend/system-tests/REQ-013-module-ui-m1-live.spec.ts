@@ -50,7 +50,7 @@ test('M1 real authenticated directory, draft save and Excel import',async({page}
  await importer.getByLabel('Module import file').setInputFiles({name:'m1-verification.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:XLSX.write(workbook,{type:'buffer',bookType:'xlsx'})})
  await expect(importer.getByRole('button',{name:'Continue import',exact:true})).toBeEnabled({timeout:45000})
  await importer.getByRole('button',{name:'Continue import',exact:true}).click()
- await importer.getByRole('button',{name:'Confirm import',exact:true}).click()
+ await importer.getByRole('button',{name:'Save draft',exact:true}).click()
  cleanupIds.push(unique)
  await expect(importer.getByText('Imported. Submit the drafts for review.',{exact:true})).toBeVisible({timeout:45000})
  const imported=await request.get(root+'/modules/'+unique);expect(imported.ok()).toBe(true)

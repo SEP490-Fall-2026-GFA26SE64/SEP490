@@ -50,7 +50,7 @@ it('shows only questions from the confirmed import in the neutral learner simula
  fireEvent.click(within(review).getByRole('button',{name:'Back to import review'}))
  fireEvent.click(screen.getByRole('button', { name: 'Continue to confirmation' }))
  expect(screen.queryByRole('button',{name:'View as test taker'})).toBeNull()
- fireEvent.click(screen.getByRole('button', { name: 'Confirm import' }))
+ fireEvent.click(screen.getByRole('button', { name: 'Save draft' }))
  const dialog = await screen.findByRole('dialog', { name: 'Imported questions' })
  expect(within(dialog).getByRole('heading', { name: 'Import completed · 2 draft questions' })).toBeTruthy()
  expect(within(dialog).getByRole('group', { name: 'Persisted imported first' })).toBeTruthy()
