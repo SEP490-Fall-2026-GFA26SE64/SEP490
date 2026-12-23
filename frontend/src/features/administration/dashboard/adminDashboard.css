@@ -1,0 +1,66 @@
+/* FR-03.05 System Administrator dashboard. Tokens only; entrance motion comes from .ld-rise in charts.css. */
+.admin-dash { display: grid; gap: 1rem; }
+.admin-dash .ld-panel-head h2 { display: flex; align-items: center; gap: 0.5rem; }
+.admin-dash .ld-panel-head h2 svg { color: hsl(var(--primary)); flex-shrink: 0; }
+
+.admin-seat-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: center; }
+.admin-seat-facts { display: grid; gap: 0.5rem; }
+.admin-fact { display: flex; justify-content: space-between; gap: 0.75rem; border-radius: 0.5rem; background: hsl(var(--muted)); padding: 0.45rem 0.75rem; font-size: var(--text-body-sm); color: hsl(var(--muted-foreground)); }
+.admin-fact strong { color: hsl(var(--foreground)); font-variant-numeric: tabular-nums; }
+
+.admin-timeline { margin-top: 1.25rem; }
+.admin-timeline-track { position: relative; height: 0.6rem; border-radius: 999px; background: hsl(var(--muted)); }
+.admin-timeline-fill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: hsl(var(--primary)); transform-origin: left; animation: admin-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.admin-timeline[data-level='warning'] .admin-timeline-fill { background: hsl(var(--warning)); }
+.admin-timeline[data-level='critical'] .admin-timeline-fill { background: hsl(var(--destructive)); }
+.admin-timeline-today { position: absolute; top: -0.35rem; width: 2px; height: 1.3rem; background: hsl(var(--foreground)); transform: translateX(-1px); }
+.admin-timeline-today b { position: absolute; bottom: 1.45rem; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: var(--text-eyebrow); text-transform: uppercase; letter-spacing: 0.04em; color: hsl(var(--foreground)); }
+.admin-timeline-ends { display: flex; justify-content: space-between; margin-top: 0.4rem; font-size: var(--text-caption); color: hsl(var(--muted-foreground)); }
+.admin-timeline-renewal { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; font-size: var(--text-body-sm); color: hsl(var(--warning)); }
+.admin-timeline-renewal[data-scheduled='true'] { color: hsl(var(--success)); }
+@keyframes admin-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.admin-attention { display: grid; gap: 0.35rem; }
+.admin-attention-row { display: flex; align-items: center; gap: 0.65rem; border-radius: 0.5rem; padding: 0.55rem 0.6rem; font-size: var(--text-body-sm); color: hsl(var(--foreground)); transition: background-color 150ms ease, color 150ms ease; }
+.admin-attention-row:hover, .admin-attention-row:focus-visible { background: hsl(var(--secondary)); color: hsl(var(--primary)); }
+.admin-attention-icon { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; flex-shrink: 0; border-radius: 0.5rem; background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); }
+.admin-attention-row[data-alert='true'] .admin-attention-icon { background: hsl(var(--warning) / 0.15); color: hsl(var(--warning)); }
+.admin-all-clear { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.5rem; font-size: var(--text-body-sm); color: hsl(var(--success)); }
+
+.admin-donut { display: grid; justify-items: center; gap: 0.75rem; }
+.admin-donut > :last-child { width: 100%; }
+.admin-scroll { max-height: 18rem; overflow-y: auto; padding-right: 0.25rem; }
+
+.admin-mix { display: grid; gap: 0.3rem; margin: 0.75rem 0 1rem; }
+.admin-mix li { display: grid; grid-template-columns: 0.6rem minmax(0, 1fr) auto 3rem; align-items: center; gap: 0.5rem; font-size: var(--text-body-sm); color: hsl(var(--muted-foreground)); }
+.admin-mix i { width: 0.6rem; height: 0.6rem; border-radius: 999px; }
+.admin-mix strong { color: hsl(var(--foreground)); font-variant-numeric: tabular-nums; }
+.admin-mix em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+
+.admin-rings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.admin-rings li { display: grid; justify-items: center; gap: 0.25rem; text-align: center; font-size: var(--text-caption); color: hsl(var(--muted-foreground)); }
+.admin-rings strong { font-size: var(--text-body-sm); color: hsl(var(--foreground)); }
+
+.admin-paid { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; margin-bottom: 0.75rem; }
+.admin-paid strong { font-size: var(--text-section); font-weight: 700; color: hsl(var(--foreground)); font-variant-numeric: tabular-nums; }
+.admin-paid span { font-size: var(--text-caption); color: hsl(var(--muted-foreground)); }
+.admin-orders { display: grid; gap: 0.25rem; }
+.admin-orders li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.6rem; border-top: 1px solid hsl(var(--border)); padding: 0.5rem 0; font-size: var(--text-body-sm); }
+.admin-order-main { display: grid; min-width: 0; }
+.admin-order-main strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: hsl(var(--foreground)); }
+.admin-order-main small { font-size: var(--text-caption); color: hsl(var(--muted-foreground)); }
+.admin-order-amount { font-variant-numeric: tabular-nums; color: hsl(var(--foreground)); }
+
+.admin-quick-link { display: flex; align-items: center; gap: 0.5rem; border: 1px solid hsl(var(--border)); border-radius: 0.5rem; background: hsl(var(--card)); padding: 0.65rem 0.75rem; font-size: var(--text-body-sm); font-weight: 500; color: hsl(var(--foreground)); transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease; }
+.admin-quick-link:hover, .admin-quick-link:focus-visible { border-color: hsl(var(--primary)); background: hsl(var(--secondary)); }
+.admin-quick-link:active { transform: scale(0.98); }
+
+@media (max-width: 640px) {
+  .admin-seat-layout { grid-template-columns: 1fr; }
+  .admin-orders li { grid-template-columns: minmax(0, 1fr) auto; }
+  .admin-orders li .admin-order-amount { grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-timeline-fill { animation: none; }
+  .admin-attention-row, .admin-quick-link { transition: none; }
+}

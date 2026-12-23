@@ -264,8 +264,16 @@ public class RequirementPathwayConfiguration {
     @Bean EmployeeDevelopmentReportService employeeDevelopmentReportService(EmployeeDevelopmentReportService.Managers managers,
         SubscriptionWorkspaceStore workspaces,
         CurrentRoleSelectionStore selections, DevelopmentReportJpaRepository reports, RequirementPathwayView view,
-        RequirementPathwayAdmissionService admission) {
-        return new EmployeeDevelopmentReportService(managers, workspaces, selections, reports, view, admission);
+        RequirementPathwayAdmissionService admission, org.springframework.beans.factory.ObjectProvider<com.adaptlearngraph.services.ManageCompetencyUseCase> competencies) {
+        EmployeeDevelopmentReportService.CompetencyCatalog catalog = organization -> {
+            var useCase = competencies.getIfAvailable();
+            if (useCase == null) return java.util.List.of();
+            return useCase.listCompetencies(organization.toString(), null).stream()
+                .map(record -> new EmployeeDevelopmentReportService.CompetencyGroup(record.id(), record.name(),
+                    record.memberSkills() == null ? java.util.List.<String>of() : record.memberSkills().stream().map(skill -> skill.id()).toList()))
+                .toList();
+        };
+        return new EmployeeDevelopmentReportService(managers, workspaces, selections, reports, view, admission, catalog);
     }
 
     @Bean RequirementPathwayRecalculationService requirementPathwayRecalculation(RequirementPathwayJpaRepository rules,

@@ -16,6 +16,7 @@ const workspace: Workspace = {
   } },
   administrators: [{ accountId: 'admin', fullName: null, email: 'admin@example.test', active: false, accountActive: true,
     systemAdministrator: true, phone: '+84901234567' }],
+  usedSeats: 0, allocatedSeats: 0,
 }
 const clients: QueryClient[] = []
 function show() {

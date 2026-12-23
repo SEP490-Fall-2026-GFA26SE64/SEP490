@@ -79,11 +79,21 @@ public interface SubscriptionJpaRepository extends Repository<SubscriptionEntity
     int insertSeatAddon(@Param("id") UUID addonId, @Param("subscription") UUID subscriptionId, @Param("period") UUID periodId,
             @Param("orderId") UUID orderId, @Param("seats") int seats, @Param("now") Instant now);
 
-    record DirectoryPeriod(UUID organizationId, String name, Instant startsAt, Instant endsAt) {}
+    /** {@code employeeSeats} already includes the order's add-on seats; {@code extraSeats} are add-ons bought later. */
+    record DirectoryPeriod(UUID organizationId, String name, Instant startsAt, Instant endsAt, Integer employeeSeats, Long extraSeats) {
+        public DirectoryPeriod(UUID organizationId, String name, Instant startsAt, Instant endsAt) {
+            this(organizationId, name, startsAt, endsAt, 0, 0L);
+        }
+
+        public int totalSeats() {
+            return (employeeSeats == null ? 0 : employeeSeats) + Math.toIntExact(extraSeats == null ? 0 : extraSeats);
+        }
+    }
 
     @Query("""
             select new com.adaptlearngraph.repository.SubscriptionJpaRepository$DirectoryPeriod(
-                s.organizationId, o.name, p.startsAt, p.endsAt)
+                s.organizationId, o.name, p.startsAt, p.endsAt, o.employeeSeats,
+                coalesce((select sum(a.seats) from SubscriptionSeatAddonEntity a where a.periodId = p.periodId), 0L))
             from SubscriptionEntity s join SubscriptionPeriodEntity p on p.subscriptionId = s.subscriptionId
             join PaymentOrderEntity o on o.orderId = p.orderId
             where s.organizationId in :organizations

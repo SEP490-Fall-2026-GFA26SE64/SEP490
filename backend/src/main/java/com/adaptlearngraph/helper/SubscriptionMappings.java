@@ -92,7 +92,8 @@ public final class SubscriptionMappings implements ModelMapperRegistrar {
                     source.administrators().stream().map(admin ->
                             new com.adaptlearngraph.dtos.SubscriptionDto.WorkspaceAdministratorResponse(admin.accountId(),
                                     admin.fullName(), admin.email(), admin.active(), admin.accountActive(),
-                                    admin.systemAdministrator(), admin.phone())).toList());
+                                    admin.systemAdministrator(), admin.phone())).toList(),
+                    source.usedSeats(), source.allocatedSeats());
         });
         mapper.typeMap(Member.class, MemberResponse.class).setConverter(context -> {
             Member source = context.getSource();

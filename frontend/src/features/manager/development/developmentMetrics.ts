@@ -111,3 +111,67 @@ export function targetRoleBreakdown(employees: DevelopmentEmployee[]) {
   return [...roles.entries()].map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
 }
 export const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]?.toLocaleUpperCase()).join('') || '?'
+
+const isActivePathway = (employee: DevelopmentEmployee) => !!employee.pathway && employee.pathway.timingState !== 'COMPLETED' && employee.pathway.generationStatus !== 'NO_LEARNING_REQUIRED'
+
+/** Required steps fulfilled across pathways still in flight; finished pathways would otherwise pin the ratio at 100%. */
+export function weightedStepProgress(employees: DevelopmentEmployee[]) {
+  let fulfilled = 0, required = 0, pathways = 0
+  for (const employee of employees) {
+    if (!isActivePathway(employee)) continue
+    const p = employee.pathway!
+    const denominator = Math.max(0, p.requiredSteps - p.bypassedSteps)
+    if (!denominator) continue
+    pathways += 1
+    required += denominator
+    fulfilled += Math.min(p.fulfilledSteps, denominator)
+  }
+  return { fulfilled, required, pathways, percent: required ? Math.round(100 * fulfilled / required) : null }
+}
+
+export type StepState = 'fulfilled' | 'inProgress' | 'expert' | 'notStarted' | 'waived'
+export const STEP_STATES: StepState[] = ['fulfilled', 'inProgress', 'expert', 'notStarted', 'waived']
+export const stepLabels: Record<StepState, [string, string]> = {
+  fulfilled: ['Fulfilled', 'Đã đạt'], inProgress: ['In progress', 'Đang học'], expert: ['Expert action', 'Chờ chuyên gia'], notStarted: ['Not started', 'Chưa bắt đầu'], waived: ['Waived', 'Được miễn'],
+}
+export const stepTone: Record<StepState, string> = { fulfilled: '--success', inProgress: '--primary', expert: '--warning', notStarted: '--border', waived: '--muted-foreground' }
+/** Mutually exclusive step counts of active pathways; "not started" is the clamped remainder. */
+export function stepComposition(employees: DevelopmentEmployee[]): Record<StepState, number> {
+  const result: Record<StepState, number> = { fulfilled: 0, inProgress: 0, expert: 0, notStarted: 0, waived: 0 }
+  for (const employee of employees) {
+    if (!isActivePathway(employee)) continue
+    const p = employee.pathway!
+    const waived = Math.min(p.bypassedSteps, p.requiredSteps)
+    const fulfilled = Math.min(p.fulfilledSteps, p.requiredSteps - waived)
+    const inProgress = Math.min(p.inProgressSteps, p.requiredSteps - waived - fulfilled)
+    const expert = Math.min(p.expertSteps, p.requiredSteps - waived - fulfilled - inProgress)
+    result.waived += waived; result.fulfilled += fulfilled; result.inProgress += inProgress; result.expert += expert
+    result.notStarted += Math.max(0, p.requiredSteps - waived - fulfilled - inProgress - expert)
+  }
+  return result
+}
+
+export const PROGRESS_BUCKETS = [
+  { key: '0-24', min: 0, max: 24 }, { key: '25-49', min: 25, max: 49 }, { key: '50-74', min: 50, max: 74 }, { key: '75-99', min: 75, max: 99 }, { key: '100', min: 100, max: 100 },
+] as const
+/** Distribution of individual pathway progress among employees whose progress is known. */
+export function progressHistogram(employees: DevelopmentEmployee[]) {
+  const counts = PROGRESS_BUCKETS.map(bucket => ({ ...bucket, count: 0 }))
+  for (const employee of employees) {
+    const progress = pathwayProgress(employee)
+    if (progress === null) continue
+    const bucket = counts.find(item => progress >= item.min && progress <= item.max) ?? counts[progress > 100 ? 4 : 0]
+    bucket.count += 1
+  }
+  return counts
+}
+
+export type FunnelStageKey = 'employees' | 'target' | 'pathway' | 'approved' | 'completed'
+/** Development funnel: every later stage is a subset of the previous one. */
+export function developmentFunnel(employees: DevelopmentEmployee[]): Record<FunnelStageKey, number> {
+  const target = employees.filter(employee => employee.target || employee.pathway)
+  const pathway = target.filter(employee => employee.pathway)
+  const approved = pathway.filter(employee => employee.pathway!.reviewStatus === 'APPROVED' || employee.pathway!.generationStatus === 'NO_LEARNING_REQUIRED')
+  return { employees: employees.length, target: target.length, pathway: pathway.length, approved: approved.length,
+    completed: approved.filter(employee => developmentStatus(employee) === 'completed').length }
+}

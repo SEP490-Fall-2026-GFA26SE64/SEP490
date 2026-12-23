@@ -117,6 +117,18 @@ public interface OrganizationMembershipJpaRepository
             """)
     long usedSeats(@Param("organization") UUID organizationId);
 
+    record UsedSeats(UUID organizationId, Long seats) {}
+
+    /** Batched {@link #usedSeats(UUID)} for the platform directory; organizations without used seats are absent. */
+    @Query("""
+            select new com.adaptlearngraph.repository.OrganizationMembershipJpaRepository$UsedSeats(m.organizationId, count(distinct m))
+            from OrganizationMembershipEntity m join AccountEntity a on a.accountId = m.accountId
+            join OrganizationMembershipRoleEntity r on r.membershipId = m.membershipId
+            where m.organizationId in :organizations and m.active = true and a.active = true and r.roleCode != 'ORGANIZATION_ADMINISTRATOR'
+            group by m.organizationId
+            """)
+    List<UsedSeats> usedSeats(@Param("organizations") List<UUID> organizationIds);
+
     @Query("""
             select count(distinct a.accountId) from AccountEntity a join OrganizationMembershipEntity m on m.accountId = a.accountId
             join OrganizationMembershipRoleEntity r on r.membershipId = m.membershipId

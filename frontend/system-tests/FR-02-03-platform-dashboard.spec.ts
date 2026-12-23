@@ -31,10 +31,17 @@ for (const viewport of [{ width: 1366, height: 900 }, { width: 375, height: 812 
     expect(workspaces.ok()).toBeTruthy()
     const rows = (await workspaces.json() as unknown[]).map(record)
     const orgKpis = page.getByRole('region', { name: 'Organization KPIs' })
-    await expect(orgKpis.getByRole('heading')).toHaveText([
-      rows.length, rows.filter(row => row.status === 'ACTIVE').length, rows.filter(row => row.status === 'SUSPENDED').length,
-      rows.filter(row => record(row.subscription).status === 'ACTIVE').length,
-    ].map(String))
+    const used = rows.reduce((sum, row) => sum + Number(row.usedSeats ?? 0), 0)
+    const allocated = rows.reduce((sum, row) => sum + Number(row.allocatedSeats ?? 0), 0)
+    expect(allocated).toBeGreaterThan(0)
+    await expect(orgKpis.getByRole('heading')).toHaveCount(6)
+    await expect(orgKpis.getByRole('heading').nth(0)).toHaveText(String(rows.length))
+    await expect(orgKpis.getByRole('heading').nth(1)).toHaveText(String(rows.filter(row => record(row.subscription).status === 'ACTIVE').length))
+    await expect(orgKpis.getByRole('heading').nth(2)).toHaveText(`${Math.round(used / allocated * 100)}%`)
+    await expect(orgKpis.getByRole('heading').nth(3)).toHaveText(String(used))
+    await expect(page.getByRole('img', { name: `${used} of ${allocated} paid seats in use` })).toBeVisible()
+    await expect(page.getByRole('img', { name: 'New organizations per month' })).toBeVisible()
+    await expect(navigation.getByRole('link', { name: /upload limits/i })).toHaveCount(0)
     await expect(page.getByRole('list', { name: 'Current plans' }).getByText('Starter', { exact: true })).toBeVisible()
     await page.screenshot({ path: testInfo.outputPath('dashboard-organizations.png'), fullPage: true })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
@@ -46,11 +53,14 @@ for (const viewport of [{ width: 1366, height: 900 }, { width: 375, height: 812 
     const summary = record(await summaryResponse.json())
     expect(Number(summary.paidOrders)).toBeGreaterThan(0)
     const financeKpis = page.getByRole('region', { name: 'Finance KPIs' })
-    await expect(financeKpis.getByRole('heading')).toHaveText([
-      vnd(Number(summary.paidRevenueVnd)), String(summary.paidOrders), String(summary.pendingOrders), String(summary.failedOrders),
-    ])
-    await expect(page.getByRole('list', { name: 'Monthly revenue' }).getByRole('listitem')).toHaveCount(12)
+    await expect(financeKpis.getByRole('heading')).toHaveCount(6)
+    await expect(financeKpis.getByRole('heading').first()).toHaveText(vnd(Number(summary.paidRevenueVnd)))
+    await expect(page.getByRole('img', { name: 'Monthly revenue' })).toBeVisible()
     await expect(page.getByRole('list', { name: 'Revenue by type' }).getByRole('listitem')).toHaveCount(3)
+    const statuses = page.getByRole('group', { name: 'Orders by payment status' }).getByRole('listitem')
+    await expect(statuses).toHaveCount(3)
+    await expect(statuses).toContainText(['Payment confirmed', 'Pending', 'Unpaid'])
+    await expect(page.getByTestId('platform-payment-status').getByRole('listitem').filter({ hasText: /bypass/i })).toHaveCount(0)
     await expect(page.getByRole('table').getByText(text(owner.organizationName), { exact: true }).first()).toBeVisible()
     await page.reload()
     await expect(page.getByRole('tab', { name: 'Finance' })).toHaveAttribute('aria-selected', 'true')
@@ -76,6 +86,14 @@ for (const viewport of [{ width: 1366, height: 900 }, { width: 375, height: 812 
     expect(consoleErrors).toEqual([])
   })
 }
+
+test('Learning upload limits are hidden from the platform portal', async ({ page }) => {
+  const platform = await fixture(page.request, true)
+  await workspaceLogin(page, platform)
+  await page.goto('/platform-admin/learning-upload-settings')
+  await expect(page).toHaveURL(/\/platform-admin\/dashboard$/)
+  await expect(page.getByRole('navigation', { name: 'Portal feature tabs' }).getByRole('link', { name: /upload limits/i })).toHaveCount(0)
+})
 
 test('Finance tab shows loading and a recoverable read failure', async ({ page }) => {
   const platform = await fixture(page.request, true)

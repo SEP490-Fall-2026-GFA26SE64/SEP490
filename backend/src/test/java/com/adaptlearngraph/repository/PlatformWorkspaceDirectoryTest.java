@@ -40,15 +40,20 @@ class PlatformWorkspaceDirectoryTest {
                 null, "admin@example.test", false, true);
         when(memberships.administrators(ids)).thenReturn(List.of(admin));
         when(subscriptions.directoryPeriods(ids)).thenReturn(List.of(
-                new SubscriptionJpaRepository.DirectoryPeriod(ids.get(0), "Purchased plan", NOW, NOW.plusSeconds(60)),
+                new SubscriptionJpaRepository.DirectoryPeriod(ids.get(0), "Purchased plan", NOW, NOW.plusSeconds(60), 20, 5L),
                 new SubscriptionJpaRepository.DirectoryPeriod(ids.get(1), "Expired plan", NOW.minusSeconds(60), NOW),
                 new SubscriptionJpaRepository.DirectoryPeriod(ids.get(2), "Future plan", NOW.plusSeconds(60), NOW.plusSeconds(120))));
+        when(memberships.usedSeats(ids)).thenReturn(List.of(
+                new OrganizationMembershipJpaRepository.UsedSeats(ids.get(0), 7L),
+                new OrganizationMembershipJpaRepository.UsedSeats(ids.get(1), 3L)));
 
         var result = store().workspaces(NOW);
 
         assertThat(result).extracting(w -> w.subscription().status()).containsExactly("ACTIVE", "EXPIRED", "SCHEDULED", "NONE");
         assertThat(result.getFirst().status()).isEqualTo("SUSPENDED");
         assertThat(result.getFirst().subscription().current().name()).isEqualTo("Purchased plan");
+        assertThat(result).extracting(SubscriptionWorkspaceStore.Workspace::usedSeats).containsExactly(7, 3, 0, 0);
+        assertThat(result).extracting(SubscriptionWorkspaceStore.Workspace::allocatedSeats).containsExactly(25, 0, 0, 0);
         assertThat(result.getFirst().administrators()).containsExactly(
                 new SubscriptionWorkspaceStore.WorkspaceAdministrator(admin.accountId(), null, admin.email(), false, true,
                         false, null));
@@ -58,6 +63,7 @@ class PlatformWorkspaceDirectoryTest {
         });
         verify(memberships).administrators(ids);
         verify(subscriptions).directoryPeriods(ids);
+        verify(memberships).usedSeats(ids);
         verifyNoMoreInteractions(memberships, subscriptions);
     }
 

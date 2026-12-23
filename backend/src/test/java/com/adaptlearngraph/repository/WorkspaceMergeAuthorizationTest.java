@@ -106,8 +106,8 @@ class WorkspaceMergeAuthorizationTest {
         }
     }
 
-    @Test void onlyOrganizationAdministratorsReadTheKnowledgeGraph() throws Exception {
-        for (var role : new Role[]{Role.LD_MANAGER, Role.DOMAIN_EXPERT, Role.EMPLOYEE}) {
+    @Test void organizationAdministratorsAndLdManagersReadTheKnowledgeGraph() throws Exception {
+        for (var role : new Role[]{Role.DOMAIN_EXPERT, Role.EMPLOYEE}) {
             actor(role);
             var chain = mock(FilterChain.class);
             var response = new MockHttpServletResponse();
@@ -115,16 +115,18 @@ class WorkspaceMergeAuthorizationTest {
             assertEquals(403, response.getStatus(), role.name());
             verifyNoInteractions(chain);
         }
-        actor(Role.ORGANIZATION_ADMINISTRATOR);
-        var chain = mock(FilterChain.class);
-        doAnswer(call -> {
-            assertEquals("ORGANIZATION_ADMINISTRATOR", ((HttpServletRequest) call.getArgument(0)).getHeader("X-User-Role"));
-            return null;
-        }).when(chain).doFilter(any(), any());
-        var response = new MockHttpServletResponse();
-        filter.doFilter(new MockHttpServletRequest("GET", "/api/v1/organizations/" + organization + "/knowledge-graph"), response, chain);
-        assertEquals(200, response.getStatus());
-        verify(chain).doFilter(any(), any());
+        for (var role : new Role[]{Role.ORGANIZATION_ADMINISTRATOR, Role.LD_MANAGER}) {
+            actor(role);
+            var chain = mock(FilterChain.class);
+            doAnswer(call -> {
+                assertEquals(role.name(), ((HttpServletRequest) call.getArgument(0)).getHeader("X-User-Role"));
+                return null;
+            }).when(chain).doFilter(any(), any());
+            var response = new MockHttpServletResponse();
+            filter.doFilter(new MockHttpServletRequest("GET", "/api/v1/organizations/" + organization + "/knowledge-graph"), response, chain);
+            assertEquals(200, response.getStatus(), role.name());
+            verify(chain).doFilter(any(), any());
+        }
     }
 
     @Test void administratorOfAnotherOrganizationCannotReadTheKnowledgeGraph() throws Exception {

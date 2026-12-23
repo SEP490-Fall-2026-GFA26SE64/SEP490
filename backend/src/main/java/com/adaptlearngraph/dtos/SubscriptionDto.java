@@ -112,14 +112,16 @@ public final class SubscriptionDto {
     public record WorkspaceResponse(UUID organizationId, String name, String status, String setupState,
                                     String workspaceSlug, String industry, String headcount, String country,
                                     Instant createdAt, WorkspaceSubscriptionResponse subscription,
-                                    List<WorkspaceAdministratorResponse> administrators) {}
+                                    List<WorkspaceAdministratorResponse> administrators, int usedSeats, int allocatedSeats) {}
     public record WorkspaceSubscriptionResponse(String status, CurrentPlanResponse current) {}
     public record FinanceSummaryResponse(long paidRevenueVnd, long paidOrders, long pendingOrders, long failedOrders,
                                          long partialOrders, long partialReceivedVnd, String currency, Instant generatedAt,
                                          List<FinanceStatusCountResponse> statusBreakdown,
                                          List<FinanceMonthResponse> monthlyRevenue,
                                          List<FinanceKindResponse> revenueByKind,
-                                         List<FinanceTransactionResponse> recentTransactions) {}
+                                         List<FinanceTransactionResponse> recentTransactions,
+                                         List<FinancePlanResponse> revenueByPlan, long payingOrganizations) {}
+    public record FinancePlanResponse(String plan, long revenueVnd, long paidOrders) {}
     public record FinanceStatusCountResponse(String status, long orders) {}
     public record FinanceMonthResponse(String month, long revenueVnd, long paidOrders) {}
     public record FinanceKindResponse(String kind, long revenueVnd, long paidOrders) {}

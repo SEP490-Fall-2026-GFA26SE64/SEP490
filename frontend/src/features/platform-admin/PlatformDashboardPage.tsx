@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import {
-  AlertTriangle, Banknote, Building, CircleCheck, Clock, CreditCard, RefreshCw, ShieldAlert, ShieldCheck, XCircle,
+  AlertTriangle, Armchair, Banknote, Building, CalendarClock, CircleCheck, Clock, CreditCard, Factory, Globe2, Layers, PieChart, Receipt, RefreshCw,
+  Settings2, ShieldAlert, TrendingUp, Users,
 } from 'lucide-react'
 import { Badge } from '../../shared/components/ui/Badge'
 import { Button } from '../../shared/components/ui/Button'
-import { Card, CardContent, CardHeader } from '../../shared/components/ui/Card'
 import { PageHeader } from '../../shared/components/ui/PageHeader'
 import { StatCard } from '../../shared/components/ui/StatCard'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../shared/components/ui/Tabs'
@@ -17,6 +17,8 @@ import { Failure, Loading, StateLabel } from '../subscription/SubscriptionFeedba
 import { useCopy } from '../subscription/SubscriptionFeedback.helpers'
 import { getWorkspaces, type Workspace } from '../subscription/subscriptionApi'
 import { getFinanceSummary, type FinanceSummary } from './platformDashboardApi'
+import { AreaChart, BarList, ChartLegend, ColumnChart, DonutChart, Gauge, StackedBar, type ChartSegment } from '../../shared/components/charts/Charts'
+import { countBy, financeRatios, organizationMetrics, organizationsPerMonth, paymentGroupOf, type PaymentGroup } from './platformDashboardMetrics'
 
 type DashboardTab = 'organizations' | 'finance'
 const ZONE = 'Asia/Ho_Chi_Minh'
@@ -66,106 +68,158 @@ export function PlatformDashboard({ principal }: { principal: string }) {
   </section>
 }
 
-interface Bar { key: string; label: ReactNode; value: number; display?: ReactNode; tone?: 'primary' | 'success' | 'warning' | 'destructive' | 'muted' }
-
-const TONES: Record<NonNullable<Bar['tone']>, string> = {
-  primary: 'bg-primary', success: 'bg-success', warning: 'bg-warning', destructive: 'bg-destructive', muted: 'bg-muted-foreground/40',
-}
-
-function Distribution({ items, label }: { items: Bar[]; label: string }) {
-  const max = Math.max(1, ...items.map(item => item.value))
-  return <ul aria-label={label} className="space-y-3">
-    {items.map(item => <li key={item.key} className="space-y-1.5">
-      <div className="flex items-center justify-between gap-3 text-body-sm">
-        <span className="min-w-0 truncate text-foreground">{item.label}</span>
-        <span className="shrink-0 font-semibold text-foreground">{item.display ?? item.value}</span>
-      </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-muted" aria-hidden="true">
-        <div className={`h-full rounded-full ${TONES[item.tone ?? 'primary']}`} style={{ width: `${(item.value / max) * 100}%` }} />
-      </div>
-    </li>)}
-  </ul>
-}
-
-function Panel({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
-  return <Card className="min-w-0 border-border bg-card shadow-xs">
-    <CardHeader className="border-b border-border pb-3">
-      <Heading level={2} size="card">{title}</Heading>
+function Panel({ title, description, icon, className, index = 0, testId, children }: {
+  title: string; description?: string; icon?: ReactNode; className: string; index?: number; testId?: string; children: ReactNode
+}) {
+  return <article data-testid={testId} className={`ld-panel ld-rise ${className}`} style={{ '--i': index } as CSSProperties}>
+    <div className="ld-panel-head"><div>
+      <Heading level={2} size="card">{icon}{title}</Heading>
       {description && <Text variant="caption" tone="muted">{description}</Text>}
-    </CardHeader>
-    <CardContent className="pt-4">{children}</CardContent>
-  </Card>
+    </div></div>
+    {children}
+  </article>
 }
 
 function Empty({ children }: { children: ReactNode }) {
-  return <p className="py-6 text-center text-body-sm text-muted-foreground">{children}</p>
+  return <p className="ld-chart-empty">{children}</p>
+}
+
+function Kpis({ label, children }: { label: string; children: ReactNode[] }) {
+  return <div role="region" aria-label={label} className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
+    {children.map((card, index) => <div key={index} className="ld-rise" style={{ '--i': index } as CSSProperties}>{card}</div>)}
+  </div>
+}
+
+const DISTRIBUTION_TONES = ['--primary', '--success', '--warning', '--secondary-foreground', '--destructive', '--muted-foreground']
+
+function TopList({ label, items, empty }: { label: string; items: { label: string; count: number }[]; empty: string }) {
+  const top = items.slice(0, 6)
+  return <div aria-label={label} role="group">
+    <BarList max={Math.max(1, ...top.map(item => item.count))} emptyLabel={empty}
+      data={top.map((item, index) => ({ key: item.label, label: item.label, value: item.count, tone: index === 0 ? '--primary' : '--secondary-foreground' }))} />
+  </div>
 }
 
 function OrganizationsOverview({ rows }: { rows: Workspace[] }) {
   const c = useCopy()
-  const countBy = (predicate: (row: Workspace) => boolean) => rows.filter(predicate).length
-  const day = (value: string) => new Intl.DateTimeFormat(c('en-GB', 'vi-VN'), { dateStyle: 'medium', timeZone: ZONE }).format(new Date(value))
-  const plans = new Map<string, number>()
-  rows.forEach(row => {
-    if (row.subscription.status === 'ACTIVE' && row.subscription.current) {
-      plans.set(row.subscription.current.name, (plans.get(row.subscription.current.name) ?? 0) + 1)
-    }
-  })
-  const newest = [...rows].sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? '')).slice(0, 5)
+  const locale = c('en-GB', 'vi-VN')
+  const day = (value: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: ZONE }).format(new Date(value))
   if (rows.length === 0) {
-    return <Card className="border-border bg-card shadow-xs"><CardContent>
-      <Empty>{c('No organizations have been provisioned yet.', 'Chưa có tổ chức nào được cấp không gian.')}</Empty>
-    </CardContent></Card>
+    return <div className="ld-panel"><Empty>{c('No organizations have been provisioned yet.', 'Chưa có tổ chức nào được cấp không gian.')}</Empty></div>
   }
-  return <div className="space-y-6">
-    <div role="region" aria-label={c('Organization KPIs', 'Chỉ số tổ chức')} className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <StatCard title={c('Total organizations', 'Tổng số tổ chức')} value={rows.length} icon={<Building size={18} aria-hidden="true" />} />
-      <StatCard title={c('Active workspace access', 'Không gian đang mở truy cập')} value={countBy(row => row.status === 'ACTIVE')}
-        icon={<ShieldCheck size={18} aria-hidden="true" />} />
-      <StatCard title={c('Suspended workspace access', 'Không gian bị tạm ngưng')} value={countBy(row => row.status === 'SUSPENDED')}
-        icon={<ShieldAlert size={18} aria-hidden="true" />} />
-      <StatCard title={c('Active subscriptions', 'Gói đăng ký đang hiệu lực')} value={countBy(row => row.subscription.status === 'ACTIVE')}
-        icon={<CreditCard size={18} aria-hidden="true" />} />
-    </div>
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-      <Panel title={c('Workspace setup', 'Thiết lập không gian')}>
-        <Distribution label={c('Workspace setup', 'Thiết lập không gian')} items={[
-          { key: 'READY', label: <StateLabel value="READY" />, value: countBy(row => row.setupState === 'READY'), tone: 'success' },
-          { key: 'PROVISIONING', label: <StateLabel value="PROVISIONING" />, value: countBy(row => row.setupState === 'PROVISIONING'), tone: 'warning' },
-          { key: 'FAILED', label: <StateLabel value="FAILED" />, value: countBy(row => row.setupState === 'FAILED'), tone: 'destructive' },
+  const metrics = organizationMetrics(rows)
+  const countWhere = (predicate: (row: Workspace) => boolean) => rows.filter(predicate).length
+  const plans = countBy(rows.filter(row => row.subscription.status === 'ACTIVE' && row.subscription.current), row => row.subscription.current?.name, '-')
+  const regions = (() => { try { return new Intl.DisplayNames([locale], { type: 'region' }) } catch { return null } })()
+  const countryName = (code: string | null) => code && /^[A-Z]{2}$/i.test(code) ? regions?.of(code.toUpperCase()) ?? code : code
+  const notProvided = c('Not provided', 'Chưa cung cấp')
+  const newest = [...rows].sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? '')).slice(0, 5)
+  const monthLabel = (month: string) => new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' }).format(new Date(`${month}-01T00:00:00Z`))
+  const coverage: ChartSegment[] = [
+    { key: 'ACTIVE', label: c('Active', 'Đang hiệu lực'), value: metrics.activeSubscriptions, tone: '--success' },
+    { key: 'SCHEDULED', label: c('Scheduled', 'Đã lên lịch'), value: countWhere(row => row.subscription.status === 'SCHEDULED'), tone: '--primary' },
+    { key: 'EXPIRED', label: c('Expired', 'Đã hết hạn'), value: countWhere(row => row.subscription.status === 'EXPIRED'), tone: '--warning' },
+    { key: 'NONE', label: c('No subscription', 'Chưa có gói'), value: countWhere(row => row.subscription.status === 'NONE'), tone: '--muted-foreground' },
+  ]
+  const utilizationTone = metrics.utilization == null ? '--muted-foreground' : metrics.utilization >= 90 ? '--destructive' : metrics.utilization >= 75 ? '--warning' : '--primary'
+  return <div className="space-y-5">
+    <Kpis label={c('Organization KPIs', 'Chỉ số tổ chức')}>{[
+      <StatCard key="total" title={c('Total organizations', 'Tổng số tổ chức')} value={metrics.total} icon={<Building size={16} aria-hidden="true" />}
+        description={c(`+${metrics.newThisMonth} this month`, `+${metrics.newThisMonth} trong tháng này`)} />,
+      <StatCard key="subs" title={c('Active subscriptions', 'Gói đăng ký đang hiệu lực')} value={metrics.activeSubscriptions} icon={<CreditCard size={16} aria-hidden="true" />}
+        description={c(`${metrics.coverage}% of organizations covered`, `${metrics.coverage}% tổ chức có gói`)} />,
+      <StatCard key="seats" title={c('Seat utilization', 'Mức dùng chỗ')} value={metrics.utilization == null ? '-' : `${metrics.utilization}%`} icon={<Armchair size={16} aria-hidden="true" />}
+        description={c(`${metrics.usedSeats} / ${metrics.allocatedSeats} paid seats in use`, `Đã dùng ${metrics.usedSeats} / ${metrics.allocatedSeats} chỗ đã mua`)} />,
+      <StatCard key="employees" title={c('Employees on the platform', 'Nhân viên trên nền tảng')} value={metrics.usedSeats} icon={<Users size={16} aria-hidden="true" />}
+        description={c('Employees occupying a paid seat', 'Nhân viên đang chiếm chỗ đã mua')} />,
+      <StatCard key="expiring" title={c('Expiring in 30 days', 'Hết hạn trong 30 ngày')} value={metrics.expiring.length} icon={<CalendarClock size={16} aria-hidden="true" />}
+        valueClassName={metrics.expiring.length ? 'text-warning' : undefined} description={c('Active subscriptions ending soon', 'Gói đang hiệu lực sắp kết thúc')} />,
+      <StatCard key="attention" title={c('Needs attention', 'Cần xử lý')} value={metrics.needsAttention} icon={<ShieldAlert size={16} aria-hidden="true" />}
+        valueClassName={metrics.needsAttention ? 'text-destructive' : undefined} description={c('Suspended access or failed setup', 'Bị tạm ngưng hoặc thiết lập thất bại')} />,
+    ]}</Kpis>
+
+    <div className="ld-panel-grid">
+      <Panel index={1} className="ld-span-4" icon={<Armchair size={18} />} title={c('Seat utilization', 'Mức dùng chỗ')} testId="platform-seats"
+        description={c('Employees in current paid periods across all organizations', 'Nhân viên trong kỳ đã thanh toán của mọi tổ chức')}>
+        {metrics.allocatedSeats ? <div className="flex flex-col items-center gap-3">
+          <Gauge value={metrics.usedSeats} max={metrics.allocatedSeats} tone={utilizationTone} label={`${metrics.utilization}%`}
+            caption={c(`${metrics.usedSeats} of ${metrics.allocatedSeats} seats`, `${metrics.usedSeats} / ${metrics.allocatedSeats} chỗ`)}
+            ariaLabel={c(`${metrics.usedSeats} of ${metrics.allocatedSeats} paid seats in use`, `Đã dùng ${metrics.usedSeats}/${metrics.allocatedSeats} chỗ đã mua`)} />
+          <Text variant="caption" tone="muted">{c(`${metrics.allocatedSeats - metrics.usedSeats} free seats`, `${metrics.allocatedSeats - metrics.usedSeats} chỗ còn trống`)}</Text>
+        </div> : <Empty>{c('No paid seats yet.', 'Chưa có chỗ nào được mua.')}</Empty>}
+      </Panel>
+      <Panel index={2} className="ld-span-8" icon={<TrendingUp size={18} />} title={c('New organizations', 'Tổ chức mới')} testId="platform-growth"
+        description={c('Organizations created per month, last 12 months', 'Số tổ chức tạo mỗi tháng, 12 tháng gần nhất')}>
+        <ColumnChart height={150} ariaLabel={c('New organizations per month', 'Tổ chức mới mỗi tháng')}
+          data={organizationsPerMonth(rows).map(item => ({ key: item.month, label: monthLabel(item.month), value: item.count, tone: '--primary' }))} />
+      </Panel>
+
+      <Panel index={3} className="ld-span-4" icon={<PieChart size={18} />} title={c('Subscription coverage', 'Hiệu lực gói đăng ký')}>
+        <div className="ld-donut-layout">
+          <DonutChart size={130} segments={coverage} centerValue={`${metrics.coverage}%`} centerLabel={c('covered', 'có gói')}
+            ariaLabel={c('Subscription coverage', 'Hiệu lực gói đăng ký')} />
+          <ChartLegend segments={coverage} total={metrics.total} />
+        </div>
+      </Panel>
+      <Panel index={4} className="ld-span-4" icon={<Settings2 size={18} />} title={c('Workspace setup', 'Thiết lập không gian')}>
+        <BarList max={Math.max(1, metrics.total)} emptyLabel="-" data={[
+          { key: 'READY', label: <StateLabel value="READY" />, value: countWhere(row => row.setupState === 'READY'), tone: '--success' },
+          { key: 'PROVISIONING', label: <StateLabel value="PROVISIONING" />, value: countWhere(row => row.setupState === 'PROVISIONING'), tone: '--warning' },
+          { key: 'FAILED', label: <StateLabel value="FAILED" />, value: countWhere(row => row.setupState === 'FAILED'), tone: '--destructive' },
+          { key: 'SUSPENDED', label: c('Access suspended', 'Bị tạm ngưng truy cập'), value: countWhere(row => row.status === 'SUSPENDED'), tone: '--muted-foreground' },
         ]} />
       </Panel>
-      <Panel title={c('Subscription coverage', 'Hiệu lực gói đăng ký')}>
-        <Distribution label={c('Subscription coverage', 'Hiệu lực gói đăng ký')} items={[
-          { key: 'ACTIVE', label: <StateLabel value="ACTIVE" />, value: countBy(row => row.subscription.status === 'ACTIVE'), tone: 'success' },
-          { key: 'SCHEDULED', label: <StateLabel value="SCHEDULED" />, value: countBy(row => row.subscription.status === 'SCHEDULED'), tone: 'primary' },
-          { key: 'EXPIRED', label: <StateLabel value="EXPIRED" />, value: countBy(row => row.subscription.status === 'EXPIRED'), tone: 'warning' },
-          { key: 'NONE', label: <StateLabel value="NONE" />, value: countBy(row => row.subscription.status === 'NONE'), tone: 'muted' },
-        ]} />
+      <Panel index={5} className="ld-span-4" icon={<Layers size={18} />} title={c('Current plans', 'Gói hiện tại')} description={c('Organizations with active coverage', 'Tổ chức có gói đang hiệu lực')}>
+        {plans.length === 0 ? <Empty>{c('No active subscriptions.', 'Chưa có gói nào đang hiệu lực.')}</Empty> :
+          <ul aria-label={c('Current plans', 'Gói hiện tại')} className="ld-bars">{plans.map((plan, index) => <li key={plan.label} className="ld-bar">
+            <div className="ld-bar-head"><span className="ld-bar-label">{plan.label}</span><span className="ld-bar-value">{plan.count}</span></div>
+            <div className="ld-bar-track"><div className="ld-bar-fill" style={{ width: `${plan.count / Math.max(1, plans[0].count) * 100}%`,
+              backgroundColor: `hsl(var(${DISTRIBUTION_TONES[index % DISTRIBUTION_TONES.length]}))` }} /></div>
+          </li>)}</ul>}
       </Panel>
-      <Panel title={c('Current plans', 'Gói hiện tại')} description={c('Organizations with active coverage', 'Tổ chức có gói đang hiệu lực')}>
-        {plans.size === 0 ? <Empty>{c('No active subscriptions.', 'Chưa có gói nào đang hiệu lực.')}</Empty> :
-          <Distribution label={c('Current plans', 'Gói hiện tại')}
-            items={[...plans.entries()].sort((a, b) => b[1] - a[1]).map(([name, value]) => ({ key: name, label: name, value }))} />}
+
+      <Panel index={6} className="ld-span-4" icon={<Factory size={18} />} title={c('Industries', 'Ngành nghề')}>
+        <TopList label={c('Industries', 'Ngành nghề')} items={countBy(rows, row => row.industry, notProvided)} empty="-" />
+      </Panel>
+      <Panel index={7} className="ld-span-4" icon={<Users size={18} />} title={c('Organization size', 'Quy mô tổ chức')}>
+        <TopList label={c('Organization size', 'Quy mô tổ chức')} items={countBy(rows, row => row.headcount, notProvided)} empty="-" />
+      </Panel>
+      <Panel index={8} className="ld-span-4" icon={<Globe2 size={18} />} title={c('Countries', 'Quốc gia')}>
+        <TopList label={c('Countries', 'Quốc gia')} items={countBy(rows, row => countryName(row.country), notProvided)} empty="-" />
+      </Panel>
+
+      <Panel index={9} className="ld-span-6" icon={<CalendarClock size={18} />} title={c('Expiring soon', 'Sắp hết hạn')} testId="platform-expiring"
+        description={c('Active subscriptions ending within 30 days', 'Gói đang hiệu lực kết thúc trong 30 ngày')}>
+        {metrics.expiring.length === 0 ? <Empty>{c('No subscriptions expire in the next 30 days.', 'Không có gói nào hết hạn trong 30 ngày tới.')}</Empty> :
+          <ul className="divide-y divide-border" aria-label={c('Expiring soon', 'Sắp hết hạn')}>
+            {metrics.expiring.slice(0, 6).map(({ row, days }) => <li key={row.organizationId} className="flex items-center justify-between gap-3 py-2.5">
+              <div className="min-w-0">
+                <p className="truncate text-body-sm font-semibold text-foreground">{row.name}</p>
+                <p className="text-caption text-muted-foreground">{row.subscription.current?.name} · {day(row.subscription.current!.endsAt)}</p>
+              </div>
+              <Badge variant={days <= 7 ? 'destructive' : 'warning'}>{c(`${days} days left`, `Còn ${days} ngày`)}</Badge>
+            </li>)}
+          </ul>}
+      </Panel>
+      <Panel index={10} className="ld-span-6" icon={<Building size={18} />} title={c('Newest organizations', 'Tổ chức mới nhất')}>
+        <ul className="divide-y divide-border" aria-label={c('Newest organizations', 'Tổ chức mới nhất')}>
+          {newest.map(row => <li key={row.organizationId} className="flex flex-col gap-2 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <p className="truncate text-body-sm font-semibold text-foreground">{row.name}</p>
+              <p className="text-caption text-muted-foreground">
+                {row.createdAt ? day(row.createdAt) : notProvided}
+                {row.subscription.current ? ` · ${row.subscription.current.name}` : ''}
+                {row.allocatedSeats ? ` · ${row.usedSeats}/${row.allocatedSeats} ${c('seats', 'chỗ')}` : ''}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <Badge variant={row.status === 'SUSPENDED' ? 'destructive' : 'success'}><StateLabel value={row.status} /></Badge>
+              <Badge variant={row.subscription.status === 'ACTIVE' ? 'secondary' : 'outline'}><StateLabel value={row.subscription.status} /></Badge>
+            </div>
+          </li>)}
+        </ul>
       </Panel>
     </div>
-    <Panel title={c('Newest organizations', 'Tổ chức mới nhất')}>
-      <ul className="divide-y divide-border" aria-label={c('Newest organizations', 'Tổ chức mới nhất')}>
-        {newest.map(row => <li key={row.organizationId} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="min-w-0">
-            <p className="truncate text-body-sm font-semibold text-foreground">{row.name}</p>
-            <p className="text-caption text-muted-foreground">
-              {row.createdAt ? day(row.createdAt) : c('Not provided', 'Chưa cung cấp')}
-              {row.subscription.current ? ` · ${row.subscription.current.name}` : ''}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            <Badge variant={row.status === 'SUSPENDED' ? 'destructive' : 'success'}><StateLabel value={row.status} /></Badge>
-            <Badge variant={row.subscription.status === 'ACTIVE' ? 'secondary' : 'outline'}><StateLabel value={row.subscription.status} /></Badge>
-          </div>
-        </li>)}
-      </ul>
-    </Panel>
   </div>
 }
 
@@ -173,86 +227,109 @@ function FinanceOverview({ summary }: { summary: FinanceSummary }) {
   const c = useCopy()
   const locale = c('en-GB', 'vi-VN')
   const money = (value: number) => new Intl.NumberFormat(locale, { style: 'currency', currency: summary.currency, maximumFractionDigits: 0 }).format(value)
+  const compact = (value: number) => new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(value)
   const monthLabel = (month: string) => new Intl.DateTimeFormat(locale, { month: 'short', year: '2-digit', timeZone: 'UTC' })
     .format(new Date(`${month}-01T00:00:00Z`))
   const date = (value: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: ZONE }).format(new Date(value))
   const kindLabel = (kind: string) => kind === 'PURCHASE' ? c('New purchase', 'Mua mới') : kind === 'RENEWAL' ? c('Renewal', 'Gia hạn')
     : kind === 'SEAT_ADDON' ? c('Seat add-on', 'Thêm chỗ') : kind
-  const statusTone = (status: string): 'success' | 'warning' | 'destructive' | 'outline' => status === 'PAID' ? 'success'
-    : ['CREATING', 'PENDING', 'UNKNOWN', 'PARTIAL'].includes(status) ? 'warning'
-      : ['UNPAID_TERMINAL', 'EXCEPTION'].includes(status) ? 'destructive' : 'outline'
-  const maxMonth = Math.max(1, ...summary.monthlyRevenue.map(month => month.revenueVnd))
-  return <div className="space-y-6">
-    <div role="region" aria-label={c('Finance KPIs', 'Chỉ số tài chính')} className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <StatCard title={c('Paid revenue', 'Doanh thu đã thanh toán')} value={money(summary.paidRevenueVnd)}
-        icon={<Banknote size={18} aria-hidden="true" />} description={c('Confirmed payOS payments only', 'Chỉ tính thanh toán payOS đã xác nhận')} />
-      <StatCard title={c('Paid orders', 'Đơn đã thanh toán')} value={summary.paidOrders} icon={<CircleCheck size={18} aria-hidden="true" />} />
-      <StatCard title={c('Pending orders', 'Đơn đang chờ')} value={summary.pendingOrders} icon={<Clock size={18} aria-hidden="true" />} />
-      <StatCard title={c('Failed orders', 'Đơn thất bại')} value={summary.failedOrders} icon={<XCircle size={18} aria-hidden="true" />} />
-    </div>
+  const groupLabel: Record<PaymentGroup, string> = {
+    confirmed: c('Payment confirmed', 'Đã xác nhận thanh toán'), pending: c('Pending', 'Đang chờ'), unpaid: c('Unpaid', 'Chưa thanh toán'),
+  }
+  const groupTone: Record<PaymentGroup, 'success' | 'warning' | 'destructive'> = { confirmed: 'success', pending: 'warning', unpaid: 'destructive' }
+  const ratios = financeRatios(summary)
+  const groupSegments: ChartSegment[] = (['confirmed', 'pending', 'unpaid'] as const).map(group => ({
+    key: group, label: groupLabel[group], value: ratios.groups[group], tone: `--${groupTone[group]}`,
+  }))
+  const groupTotal = groupSegments.reduce((sum, segment) => sum + segment.value, 0)
+  const kindTones: Record<string, string> = { PURCHASE: '--primary', RENEWAL: '--success', SEAT_ADDON: '--warning' }
+  const kinds: ChartSegment[] = summary.revenueByKind.map(kind => ({ key: kind.kind, label: `${kindLabel(kind.kind)} (${kind.paidOrders})`,
+    value: kind.revenueVnd, tone: kindTones[kind.kind] ?? '--secondary-foreground' }))
+  const growth = ratios.monthOverMonth
+  return <div className="space-y-5">
+    <Kpis label={c('Finance KPIs', 'Chỉ số tài chính')}>{[
+      <StatCard key="revenue" title={c('Paid revenue', 'Doanh thu đã thanh toán')} value={money(summary.paidRevenueVnd)} icon={<Banknote size={16} aria-hidden="true" />}
+        description={c(`${summary.paidOrders} paid orders · confirmed payOS payments`, `${summary.paidOrders} đơn đã thanh toán · payOS đã xác nhận`)} />,
+      <StatCard key="month" title={c('Revenue this month', 'Doanh thu tháng này')} value={money(ratios.currentMonth)} icon={<TrendingUp size={16} aria-hidden="true" />}
+        valueClassName={growth != null && growth < 0 ? 'text-destructive' : undefined}
+        description={growth == null ? c('No revenue last month to compare', 'Tháng trước chưa có doanh thu để so sánh')
+          : c(`${growth >= 0 ? '+' : ''}${growth}% vs last month`, `${growth >= 0 ? '+' : ''}${growth}% so với tháng trước`)} />,
+      <StatCard key="arpa" title={c('Revenue per paying organization', 'Doanh thu mỗi tổ chức trả phí')} value={ratios.revenuePerOrganization == null ? '-' : money(ratios.revenuePerOrganization)}
+        icon={<Building size={16} aria-hidden="true" />} description={c(`${summary.payingOrganizations} paying organizations`, `${summary.payingOrganizations} tổ chức đã trả phí`)} />,
+      <StatCard key="aov" title={c('Average order value', 'Giá trị đơn trung bình')} value={ratios.averageOrder == null ? '-' : money(ratios.averageOrder)}
+        icon={<Receipt size={16} aria-hidden="true" />} description={c('Paid revenue / paid orders', 'Doanh thu / số đơn đã thanh toán')} />,
+      <StatCard key="success" title={c('Payment success rate', 'Tỉ lệ thanh toán thành công')} value={ratios.successRate == null ? '-' : `${ratios.successRate}%`}
+        icon={<CircleCheck size={16} aria-hidden="true" />} description={c(`${ratios.groups.confirmed} of ${groupTotal} orders confirmed`, `${ratios.groups.confirmed} / ${groupTotal} đơn đã xác nhận`)} />,
+      <StatCard key="open" title={c('Pending orders', 'Đơn đang chờ')} value={ratios.groups.pending} icon={<Clock size={16} aria-hidden="true" />}
+        description={c(`${ratios.groups.unpaid} unpaid`, `${ratios.groups.unpaid} chưa thanh toán`)} />,
+    ]}</Kpis>
     {summary.partialOrders > 0 && <div role="status" className="flex items-start gap-2 rounded-lg border border-warning/40 bg-warning/10 p-3 text-body-sm text-foreground">
       <AlertTriangle size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-warning" />
       <span>{c(`${summary.partialOrders} partially paid order(s) need reconciliation (${money(summary.partialReceivedVnd)} received, not counted as revenue).`,
         `${summary.partialOrders} đơn thanh toán thiếu cần đối soát (đã nhận ${money(summary.partialReceivedVnd)}, không tính vào doanh thu).`)}</span>
     </div>}
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-      <div className="lg:col-span-2">
-        <Panel title={c('Monthly revenue', 'Doanh thu theo tháng')} description={c('Last 12 months, by payment date (Vietnam time)', '12 tháng gần nhất, theo ngày thanh toán (giờ Việt Nam)')}>
-          <ol aria-label={c('Monthly revenue', 'Doanh thu theo tháng')} className="flex h-48 items-end gap-1.5 sm:gap-2">
-            {summary.monthlyRevenue.map(month => <li key={month.month} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1"
-              title={`${monthLabel(month.month)}: ${money(month.revenueVnd)} · ${month.paidOrders}`}>
-              <span className="sr-only">{`${monthLabel(month.month)}: ${money(month.revenueVnd)}`}</span>
-              <div aria-hidden="true" className={`w-full rounded-t-md ${month.revenueVnd > 0 ? 'bg-primary' : 'bg-muted'}`}
-                style={{ height: `${Math.max(2, (month.revenueVnd / maxMonth) * 100)}%` }} />
-              <span aria-hidden="true" className="w-full truncate text-center text-[11px] text-muted-foreground">{monthLabel(month.month)}</span>
-            </li>)}
-          </ol>
-        </Panel>
-      </div>
-      <Panel title={c('Revenue by type', 'Doanh thu theo loại')}>
-        <Distribution label={c('Revenue by type', 'Doanh thu theo loại')} items={summary.revenueByKind.map(kind => ({
-          key: kind.kind, label: `${kindLabel(kind.kind)} (${kind.paidOrders})`, value: kind.revenueVnd, display: money(kind.revenueVnd),
-        }))} />
+    <div className="ld-panel-grid">
+      <Panel index={1} className="ld-span-8" icon={<TrendingUp size={18} />} title={c('Monthly revenue', 'Doanh thu theo tháng')} testId="platform-monthly-revenue"
+        description={c('Last 12 months, by payment date (Vietnam time)', '12 tháng gần nhất, theo ngày thanh toán (giờ Việt Nam)')}>
+        <AreaChart height={190} ariaLabel={c('Monthly revenue', 'Doanh thu theo tháng')} formatTick={compact}
+          points={summary.monthlyRevenue.map(month => ({ key: month.month, label: monthLabel(month.month), value: month.revenueVnd,
+            hint: `${monthLabel(month.month)}: ${money(month.revenueVnd)} · ${month.paidOrders} ${c('orders', 'đơn')}` }))} />
       </Panel>
-    </div>
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-      <Panel title={c('Orders by payment status', 'Đơn theo trạng thái thanh toán')}>
-        <Distribution label={c('Orders by payment status', 'Đơn theo trạng thái thanh toán')} items={summary.statusBreakdown.map(status => {
-          const tone = statusTone(status.status)
-          return { key: status.status, label: <StateLabel value={status.status} />, value: status.orders,
-            tone: tone === 'outline' ? 'muted' as const : tone }
-        })} />
+      <Panel index={2} className="ld-span-4" icon={<PieChart size={18} />} title={c('Revenue by type', 'Doanh thu theo loại')}>
+        {summary.paidRevenueVnd > 0 ? <div className="ld-donut-layout">
+          <DonutChart size={130} segments={kinds} centerValue={compact(summary.paidRevenueVnd)} centerLabel={summary.currency} ariaLabel={c('Revenue by type', 'Doanh thu theo loại')} />
+          <ChartLegend segments={kinds} total={summary.paidRevenueVnd} />
+        </div> : <Empty>{c('No paid revenue yet.', 'Chưa có doanh thu.')}</Empty>}
       </Panel>
-      <div className="min-w-0 lg:col-span-2">
-        <Panel title={c('Recent transactions', 'Giao dịch gần đây')}>
-          {summary.recentTransactions.length === 0 ? <Empty>{c('No payment orders yet.', 'Chưa có đơn thanh toán nào.')}</Empty> :
-            <div className="-mx-6 overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left text-body-sm">
-                <thead className="border-b border-border bg-muted/40 text-caption uppercase tracking-wider text-muted-foreground">
-                  <tr>
-                    <th scope="col" className="px-6 py-2 font-semibold">{c('Organization', 'Tổ chức')}</th>
-                    <th scope="col" className="px-3 py-2 font-semibold">{c('Type', 'Loại')}</th>
-                    <th scope="col" className="px-3 py-2 font-semibold text-right">{c('Amount', 'Số tiền')}</th>
-                    <th scope="col" className="px-3 py-2 font-semibold">{c('Status', 'Trạng thái')}</th>
-                    <th scope="col" className="px-6 py-2 font-semibold">{c('Created', 'Tạo lúc')}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {summary.recentTransactions.map(order => <tr key={order.orderId}>
-                    <td className="px-6 py-2.5">
+
+      <Panel index={3} className="ld-span-4" icon={<CreditCard size={18} />} title={c('Orders by payment status', 'Đơn theo trạng thái thanh toán')} testId="platform-payment-status"
+        description={c('Development bypasses are not payments and are excluded', 'Không tính các đơn bỏ qua thanh toán khi phát triển')}>
+        {groupTotal ? <>
+          <StackedBar height={12} segments={groupSegments} ariaLabel={c('Orders by payment status', 'Đơn theo trạng thái thanh toán')} />
+          <div role="group" aria-label={c('Orders by payment status', 'Đơn theo trạng thái thanh toán')}><ChartLegend segments={groupSegments} total={groupTotal} /></div>
+        </> : <Empty>{c('No payment orders yet.', 'Chưa có đơn thanh toán nào.')}</Empty>}
+      </Panel>
+      <Panel index={4} className="ld-span-4" icon={<Layers size={18} />} title={c('Revenue by plan', 'Doanh thu theo gói')}>
+        <BarList max={Math.max(1, ...summary.revenueByPlan.map(plan => plan.revenueVnd))} emptyLabel={c('No paid revenue yet.', 'Chưa có doanh thu.')}
+          data={summary.revenueByPlan.slice(0, 6).map(plan => ({ key: plan.plan, label: plan.plan, value: plan.revenueVnd, display: money(plan.revenueVnd),
+            hint: c(`${plan.paidOrders} paid orders`, `${plan.paidOrders} đơn đã thanh toán`), tone: '--primary' }))} />
+      </Panel>
+      <Panel index={5} className="ld-span-4" icon={<Receipt size={18} />} title={c('Paid orders per month', 'Đơn đã thanh toán mỗi tháng')}>
+        <ColumnChart height={130} ariaLabel={c('Paid orders per month', 'Đơn đã thanh toán mỗi tháng')}
+          data={summary.monthlyRevenue.slice(-6).map(month => ({ key: month.month, label: monthLabel(month.month), value: month.paidOrders, tone: '--success' }))} />
+      </Panel>
+
+      <Panel index={6} className="ld-span-12" icon={<Receipt size={18} />} title={c('Recent transactions', 'Giao dịch gần đây')}>
+        {summary.recentTransactions.length === 0 ? <Empty>{c('No payment orders yet.', 'Chưa có đơn thanh toán nào.')}</Empty> :
+          <div className="-mx-5 overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left text-body-sm">
+              <thead className="border-b border-border bg-muted/40 text-caption uppercase tracking-wider text-muted-foreground">
+                <tr>
+                  <th scope="col" className="px-5 py-2 font-semibold">{c('Organization', 'Tổ chức')}</th>
+                  <th scope="col" className="px-3 py-2 font-semibold">{c('Type', 'Loại')}</th>
+                  <th scope="col" className="px-3 py-2 font-semibold text-right">{c('Amount', 'Số tiền')}</th>
+                  <th scope="col" className="px-3 py-2 font-semibold">{c('Status', 'Trạng thái')}</th>
+                  <th scope="col" className="px-5 py-2 font-semibold">{c('Created', 'Tạo lúc')}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {summary.recentTransactions.map(order => {
+                  const group = paymentGroupOf(order.paymentStatus)
+                  return <tr key={order.orderId}>
+                    <td className="px-5 py-2.5">
                       <p className="font-semibold text-foreground">{order.organizationName ?? c('Not provided', 'Chưa cung cấp')}</p>
                       <p className="text-caption text-muted-foreground">{order.planName}</p>
                     </td>
                     <td className="px-3 py-2.5 text-foreground">{kindLabel(order.kind)}</td>
                     <td className="px-3 py-2.5 text-right font-semibold text-foreground">{money(order.amountVnd)}</td>
-                    <td className="px-3 py-2.5"><Badge variant={statusTone(order.paymentStatus)}><StateLabel value={order.paymentStatus} /></Badge></td>
-                    <td className="px-6 py-2.5 whitespace-nowrap text-muted-foreground">{date(order.createdAt)}</td>
-                  </tr>)}
-                </tbody>
-              </table>
-            </div>}
-        </Panel>
-      </div>
+                    <td className="px-3 py-2.5"><Badge variant={group ? groupTone[group] : 'outline'}><StateLabel value={order.paymentStatus} /></Badge></td>
+                    <td className="px-5 py-2.5 whitespace-nowrap text-muted-foreground">{date(order.createdAt)}</td>
+                  </tr>
+                })}
+              </tbody>
+            </table>
+          </div>}
+      </Panel>
     </div>
   </div>
 }

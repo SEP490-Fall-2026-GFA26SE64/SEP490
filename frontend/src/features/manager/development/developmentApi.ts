@@ -101,14 +101,22 @@ export const parseEmployeeDevelopment = (v: unknown): EmployeeDevelopmentDetail 
 }
 
 export const readDevelopmentReport = (signal?: AbortSignal) => request('ld/development/employees', parseDevelopmentReport, { signal })
-function parseTeamCompetency(value: unknown) {
+export interface TeamSkillHolder { accountId: string; levels: KnowledgeLevel[] }
+export interface TeamSkill { id: string; name: string; holders: number; missing: number; levels: number[]; holderList: TeamSkillHolder[]; belowTarget: string[] }
+export interface TeamCompetencyGroup { id: string; name: string; skillIds: string[] }
+export interface TeamCompetencyReport { employees: number; withoutTargetData: number; fulfilled: number; requirements: number; skills: TeamSkill[]; competencies: TeamCompetencyGroup[] }
+const optionalList = <T,>(v: unknown, parse: (v: unknown) => T): T[] => v === null || v === undefined ? [] : list(v, parse)
+function parseTeamCompetency(value: unknown): TeamCompetencyReport {
   const c = object(value)
   return { employees: count(c.employees), withoutTargetData: count(c.withoutTargetData), fulfilled: count(c.fulfilled), requirements: count(c.requirements),
     skills: list(c.skills, raw => {
       const s = object(raw), levels = object(s.levels)
       return { id: text(s.id), name: text(s.name), holders: count(s.holders), missing: count(s.missing),
-        levels: LEVELS.map(level => Object.hasOwn(levels, level) ? count(levels[level]) : 0) }
-    }) }
+        levels: LEVELS.map(level => Object.hasOwn(levels, level) ? count(levels[level]) : 0),
+        holderList: optionalList(s.holderList, h => { const holder = object(h); return { accountId: text(holder.accountId), levels: list(holder.levels, l => oneOf(l, LEVELS)) } }),
+        belowTarget: optionalList(s.belowTarget, text) }
+    }),
+    competencies: optionalList(c.competencies, raw => { const g = object(raw); return { id: text(g.id), name: text(g.name), skillIds: list(g.skillIds, text) } }) }
 }
 export const readTeamCompetency = (department: string, jobPosition: string, signal?: AbortSignal) => {
   const params = new URLSearchParams()

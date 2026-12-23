@@ -107,9 +107,42 @@ class EmployeeDevelopmentReportServiceTest {
         assertThat(result.employees()).isEqualTo(2);assertThat(result.withoutTargetData()).isOne();
         assertThat(result.requirements()).isOne();assertThat(result.fulfilled()).isZero();
         assertThat(result.skills()).containsExactly(
-                new EmployeeDevelopmentReportService.Skill("analysis","Analysis",0,Map.of(),1),
-                new EmployeeDevelopmentReportService.Skill("sql","SQL",1,Map.of("FOUNDATION",1,"ADVANCED",1),0));
+                new EmployeeDevelopmentReportService.Skill("analysis","Analysis",0,Map.of(),1,List.of(),List.of(ANA)),
+                new EmployeeDevelopmentReportService.Skill("sql","SQL",1,Map.of("FOUNDATION",1,"ADVANCED",1),0,
+                        List.of(new EmployeeDevelopmentReportService.Holder(ANA,List.of("FOUNDATION","ADVANCED"))),List.of()));
         assertThat(service.competency(DEPT.toString(),"__none__").employees()).isZero();
+    }
+
+    @Test void groupsInScopeSkillsByCatalogCompetencyAndListsHoldersWithoutDuplicateLevels() {
+        var catalog=mock(EmployeeDevelopmentReportService.CompetencyCatalog.class);
+        when(catalog.groups(ORG)).thenReturn(List.of(
+                new EmployeeDevelopmentReportService.CompetencyGroup("c-data","Data",List.of("sql","python","sql")),
+                new EmployeeDevelopmentReportService.CompetencyGroup("c-empty","Unused",List.of("cobol"))));
+        service=new EmployeeDevelopmentReportService(managers,workspaces,selections,reports,pathways,admission,catalog);
+        var rows=new ArrayList<DevelopmentReportJpaRepository.SkillLevelRow>();
+        for(var spec:List.of(List.of(BEN,"INTERMEDIATE"),List.of(ANA,"FOUNDATION"),List.of(ANA,"FOUNDATION"))){
+            var row=mock(DevelopmentReportJpaRepository.SkillLevelRow.class);
+            when(row.getLearnerId()).thenReturn((UUID)spec.get(0));when(row.getSkillId()).thenReturn("sql");when(row.getSkillName()).thenReturn("SQL");
+            when(row.getKnowledgeLevel()).thenReturn((String)spec.get(1));rows.add(row);
+        }
+        when(reports.skillLevels(ORG,List.of(ANA,BEN))).thenReturn(rows);
+        when(admission.overviewFor(any(),any())).thenReturn(Optional.empty());
+
+        var result=service.competency(null,null);
+
+        assertThat(result.competencies()).containsExactly(new EmployeeDevelopmentReportService.CompetencyGroup("c-data","Data",List.of("sql")));
+        var sql=result.skills().getFirst();
+        assertThat(sql.holders()).isEqualTo(2);assertThat(sql.levels()).isEqualTo(Map.of("FOUNDATION",1,"INTERMEDIATE",1));
+        assertThat(sql.holderList()).extracting(EmployeeDevelopmentReportService.Holder::accountId).containsExactlyInAnyOrder(ANA,BEN);
+        verify(catalog).groups(ORG);
+    }
+
+    @Test void unreadableCompetencyCatalogDegradesToUngroupedSkills() {
+        var catalog=mock(EmployeeDevelopmentReportService.CompetencyCatalog.class);
+        when(catalog.groups(ORG)).thenThrow(new IllegalStateException("neo4j down"));
+        service=new EmployeeDevelopmentReportService(managers,workspaces,selections,reports,pathways,admission,catalog);
+        when(admission.overviewFor(any(),any())).thenReturn(Optional.empty());
+        assertThat(service.competency(null,null).competencies()).isEmpty();
     }
 
     static SubscriptionWorkspaceStore.Member member(UUID account,String name,String role) {

@@ -11,7 +11,7 @@ const workspace = (id: string, overrides: Partial<Workspace> = {}): Workspace =>
   organizationId: id, name: `Org ${id}`, status: 'ACTIVE', setupState: 'READY', workspaceSlug: id, industry: null,
   headcount: null, country: null, createdAt: '2026-10-20T03:00:00Z',
   subscription: { status: 'ACTIVE', current: { name: 'Starter', startsAt: '2026-11-01T00:00:00Z', endsAt: '2026-12-01T00:00:00Z' } },
-  administrators: [], ...overrides,
+  administrators: [], usedSeats: 0, allocatedSeats: 0, ...overrides,
 })
 const months = Array.from({ length: 12 }, (_, i) => ({ month: `2026-${String(i + 1).padStart(2, '0')}`, revenueVnd: i === 11 ? 1_000_000 : 0, paidOrders: i === 11 ? 1 : 0 }))
 const finance = {
@@ -43,12 +43,13 @@ describe('Platform administrator dashboard', () => {
 
   it('shows organization KPIs and distributions from the workspace directory by default', async () => {
     const fetcher = route({ '/api/v1/platform/workspaces': () => Promise.resolve(json([
-      workspace('a'), workspace('b', { status: 'SUSPENDED', setupState: 'FAILED', subscription: { status: 'NONE', current: null } }),
+      workspace('a', { usedSeats: 3, allocatedSeats: 4 }), workspace('b', { status: 'SUSPENDED', setupState: 'FAILED', subscription: { status: 'NONE', current: null } }),
     ])) })
     vi.stubGlobal('fetch', fetcher)
     show()
     const kpis = await screen.findByRole('region', { name: 'Organization KPIs' })
     expect(within(kpis).getByText('Total organizations').closest('[class*="border"]')?.textContent).toContain('2')
+    expect(within(kpis).getByText('Seat utilization').closest('[class*="border"]')?.textContent).toContain('75%')
     expect(within(screen.getByRole('list', { name: 'Current plans' })).getByText('Starter')).toBeTruthy()
     expect(within(screen.getByRole('list', { name: 'Newest organizations' })).getByText('Org b')).toBeTruthy()
     expect(fetcher).not.toHaveBeenCalledWith('/api/v1/platform/finance/summary', expect.anything())
@@ -70,10 +71,15 @@ describe('Platform administrator dashboard', () => {
     await screen.findByText('No organizations have been provisioned yet.')
     await userEvent.click(screen.getByRole('tab', { name: 'Finance' }))
     const kpis = await screen.findByRole('region', { name: 'Finance KPIs' })
-    expect(within(kpis).getByText(/1,000,000/)).toBeTruthy()
+    expect(within(kpis).getByText('Paid revenue').closest('[class*="border"]')?.textContent).toMatch(/1,000,000/)
     expect(screen.getByRole('status').textContent).toContain('1 partially paid order(s)')
-    expect(within(screen.getByRole('list', { name: 'Monthly revenue' })).getAllByRole('listitem')).toHaveLength(12)
-    expect(within(screen.getByRole('list', { name: 'Orders by payment status' })).getByText('Development bypass (not paid)')).toBeTruthy()
+    expect(screen.getByRole('img', { name: 'Monthly revenue' })).toBeTruthy()
+    const statuses = screen.getByRole('group', { name: 'Orders by payment status' })
+    expect(within(statuses).getByText('Payment confirmed')).toBeTruthy()
+    expect(within(statuses).getByText('Pending')).toBeTruthy()
+    expect(within(statuses).getByText('Unpaid')).toBeTruthy()
+    expect(statuses.textContent).not.toContain('Development bypass')
+    expect(within(kpis).getByText('Payment success rate').closest('[class*="border"]')?.textContent).toContain('100%')
     expect(screen.getByRole('table').textContent).toContain('Org a')
   })
 

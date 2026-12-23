@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { Member, PendingActivation } from '../../subscription/subscriptionApi'
-import { actionItems, memberStats, membersByDepartment, publishedTargetRoleCount, seatStatus, subscriptionStatus } from './adminDashboardMetrics'
+import type { Member, Order, PendingActivation } from '../../subscription/subscriptionApi'
+import { accountStatusMix, actionItems, assignmentCompleteness, departmentRoleMatrix, invitationsPerWeek, memberStats, membersByDepartment, paymentSummary, publishedTargetRoleCount, seatStatus, subscriptionStatus, subscriptionTimeline } from './adminDashboardMetrics'
 
 function member(overrides: Partial<Member> = {}): Member {
   return {
@@ -66,5 +66,48 @@ describe('adminDashboardMetrics', () => {
 
   it('counts ACTIVE and PUBLISHED target roles as published', () => {
     expect(publishedTargetRoleCount(['ACTIVE', 'published', 'DRAFT', 'IN_REVIEW', 'ARCHIVED'])).toBe(2)
+  })
+})
+
+describe('dashboard visualizations', () => {
+  it('counts each active member once by highest-privilege role per department, unassigned last', () => {
+    const rows = departmentRoleMatrix([
+      member({ roles: ['EMPLOYEE', 'LD_MANAGER'] }), member(), member({ departmentName: null, roles: ['DOMAIN_EXPERT'] }),
+      member({ active: false }), member({ departmentName: 'Data', roles: ['ORGANIZATION_ADMINISTRATOR'] }),
+    ])
+    expect(rows.map(row => [row.name, row.total])).toEqual([['Engineering', 2], ['Data', 1], [null, 1]])
+    expect(rows[0].counts).toMatchObject({ LD_MANAGER: 1, EMPLOYEE: 1 })
+  })
+
+  it('splits account and invitation states without double counting failed deliveries', () => {
+    expect(accountStatusMix([member(), member({ accountActive: false })], [invitation(), invitation({ deliveryStatus: 'FAILED' }), invitation({ state: 'EXPIRED' })]))
+      .toEqual({ active: 1, inactive: 1, pending: 1, deliveryFailed: 1, expired: 1 })
+  })
+
+  it('buckets invitations into trailing weeks and ignores older or future ones', () => {
+    const weeks = invitationsPerWeek([
+      invitation({ createdAt: '2026-11-18T00:00:00Z' }), invitation({ createdAt: '2026-11-12T01:00:00Z' }), invitation({ createdAt: '2026-11-11T23:00:00Z' }),
+      invitation({ createdAt: '2026-01-01T00:00:00Z' }), invitation({ createdAt: '2026-12-01T00:00:00Z' }),
+    ], 4, now)
+    expect(weeks.map(week => week.count)).toEqual([0, 0, 1, 2])
+  })
+
+  it('measures assignment completeness for active employees only', () => {
+    expect(assignmentCompleteness([member(), member({ departmentId: null, targetRoleId: null }), member({ roles: ['LD_MANAGER'], departmentId: null }), member({ active: false })]))
+      .toEqual({ employees: 2, department: 1, jobPosition: 2, targetRole: 1 })
+  })
+
+  it('places today inside the subscription period and reports a scheduled renewal', () => {
+    expect(subscriptionTimeline({ current: period('2026-12-01T00:00:00Z'), scheduled: { ...period('2027-01-01T00:00:00Z'), startsAt: '2026-12-01T00:00:00Z' } }, now))
+      .toMatchObject({ elapsedPercent: 60, renewal: { startsAt: '2026-12-01T00:00:00Z', planName: 'Growth' } })
+    expect(subscriptionTimeline({ current: null, scheduled: null }, now)).toBeNull()
+  })
+
+  it('totals only paid orders, preferring the observed amount, and lists the most recent first', () => {
+    const order = (orderId: string, paymentStatus: string, createdAt: string, observedPaidAmount: number | null) =>
+      ({ orderId, paymentStatus, createdAt, observedPaidAmount, terms: { ...terms, priceVnd: 100 }, addonAmountVnd: 20 }) as Order
+    const result = paymentSummary([order('a', 'PAID', '2026-10-01T00:00:00Z', 90), order('b', 'PAID', '2026-11-01T00:00:00Z', null), order('c', 'EXPIRED', '2026-11-10T00:00:00Z', null)], 2)
+    expect(result).toMatchObject({ paidCount: 2, totalPaidVnd: 210 })
+    expect(result.recent.map(item => item.orderId)).toEqual(['c', 'b'])
   })
 })
