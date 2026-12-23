@@ -63,11 +63,10 @@ export function RolePublicationReadinessView({
               </Badge>
             ) : (
               <Badge
-                variant="outline"
-                className={cn(badgeText, 'gap-1 py-0.5 bg-amber-500/15 !text-black dark:!text-white border-amber-500/30 font-bold')}
-                style={{ color: '#000000' }}
+                variant="warning"
+                className={cn(badgeText, 'gap-1 py-0.5 font-bold')}
               >
-                <AlertCircle className="h-3 w-3 !text-black dark:!text-white" style={{ color: '#000000' }} /> Action Required
+                <AlertCircle className="h-3 w-3" /> Action Required
               </Badge>
             )}
           </div>
@@ -88,13 +87,8 @@ export function RolePublicationReadinessView({
             Role Levels &amp; Competency Coverage
           </span>
           <Badge
-            variant={allLevelsValid ? 'success' : 'outline'}
-            className={cn(badgeText,
-              allLevelsValid
-                ? 'py-0 px-2'
-                : 'py-0 px-2 bg-amber-500/15 !text-black dark:!text-white border-amber-500/30 font-bold'
-            )}
-            style={allLevelsValid ? undefined : { color: '#000000' }}
+            variant={allLevelsValid ? 'success' : 'warning'}
+            className={cn(badgeText, 'py-0 px-2', !allLevelsValid && 'font-bold')}
           >
             {levelValidation.filter((l) => l.isReady).length}/{levelValidation.length} Levels Complete
           </Badge>
@@ -120,11 +114,10 @@ export function RolePublicationReadinessView({
                   </Badge>
                 ) : (
                   <Badge
-                    variant="outline"
-                    className={cn(badgeText, 'px-1.5 py-0 font-bold gap-1 bg-amber-500/15 !text-black dark:!text-white border-amber-500/30', !flow && 'h-4')}
-                    style={{ color: '#000000' }}
+                    variant="warning"
+                    className={cn(badgeText, 'px-1.5 py-0 font-bold gap-1', !flow && 'h-4')}
                   >
-                    <AlertCircle className="h-2.5 w-2.5 !text-black dark:!text-white" style={{ color: '#000000' }} /> Incomplete
+                    <AlertCircle className="h-2.5 w-2.5" /> Incomplete
                   </Badge>
                 )}
               </div>
@@ -170,13 +163,8 @@ export function RolePublicationReadinessView({
             Learning Modules &amp; Question Bank Coverage
           </span>
           <Badge
-            variant={allSkillsValid ? 'success' : 'outline'}
-            className={cn(badgeText,
-              allSkillsValid
-                ? 'py-0 px-2'
-                : 'py-0 px-2 bg-amber-500/15 !text-black dark:!text-white border-amber-500/30 font-bold'
-            )}
-            style={allSkillsValid ? undefined : { color: '#000000' }}
+            variant={allSkillsValid ? 'success' : 'warning'}
+            className={cn(badgeText, 'py-0 px-2', !allSkillsValid && 'font-bold')}
           >
             {skillValidation.filter((s) => s.isReady).length}/{skillValidation.length} Skills Covered
           </Badge>

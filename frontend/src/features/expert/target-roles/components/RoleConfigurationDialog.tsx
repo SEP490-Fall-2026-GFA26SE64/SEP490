@@ -126,7 +126,14 @@ export function RoleConfigurationDialog(props: Props) {
       </div>
       </DialogBody>
       <DialogFooter className="mt-3 gap-2 pt-3 sm:justify-between">
-        <div className="flex flex-wrap items-center gap-2"><Button variant="outline" size="sm" disabled={busy} onClick={requestClose}>{vi ? 'Đóng' : 'Close'}</Button><Button variant="ghost" size="sm" onClick={() => openTab('readiness')} className={readiness.isOverallReady ? 'text-success' : 'text-foreground'} leftIcon={readiness.isOverallReady ? <CheckCircle2 size={15} /> : <AlertCircle size={15} />}>{validationLoading ? (vi ? 'Đang kiểm tra…' : 'Checking…') : readiness.isOverallReady ? (vi ? 'Đủ điều kiện gửi' : 'Ready to submit') : `${vi ? 'Cần kiểm tra' : 'Validation required'} (${readiness.missingSummary.length})`}</Button></div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="outline" size="sm" disabled={busy} onClick={requestClose}>{vi ? 'Đóng' : 'Close'}</Button>
+          <Button variant="ghost" size="sm" onClick={() => openTab('readiness')}
+            className={validationLoading ? 'text-muted-foreground' : readiness.isOverallReady ? 'text-success' : 'border border-warning/40 bg-warning/15 text-foreground hover:bg-warning/25'}
+            leftIcon={readiness.isOverallReady ? <CheckCircle2 size={15} /> : <AlertCircle size={15} />}>
+            {validationLoading ? (vi ? 'Đang kiểm tra…' : 'Checking…') : readiness.isOverallReady ? (vi ? 'Đủ điều kiện gửi' : 'Ready to submit') : `${vi ? 'Cần kiểm tra' : 'Validation required'} (${readiness.missingSummary.length})`}
+          </Button>
+        </div>
         {role.status !== 'published' && <div className="flex flex-wrap items-center gap-2"><Button variant="outline" size="sm" disabled={busy} onClick={onSave}>{saving ? (vi ? 'Đang lưu…' : 'Saving…') : (vi ? 'Lưu nháp' : 'Save Draft')}</Button><Button size="sm" disabled={!role.skillTargets.length || busy} onClick={onSubmit} leftIcon={<Send size={15} />}>{submitting ? (vi ? 'Đang gửi…' : 'Submitting…') : feedback ? (vi ? 'Gửi lại L&D' : 'Re-submit to L&D') : (vi ? 'Gửi L&D' : 'Submit to L&D')}</Button></div>}
       </DialogFooter>
     </Dialog>
