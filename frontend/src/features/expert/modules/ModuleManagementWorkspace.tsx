@@ -4,6 +4,7 @@ import { ModuleApprovalQueue } from './ModuleApprovalQueue'
 import { ModuleApprovalReview } from './ModuleApprovalReview'
 import { newLesson } from '../../../shared/lib/learningLessons'
 import { LearningImportPanel } from './LearningImportPanel'
+import { importReviewDialogClass } from '../../../shared/components/import/importReviewDialog'
 import { LearningLessonsEditor } from '../../../shared/components/learning/LearningLessonsEditor'
 import { LearningLessonList } from '../../../shared/components/learning/LearningLessonList'
 import type { LearningLesson } from '../../../shared/api/moduleAuthoringApi'
@@ -449,7 +450,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
       </>}
     </CardContent></Card> : <>
       {loading && !managerLearning && <span role="status" className="sr-only">{copy('Loading', 'Đang tải')}</span>}
-      {expert && mode === 'modules' && <Dialog open={moduleImportOpen} onOpenChange={open => { if (!moduleImportBusy) setModuleImportOpen(open) }} size="wide" className="module-management-dialog" ariaLabel={copy('Import modules', 'Nhập module')} closeLabel={copy('Close import', 'Đóng cửa sổ nhập')}>
+      {expert && mode === 'modules' && <Dialog open={moduleImportOpen} onOpenChange={open => { if (!moduleImportBusy) setModuleImportOpen(open) }} size="wide" className={`module-management-dialog max-w-3xl ${importReviewDialogClass}`} ariaLabel={copy('Import modules', 'Nhập module')} closeLabel={copy('Close import', 'Đóng cửa sổ nhập')}>
         <DialogHeader className="border-b border-border pb-4"><DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><Upload className="size-5" /></span>{copy('Import modules and lessons', 'Import module và bài học')}</DialogTitle></DialogHeader>
         <LearningImportPanel embedded showHeading={false} onClose={() => setModuleImportOpen(false)} onBusyChange={setModuleImportBusy} onImported={() => void load()} />
       </Dialog>}

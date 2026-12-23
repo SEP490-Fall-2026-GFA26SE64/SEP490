@@ -11,6 +11,7 @@ import { FileDropzone } from '../../../shared/components/ui/FileDropzone'
 import { LinearStepper } from '../../../shared/components/ui/LinearStepper'
 import { useTranslation } from '../../../shared/i18n/LanguageContext'
 import { useToast } from '../../../shared/hooks/useToast'
+import { importReviewDialogClass } from '../../../shared/components/import/importReviewDialog'
 import { CertificateFacts } from './CertificateFacts'
 
 export function CertificateImportDialog({ onClose, onSubmitted }: { onClose: () => void; onSubmitted: () => void }) {
@@ -53,12 +54,12 @@ export function CertificateImportDialog({ onClose, onSubmitted }: { onClose: () 
   finally { mutation.current = false; setBusy(false) }
  }
 
- return <Dialog open onOpenChange={open => { if (!open && !busy && !uncertain) onClose() }} size="wide" className="module-management-dialog max-w-6xl" ariaLabel={copy('Import certificates', 'Nhập chứng chỉ')}>
+ return <Dialog open onOpenChange={open => { if (!open && !busy && !uncertain) onClose() }} size="wide" className={`module-management-dialog max-w-6xl ${importReviewDialogClass}`} ariaLabel={copy('Import certificates', 'Nhập chứng chỉ')}>
   <DialogHeader className="border-b border-border pb-4 mb-3"><DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><Award className="size-5" /></span>{copy('Import certificates', 'Nhập chứng chỉ')}</DialogTitle></DialogHeader>
   <div className="mb-3 shrink-0">
    <LinearStepper ariaLabel={copy('Import progress', 'Tiến trình nhập')} currentStep={step} steps={[copy('Upload', 'Tải tệp'), copy('Review', 'Kiểm tra'), copy('Confirm', 'Xác nhận')]} />
   </div>
-  <DialogBody className="space-y-4 px-1 py-2">
+  <DialogBody data-import-review={step === 1 || undefined} className="space-y-4 px-1 py-2">
    {step === 0 && <section aria-label={copy('Certificate import file', 'File nhập chứng chỉ')} className="space-y-4">
     <div>
      <p className="text-sm text-foreground">{copy('Use the downloaded template: pick Skill Codes from the Skills sheet and the Skill Name fills itself. Only the Certificates sheet is imported.', 'Dùng file mẫu tải về: chọn Mã Skill từ sheet Skills, Tên Skill sẽ tự hiện. Hệ thống chỉ nhập sheet Certificates.')}</p>

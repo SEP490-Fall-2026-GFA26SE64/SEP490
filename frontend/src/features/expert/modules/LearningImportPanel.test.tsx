@@ -105,3 +105,23 @@ it('downloads a ZIP template and rejects standalone Excel or RAR before uploadin
  fireEvent.change(input,{target:{files:[new File(['rar'],'module.rar')]}})
  expect(uploadLearningFile).not.toHaveBeenCalled()
 })
+
+it('opens the chosen module and moves through every module in the file without closing the preview', async () => {
+ const lesson=(id:string)=>({id,title:'Reading '+id,type:'TEXT',body:'<p>Body '+id+'</p>',bodyFormat:'HTML',durationSeconds:60})
+ vi.mocked(uploadLearningFile).mockResolvedValue({...batch,modules:['A','B','C'].map((id,i)=>({...batch.modules[0],moduleId:id,moduleRef:id,excelRow:i+2,module:{title:'Module '+id},lessons:[lesson(id)]}))})
+ vi.mocked(moduleRequest).mockImplementation(async (_path,_method,data)=>({html:(data as {body:string}).body}) as never)
+ render(<LearningImportPanel onImported={vi.fn()} />)
+ fireEvent.change(screen.getByLabelText('Module import file'),{target:{files:[new File(['test'],'modules.zip')]}})
+ fireEvent.click((await screen.findAllByRole('button',{name:'View as learner'}))[1])
+ const preview=screen.getByRole('dialog',{name:'Review module preview'}), next=within(preview).getByRole('button',{name:'Next module'}) as HTMLButtonElement
+ expect(within(preview).getByText('Module 2 / 3')).toBeTruthy()
+ expect(await within(preview).findByText('Body B')).toBeTruthy()
+ fireEvent.click(next)
+ expect(await within(preview).findByText('Body C')).toBeTruthy()
+ expect(next.disabled).toBe(true)
+ fireEvent.click(within(preview).getByRole('combobox',{name:'Select module'}))
+ fireEvent.click(within(preview).getByRole('option',{name:'Module A'}))
+ expect(await within(preview).findByText('Body A')).toBeTruthy()
+ expect((within(preview).getByRole('button',{name:'Previous module'}) as HTMLButtonElement).disabled).toBe(true)
+ expect(vi.mocked(moduleRequest).mock.calls.every(([path])=>path==='/text/preview')).toBe(true)
+})
