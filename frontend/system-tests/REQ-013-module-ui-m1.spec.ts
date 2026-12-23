@@ -78,7 +78,7 @@ for(const width of [1440,1280,768,390])test(`M1 directory, catalog detail, edito
  await expect(importer.getByText(/creates new draft revisions/)).toBeVisible()
  expect(await importer.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
  await page.screenshot({path:info.outputPath('import-confirm.png')})
- await importer.getByRole('button',{name:'Confirm import',exact:true}).click()
+ await importer.getByRole('button',{name:'Save draft',exact:true}).click()
  await expect(importer.getByText('Imported. Submit the drafts for review.',{exact:true})).toBeVisible({timeout:45000})
  expect(data.state.committed).toBe(true);expect(errors).toEqual([])
 })

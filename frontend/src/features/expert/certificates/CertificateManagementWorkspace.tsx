@@ -1,4 +1,5 @@
 import { CertificateFacts } from './CertificateFacts'
+import { CertificateScope } from './CertificateScope'
 import type { ReactNode } from 'react'
 import { useCallback, useContext, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -23,6 +24,7 @@ import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from '../
 import { FormField } from '../../../shared/components/ui/FormField'
 import { Combobox } from '../../../shared/components/ui/Combobox'
 import { BatchReviewDialog } from '../../../shared/components/review/BatchReviewDialog'
+import { BatchReviewHeader } from '../../../shared/components/review/BatchReviewHeader'
 import { PageLoader } from '../../../shared/components/ui/PageLoader'
 import { CertificateImportDialog } from './CertificateImportDialog'
 import { CertificateEditor } from './CertificateEditor'
@@ -43,7 +45,7 @@ export function CertificateManagementWorkspace({ manager = false, navigation, ev
  const data = query.data
  const refresh = () => void client.invalidateQueries({ queryKey: ['certificate-authoring'] })
  const publishedIds = new Set(data?.published.map(p => p.id))
- const states: Record<string, string> = { DRAFT: copy('Draft', 'Bản nháp'), SUBMITTED: copy('Pending review', 'Chờ duyệt'), REJECTED: copy('Rejected', 'Bị từ chối'), PUBLISHING: copy('Approved · publishing', 'Đã duyệt · đang phát hành'), PUBLISH_FAILED: copy('Action needed', 'Cần xử lý'), PUBLISHED: copy('Published', 'Đã phát hành'), SUPERSEDED: copy('Previous version', 'Bản trước') }
+ const states: Record<string, string> = { DRAFT: copy('Draft', 'Bản nháp'), SUBMITTED: copy('Pending review', 'Chờ duyệt'), REJECTED: copy('Changes requested', 'Cần chỉnh sửa'), PUBLISHING: copy('Approved · publishing', 'Đã duyệt · đang phát hành'), PUBLISH_FAILED: copy('Action needed', 'Cần xử lý'), PUBLISHED: copy('Published', 'Đã phát hành'), SUPERSEDED: copy('Previous version', 'Bản trước') }
  const draftDefinitionIds = new Set(data?.drafts.map(d => d.definitionId).filter(Boolean))
  const rows: Row[] = (data?.drafts ?? []).map(d => ({ id: d.id, name: d.input.name, skillId: d.input.skillId, skillName: d.skillName, level: d.input.knowledgeLevel, state: d.state === 'PUBLISHED' && !publishedIds.has(d.definitionId ?? '') ? 'SUPERSEDED' : d.state, input: d.input, author: d.authorId, version: String(data?.published.find(p => p.id === d.definitionId)?.version ?? d.revision), draft: d }))
  for (const p of data?.published ?? []) if (!draftDefinitionIds.has(p.id)) rows.push({ id: p.id, name: p.name, skillId: p.skillId, skillName: p.skillName, level: p.knowledgeLevel, state: 'PUBLISHED', input: { skillId: p.skillId, knowledgeLevel: p.knowledgeLevel, name: p.name, description: p.description ?? '', referenceUrl: p.referenceUrl, expectedSkillVersion: p.skillVersion, replacesDefinitionId: p.id }, author: p.authoredBy, version: p.version, published: p })
@@ -135,21 +137,20 @@ export function CertificateManagementWorkspace({ manager = false, navigation, ev
    open
    onOpenChange={v => { if (!v) setBatchOpen(false) }}
    title={copy('Batch approve certificates', 'Duyệt hàng loạt chứng chỉ')}
-   description={copy('Open each certificate in the preview to review it. Approving with unopened certificates selected asks for confirmation.', 'Mở từng chứng chỉ ở khung xem trước để duyệt. Nếu còn chứng chỉ chưa mở xem, hệ thống sẽ hỏi xác nhận trước khi duyệt.')}
+   description={copy('Select View to read a certificate beside the list. Approving with unopened certificates selected asks for confirmation.', 'Bấm Xem để đọc chứng chỉ ngay bên cạnh danh sách. Nếu còn chứng chỉ chưa mở xem, hệ thống sẽ hỏi xác nhận trước khi duyệt.')}
    items={batchVisible}
    getId={r => r.id}
    renderRow={r => ({ title: r.name, meta: `${t('knowledgeLevel.' + r.level)} · ${person(r.author)}`, aside: <Badge variant="outline" className="shrink-0 font-mono text-[10px] text-primary">v{r.draft?.revision ?? r.version}</Badge> })}
    groupBy={r => ({ key: r.skillId, label: r.skillName })}
-   renderPreview={r => <div className="space-y-4">
-    <div className="flex flex-wrap items-start justify-between gap-2 border-b border-border pb-3">
-     <div className="min-w-0"><p className="break-words font-semibold text-foreground">{r.name}</p><CopyableId code={r.id} compact vi={vi} entity={copy('certificate ID', 'mã chứng chỉ')} /></div>
-     <div className="flex shrink-0 gap-2">
-      <Button size="sm" variant="outline" disabled={busy} leftIcon={<XCircle className="size-4 text-destructive" aria-hidden="true" />} onClick={() => { setRejectTarget(r.draft!); setRejectReason(''); setError('') }}>{copy('Reject', 'Từ chối')}</Button>
-      <Button size="sm" variant="outline" disabled={busy} leftIcon={<CheckCircle2 className="size-4 text-success" aria-hidden="true" />} onClick={() => void decide([r.draft!], 'APPROVE')}>{copy('Approve this certificate', 'Duyệt chứng chỉ này')}</Button>
-     </div>
-    </div>
-    <section className="rounded-xl border border-border bg-card p-4"><CertificateFacts input={r.input} skillName={r.skillName} version={r.version} versionLabel={versionLabel(r)} status={statusBadge(r.state)} /></section>
+   renderPreview={r => <div className="flex min-h-0 flex-1 flex-col gap-3">
+    <BatchReviewHeader title={r.name} returnLabel={copy('Reject', 'Từ chối')} onReturn={() => { setRejectTarget(r.draft!); setRejectReason(''); setError('') }} approveLabel={copy('Approve this certificate', 'Duyệt chứng chỉ này')} onApprove={() => void decide([r.draft!], 'APPROVE')} busy={busy}>
+     <CopyableId code={r.id} compact vi={vi} entity={copy('certificate ID', 'mã chứng chỉ')} />
+    </BatchReviewHeader>
+    <DialogBody className="space-y-4 py-1">
+    <CertificateScope skillName={r.skillName} knowledgeLevel={r.level} />
+    <section className="rounded-xl border border-border bg-card p-4"><CertificateFacts input={r.input} skillName={r.skillName} version={r.version} versionLabel={versionLabel(r)} status={statusBadge(r.state)} hideName hideSkill /></section>
     {r.input.replacesDefinitionId && <section className="space-y-1 rounded-xl border border-primary/40 bg-secondary/40 p-4 text-sm"><p className="font-semibold text-primary">{copy('Replaces a certificate for new pathways', 'Thay thế chứng chỉ cho lộ trình mới')}</p><p>{data.published.find(p => p.id === r.input.replacesDefinitionId)?.name ?? r.input.replacesDefinitionId}</p><p className="text-muted-foreground">{copy('Existing pathways keep the original certificate.', 'Lộ trình đã tạo giữ nguyên chứng chỉ gốc.')}</p></section>}
+    </DialogBody>
    </div>}
    selectedIds={batchSelected}
    onSelectedChange={setBatchSelected}
@@ -180,7 +181,8 @@ export function CertificateManagementWorkspace({ manager = false, navigation, ev
     confirmAcknowledge: copy('I take responsibility for approving the unopened certificates too.', 'Tôi chịu trách nhiệm duyệt cả các chứng chỉ chưa mở xem.'),
     confirmOnlyViewed: (_ready, n) => copy(`${n} selected certificate(s) have not been opened.`, `${n} chứng chỉ đã chọn chưa được mở xem.`),
     backToReview: copy('Review remaining', 'Xem các chứng chỉ còn lại'),
-    emptyPreview: copy('Select a certificate to preview it.', 'Chọn một chứng chỉ để xem trước.'),
+    view: copy('View', 'Xem'),
+    hide: copy('Hide', 'Ẩn'),
     empty: copy('No pending certificates match these filters.', 'Không có chứng chỉ chờ duyệt phù hợp bộ lọc.'),
     loading: copy('Loading…', 'Đang tải…'),
     cancel: copy('Close', 'Đóng'),

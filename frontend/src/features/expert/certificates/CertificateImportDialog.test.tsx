@@ -1,0 +1,57 @@
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { afterEach, expect, it, vi } from 'vitest'
+import { certificatePreview, submitCertificateImport, type CertificateImportRow } from '../../../shared/api/certificateAuthoringApi'
+import { CertificateImportDialog } from './CertificateImportDialog'
+vi.mock('../../../shared/i18n/LanguageContext', () => ({ useTranslation: () => ({ language: 'en', t: (key: string) => key }) }))
+vi.mock('../../../shared/api/certificateAuthoringApi', () => ({ certificatePreview: vi.fn(), submitCertificateImport: vi.fn() }))
+afterEach(() => { cleanup(); vi.resetAllMocks() })
+const input = (name: string, skillId: string) => ({ name, skillId, knowledgeLevel: 'FOUNDATION', description: name, referenceUrl: 'https://example.test/' + skillId })
+const row = (n: number, name: string, extra: object = {}) => ({ row: n, alreadyExists: false, input: input(name, 's' + n), skillName: 'Skill ' + n, error: null, existing: null, openDraft: null, ...extra }) as unknown as CertificateImportRow
+
+it('requires a choice for each issue, then submits only the included rows', async () => {
+  vi.mocked(certificatePreview).mockResolvedValue([row(2, 'Changed', { existing: { ...input('Original', 's2'), version: 'v1' } }), row(3, 'Broken', { input: null, error: 'Unknown skill / Không có kỹ năng' }), row(4, 'Fresh'), row(5, 'Left out'), row(6, 'Same', { alreadyExists: true })])
+  vi.mocked(submitCertificateImport).mockResolvedValue(['a', 'b'])
+  render(<CertificateImportDialog onClose={vi.fn()} onSubmitted={vi.fn()} />)
+  fireEvent.change(screen.getByLabelText('Certificate Excel file'), { target: { files: [new File(['x'], 'c.xlsx')] } })
+  await screen.findByRole('list', { name: 'Certificates in import' })
+  const next = () => screen.getByRole('button', { name: /^Review \d+ certificates$/ }) as HTMLButtonElement
+  expect(next().disabled).toBe(true)
+  fireEvent.click(screen.getByRole('button', { name: 'Compare and choose' }))
+  const preview = screen.getByRole('dialog', { name: 'Review certificate' })
+  expect(within(preview).getByText('Certificate 1 / 4')).toBeTruthy()
+  fireEvent.click(within(preview).getByRole('radio', { name: 'Use imported and submit for review' }))
+  fireEvent.click(within(preview).getByRole('button', { name: 'Next certificate' }))
+  expect(within(preview).getByRole('combobox', { name: 'Select certificate' }).textContent).toBe('Fresh')
+  fireEvent.click(within(preview).getByRole('button', { name: 'Back to import review' }))
+  expect(screen.getByText('Use imported')).toBeTruthy()
+  expect(screen.getByRole('alert').textContent).toBe('Unknown skill')
+  expect(next().disabled).toBe(true)
+  fireEvent.click(screen.getByRole('button', { name: 'Skip invalid row' }))
+  fireEvent.click(screen.getAllByRole('button', { name: 'Exclude' })[1])
+  expect(next().disabled).toBe(false)
+  fireEvent.click(next())
+  const confirm = screen.getByRole('list', { name: 'Certificates to submit' })
+  expect(within(confirm).getAllByRole('listitem')).toHaveLength(2)
+  fireEvent.click(within(confirm).getAllByRole('button', { name: 'View certificate' })[0])
+  const readOnly = screen.getByRole('dialog', { name: 'Review certificate' })
+  expect(within(readOnly).getByText('Certificate 1 / 2')).toBeTruthy()
+  expect(within(readOnly).queryByRole('radio')).toBeNull()
+  expect(within(readOnly).queryByRole('button', { name: 'Exclude' })).toBeNull()
+  fireEvent.click(within(readOnly).getByRole('button', { name: 'Back to confirmation' }))
+  expect(screen.queryByRole('checkbox')).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: 'Submit for review (2)' }))
+  await waitFor(() => expect(submitCertificateImport).toHaveBeenCalledOnce())
+  expect(vi.mocked(submitCertificateImport).mock.calls[0][0].map(item => item.row)).toEqual([2, 4])
+})
+
+it('includes at most one of two rows that share a Skill and level', async () => {
+  const twin = (n: number, name: string) => row(n, name, { input: input(name, 'same') })
+  vi.mocked(certificatePreview).mockResolvedValue([twin(2, 'First'), twin(3, 'Second')])
+  render(<CertificateImportDialog onClose={vi.fn()} onSubmitted={vi.fn()} />)
+  fireEvent.change(screen.getByLabelText('Certificate Excel file'), { target: { files: [new File(['x'], 'c.xlsx')] } })
+  const list = await screen.findByRole('list', { name: 'Certificates in import' })
+  expect(within(list).getAllByText('Conflict')).toHaveLength(2)
+  fireEvent.click(within(list).getAllByRole('button', { name: 'Include' })[1])
+  expect(within(list).getByText('Excluded')).toBeTruthy()
+  expect((screen.getByRole('button', { name: 'Review 1 certificates' }) as HTMLButtonElement).disabled).toBe(false)
+})

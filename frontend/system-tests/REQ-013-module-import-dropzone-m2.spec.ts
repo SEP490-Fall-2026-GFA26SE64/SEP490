@@ -39,7 +39,7 @@ for (const width of [1440, 390]) test(`M2 shared dropzone upload and confirmatio
  expect(uploads).toBe(1);expect(commits).toBe(0)
  await expect(dialog.getByText('module-lessons.zip',{exact:true})).toBeVisible()
  await dialog.getByRole('button',{name:'Continue import',exact:true}).click()
- await dialog.getByRole('button',{name:'Confirm import',exact:true}).click()
+ await dialog.getByRole('button',{name:'Save draft',exact:true}).click()
  await expect(dialog.getByText('Imported. Submit the drafts for review.',{exact:true})).toBeVisible({timeout:45000})
  expect(commits).toBe(1);expect(errors).toEqual([])
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)

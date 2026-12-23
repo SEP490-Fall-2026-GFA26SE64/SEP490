@@ -38,7 +38,7 @@ export function QuestionDirectory({ questions, history, session, selected, onSel
         <thead className="hidden bg-muted/40 text-[11px] uppercase text-muted-foreground xl:table-header-group">
           <tr>
             {labels.map((label, i) => (
-              <th key={label} scope="col" className={`px-3 py-2.5 font-semibold ${i === 6 ? 'text-right' : 'text-left'} ${['w-[25%]', 'w-[14%]', 'w-[11%]', 'w-[15%]', 'w-[9%]', 'w-[9%]', 'w-[17%]'][i]}`}>
+              <th key={label} scope="col" className={`px-3 py-2.5 font-semibold ${i === 6 ? 'text-right' : 'text-left'} ${['', 'w-[13%]', 'w-[7rem]', 'w-[14%]', 'w-[9.5rem]', 'w-[7rem]', 'w-[15%]'][i]}`}>
                 <span>{label}</span>
               </th>
             ))}

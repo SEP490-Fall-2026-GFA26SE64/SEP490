@@ -4,6 +4,7 @@ import type { CatalogModule, CatalogChoice, ModuleContent } from '../../../share
 import { Dialog, DialogBody, DialogHeader, DialogTitle, DialogFooter } from '../../../shared/components/ui/Dialog'
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '../../../shared/components/ui/Accordion'
 import { StatusBadge } from '../../../shared/components/ui/StatusBadge'
+import type { StatusTone } from '../../../shared/components/ui/StatusBadge.helpers'
 import { Button } from '../../../shared/components/ui/Button'
 import { CopyableId } from '../../../shared/components/ui/CopyableId'
 import { DetailList } from '../../../shared/components/ui/DetailList'
@@ -13,11 +14,12 @@ import { LearningContentPreview } from "../../../shared/components/learning/Lear
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../../shared/components/ui/Tabs"
 import { LearningLessonList } from '../../../shared/components/learning/LearningLessonList'
 import { ModuleMarkdown } from '../../../shared/components/ui/ModuleMarkdown'
+import { ModuleLessonReview } from './ModuleLessonReview'
 import './moduleManagement.css'
 
-export function CatalogModuleDetails({ module, hasHistory, onClose, actions, staff = [], onOpenAuthoring, embedded = false, content, review, authoringLabel, information, history, previewLabel }: { module: CatalogModule | null; hasHistory: boolean; onClose: () => void; actions?: ReactNode; staff?: CatalogChoice[]; onOpenAuthoring?: () => void; embedded?: boolean; content?: ModuleContent; review?: { by: string | null; at: string | null }; authoringLabel?: string; information?: ReactNode; history?: ReactNode; previewLabel?: string }) {
+export function CatalogModuleDetails({ module, hasHistory, onClose, actions, staff = [], onOpenAuthoring, embedded = false, content, review, authoringLabel, information, history, previewLabel, status, lessonsFirst = false }: { /** Reviewers land on the lessons instead of the record. */ lessonsFirst?: boolean; status?: { tone: StatusTone; label: string }; module: CatalogModule | null; hasHistory: boolean; onClose: () => void; actions?: ReactNode; staff?: CatalogChoice[]; onOpenAuthoring?: () => void; embedded?: boolean; content?: ModuleContent; review?: { by: string | null; at: string | null }; authoringLabel?: string; information?: ReactNode; history?: ReactNode; previewLabel?: string }) {
  const { language } = useTranslation(); const vi = language === 'vi'
- const [tab, setTab] = useState("information")
+ const [tab, setTab] = useState(lessonsFirst ? "learner" : "information")
  const copy = (en: string, vn: string) => vi ? vn : en
  const values: Record<string, string> = { DRAFT: copy('Draft', 'Bản nháp'), ACTIVE: copy('Active', 'Đang hoạt động'), ARCHIVED: copy('Archived', 'Đã lưu trữ'), APPROVED: copy('Approved', 'Đã duyệt'), NEEDS_EXPERT_REVIEW: copy('Not approved', 'Chưa được duyệt'), REJECTED: copy('Changes requested', 'Cần chỉnh sửa'), LESSON_AND_PRACTICE: copy('Lesson and practice', 'Bài học và thực hành'), RESOURCE_GUIDED_PRACTICE: copy('Resource-guided practice', 'Thực hành theo tài liệu'), FOUNDATION: copy('Foundation', 'Nền tảng'), INTERMEDIATE: copy('Intermediate', 'Trung cấp'), ADVANCED: copy('Advanced', 'Nâng cao') }
  const value = (v: string | number | null | undefined) => v == null || v === '' ? '—' : typeof v === 'number' ? new Intl.NumberFormat(vi ? 'vi-VN' : 'en-GB').format(v) : values[v] ?? v
@@ -39,12 +41,13 @@ export function CatalogModuleDetails({ module, hasHistory, onClose, actions, sta
  }] : null)
  const presentation = <Tabs value={tab} onValueChange={setTab} className="min-w-0">
    <TabsList aria-label={copy("Module detail sections", "Nội dung chi tiết module")} className="mb-3 h-auto flex-wrap">
+     {lessonsFirst && <TabsTrigger value="learner">{copy("Lessons", "Bài học")}{previewLessons ? ` (${previewLessons.length})` : ""}</TabsTrigger>}
      <TabsTrigger value="information">{copy("Module information", "Thông tin module")}</TabsTrigger>
-     <TabsTrigger value="learner">{copy("View as learner", "Xem như học viên")}</TabsTrigger>
+     {!lessonsFirst && <TabsTrigger value="learner">{copy("View as learner", "Xem như học viên")}</TabsTrigger>}
      <TabsTrigger value="history">{copy("Version history", "Lịch sử phiên bản")}</TabsTrigger>
    </TabsList>
    <TabsContent value="information" className="space-y-4">{information}{body}</TabsContent>
-   <TabsContent value="learner">{previewLessons && content ? <LearningContentPreview
+   <TabsContent value="learner">{previewLessons && content ? lessonsFirst ? <ModuleLessonReview lessons={previewLessons} label={previewLabel ?? ""} moduleTitle={module?.title ?? ""} /> : <LearningContentPreview
      key={`${module?.metadata.id}:${content.id}:${content.contentVersion}`}
      lessons={previewLessons}
      label={previewLabel ?? `${copy("Content version", "Phiên bản nội dung")} ${content.contentVersion} · ${value(module?.metadata.status)}`}
@@ -55,7 +58,7 @@ export function CatalogModuleDetails({ module, hasHistory, onClose, actions, sta
  </Tabs>
  if (embedded) return presentation
  return <Dialog open={module !== null} onOpenChange={open => { if (!open) onClose() }} size="wide" className="module-management-dialog" ariaLabel={copy('Catalog module details', 'Chi tiết module trong danh mục')}>
-  <DialogHeader className="border-b border-border pb-4"><DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><BookOpen className="size-5" /></span>{module?.title?.trim() || copy('Untitled module', 'Module chưa có tên')}</DialogTitle>{module && <><CopyableId code={module.metadata.id} entity={copy('module ID', 'mã module')} vi={vi} /><div className="flex flex-wrap items-center gap-2 pt-2 text-xs"><span className="text-muted-foreground">{copy('Status', 'Trạng thái')}</span><StatusBadge vi={vi} tone={module.metadata.status === 'ACTIVE' && module.metadata.reviewStatus === 'APPROVED' ? 'published' : module.metadata.reviewStatus === 'REJECTED' ? 'returned' : module.metadata.status === 'DRAFT' ? 'draft' : 'pending'} /></div></>}</DialogHeader>
+  <DialogHeader className="border-b border-border pb-4"><DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><BookOpen className="size-5" /></span>{module?.title?.trim() || copy('Untitled module', 'Module chưa có tên')}</DialogTitle>{module && <><CopyableId code={module.metadata.id} entity={copy('module ID', 'mã module')} vi={vi} /><div className="flex flex-wrap items-center gap-2 pt-2 text-xs"><span className="text-muted-foreground">{copy('Status', 'Trạng thái')}</span><StatusBadge vi={vi} tone={status?.tone ?? (module.metadata.status === 'ACTIVE' && module.metadata.reviewStatus === 'APPROVED' ? 'published' : module.metadata.reviewStatus === 'REJECTED' ? 'returned' : module.metadata.status === 'DRAFT' ? 'draft' : module.metadata.status === 'ARCHIVED' ? 'archived' : 'pending')}>{status?.label}</StatusBadge></div></>}</DialogHeader>
   <DialogBody>{presentation}</DialogBody>
   <DialogFooter>{actions}<Button variant="outline" size="sm" onClick={onClose}>{copy('Close', 'Đóng')}</Button></DialogFooter>
  </Dialog>

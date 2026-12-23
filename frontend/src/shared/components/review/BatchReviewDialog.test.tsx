@@ -12,9 +12,9 @@ const items: Item[] = [
   { id: 'c', title: 'Gamma', skill: 'React' },
 ]
 const labels: BatchReviewLabels = {
-  list: 'Pending items', selectAll: 'Select all shown', selectGroup: g => `Select all in ${g}`, selectItem: t => `Select ${t}`,
+  list: 'Pending items', view: 'View', hide: 'Hide', selectAll: 'Select all shown', selectGroup: g => `Select all in ${g}`, selectItem: t => `Select ${t}`,
   viewed: 'Reviewed', notViewed: 'Not reviewed', summary: (s, v) => `${s} selected · ${v}/${s} reviewed`,
-  unviewedHint: n => `${n} not opened`, nextUnviewed: 'Open next unreviewed', emptyPreview: 'Pick one', empty: 'Nothing pending', loading: 'Loading', cancel: 'Close',
+  unviewedHint: n => `${n} not opened`, nextUnviewed: 'Open next unreviewed', empty: 'Nothing pending', loading: 'Loading', cancel: 'Close',
   confirmTitle: 'Not all reviewed', confirmUnviewed: (n, t) => `${n} of ${t} unopened`, confirmAcknowledge: 'I take responsibility',
   confirmOnlyViewed: (r, n) => `${n} unopened; only ${r} approved`, backToReview: 'Review remaining',
 }
@@ -30,14 +30,15 @@ function Harness({ onApprove, grouped = false, allowUnviewed = false }: { onAppr
     approveLabel="Approve" allowUnviewed={allowUnviewed} onApprove={onApprove} labels={labels} />
 }
 
-it('previews the first item, marks opened items as reviewed and approves only selected reviewed items', () => {
+it('marks opened items as reviewed and approves only selected reviewed items', () => {
   const onApprove = vi.fn()
   render(<Harness onApprove={onApprove} />)
+  fireEvent.click(screen.getByRole('button', { name: 'View Alpha' }))
   expect(within(screen.getByTestId('batch-review-preview')).getByText('Preview of Alpha')).toBeTruthy()
   expect(screen.getByText('3 selected · 1/3 reviewed')).toBeTruthy()
   expect(screen.getByText('2 not opened')).toBeTruthy()
 
-  fireEvent.click(screen.getByRole('button', { name: /Gamma/ }))
+  fireEvent.click(screen.getByRole('button', { name: /^Gamma/ }))
   expect(within(screen.getByTestId('batch-review-preview')).getByText('Preview of Gamma')).toBeTruthy()
   expect(screen.getByText('3 selected · 2/3 reviewed')).toBeTruthy()
 
@@ -52,6 +53,7 @@ it('previews the first item, marks opened items as reviewed and approves only se
 it('approves straight away when every selected item was opened', () => {
   const onApprove = vi.fn()
   render(<Harness onApprove={onApprove} />)
+  fireEvent.click(screen.getByRole('button', { name: 'View Alpha' }))
   fireEvent.click(screen.getByRole('checkbox', { name: 'Select Beta' }))
   fireEvent.click(screen.getByRole('checkbox', { name: 'Select Gamma' }))
   fireEvent.click(screen.getByRole('button', { name: 'Approve' }))
@@ -62,6 +64,7 @@ it('approves straight away when every selected item was opened', () => {
 it('with allowUnviewed, approving unopened items needs an explicit acknowledgement', () => {
   const onApprove = vi.fn()
   render(<Harness onApprove={onApprove} allowUnviewed />)
+  fireEvent.click(screen.getByRole('button', { name: 'View Alpha' }))
   fireEvent.click(screen.getByRole('button', { name: 'Approve' }))
   const confirm = screen.getByRole('dialog', { name: 'Not all reviewed' })
   expect(within(confirm).getByText('2 of 3 unopened')).toBeTruthy()
@@ -74,6 +77,7 @@ it('with allowUnviewed, approving unopened items needs an explicit acknowledgeme
 
 it('review remaining closes the confirmation and opens the first unopened item', () => {
   render(<Harness onApprove={vi.fn()} allowUnviewed />)
+  fireEvent.click(screen.getByRole('button', { name: 'View Alpha' }))
   fireEvent.click(screen.getByRole('button', { name: 'Approve' }))
   fireEvent.click(screen.getByRole('button', { name: 'Review remaining' }))
   expect(screen.queryByRole('dialog', { name: 'Not all reviewed' })).toBeNull()
@@ -82,9 +86,10 @@ it('review remaining closes the confirmation and opens the first unopened item',
 
 it('keeps only the preview pane content for the focused item instead of expanding rows inline', () => {
   render(<Harness onApprove={vi.fn()} />)
+  fireEvent.click(screen.getByRole('button', { name: 'View Alpha' }))
   expect(screen.getAllByTestId('batch-review-row')).toHaveLength(3)
   expect(screen.queryByText('Preview of Beta')).toBeNull()
-  fireEvent.keyDown(screen.getByRole('button', { name: /Alpha/ }), { key: 'ArrowDown' })
+  fireEvent.keyDown(screen.getByRole('button', { name: /^Alpha/ }), { key: 'ArrowDown' })
   expect(screen.getByText('Preview of Beta')).toBeTruthy()
   expect(screen.queryByText('Preview of Alpha')).toBeNull()
 })
@@ -92,6 +97,7 @@ it('keeps only the preview pane content for the focused item instead of expandin
 it('unselecting a reviewed item removes it from the approval and the next-unreviewed shortcut opens pending ones', () => {
   const onApprove = vi.fn()
   render(<Harness onApprove={onApprove} />)
+  fireEvent.click(screen.getByRole('button', { name: 'View Alpha' }))
   fireEvent.click(screen.getByRole('checkbox', { name: 'Select Alpha' }))
   expect(screen.getByText('2 selected · 0/2 reviewed')).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'Open next unreviewed' }))
@@ -108,4 +114,18 @@ it('groups rows with a group-level select toggle', () => {
   fireEvent.click(sql)
   expect(screen.getByText('1 selected · 0/1 reviewed')).toBeTruthy()
   expect((screen.getByRole('checkbox', { name: 'Select all shown' }) as HTMLInputElement).indeterminate).toBe(true)
+})
+
+it('shows only the list until View is pressed and returns to it on Hide', () => {
+  render(<Harness onApprove={vi.fn()} />)
+  expect(screen.queryByTestId('batch-review-preview')).toBeNull()
+  expect(screen.getByText('3 selected · 0/3 reviewed')).toBeTruthy()
+
+  fireEvent.click(screen.getByRole('button', { name: 'View Beta' }))
+  expect(within(screen.getByTestId('batch-review-preview')).getByText('Preview of Beta')).toBeTruthy()
+  expect(screen.getByText('3 selected · 1/3 reviewed')).toBeTruthy()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Hide Beta' }))
+  expect(screen.queryByTestId('batch-review-preview')).toBeNull()
+  expect(screen.getByText('3 selected · 1/3 reviewed')).toBeTruthy()
 })

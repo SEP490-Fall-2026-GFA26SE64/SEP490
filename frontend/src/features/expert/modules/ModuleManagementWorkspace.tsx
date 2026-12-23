@@ -4,6 +4,7 @@ import { ModuleApprovalQueue } from './ModuleApprovalQueue'
 import { ModuleApprovalReview } from './ModuleApprovalReview'
 import { newLesson } from '../../../shared/lib/learningLessons'
 import { LearningImportPanel } from './LearningImportPanel'
+import { importReviewDialogClass } from '../../../shared/components/import/importReviewDialog'
 import { LearningLessonsEditor } from '../../../shared/components/learning/LearningLessonsEditor'
 import { LearningLessonList } from '../../../shared/components/learning/LearningLessonList'
 import type { LearningLesson } from '../../../shared/api/moduleAuthoringApi'
@@ -19,7 +20,7 @@ import { Combobox } from '../../../shared/components/ui/Combobox'
 import { Select } from '../../../shared/components/ui/Select'
 import { Badge } from '../../../shared/components/ui/Badge'
 import { StatusBadge } from '../../../shared/components/ui/StatusBadge'
-import { statusTone, type StatusTone } from '../../../shared/components/ui/StatusBadge.helpers'
+import { moduleStatusLabel, statusLabel, statusTone, type StatusTone } from '../../../shared/components/ui/StatusBadge.helpers'
 import { Input } from '../../../shared/components/ui/Input'
 import { Dialog, DialogBody, DialogHeader, DialogTitle, DialogFooter } from '../../../shared/components/ui/Dialog'
 import { Tabs, TabsContent } from '../../../shared/components/ui/Tabs'
@@ -41,6 +42,7 @@ import { useToast } from "../../../shared/hooks/useToast"
 import { CatalogModuleDetails } from './CatalogModuleDetails'
 import { PageLoader } from '../../../shared/components/ui/PageLoader'
 import { BatchReviewDialog } from '../../../shared/components/review/BatchReviewDialog'
+import { BatchReviewHeader } from '../../../shared/components/review/BatchReviewHeader'
 
 type Mode = 'modules' | 'content' | 'approvals' | 'learning'
 const control = 'min-h-10 w-full rounded-lg border border-border bg-card px-3 py-2 text-[length:var(--text-body-sm)] text-foreground focus:outline-none focus:ring-2 focus:ring-primary [color-scheme:light]'
@@ -322,8 +324,8 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
     FOUNDATION: copy('Foundation', 'Nền tảng'), INTERMEDIATE: copy('Intermediate', 'Trung cấp'), ADVANCED: copy('Advanced', 'Nâng cao'),
     DRAFT: copy('Draft', 'Bản nháp'), ACTIVE: copy('Active', 'Đang sử dụng'), ARCHIVED: copy('Archived', 'Đã lưu trữ'),
     NEEDS_EXPERT_REVIEW: copy('Not approved', 'Chưa duyệt'), APPROVED: copy('Approved', 'Đã duyệt'), REJECTED: copy('Changes requested', 'Cần chỉnh sửa'),
-    SUBMITTED: copy('Submitted', 'Đã gửi duyệt'), RETURNED: copy('Returned for changes', 'Yêu cầu chỉnh sửa'), RELEASED: copy('Released', 'Đã phát hành'),
-    PUBLISH_PENDING: copy('Awaiting publication', 'Chờ phát hành'), ARCHIVE_PENDING: copy('Archiving', 'Đang lưu trữ'), ARCHIVE_REQUESTED: copy('Archive requested', 'Đã yêu cầu lưu trữ'),
+    SUBMITTED: moduleStatusLabel('SUBMITTED', language === 'vi'), RETURNED: moduleStatusLabel('RETURNED', language === 'vi'), RELEASED: moduleStatusLabel('RELEASED', language === 'vi'),
+    PUBLISH_PENDING: moduleStatusLabel('PUBLISH_PENDING', language === 'vi'), ARCHIVE_PENDING: moduleStatusLabel('ARCHIVE_PENDING', language === 'vi'), ARCHIVE_REQUESTED: moduleStatusLabel('ARCHIVE_REQUESTED', language === 'vi'),
     LESSON_AND_PRACTICE: copy('Lesson and practice', 'Bài học và thực hành'), RESOURCE_GUIDED_PRACTICE: copy('Resource-guided practice', 'Thực hành theo tài liệu'),
     PRIMARY: copy('Primary', 'Chính'), SUPPORTING: copy('Supporting', 'Hỗ trợ'), INCIDENTAL: copy('Incidental', 'Ngữ cảnh'), LOW: copy('Low', 'Thấp'), MEDIUM: copy('Medium', 'Trung bình'), HIGH: copy('High', 'Cao'),
     'text/markdown': copy('Reading', 'Bài đọc'),
@@ -369,7 +371,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
     else if (value === 'NEEDS_EXPERT_REVIEW' || value === 'REJECTED') setFilters(old => ({ ...old, status: '', review: value }))
     else setFilters(old => ({ ...old, status: 'ALL', review: '' }))
   }
-  const resolveItemStatus = (item: ModuleCatalogItem): { tone: StatusTone; note: string | null; needsContent: boolean } => {
+  const resolveItemStatus = (item: ModuleCatalogItem): { tone: StatusTone; label: string; note: string | null; needsContent: boolean } => {
     const needsContent = Boolean(
       item.authoring &&
       (!latest(item.authoring).payload.content.lessons?.length ||
@@ -381,21 +383,21 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
       const workingState = item.authoring && latest(item.authoring).state !== 'RELEASED'
         ? `${copy('Working workflow', 'Trạng thái soạn thảo')}: ${stateLabels[latest(item.authoring).state] ?? latest(item.authoring).state}`
         : null
-      return { tone: 'published', note: workingState, needsContent: false }
+      return { tone: 'published', label: statusLabel('published', language === 'vi'), note: workingState, needsContent: false }
     }
     if (item.authoring) {
       const state = latest(item.authoring).state
       const note = item.authoring.releasedRevision != null && state !== 'RELEASED'
         ? `${copy('Published revision', 'Bản phát hành')} ${item.authoring.releasedRevision}`
         : null
-      return { tone: statusTone(state), note, needsContent }
+      return { tone: statusTone(state), label: moduleStatusLabel(state, language === 'vi'), note, needsContent }
     }
     const metaStatus = item.module.metadata.status
     const metaReview = item.module.metadata.reviewStatus
     const tone: StatusTone = (metaStatus === 'ACTIVE' && metaReview === 'APPROVED') || metaStatus === 'RELEASED' ? 'published'
       : metaStatus === 'ACTIVE' && metaReview === 'NEEDS_EXPERT_REVIEW' ? 'pending'
         : metaReview === 'REJECTED' ? 'returned' : metaStatus === 'DRAFT' ? 'draft' : 'archived'
-    return { tone, note: copy('No authoring record', 'Chưa có hồ sơ soạn thảo'), needsContent: false }
+    return { tone, label: statusLabel(tone, language === 'vi'), note: copy('No authoring record', 'Chưa có hồ sơ soạn thảo'), needsContent: false }
   }
 
   const roleComboboxOptions = targetRoles.map(role => {
@@ -449,7 +451,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
       </>}
     </CardContent></Card> : <>
       {loading && !managerLearning && <span role="status" className="sr-only">{copy('Loading', 'Đang tải')}</span>}
-      {expert && mode === 'modules' && <Dialog open={moduleImportOpen} onOpenChange={open => { if (!moduleImportBusy) setModuleImportOpen(open) }} size="wide" className="module-management-dialog" ariaLabel={copy('Import modules', 'Nhập module')} closeLabel={copy('Close import', 'Đóng cửa sổ nhập')}>
+      {expert && mode === 'modules' && <Dialog open={moduleImportOpen} onOpenChange={open => { if (!moduleImportBusy) setModuleImportOpen(open) }} size="wide" className={`module-management-dialog max-w-3xl ${importReviewDialogClass}`} ariaLabel={copy('Import modules', 'Nhập module')} closeLabel={copy('Close import', 'Đóng cửa sổ nhập')}>
         <DialogHeader className="border-b border-border pb-4"><DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><Upload className="size-5" /></span>{copy('Import modules and lessons', 'Import module và bài học')}</DialogTitle></DialogHeader>
         <LearningImportPanel embedded showHeading={false} onClose={() => setModuleImportOpen(false)} onBusyChange={setModuleImportBusy} onImported={() => void load()} />
       </Dialog>}
@@ -638,7 +640,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
                             copy('Status', 'Trạng thái'),
                             copy('Actions', 'Thao tác')
                           ].map((label, index) => (
-                            <th key={label} className={`px-2.5 py-2.5 font-semibold ${['w-[24%]', 'w-[14%]', 'w-[18%]', 'w-[11%]', 'w-[9%]', 'w-[14%]', 'w-[10%]'][index]} ${index === 6 ? 'text-right' : 'text-left'}`}>
+                            <th key={label} className={`px-2.5 py-2.5 font-semibold ${['', 'w-[14%]', 'w-[17%]', 'w-[11%]', 'w-[9%]', 'w-[11.5rem]', 'w-[10%]'][index]} ${index === 6 ? 'text-right' : 'text-left'}`}>
                               {label}
                             </th>
                           ))}
@@ -709,7 +711,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
                                 </td>
                                 <td className="min-w-0 md:px-2.5 md:py-3" data-testid="module-status">
                                   <span className="mb-1 block text-muted-foreground md:hidden">{copy('Status', 'Trạng thái')}</span>
-                                  <StatusBadge tone={statusInfo.tone} vi={language === 'vi'} />
+                                  <StatusBadge tone={statusInfo.tone}>{statusInfo.label}</StatusBadge>
                                   {statusInfo.note && <p className="mt-1 text-xs text-muted-foreground">{statusInfo.note}</p>}
                                   {statusInfo.needsContent && <p className="mt-1 text-xs text-muted-foreground">{copy('Needs content', 'Cần bổ sung nội dung')}</p>}
                                 </td>
@@ -754,7 +756,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
                                           v{latestRev.number}.0
                                         </Badge>
                                         <Badge variant="outline" className="text-[9px] py-0 px-1 font-mono text-muted-foreground border-border">
-                                          {latestRev.state === 'DRAFT' ? copy('Draft revision', 'Bản nháp kế tiếp') : copy('Pending revision', 'Bản chờ duyệt')}
+                                          {latestRev.state === 'DRAFT' ? copy('Draft revision', 'Bản nháp kế tiếp') : latestRev.state === 'SUBMITTED' ? copy('Pending revision', 'Bản chờ duyệt') : copy('Working revision', 'Bản đang soạn')}
                                         </Badge>
                                         <span className="text-[11px] text-muted-foreground">
                                           {copy('Updated', 'Cập nhật')} {formatTime(latestRev.editedAt)}
@@ -780,7 +782,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
                                   </td>
                                   <td className="min-w-0 md:px-2.5 md:py-3" data-testid="module-child-status">
                                     <span className="mb-1 block text-muted-foreground md:hidden">{copy('Status', 'Trạng thái')}</span>
-                                    <StatusBadge tone={statusTone(latestRev.state)} vi={language === 'vi'} />
+                                    <StatusBadge tone={statusTone(latestRev.state)}>{moduleStatusLabel(latestRev.state, language === 'vi')}</StatusBadge>
                                   </td>
                                   <td className="col-span-2 md:px-2.5 md:py-3">
                                     <div className="flex items-center justify-end gap-1.5 [&>button]:shrink-0">
@@ -821,7 +823,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
       </>}
     </>}
 
-    <CatalogModuleDetails history={catalogSelection?.authoring ? historyView(catalogSelection.authoring) : undefined} content={catalogSelection ? publishedModuleRevision(catalogSelection)?.payload.content ?? catalogSelection.authoring?.revisions.find(revision => revision.payload.contentUri === catalogSelection.module.contentUri && revision.payload.contentVersion === catalogSelection.module.contentVersion)?.payload.content : undefined} authoringLabel={statusFilterValue === 'RELEASED' ? copy('View working revisions & history', 'Xem bản soạn thảo và lịch sử') : undefined} module={catalogSelection?.module ?? null} hasHistory={catalogSelection?.authoring !== null && catalogSelection !== null} staff={staff} onOpenAuthoring={catalogSelection?.authoring ? () => { const doc = catalogSelection.authoring!; setCatalogSelection(null); void run(async () => { setSelected(await moduleRequest<ModuleDocument>(`/modules/${doc.id}`)); setEditing(false) }) } : undefined} onClose={() => setCatalogSelection(null)} />
+    <CatalogModuleDetails history={catalogSelection?.authoring ? historyView(catalogSelection.authoring) : undefined} content={catalogSelection ? publishedModuleRevision(catalogSelection)?.payload.content ?? catalogSelection.authoring?.revisions.find(revision => revision.payload.contentUri === catalogSelection.module.contentUri && revision.payload.contentVersion === catalogSelection.module.contentVersion)?.payload.content : undefined} authoringLabel={statusFilterValue === 'RELEASED' ? copy('View working revisions & history', 'Xem bản soạn thảo và lịch sử') : undefined} status={catalogSelection ? resolveItemStatus(catalogSelection) : undefined} module={catalogSelection?.module ?? null} hasHistory={catalogSelection?.authoring !== null && catalogSelection !== null} staff={staff} onOpenAuthoring={catalogSelection?.authoring ? () => { const doc = catalogSelection.authoring!; setCatalogSelection(null); void run(async () => { setSelected(await moduleRequest<ModuleDocument>(`/modules/${doc.id}`)); setEditing(false) }) } : undefined} onClose={() => setCatalogSelection(null)} />
     <Dialog open={editing} onOpenChange={open => { if (!busy && !contentBusy) { setEditing(open); if (!open) setSelected(null) } }} size="wide" className="module-management-dialog module-authoring-dialog max-w-3xl" ariaLabel={copy('Module editor', 'Chỉnh sửa module')}>
       <DialogHeader className="border-b border-border pb-4">
         <DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><BookOpen className="size-5" /></span>{selected ? copy('Create a revised package', 'Chỉnh sửa gói học') : copy('Create module', 'Tạo module')}</DialogTitle>
@@ -1015,7 +1017,7 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
     </Dialog>
 
     <Dialog open={Boolean(selected) && !editing} onOpenChange={open => { if (!open) setSelected(null) }} size="wide" className="module-management-dialog" ariaLabel={mode === 'approvals' ? copy('Review module request', 'Duyệt yêu cầu module') : copy('Module details', 'Chi tiết module')}>
-      <DialogHeader className="border-b border-border pb-4"><DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><BookOpen className="size-5" /></span>{selected && latest(selected).payload.title}</DialogTitle>{selected && <div className="flex flex-wrap items-center gap-2"><CopyableId code={selected.id} vi={language === 'vi'} entity={copy('module ID', 'mã module')} /><span className="text-xs text-muted-foreground">{copy('Status', 'Trạng thái')}</span><StatusBadge tone={statusTone(latest(selected).state)} vi={language === 'vi'}>{['SUBMITTED', 'RELEASED', 'DRAFT', 'RETURNED'].includes(latest(selected).state) ? undefined : stateLabels[latest(selected).state]}</StatusBadge>{selected.releasedRevision != null && latest(selected).state !== 'RELEASED' && <span className="text-xs text-muted-foreground">({copy('Published revision', 'Bản phát hành')} {selected.releasedRevision})</span>}</div>}</DialogHeader>
+      <DialogHeader className="border-b border-border pb-4"><DialogTitle className="text-lg font-semibold"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-secondary text-primary"><BookOpen className="size-5" /></span>{selected && latest(selected).payload.title}</DialogTitle>{selected && <div className="flex flex-wrap items-center gap-2"><CopyableId code={selected.id} vi={language === 'vi'} entity={copy('module ID', 'mã module')} /><span className="text-xs text-muted-foreground">{copy('Status', 'Trạng thái')}</span><StatusBadge tone={statusTone(latest(selected).state)}>{moduleStatusLabel(latest(selected).state, language === 'vi')}</StatusBadge>{selected.releasedRevision != null && latest(selected).state !== 'RELEASED' && <span className="text-xs text-muted-foreground">({copy('Published revision', 'Bản phát hành')} {selected.releasedRevision})</span>}</div>}</DialogHeader>
       {selected && mode === 'approvals' ? <ModuleApprovalReview key={selected.id + ':' + selected.lockVersion} doc={selected} staff={staff} person={person} formatTime={formatTime} labels={stateLabels} history={historyView(selected)} copy={copy} /> : selected && <DialogBody className="space-y-4 py-2">
         <CatalogModuleDetails key={selected.id + "-" + selected.lockVersion}
           module={latest(selected).payload} content={latest(selected).payload.content}
@@ -1059,22 +1061,15 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
         open
         onOpenChange={open => { if (!open) setBatchApprovalOpen(false) }}
         title={copy('Batch approve modules', 'Duyệt hàng loạt module')}
-        description={copy('Open each module in the preview to review it. Approving with unopened modules selected asks for confirmation.', 'Mở từng module ở khung xem trước để duyệt. Nếu còn module chưa mở xem, hệ thống sẽ hỏi xác nhận trước khi duyệt.')}
+        description={copy('Select View to read a module beside the list. Approving with unopened modules selected asks for confirmation.', 'Bấm Xem để đọc module ngay bên cạnh danh sách. Nếu còn module chưa mở xem, hệ thống sẽ hỏi xác nhận trước khi duyệt.')}
         items={filteredPending}
         getId={doc => doc.id}
         renderRow={doc => { const rev = latest(doc); return { title: rev.payload.title?.trim() || copy('Untitled module', 'Module chưa có tên'), meta: [batchGroup === 'skill' ? null : skillLabel(doc), stateLabels[rev.payload.knowledgeLevel ?? ''] ?? rev.payload.knowledgeLevel ?? '—', `${rev.payload.duration} ${copy('min', 'phút')}`, batchGroup === 'expert' ? null : person(doc.responsibleExpertId ?? doc.createdBy)].filter(Boolean).join(' · '), aside: <Badge variant="outline" className="shrink-0 font-mono text-[10px] text-primary">v{rev.number}</Badge> } }}
         groupBy={batchGroup === 'none' ? undefined : doc => { const label = groupKey(doc); return { key: label, label } }}
         renderPreview={doc => <div className="flex min-h-0 flex-1 flex-col gap-3">
-          <div className="flex shrink-0 flex-wrap items-start justify-between gap-2 border-b border-border pb-3">
-            <div className="min-w-0">
-              <Heading level={3} size="card" className="break-words">{latest(doc).payload.title}</Heading>
-              <CopyableId code={doc.id} compact vi={language === 'vi'} entity={copy('module ID', 'mã module')} />
-            </div>
-            <div className="flex shrink-0 gap-2">
-              <Button size="sm" variant="outline" disabled={busy || contentBusy} onClick={() => ask(doc, 'return')}>{actionLabels.return}</Button>
-              <Button size="sm" variant="outline" leftIcon={<CheckCircle2 className="size-4 text-success" aria-hidden="true" />} disabled={busy || contentBusy} onClick={() => approveOne(doc)}>{copy('Approve this module', 'Duyệt module này')}</Button>
-            </div>
-          </div>
+          <BatchReviewHeader title={latest(doc).payload.title} returnLabel={actionLabels.return} onReturn={() => ask(doc, 'return')} approveLabel={copy('Approve this module', 'Duyệt module này')} onApprove={() => approveOne(doc)} busy={busy || contentBusy}>
+            <CopyableId code={doc.id} compact vi={language === 'vi'} entity={copy('module ID', 'mã module')} />
+          </BatchReviewHeader>
           <ModuleApprovalReview doc={doc} staff={staff} person={person} formatTime={formatTime} labels={stateLabels} history={historyView(doc)} copy={copy} />
         </div>}
         selectedIds={batchApprovalIds}
@@ -1137,7 +1132,8 @@ function OwnedModuleManagementWorkspace({ mode, managerShell = false }: { mode: 
           confirmAcknowledge: copy('I take responsibility for approving the unopened modules too.', 'Tôi chịu trách nhiệm duyệt cả các module chưa mở xem.'),
           confirmOnlyViewed: (_ready, n) => copy(`${n} selected module(s) have not been opened.`, `${n} module đã chọn chưa được mở xem.`),
           backToReview: copy('Review remaining', 'Xem các module còn lại'),
-          emptyPreview: copy('Select a module to preview it.', 'Chọn một module để xem trước.'),
+          view: copy('View', 'Xem'),
+          hide: copy('Hide', 'Ẩn'),
           empty: copy('No pending modules match these filters.', 'Không có module chờ duyệt phù hợp bộ lọc.'),
           loading: copy('Loading full queue…', 'Đang tải toàn bộ hàng chờ…'),
           cancel: copy('Close', 'Đóng'),

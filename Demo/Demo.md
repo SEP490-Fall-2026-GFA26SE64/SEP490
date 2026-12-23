@@ -360,7 +360,7 @@ Cấu hình cây năng lực chuẩn logic cấp bậc:
 1. Đăng nhập **David Thompson (Domain Expert)** trên `http://localhost:8099`.
 2. Vào **Modules → Import modules**.
 3. Chọn [05_Learning_Modules_Java_Backend_Demo.zip](./05_Learning_Modules_Java_Backend_Demo.zip), tải nguyên file ZIP.
-4. Kiểm tra danh sách **40 module / 80 bài đọc**.
+4. Kiểm tra danh sách **40 module / 80 lesson** (16 video MP4 và 64 bài đọc Word). Mở thử lesson đầu của một module Foundation để xem video.
 5. Review nội dung → xác nhận import → gửi các module cho L&D duyệt.
 
 ### 8.2. Expert import Certificate
@@ -368,7 +368,7 @@ Cấu hình cây năng lực chuẩn logic cấp bậc:
 1. Dùng tài khoản **David Thompson** → **Certificates → Certificate catalog → Import certificates**.
 2. Chọn [06_Certificates_Java_Backend.xlsx](./06_Certificates_Java_Backend.xlsx).
 3. **Check & resolve** → kiểm tra **8 certificate mới** → tiếp tục **Review & submit**.
-4. Tick ô xác nhận đã review → **Confirm & Submit**.
+4. Xem lại danh sách → **Submit for review (8)**.
 5. Giữ các certificate ở trạng thái chờ duyệt; chưa chuyển sang L&D.
 
 ### 8.3. Expert import Certificate và xử lý conflict
@@ -378,7 +378,7 @@ Cấu hình cây năng lực chuẩn logic cấp bậc:
 3. **Check & resolve** → tìm dòng **Java OOP & SOLID Principles** có trạng thái **Conflict**.
 4. So sánh hai bản → chọn **Use imported and submit for review** để dùng **OOP Revision B**.
 5. Giữ **Collections Advanced** ở trạng thái được đưa vào lượt import.
-6. Tiếp tục **Review & submit** → kiểm tra **2 certificate** → tick ô xác nhận → **Confirm & Submit**.
+6. Tiếp tục **Review & submit** → kiểm tra **2 certificate** → **Submit for review (2)**.
 
 ### 8.4. L&D duyệt Module
 

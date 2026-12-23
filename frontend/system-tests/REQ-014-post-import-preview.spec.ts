@@ -39,7 +39,7 @@ async function setup(page: Page, fail = false) {
   await expect(review).toHaveCount(0)
   await page.getByRole('button', { name: 'Continue to confirmation', exact: true }).click()
   await expect(page.getByRole('button', { name: 'View as test taker', exact: true })).toHaveCount(0)
-  await page.getByRole('button', { name: 'Confirm import', exact: true }).click()
+  await page.getByRole('button', { name: 'Save draft', exact: true }).click()
   return { forbidden, errors, confirmations: () => confirmations }
 }
 
@@ -79,5 +79,5 @@ test('failed question confirmation preserves the import and does not show a save
   await setup(page, true)
   await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Import changed. Upload again.')
   await expect(page.getByRole('dialog', { name: 'Imported questions', exact: true })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Confirm import', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Save draft', exact: true })).toBeVisible()
 })
