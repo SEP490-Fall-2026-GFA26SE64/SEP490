@@ -402,7 +402,8 @@ class PaymentOrderPostgresIntegrationTest {
     void platformDirectoryUsesPurchasedPlanPeriodsWithoutConflatingSuspensionAndExpiry() {
         var context = provisioned();
         UUID org = context.actor().organizationId();
-        var current = workspaces.summary(org, NOW).current();
+        var currentSummary = workspaces.summary(org, NOW);
+        var current = currentSummary.current();
         jdbc.update("UPDATE platform.organization SET status='SUSPENDED' WHERE organization_id=?", org);
         jdbc.update("UPDATE platform.organization_registration SET admin_phone='+84901234567', country='VN' WHERE account_id=?",
                 context.actor().accountId());
@@ -419,10 +420,14 @@ class PaymentOrderPostgresIntegrationTest {
         assertEquals(current.startsAt(), active.subscription().current().startsAt());
         assertEquals(current.endsAt(), active.subscription().current().endsAt());
         assertEquals(context.actor().accountId(), active.administrators().getFirst().accountId());
+        assertTrue(currentSummary.allocatedSeats() > 0);
+        assertEquals(currentSummary.allocatedSeats(), active.allocatedSeats());
+        assertEquals(currentSummary.usedSeats(), active.usedSeats());
         var expired = workspaces.workspaces(current.endsAt()).stream()
                 .filter(w -> w.organizationId().equals(org)).findFirst().orElseThrow();
         assertEquals("EXPIRED", expired.subscription().status());
         assertNull(expired.subscription().current());
+        assertEquals(0, expired.allocatedSeats());
         assertEquals("SUSPENDED", expired.status());
     }
 

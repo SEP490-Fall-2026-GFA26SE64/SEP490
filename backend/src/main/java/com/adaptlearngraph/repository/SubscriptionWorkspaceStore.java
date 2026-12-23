@@ -46,8 +46,10 @@ public interface SubscriptionWorkspaceStore {
         }
     }
     record Setup(UUID organizationId, String state, Instant readyAt, String failureCode) {}
+    /** Seats are the current paid period's allocation (0 without one) and the active members occupying them. */
     record Workspace(UUID organizationId, String name, String status, String setupState, OrganizationProfile profile,
-                     WorkspaceSubscription subscription, List<WorkspaceAdministrator> administrators) {}
+                     WorkspaceSubscription subscription, List<WorkspaceAdministrator> administrators,
+                     int usedSeats, int allocatedSeats) {}
     record OrganizationProfile(String workspaceSlug, String industry, String headcount, String country, Instant createdAt) {}
     record WorkspaceSubscription(String status, CurrentPlan current) {}
     record CurrentPlan(String name, Instant startsAt, Instant endsAt) {}

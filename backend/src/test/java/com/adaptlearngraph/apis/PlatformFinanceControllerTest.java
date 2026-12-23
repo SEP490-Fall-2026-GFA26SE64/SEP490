@@ -26,7 +26,7 @@ class PlatformFinanceControllerTest {
     @Test
     void platformAdministratorReceivesUncachedSummary() throws Exception {
         when(finance.summary()).thenReturn(new FinanceSummaryResponse(1_500_000, 2, 1, 0, 0, 0, "VND",
-                Instant.parse("2026-12-01T00:00:00Z"), List.of(), List.of(), List.of(), List.of()));
+                Instant.parse("2026-12-01T00:00:00Z"), List.of(), List.of(), List.of(), List.of(), List.of(), 0));
 
         mvc.perform(get(PATH))
                 .andExpect(status().isOk())

@@ -13,7 +13,6 @@ const queryClient = new QueryClient({
 })
 
 const AdaptivePathwayPage = lazy(() => import('../features/employee/pathway/AdaptivePathwayPage').then(module => ({ default: module.AdaptivePathwayPage })))
-const LearningUploadSettingsPage = lazy(() => import('../features/platform-admin/LearningUploadSettingsPage').then(module => ({ default: module.LearningUploadSettingsPage })))
 const PlatformGraphBenchmarkPage = lazy(() => import('../features/platform-admin/PlatformGraphBenchmarkPage').then(module => ({ default: module.PlatformGraphBenchmarkPage })))
 const PlatformRq1BenchmarkPage = lazy(() => import('../features/platform-admin/PlatformRq1BenchmarkPage').then(module => ({ default: module.PlatformRq1BenchmarkPage })))
 const PlatformRq3BenchmarkPage = lazy(() => import('../features/platform-admin/PlatformRq3BenchmarkPage').then(module => ({ default: module.PlatformRq3BenchmarkPage })))
@@ -173,6 +172,7 @@ export default function App() {
             <Route path="/ld-manager/employees/:accountId" element={<EmployeeDevelopmentPage />} />
             <Route path="/ld-manager/team-matrix" element={<Navigate to="/ld-manager/employees" replace />} />
             <Route path="/ld-manager/dashboard" element={<DevelopmentDashboardPage />} />
+            <Route path="/ld-manager/knowledge-graph" element={<KnowledgeGraphPage />} />
             <Route path="/ld-manager/baseline-assessments" element={<AdaptiveBaselineRoute />} />
             <Route path="/ld-manager/baseline-assessments/:jobPositionId/*" element={<AdaptiveBaselineRoute />} />
             <Route path="/ld-manager/question-bank" element={<AssessmentBankPage />} />
@@ -199,7 +199,7 @@ export default function App() {
             <Route path="/manager/team-matrix" element={<Navigate to="/ld-manager/employees" replace />} />
             <Route path="/manager/roi-forecast" element={<Navigate to="/ld-manager/dashboard" replace />} />
 
-            {/* 4. Administrator routes (Taxonomy, Knowledge Graph, Departments, Settings, Subscription, Design System) */}
+            {/* 4. Administrator routes (Departments, Settings, Subscription, Design System) */}
             <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
             <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
             <Route path="/admin/departments" element={<DepartmentsManagementPage />} />
@@ -208,8 +208,8 @@ export default function App() {
             <Route path="/admin/subscription/payment-result" element={<AdminPaymentResultPage />} />
             <Route path="/admin/user" element={<Navigate to="/admin/users" replace />} />
             <Route path="/admin/billing" element={<Navigate to="/admin/subscription" replace />} />
-            <Route path="/admin/knowledge-graph" element={<KnowledgeGraphPage />} />
-            <Route path="/knowledge-graph" element={<Navigate to="/admin/knowledge-graph" replace />} />
+            <Route path="/admin/knowledge-graph" element={<Navigate to="/ld-manager/knowledge-graph" replace />} />
+            <Route path="/knowledge-graph" element={<Navigate to="/ld-manager/knowledge-graph" replace />} />
             <Route path="/admin/design-system" element={<DesignSystemShowcasePage />} />
             <Route path="/design-system" element={<Navigate to="/admin/design-system" replace />} />
             <Route path="/admin/users" element={<UserManagementPage />} />
@@ -219,7 +219,7 @@ export default function App() {
             <Route path="/platform-admin/dashboard" element={<PlatformDashboardPage />} />
             <Route path="/platform-admin/organizations" element={<PlatformWorkspacePage />} />
             <Route path="/platform-admin/subscriptions" element={<PlatformSubscriptionsConfigPage />} />
-            <Route path="/platform-admin/learning-upload-settings" element={<LearningUploadSettingsPage />} />
+            <Route path="/platform-admin/learning-upload-settings" element={<Navigate to="/platform-admin/dashboard" replace />} />
             <Route path="/platform-admin/activity" element={<PlatformActivityMonitoringPage />} />
             <Route path="/platform-admin/graph-benchmark" element={<PlatformGraphBenchmarkPage />} />
             <Route path="/platform-admin/rq1-benchmark" element={<PlatformRq1BenchmarkPage />} />

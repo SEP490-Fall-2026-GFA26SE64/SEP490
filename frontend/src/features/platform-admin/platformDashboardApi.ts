@@ -18,6 +18,8 @@ export interface FinanceSummary {
     orderId: string; kind: PaymentKind; organizationId: string | null; organizationName: string | null
     planName: string; amountVnd: number; paymentStatus: string; createdAt: string; paidAt: string | null
   }[]
+  revenueByPlan: { plan: string; revenueVnd: number; paidOrders: number }[]
+  payingOrganizations: number
 }
 
 function object(value: unknown): Record<string, unknown> {
@@ -52,6 +54,8 @@ export function parseFinanceSummary(value: unknown): FinanceSummary {
       organizationName: optionalText(t.organizationName), planName: text(t.planName), amountVnd: count(t.amountVnd),
       paymentStatus: text(t.paymentStatus), createdAt: text(t.createdAt), paidAt: optionalText(t.paidAt),
     })),
+    revenueByPlan: v.revenueByPlan == null ? [] : list(v.revenueByPlan, p => ({ plan: text(p.plan), revenueVnd: count(p.revenueVnd), paidOrders: count(p.paidOrders) })),
+    payingOrganizations: v.payingOrganizations == null ? 0 : count(v.payingOrganizations),
   }
 }
 

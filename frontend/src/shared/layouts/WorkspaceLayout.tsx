@@ -125,11 +125,10 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
       localStorage.setItem('active_actor', 'platform-admin')
     } else if (path.startsWith('/expert')) {
       localStorage.setItem('active_actor', 'expert')
-    } else if (path.startsWith('/ld-manager') || path.startsWith('/manager')) {
+    } else if (path.startsWith('/ld-manager') || path.startsWith('/manager') || path.startsWith('/knowledge-graph')) {
       localStorage.setItem('active_actor', 'ld-manager')
     } else if (
       path.startsWith('/admin') ||
-      path.startsWith('/knowledge-graph') ||
       path.startsWith('/design-system')
     ) {
       localStorage.setItem('active_actor', 'admin')
@@ -146,10 +145,9 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
   const getActiveActor = (): ActorRole => {
     if (path.startsWith('/platform-admin')) return 'platform-admin'
     if (path.startsWith('/expert')) return 'expert'
-    if (path.startsWith('/ld-manager') || path.startsWith('/manager')) return 'ld-manager'
+    if (path.startsWith('/ld-manager') || path.startsWith('/manager') || path.startsWith('/knowledge-graph')) return 'ld-manager'
     if (
       path.startsWith('/admin') ||
-      path.startsWith('/knowledge-graph') ||
       path.startsWith('/design-system')
     ) {
       return 'admin'
@@ -283,6 +281,7 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
         icon: <BookOpen size={15} />,
       },
       { label: t('certificates.title'), href: '/ld-manager/certificates', icon: <Award size={15} /> },
+      { label: t('nav.knowledgeGraph'), href: '/ld-manager/knowledge-graph', icon: <Network size={15} /> },
     ]
   } else if (isAdmin) {
     actorTabs = [
@@ -308,11 +307,6 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
         href: '/admin/subscription',
         icon: <CreditCard size={15} />,
       },
-      {
-        label: t('nav.knowledgeGraph'),
-        href: '/admin/knowledge-graph',
-        icon: <Network size={15} />,
-      },
     ]
   } else if (isPlatformAdmin) {
     actorTabs = [
@@ -332,7 +326,6 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
         href: '/platform-admin/subscriptions',
         icon: <CreditCard size={15} />,
       },
-      { label: t('nav.learningUploadLimits', 'Learning upload limits'), href: '/platform-admin/learning-upload-settings', icon: <Sliders size={15} /> },
       // Research benchmarks, in research-question order with one naming pattern: "RQn · short topic".
       {
         label: isVi ? 'RQ1 · Độ phù hợp gợi ý' : 'RQ1 · Relevance',
@@ -484,8 +477,8 @@ export function WorkspaceLayout({ children, identity: suppliedIdentity, onSignOu
     if (itemHref === '/admin/subscription') {
       return path === '/admin/subscription' || path === '/admin/billing'
     }
-    if (itemHref === '/admin/knowledge-graph') {
-      return path === '/admin/knowledge-graph' || path === '/knowledge-graph'
+    if (itemHref === '/ld-manager/knowledge-graph') {
+      return path === '/ld-manager/knowledge-graph' || path === '/knowledge-graph'
     }
     if (itemHref === '/admin/design-system') {
       return path === '/admin/design-system' || path === '/design-system'

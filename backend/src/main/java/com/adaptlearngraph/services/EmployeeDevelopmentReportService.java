@@ -29,11 +29,21 @@ public final class EmployeeDevelopmentReportService {
             UUID jobPositionId,String jobPositionName,Target target,PathwaySummary pathway,AssessmentSummary assessments,
             EvidenceSummary evidence,Instant lastActivityAt) {}
     public record Report(Instant generatedAt,List<Employee> employees) {}
-    public record Skill(String id,String name,int holders,Map<String,Integer> levels,int missing) {}
-    public record Competency(int employees,int withoutTargetData,int requirements,int fulfilled,List<Skill> skills) {}
+    /** Organization-scoped catalog grouping of skills into competencies; read-only. */
+    public interface CompetencyCatalog {
+        List<CompetencyGroup> groups(UUID organization);
+        CompetencyCatalog NONE=organization->List.of();
+    }
+    public record CompetencyGroup(String id,String name,List<String> skillIds) {}
+    public record Holder(UUID accountId,List<String> levels) {}
+    public record Skill(String id,String name,int holders,Map<String,Integer> levels,int missing,List<Holder> holderList,List<UUID> belowTarget) {}
+    public record Competency(int employees,int withoutTargetData,int requirements,int fulfilled,List<Skill> skills,List<CompetencyGroup> competencies) {}
+    private static final List<String> LEVEL_ORDER=List.of("FOUNDATION","INTERMEDIATE","ADVANCED");
+    private static final Comparator<String> LEVEL_COMPARATOR=Comparator.<String>comparingInt(LEVEL_ORDER::indexOf).thenComparing(Comparator.naturalOrder());
     private static final class SkillCount {
         final String name;
-        final Set<UUID> holders=new HashSet<>(), missing=new HashSet<>();
+        final Map<UUID,Set<String>> holders=new TreeMap<>();
+        final Set<UUID> missing=new TreeSet<>();
         final Map<String,Integer> levels=new TreeMap<>();
         SkillCount(String name){this.name=name;}
     }
@@ -54,8 +64,8 @@ public final class EmployeeDevelopmentReportService {
         var skills=new TreeMap<String,SkillCount>();
         if(!learners.isEmpty())for(var row:reports.skillLevels(organization,learners)) {
             var skill=skills.computeIfAbsent(row.getSkillId(),id->new SkillCount(row.getSkillName()));
-            skill.holders.add(row.getLearnerId());
-            skill.levels.merge(row.getKnowledgeLevel(),1,Integer::sum);
+            if(skill.holders.computeIfAbsent(row.getLearnerId(),id->new TreeSet<>(LEVEL_COMPARATOR))
+                    .add(row.getKnowledgeLevel()))skill.levels.merge(row.getKnowledgeLevel(),1,Integer::sum);
         }
         int unknown=0,total=0,fulfilled=0;
         for(var learner:learners) {
@@ -71,10 +81,22 @@ public final class EmployeeDevelopmentReportService {
                 else skill.missing.add(learner);
             }
         }
+        var skillIds=skills.keySet();
+        List<CompetencyGroup> groups;
+        try {
+            groups=learners.isEmpty()?List.of():catalog.groups(organization).stream()
+                    .map(group->new CompetencyGroup(group.id(),group.name(),group.skillIds()==null?List.of()
+                            :group.skillIds().stream().filter(skillIds::contains).distinct().toList()))
+                    .filter(group->!group.skillIds().isEmpty()).toList();
+        }catch(RuntimeException unreadable) {
+            LOG.warn("Development report competency grouping unavailable ({})",unreadable.getClass().getSimpleName());
+            groups=List.of();
+        }
         return new Competency(learners.size(),unknown,total,fulfilled,skills.entrySet().stream().map(entry->{
             var s=entry.getValue();
-            return new Skill(entry.getKey(),s.name,s.holders.size(),Map.copyOf(s.levels),s.missing.size());
-        }).toList());
+            var holders=s.holders.entrySet().stream().map(holder->new Holder(holder.getKey(),List.copyOf(holder.getValue()))).toList();
+            return new Skill(entry.getKey(),s.name,holders.size(),Map.copyOf(s.levels),s.missing.size(),holders,List.copyOf(s.missing));
+        }).toList(),groups);
     }
     public record GroupOutcome(UUID groupId,String skillId,String skillName,String knowledgeLevel,String role,int correctCount,int totalCount,
             boolean passed,boolean vetoTriggered) {}
@@ -94,11 +116,18 @@ public final class EmployeeDevelopmentReportService {
     private static final org.slf4j.Logger LOG=org.slf4j.LoggerFactory.getLogger(EmployeeDevelopmentReportService.class);
     private final Managers managers;private final SubscriptionWorkspaceStore workspaces;private final CurrentRoleSelectionStore selections;
     private final DevelopmentReportJpaRepository reports;private final RequirementPathwayView pathways;private final RequirementPathwayAdmissionService admission;
+    private final CompetencyCatalog catalog;
 
     public EmployeeDevelopmentReportService(Managers managers,SubscriptionWorkspaceStore workspaces,CurrentRoleSelectionStore selections,
             DevelopmentReportJpaRepository reports,RequirementPathwayView pathways,RequirementPathwayAdmissionService admission) {
+        this(managers,workspaces,selections,reports,pathways,admission,CompetencyCatalog.NONE);
+    }
+
+    public EmployeeDevelopmentReportService(Managers managers,SubscriptionWorkspaceStore workspaces,CurrentRoleSelectionStore selections,
+            DevelopmentReportJpaRepository reports,RequirementPathwayView pathways,RequirementPathwayAdmissionService admission,CompetencyCatalog catalog) {
         this.managers=Objects.requireNonNull(managers);this.workspaces=Objects.requireNonNull(workspaces);this.selections=Objects.requireNonNull(selections);
         this.reports=Objects.requireNonNull(reports);this.pathways=Objects.requireNonNull(pathways);this.admission=Objects.requireNonNull(admission);
+        this.catalog=Objects.requireNonNull(catalog);
     }
 
     public Report employees() {

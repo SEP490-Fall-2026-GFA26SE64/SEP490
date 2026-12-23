@@ -122,10 +122,10 @@ class SubscriptionMappingsTest {
         var emptyProfile = new com.adaptlearngraph.repository.SubscriptionWorkspaceStore.OrganizationProfile(
                 "acme", null, null, null, null);
         var workspace = new Workspace(organizationId, "Acme", "ACTIVE", "READY", emptyProfile,
-                new com.adaptlearngraph.repository.SubscriptionWorkspaceStore.WorkspaceSubscription("NONE", null), List.of());
+                new com.adaptlearngraph.repository.SubscriptionWorkspaceStore.WorkspaceSubscription("NONE", null), List.of(), 0, 0);
         assertThat(mapper.map(workspace, WorkspaceResponse.class))
                 .isEqualTo(new WorkspaceResponse(organizationId, "Acme", "ACTIVE", "READY", "acme", null, null, null, null,
-                        new com.adaptlearngraph.dtos.SubscriptionDto.WorkspaceSubscriptionResponse("NONE", null), List.of()));
+                        new com.adaptlearngraph.dtos.SubscriptionDto.WorkspaceSubscriptionResponse("NONE", null), List.of(), 0, 0));
 
         var member = new Member(UUID.randomUUID(), UUID.randomUUID(), "Ada Lovelace", "ada@example.test", true,
                 Set.of("EMPLOYEE"), UUID.randomUUID(), UUID.randomUUID(), 4, "Engineering", "Backend Engineer", true);
@@ -155,9 +155,11 @@ class SubscriptionMappingsTest {
                 "acme", "Software Engineering & AI", "21 - 50 employees", "VN", createdAt);
         var workspace = new Workspace(UUID.randomUUID(), "Acme", "SUSPENDED", "READY", profile,
                 new com.adaptlearngraph.repository.SubscriptionWorkspaceStore.WorkspaceSubscription("ACTIVE", current),
-                List.of(admin));
+                List.of(admin), 12, 20);
 
         var response = mapper.map(workspace, WorkspaceResponse.class);
+        assertThat(response.usedSeats()).isEqualTo(12);
+        assertThat(response.allocatedSeats()).isEqualTo(20);
         assertThat(response.workspaceSlug()).isEqualTo("acme");
         assertThat(response.industry()).isEqualTo("Software Engineering & AI");
         assertThat(response.headcount()).isEqualTo("21 - 50 employees");

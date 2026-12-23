@@ -41,7 +41,7 @@ const ST05 = c('TC-WF01-ST05', 'Guest creates a payment order and is sent to che
 const ST06 = c('TC-WF01-ST06', 'Forged success redirect does not activate; an unpaid order can be replaced once',
   ['The pending order of ST05 exists.'],
   ['A forged success URL still shows "Not activated" and no "Enter workspace".', 'A forged payOS webhook is rejected (HTTP 400).',
-    'After reconciliation the order is "Unpaid — retry eligible" and exactly one fresh replacement order is created.'])
+    'After reconciliation the order is "Unpaid - retry eligible" and exactly one fresh replacement order is created.'])
 const ST07 = c('TC-WF01-ST07', 'Administrator enters the provisioned workspace at its slug',
   ['The replacement order of ST06 is pending.'],
   ['After the verified payment "Enter workspace" is shown.', 'The workspace opens under /workspace/<slug>/ and every in-app link stays inside it.'])
@@ -236,14 +236,14 @@ test.describe('WF-01 system tests (TC-WF01-ST01 – ST16)', () => {
     expect((await page.request.post(`/api/v1/__subscription-test/expire/${orderB}`)).ok()).toBeTruthy()
     await page.reload()
     await r.recaption()
-    const unpaid = page.getByText('Unpaid — retry eligible', { exact: true })
+    const unpaid = page.getByText('Unpaid - retry eligible', { exact: true })
     const check = page.getByRole('button', { name: 'Check payment status', exact: true })
     await expect.poll(async () => {
       if (await unpaid.isVisible()) return true
       if (await check.isVisible()) await check.click()
       return unpaid.isVisible()
     }, { timeout: 60_000, intervals: [3000] }).toBe(true)
-    await r.expectedMet('Order reconciled as "Unpaid — retry eligible"; "Choose a plan to try again" is offered',
+    await r.expectedMet('Order reconciled as "Unpaid - retry eligible"; "Choose a plan to try again" is offered',
       [unpaid, page.getByText('Choose a plan to try again', { exact: true })], 'TC-WF01-ST06-unpaid')
     await r.step('Create one replacement order for Starter')
     await page.getByRole('button', { name: 'Select Starter', exact: true }).click()

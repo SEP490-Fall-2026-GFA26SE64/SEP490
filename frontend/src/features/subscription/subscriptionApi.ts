@@ -57,6 +57,8 @@ export interface Workspace {
     accountId: string; fullName: string | null; email: string; active: boolean; accountActive: boolean
     systemAdministrator: boolean; phone: string | null
   }[]
+  /** Active members occupying seats, and the current paid period's seats (0 without one). */
+  usedSeats: number; allocatedSeats: number
 }
 export interface Member {
   membershipId: string; fullName: string | null; email: string; active: boolean; roles: string[]; revision: number
@@ -303,6 +305,8 @@ export async function getWorkspaces(): Promise<Workspace[]> {
           active: boolean(admin.active), accountActive: boolean(admin.accountActive),
           systemAdministrator: admin.systemAdministrator === true, phone: optional(admin.phone, text) }
       }),
+      usedSeats: v.usedSeats == null ? 0 : number(v.usedSeats),
+      allocatedSeats: v.allocatedSeats == null ? 0 : number(v.allocatedSeats),
     }
   })
 }

@@ -6,7 +6,7 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-/** Organization administrator view of the tenant's ACTIVE knowledge graph. Role checks run in the entitlement filter. */
+/** Organization administrator and L&D Manager view of the tenant's ACTIVE knowledge graph. Role checks run in the entitlement filter. */
 public final class OrganizationKnowledgeGraphService {
     private final OrganizationKnowledgeGraphReader reader;
 

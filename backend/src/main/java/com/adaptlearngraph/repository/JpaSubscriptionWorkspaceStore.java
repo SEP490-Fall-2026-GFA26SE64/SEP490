@@ -123,6 +123,8 @@ public final class JpaSubscriptionWorkspaceStore implements SubscriptionWorkspac
                 .collect(java.util.stream.Collectors.groupingBy(OrganizationMembershipJpaRepository.Administrator::organizationId));
         var periods = data.subscriptions().directoryPeriods(ids).stream()
                 .collect(java.util.stream.Collectors.groupingBy(SubscriptionJpaRepository.DirectoryPeriod::organizationId));
+        var usedSeats = data.memberships().usedSeats(ids).stream().collect(java.util.stream.Collectors.toMap(
+                OrganizationMembershipJpaRepository.UsedSeats::organizationId, used -> Math.toIntExact(used.seats())));
         return organizations.stream().map(row -> {
             var history = periods.getOrDefault(row.organizationId(), List.of());
             var current = history.stream().filter(p -> !p.startsAt().isAfter(now) && p.endsAt().isAfter(now))
@@ -140,7 +142,9 @@ public final class JpaSubscriptionWorkspaceStore implements SubscriptionWorkspac
                     }).toList();
             var profile = new OrganizationProfile(row.workspaceSlug(), row.industry(), row.headcount(), row.country(),
                     row.createdAt());
-            return new Workspace(row.organizationId(), row.name(), row.status(), row.setupState(), profile, subscription, admins);
+            int allocated = current == null ? 0 : current.totalSeats();
+            return new Workspace(row.organizationId(), row.name(), row.status(), row.setupState(), profile, subscription, admins,
+                    usedSeats.getOrDefault(row.organizationId(), 0), allocated);
         }).toList();
     }
 

@@ -2,6 +2,7 @@ package com.adaptlearngraph.services;
 
 import com.adaptlearngraph.dtos.SubscriptionDto.FinanceKindResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.FinanceMonthResponse;
+import com.adaptlearngraph.dtos.SubscriptionDto.FinancePlanResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.FinanceStatusCountResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.FinanceSummaryResponse;
 import com.adaptlearngraph.dtos.SubscriptionDto.FinanceTransactionResponse;
@@ -54,12 +55,17 @@ public final class PlatformFinanceService {
         KINDS.forEach(kind -> kinds.put(kind, new long[2]));
 
         long revenue = 0, paid = 0, pending = 0, failed = 0, partial = 0, partialReceived = 0;
+        Map<String, long[]> plans = new LinkedHashMap<>();
+        Set<java.util.UUID> payers = new java.util.HashSet<>();
         for (var row : rows) {
             var status = row.paymentStatus();
             statusCounts.merge(status, 1L, Long::sum);
             if ("PAID".equals(status)) {
                 long amount = amount(row.observedPaidAmount());
                 revenue += amount; paid++;
+                if (row.organizationId() != null) payers.add(row.organizationId());
+                var plan = plans.computeIfAbsent(row.planName() == null ? "" : row.planName(), key -> new long[2]);
+                plan[0] += amount; plan[1]++;
                 if (row.paidAt() != null) {
                     var bucket = months.get(YearMonth.from(row.paidAt().atZone(BILLING_ZONE)).toString());
                     if (bucket != null) { bucket[0] += amount; bucket[1]++; }
@@ -86,8 +92,11 @@ public final class PlatformFinanceService {
             recent.add(new FinanceTransactionResponse(row.orderId(), row.kind(), row.organizationId(), row.organizationName(),
                     row.planName(), amount(row.priceVnd()), row.paymentStatus(), row.createdAt(), row.paidAt()));
         }
+        var byPlan = plans.entrySet().stream()
+                .sorted((a, b) -> Long.compare(b.getValue()[0], a.getValue()[0]))
+                .map(entry -> new FinancePlanResponse(entry.getKey(), entry.getValue()[0], entry.getValue()[1])).toList();
         return new FinanceSummaryResponse(revenue, paid, pending, failed, partial, partialReceived, "VND", now,
-                breakdown, monthly, byKind, recent);
+                breakdown, monthly, byKind, recent, byPlan, payers.size());
     }
 
     private static long amount(Long value) {

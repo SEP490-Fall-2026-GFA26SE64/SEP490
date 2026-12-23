@@ -14,9 +14,9 @@ function isWorkspaceRole(value: string): value is WorkspaceRole {
 
 const ROLE_AREA: Record<WorkspaceRole, RegExp> = {
   PLATFORM_ADMINISTRATOR: /^\/platform-admin(\/|$)/,
-  ORGANIZATION_ADMINISTRATOR: /^\/(admin|knowledge-graph|design-system)(\/|$)/,
+  ORGANIZATION_ADMINISTRATOR: /^\/(admin|design-system)(\/|$)/,
   DOMAIN_EXPERT: /^\/expert(\/|$)/,
-  LD_MANAGER: /^\/(ld-manager|manager)(\/|$)/,
+  LD_MANAGER: /^\/(ld-manager|manager|knowledge-graph)(\/|$)/,
   EMPLOYEE: /^\/(employee|learner|assessment)(\/|$)/,
 }
 

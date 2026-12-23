@@ -68,7 +68,7 @@ test('Forged payment cannot activate; confirmed-unpaid reconciliation permits on
   await expect(page.getByText('Not activated', { exact: true })).toBeVisible()
   expect((await page.request.post(`/api/v1/__subscription-test/expire/${original}`)).ok()).toBeTruthy()
   await page.getByRole('button', { name: 'Reconcile payment', exact: true }).click()
-  await expect(page.getByText('Unpaid — retry eligible', { exact: true })).toBeVisible({ timeout: 30000 })
+  await expect(page.getByText('Unpaid - retry eligible', { exact: true })).toBeVisible({ timeout: 30000 })
   await page.getByRole('button', { name: 'Select Starter', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Create payment order' }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)

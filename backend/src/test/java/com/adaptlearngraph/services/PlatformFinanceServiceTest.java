@@ -76,6 +76,24 @@ class PlatformFinanceServiceTest {
     }
 
     @Test
+    void revenueByPlanAndPayingOrganizationsCountOnlyPaidOrders() {
+        var org = UUID.randomUUID();
+        var paidAt = Instant.parse("2026-11-20T03:00:00Z");
+        var rows = List.of(
+                new LedgerRow(UUID.randomUUID(), "PURCHASE", org, "A", "Starter", 100L, 100L, "PAID", NOW, paidAt),
+                new LedgerRow(UUID.randomUUID(), "RENEWAL", org, "A", "Starter", 100L, 100L, "PAID", NOW, paidAt),
+                new LedgerRow(UUID.randomUUID(), "PURCHASE", UUID.randomUUID(), "B", "Enterprise", 500L, 500L, "PAID", NOW, paidAt),
+                new LedgerRow(UUID.randomUUID(), "PURCHASE", UUID.randomUUID(), "C", "Growth", 300L, null, "PENDING", NOW, null));
+
+        var summary = service(rows).summary();
+
+        assertEquals(List.of("Enterprise", "Starter"), summary.revenueByPlan().stream().map(p -> p.plan()).toList());
+        assertEquals(200, summary.revenueByPlan().get(1).revenueVnd());
+        assertEquals(2, summary.revenueByPlan().get(1).paidOrders());
+        assertEquals(2, summary.payingOrganizations());
+    }
+
+    @Test
     void emptyLedgerProducesZeroFilledSeries() {
         var summary = service(List.of()).summary();
 
